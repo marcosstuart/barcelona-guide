@@ -805,7 +805,7 @@ export const beyond: BeyondPlace[] = [
     "priceTag": "Passeio gratuito",
     "glance": {
       "stay": "Duas a três horas na vila; com a viagem, um dia",
-      "transport": "Carro recomendado; há ônibus direto com poucos horários",
+      "transport": "Há ônibus direto, com poucos horários; de carro há mais liberdade",
       "season": "Todo o ano"
     },
     "km": 132,
