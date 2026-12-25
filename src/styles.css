@@ -574,3 +574,8 @@ section[aria-labelledby='h-first'] { margin-top: var(--gap); }
   .top nav a { font-size: .6875rem; }
   .top nav a span { white-space: nowrap; }
 }
+.plan .plan-edge { color: var(--soft); }
+.plan .plan-edge .plan-at { font-weight: 550; font-size: .9375rem; }
+.trad-gloss { margin: 4px 0 0; color: var(--clay-dark); font-weight: 600; }
+.trad-gloss::first-letter { text-transform: uppercase; }
+.card .trad-gloss { font-size: .9375rem; margin-bottom: 6px; }

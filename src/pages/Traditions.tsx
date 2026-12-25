@@ -9,6 +9,8 @@ const photoOf = (id: string, n = 1) => photoById(`tradicao-${id}${n > 1 ? `-${n}
 const byId = (id: string) => traditions.find(t => t.id === id)
 const festivals = beyond.filter(b => b.categories.includes('festas') && b.id !== 'tradicoes')
 const short = (name: string) => name.split(' — ')[0]
+/** "Castells (torres humanas)": o nome catalão e, à parte, a tradução. */
+const parts = (name: string) => { const m = name.match(/^(.+?) \((.+)\)$/); return m ? { title: m[1], gloss: m[2] } : { title: name, gloss: '' } }
 
 /** "Título: explicação" com o título em destaque. */
 const Item = ({ text }: { text: string }) => {
@@ -20,7 +22,8 @@ const Card = ({ t }: { t: Tradition }) => (
   <article className="card">
     <div className="card-photo"><Picture photo={photoOf(t.id)} sizes="(min-width: 900px) 33vw, 100vw" /></div>
     <div className="card-text">
-      <h3><Link to={`/tradicoes/${t.id}`}>{t.name}</Link></h3>
+      <h3><Link to={`/tradicoes/${t.id}`}>{parts(t.name).title}</Link></h3>
+      {parts(t.name).gloss && <p className="trad-gloss">{parts(t.name).gloss}</p>}
       <p>{t.resumo}</p>
       <p className="card-meta"><span>{t.alcance === 'toda a Catalunha' ? 'Toda a Catalunha' : t.alcanceNota ?? t.alcance}</span></p>
     </div>
@@ -91,7 +94,8 @@ export function TraditionPage() {
         <div className="wrap away-title">
           <div>
             <nav className="crumbs" aria-label="Localização no guia"><Link to="/tradicoes">Tradições</Link></nav>
-            <h1>{t.name}</h1>
+            <h1>{parts(t.name).title}</h1>
+            {parts(t.name).gloss && <p className="trad-gloss">{parts(t.name).gloss}</p>}
           </div>
           <div>
             <p className="lead">{t.resumo}</p>
@@ -125,7 +129,7 @@ export function TraditionPage() {
       </section>
       <nav className="wrap pager" aria-label="Outras tradições">
         <Link to="/tradicoes"><Icon name="back" />Todas as tradições</Link>
-        <Link to={`/tradicoes/${next.id}`}>{next.name}<Icon name="arrow" /></Link>
+        <Link to={`/tradicoes/${next.id}`}>{parts(next.name).title}<Icon name="arrow" /></Link>
       </nav>
     </article>
   )

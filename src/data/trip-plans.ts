@@ -64,7 +64,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['11:00', 'Jardins de Montjuïc até o Mirador de l’Alcalde.', '1 h 30'],
       ['13:30', 'Almoço levado de casa num dos jardins, ou menu do dia no Poble-sec.', '1 h'],
       ['15:30', 'Praças de Gràcia.', '1 h'],
-      ['17:00', 'Ônibus e subida final a pé até os Bunkers del Carmel. Confirme o horário de fechamento.', '1 h'],
+      ['17:00', 'Ônibus e subida final a pé até os Bunkers del Carmel. De outubro a abril o recinto fecha às 17h30: nesses meses, suba uma hora antes.', '1 h'],
     ], 'Há várias subidas. Com chuva ou calor forte, fique só com Gràcia e deixe os mirantes para outro dia.'),
   ],
   'dias-de-chuva': [
@@ -95,7 +95,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['10:30', 'Volta ao lago, santuário e zona de neve para principiantes.', '2 h 30'],
       ['13:00', 'Almoço em Núria.', '1 h'],
       ['14:30', 'Mais um passeio curto ou outra descida de trenó.', '1 h 30'],
-      ['16:30', 'Descida e trem para Barcelona.', ''],
+      ['16:30', 'Descida e trem de volta para casa.', ''],
     ], 'Com vento forte ou aviso de avalanches, não saia dos percursos abertos.'),
   ],
   'romanos-e-montanhas-russas': [
@@ -104,7 +104,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
   ],
   'vilas-de-pedra': [
     d('normal', [
-      ['8:30', 'Saída de Barcelona, de carro.', ''],
+      ['8:30', 'Saída de casa, de carro.', ''],
       ['10:15', 'Besalú: ponte fortificada, judiaria e praças.', '2 h'],
       ['12:30', 'Almoço em Besalú.', '1 h 15'],
       ['14:45', 'Chegada a Girona. Deixe o carro fora do centro histórico.', ''],
@@ -116,7 +116,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['10:15', 'Peratallada: fosso, muralha e ruas com a marca das carroças.', '1 h 30'],
       ['12:15', 'Pals: Torre de les Hores e mirante sobre os arrozais.', '1 h 15'],
       ['13:45', 'Almoço em Pals ou arredores, de preferência arroz.', '1 h 30'],
-      ['16:00', 'Volta para Barcelona, cerca de duas horas sem trânsito.', ''],
+      ['16:00', 'Volta para casa, cerca de duas horas sem trânsito.', ''],
     ], 'No domingo à tarde, a entrada em Barcelona costuma ser lenta. Sair antes das 16:00 ajuda.'),
   ],
   carnaval: [
@@ -131,7 +131,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['11:00', 'Centro antigo, igreja e orla.', '2 h'],
       ['13:00', 'Almoço, com mesa reservada muito antes.', '1 h 30'],
       ['15:00', 'Escolha um lugar para o desfile. Os horários e o percurso saem no programa oficial.', ''],
-      ['Noite', 'Volta de trem. Conte com filas na estação.', ''],
+      ['Noite', 'Volta para casa de trem. Conte com filas na estação.', ''],
     ], 'Se chover, veja no site oficial se o desfile muda de horário ou de dia.'),
   ],
   'barcelona-a-mesa': [
@@ -152,16 +152,16 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
   'calcots-e-cava': [
     'penedes',
     d('exigente', [
-      ['10:30', 'Saída de Barcelona, de carro.', ''],
+      ['10:30', 'Saída de casa, de carro.', ''],
       ['12:00', 'Valls: centro antigo e a praça onde os castellers têm história.', '1 h'],
       ['13:30', 'Calçotada, com reserva. Primeiro os calçots com molho, depois carne, feijão e sobremesa.', '3 h'],
       ['17:00', 'Café e uma volta a pé antes de dirigir.', '45 min'],
-      ['18:00', 'Volta para Barcelona.', ''],
+      ['18:00', 'Volta para casa.', ''],
     ], 'Quem dirige bebe água. Se ninguém quiser abrir mão, dormir em Valls ou Montblanc resolve o problema.'),
   ],
   'delta-do-ebro': [
     d('exigente', [
-      ['8:30', 'Saída de Barcelona. São mais de duas horas de estrada.', ''],
+      ['8:30', 'Saída de casa. São mais de duas horas de estrada.', ''],
       ['11:00', 'Deltebre: percurso plano entre arrozais, de carro ou de bicicleta.', '2 h'],
       ['13:30', 'Almoço de arroz do Delta.', '1 h 30'],
       ['15:30', 'Lagoas e observação de aves. Leve binóculos.', '2 h'],
@@ -171,12 +171,12 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['10:00', 'Sant Carles de la Ràpita: porto, orla e mercado de peixe por fora.', '1 h 30'],
       ['12:00', 'Baía dels Alfacs: vista sobre os viveiros de mexilhão e ostra.', '1 h'],
       ['13:30', 'Almoço de marisco.', '1 h 30'],
-      ['15:30', 'Volta para Barcelona, com uma pausa no meio do caminho.', ''],
+      ['15:30', 'Volta para casa, com uma pausa no meio do caminho.', ''],
     ], 'Se quiser dividir a viagem, pare em Tarragona para um passeio e um café.'),
   ],
   'emporda-a-mesa': [
     d('normal', [
-      ['9:30', 'Saída de Barcelona.', ''],
+      ['9:30', 'Saída de casa.', ''],
       ['11:30', 'Palamós: porto e bairro antigo.', '1 h 30'],
       ['13:30', 'Almoço com gamba de Palamós ou suquet.', '1 h 30'],
       ['16:00', 'Praia de La Fosca ou Camí de Ronda, um trecho curto.', '1 h 30'],
@@ -194,12 +194,12 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['10:45', 'Barri Vell, Catedral e casas do Onyar.', '2 h'],
       ['13:00', 'Almoço em Girona.', '1 h 15'],
       ['14:45', 'Xuixo e café, antes da estrada.', '30 min'],
-      ['15:30', 'Volta para Barcelona.', ''],
+      ['15:30', 'Volta para casa.', ''],
     ]),
   ],
   'costa-brava': [
     d('normal', [
-      ['9:00', 'Saída de Barcelona.', ''],
+      ['9:00', 'Saída de casa.', ''],
       ['10:30', 'Tossa de Mar: Vila Vella, muralhas e farol.', '2 h'],
       ['13:00', 'Almoço em Tossa.', '1 h 15'],
       ['14:30', 'Mergulho na Platja Gran ou em Es Codolar.', '1 h 30'],
@@ -216,12 +216,12 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['9:30', 'Peratallada.', '1 h 15'],
       ['11:15', 'Pals.', '1 h 15'],
       ['13:00', 'Almoço numa das duas vilas.', '1 h 30'],
-      ['15:00', 'Volta para Barcelona, cerca de duas horas.', ''],
+      ['15:00', 'Volta para casa, cerca de duas horas.', ''],
     ]),
   ],
   'na-terra-de-dali': [
     d('exigente', [
-      ['8:30', 'Saída de Barcelona.', ''],
+      ['8:30', 'Saída de casa.', ''],
       ['10:30', 'Teatro-Museu Dalí, com ingresso comprado.', '2 h'],
       ['13:00', 'Almoço em Figueres e volta pela Rambla.', '1 h 45'],
       ['15:00', 'Estrada para Cadaqués. Os últimos quilômetros são de curvas.', '1 h'],
@@ -238,12 +238,12 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['9:30', 'Saída de Cadaqués.', '1 h 30'],
       ['11:15', 'Girona: Catedral, Call Jueu e um trecho de muralha.', '2 h 15'],
       ['13:45', 'Almoço em Girona.', '1 h 15'],
-      ['15:30', 'Volta para Barcelona.', ''],
+      ['15:30', 'Volta para casa.', ''],
     ], 'Se você já conhece Girona, saia mais tarde e volte direto.'),
   ],
   'outono-nos-vulcoes': [
     d('normal', [
-      ['9:30', 'Saída de Barcelona.', ''],
+      ['9:30', 'Saída de casa.', ''],
       ['11:15', 'Besalú: ponte, bairro judeu e igreja de Sant Pere.', '2 h'],
       ['13:30', 'Almoço em Besalú.', '1 h 30'],
       ['15:30', 'Estrada para Olot ou Santa Pau.', '40 min'],
@@ -261,12 +261,12 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['10:45', 'Rupit: ponte suspensa e ruas de pedra.', '1 h'],
       ['12:00', 'Caminhada até o Salt de Sallent. Mantenha-se longe da borda.', '2 h'],
       ['14:15', 'Almoço em Rupit.', '1 h 15'],
-      ['16:00', 'Volta por Vic, cerca de duas horas.', ''],
+      ['16:00', 'Volta para casa por Vic, cerca de duas horas.', ''],
     ], 'Com piso molhado ou neblina, pule a cascata e pare em Vic.'),
   ],
   'romanos-e-mosteiros': [
     d('normal', [
-      ['8:30', 'Saída de Barcelona.', ''],
+      ['8:30', 'Saída de casa.', ''],
       ['10:00', 'Anfiteatro e circo romano de Tarragona.', '1 h 45'],
       ['12:00', 'Catedral e Part Alta.', '1 h 15'],
       ['13:30', 'Almoço na Part Alta.', '1 h 30'],
@@ -284,7 +284,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['10:15', 'Mosteiro de Santes Creus: igreja, claustro e túmulos reais.', '1 h 45'],
       ['12:15', 'Volta pelo vilarejo do mosteiro.', '30 min'],
       ['13:15', 'Almoço por perto ou em Valls. No inverno, há calçots.', '1 h 30'],
-      ['15:00', 'Volta para Barcelona.', ''],
+      ['15:00', 'Volta para casa.', ''],
     ], 'Com só dois dias, junte Santes Creus na volta do segundo e deixe Montblanc para o fim da primeira tarde.'),
   ],
   'com-criancas': [
@@ -363,7 +363,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
   ],
   'costa-brava-inteira': [
     d('normal', [
-      ['9:00', 'Saída de Barcelona.', ''],
+      ['9:00', 'Saída de casa.', ''],
       ['10:30', 'Tossa de Mar: Vila Vella e farol.', '2 h'],
       ['13:00', 'Almoço e um mergulho.', '2 h 30'],
       ['16:00', 'Estrada até a primeira base, na região de Begur.', '1 h 15'],
@@ -390,12 +390,12 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['9:00', 'Saída de Cadaqués.', '1 h'],
       ['10:15', 'Teatro-Museu Dalí, com ingresso para este horário.', '2 h'],
       ['12:45', 'Almoço em Figueres.', '1 h 15'],
-      ['14:30', 'Volta para Barcelona, cerca de uma hora e quarenta sem trânsito.', ''],
+      ['14:30', 'Volta para casa, cerca de uma hora e quarenta sem trânsito.', ''],
     ], 'O museu costuma fechar na segunda fora do verão. Se cair nesse dia, visite-o a caminho de Cadaqués.'),
   ],
   'vulcoes-e-pirineus': [
     d('leve', [
-      ['9:30', 'Saída de Barcelona.', ''],
+      ['9:30', 'Saída de casa.', ''],
       ['11:15', 'Besalú: ponte e bairro judeu.', '2 h'],
       ['13:30', 'Almoço em Besalú.', '1 h 30'],
       ['15:30', 'Estrada para Olot ou Santa Pau e passeio na vila.', '2 h'],
@@ -424,7 +424,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['10:00', 'Saída de Ribes.', '1 h'],
       ['11:00', 'Vic: Plaça Major, templo romano e centro antigo. Se for dia de mercado, melhor.', '2 h'],
       ['13:15', 'Almoço em Vic, com llonganissa de entrada.', '1 h 30'],
-      ['15:00', 'Volta para Barcelona.', '1 h'],
+      ['15:00', 'Volta para casa.', '1 h'],
     ]),
   ],
   'sant-jordi-e-primavera': [
@@ -459,7 +459,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['10:30', 'Anfiteatro, circo e Part Alta.', '2 h 30'],
       ['13:30', 'Almoço, com mesa reservada.', '1 h 30'],
       ['17:00', 'Seguici Popular: gigantes, bestas e castells, conforme o programa do dia.', '3 h'],
-      ['Noite', 'Volta de trem. Guarde o horário do último antes de sair da estação.', ''],
+      ['Noite', 'Volta para casa de trem. Guarde o horário do último antes de sair da estação.', ''],
     ], 'Se quiser ficar até tarde, durma em Tarragona.'),
     d('normal', [
       ['10:30', 'Gegants e castells na região da Plaça Sant Jaume. Chegue cedo ou veja de uma rua lateral.', '2 h 30'],
@@ -491,7 +491,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
     d('leve', [
       ['11:00', 'Park Güell, sem madrugar depois de Montserrat.', '1 h 30'],
       ['13:30', 'Almoço em Gràcia.', '1 h 30'],
-      ['17:30', 'Bunkers del Carmel no fim da tarde. Confirme o horário de fechamento.', '1 h'],
+      ['17:30', 'Bunkers del Carmel no fim da tarde. De outubro a abril o recinto fecha às 17h30: nesses meses, suba uma hora antes.', '1 h'],
     ]),
     'girona',
     d('normal', [
@@ -507,7 +507,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
   ],
   'volta-a-catalunha': [
     d('normal', [
-      ['8:30', 'Saída de Barcelona.', ''],
+      ['8:30', 'Saída de casa.', ''],
       ['10:00', 'Tarragona: anfiteatro, circo e Part Alta.', '3 h'],
       ['13:30', 'Almoço em Tarragona.', '1 h 30'],
       ['16:00', 'Aqueduto, na saída da cidade, e estrada para Montblanc.', '1 h 45'],
@@ -544,7 +544,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['9:30', 'Saída de Cadaqués.', '1 h 30'],
       ['11:15', 'Girona: Catedral e Barri Vell.', '2 h'],
       ['13:30', 'Almoço em Girona.', '1 h 15'],
-      ['15:15', 'Volta para Barcelona.', ''],
+      ['15:15', 'Volta para casa.', ''],
     ]),
   ],
   'noite-de-sant-joan': [
@@ -575,7 +575,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
     ], 'Não leve crianças pequenas para o meio da praça à noite. Há uma Patum infantil, em outro dia.'),
     d('leve', [
       ['11:00', 'Manhã lenta em Berga e vista para a serra.', '1 h 30'],
-      ['13:30', 'Almoço e volta para Barcelona.', '1 h 45'],
+      ['13:30', 'Almoço e volta para casa.', '1 h 45'],
     ]),
   ],
 }

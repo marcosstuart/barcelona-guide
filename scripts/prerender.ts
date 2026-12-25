@@ -99,7 +99,7 @@ function render(p: Page) {
     meta('name', 'description', p.description),
     p.hidden && meta('name', 'robots', 'noindex, nofollow'),
     // Política de conteúdo: só o próprio site, mais os mosaicos do OpenStreetMap nos mapas.
-    `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />`,
+    `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />`,
     meta('name', 'referrer', 'strict-origin-when-cross-origin'),
     site && `<link rel="canonical" href="${escape(url(p.route))}" />`,
     meta('property', 'og:type', 'website'),

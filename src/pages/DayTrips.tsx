@@ -42,12 +42,15 @@ export function TransportInfo({ id }: { id: string }) {
 }
 
 const pace = { leve: 'Dia leve', normal: 'Ritmo normal', exigente: 'Dia exigente' }
-export function Plan({ plan }: { plan: DayPlan }) {
+/** Todo dia abre com o ponto de partida e fecha com o lugar onde termina, sempre com as mesmas palavras. */
+export function Plan({ plan, from = 'De casa.', to = 'De volta a casa.' }: { plan: DayPlan; from?: string; to?: string }) {
   return (
     <>
       <p className="plan-pace">{pace[plan.pace]}</p>
       <ol className="plan">
+        <li className="plan-edge"><span className="plan-at">Partida</span><p>{from}</p></li>
         {plan.steps.map(s => <li key={s.at + s.what}><span className="plan-at">{s.at}</span><p>{s.what}{s.stay && <span className="plan-stay">{s.stay}</span>}</p></li>)}
+        <li className="plan-edge"><span className="plan-at">Fim do dia</span><p>{to}</p></li>
       </ol>
       {plan.alt && <p className="trip-meta"><strong>Se for preciso mudar:</strong> {plan.alt}</p>}
     </>

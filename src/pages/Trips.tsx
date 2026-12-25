@@ -137,7 +137,7 @@ export function TripPage() {
               <li key={d.title}>
                 <h2><Block8>{i + 1}</Block8>{d.title}</h2>
                 <p>{d.text}</p>
-                <Plan plan={plan} />
+                <Plan plan={plan} from={i > 0 && t.days[i - 1].sleep ? `De ${zones[t.days[i - 1].sleep!].name.split(',')[0]}, onde você dormiu.` : 'De casa.'} to={d.sleep ? `Você dorme em ${zones[d.sleep].name.split(',')[0]}.` : 'De volta a casa.'} />
                 {trip && <p className="trip-meta"><strong>Se chover:</strong> {trip.rain} <Link to={`/passeios/${trip.id}`}>Transporte, preços e mapa deste passeio</Link></p>}
                 {(d.stops.length > 0 || d.spots) && (
                   <ul className="trip-stops">
@@ -147,7 +147,6 @@ export function TripPage() {
                 )}
                 <p className="trip-meta"><strong>Como circular:</strong> {d.move}{road && ` Neste dia são ${roadText(`${t.id}-${i + 1}`)}.`}</p>
                 {road && road.min >= 150 && <p className="pending"><strong>Muita estrada.</strong> Saia cedo, reveze o volante e corte uma parada se o dia atrasar.</p>}
-                <p className="trip-meta"><strong>Dormir:</strong> {d.sleep ? zones[d.sleep].name : last && nights.length ? 'de volta a casa' : 'em casa'}</p>
               </li>
             )
           })}
