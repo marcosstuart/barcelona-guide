@@ -130,6 +130,7 @@ export function BeyondCategory() {
       <p className="actions">
         <Link className="btn" to={`/catalunha/mapa?categoria=${c.id}`}><Icon name="map" />Ver no mapa</Link>
         {c.id === 'festas' && <Link className="btn btn-quiet" to="/catalunha/calendario"><Icon name="days" />Calendário anual</Link>}
+        {c.id === 'festas' && <Link className="btn btn-quiet" to="/tradicoes">Entender as tradições</Link>}
       </p>
       <div className="cat"><div className="cards">{sorted.map(b => <PlaceCard key={b.id} place={b} kicker={isFestival(b) ? b.glance.season : b.glance.stay} />)}</div></div>
       <nav className="others" aria-label="Outras categorias">
@@ -169,7 +170,7 @@ export function Calendar() {
           </li>
         ))}
       </ol>
-      <p className="advice"><strong>Em qualquer época do ano:</strong> <Link to="/catalunha/tradicoes">castells, gegants, capgrossos e correfocs</Link> aparecem em muitas destas festas.</p>
+      <p className="advice"><strong>Em qualquer época do ano:</strong> <Link to="/catalunha/tradicoes">castells, gegants, capgrossos e correfocs</Link> aparecem em muitas destas festas. Cada uma tem ficha própria em <Link to="/tradicoes">Tradições e cultura popular</Link>.</p>
     </div>
   )
 }

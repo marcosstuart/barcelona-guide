@@ -250,7 +250,8 @@
     "pending": [
       "Estado detalhado e calendário das obras.",
       "Acesso ao interior do estádio na experiência de 69 €: confirmar.",
-      "Horário do museu ao domingo."
+      "Horário do museu ao domingo.",
+      "Horário de domingo: pode ser reduzido; confira na compra."
     ]
   },
   "santa-maria-del-mar": {
@@ -349,8 +350,8 @@
   "la-rambla-boqueria": {
     "price": null,
     "hours": {
-      "text": "Boqueria: segunda a sábado, 8h–20h30; fecha aos domingos. Obras na Rambla com conclusão global prevista para fevereiro de 2027.",
-      "source": "https://www.barcelona.cat/larambla/en/works"
+      "text": "Boqueria: segunda a sábado, 8h–20h30. Em regra fecha aos domingos, com aberturas excepcionais perto do Natal (27/12/2026 e 3/1/2027). Cada banca pode ter horário próprio.",
+      "source": "https://www.meet.barcelona/en/visit-and-love-it/points-interest-city/mercat-de-sant-josep-la-boqueria-92086009447"
     },
     "metro": {
       "text": "Liceu (L3), saída La Rambla / Mercat de la Boqueria.",
@@ -360,15 +361,12 @@
     "visit": "1 h",
     "notes": [
       {
-        "text": "Há obras de renovação na Rambla. O fim está anunciado para o primeiro trimestre de 2027.",
-        "source": null
+        "text": "Há obras de renovação na Rambla, da Plaça de Catalunya ao Portal de Santa Madrona. A previsão oficial de conclusão é fevereiro de 2027.",
+        "source": "https://www.barcelona.cat/larambla/en/works"
       }
     ],
     "website": "https://www.boqueria.barcelona",
-    "pending": [
-      "Horário da Boqueria visto em resumos de pesquisa, não numa página oficial aberta",
-      "Trecho exato em obra hoje"
-    ]
+    "pending": []
   },
   "parc-de-la-ciutadella": {
     "price": null,
@@ -450,8 +448,8 @@
       "source": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira"
     },
     "hours": {
-      "text": "Espaços museológicos: qua., sex., sáb. e dom.; out.–mai. 10h–14h, jun.–set. 16h–19h. Fecha 1/1, 1/5, 24/6 e 25/12.",
-      "source": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira"
+      "text": "Recinto ao ar livre, cercado: 1º mai.–30 set., 9h–19h30; 1º out.–30 abr., 9h–17h30. Fora desse horário fica fechado, então não dá para ver o pôr do sol no verão. Os espaços do museu têm horário próprio, mais curto.",
+      "source": "https://www.barcelona.cat/museusbarcelona/es/museo/turo-de-la-rovira-museu-dhistoria-de-barcelona-99400267435"
     },
     "metro": {
       "text": "Ônibus 22.",
@@ -469,9 +467,7 @@
       }
     ],
     "website": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira",
-    "pending": [
-      "Horário do recinto exterior em fonte oficial"
-    ]
+    "pending": []
   },
   "mirador-de-lalcalde": {
     "price": null,

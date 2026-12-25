@@ -4,10 +4,11 @@ import { beyond } from './data/beyond'
 import photosJson from './data/photos.json'
 import photosBeyond from './data/photos-beyond.json'
 import photosFood from './data/photos-food.json'
+import photosTrad from './data/photos-traditions.json'
 import photosDay from './data/photos-daytrips.json'
 import type { Photo, Place } from './data/types'
 
-export const photos = [...photosJson, ...photosBeyond, ...photosFood, ...photosDay] as Photo[]
+export const photos = [...photosJson, ...photosBeyond, ...photosFood, ...photosDay, ...photosTrad] as Photo[]
 export const asset = (p: string) => import.meta.env.BASE_URL + p
 export const photoById = (id: string) => photos.find(p => p.id === id)
 export const heroOf = (place: string) => photos.find(p => p.place === place && p.role === 'hero')

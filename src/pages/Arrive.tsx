@@ -42,11 +42,11 @@ export default function Arrive() {
           </ol>
           <p className="actions"><a className="btn" href={`https://www.google.com/maps/dir/?api=1&origin=${busStop.lat},${busStop.lng}&destination=${dest}&travelmode=walking`} target="_blank" rel="noreferrer">Do ponto até em casa, a pé<Icon name="out" /></a></p>
           <dl className="glance">
-            <div><dt>Preço</dt><dd>Cerca de 7,75 € por pessoa, só ida</dd></div>
+            <div><dt>Preço</dt><dd>7,75 € por pessoa, só ida; 13,30 € ida e volta</dd></div>
             <div><dt>A pé, no fim</dt><dd>Cerca de 300 m, 5 minutos</dd></div>
             <div><dt>Crianças</dt><dd>Grátis até os 4 anos</dd></div>
           </dl>
-          <p className="pending"><strong>Por confirmar:</strong> o preço vem de <a href="https://www.barcelona.com/transportation/barcelona-airport-bcn/taxi" target="_blank" rel="noreferrer">um guia da cidade</a>. Veja o valor atual no <a href="https://aerobusbarcelona.es/en/rates/" target="_blank" rel="noreferrer">site do Aerobús</a>.</p>
+          <p className="fine">Preço das normas de uso do operador, versão de março de 2026. <Src href="https://aerobusbarcelona.es/wp-content/uploads/2026/04/Normas-de-Uso-Aerobus-0326.pdf" /></p>
           <p><strong>Na volta para o aeroporto</strong>, o Aerobús não pega passageiros em Plaça Universitat. Pegue o ônibus em Plaça Catalunya ou no Carrer Sepúlveda. <Src href="https://aerobusbarcelona.es/en/faqs/" /></p>
         </div>
         <div className="where-map">

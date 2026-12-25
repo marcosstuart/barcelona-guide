@@ -8,6 +8,8 @@ import sharp from 'sharp'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const force = process.argv.includes('--force')
+// --tradicoes: lê scripts/tradition-picks.json e escreve src/data/photos-traditions.json
+const trad = process.argv.includes('--tradicoes')
 const UA = { 'User-Agent': 'city-guide-photo-fetcher/1.0' }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -52,14 +54,14 @@ async function write(input, path, width, quality) {
     .jpeg({ quality, mozjpeg: true }).toFile(path)
 }
 
-const picks = JSON.parse(await fs.readFile(`${root}scripts/photo-picks.json`, 'utf8'))
-const jsonPath = `${root}src/data/photos.json`
+const picks = JSON.parse(await fs.readFile(`${root}scripts/${trad ? 'tradition-picks' : 'photo-picks'}.json`, 'utf8'))
+const jsonPath = `${root}src/data/${trad ? 'photos-traditions' : 'photos'}.json`
 const previous = new Map(
   (existsSync(jsonPath) ? JSON.parse(await fs.readFile(jsonPath, 'utf8')) : []).map((p) => [p.id, p]),
 )
-await fs.mkdir(`${root}public/images/attractions`, { recursive: true })
+await fs.mkdir(`${root}public/images/${trad ? 'traditions' : 'attractions'}`, { recursive: true })
 
-const fileOf = (p) => (p.id === 'home' ? 'images/home' : `images/attractions/${p.id}`)
+const fileOf = (p) => (p.id === 'home' ? 'images/home' : trad ? `images/traditions/${p.id.replace('tradicao-', '')}` : `images/attractions/${p.id}`)
 const done = (p) => !force && previous.get(p.id)?.title === p.title.replace(/^File:/, '') &&
   existsSync(`${root}public/${fileOf(p)}.jpg`) && existsSync(`${root}public/${fileOf(p)}-800.jpg`)
 const todo = picks.filter((p) => !done(p))
@@ -106,6 +108,6 @@ for (const pick of picks) {
 // Ordem final: home, depois os locais pela ordem do guia, com o hero primeiro.
 const { attractions } = await import(`${root}src/data/attractions.ts`)
 const order = ['home', ...attractions.map((a) => a.id)]
-photos.sort((a, b) => order.indexOf(a.place) - order.indexOf(b.place) || (b.role === 'hero') - (a.role === 'hero'))
+if (!trad) photos.sort((a, b) => order.indexOf(a.place) - order.indexOf(b.place) || (b.role === 'hero') - (a.role === 'hero'))
 await fs.writeFile(jsonPath, JSON.stringify(photos, null, 2) + '\n')
-console.log(`${photos.length} fotografias em src/data/photos.json`)
+console.log(`${photos.length} fotografias em ${jsonPath.replace(root, '')}`)

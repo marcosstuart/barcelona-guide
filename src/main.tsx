@@ -1,4 +1,4 @@
-import { StrictMode, Suspense, lazy, useEffect } from 'react'
+import React, { StrictMode, Suspense, lazy, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import '@fontsource-variable/bodoni-moda/opsz.css'
@@ -7,16 +7,26 @@ import '@fontsource-variable/source-serif-4'
 import './styles.css'
 import { Icon, type IconName } from './components/ui'
 import Home from './pages/Home'
-import Explore from './pages/Explore'
-import PlacePage from './pages/PlacePage'
-import Days from './pages/Days'
-import Beyond, { BeyondCategory, Calendar, RegionRoute, RegionRoutes } from './pages/Beyond'
-import Food, { Dishes, FoodRegions, Pantry } from './pages/Food'
-import Arrive from './pages/Arrive'
-import DayTrips, { DayTripPage } from './pages/DayTrips'
-import Trips, { TripPage } from './pages/Trips'
-import { Credits, NotFound, Tips } from './pages/Extras'
+import { NotFound } from './pages/Extras'
 
+// Cada seção carrega só quando é aberta: a página inicial não traz os textos do guia inteiro.
+const page = <M, K extends keyof M>(load: () => Promise<M>, name: K) => lazy(async () => ({ default: (await load())[name] as React.ComponentType<any> }))
+const Explore = lazy(() => import('./pages/Explore'))
+const PlacePage = lazy(() => import('./pages/PlacePage'))
+const Days = lazy(() => import('./pages/Days'))
+const Arrive = lazy(() => import('./pages/Arrive'))
+const beyondPage = () => import('./pages/Beyond')
+const Beyond = lazy(beyondPage), BeyondCategory = page(beyondPage, 'BeyondCategory'), Calendar = page(beyondPage, 'Calendar'), RegionRoute = page(beyondPage, 'RegionRoute'), RegionRoutes = page(beyondPage, 'RegionRoutes')
+const foodPage = () => import('./pages/Food')
+const Food = lazy(foodPage), Dishes = page(foodPage, 'Dishes'), FoodRegions = page(foodPage, 'FoodRegions'), Pantry = page(foodPage, 'Pantry')
+const dayTripsPage = () => import('./pages/DayTrips')
+const DayTrips = lazy(dayTripsPage), DayTripPage = page(dayTripsPage, 'DayTripPage')
+const tripsPage = () => import('./pages/Trips')
+const Trips = lazy(tripsPage), TripPage = page(tripsPage, 'TripPage')
+const traditionsPage = () => import('./pages/Traditions')
+const Traditions = lazy(traditionsPage), TraditionPage = page(traditionsPage, 'TraditionPage')
+const extrasPage = () => import('./pages/Extras')
+const Credits = page(extrasPage, 'Credits'), Tips = page(extrasPage, 'Tips')
 const MapPage = lazy(() => import('./pages/MapPage'))
 
 const nav: { to: string; label: string; icon: IconName }[] = [
@@ -26,23 +36,41 @@ const nav: { to: string; label: string; icon: IconName }[] = [
   { to: '/roteiros', label: 'Roteiros', icon: 'days' },
   { to: '/catalunha', label: 'Catalunha', icon: 'peaks' },
   { to: '/comida', label: 'Comida', icon: 'cup' },
+  { to: '/tradicoes', label: 'Tradições', icon: 'flame' },
 ]
+
+/** Marca: um quarteirão do Eixample com as quatro barras da bandeira catalã. */
+const Mark = () => (
+  <svg className="mark" viewBox="0 0 32 32" aria-hidden="true">
+    <clipPath id="mark-clip"><path d="M9 0h14l9 9v14l-9 9H9l-9-9V9z" /></clipPath>
+    <g clipPath="url(#mark-clip)"><path fill="#f6c443" d="M0 0h32v32H0z" /><path stroke="#c8321e" strokeWidth="3.556" d="M0 5.333h32M0 12.444h32M0 19.556h32M0 26.667h32" /></g>
+  </svg>
+)
 
 function Shell() {
   const { pathname, hash } = useLocation()
   const isDays = pathname.startsWith('/tres-dias')
   // Ao alternar entre dias não se salta para o topo.
   useEffect(() => {
-    const target = hash && document.getElementById(hash.slice(1))
-    if (target) target.scrollIntoView()
-    else window.scrollTo(0, 0)
+    const now = hash && document.getElementById(hash.slice(1))
+    if (now) return now.scrollIntoView()
+    window.scrollTo(0, 0)
+    if (!hash) return
+    // A seção pode ainda estar carregando: tenta de novo por até 3 s.
+    let tries = 0
+    const timer = setInterval(() => {
+      const target = document.getElementById(hash.slice(1))
+      if (target) target.scrollIntoView()
+      if (target || ++tries > 30) clearInterval(timer)
+    }, 100)
+    return () => clearInterval(timer)
   }, [isDays ? 'days' : pathname, hash])
   const isMap = /^(\/catalunha)?\/mapa\/?$/.test(pathname)
   return (
     <div className={isMap ? 'shell shell-map' : 'shell'}>
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
       <header className="top">
-        <Link to="/" className="brand">Barcelona</Link>
+        <Link to="/" className="brand"><Mark />Barcelona</Link>
         <nav aria-label="Principal">
           {nav.map(n => (
             <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => (isActive || (isDays && n.to === '/roteiros') ? 'active' : undefined)}><Icon name={n.icon} /><span>{n.label}</span></NavLink>
@@ -50,7 +78,7 @@ function Shell() {
         </nav>
       </header>
       <main id="conteudo" tabIndex={-1}>
-        <Suspense fallback={<p className="loading">Abrindo o mapa…</p>}>
+        <Suspense fallback={<p className="loading">Carregando…</p>}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/lugares" element={<Explore />} />
@@ -66,6 +94,8 @@ function Shell() {
             <Route path="/comida/pratos" element={<Dishes />} />
             <Route path="/comida/regioes" element={<FoodRegions />} />
             <Route path="/comida/despensa" element={<Pantry />} />
+            <Route path="/tradicoes" element={<Traditions />} />
+            <Route path="/tradicoes/:id" element={<TraditionPage />} />
             <Route path="/lugar/:id" element={<PlacePage />} />
             <Route path="/dicas" element={<Tips />} />
             <Route path="/creditos" element={<Credits />} />
@@ -81,7 +111,7 @@ function Shell() {
       </main>
       {!isMap && (
         <footer className="foot">
-          <p className="foot-name">Barcelona</p>
+          <p className="foot-name"><Mark />Barcelona</p>
           <p>Um guia para os amigos que ficam aqui em casa.</p>
           <p className="foot-links"><Link to="/chegar">Do aeroporto a casa</Link><Link to="/dicas">Dicas práticas</Link><Link to="/creditos">Créditos</Link></p>
           <p className="fine">Preços indicativos. Confirme sempre valores e horários nos sites oficiais.</p>

@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { Suspense, lazy } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { Block8, Credit, Icon, Picture } from '../components/ui'
 import { attractions } from '../data/attractions'
 import { itineraries } from '../data/itineraries'
@@ -7,24 +8,12 @@ import { findPlace, heroOf, photoById, placeUrl, useTitle } from '../lib'
 
 const iconic = ['sagrada-familia', 'casa-batllo', 'palau-de-la-musica', 'park-guell', 'barri-gotic']
 
-/** Os 22 pontos projetados a partir das coordenadas reais. */
-function CityPlot() {
-  const w = 600, h = 460, pad = 34
-  const lats = attractions.map(a => a.lat), lngs = attractions.map(a => a.lng)
-  const [s, n, west, e] = [Math.min(...lats), Math.max(...lats), Math.min(...lngs), Math.max(...lngs)]
-  const x = (lng: number) => pad + ((lng - west) / (e - west)) * (w - 2 * pad)
-  const y = (lat: number) => pad + ((n - lat) / (n - s)) * (h - 2 * pad)
-  return (
-    <svg className="plot" viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
-      {attractions.map(a => (
-        <path key={a.id} d="M-4.500-9h9l4.500 4.500v9l-4.500 4.500h-9l-4.500-4.500v-9z" transform={`translate(${x(a.lng)} ${y(a.lat)})`} />
-      ))}
-    </svg>
-  )
-}
+const MapView = lazy(() => import('../components/MapView'))
+const pins = attractions.map(a => ({ key: a.id, name: a.name, label: String(a.n), lat: a.lat, lng: a.lng }))
 
 export default function Home() {
   useTitle()
+  const navigate = useNavigate()
   const cover = photoById('home')
   return (
     <>
@@ -97,7 +86,7 @@ export default function Home() {
             <p>Das ruelas do Gòtic ao alto do Tibidabo: veja o que fica perto do quê e abra cada lugar a partir do seu ponto.</p>
             <Link className="btn btn-light" to="/mapa"><Icon name="map" />Explorar o mapa</Link>
           </div>
-          <CityPlot />
+          <div className="home-map"><Suspense fallback={null}><MapView label="Mapa de Barcelona com os 22 lugares do guia" pins={pins} cluster preview fitZoom={13} focusZoom={15} onSelect={id => navigate(`/mapa?lugar=${id}`)} /></Suspense></div>
         </div>
       </section>
 
@@ -125,6 +114,15 @@ export default function Home() {
           <h2 id="h-comida">À mesa</h2>
           <p>O que provar, onde e quando: da bomba da Barceloneta aos calçots de Valls, com as especialidades de cada região.</p>
           <Link className="btn" to="/comida">Ver a gastronomia catalã</Link>
+        </div>
+      </section>
+
+      <section className="wrap away" aria-labelledby="h-trad">
+        <Picture photo={photoById('tradicao-castells')} sizes="(min-width: 900px) 60vw, 100vw" />
+        <div>
+          <h2 id="h-trad">Na praça</h2>
+          <p>Torres humanas, gigantes que dançam, diabos com fogo e um tronco que dá presentes: o que a Catalunha celebra, de onde vem e onde ver.</p>
+          <Link className="btn" to="/tradicoes">Ver tradições e cultura popular</Link>
         </div>
       </section>
 

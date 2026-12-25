@@ -543,3 +543,34 @@ section[aria-labelledby='h-first'] { margin-top: var(--gap); }
 @media (max-width: 899px) { .arrive { grid-template-columns: minmax(0, 1fr); } }
 .page > .wrap > h1 + .lead, .arrive h2 + p, .arrive h2 + .lead, #h-car + .lead, .arrive-two h3 + p { margin-top: 14px; }
 .trip-photo { margin: 28px 0 0; } .trip-photo img { width: 100%; height: auto; border-radius: var(--r); }
+.brand, .foot-name { display: inline-flex; align-items: center; gap: 10px; }
+.mark { width: 26px; height: 26px; flex: none; }
+.home-map { height: 440px; border-radius: var(--r); overflow: hidden; }
+.home-map .leaflet-marker-icon { cursor: pointer; }
+@media (max-width: 899px) { .home-map { height: 340px; } }
+.trad-group { margin-top: var(--gap); }
+.trad-group > .lead { margin-top: 10px; }
+.trad-fests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; margin-top: 28px; }
+.trad-fests li { border-top: 1px solid var(--line); }
+.trad-fests a { display: block; padding-block: 14px; text-decoration: none; font-weight: 550; }
+.trad-reach { margin: 14px 0 0; font-weight: 600; color: var(--clay-dark); }
+.trad-body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 88px); margin-top: 24px; }
+.trad-main > section + section, .trad-main > figure + section { margin-top: 48px; }
+.trad-main h2 { font-size: 1.9rem; margin-bottom: 14px; }
+.trad-main p { font: 400 1.125rem/1.65 var(--read); max-width: 40em; }
+.trad-list li { padding-block: 14px; border-top: 1px solid var(--line); max-width: 44em; }
+.trad-list strong, .trad-facts strong { font-weight: 650; }
+.trad-photo { margin: 48px 0 0; }
+.trad-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r); }
+.trad-photo figcaption { margin-top: 8px; color: var(--soft); font-size: .9375rem; }
+.trad-facts { align-self: start; position: sticky; top: calc(var(--top) + 20px); max-height: calc(100vh - var(--top) - 40px); overflow-y: auto; }
+.trad-sources { margin-top: var(--gap); }
+.trad-sources ul { margin-top: 16px; }
+.trad-sources li { padding-block: 6px; font-size: .9375rem; overflow-wrap: anywhere; }
+@media (max-width: 899px) {
+  .trad-body { grid-template-columns: minmax(0, 1fr); }
+  .trad-facts { position: static; max-height: none; }
+  .trad-fests { grid-template-columns: minmax(0, 1fr); }
+  .top nav a { font-size: .6875rem; }
+  .top nav a span { white-space: nowrap; }
+}

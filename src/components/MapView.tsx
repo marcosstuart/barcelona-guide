@@ -22,6 +22,8 @@ type Props = {
   /** Zoom máximo do enquadramento inicial */
   fitZoom?: number
   labelZoom?: number
+  /** Vista fixa, sem arrastar nem zoom: não prende a rolagem da página */
+  preview?: boolean
   label: string
 }
 
@@ -32,7 +34,7 @@ const icon = (p: Pin, on: boolean) =>
     html: `<span class="pin ${p.tone === 'option' ? 'pin-option' : ''} ${on ? 'pin-on' : ''}"${p.colour && !on ? ` style="background:${p.colour}"` : ''}>${p.label}</span>`,
   })
 
-export default function MapView({ pins, lines, selected, onSelect, cluster, bottomInset = 0, recentre = 0, focusZoom = 15, fitZoom = 15, labelZoom = 16, label }: Props) {
+export default function MapView({ pins, lines, selected, onSelect, cluster, bottomInset = 0, recentre = 0, focusZoom = 15, fitZoom = 15, labelZoom = 16, preview, label }: Props) {
   const el = useRef<HTMLDivElement>(null)
   const map = useRef<L.Map | null>(null)
   const markers = useRef(new Map<string, L.Marker>())
@@ -51,10 +53,10 @@ export default function MapView({ pins, lines, selected, onSelect, cluster, bott
   }
 
   useEffect(() => {
-    const m = L.map(el.current!, { zoomControl: false, scrollWheelZoom: true, minZoom: 7, fadeAnimation: !still, zoomAnimation: !still })
+    const m = L.map(el.current!, { zoomControl: false, scrollWheelZoom: !preview, dragging: !preview, touchZoom: !preview, doubleClickZoom: !preview, boxZoom: !preview, keyboard: !preview, minZoom: 7, fadeAnimation: !still, zoomAnimation: !still })
     map.current = m
     m.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>')
-    L.control.zoom({ position: 'topright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(m)
+    if (!preview) L.control.zoom({ position: 'topright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(m)
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',

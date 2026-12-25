@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { attractions } from '../src/data/attractions.ts'
 import { beyond, regionCategories } from '../src/data/beyond.ts'
+import { traditions } from '../src/data/traditions.ts'
 import { beyondRoutes } from '../src/data/beyond-routes.ts'
 import { itineraries } from '../src/data/itineraries.ts'
 import { dayTrips } from '../src/data/day-trips.ts'
@@ -17,7 +18,7 @@ const BRAND = 'Barcelona, The City Guide'
 const shell = readFileSync(join(dist, 'index.html'), 'utf8')
 const META = /<!--meta-->[\s\S]*?<!--\/meta-->/
 if (!META.test(shell)) throw new Error('dist/index.html não tem os marcadores <!--meta--> e <!--/meta-->.')
-const photos: Photo[] = ['photos.json', 'photos-beyond.json', 'photos-food.json', 'photos-daytrips.json'].flatMap((f) => JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8')))
+const photos: Photo[] = ['photos.json', 'photos-beyond.json', 'photos-food.json', 'photos-daytrips.json', 'photos-traditions.json'].flatMap((f) => JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8')))
 
 type Page = { route: string; title: string; description: string; image?: string; alt?: string; hidden?: true }
 
@@ -70,6 +71,11 @@ const pages: Page[] = [
   page('comida/pratos', 'Pratos e tradições', 'Do pa amb tomàquet aos calçots: o que é, onde provar e quando.'),
   page('comida/regioes', 'Especialidades por região', 'O que provar na Costa Brava, em Girona, Tarragona, no Delta do Ebro, em Lleida e nos Pireneus.'),
   page('comida/despensa', 'Produtos, bebidas e doces', 'Produtos locais, cava, vinhos, vermute, ratafia e doces tradicionais.'),
+  page('tradicoes', 'Tradições e cultura popular', 'Castells, gegants, correfocs, sardana, Tió de Nadal: o que a Catalunha celebra, de onde vem e onde ver.'),
+  ...traditions.map((t) => {
+    const hero = photos.find((f) => f.id === `tradicao-${t.id}`)
+    return { ...page(`tradicoes/${t.id}`, t.name, t.resumo), image: hero && `${hero.file}.jpg`, alt: hero?.alt }
+  }),
   page('dicas', 'Dicas práticas', 'Como organizar as visitas, reservas, transportes, segurança e gastronomia em Barcelona.'),
   page('creditos', 'Créditos', 'Créditos das fotografias, dos mapas e dos percursos usados no guia.'),
   ...(beyond.length
@@ -92,6 +98,9 @@ function render(p: Page) {
     `<title>${escape(p.title)}</title>`,
     meta('name', 'description', p.description),
     p.hidden && meta('name', 'robots', 'noindex, nofollow'),
+    // Política de conteúdo: só o próprio site, mais os mosaicos do OpenStreetMap nos mapas.
+    `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />`,
+    meta('name', 'referrer', 'strict-origin-when-cross-origin'),
     site && `<link rel="canonical" href="${escape(url(p.route))}" />`,
     meta('property', 'og:type', 'website'),
     meta('property', 'og:locale', 'pt_BR'),

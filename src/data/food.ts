@@ -301,7 +301,7 @@ export const dishes: (FoodEntry & { group: 'barcelona' | 'epoca' })[] = [
       },
       {
         "label": "Origem",
-        "text": "Tornaram-se uma tradição catalã associada ao dia de Sant Esteve, 26 de dezembro. Tradicionalmente eram preparados com a carne que sobrava da refeição de Natal.",
+        "text": "Tornaram-se uma tradição catalã associada ao dia de Sant Esteve, 26 de dezembro. Tradicionalmente eram preparados com a carne que sobrava da refeição de Natal. O prato, de origem italiana, se popularizou a partir dos restaurantes e da burguesia de Barcelona; se nasceu como prato de aproveitamento é ponto discutido entre historiadores.",
         "list": []
       },
       {
@@ -648,7 +648,7 @@ export const foodRegions: FoodEntry[] = [
           },
           {
             "name": "Gamba de Palamós",
-            "text": "camarão de grande qualidade, conhecido pela sua textura e sabor."
+            "text": "camarão de grande qualidade, conhecido pela sua textura e sabor. Tem uma Marca de Garantia da confraria de pescadores de Palamós (não é DOP nem IGP)."
           },
           {
             "name": "Anxoves de l’Escala",
@@ -696,7 +696,7 @@ export const foodRegions: FoodEntry[] = [
           },
           {
             "name": "Coca de recapte",
-            "text": "massa de pão coberta com legumes assados, como pimentão e berinjela, por vezes acompanhada de sardinha ou arenque."
+            "text": "massa de pão coberta com legumes assados, como pimentão e berinjela, por vezes acompanhada de sardinha ou arenque. A tradição é sobretudo da região de Lleida."
           },
           {
             "name": "Maçãs de Girona",

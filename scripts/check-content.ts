@@ -182,7 +182,7 @@ for (const a of attractions)
 // 4. Fotografias
 let photos: Photo[] = []
 try {
-  photos = ['photos.json', 'photos-beyond.json', 'photos-food.json', 'photos-daytrips.json'].flatMap((f) => JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8')))
+  photos = ['photos.json', 'photos-beyond.json', 'photos-food.json', 'photos-daytrips.json', 'photos-traditions.json'].flatMap((f) => JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8')))
 } catch (e) {
   fail(`Não foi possível ler src/data/photos.json: ${(e as Error).message}`)
 }
@@ -220,7 +220,7 @@ for (const m of calendar) for (const e of m.entries) if (!beyond.some((b) => b.i
 // Nenhuma imagem pode servir duas fichas
 {
   const used = new Map<string, string>()
-  for (const f of ['photos.json', 'photos-beyond.json', 'photos-food.json', 'photos-daytrips.json'])
+  for (const f of ['photos.json', 'photos-beyond.json', 'photos-food.json', 'photos-daytrips.json', 'photos-traditions.json'])
     for (const p of JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8'))) {
       const other = used.get(p.source)
       if (other) fail(`"${p.id}" e "${other}" usam a mesma fotografia.`)
@@ -313,8 +313,26 @@ itineraries.forEach((it, i) => {
     })
 }
 
+// 8. Tradições: fichas completas, com fontes, fotografia e ligações válidas
+{
+  const { traditions, traditionGroups } = await import('../src/data/traditions.ts')
+  const ids = new Set(traditions.map((t) => t.id))
+  if (ids.size !== traditions.length) fail('Tradições: há ids repetidos.')
+  for (const g of traditionGroups) for (const id of g.ids) if (!ids.has(id)) fail(`Tradições: o grupo "${g.id}" aponta para a ficha inexistente "${id}".`)
+  for (const t of traditions) {
+    if (!traditionGroups.some((g) => g.ids.includes(t.id))) fail(`Tradição "${t.id}": não está em nenhum grupo.`)
+    if (!t.name || !t.resumo || t.resumo.length > 170) fail(`Tradição "${t.id}": nome ou resumo em falta, ou resumo longo demais.`)
+    if (t.descricao.length < 1 || t.historia.length < 3 || t.comoFunciona.length < 1 || t.ver.length < 3 || t.onde.length < 1 || t.quando.length < 1 || t.visitante.length < 1)
+      fail(`Tradição "${t.id}": ficha incompleta (a história precisa de pelo menos 3 parágrafos).`)
+    if (t.fontes.length < 3 || t.fontes.some((f) => !f.titulo || !/^https:\/\//.test(f.url))) fail(`Tradição "${t.id}": precisa de pelo menos 3 fontes com endereço https.`)
+    if (!photos.some((f) => f.id === `tradicao-${t.id}`)) fail(`Tradição "${t.id}": falta a fotografia principal.`)
+    for (const id of [...t.festasDoGuia, ...t.lugaresDoGuia]) if (!places.some((p) => p.id === id)) fail(`Tradição "${t.id}": ligação para ficha inexistente "${id}".`)
+    if (/[—]/.test(JSON.stringify({ ...t, name: '' }))) fail(`Tradição "${t.id}": travessão longo no texto.`)
+  }
+}
+
 if (errors.length) {
   console.error(`Verificação falhou com ${errors.length} problema(s):\n- ${errors.join('\n- ')}`)
   process.exit(1)
 }
-console.log(`OK: ${attractions.length} atrações, ${beyond.length} na Catalunha, ${itineraries.length} itinerários, ${trips.length} roteiros, ${dayTrips.length} passeios de um dia, ${dishes.length} pratos, ${photos.length} fotografias.`)
+console.log(`OK: ${attractions.length} atrações, ${beyond.length} na Catalunha, ${itineraries.length} itinerários, ${trips.length} roteiros, ${dayTrips.length} passeios de um dia, ${dishes.length} pratos, ${(await import('../src/data/traditions.ts')).traditions.length} tradições, ${photos.length} fotografias.`)

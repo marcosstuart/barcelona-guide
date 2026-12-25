@@ -1,20 +1,20 @@
 {
   "tossa-de-mar": {
-    "mode": "ônibus Moventis Sarfa, linha 2",
+    "mode": "Ônibus regular direto (Moventis Sarfa, linha 2)",
     "from": "Estació del Nord",
     "duration": {
-      "text": "Cerca de 1h20 (ex.: 08h00–09h20).",
-      "source": "https://www.moventis.es/sites/moventis/files/line/files/2_bcn-tossa-lloret.pdf"
+      "text": "1h20.",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/2_tossa_lloret_barcelona_122026_0.pdf"
     },
     "changes": "Sem baldeação.",
     "frequency": {
-      "text": "Várias partidas diárias entre as 08h00 e as 22h00 (horário de outubro de 2025).",
-      "source": "https://www.moventis.es/sites/moventis/files/line/files/2_bcn-tossa-lloret.pdf"
+      "text": "Saídas de Barcelona às 9h15, 10h45, 12h00, 13h30 (só dias úteis), 17h30 e 20h30. Horário válido de 1/11/2026 a 2/1/2027.",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/2_tossa_lloret_barcelona_122026_0.pdf"
     },
     "lastReturn": {
-      "text": "19h00 de Tossa (chega às 20h20 a Barcelona Nord).",
-      "source": "https://www.moventis.es/sites/moventis/files/line/files/2_bcn-tossa-lloret.pdf",
-      "asOf": "horário 01/10–31/10/2025"
+      "text": "18h55 de Tossa (chega a Barcelona Nord às 20h15), todos os dias. A anterior, às 15h25, só em dias úteis.",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/2_tossa_lloret_barcelona_122026_0.pdf",
+      "asOf": "horário 01/11/2026–02/01/2027"
     },
     "local": "A pé a partir da estação até a praia e à Vila Vella.",
     "visit": {
@@ -22,12 +22,16 @@
       "source": "https://visittossa.com/en/cultural-heritage/art-and-culture/tossas-lighthouse/"
     },
     "class": 1,
-    "why": "Ônibus direto, cerca de 1h20, com várias partidas e volta no fim do dia.",
+    "why": "Ônibus direto, 1h20, mas com poucas partidas no inverno e uma só volta no fim da tarde.",
     "pending": [
-      "horário de inverno 2026-2027 (o que consultamos é de abril/maio e outubro de 2025)",
-      "preço da passagem",
-      "estacionamento"
-    ]
+      "Horário a partir de 3/1/2027: consulte antes de ir",
+      "Preço de ida e volta",
+      "Estacionamento"
+    ],
+    "price": {
+      "text": "14,35 € a ida (consulta para 28/12/2026).",
+      "source": "https://compras.moventis.es/online/"
+    }
   },
   "cadaques": {
     "mode": "ônibus Moventis Sarfa, linha 3 (ou carro)",
@@ -345,20 +349,22 @@
     ]
   },
   "cardona": {
-    "mode": "ônibus ALSA (ou carro)",
+    "mode": "Carro, ou ônibus regular (ALSA, linha Solsona–Manresa–Barcelona)",
     "from": "Estació del Nord",
     "local": "Castelo e Muntanya de Sal são locais separados.",
     "visit": {
       "text": "Castelo 6 € (guiada 8 €), out.–abr. ter.–sáb. 10h–17h30, dom. 10h–15h. Muntanya de Sal: guiada, 12,75 €.",
       "source": "https://patrimoni.gencat.cat/en/monuments/monuments/cardona-castle"
     },
-    "class": 2,
-    "why": "Sem trem; há ônibus, mas os horários oficiais ficaram sem confirmação.",
+    "class": 3,
+    "why": "De ônibus não dá para confiar num bate-volta: a última tabela publicada (vencida em 1/12/2026) tinha uma só ida direta, em dias úteis, e a última volta direta às 14h55. Vá de carro, ou confirme o horário vigente na ALSA.",
     "pending": [
-      "horários, duração e preço do ônibus (fonte oficial)",
-      "estacionamento",
-      "horário da Muntanya de Sal"
-    ]
+      "Horário de ônibus em vigor depois de 1/12/2026 (a fonte oficial ainda mostra a tabela vencida)",
+      "Preço da passagem",
+      "Estacionamento",
+      "Horário da Muntanya de Sal"
+    ],
+    "changes": "Direto só em algumas partidas; nas outras, baldeação em Manresa."
   },
   "delta-de-lebre": {
     "mode": "carro (ou Hife / trem até L'Aldea)",
@@ -589,77 +595,88 @@
     ]
   },
   "montblanc": {
-    "mode": "Trem regional até La Plana-Picamoixons + ônibus de substituição (roubo de cabo)",
-    "from": "Barcelona-Sants ou Estació de França",
+    "mode": "Trem regional (R13/R14) até La Plana-Picamoixons + ônibus de substituição",
+    "from": "Barcelona-Sants, Passeig de Gràcia ou Estació de França",
     "duration": {
-      "text": "Cerca de 2h (trem + ônibus).",
+      "text": "Entre 1h44 e 2h11 a partir de Sants.",
       "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf"
     },
     "changes": "1 baldeação em La Plana-Picamoixons",
     "frequency": {
-      "text": "Poucas conexões por dia.",
+      "text": "De Sants às 7h30, 12h03, 15h00, 17h30 e 19h30, com troca para ônibus em La Plana. Horário especial em vigor desde 28/7/2026.",
       "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf"
     },
     "lastReturn": {
-      "text": "Ônibus 18h46 de Montblanc, trem 19h14 em La Plana, chega a Sants às 20h42. Horário especial desde 28 jul. 2026.",
+      "text": "Ônibus às 18h46 de Montblanc, trem às 19h14 em La Plana, chegada a Sants às 20h42, todos os dias. O ônibus seguinte (21h16) só liga com trem até Tarragona.",
       "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf",
       "asOf": "2026-12-25"
     },
     "class": 2,
-    "why": "Sem trens no trecho; restabelecimento previsto para o início de 2027.",
+    "why": "Sem trens no último trecho por roubo de cabo: o fim da viagem é de ônibus de substituição, com cinco ligações por dia.",
     "pending": [
       "Preço",
-      "Distância a pé",
-      "Data exata de restabelecimento"
+      "Data de restabelecimento da via",
+      "Distância a pé da estação ao centro"
     ]
   },
   "vall-de-nuria": {
-    "mode": "R3 (ônibus até La Garriga + trem) + trem de cremalheira de Ribes",
-    "from": "Barcelona-Fabra i Puig (ônibus R3)",
-    "changes": "Ônibus–trem em La Garriga e trem–trem de cremalheira em Ribes-Enllaç",
+    "mode": "Ônibus de substituição até Vic + trem R3 até Ribes de Freser + trem de cremalheira",
+    "from": "Estació d’autobusos Fabra i Puig",
+    "changes": "Duas: ônibus–trem em Vic (ou Centelles) e trem–cremalheira em Ribes. Não há trem direto de Barcelona.",
     "frequency": {
-      "text": "Poucos trens diretos até Ribes; trem de cremalheira a cada 1–2 h.",
-      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf"
+      "text": "Cremalheira na baixa temporada, de Ribes-Enllaç: 9h35, 11h10, 12h55, 14h30 e 16h25. Na alta (26–31/12, 1–5/1 e fins de semana de janeiro), cerca de uma por hora.",
+      "source": "https://turistren.cat/wp-content/uploads/2026/11/VdN_Cremallera-Flyer-Tarifes-i-Horaris-HIVERN-26-27_sense-marques-de-tall.pdf"
     },
     "lastReturn": {
-      "text": "R3: último trem de Ribes de Freser 18h19 (horário de 16 dez. 2026). Trem de cremalheira: última descida no inverno a confirmar.",
-      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf",
-      "asOf": "2026-12-16"
+      "text": "Para voltar a Barcelona no mesmo dia, desça de Núria até as 17h10 (baixa temporada): chega a Ribes às 17h50 e pega o último trem R3, às 18h19. Há descidas mais tarde, mas já sem trem garantido.",
+      "source": "https://turistren.cat/wp-content/uploads/2026/11/VdN_Cremallera-Flyer-Tarifes-i-Horaris-HIVERN-26-27_sense-marques-de-tall.pdf",
+      "asOf": "inverno 2026-2027"
     },
     "price": {
-      "text": "Trem de cremalheira ida e volta: 35,50 € adulto (sem o R3).",
-      "source": "https://turistren.cat/en/trains/cremallera-de-nuria/"
+      "text": "Cremalheira: 35,50 € ida e volta por adulto; 24,50 € só ida. Sem o trecho da R3.",
+      "source": "https://turistren.cat/wp-content/uploads/2026/11/VdN_Cremallera-Flyer-Tarifes-i-Horaris-HIVERN-26-27_sense-marques-de-tall.pdf"
     },
     "local": "O trem de cremalheira (cerca de 40 min) chega ao santuário; não há estrada.",
     "class": 2,
-    "why": "Possível num dia, mas longo, com ônibus e duas baldeações.",
+    "why": "Possível num dia, mas longo e com hora certa para descer. Com uma noite em Núria ou em Ribes fica bem melhor.",
     "pending": [
-      "Última descida de inverno do trem de cremalheira",
-      "Duração total a partir de Barcelona",
-      "Preço do R3"
-    ]
+      "Preço do trecho da R3",
+      "Horário especial de 25/12"
+    ],
+    "duration": {
+      "text": "Cerca de 2h20 a 2h30 até Ribes, mais 40 min de cremalheira.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf"
+    }
   },
   "la-molina": {
-    "mode": "R3 (ônibus até La Garriga + trem) + ônibus local",
-    "from": "Barcelona-Fabra i Puig (ônibus R3)",
-    "changes": "Pelo menos ônibus–trem e ônibus local até as pistas",
+    "mode": "Ônibus de substituição até Vic + trem R3 + ônibus local até as pistas",
+    "from": "Estació d’autobusos Fabra i Puig",
+    "changes": "Duas: ônibus–trem em Vic (ou Centelles) e trem–ônibus local em La Molina. Não há trem direto de Barcelona.",
     "frequency": {
-      "text": "Poucos trens diretos até La Molina.",
+      "text": "Poucos trens: chegam a La Molina às 9h00, 12h32, 15h32, 18h32 e 20h30 (saem de Vic às 7h24, 10h54, 13h54, 16h54 e 18h54).",
       "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf"
     },
     "lastReturn": {
-      "text": "Último trem de La Molina 17h44 (16 dez. 2026). Há serviço rodoviário às 19h21 no horário especial; dias de circulação a confirmar.",
-      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf",
-      "asOf": "2026-12-16"
+      "text": "Último trem de La Molina às 17h44 (Vic 19h27, ônibus 19h40, Barcelona 20h45). A tabela mostra ainda um ônibus às 19h21 até Vic; confirme no dia se circula.",
+      "source": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3_BUS-I-TREN_A-partir-14_12_2026.pdf",
+      "asOf": "2026-12-15"
     },
     "local": "Ônibus da estação até Pista Llarga, cerca de 10 min.",
     "class": 2,
-    "why": "Viável para esquiar num dia, mas demorado com as obras da R3.",
+    "why": "Possível sem carro, mas são cerca de 3 h por trecho e o primeiro trem útil chega às 9h00. Para esquiar um dia inteiro, vá de carro ou durma lá.",
     "pending": [
       "Preço e datas do Skitren 2026-2027",
-      "Duração total",
-      "Dias do ônibus das 19h21"
-    ]
+      "Preço do trecho de trem",
+      "Se o ônibus das 19h21 circula todos os dias"
+    ],
+    "duration": {
+      "text": "Cerca de 3 h. Exemplo: ônibus direto 9h40, Vic 10h45, trem 10h54, La Molina 12h32.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf"
+    },
+    "price": {
+      "text": "Ônibus da estação até as pistas: 5 € a ida; grátis com Skitren ou forfait de temporada. Último retorno das pistas às 18h30.",
+      "source": "https://pirineu365.cat/es/lamolina/estacion/informacion-practica/"
+    }
   },
   "colonia-guell": {
     "mode": "Trem FGC S3, S4, S8 ou S9",
@@ -710,26 +727,28 @@
     ]
   },
   "vic": {
-    "mode": "R3: ônibus até La Garriga/Centelles + trem, ou ônibus direto de substituição",
-    "from": "Barcelona-Fabra i Puig",
-    "changes": "Normalmente 1 (ônibus–trem)",
+    "mode": "Ônibus direto: substituição da R3 (Fabra i Puig) ou linha regular Sagalés e12",
+    "from": "Estació d’autobusos Fabra i Puig; a e12 sai da Av. Meridiana 294 (metrô Sagrera)",
+    "changes": "Sem baldeação de ônibus. De trem não há ligação direta: é ônibus até La Garriga ou Centelles e trem.",
     "frequency": {
-      "text": "Várias conexões por dia.",
-      "source": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3_BUS-I-TREN_A-partir-14_12_2026.pdf"
+      "text": "Ônibus da R3 a cada 20 min, das 6h às 22h. A e12 tem muitas saídas em dias úteis e bem menos no fim de semana; não circula em 25/12 e 1/1.",
+      "source": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3-Horaris-bus-directe-Vic.pdf"
     },
     "lastReturn": {
-      "text": "Último trem de Vic 19h27 (ônibus 19h55 em Centelles, chega a Fabra i Puig 20h51); há conexões rodoviárias mais tarde. 16 dez. 2026.",
-      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf",
-      "asOf": "2026-12-16"
+      "text": "22h00 de Vic no ônibus da R3 (chega às 23h05). Na e12, 22h00 em dias úteis e 20h45 em sábados, domingos e feriados.",
+      "source": "https://www.sagales.com/uploads/imagenes/586651d7ee236303f049b12732ba2c8fe9645abe.pdf",
+      "asOf": "e12 desde 02/11/2026"
     },
-    "class": 2,
-    "why": "As obras obrigam a usar ônibus até o 1.º trimestre de 2027.",
+    "class": 1,
+    "why": "Ônibus direto a cada 20 minutos enquanto durarem as obras da R3: é simples, só não é de trem.",
     "pending": [
       "Preço",
-      "Duração",
-      "Distância a pé",
-      "Dias de circulação dos ônibus"
-    ]
+      "Distância a pé da parada ao centro"
+    ],
+    "duration": {
+      "text": "1h05 no ônibus da R3; cerca de 1 h na e12.",
+      "source": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3-Horaris-bus-directe-Vic.pdf"
+    }
   },
   "montseny": {
     "mode": "Trem até Sant Celoni + Bus Parc (linha 573) até Santa Fe",
