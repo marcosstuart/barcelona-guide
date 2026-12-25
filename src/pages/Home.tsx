@@ -61,6 +61,12 @@ export default function Home() {
         <p className="actions"><Link className="btn" to="/roteiros">Mais roteiros, de um fim de semana a sete dias</Link></p>
       </section>
 
+      <section className="wrap tips-teaser" style={{ paddingTop: 'var(--gap)' }} aria-labelledby="h-viagem">
+        <h2 id="h-viagem">Minha viagem</h2>
+        <p>Escolha os lugares ou parta de um roteiro pronto, ajuste dia a dia e compartilhe por link. Fica guardado só neste aparelho.</p>
+        <p className="actions"><Link className="btn" to="/minha-viagem">Montar a minha viagem</Link></p>
+      </section>
+
       <section className="wrap iconic" aria-labelledby="h-icones">
         <h2 id="h-icones">Para começar a sonhar</h2>
         <ul>

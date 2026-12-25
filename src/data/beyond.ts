@@ -289,6 +289,7 @@ export const beyond: BeyondPlace[] = [
       "cap-de-creus-aiguamolls",
       "besalu"
     ],
+    "nearbyNote": { "cap-de-creus-aiguamolls": "Aiguamolls de l’Empordà" },
     "links": [
       {
         "label": "Visit Figueres",
@@ -366,6 +367,7 @@ export const beyond: BeyondPlace[] = [
       "portaventura",
       "mosteiros"
     ],
+    "nearbyNote": { "mosteiros": "Poblet e Santes Creus" },
     "links": [
       {
         "label": "Tarragona Turisme",
@@ -663,6 +665,7 @@ export const beyond: BeyondPlace[] = [
       "figueres",
       "mosteiros"
     ],
+    "nearbyNote": { "cap-de-creus-aiguamolls": "Cap de Creus", "mosteiros": "Sant Pere de Rodes" },
     "links": [
       {
         "label": "Visit Cadaqués",
@@ -1053,6 +1056,7 @@ export const beyond: BeyondPlace[] = [
       "tarragona",
       "tradicoes"
     ],
+    "nearbyNote": { "mosteiros": "Poblet e Santes Creus" },
     "links": [
       {
         "label": "Montblanc Medieval",
@@ -1130,6 +1134,7 @@ export const beyond: BeyondPlace[] = [
       "vallter-port-del-comte",
       "la-patum"
     ],
+    "nearbyNote": { "vallter-port-del-comte": "Vallter" },
     "links": [
       {
         "label": "La Molina",
@@ -1205,6 +1210,7 @@ export const beyond: BeyondPlace[] = [
       "vallter-port-del-comte",
       "garrotxa"
     ],
+    "nearbyNote": { "vallter-port-del-comte": "Vallter" },
     "links": [
       {
         "label": "Vall de Núria",

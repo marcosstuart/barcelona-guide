@@ -1,0 +1,145 @@
+{
+  "place": "el-born",
+  "items": [
+    {
+      "see": 0,
+      "name": "Basílica de Santa Maria del Mar",
+      "photo": "sight-el-born-santa-maria-del-mar",
+      "text": [
+        "A primeira pedra do templo gótico foi colocada em 1329, e a última chave de abóbada, em 1383. A obra foi paga pelos próprios moradores do bairro marítimo, com dinheiro ou trabalho, num contraste com a catedral, ligada à monarquia, à nobreza e ao alto clero.",
+        "Os carregadores do porto, chamados bastaixos, traziam nas costas, uma a uma, as pedras da pedreira de Montjuïc e da praia. Eles são lembrados em capitéis e nos relevos das portas.",
+        "Um terremoto em 1428 derrubou a rosácea, refeita em estilo flamejante até 1459. Em 1936, um incêndio destruiu a decoração interior, o que ajuda a explicar a sobriedade que se vê hoje."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Santa Maria del Mar",
+          "url": "https://ca.wikipedia.org/wiki/Santa_Maria_del_Mar"
+        }
+      ],
+      "look": [
+        "As colunas octogonais muito altas e o amplo espaço entre elas.",
+        "A rosácea da fachada.",
+        "As figuras dos bastaixos nas portas."
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Passeig del Born",
+      "photo": "sight-el-born-passeig-del-born",
+      "text": [
+        "Este passeio curto e largo liga a igreja de Santa Maria del Mar ao antigo mercado do Born. Desde o século XIII foi palco de torneios, festas e feiras, e no século XVI também de execuções da Inquisição.",
+        "O historiador Albert Garcia Espuche sustenta que, no fim do século XVII e começo do XVIII, funcionava como a praça principal de Barcelona. Em 1714, foi dali que o comandante Villarroel preparou a última carga da cavalaria catalã.",
+        "A maior parte dos edifícios foi reconstruída ou reformada nos séculos XVIII e XIX."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Passeig del Born",
+          "url": "https://ca.wikipedia.org/wiki/Passeig_del_Born_(Barcelona)"
+        }
+      ],
+      "look": [
+        "A perspectiva entre a igreja, numa ponta, e a estrutura de ferro do mercado, na outra."
+      ]
+    },
+    {
+      "see": 2,
+      "name": "El Born Centre de Cultura i Memòria",
+      "photo": "sight-el-born-born-ccm",
+      "text": [
+        "O mercado de ferro foi construído entre 1874 e 1876 por Josep Fontserè com o engenheiro Josep Maria Cornet. Virou mercado atacadista de frutas e verduras em 1921 e fechou em 1971. Escapou da demolição graças à mobilização de moradores e outros grupos.",
+        "Sob o piso, as escavações revelaram mais de 8.000 m² de ruas, casas, lojas e oficinas da cidade medieval e moderna, demolidas depois de 1714 para dar lugar à esplanada da Cidadela.",
+        "O centro cultural abriu em 2013. Em 2025, passou a integrar o museu de história da cidade, com o nome El Born. Museu d’Història de Barcelona."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: El Born. Museu d'Història de Barcelona",
+          "url": "https://ca.wikipedia.org/wiki/El_Born._Museu_d%27Hist%C3%B2ria_de_Barcelona"
+        },
+        {
+          "name": "Wikipédia em catalão: Mercat del Born",
+          "url": "https://ca.wikipedia.org/wiki/Mercat_del_Born"
+        }
+      ],
+      "look": [
+        "As ruínas vistas das passarelas em volta, com o traçado das ruas e o canal do Rec Comtal.",
+        "A estrutura de colunas de ferro fundido e vigas metálicas do mercado."
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Museu Picasso",
+      "photo": "sight-el-born-museu-picasso",
+      "text": [
+        "Aberto em 1963, foi o primeiro museu dedicado a Picasso no mundo e o único criado com o artista vivo. A iniciativa partiu de Jaume Sabartés, amigo e secretário do pintor. Como Picasso se opunha ao franquismo, o museu abriu com o nome de Coleção Sabartés.",
+        "Em 1968, Picasso entregou ao museu a série de 58 quadros em torno de Las Meninas, de Velázquez. Em 1970, doou 921 obras guardadas pela família em Barcelona, em grande parte da juventude.",
+        "O museu ocupa hoje cinco antigos palácios vizinhos na Carrer de Montcada."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Museu Picasso de Barcelona",
+          "url": "https://ca.wikipedia.org/wiki/Museu_Picasso_de_Barcelona"
+        },
+        {
+          "name": "Wikipédia em catalão: Carrer de Montcada",
+          "url": "https://ca.wikipedia.org/wiki/Carrer_de_Montcada"
+        }
+      ],
+      "look": [
+        "Os pátios e escadarias góticas dos palácios.",
+        "As obras de formação e a série de Las Meninas."
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Carrer de Montcada",
+      "photo": "sight-el-born-carrer-montcada",
+      "text": [
+        "A rua foi aberta em meados do século XII para ligar dois arrabaldes e, mais larga e reta que as da cidade antiga, tornou-se o endereço da elite entre os séculos XIV e XVIII, com casarões de nobres e grandes comerciantes.",
+        "Depois veio a decadência: os palácios foram divididos em apartamentos e, mais tarde, usados como depósitos. A recuperação começou com uma associação de defesa da rua criada em 1930; em 1947 ela foi protegida como conjunto monumental.",
+        "No número 20, o Palau Dalmases tem um pátio com uma notável escadaria barroca de colunas retorcidas."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Carrer de Montcada",
+          "url": "https://ca.wikipedia.org/wiki/Carrer_de_Montcada"
+        }
+      ],
+      "look": [
+        "Os grandes portais que dão para pátios internos com escadas externas."
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Parc de la Ciutadella",
+      "photo": "sight-el-born-parc-ciutadella",
+      "text": [
+        "O parque ocupa o lugar da fortaleza que Filipe V mandou construir depois de 1714 para controlar a cidade. Para isso, parte do bairro da Ribeira foi demolida e milhares de moradores foram expulsos sem indenização.",
+        "Em 1869 a fortaleza foi cedida à cidade para virar jardim público. O projeto é de Josep Fontserè, e o parque recebeu a Exposição Universal de 1888. Da cidadela restaram a capela, o palácio do governador e o arsenal, hoje sede do Parlamento da Catalunha.",
+        "O jovem Antoni Gaudí colaborou na Cascata Monumental: cuidou do projeto hidráulico e desenhou uma gruta artificial sob ela."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Parc de la Ciutadella",
+          "url": "https://ca.wikipedia.org/wiki/Parc_de_la_Ciutadella"
+        }
+      ],
+      "look": [
+        "A Cascata Monumental, com suas escadarias e esculturas."
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Lojas, bares e restaurantes",
+      "photo": "sight-el-born-lojas-bares",
+      "text": [],
+      "sources": []
+    },
+    {
+      "see": 7,
+      "name": "Pequenas praças",
+      "photo": "sight-el-born-pequenas-pracas",
+      "text": [],
+      "sources": []
+    }
+  ]
+}

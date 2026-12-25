@@ -9,24 +9,17 @@ import { dayTripOf } from '../data/day-trips'
 import { beyondRoutes } from '../data/beyond-routes'
 import { categories } from '../data/categories'
 import { itineraries } from '../data/itineraries'
+import { sightsOf } from '../data/sights'
 import { findPlace, galleryOf, heroOf, placeUrl, useTitle } from '../lib'
 import { carLabel, categoryOf, isFestival, verifiedOf, type Fact } from '../region'
 import { TransportInfo } from './DayTrips'
 import { TasteHere } from './Food'
+import { SeeList } from '../components/SeeList'
 import { tripsWith } from './Trips'
 import { VerifiedInfo } from './Beyond'
 import { NotFound } from './Extras'
 
 const MapView = lazy(() => import('../components/MapView'))
-
-const SeeList = ({ items }: { items: string[] }) => (
-  <ul className="see-list">
-    {items.map(s => {
-      const k = s.indexOf(': ')
-      return <li key={s}>{k > 0 ? <><strong>{s.slice(0, k)}:</strong> <Rich text={s.slice(k + 2)} /></> : <Rich text={s} />}</li>
-    })}
-  </ul>
-)
 
 type City = { price: Fact; hours: Fact; metro: Fact; booking: Fact; visit: string; notes: { text: string; source: string | null }[]; pending: string[] }
 const city = cityJson as unknown as Record<string, City>
@@ -72,6 +65,7 @@ export default function PlacePage() {
   const q = `${place.lat},${place.lng}`
   const points = separatePoints[id]
   const outings = dayTripOf(id)
+  const sights = sightsOf(id)
 
   return (
     <article className="place" key={id}>
@@ -124,8 +118,8 @@ export default function PlacePage() {
       <section className="wrap see">
         <h2>O que ver ou fazer</h2>
         {away?.seeGroups
-          ? away.seeGroups.map(g => <section key={g.title} className="see-group"><h3>{g.title}</h3><SeeList items={g.items} /></section>)
-          : <SeeList items={place.see} />}
+          ? away.seeGroups.map(g => <section key={g.title} className="see-group"><h3>{g.title}</h3><SeeList items={g.items} see={place.see} sights={sights} /></section>)
+          : <SeeList items={place.see} see={place.see} sights={sights} />}
       </section>
 
       {gallery.length > 0 && (
@@ -181,7 +175,7 @@ export default function PlacePage() {
 
       <section className="wrap">
         <h2>Aqui perto</h2>
-        <div className="cards">{place.nearby.map(findPlace).map(p => p && <PlaceCard key={p.id} place={p} />)}</div>
+        <div className="cards">{place.nearby.map(findPlace).map(p => p && <PlaceCard key={p.id} place={p} kicker={place.nearbyNote?.[p.id]} />)}</div>
       </section>
 
       {list.length > 1 && (

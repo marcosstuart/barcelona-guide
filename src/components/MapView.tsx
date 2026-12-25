@@ -24,6 +24,8 @@ type Props = {
   labelZoom?: number
   /** Vista fixa, sem arrastar nem zoom: não prende a rolagem da página */
   preview?: boolean
+  /** Enquadrar todos os pontos, incluindo os de tom 'option' */
+  fitAll?: boolean
   label: string
 }
 
@@ -34,7 +36,7 @@ const icon = (p: Pin, on: boolean) =>
     html: `<span class="pin ${p.tone === 'option' ? 'pin-option' : ''} ${on ? 'pin-on' : ''}"${p.colour && !on ? ` style="background:${p.colour}"` : ''}>${p.label}</span>`,
   })
 
-export default function MapView({ pins, lines, selected, onSelect, cluster, bottomInset = 0, recentre = 0, focusZoom = 15, fitZoom = 15, labelZoom = 16, preview, label }: Props) {
+export default function MapView({ pins, lines, selected, onSelect, cluster, bottomInset = 0, recentre = 0, focusZoom = 15, fitZoom = 15, labelZoom = 16, preview, fitAll, label }: Props) {
   const el = useRef<HTMLDivElement>(null)
   const map = useRef<L.Map | null>(null)
   const markers = useRef(new Map<string, L.Marker>())
@@ -47,7 +49,7 @@ export default function MapView({ pins, lines, selected, onSelect, cluster, bott
 
   const fit = (animate: boolean) => {
     if (!map.current || !pins.length) return
-    map.current.fitBounds(L.latLngBounds(pins.filter(p => p.tone !== 'option').map(p => [p.lat, p.lng])), {
+    map.current.fitBounds(L.latLngBounds(pins.filter(p => fitAll || p.tone !== 'option').map(p => [p.lat, p.lng])), {
       paddingTopLeft: [36, 48], paddingBottomRight: [36, 36 + inset.current], maxZoom: fitZoom, animate: animate && !still,
     })
   }

@@ -67,6 +67,8 @@ const pages: Page[] = [
     const hero = photos.find((f) => f.id === t.cover || (f.place === t.cover && f.role === 'hero'))
     return { ...page(`roteiros/${t.id}`, t.title, summary(`${t.days.length} dias. ${t.summary}`)), image: hero && `${hero.file}.jpg`, alt: hero?.alt }
   }),
+  page('minha-viagem', 'Minha viagem', 'Monte a sua viagem com os lugares do guia, guarde no seu aparelho e compartilhe por link.'),
+  { ...page('minha-viagem/viagem', 'Sua viagem', 'Uma viagem montada com os lugares do guia, dia a dia.'), hidden: true },
   page('comida', 'Gastronomia catalã', 'O que comer, beber e provar na Catalunha, por época e por região.'),
   page('comida/pratos', 'Pratos e tradições', 'Do pa amb tomàquet aos calçots: o que é, onde provar e quando.'),
   page('comida/regioes', 'Especialidades por região', 'O que provar na Costa Brava, em Girona, Tarragona, no Delta do Ebro, em Lleida e nos Pireneus.'),

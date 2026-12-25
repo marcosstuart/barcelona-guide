@@ -573,9 +573,42 @@ section[aria-labelledby='h-first'] { margin-top: var(--gap); }
   .trad-fests { grid-template-columns: minmax(0, 1fr); }
   .top nav a { font-size: .6875rem; }
   .top nav a span { white-space: nowrap; }
+  /* Oito itens: na barra inferior fica só "Viagem". */
+  .top nav a .nav-long { display: none; }
+  .top nav a .nav-cap { display: inline-block; text-transform: capitalize; }
 }
+/* Largura de cada item conforme o rótulo, para os longos não se tocarem. */
+@media (max-width: 420px) { .top nav a { flex: 1 1 auto; } }
+@media (max-width: 359px) { .top nav a { font-size: .625rem; padding-inline: 0; } }
 .plan .plan-edge { color: var(--soft); }
 .plan .plan-edge .plan-at { font-weight: 550; font-size: .9375rem; }
 .trad-gloss { margin: 4px 0 0; color: var(--clay-dark); font-weight: 600; }
 .trad-gloss::first-letter { text-transform: uppercase; }
 .card .trad-gloss { font-size: .9375rem; margin-bottom: 6px; }
+/* Entre 900 e 1099 px os oito itens só cabem com menos espaço entre eles. */
+@media (min-width: 900px) and (max-width: 1099px) { .top nav { gap: 18px; } .top nav a .nav-long { display: none; } .top nav a .nav-cap { display: inline-block; text-transform: capitalize; } }
+
+/* "O que ver" com detalhes: uma coluna, para um item aberto não se partir. */
+.see-list.sight-list { columns: 1; max-width: 52rem; }
+.sight-list .sight { padding-block: 0; }
+.sight summary { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; padding-block: 16px; cursor: pointer; list-style: none; }
+.sight summary::-webkit-details-marker { display: none; }
+.sight-thumb { width: 96px; height: 96px; object-fit: cover; border-radius: var(--r); }
+.sight-nophoto { display: block; background: var(--sand); }
+.sight-more { display: block; margin-top: 4px; color: var(--clay); font-size: .875rem; font-weight: 600; }
+.sight-more::after { content: 'Ver foto e detalhes'; }
+.sight details[open] .sight-more::after { content: 'Fechar'; }
+.sight-body { padding-block: 4px 32px; overflow-wrap: break-word; }
+.sight-body figure { margin: 0 0 20px; }
+.sight-photo { width: auto; max-width: 100%; max-height: 34rem; border-radius: var(--r); }
+.sight-body figcaption { margin-top: 8px; color: var(--soft); font-size: .9375rem; }
+.sight-body p { font: 400 1.125rem/1.65 var(--read); max-width: 36em; }
+.sight-body h4 { margin: 20px 0 6px; font-size: 1rem; font-weight: 650; }
+.sight-look { font-family: var(--read); font-size: 1.0625rem; max-width: 38em; }
+.sight-look li { padding-block: 8px; }
+.sight-body .sight-sources { margin: 16px 0 0; color: var(--soft); font: 400 .875rem/1.5 var(--text); }
+@media (max-width: 560px) {
+  .sight summary { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
+  .sight-thumb { width: 76px; height: 76px; }
+  .sight-nophoto { height: 76px; }
+}

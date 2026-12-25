@@ -181,7 +181,7 @@ export const dayTrips: DayTrip[] = [
     care: 'Sem carro, faça só Besalú: há ônibus direto da TEISA, com poucos horários. Dá para ver a vila em duas a três horas, mas com a viagem conte um dia inteiro.',
   },
   {
-    id: 'emporda', info: ['peratallada-pals'], title: 'Peratallada, Pals e o mar', cover: 'peratallada-pals', place: 'peratallada-pals', access: 3, total: 'dia longo', there: '6 horas', seasons: ['primavera', 'verao', 'outono'],
+    id: 'emporda', info: ['peratallada', 'pals'], title: 'Peratallada, Pals e o mar', cover: 'peratallada-pals', place: 'peratallada-pals', access: 3, total: 'dia longo', there: '6 horas', seasons: ['primavera', 'verao', 'outono'],
     stops: [{ name: 'Peratallada', lat: 41.9778, lng: 3.0899 }, { name: 'Pals', lat: 41.971, lng: 3.148 }, { name: 'Calella de Palafrugell', lat: 41.8881, lng: 3.1836 }],
     summary: 'Duas vilas medievais e, para acabar, uma enseada. Uma só.',
     plan: p('exigente', [

@@ -16,7 +16,9 @@ import { Taste } from './Food'
 const MapView = lazy(() => import('../components/MapView'))
 const roads = linesJson as unknown as Record<string, { m: number; min: number; line: [number, number][] }>
 
-type Info = string | { text: string; source?: string; asOf?: string }
+/** validity: período em que o horário vale, como a fonte o dá. timetable: data do horário publicado. validUntil: fim da validade.
+ *  unclearDate: data guardada sem se saber se é a do horário ou a da consulta; não é data de verificação. */
+type Info = string | { text: string; source?: string; validity?: string; timetable?: string; validUntil?: string; unclearDate?: string }
 type Transport = { mode?: Info; from?: Info; duration?: Info; changes?: Info; frequency?: Info; lastReturn?: Info; price?: Info; local?: Info; parking?: Info; visit?: Info; pending?: string[] }
 const transport = transportJson as unknown as Record<string, Transport>
 const rows: [keyof Transport, string][] = [['mode', 'Transporte'], ['from', 'Partida'], ['duration', 'Duração'], ['changes', 'Baldeações'], ['frequency', 'Frequência'], ['lastReturn', 'Última volta'], ['price', 'Passagem'], ['local', 'No local'], ['parking', 'Estacionamento'], ['visit', 'Entradas e horários']]
@@ -33,8 +35,8 @@ export function TransportInfo({ id }: { id: string }) {
       <dl>{rows.map(([k, label]) => {
         const f = t[k] as Info | undefined
         if (!f) return null
-        const o = typeof f === 'string' ? { text: f, source: undefined, asOf: undefined } : f
-        return <div key={k}><dt>{label}</dt><dd>{o.text[0].toUpperCase() + o.text.slice(1)}{o.asOf && !/^\d{4}-/.test(o.asOf) && ` (${o.asOf})`} {o.source && <a href={o.source} target="_blank" rel="noreferrer">Fonte</a>}</dd></div>
+        const o = typeof f === 'string' ? { text: f, source: undefined, validity: undefined } : f
+        return <div key={k}><dt>{label}</dt><dd>{o.text[0].toUpperCase() + o.text.slice(1)}{o.validity && ` (${o.validity})`} {o.source && <a href={o.source} target="_blank" rel="noreferrer">Fonte</a>}</dd></div>
       })}</dl>
       {!!t.pending?.length && <p className="pending"><strong>Por confirmar:</strong> {t.pending.map(p => p.replace(/[.\s]+$/, '')).join('; ')}.</p>}
     </>
@@ -137,7 +139,7 @@ export function DayTripPage() {
             <div><dt>Como ir</dt><dd>{access[t.access]}</dd></div>
             <div><dt>Época</dt><dd>{seasonText(t)}</dd></div>
             {road && <div className="glance-wide"><dt>De carro, ida e volta</dt><dd>{roadText(`dia-${t.id}`)!.replace(/^c/, 'C')}{t.stops.some(s => s.rail) && ', até Ribes de Freser'}</dd></div>}
-            <div className="glance-wide"><ShareButton title={t.title} /></div>
+            <div className="glance-wide" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}><ShareButton title={t.title} /><Link className="save-btn" style={{ textDecoration: 'none' }} to={`/minha-viagem?roteiro=${t.id}`}>Adaptar em Minha viagem</Link></div>
           </dl>
         </header>
       </div>
@@ -176,4 +178,4 @@ export function DayTripPage() {
     </div>
   )
 }
-const names: Record<string, string> = { montblanc: 'Montblanc', poblet: 'Poblet', 'santes-creus': 'Santes Creus', valls: 'Valls', besalu: 'Besalú', garrotxa: 'Garrotxa' }
+const names: Record<string, string> = { montblanc: 'Montblanc', poblet: 'Poblet', 'santes-creus': 'Santes Creus', valls: 'Valls', besalu: 'Besalú', garrotxa: 'Garrotxa', peratallada: 'Peratallada', pals: 'Pals' }

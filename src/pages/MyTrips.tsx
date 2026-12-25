@@ -1,0 +1,307 @@
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Icon, Picture } from '../components/ui'
+import { heroOf, normalise, useTitle } from '../lib'
+import { bases, createTrip, fromRoute, lastDate, places, routes } from '../planner/engine'
+import { deleteTrip, duplicateTrip, saveTrip, tripUrl, useTrips } from '../planner/store'
+import type { Mode, Pace, PPlace, Trip } from '../planner/types'
+import '../planner/home.css'
+
+type Start = 'livre' | 'roteiro' | 'branco'
+
+const MAX_DAYS = 14
+const two = (n: number) => String(n).padStart(2, '0')
+/** Data local, "AAAA-MM-DD" */
+const iso = (d: Date) => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`
+const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d) }
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+const baseName = (id: string, nome: string) => (id === 'barcelona' ? 'Barcelona (casa)' : nome)
+const modeOfRoute = (carro: string): Mode => (carro === 'sim' || carro === 'recomendado' ? 'carro' : 'tp')
+
+const part = (d: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('pt-BR', { ...o, timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`))
+/** "6 a 8 de março de 2027" */
+function range(a: string, b: string) {
+  const full = { day: 'numeric', month: 'long', year: 'numeric' } as const
+  if (a === b) return part(a, full)
+  const from = a.slice(0, 7) === b.slice(0, 7) ? String(Number(a.slice(8))) : part(a, a.slice(0, 4) === b.slice(0, 4) ? { day: 'numeric', month: 'long' } : full)
+  return `${from} a ${part(b, full)}`
+}
+
+const starts: [Start, string, string][] = [
+  ['livre', 'Escolher lugares', 'Você marca o que quer ver e o guia distribui pelos dias.'],
+  ['roteiro', 'Partir de um roteiro ou passeio', 'Copie um já pronto e mude o que quiser.'],
+  ['branco', 'Viagem em branco', 'Só os dias. Os lugares entram depois.'],
+]
+const modes: [Mode, string][] = [['carro', 'Carro'], ['tp', 'Transporte público']]
+const paces: [Pace, string, string][] = [
+  ['rapido', 'Rápido', 'Visitas mais curtas e um dia que acaba cedo.'],
+  ['equilibrado', 'Equilibrado', 'As durações do guia.'],
+  ['tranquilo', 'Tranquilo', 'Mais tempo em cada lugar.'],
+]
+
+export default function MyTrips() {
+  useTitle('Minha viagem')
+  return (
+    <div className="wrap page mv">
+      <h1>Minha viagem</h1>
+      <p className="lead">Monte a sua viagem com os lugares do guia. Ela fica salva só neste aparelho, e você pode compartilhar por link.</p>
+      <Saved />
+      <NewTripForm />
+    </div>
+  )
+}
+
+function Saved() {
+  const trips = useTrips()
+  const [asking, setAsking] = useState<string | null>(null)
+  const [msg, setMsg] = useState('')
+  const heading = useRef<HTMLHeadingElement>(null)
+  const today = iso(new Date())
+  const duplicate = (t: Trip) => { duplicateTrip(t.id); setMsg(`Cópia de “${t.name}” criada.`) }
+  const remove = (t: Trip) => { deleteTrip(t.id); setAsking(null); setMsg(`“${t.name}” apagada.`); heading.current?.focus() }
+  return (
+    <section className="mv-section" aria-labelledby="h-viagens">
+      <h2 id="h-viagens" ref={heading} tabIndex={-1}>Suas viagens</h2>
+      <p className="fine mv-status" aria-live="polite">{msg}</p>
+      {!trips.length ? (
+        <p className="mv-empty">Você ainda não tem nenhuma viagem. <a href="#nova-viagem">Comece a primeira aqui embaixo</a> ou parta de um dos <Link to="/roteiros">roteiros</Link>.</p>
+      ) : (
+        <ul className="mv-trips">
+          {trips.map(t => <SavedTrip key={t.id} t={t} today={today} asking={asking === t.id} ask={v => setAsking(v ? t.id : null)} duplicate={() => duplicate(t)} remove={() => remove(t)} />)}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+function SavedTrip({ t, today, asking, ask, duplicate, remove }: { t: Trip; today: string; asking: boolean; ask: (v: boolean) => void; duplicate: () => void; remove: () => void }) {
+  // Uma viagem estragada não pode derrubar a lista.
+  let end = t.date
+  try { end = lastDate(t) } catch { /* fica só o primeiro dia */ }
+  const stops = t.days.reduce((n, d) => n + d.stops.length, 0)
+  const now = today >= t.date && today <= end
+  const trigger = useRef<HTMLButtonElement>(null)
+  const cancel = () => { ask(false); setTimeout(() => trigger.current?.focus()) }
+  return (
+    <li className={now ? 'mv-trip mv-now' : 'mv-trip'}>
+      <h3><Link to={tripUrl(t.id)}>{t.name}</Link></h3>
+      <p className="mv-when">{range(t.date, end)}</p>
+      <p className="mv-facts"><span>{plural(t.days.length, 'dia', 'dias')}</span><span>{plural(stops, 'parada', 'paradas')}</span><span>{t.mode === 'carro' ? 'De carro' : 'Transporte público'}</span></p>
+      {now && <p><Link className="btn" to={tripUrl(t.id)}>Em viagem: abrir o dia de hoje</Link></p>}
+      {asking ? (
+        // As chaves impedem que o botão “Apagar” vire “Sim, apagar”: um clique duplo apagaria a viagem.
+        <div key="confirmar" className="mv-actions" role="group" aria-label={`Apagar ${t.name}`}>
+          <p>Apagar “{t.name}”? Não dá para desfazer.</p>
+          <button type="button" className="btn" onClick={remove}>Sim, apagar</button>
+          <button type="button" className="btn btn-quiet" autoFocus onClick={cancel}>Cancelar</button>
+        </div>
+      ) : (
+        <div key="acoes" className="mv-actions">
+          <button type="button" className="save-btn" onClick={duplicate} aria-label={`Duplicar ${t.name}`}>Duplicar</button>
+          <button type="button" className="save-btn" ref={trigger} onClick={() => ask(true)} aria-label={`Apagar ${t.name}`}>Apagar</button>
+        </div>
+      )}
+    </li>
+  )
+}
+
+/** Grupo de opções exclusivas, com os botões de rádio do navegador. */
+function Choice<T extends string>({ name, legend, options, value, onChange }: { name: string; legend: string; options: [T, string, string?][]; value: T; onChange: (v: T) => void }) {
+  return (
+    <fieldset className="mv-field">
+      <legend>{legend}</legend>
+      <div className="mv-options">
+        {options.map(([v, label, hint]) => (
+          <label key={v} className="mv-option">
+            <input type="radio" name={name} value={v} checked={value === v} onChange={() => onChange(v)} />
+            <span><strong>{label}</strong>{hint && <small>{hint}</small>}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+const Step = ({ title, children }: { title: string; children: ReactNode }) => <li className="mv-step"><h3>{title}</h3>{children}</li>
+
+const Search = ({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) => (
+  <label className="search mv-search">
+    <span className="sr">{label}</span>
+    <Icon name="search" />
+    <input type="search" placeholder={label} value={value} onChange={e => onChange(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') e.preventDefault() }} />
+  </label>
+)
+
+function NewTripForm() {
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const wanted = params.get('roteiro')
+  const initial = routes.find(r => r.id === wanted)
+  const [start, setStart] = useState<Start>(initial ? 'roteiro' : 'livre')
+  const [routeId, setRouteId] = useState(initial?.id ?? '')
+  const [date, setDate] = useState(tomorrow)
+  const [days, setDays] = useState(3)
+  const [from, setFrom] = useState('barcelona')
+  const [to, setTo] = useState('barcelona')
+  const [mode, setMode] = useState<Mode>(initial ? modeOfRoute(initial.carro) : 'tp')
+  const [pace, setPace] = useState<Pace>('equilibrado')
+  const [picked, setPicked] = useState<string[]>([])
+  const [error, setError] = useState('')
+  const top = useRef<HTMLElement>(null)
+  const route = routes.find(r => r.id === routeId)
+
+  const pickRoute = (id: string) => {
+    setRouteId(id)
+    const r = routes.find(x => x.id === id)
+    if (r) setMode(modeOfRoute(r.carro))
+    setError('')
+  }
+
+  // Quem chega de um roteiro cai direto no formulário. A espera deixa o salto para o topo, feito na troca de página, acontecer antes.
+  useEffect(() => {
+    if (!routes.some(r => r.id === wanted)) return
+    setStart('roteiro')
+    pickRoute(wanted!)
+    const timer = setTimeout(() => top.current?.scrollIntoView(), 60)
+    return () => clearTimeout(timer)
+  }, [wanted])
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    setError('')
+    if (!date) return setError('Escolha o primeiro dia.')
+    if (start === 'roteiro' && !route) return setError('Escolha um roteiro ou passeio.')
+    if (start !== 'roteiro' && !(Number.isInteger(days) && days >= 1 && days <= MAX_DAYS)) return setError(`A viagem pode ter de 1 a ${MAX_DAYS} dias.`)
+    if (start === 'livre' && !picked.length) return setError('Marque pelo menos um lugar, ou escolha “Viagem em branco”.')
+    try {
+      const trip = start === 'roteiro'
+        ? fromRoute(routeId, { date, mode, pace })
+        : createTrip({ date, days, from, to, mode, pace, places: start === 'livre' ? picked : [] })
+      saveTrip(trip)
+      navigate(tripUrl(trip.id))
+    } catch {
+      setError('Não deu para montar a viagem. Confira as escolhas e tente de novo.')
+    }
+  }
+
+  return (
+    <section className="mv-section mv-new" id="nova-viagem" ref={top} aria-labelledby="h-nova">
+      <h2 id="h-nova">Nova viagem</h2>
+      <form onSubmit={submit} noValidate>
+        <ol>
+          <Step title="1. Como começar">
+            <Choice name="mv-start" legend="Ponto de partida" options={starts} value={start} onChange={v => { setStart(v); setError('') }} />
+            {start === 'roteiro' && <RoutePicker value={routeId} onChange={pickRoute} />}
+          </Step>
+
+          <Step title="2. Datas">
+            <div className="mv-inputs">
+              <label className="mv-input">Primeiro dia<input type="date" required value={date} onChange={e => setDate(e.target.value)} /></label>
+              <label className="mv-input">Número de dias
+                {start === 'roteiro'
+                  ? <input type="text" readOnly value={route ? route.dias.length : ''} placeholder="Vem do roteiro" />
+                  : <input type="number" min={1} max={MAX_DAYS} inputMode="numeric" value={Number.isNaN(days) ? '' : days} onChange={e => setDays(e.target.valueAsNumber)} />}
+              </label>
+            </div>
+          </Step>
+
+          <Step title="3. Como viajar">
+            {start === 'roteiro' ? (
+              <p className="fine">A saída e a chegada vêm do roteiro. Você pode mudar depois.</p>
+            ) : (
+              <div className="mv-inputs">
+                {([['De onde sai', from, setFrom], ['Onde termina', to, setTo]] as const).map(([label, value, set]) => (
+                  <label key={label} className="mv-input select">{label}
+                    <select value={value} onChange={e => set(e.target.value)}>{bases.map(b => <option key={b.id} value={b.id}>{baseName(b.id, b.nome)}</option>)}</select>
+                  </label>
+                ))}
+              </div>
+            )}
+            <Choice name="mv-mode" legend="Transporte" options={modes} value={mode} onChange={setMode} />
+            <Choice name="mv-pace" legend="Ritmo" options={paces} value={pace} onChange={setPace} />
+          </Step>
+
+          {start === 'livre' && (
+            <Step title="4. Lugares">
+              <PlacePicker picked={picked} mode={mode} toggle={id => { setPicked(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id])); setError('') }} clear={() => setPicked([])} />
+            </Step>
+          )}
+        </ol>
+        <div className="mv-submit">
+          <p className="mv-error" role="alert">{error}</p>
+          <button type="submit" className="btn">Montar viagem</button>
+          {start === 'livre' && <p className="mv-total" aria-live="polite">{plural(picked.length, 'lugar escolhido', 'lugares escolhidos')}</p>}
+        </div>
+      </form>
+    </section>
+  )
+}
+
+function RoutePicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
+  const [q, setQ] = useState('')
+  const term = normalise(q.trim())
+  const list = routes.filter(r => normalise(r.nome).includes(term))
+  const chosen = routes.find(r => r.id === value)
+  const box = useRef<HTMLUListElement>(null)
+  // O roteiro que veio no endereço aparece à vista dentro da lista, sem mexer na página.
+  useEffect(() => {
+    const el = box.current, item = el?.querySelector('input:checked')?.closest('li')
+    if (el && item) el.scrollTop += item.getBoundingClientRect().top - el.getBoundingClientRect().top - 8
+  }, [value])
+  return (
+    <fieldset className="mv-field">
+      <legend>Roteiro ou passeio</legend>
+      <Search label="Buscar pelo nome" value={q} onChange={setQ} />
+      <p className="fine mv-status" aria-live="polite">{chosen ? `Escolhido: ${chosen.nome}` : plural(list.length, 'opção', 'opções')}</p>
+      <ul className="mv-list" ref={box}>
+        {list.map(r => (
+          <li key={r.id}>
+            <label className="mv-item">
+              <input type="radio" name="mv-route" checked={value === r.id} onChange={() => onChange(r.id)} />
+              <span><strong>{r.nome}</strong><small>{r.tipo === 'passeio' ? 'Passeio' : 'Roteiro'} · {plural(r.dias.length, 'dia', 'dias')}</small></span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      {!list.length && <p>Nada com esse nome.</p>}
+    </fieldset>
+  )
+}
+
+function PlacePicker({ picked, mode, toggle, clear }: { picked: string[]; mode: Mode; toggle: (id: string) => void; clear: () => void }) {
+  const [q, setQ] = useState('')
+  const term = normalise(q.trim())
+  const list = places.filter(p => normalise(`${p.nome} ${p.mun ?? ''}`).includes(term))
+  const groups: [string, PPlace[]][] = [['Em Barcelona', list.filter(p => p.bcn)], ['Pela Catalunha', list.filter(p => !p.bcn)]]
+  return (
+    <>
+      <Search label="Buscar um lugar" value={q} onChange={setQ} />
+      <div className="mv-picked">
+        <p aria-live="polite">{plural(picked.length, 'escolhido', 'escolhidos')}</p>
+        {picked.length > 0 && <button type="button" className="save-btn" onClick={clear}>Limpar</button>}
+      </div>
+      <div className="mv-list mv-places">
+        {groups.map(([title, items]) => items.length > 0 && (
+          <fieldset key={title}>
+            <legend>{title}</legend>
+            <ul>
+              {items.map(p => {
+                const photo = p.foto ? heroOf(p.foto) : undefined
+                return (
+                  <li key={p.id}>
+                    <label className="mv-item">
+                      <input type="checkbox" checked={picked.includes(p.id)} onChange={() => toggle(p.id)} />
+                      {photo ? <span className="mv-thumb" aria-hidden="true"><Picture photo={photo} sizes="56px" /></span> : <span className="mv-thumb" aria-hidden="true" />}
+                      <span><strong>{p.nome.split(' — ')[0]}</strong>{mode === 'tp' && p.acesso !== null && p.acesso >= 3 && <small className="mv-car">Pede carro</small>}</span>
+                    </label>
+                  </li>
+                )
+              })}
+            </ul>
+          </fieldset>
+        ))}
+        {!list.length && <p>Nenhum lugar com esse nome.</p>}
+      </div>
+    </>
+  )
+}

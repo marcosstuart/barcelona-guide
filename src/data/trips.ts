@@ -72,7 +72,7 @@ export const trips: Trip[] = [
     summary: 'Para quem vem pela primeira vez e tem pouco tempo: a cidade antiga num dia, Gaudí no outro.',
     when: 'Todo o ano. No verão, deixe os interiores para as horas de mais calor.',
     days: [
-      { title: 'Da cidade antiga ao mar', stops: ['barri-gotic', 'la-rambla-boqueria', 'el-born', 'santa-maria-del-mar', 'barceloneta'], text: 'Comece cedo no Gótico, atravesse a Rambla até o mercado e deixe a tarde para El Born. O dia acaba na praia.', move: 'Todo a pé.' },
+      { title: 'Da cidade antiga ao mar', stops: ['barri-gotic', 'la-rambla-boqueria', 'el-born', 'santa-maria-del-mar', 'parc-de-la-ciutadella', 'barceloneta'], text: 'Comece cedo no Gótico, atravesse a Rambla até o mercado e deixe a tarde para El Born. O dia acaba na praia.', move: 'Todo a pé.' },
       { title: 'O dia de Gaudí', stops: ['sagrada-familia', 'passeig-de-gracia', 'casa-batllo', 'park-guell'], text: 'A Sagrada Família de manhã, o Passeig de Gràcia no meio do dia e o Park Güell no fim da tarde. Entre em um ou dois; o resto vale por fora.', move: 'Metrô ou ônibus entre os três pontos.' },
     ],
     book: ['Sagrada Família e Park Güell, com hora marcada', 'Casa Batlló, se você quiser entrar'],
@@ -104,7 +104,7 @@ export const trips: Trip[] = [
     when: 'Todo o ano, de preferência com céu limpo.',
     days: [
       { title: 'Centro e parque', stops: ['barri-gotic', 'la-rambla-boqueria', 'el-born', 'arc-de-triomf', 'parc-de-la-ciutadella'], text: 'Um dia inteiro caminhando pela parte mais antiga da cidade, com lanche no parque.', move: 'Todo a pé.' },
-      { title: 'Ver de cima', stops: ['montjuic', 'mirador-de-lalcalde', 'gracia', 'bunkers-del-carmel'], text: 'Jardins e vistas em Montjuïc de manhã, praças de Gràcia à tarde e a cidade inteira aos seus pés no Carmel.', move: 'Metrô e ônibus, com alguma subida a pé.' },
+      { title: 'Ver de cima', stops: ['placa-espanya-mnac', 'montjuic', 'mirador-de-lalcalde', 'gracia', 'bunkers-del-carmel'], text: 'Jardins e vistas em Montjuïc de manhã, praças de Gràcia à tarde e a cidade inteira aos seus pés no Carmel.', move: 'Metrô e ônibus, com alguma subida a pé.' },
     ],
     book: ['Nada. Confirme só o horário de acesso aos Bunkers del Carmel'],
   },
@@ -333,7 +333,7 @@ export const trips: Trip[] = [
     days: [
       { title: 'Tossa de Mar', stops: ['tossa-de-mar'], text: 'Muralhas sobre a praia e estrada panorâmica para o norte.', move: 'De carro.', sleep: 'begur', drive: true },
       { title: 'As enseadas de Begur', stops: ['begur'], text: 'Dia de mar e de Camí de Ronda.', move: 'A pé pelo Camí de Ronda e pequenos trajetos de carro.', sleep: 'begur' },
-      { title: 'Vilarejos e caminho para o norte', stops: ['peratallada-pals'], text: 'Peratallada e Pals no frescor da manhã e, à tarde, a serra até Cadaqués.', move: 'De carro.', sleep: 'cadaques', drive: true },
+      { title: 'Vilarejos e caminho para o norte', stops: ['peratallada-pals', 'cadaques'], text: 'Peratallada e Pals no frescor da manhã e, à tarde, a serra até Cadaqués.', move: 'De carro.', sleep: 'cadaques', drive: true },
       { title: 'Cadaqués e Cap de Creus', stops: ['cadaques'], spots: [capDeCreus], text: 'Portlligat, um banho de mar nas calas e o farol no fim do dia.', move: 'A pé e, para o cabo, ônibus de traslado quando a estrada está com restrições.', sleep: 'cadaques' },
       { title: 'Dalí em Figueres', stops: ['figueres'], text: 'O Teatro-Museu fecha a viagem.', move: 'De carro.', drive: true },
     ],

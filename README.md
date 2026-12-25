@@ -30,6 +30,20 @@ npm run preview   # ver a versão final
 | `content` | Textos originais do guia (duas partes e gastronomia) |
 | `scripts` | Verificação, pré-geração das páginas, percursos e fotografias |
 
+## Minha viagem (planejador)
+
+Em `/minha-viagem` o visitante monta a própria viagem com os lugares do guia: escolhe lugares ou parte de um roteiro, define datas, transporte e ritmo, e o site organiza os dias, calcula deslocamentos e avisa de horários, reservas e feriados. As viagens ficam guardadas só no aparelho de quem as cria e podem ser compartilhadas por link.
+
+| Caminho | Conteúdo |
+| --- | --- |
+| `src/planner/engine.ts` | O motor: horários, deslocamentos, avisos e distribuição pelos dias |
+| `src/planner/types.ts`, `store.ts` | Tipos, armazenamento local e código de partilha |
+| `src/pages/MyTrips.tsx`, `MyTrip.tsx` | Página de entrada e editor da viagem |
+| `src/data/planner.json` | Dados do planejador (tempos de percurso, horários estruturados, ligações de transporte, feriados de 2027) |
+| `src/planner/engine.test.ts` | Testes do motor: `node src/planner/engine.test.ts` |
+
+`planner.json` é gerado: não o edite à mão. Cada dado tem um estado — confirmado (com fonte), estimado (calculado), recomendação do guia ou desconhecido — e o planejador mostra esse estado em vez de preencher lacunas.
+
 ## Editar textos, preços e itinerários
 
 - **Textos das fichas:** edite `src/data/attractions.ts`.

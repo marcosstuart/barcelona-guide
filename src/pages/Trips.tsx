@@ -117,7 +117,7 @@ export function TripPage() {
             <div><dt>Transporte</dt><dd>{carText[t.car]}</dd></div>
             <div className="glance-wide"><dt>Quando ir</dt><dd>{t.when}</dd></div>
             <div className="glance-wide"><dt>Onde dormir</dt><dd>{nights.length ? nights.map(n => `${zones[n.zone].name} (${n.nights} ${n.nights === 1 ? 'noite' : 'noites'})`).join('; ') : 'Em casa, em Barcelona, todas as noites'}</dd></div>
-            <div className="glance-wide"><ShareButton title={t.title} /></div>
+            <div className="glance-wide" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}><ShareButton title={t.title} /><Link className="save-btn" style={{ textDecoration: 'none' }} to={`/minha-viagem?roteiro=${t.id}`}>Adaptar em Minha viagem</Link></div>
           </dl>
         </header>
       </div>

@@ -1,0 +1,225 @@
+{
+  "place": "barri-gotic",
+  "items": [
+    {
+      "see": 0,
+      "name": "Catedral de Barcelona",
+      "photo": "sight-barri-gotic-catedral",
+      "text": [
+        "O nome completo é Catedral da Santa Cruz e de Santa Eulália, a jovem mártir da época romana que é copadroeira da cidade e cujas relíquias estão na cripta. A obra gótica começou em 1298, sobre uma catedral românica consagrada em 1058, que continuou sendo usada enquanto o novo templo crescia ao redor dela.",
+        "A construção se estendeu por cerca de 150 anos, e o claustro ficou pronto em 1448. A fachada principal, porém, é muito mais nova: embora retome um desenho do mestre Carlí, de 1408, só foi erguida no fim do século XIX, com patrocínio do empresário Manuel Girona. A torre central sobre o cimbório foi concluída já no começo do século XX.",
+        "No claustro vivem 13 gansos brancos. A explicação tradicional é que Santa Eulália tinha 13 anos quando foi martirizada."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Catedral de Barcelona",
+          "url": "https://ca.wikipedia.org/wiki/Catedral_de_Barcelona"
+        },
+        {
+          "name": "Wikipédia em inglês: Barcelona Cathedral",
+          "url": "https://en.wikipedia.org/wiki/Barcelona_Cathedral"
+        }
+      ],
+      "look": [
+        "Os gansos e as fontes no jardim do claustro.",
+        "O crucifixo conhecido como Cristo de Lepanto, numa capela lateral.",
+        "Os brasões dos cavaleiros do Tosão de Ouro no coro, lembrança da reunião da ordem convocada por Carlos V em 1519."
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Plaça del Rei",
+      "photo": "sight-barri-gotic-placa-del-rei",
+      "text": [
+        "Durante séculos, esta praça quase fechada foi o centro do poder dos condes-reis na cidade. O formato retangular vem de um projeto da segunda metade do século XIV, no reinado de Martí, o Humano, que pretendia abrir espaço para torneios e tirar dali o mercado.",
+        "Ao fundo fica o Saló del Tinell, o grande salão do antigo Palácio Real, construído entre 1359 e 1370 para cerimônias e banquetes. O nome vem do tinell, um móvel em degraus onde se expunha a louça nessas ocasiões. Em 1493, o salão foi cenário das comemorações ligadas ao retorno da primeira viagem de Colombo.",
+        "Em volta estão a capela de Santa Ágata, o Palau del Lloctinent, do século XVI, e a Casa Padellàs, hoje sede do museu de história da cidade. Essa casa foi transferida para cá de outra rua quando se abriu a Via Laietana."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Plaça del Rei",
+          "url": "https://ca.wikipedia.org/wiki/Pla%C3%A7a_del_Rei"
+        },
+        {
+          "name": "Wikipédia em catalão: Saló del Tinell",
+          "url": "https://ca.wikipedia.org/wiki/Sal%C3%B3_del_Tinell"
+        }
+      ],
+      "look": [
+        "A torre-mirante do rei Martí, com suas fileiras de arcos.",
+        "A escadaria no canto que leva ao salão e à capela.",
+        "A fachada lateral que fecha a praça, da capela de Santa Ágata."
+      ]
+    },
+    {
+      "see": 2,
+      "name": "MUHBA — Museu de História de Barcelona",
+      "photo": "sight-barri-gotic-muhba",
+      "text": [
+        "O museu abriu em 1943, dirigido pelo historiador Agustí Duran i Sanpere. A ideia ganhou força quando, em 1931, as obras de fundação da Casa Padellàs revelaram uma parte importante da Barcino romana enterrada sob a praça. As escavações prosseguiram até a Guerra Civil.",
+        "Na visita ao subsolo da Plaça del Rei você caminha por ruas romanas, vê a muralha, entra numa tinturaria do século II e encontra vestígios da primeira comunidade cristã da cidade. São mais de 1.000 m² de ruínas.",
+        "O percurso se completa com os edifícios medievais de cima: o Saló del Tinell, a capela de Santa Ágata e a Casa Padellàs."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Museu d'Història de Barcelona",
+          "url": "https://ca.wikipedia.org/wiki/Museu_d%27Hist%C3%B2ria_de_Barcelona"
+        },
+        {
+          "name": "Wikipédia em catalão: Plaça del Rei",
+          "url": "https://ca.wikipedia.org/wiki/Pla%C3%A7a_del_Rei"
+        }
+      ],
+      "look": [
+        "As piscinas e os canais das antigas oficinas de lavagem e tingimento de tecidos.",
+        "O trecho da muralha visto por dentro."
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Plaça Sant Jaume",
+      "photo": "sight-barri-gotic-placa-sant-jaume",
+      "text": [
+        "Aqui se cruzavam as duas ruas principais da Barcino romana, o cardo e o decumanus, e ficava aproximadamente o fórum. Por isso se diz que este é o centro político da cidade há cerca de dois mil anos.",
+        "A praça ampla é bem mais recente. Havia ali a igreja de Sant Jaume, que deu nome ao lugar e foi demolida a partir de 1823 para abrir espaço. A fachada neoclássica da prefeitura (Casa de la Ciutat), de Josep Mas i Vila, ficou pronta em 1847.",
+        "Do outro lado está o Palau de la Generalitat, sede do governo da Catalunha, cuja história começa com a compra de uma casa em 1400. A instituição foi abolida depois da derrota de 1714 e restabelecida em 1931."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Plaça de Sant Jaume",
+          "url": "https://ca.wikipedia.org/wiki/Pla%C3%A7a_de_Sant_Jaume_(Barcelona)"
+        },
+        {
+          "name": "Wikipédia em catalão: Palau de la Generalitat de Catalunya",
+          "url": "https://ca.wikipedia.org/wiki/Palau_de_la_Generalitat_de_Catalunya"
+        },
+        {
+          "name": "Wikipédia em catalão: Casa de la Ciutat",
+          "url": "https://ca.wikipedia.org/wiki/Casa_de_la_Ciutat_(Barcelona)"
+        },
+        {
+          "name": "Wikipédia em catalão: El Gòtic",
+          "url": "https://ca.wikipedia.org/wiki/El_G%C3%B2tic"
+        }
+      ],
+      "look": [
+        "Contorne a prefeitura pela Carrer de la Ciutat: ali sobrevive a antiga fachada gótica, encomendada a Arnau Bargués em 1399."
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Plaça del Pi",
+      "photo": "sight-barri-gotic-placa-del-pi",
+      "text": [
+        "A praça se chama assim por causa de um pinheiro, envolvido em várias lendas: uma delas conta que um pescador, ao cortar a madeira para um barco novo, encontrou dentro da árvore uma imagem da Virgem. O pinheiro que se vê hoje foi plantado em 1985.",
+        "A igreja de Santa Maria del Pi é documentada desde 987, mas o templo gótico atual começou a ser erguido no início do século XIV. O campanário octogonal tem 54 metros.",
+        "A grande rosácea da fachada foi destruída no incêndio de 1936, no começo da Guerra Civil, e reconstruída em 1943 pelo arquiteto Josep Maria Jujol, a partir de fotografias e do estudo de outras rosáceas."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Plaça del Pi",
+          "url": "https://ca.wikipedia.org/wiki/Pla%C3%A7a_del_Pi"
+        },
+        {
+          "name": "Wikipédia em catalão: Santa Maria del Pi",
+          "url": "https://ca.wikipedia.org/wiki/Santa_Maria_del_Pi"
+        }
+      ],
+      "look": [
+        "A rosácea de doze braços.",
+        "Os esgrafiados (desenhos riscados no reboco) da antiga casa do grêmio dos revendedores, em frente à igreja."
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Pont del Bisbe",
+      "photo": "sight-barri-gotic-pont-del-bisbe",
+      "text": [
+        "Parece medieval, mas não é. A ponte sobre a Carrer del Bisbe é de 1928, obra do arquiteto Joan Rubió i Bellver, em estilo neogótico flamejante.",
+        "Ela pertence ao período em que os arredores da catedral foram restaurados e em parte recriados para formar o que hoje se chama Bairro Gótico, com obras impulsionadas pela Exposição Internacional de 1929.",
+        "A novidade não agradou a todos: conta-se que o arquiteto Le Corbusier, ao passar por baixo dela no começo dos anos 1930, reagiu indignado com aquele acréscimo florido em meio ao gótico verdadeiro."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: El Gòtic",
+          "url": "https://ca.wikipedia.org/wiki/El_G%C3%B2tic"
+        },
+        {
+          "name": "Wikipédia em espanhol: Barrio Gótico de Barcelona",
+          "url": "https://es.wikipedia.org/wiki/Barrio_G%C3%B3tico_de_Barcelona"
+        }
+      ],
+      "look": [
+        "O rendilhado de pedra dos arcos e do parapeito.",
+        "A diferença entre a pedra da ponte e a dos muros mais antigos ao lado."
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Muralhas romanas",
+      "photo": "sight-barri-gotic-muralhas-romanas",
+      "text": [
+        "Barcino foi fundada no fim do século I a.C. e ganhou uma primeira muralha. No período romano tardio, ela foi reforçada por uma segunda, muito mais robusta, encostada na anterior e seguindo o mesmo traçado.",
+        "Essa muralha tardia tinha cerca de 9 metros de altura, mais de 1,2 km de perímetro e 76 torres, algumas com até 18 metros. No miolo foram reaproveitados muitos fragmentos de edifícios e esculturas.",
+        "A partir do século XIII, casas passaram a ser construídas encostadas nela, e boa parte foi demolida no século XIX. Alguns trechos só reapareceram no século XX, quando os prédios que os escondiam foram derrubados."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Muralla romana de Barcelona",
+          "url": "https://ca.wikipedia.org/wiki/Muralla_romana_de_Barcelona"
+        },
+        {
+          "name": "Wikipédia em catalão: El Gòtic",
+          "url": "https://ca.wikipedia.org/wiki/El_G%C3%B2tic"
+        }
+      ],
+      "look": [
+        "Na Plaça Nova, as duas torres cilíndricas que flanqueavam uma das portas da cidade.",
+        "Os grandes blocos de pedra bem esquadrados na base e as construções posteriores apoiadas em cima."
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Templo de Augusto",
+      "photo": "sight-barri-gotic-templo-de-augusto",
+      "text": [
+        "Era um templo dedicado ao culto do imperador Augusto, no centro do fórum, no alto do pequeno Mont Tàber. É provável que a construção tenha começado no tempo de Tibério, sucessor de Augusto.",
+        "Restam quatro colunas com capitéis coríntios, dentro do pátio de um edifício medieval no número 10 da Carrer del Paradís, sede do Centre Excursionista de Catalunya. Três ficaram no local; a quarta passou décadas exposta na Plaça del Rei antes de se juntar às outras.",
+        "Antes de serem reconhecidas, as colunas receberam explicações variadas: chegou-se a dizer que faziam parte de um aqueduto ou do túmulo de Hércules."
+      ],
+      "sources": [
+        {
+          "name": "MUHBA: Temple d’August",
+          "url": "https://www.barcelona.cat/museuhistoria/ca/muhba-temple-daugust"
+        },
+        {
+          "name": "Wikipédia em catalão: Temple d'August de Barcelona",
+          "url": "https://ca.wikipedia.org/wiki/Temple_d%27August_de_Barcelona"
+        }
+      ],
+      "look": [
+        "A mó de moinho no calçamento, diante da porta, que marca o ponto mais alto do monte.",
+        "As caneluras das colunas e a arquitrave apoiada sobre elas."
+      ]
+    },
+    {
+      "see": 8,
+      "name": "Ruas medievais",
+      "photo": "sight-barri-gotic-ruas-medievais",
+      "text": [
+        "O nome Bairro Gótico é do século XX. Por volta de 1900, a arquitetura dominante nesta área era a dos séculos XVI e XVII. A expressão apareceu num artigo de 1911, e a partir de 1927 edifícios foram restaurados, receberam elementos góticos guardados em depósitos municipais ou peças neogóticas novas, e alguns foram trazidos de outros pontos da cidade.",
+        "O traçado das ruas, por outro lado, guarda marcas muito antigas: os eixos da cidade romana ainda organizam a parte mais alta do bairro.",
+        "Na Plaça de Sant Felip Neri, os buracos na parede da igreja vêm do bombardeio aéreo franquista de 1938, e não de fuzilamentos, como às vezes se repete."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: El Gòtic",
+          "url": "https://ca.wikipedia.org/wiki/El_G%C3%B2tic"
+        }
+      ],
+      "look": [
+        "Fachadas com esgrafiados, janelas e capitéis de épocas diferentes no mesmo muro."
+      ]
+    }
+  ]
+}

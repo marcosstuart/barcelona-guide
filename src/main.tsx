@@ -28,8 +28,10 @@ const Traditions = lazy(traditionsPage), TraditionPage = page(traditionsPage, 'T
 const extrasPage = () => import('./pages/Extras')
 const Credits = page(extrasPage, 'Credits'), Tips = page(extrasPage, 'Tips')
 const MapPage = lazy(() => import('./pages/MapPage'))
+const MyTrips = lazy(() => import('./pages/MyTrips'))
+const MyTrip = lazy(() => import('./pages/MyTrip'))
 
-const nav: { to: string; label: string; icon: IconName }[] = [
+const nav: { to: string; label: React.ReactNode; icon: IconName }[] = [
   { to: '/lugares', label: 'Lugares', icon: 'grid' },
   { to: '/mapa', label: 'Mapa', icon: 'map' },
   { to: '/passeios', label: 'Passeios', icon: 'sun' },
@@ -37,6 +39,7 @@ const nav: { to: string; label: string; icon: IconName }[] = [
   { to: '/catalunha', label: 'Catalunha', icon: 'peaks' },
   { to: '/comida', label: 'Comida', icon: 'cup' },
   { to: '/tradicoes', label: 'Tradições', icon: 'flame' },
+  { to: '/minha-viagem', label: <><span className="nav-long">Minha </span><span className="nav-cap">viagem</span></>, icon: 'trip' },
 ]
 
 /** Marca: um quarteirão do Eixample com as quatro barras da bandeira catalã. */
@@ -90,6 +93,8 @@ function Shell() {
             <Route path="/passeios/:id" element={<DayTripPage />} />
             <Route path="/roteiros" element={<Trips />} />
             <Route path="/roteiros/:id" element={<TripPage />} />
+            <Route path="/minha-viagem" element={<MyTrips />} />
+            <Route path="/minha-viagem/viagem" element={<MyTrip />} />
             <Route path="/comida" element={<Food />} />
             <Route path="/comida/pratos" element={<Dishes />} />
             <Route path="/comida/regioes" element={<FoodRegions />} />

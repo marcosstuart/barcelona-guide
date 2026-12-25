@@ -12,7 +12,7 @@ import { calendar } from '../src/data/calendar.ts'
 import { beyondRoutes } from '../src/data/beyond-routes.ts'
 import { itineraries } from '../src/data/itineraries.ts'
 import { areas, intro, organiseIntro, tips } from '../src/data/practical-tips.ts'
-import type { Block, Photo, Place } from '../src/data/types.ts'
+import type { Block, Photo, Place, SightFile } from '../src/data/types.ts'
 
 const root = join(import.meta.dirname, '..')
 const errors: string[] = []
@@ -170,11 +170,13 @@ for (const a of attractions) {
 }
 
 // 3. Ligações "perto" e coordenadas
-for (const p of places)
+for (const p of places) {
+  for (const n of Object.keys((p as { nearbyNote?: Record<string, string> }).nearbyNote ?? {})) if (!p.nearby.includes(n)) fail(`"${p.id}": nearbyNote fala de "${n}", que não está em nearby.`)
   for (const n of p.nearby) {
     if (n === p.id) fail(`"${p.id}" aponta para si próprio em nearby.`)
     else if (!ids.has(n)) fail(`"${p.id}": nearby aponta para um id desconhecido "${n}".`)
   }
+}
 const inBarcelona = (lat: number, lng: number) => lat >= 41.34 && lat <= 41.44 && lng >= 2.08 && lng <= 2.23
 for (const a of attractions)
   if (!inBarcelona(a.lat, a.lng)) fail(`"${a.id}": coordenadas fora de Barcelona (${a.lat}, ${a.lng}).`)
@@ -182,7 +184,7 @@ for (const a of attractions)
 // 4. Fotografias
 let photos: Photo[] = []
 try {
-  photos = ['photos.json', 'photos-beyond.json', 'photos-food.json', 'photos-daytrips.json', 'photos-traditions.json'].flatMap((f) => JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8')))
+  photos = ['photos.json', 'photos-beyond.json', 'photos-food.json', 'photos-daytrips.json', 'photos-traditions.json', 'photos-sights.json'].flatMap((f) => JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8')))
 } catch (e) {
   fail(`Não foi possível ler src/data/photos.json: ${(e as Error).message}`)
 }
@@ -192,7 +194,7 @@ for (const photo of photos) {
   photoIds.add(photo.id)
   for (const key of ['author', 'license', 'source', 'alt'] as const)
     if (!String(photo[key] ?? '').trim()) fail(`Fotografia "${photo.id}": o campo ${key} está vazio.`)
-  for (const suffix of ['.jpg', '-800.jpg'])
+  for (const suffix of ['.jpg', photo.role === 'sight' ? '-400.jpg' : '-800.jpg'])
     if (!photo.file || !existsSync(join(root, 'public', photo.file + suffix)))
       fail(`Fotografia "${photo.id}": falta o ficheiro public/${photo.file}${suffix}.`)
 }
@@ -220,7 +222,7 @@ for (const m of calendar) for (const e of m.entries) if (!beyond.some((b) => b.i
 // Nenhuma imagem pode servir duas fichas
 {
   const used = new Map<string, string>()
-  for (const f of ['photos.json', 'photos-beyond.json', 'photos-food.json', 'photos-daytrips.json', 'photos-traditions.json'])
+  for (const f of ['photos.json', 'photos-beyond.json', 'photos-food.json', 'photos-daytrips.json', 'photos-traditions.json', 'photos-sights.json'])
     for (const p of JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8'))) {
       const other = used.get(p.source)
       if (other) fail(`"${p.id}" e "${other}" usam a mesma fotografia.`)
@@ -328,6 +330,28 @@ itineraries.forEach((it, i) => {
     if (!photos.some((f) => f.id === `tradicao-${t.id}`)) fail(`Tradição "${t.id}": falta a fotografia principal.`)
     for (const id of [...t.festasDoGuia, ...t.lugaresDoGuia]) if (!places.some((p) => p.id === id)) fail(`Tradição "${t.id}": ligação para ficha inexistente "${id}".`)
     if (/[—]/.test(JSON.stringify({ ...t, name: '' }))) fail(`Tradição "${t.id}": travessão longo no texto.`)
+  }
+}
+
+// 9. Detalhes de "O que ver" (src/data/sights/<ficha>.json)
+{
+  const dir = join(root, 'src/data/sights')
+  for (const name of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    const file = JSON.parse(readFileSync(join(dir, name), 'utf8')) as SightFile
+    if (name !== `${file.place}.json`) fail(`sights/${name}: o nome do arquivo não corresponde à ficha "${file.place}".`)
+    const place = places.find((p) => p.id === file.place)
+    if (!place) { fail(`sights/${name}: ficha inexistente "${file.place}".`); continue }
+    const used = new Set<number>()
+    for (const s of file.items) {
+      const where = `sights/${name}, "${s.name}"`
+      if (!Number.isInteger(s.see) || s.see < 0 || s.see >= place.see.length) fail(`${where}: índice see inválido (${s.see}).`)
+      if (used.has(s.see)) fail(`${where}: índice see repetido (${s.see}).`)
+      used.add(s.see)
+      if (s.photo && !photos.some((p) => p.id === s.photo && p.role === 'sight' && p.place === file.place)) fail(`${where}: a fotografia "${s.photo}" não existe em photos-sights.json.`)
+      if (!Array.isArray(s.text) || !Array.isArray(s.sources)) { fail(`${where}: text e sources têm de ser listas.`); continue }
+      if (s.text.length && !s.sources.length) fail(`${where}: há texto sem fontes.`)
+      if (s.sources.some((x) => !x.name || !/^https?:\/\//.test(x.url))) fail(`${where}: fonte sem nome ou sem endereço.`)
+    }
   }
 }
 

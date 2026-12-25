@@ -1,0 +1,205 @@
+{
+  "place": "montjuic",
+  "items": [
+    {
+      "see": 0,
+      "name": "Castelo de Montjuïc",
+      "photo": "sight-montjuic-castelo",
+      "text": [
+        "A primeira fortificação no alto do monte foi erguida às pressas, em trinta dias, em 1640, na guerra contra Filipe IV, e resistiu ao ataque das tropas castelhanas no ano seguinte. Em 1694 ela virou um castelo. A forma estrelada atual é obra do engenheiro militar Juan Martín Cermeño, que demoliu o antigo forte.",
+        "O castelo também apontou seus canhões para a própria cidade, como no bombardeio de 1842. Depois serviu de prisão política: ali foi fuzilado o pedagogo Francesc Ferrer i Guàrdia, em 1909, e o presidente da Catalunha Lluís Companys, em 1940.",
+        "Foi prisão militar até 1960 e depois museu do Exército. A cessão definitiva à cidade veio em 2007, e em junho de 2008 milhares de moradores participaram de um dia de portas abertas."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Castell de Montjuïc",
+          "url": "https://ca.wikipedia.org/wiki/Castell_de_Montju%C3%AFc"
+        }
+      ],
+      "look": [
+        "O fosso e os baluartes em ponta.",
+        "O escudo sobre o portão de entrada."
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Anel Olímpico",
+      "photo": "sight-montjuic-anel-olimpico",
+      "text": [
+        "É o conjunto esportivo remodelado e inaugurado para os Jogos de 1992. A urbanização foi projetada a partir de 1984 pela equipe de Federico Correa, Alfonso Milà, Joan Margarit e Carlos Buxadé, como uma grande esplanada dividida em três plataformas.",
+        "Fazem parte dele o Estádio Olímpico, o Palau Sant Jordi, as piscinas Bernat Picornell, o edifício do Instituto de Educação Física (INEFC), de Ricardo Bofill, e a torre de comunicações de Santiago Calatrava."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Anella Olímpica",
+          "url": "https://ca.wikipedia.org/wiki/Anella_Ol%C3%ADmpica"
+        },
+        {
+          "name": "Wikipédia em catalão: Palau Sant Jordi",
+          "url": "https://ca.wikipedia.org/wiki/Palau_Sant_Jordi"
+        }
+      ],
+      "look": [
+        "As fileiras de colunas da esplanada.",
+        "A silhueta branca e inclinada da torre de Calatrava."
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Estádio Olímpico Lluís Companys",
+      "photo": "sight-montjuic-estadio-olimpico",
+      "text": [
+        "O estádio nasceu para a Exposição Internacional de 1929, com projeto de Pere Domènech i Roura. Devia receber em 1936 a Olimpíada Popular, que o golpe militar e a Guerra Civil impediram de acontecer.",
+        "Depois de anos de abandono e ruína, foi remodelado entre 1985 e 1989. A pista foi rebaixada 11 metros, e a pedra retirada foi aproveitada nas obras da Sagrada Família. Em 1992 recebeu as cerimônias de abertura e encerramento e as provas de atletismo.",
+        "Desde 2001 leva o nome de Lluís Companys, o presidente catalão fuzilado em 1940 no castelo ali perto. O Espanyol jogou nele entre 1997 e 2009."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Estadi Olímpic Lluís Companys",
+          "url": "https://ca.wikipedia.org/wiki/Estadi_Ol%C3%ADmpic_Llu%C3%ADs_Companys"
+        }
+      ],
+      "look": [
+        "A fachada com a torre e o grupo escultórico sobre a porta da maratona, de Vicenç Navarro."
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Palau Sant Jordi",
+      "photo": "sight-montjuic-palau-sant-jordi",
+      "text": [
+        "O pavilhão do arquiteto japonês Arata Isozaki foi construído sobre um antigo depósito de lixo e inaugurado em 1990, dois anos antes dos Jogos. Em 1992 recebeu as finais de ginástica.",
+        "Foi pensado para vários usos: comporta cerca de 16.700 espectadores sentados em eventos esportivos e até 18.000 em shows. No Mundial de 2003, chegou a ganhar uma piscina de 50 metros para as provas de natação."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Palau Sant Jordi",
+          "url": "https://ca.wikipedia.org/wiki/Palau_Sant_Jordi"
+        }
+      ],
+      "look": [
+        "A grande cobertura curva e escura, vista de fora, com a torre de Calatrava ao lado."
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Fundação Joan Miró",
+      "photo": "sight-montjuic-fundacio-miro",
+      "text": [
+        "A fundação foi ideia do próprio Miró e de amigos próximos. A prefeitura chegou a oferecer um palácio antigo, mas o arquiteto Josep Lluís Sert insistiu num edifício novo, pensado para um centro de arte contemporânea; a cidade cedeu o terreno em Montjuïc.",
+        "Sert, que de início não podia assinar o edifício por ter sido inabilitado pelo franquismo, doou o projeto e a direção da construção. O prédio abriu ao público em 10 de junho de 1975, meses antes da morte de Franco.",
+        "Entre as peças marcantes está a fonte de mercúrio de Alexander Calder, criada para o pavilhão da República Espanhola na Exposição de Paris de 1937."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Fundació Joan Miró",
+          "url": "https://ca.wikipedia.org/wiki/Fundaci%C3%B3_Joan_Mir%C3%B3"
+        }
+      ],
+      "look": [
+        "Os volumes brancos do edifício e a relação entre salas, pátios e jardim.",
+        "A fonte de mercúrio de Calder."
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Jardins de Montjuïc",
+      "photo": "sight-montjuic-jardins",
+      "text": [
+        "Boa parte do verde da montanha foi desenhada para a Exposição de 1929 pelo paisagista francês Jean-Claude Nicolas Forestier, com Nicolau Maria Rubió i Tudurí. As obras da encosta começaram em 1917.",
+        "Os Jardins de Laribal, feitos entre 1917 e 1924, são o exemplo mais delicado: terraços ligados por caminhos e escadas, pérgolas, azulejos e jogos de água que lembram os jardins de Granada. É onde fica a Font del Gat.",
+        "Há também espaços mais novos, como o Jardim Botânico, aberto em 1999, com plantas das cinco regiões de clima mediterrâneo do mundo."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Jardins de Laribal",
+          "url": "https://ca.wikipedia.org/wiki/Jardins_de_Laribal"
+        },
+        {
+          "name": "Wikipédia em catalão: Jardí Botànic de Barcelona",
+          "url": "https://ca.wikipedia.org/wiki/Jard%C3%AD_Bot%C3%A0nic_de_Barcelona"
+        }
+      ],
+      "look": [
+        "A cascata escalonada da Font del Gat e a escada do Generalife, nos Jardins de Laribal."
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Teleférico",
+      "photo": "sight-montjuic-teleferico",
+      "text": [
+        "A linha entrou em serviço em 1970, substituindo o trecho superior do funicular, com cabines vermelhas abertas para quatro pessoas. Foi totalmente renovada entre 2004 e 2007, com 55 cabines fechadas para até oito passageiros.",
+        "Apesar do nome, tecnicamente é uma telecabine. Há três estações: Parc de Montjuïc, ao lado do funicular; Mirador, onde se para na descida; e Castell, no alto."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Telefèric de Montjuïc",
+          "url": "https://ca.wikipedia.org/wiki/Telef%C3%A8ric_de_Montju%C3%AFc"
+        }
+      ],
+      "look": [
+        "Do alto, a Sagrada Família, a catedral, o porto e os navios de cruzeiro."
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Mirador de l'Alcalde",
+      "photo": "sight-montjuic-mirador-alcalde",
+      "text": [
+        "Os jardins do mirante foram feitos entre 1962 e 1969, numa encosta íngreme perto do castelo, depois que este passou à cidade. São patamares ligados por escadas e rampas suaves, com lagos e cascata.",
+        "A fonte central é de Carles Buïgas, o mesmo autor da Fonte Mágica. No nível mais alto está a escultura Homenagem a Barcelona, de Josep Maria Subirachs, de 1969.",
+        "O mirante foi restaurado e reinaugurado em 2009."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Jardins del Mirador de l'Alcalde",
+          "url": "https://ca.wikipedia.org/wiki/Jardins_del_Mirador_de_l%27Alcalde"
+        }
+      ],
+      "look": [
+        "O chão: um mosaico de 420 m² de Joan Josep Tharrats, feito com seixos, paralelepípedos, fundos de garrafa, correntes, engrenagens e outras peças de máquinas descartadas."
+      ]
+    },
+    {
+      "see": 8,
+      "name": "MNAC",
+      "photo": "sight-montjuic-mnac",
+      "text": [
+        "O Palau Nacional foi construído como palácio central da Exposição de 1929, com projeto de Eugenio Cendoya e Enric Catà sob a supervisão de Pere Domènech i Roura. Abriga o museu desde 1934.",
+        "O acervo acompanha a arte catalã do românico até hoje. A coleção de pinturas românicas vem de igrejas dos Pireneus: a partir de 1918, colecionadores e negociantes começaram a arrancar afrescos das paredes, o que desencadeou um mercado de peças, algumas delas levadas para o exterior.",
+        "O edifício foi reformado a partir de 1990 por Gae Aulenti e outros arquitetos. Nas salas românicas, a iluminação foi pensada para evocar o ambiente das pequenas igrejas de montanha."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Museu Nacional d'Art de Catalunya",
+          "url": "https://ca.wikipedia.org/wiki/Museu_Nacional_d%27Art_de_Catalunya"
+        }
+      ],
+      "look": [
+        "As absides românicas remontadas nas salas.",
+        "A grande cúpula central e as quatro torres nos cantos do salão."
+      ]
+    },
+    {
+      "see": 9,
+      "name": "Poble Espanyol",
+      "photo": "sight-montjuic-poble-espanyol",
+      "text": [
+        "Construído para a Exposição de 1929, reúne em escala real 117 edifícios inspirados em 15 das atuais comunidades autônomas espanholas. A ideia partiu de Josep Puig i Cadafalch.",
+        "Os arquitetos Francesc Folguera e Ramon Reventós, o crítico Miquel Utrillo e o pintor Xavier Nogués viajaram pelo país e visitaram cerca de 1.600 localidades, fotografando e desenhando. O objetivo era uma síntese da arquitetura popular, não uma coleção de obras-primas.",
+        "O conjunto deveria durar apenas os seis meses da exposição, mas o sucesso de público o salvou."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Poble Espanyol de Barcelona",
+          "url": "https://ca.wikipedia.org/wiki/Poble_Espanyol_de_Barcelona"
+        }
+      ],
+      "look": [
+        "A porta de entrada com duas torres, inspirada em Ávila.",
+        "A praça principal, com arcadas nos quatro lados."
+      ]
+    }
+  ]
+}
