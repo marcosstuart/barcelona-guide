@@ -75,28 +75,22 @@ O texto original está em `content/gastronomia-catala.md`. Para o alterar, edite
 
 ## Publicar no GitHub Pages
 
-1. Crie um repositório no GitHub. No plano gratuito precisa ser **público**.
-2. Envie o projeto para o branch `main`:
+O site é servido a partir do branch `gh-pages`, que contém só a versão gerada. O código fica em `main`.
 
-   ```sh
-   git init -b main
-   git add .
-   git commit -m "Primeira versão"
-   git remote add origin https://github.com/<usuário>/<repositório>.git
-   git push -u origin main
-   ```
+Depois de qualquer alteração:
 
-3. No repositório, abra **Settings → Pages** e, em **Source**, escolha **GitHub Actions**.
-4. No aba **Actions**, espere que «Publicar no GitHub Pages» termine. Se o primeiro envio falhou porque o passo 3 ainda não estava feito, use **Run workflow**.
-5. O site fica em `https://<usuário>.github.io/<repositório>/`.
+```sh
+git add . && git commit -m "Descrição da mudança" && git push
+sh scripts/publicar.sh
+```
 
-Depois disso, cada envio para `main` publica o site automaticamente.
+O script gera o site, confere o conteúdo e envia a versão pronta. A página atualiza em um ou dois minutos.
 
 ### Domínio próprio (passo manual)
 
 1. No seu fornecedor de domínio, configure o DNS para o GitHub Pages (para um subdomínio, um registro `CNAME` para `<usuário>.github.io`).
 2. Em **Settings → Pages → Custom domain**, indique o domínio e ative **Enforce HTTPS** quando ficar disponível.
-3. Volte a rodar o workflow, para os endereços do site serem atualizados.
+3. Rode `sh scripts/publicar.sh` de novo, para os endereços do site serem atualizados.
 
 ## Créditos
 
