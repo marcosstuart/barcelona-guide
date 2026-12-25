@@ -1,0 +1,320 @@
+/** Verifica se os dados do site estão completos e fiéis a content/guia-original.md. Uso: npm run check */
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { attractions } from '../src/data/attractions.ts'
+import { beyond, regionCategories } from '../src/data/beyond.ts'
+import { access, dayTrips, overnight } from '../src/data/day-trips.ts'
+import { accessOf, separatePoints } from '../src/data/access.ts'
+import { tripPlans } from '../src/data/trip-plans.ts'
+import { trips, zones, lengths } from '../src/data/trips.ts'
+import { dishes, foodRegions } from '../src/data/food.ts'
+import { calendar } from '../src/data/calendar.ts'
+import { beyondRoutes } from '../src/data/beyond-routes.ts'
+import { itineraries } from '../src/data/itineraries.ts'
+import { areas, intro, organiseIntro, tips } from '../src/data/practical-tips.ts'
+import type { Block, Photo, Place } from '../src/data/types.ts'
+
+const root = join(import.meta.dirname, '..')
+const errors: string[] = []
+const fail = (msg: string) => errors.push(msg)
+
+// Os originais estão em português europeu; o site, em português do Brasil. Este mapa liga cada frase original à versão do site.
+const br: Record<string, string> = JSON.parse(readFileSync(join(root, 'content/pt-br.json'), 'utf8'))
+const tr = (s: string) => br[s] ?? s
+
+// Linhas do original que não têm de existir nos dados: títulos do documento e das secções.
+const HEADINGS = new Set([
+  'BARCELONA',
+  'Guia de lugares a visitar, história e curiosidades',
+  '1. OS GRANDES ÍCONES DE BARCELONA',
+  '2. O CENTRO HISTÓRICO E OS BAIRROS TRADICIONAIS',
+  '3. PARQUES, PASSEIOS E ESPAÇOS AO AR LIVRE',
+  '4. MONTJUÏC, MIRADOUROS E VISTAS DA CIDADE',
+  '5. OUTROS LUGARES QUE VALEM MUITO A PENA',
+  '6. COMO ORGANIZAR AS VISITAS',
+  '7. DICAS PRÁTICAS',
+])
+// Rótulos estruturais de cada ficha -> campo correspondente nos dados.
+const LABELS = {
+  'Descrição': 'description',
+  'Custo': 'cost',
+  'Reserva': 'booking',
+  'O que ver ou fazer': 'see',
+  'História e curiosidades': 'history',
+} as const
+type Field = (typeof LABELS)[keyof typeof LABELS]
+
+const clean = (line: string) => line.replace(/^\* /, '').replace(/^\d+\.\s+/, '')
+const blockStrings = (blocks: Block[]) => blocks.flatMap((b) => [...(b.p ? [b.p] : []), ...(b.list ?? [])])
+
+// 1. Número, ids e numeração das fichas
+if (attractions.length !== 22) fail(`Deviam existir exatamente 22 atrações; existem ${attractions.length}.`)
+const places: Place[] = [...attractions, ...beyond]
+const ids = new Set<string>()
+for (const p of places) {
+  if (ids.has(p.id)) fail(`Id repetido: "${p.id}".`)
+  ids.add(p.id)
+}
+const numbers = attractions.map((a) => a.n).sort((a, b) => a - b)
+if (numbers.some((n, i) => n !== i + 1)) fail(`Os números (n) das atrações têm de ir de 1 a 22 sem repetições; encontrado: ${numbers.join(', ')}.`)
+
+// 2. Texto do original presente nos dados
+const lines = readFileSync(join(root, 'content/guia-original.md'), 'utf8').split('\n').map((l) => l.trim())
+const general = new Set([
+  ...intro,
+  ...organiseIntro,
+  ...[...areas, ...tips].flatMap((g) => [g.title, ...blockStrings(g.blocks)]),
+])
+let current: (typeof attractions)[number] | undefined
+let field: Field | undefined
+const counts = new Map<string, { see: number; history: number }>()
+
+lines.forEach((line, i) => {
+  if (!line) return
+  const where = `linha ${i + 1} do original`
+  if (HEADINGS.has(line)) {
+    current = undefined
+    field = undefined
+    return
+  }
+  const number = /^(\d+)\.\s+/.exec(line)
+  if (number && lines[i + 1] === 'Descrição') {
+    current = attractions.find((a) => a.n === Number(number[1]))
+    field = undefined
+    if (!current) fail(`Falta a atração n.º ${number[1]} (${where}).`)
+    else {
+      counts.set(current.id, { see: 0, history: 0 })
+      if (current.name !== tr(clean(line))) fail(`O nome de "${current.id}" é "${current.name}" mas o original diz "${clean(line)}".`)
+    }
+    return
+  }
+  if (Object.hasOwn(LABELS, line)) {
+    field = LABELS[line as keyof typeof LABELS]
+    return
+  }
+  const text = tr(clean(line))
+  if (current && field) {
+    const value = current[field]
+    const strings = value.map((v) => (typeof v === 'string' ? [v] : blockStrings([v]))).flat()
+    if (field === 'see' || field === 'history') counts.get(current.id)![field]++
+    if (!strings.includes(text)) fail(`Texto ausente em "${current.id}", campo ${field} (${where}): "${text}"`)
+  } else if (!general.has(text)) {
+    fail(`Texto ausente nos dados (${where}): "${text}"`)
+  }
+})
+
+for (const a of attractions) {
+  const c = counts.get(a.id)
+  if (!c) {
+    fail(`A atração "${a.id}" não foi encontrada no original.`)
+    continue
+  }
+  if (a.see.length !== c.see) fail(`"${a.id}": "O que ver ou fazer" tem ${a.see.length} pontos nos dados e ${c.see} no original.`)
+  if (a.history.length !== c.history) fail(`"${a.id}": "História" tem ${a.history.length} parágrafos nos dados e ${c.history} no original.`)
+}
+
+// 2b. Parte II: cada linha publicável do original tem de existir na ficha ou rota certa.
+// Ficam de fora as instruções editoriais (cabeçalho, introdução das partes F e G, parte H).
+{
+  const fixes: { de: string; para: string }[] = JSON.parse(readFileSync(join(root, 'content/correcoes-parte-2.json'), 'utf8'))
+  const original = readFileSync(join(root, 'content/Barcelona_Catalunha_Parte_II_Guia.md'), 'utf8')
+  const all = fixes.reduce((t, f) => t.replace(f.de, () => f.para), original).split('\n').map((l) => l.trim())
+  const labels = Object.keys(LABELS)
+  let place: (typeof beyond)[number] | undefined
+  let route: (typeof beyondRoutes)[number] | undefined
+  let label = ''
+  let seen = 0
+  const tally = new Map<string, number>()
+  for (const [i, line] of all.entries()) {
+    if (!line || line === '---') continue
+    if (line.startsWith('# PARTE H')) break
+    const head = /^## (\d+)\. (.+)$/.exec(line)
+    const way = /^## Rota (\d+) — (.+)$/.exec(line)
+    if (head) {
+      place = beyond.find((b) => b.n === Number(head[1]))
+      route = undefined
+      label = ''
+      if (place?.name !== tr(head[2])) fail(`Parte II, linha ${i + 1}: falta ou difere a ficha "${head[2]}".`)
+    } else if (way) {
+      place = undefined
+      route = beyondRoutes.find((r) => r.n === Number(way[1]))
+      if (route?.title !== tr(way[2])) fail(`Parte II, linha ${i + 1}: falta ou difere a rota "${way[2]}".`)
+    } else if (line.startsWith('### ')) {
+      label = line.slice(4)
+      if (!labels.includes(label)) fail(`Parte II, linha ${i + 1}: secção desconhecida "${label}".`)
+    } else if (line.startsWith('#')) {
+      place = undefined
+      route = undefined
+    } else if (place || route) {
+      const text = tr(line.replace(/^- /, '').replace(/^\*\*(.+)\*\*$/, '$1'))
+      const strings = route
+        ? [...route.steps, route.profile]
+        : label === 'O que ver ou fazer'
+          ? [...place!.see, ...(place!.seeGroups ?? []).map((g) => g.title)]
+          : place![LABELS[label as keyof typeof LABELS]].flatMap((v) => (typeof v === 'string' ? [v] : blockStrings([v])))
+      if (!strings.includes(text)) fail(`Parte II, texto ausente (linha ${i + 1}): "${text}"`)
+      if (place && line.startsWith('- ') && label === 'O que ver ou fazer') tally.set(place.id, (tally.get(place.id) ?? 0) + 1)
+      seen++
+    }
+  }
+  if (beyond.length < 30 || beyondRoutes.length < 9) fail(`Parte II: esperava pelo menos 30 fichas e 9 rotas; há ${beyond.length} e ${beyondRoutes.length}.`)
+  for (const b of beyond) {
+    if (tally.has(b.id) && b.see.length !== tally.get(b.id)) fail(`"${b.id}": número de pontos em "O que ver" diferente do original.`)
+    if (b.seeGroups && b.seeGroups.flatMap((g) => g.items).join() !== b.see.join()) fail(`"${b.id}": seeGroups e see não coincidem.`)
+    if (!b.links.length) fail(`"${b.id}": falta a ligação oficial.`)
+    if (b.lat < 40.5 || b.lat > 42.9 || b.lng < 0.1 || b.lng > 3.4) fail(`"${b.id}": coordenadas fora da Catalunha.`)
+  }
+  for (const r of beyondRoutes) for (const id of r.places) if (!beyond.some((b) => b.id === id)) fail(`Rota ${r.n}: lugar desconhecido "${id}".`)
+  if (seen < 500) fail(`Parte II: só foram comparadas ${seen} linhas.`)
+  else console.log(`Parte II: ${seen} linhas comparadas.`)
+}
+
+// 3. Ligações "perto" e coordenadas
+for (const p of places)
+  for (const n of p.nearby) {
+    if (n === p.id) fail(`"${p.id}" aponta para si próprio em nearby.`)
+    else if (!ids.has(n)) fail(`"${p.id}": nearby aponta para um id desconhecido "${n}".`)
+  }
+const inBarcelona = (lat: number, lng: number) => lat >= 41.34 && lat <= 41.44 && lng >= 2.08 && lng <= 2.23
+for (const a of attractions)
+  if (!inBarcelona(a.lat, a.lng)) fail(`"${a.id}": coordenadas fora de Barcelona (${a.lat}, ${a.lng}).`)
+
+// 4. Fotografias
+let photos: Photo[] = []
+try {
+  photos = ['photos.json', 'photos-beyond.json', 'photos-food.json', 'photos-daytrips.json'].flatMap((f) => JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8')))
+} catch (e) {
+  fail(`Não foi possível ler src/data/photos.json: ${(e as Error).message}`)
+}
+const photoIds = new Set<string>()
+for (const photo of photos) {
+  if (photoIds.has(photo.id)) fail(`Fotografia com id repetido: "${photo.id}".`)
+  photoIds.add(photo.id)
+  for (const key of ['author', 'license', 'source', 'alt'] as const)
+    if (!String(photo[key] ?? '').trim()) fail(`Fotografia "${photo.id}": o campo ${key} está vazio.`)
+  for (const suffix of ['.jpg', '-800.jpg'])
+    if (!photo.file || !existsSync(join(root, 'public', photo.file + suffix)))
+      fail(`Fotografia "${photo.id}": falta o ficheiro public/${photo.file}${suffix}.`)
+}
+for (const p of places)
+  if (!photos.some((f) => f.place === p.id && f.role === 'hero')) fail(`"${p.id}": falta a fotografia principal (role "hero") em photos.json.`)
+
+// 4b. Fase 2: categorias, calendário e dados verificados
+if (regionCategories.length !== 8) fail(`Deviam existir 8 categorias regionais; existem ${regionCategories.length}.`)
+for (const c of regionCategories) if (!beyond.some((b) => b.categories.includes(c.id))) fail(`Categoria vazia: "${c.id}".`)
+if (calendar.length !== 12) fail('O calendário tem de ter 12 meses.')
+for (const m of calendar) for (const e of m.entries) if (!beyond.some((b) => b.id === e.id)) fail(`Calendário, ${m.month}: id desconhecido "${e.id}".`)
+{
+  const dir = join(root, 'src/data/verified')
+  const verified = Object.assign({}, ...(existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')) : []).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8'))))
+  for (const b of beyond) {
+    const v = verified[b.id]
+    if (!v) { fail(`"${b.id}": faltam os dados verificados.`); continue }
+    if (!['não', 'recomendado', 'sim'].includes(v.needsCar)) fail(`"${b.id}": needsCar inválido.`)
+    if (!Array.isArray(v.pending)) fail(`"${b.id}": pending tem de ser uma lista.`)
+    for (const k of ['transport', 'season', 'price', 'hours', 'booking'])
+      if (v[k] && (!v[k].text || !/^https?:\/\//.test(v[k].source))) fail(`"${b.id}": ${k} sem texto ou sem fonte.`)
+  }
+}
+
+// Nenhuma imagem pode servir duas fichas
+{
+  const used = new Map<string, string>()
+  for (const f of ['photos.json', 'photos-beyond.json', 'photos-food.json', 'photos-daytrips.json'])
+    for (const p of JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8'))) {
+      const other = used.get(p.source)
+      if (other) fail(`"${p.id}" e "${other}" usam a mesma fotografia.`)
+      used.set(p.source, p.id)
+    }
+}
+
+// 5. Itinerários
+if (itineraries.length !== 3) fail(`Deviam existir 3 itinerários; existem ${itineraries.length}.`)
+itineraries.forEach((it, i) => {
+  if (it.day !== i + 1) fail(`O itinerário na posição ${i + 1} tem day = ${it.day}.`)
+  if (!photoIds.has(it.photoId)) fail(`Dia ${it.day}: a fotografia "${it.photoId}" não existe.`)
+  for (const stop of it.stops) {
+    const where = `Dia ${it.day}, paragem "${stop.name}"`
+    if (!ids.has(stop.placeId)) fail(`${where}: placeId desconhecido "${stop.placeId}".`)
+    if (!photoIds.has(stop.photoId)) fail(`${where}: a fotografia "${stop.photoId}" não existe.`)
+    if (!inBarcelona(stop.lat, stop.lng)) fail(`${where}: coordenadas fora de Barcelona (${stop.lat}, ${stop.lng}).`)
+  }
+})
+
+// 6. Roteiros e comida
+{
+  const roads = JSON.parse(readFileSync(join(root, 'src/data/trips-lines.json'), 'utf8'))
+  const all = new Set([...attractions, ...beyond].map((p) => p.id))
+  const seen = new Set<string>()
+  for (const t of trips) {
+    if (seen.has(t.id)) fail(`Roteiro repetido: "${t.id}".`)
+    seen.add(t.id)
+    if (!lengths.some((l) => l.days === t.days.length)) fail(`Roteiro "${t.id}": ${t.days.length} dias não tem grupo.`)
+    if (!photos.some((p) => p.id === t.cover || p.place === t.cover)) fail(`Roteiro "${t.id}": falta a fotografia "${t.cover}".`)
+    if (t.days.at(-1)!.sleep) fail(`Roteiro "${t.id}": o último dia tem de acabar em casa.`)
+    t.days.forEach((d, i) => {
+      for (const s of d.stops) if (!all.has(s)) fail(`Roteiro "${t.id}": lugar desconhecido "${s}".`)
+      if (d.sleep && !zones[d.sleep]) fail(`Roteiro "${t.id}": zona desconhecida.`)
+      if (d.drive && !roads[`${t.id}-${i + 1}`]) fail(`Roteiro "${t.id}", dia ${i + 1}: falta a distância (npm run routes:trips).`)
+    })
+    if (/hotel|hotéis/i.test(JSON.stringify(t))) fail(`Roteiro "${t.id}": não indicar hotéis.`)
+  }
+  // Programas diários, passeios de um dia e dados práticos
+  const dayIds = new Set(dayTrips.map((t) => t.id))
+  for (const t of trips) {
+    const plans = tripPlans[t.id]
+    if (plans?.length !== t.days.length) { fail(`Roteiro "${t.id}": ${plans?.length ?? 0} programas para ${t.days.length} dias.`); continue }
+    plans.forEach((p, i) => {
+      if (typeof p === 'string') { if (!dayIds.has(p)) fail(`Roteiro "${t.id}", dia ${i + 1}: passeio desconhecido "${p}".`) }
+      else if (p.steps.length < 2 || p.steps.some((s) => !s.at || !s.what)) fail(`Roteiro "${t.id}", dia ${i + 1}: programa incompleto.`)
+    })
+  }
+  for (const id of Object.keys(tripPlans)) if (!seen.has(id)) fail(`Programa sem roteiro: "${id}".`)
+  const transport = JSON.parse(readFileSync(join(root, 'src/data/practical/transport.json'), 'utf8'))
+  const cityInfo = JSON.parse(readFileSync(join(root, 'src/data/practical/city.json'), 'utf8'))
+  for (const t of dayTrips) {
+    if (t.place && !all.has(t.place)) fail(`Passeio "${t.id}": lugar desconhecido.`)
+    if (!access[t.access] || t.plan.steps.length < 4 || !t.book || !t.rain || !t.kids) fail(`Passeio "${t.id}": incompleto.`)
+    if (!photos.some((p) => p.id === t.cover || p.place === t.cover)) fail(`Passeio "${t.id}": falta a fotografia "${t.cover}".`)
+    if (!roads[`dia-${t.id}`]) fail(`Passeio "${t.id}": falta a distância (npm run routes:trips).`)
+    for (const k of t.info ?? [t.place === 'la-molina-masella' ? 'la-molina' : t.id]) if (!transport[k]) fail(`Passeio "${t.id}": faltam dados de transporte "${k}".`)
+    for (const s of t.stops) if (s.lat < 40.5 || s.lat > 42.9 || s.lng < 0.1 || s.lng > 3.4) fail(`Passeio "${t.id}": coordenadas fora da Catalunha.`)
+  }
+  for (const o of overnight) { if (!all.has(o.place)) fail(`Noite fora: lugar desconhecido "${o.place}".`); for (const id of o.trips) if (!seen.has(id)) fail(`Noite fora: roteiro desconhecido "${id}".`) }
+  for (const b of beyond) if (!b.categories.includes('festas') && !accessOf[b.id]) fail(`"${b.id}": falta o nível de acesso.`)
+  for (const [id, pts] of Object.entries(separatePoints)) for (const p of pts) if (!all.has(id) || (p.transport && !transport[p.transport])) fail(`Pontos separados "${id}": dados em falta.`)
+  for (const a of attractions) {
+    const c = cityInfo[a.id]
+    if (!c?.visit) { fail(`"${a.id}": faltam os dados práticos.`); continue }
+    for (const k of ['price', 'hours', 'metro', 'booking']) if (c[k] && (!c[k].text || !/^https?:/.test(c[k].source))) fail(`"${a.id}": ${k} sem texto ou sem fonte.`)
+  }
+  // O texto de gastronomia tem de aparecer inteiro
+  const clean = (s: string) => s.replace(/^(- |\d+\. )|\*\*/g, '').replace(/^\s+|\s+$/g, '')
+  const food = clean(JSON.stringify(await import('../src/data/food.ts')).replace(/\*\*/g, ''))
+  for (const line of readFileSync(join(root, 'content/gastronomia-catala.md'), 'utf8').split('\n')) {
+    if (!line.trim() || /^(#{1,2} |---|\|---|\| Época)/.test(line)) continue
+    for (const part of clean(line.replace(/^### /, '')).split(/(?<=^[^:|]{1,60}:) |\|/).map((x) => x.trim().replace(/:$/, '')).filter(Boolean))
+      if (![tr(part), ...Object.keys(br).filter((k) => k.replace(/\*\*/g, '').includes(part)).map((k) => br[k].replace(/\*\*/g, ''))].some((t) => food.includes(JSON.stringify(t).slice(1, -1)))) fail(`Gastronomia: falta "${part.slice(0, 80)}".`)
+  }
+  if (dishes.length !== 15 || foodRegions.length !== 6) fail('Gastronomia: número de pratos ou regiões inesperado.')
+}
+
+// 7. Português do Brasil: a conversão não altera números nem ligações, e não sobram termos europeus
+{
+  const numbers = (s: string) => (s.match(/\d+(?:[.,:]\d+)*/g) ?? []).sort().join(' ')
+  const urls = (s: string) => (s.match(/https?:\/\/[^\s)]+/g) ?? []).sort().join(' ')
+  for (const [from, to] of Object.entries(br)) if (numbers(from) !== numbers(to) || urls(from) !== urls(to)) fail(`Conversão alterou um número ou uma ligação: "${to.slice(0, 80)}".`)
+  const european = /(?<![\p{L}])(autocarros?|comboios?|paragens|telemóve(l|is)|pequeno-almoço|gelados?|sumos?|miradouros?|factos?|secç(ão|ões)|quilómetros?|Pirenéus|bilhetes?|bilheteiras?|ecrãs?|alojamentos?|ementas?|regist(o|ar)|equipas?|planear|[\p{L}]*[óé](?:mic|nic)[oa]s?|património|autoestradas?|connosco|contigo|contactos?|estás|tens|podes|queres|encontrarás)(?![\p{L}])/iu
+  const scan = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? scan(join(dir, e.name)) : /\.(tsx?|json)$/.test(e.name) ? [join(dir, e.name)] : []))
+  for (const file of [...scan(join(root, 'src')), join(root, 'index.html')])
+    readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+      const m = european.exec(line.replace(/https?:\/\/\S+/g, '').replace(/"(title|author)": .*/, '').replace(/^\s*(\/\/|\/\*).*/, ''))
+      if (m) fail(`Português europeu em ${file.slice(root.length + 1)}:${i + 1}: "${m[1]}".`)
+    })
+}
+
+if (errors.length) {
+  console.error(`Verificação falhou com ${errors.length} problema(s):\n- ${errors.join('\n- ')}`)
+  process.exit(1)
+}
+console.log(`OK: ${attractions.length} atrações, ${beyond.length} na Catalunha, ${itineraries.length} itinerários, ${trips.length} roteiros, ${dayTrips.length} passeios de um dia, ${dishes.length} pratos, ${photos.length} fotografias.`)

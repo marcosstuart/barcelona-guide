@@ -1,0 +1,62 @@
+[
+  {
+    "id": "passeio-vic",
+    "place": "passeio",
+    "role": "gallery",
+    "file": "images/passeios/vic",
+    "width": 1600,
+    "height": 1200,
+    "alt": "A Plaça Major de Vic",
+    "caption": "A Plaça Major de Vic, com a Casa Costa.",
+    "title": "022 Plaça Major (Vic), banda oest, amb la Casa Costa al bell mig.jpg",
+    "author": "Enric",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:022_Pla%C3%A7a_Major_(Vic),_banda_oest,_amb_la_Casa_Costa_al_bell_mig.jpg"
+  },
+  {
+    "id": "passeio-colonia-guell",
+    "place": "passeio",
+    "role": "gallery",
+    "file": "images/passeios/colonia-guell",
+    "width": 1600,
+    "height": 1066,
+    "alt": "A cripta de Gaudí na Colònia Güell",
+    "caption": "A cripta da Colònia Güell, de Antoni Gaudí.",
+    "title": "Cripta de la Colònia Güell (16906218441).jpg",
+    "author": "rob Stoeltje from loenen, netherlands",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cripta_de_la_Col%C3%B2nia_G%C3%BCell_(16906218441).jpg"
+  },
+  {
+    "id": "passeio-cardona",
+    "place": "passeio",
+    "role": "gallery",
+    "file": "images/passeios/cardona",
+    "width": 1600,
+    "height": 1066,
+    "alt": "Cardona e o seu castelo",
+    "caption": "Cardona e o castelo.",
+    "title": "Cardona - 2026.jpg",
+    "author": "Jorge Franganillo",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cardona_-_2026.jpg"
+  },
+  {
+    "id": "passeio-penedes",
+    "place": "passeio",
+    "role": "gallery",
+    "file": "images/passeios/penedes",
+    "width": 1600,
+    "height": 1066,
+    "alt": "Vinhas no Alt Penedès",
+    "caption": "Vinhas no Alt Penedès, a terra do cava.",
+    "title": "Vinyes de Foix, Alt Penedès - 51795859245.jpg",
+    "author": "Angela Llop",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vinyes_de_Foix,_Alt_Pened%C3%A8s_-_51795859245.jpg"
+  }
+]

@@ -1,0 +1,332 @@
+{
+  "sitges": {
+    "transport": {
+      "text": "Rodalies, linha R2 Sud, a partir de Estació de França, Passeig de Gràcia ou Sants, no sentido Vilanova i la Geltrú ou Sant Vicenç de Calders.",
+      "source": "https://www.visitsitges.com/en/how-to-get-to-sitges/"
+    },
+    "needsCar": "não",
+    "season": null,
+    "price": {
+      "text": "Cau Ferrat e Maricel: 12 €; Fundació Stämpfli: 5 €; Palau de Maricel: 10 €. Gratuito para menores de 16 anos (consultado em dezembro de 2026).",
+      "source": "https://www.museusdesitges.cat/en/fees"
+    },
+    "hours": {
+      "text": "Cau Ferrat e Maricel, de abril a outubro: terça a domingo, 10h–19h; fechados às segundas-feiras.",
+      "source": "https://www.museusdesitges.cat/en/schedule"
+    },
+    "booking": {
+      "text": "Palau de Maricel: visitas guiadas com lotação limitada; recomenda-se compra antecipada.",
+      "source": "https://www.museusdesitges.cat/en/schedule"
+    },
+    "pending": [
+      "Horário de inverno dos museus de Sitges",
+      "Tempo de viagem de trem",
+      "Preço atual da passagem de trem"
+    ],
+    "corrections": []
+  },
+  "montserrat": {
+    "transport": {
+      "text": "Trem FGC, linha R5, saindo de Barcelona-Plaça Espanya; depois Aeri (teleférico) ou trem de cremalheira (baldeação em Monistrol de Montserrat).",
+      "source": "https://www.montserratvisita.com/en/how-to-get-there/cremallera-train"
+    },
+    "needsCar": "não",
+    "season": null,
+    "price": {
+      "text": "Museu de Montserrat: 12 €; reduzido 10 € (consultado em dezembro de 2026).",
+      "source": "https://www.montserratvisita.com/en/culture/montserrat-museum"
+    },
+    "hours": {
+      "text": "Museu de Montserrat: 10h–17h45; a 25 de dezembro, 10h–14h.",
+      "source": "https://www.montserratvisita.com/en/practical-information/opening-hours"
+    },
+    "booking": null,
+    "pending": [
+      "Preço do acesso à basílica e à imagem de La Moreneta",
+      "Regras de reserva para La Moreneta e Escolania",
+      "Preços do FGC, do Aeri e do trem de cremalheira",
+      "Horários atuais da basílica e da Escolania"
+    ],
+    "corrections": []
+  },
+  "girona": {
+    "transport": {
+      "text": "Trem de alta velocidade (AVE) até Girona; menos de uma hora saindo de Barcelona.",
+      "source": "https://costabrava.org/en/travel-info/how-to-get-there/"
+    },
+    "needsCar": "não",
+    "season": null,
+    "price": {
+      "text": "Catedral e Basílica de Sant Feliu: 7,50 €; reduzido 5 €; menores de 16 anos 1,50 €; menores de 8 grátis (consultado em dezembro de 2026).",
+      "source": "https://tickets.catedraldegirona.cat/en/girona-cathedral-and-the-basilica-of-sant-feliu"
+    },
+    "hours": {
+      "text": "Museu de História dos Judeus (6 €): terça a sábado 10h–18h (julho e agosto até as 19h); domingo, segunda e feriados 10h–14h.",
+      "source": "https://web2.girona.cat/call/cat/info.php"
+    },
+    "booking": {
+      "text": "A Catedral vende ingressos online no seu site oficial, incluindo o ingresso combinado do conjunto episcopal (12 €).",
+      "source": "https://tickets.catedraldegirona.cat/en/girona-episcopal"
+    },
+    "pending": [
+      "Horário atual da Catedral",
+      "Horário e preço dos Banhos Árabes",
+      "Estação de partida e duração exata do trem"
+    ],
+    "corrections": []
+  },
+  "figueres": {
+    "transport": {
+      "text": "Trem regional até Figueres (estação no centro) ou alta velocidade até Figueres-Vilafant, a 1,5 km do centro, com ônibus de conexão.",
+      "source": "https://visitfigueres.cat/en/useful-information/how-to-get-here/"
+    },
+    "needsCar": "não",
+    "season": null,
+    "price": {
+      "text": "Teatro-Museu Dalí: a partir de 18,50 €; reduzido a partir de 15 €; grátis até os 8 anos (consultado em dezembro de 2026).",
+      "source": "https://salvador-dali.org/museus/teatre-museu-dali/info-practica/en_horaris-i-preus"
+    },
+    "hours": {
+      "text": "1 out.–31 dez.: terça a domingo, 10h30–18h. Julho e agosto: todos os dias, 9h–20h. Varia ao longo do ano.",
+      "source": "https://salvador-dali.org/museus/teatre-museu-dali/info-practica/en_horaris-i-preus"
+    },
+    "booking": {
+      "text": "O museu vende ingressos online; é preciso baixar a confirmação e apresentar o código de reserva. Sem trocas ou reembolsos.",
+      "source": "https://salvador-dali.org/museus/teatre-museu-dali/info-practica/en_horaris-i-preus"
+    },
+    "pending": [
+      "Preço e horários do Castell de Sant Ferran",
+      "Duração da viagem de trem",
+      "Calendário de 2027 do Teatro-Museu"
+    ],
+    "corrections": []
+  },
+  "tarragona": {
+    "transport": {
+      "text": "Rodalies regionais, linhas R14 ou R15, saindo de Barcelona (Estació de França ou Sants).",
+      "source": "https://rodalies.gencat.cat/en/sobre-rodalies/linies-i-estacions/servei_regionals/r15/index.html"
+    },
+    "needsCar": "não",
+    "season": null,
+    "price": {
+      "text": "Monumentos do Museu d'Història: 5 € por recinto; ingresso conjunto de 5 recintos 15 € (consultado em dezembro de 2026).",
+      "source": "https://www.tarragona.cat/patrimoni/museu-historia/visites/preus-i-venda-dentrades"
+    },
+    "hours": {
+      "text": "Inverno (27 out.–31 mar.): terça a sábado, abertura 9h/9h30 e fechamento 18h30–20h conforme o recinto; domingo 9h30–14h30; fecha às segundas, salvo feriados.",
+      "source": "https://www.tarragona.cat/patrimoni/museu-historia/horaris/horaris-dels-espais-patrimonials"
+    },
+    "booking": null,
+    "pending": [
+      "Funcionamento e preço do Museu Nacional Arqueològic",
+      "Preço da visita à Catedral",
+      "Duração da viagem e eventuais obras na linha"
+    ],
+    "corrections": []
+  },
+  "portaventura": {
+    "transport": {
+      "text": "Rodalies, linhas R17 ou RT2, até a estação PortAventura. Há plano de transporte alternativo por obras entre Garraf e Sitges: confirmar antes.",
+      "source": "https://www.portaventuraworld.com/en/destination/planning/how-to-get-to-portaventura"
+    },
+    "needsCar": "não",
+    "season": {
+      "text": "Temporada de Natal no PortAventura Park: 20 de novembro de 2026 a 6 de janeiro de 2027.",
+      "source": "https://www.portaventuraworld.com/en/tickets"
+    },
+    "price": {
+      "text": "Online, 1 dia, adulto: PortAventura Park a partir de 50 €; Ferrari Land a partir de 24 €; 2 parques a partir de 55 € (consultado em dezembro de 2026).",
+      "source": "https://www.portaventuraworld.com/en/tickets"
+    },
+    "hours": null,
+    "booking": {
+      "text": "Ingressos à venda no site oficial; a Rodalies vende ingresso combinado trem + parque (válido até 6 de janeiro de 2027).",
+      "source": "https://rodalies.gencat.cat/en/nou-bitllets-combinats/portaventura/index.html"
+    },
+    "pending": [
+      "Calendário e horários de abertura de 2027",
+      "Temporada do Caribe Aquatic Park em 2027",
+      "Estação de partida em Barcelona"
+    ],
+    "corrections": []
+  },
+  "costa-brava": {
+    "transport": {
+      "text": "De trem (Sants ou Passeig de Gràcia; R11 para o norte) ou ônibus direto da Sarfa para várias localidades. Depende da área escolhida.",
+      "source": "https://costabrava.org/en/blog/from-barcelona-to-the-costa-brava-by-public-transport/"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Restrições de acesso e estacionamento em enseadas em 2027",
+      "Estado atual dos trechos do Camí de Ronda",
+      "Temporada dos passeios de barco"
+    ],
+    "corrections": []
+  },
+  "tossa-de-mar": {
+    "transport": {
+      "text": "Ônibus Moventis Sarfa (linha 2) saindo da Estació del Nord; alternativa: Rodalies R1 até Blanes e depois ônibus.",
+      "source": "https://visittossa.com/en/how-to-get-there/"
+    },
+    "needsCar": "não",
+    "season": {
+      "text": "A Vila Vella fica aberta o ano todo, com acesso livre.",
+      "source": "https://visittossa.com/en/cultural-heritage/tossa-throughout-time/the-walled-vila-vella/"
+    },
+    "price": {
+      "text": "Museu do Farol: 3 €; reduzido 1,50 € (consultado em dezembro de 2026).",
+      "source": "https://visittossa.com/en/cultural-heritage/art-and-culture/tossas-lighthouse/"
+    },
+    "hours": {
+      "text": "O Museu Municipal está fechado para obras de reforma.",
+      "source": "https://visittossa.com/en/cultural-heritage/art-and-culture/municipal-museum/"
+    },
+    "booking": null,
+    "pending": [
+      "Data de reabertura do Museu Municipal",
+      "Horários atuais do Museu do Farol",
+      "Horários da linha de ônibus no inverno de 2026/2027"
+    ],
+    "corrections": [
+      "A filmagem de 'Pandora and the Flying Dutchman' em Tossa foi em 1950 (1951 é o ano de estreia): https://www.catalunya.com/tossa-de-mar-2-1-172023?language=en",
+      "O Museu Municipal, indicado como visitável, está fechado para reforma: https://visittossa.com/en/cultural-heritage/art-and-culture/municipal-museum/"
+    ]
+  },
+  "cadaques": {
+    "transport": {
+      "text": "Ônibus Moventis Sarfa, linha 3, de Barcelona (Estació del Nord) até Cadaqués.",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/3_bcn_costa_brava_nord_092025-062026.pdf"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": {
+      "text": "Casa-Museu de Portlligat (casa e olival): 15,50 €; reduzido 12 €. Julho e agosto: 18,50 € / 14 € (consultado em dezembro de 2026).",
+      "source": "https://salvador-dali.org/museus/casa-salvador-dali-portlligat/info-practica/en_horaris-i-preus"
+    },
+    "hours": {
+      "text": "1 nov.–31 dez.: terça a domingo, 10h30–18h. O calendário publicado indica fechamento de 7 de janeiro a 11 de fevereiro.",
+      "source": "https://salvador-dali.org/museus/casa-salvador-dali-portlligat/info-practica/en_horaris-i-preus"
+    },
+    "booking": {
+      "text": "Reserva antecipada obrigatória; é preciso retirar o ingresso meia hora antes, sob pena de cancelamento sem reembolso.",
+      "source": "https://salvador-dali.org/museus/casa-salvador-dali-portlligat/info-practica/en_horaris-i-preus"
+    },
+    "pending": [
+      "Horários de ônibus em vigor no inverno de 2026/2027",
+      "Restrições sazonais de acesso ao Cap de Creus",
+      "Duração da viagem saindo de Barcelona"
+    ],
+    "corrections": []
+  },
+  "begur": {
+    "transport": {
+      "text": "Sem trem direto: trem até Flaçà, ônibus até Palafrugell e outro até Begur (Moventis Sarfa).",
+      "source": "https://visitbegur.cat/en/plan/how-to-get-there/"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": null,
+    "hours": null,
+    "booking": {
+      "text": "Passagens de ônibus online na Moventis ou no Posto de Turismo de Begur.",
+      "source": "https://visitbegur.cat/en/plan/how-to-get-there/"
+    },
+    "pending": [
+      "Ônibus direto saindo de Barcelona e respectivos horários",
+      "Acesso a Calella, Llafranc e Tamariu de transporte público no inverno",
+      "Regras de estacionamento e acesso às praias em 2027"
+    ],
+    "corrections": []
+  },
+  "besalu": {
+    "transport": {
+      "text": "Ônibus TEISA, linha Barcelona–Olot por Banyoles, com ponto em Besalú.",
+      "source": "https://www.teisa-bus.com/pdf/pdf_linies80.pdf"
+    },
+    "needsCar": "não",
+    "season": null,
+    "price": null,
+    "hours": null,
+    "booking": {
+      "text": "Visitas guiadas de Natal de 21 de dezembro de 2026 a 4 de janeiro de 2027; reservas em turisme@ajbesalu.cat.",
+      "source": "https://besalu.cat/visites-guiades-a-lexcepcional-patrimoni-de-besalu-durant-els-dies-de-nadal-des-del-21-de-desembre-2026-fins-el-4-de-gener-de-2027-mes-informacio-i-reserves-a-turismeajbesalu-cat/"
+    },
+    "pending": [
+      "Preço atual da visita ao mikvé e das visitas guiadas",
+      "Horários do mikvé",
+      "Ponto de partida e horários atuais do ônibus",
+      "Tarifas de estacionamento"
+    ],
+    "corrections": []
+  },
+  "peratallada-pals": {
+    "transport": {
+      "text": "Sem conexão direta confirmada: trem até Flaçà e ônibus Moventis. A linha 22 liga La Bisbal, Peratallada, Pals, Begur e Palafrugell.",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/22_la_bisbal-pals-palafrugell_tot_any.pdf"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": {
+      "text": "Torre de les Hores (Pals): 3 €; grátis para menores de 10 anos (consultado em dezembro de 2026).",
+      "source": "https://www.pals.cat/ca/agenda/visita-la-torre-de-les-hores/"
+    },
+    "hours": {
+      "text": "Torre de les Hores, 19 out. 2026–14 mar. 2027: sábados, domingos e feriados, 10h30–14h30 e 15h–17h30.",
+      "source": "https://www.pals.cat/ca/agenda/visita-la-torre-de-les-hores/"
+    },
+    "booking": null,
+    "pending": [
+      "Tarifas atuais de estacionamento em Peratallada e Pals",
+      "Frequência do ônibus no fim de semana",
+      "Monumentos visitáveis em Peratallada"
+    ],
+    "corrections": []
+  },
+  "rupit": {
+    "transport": {
+      "text": "Ônibus Sagalés, linha Barcelona–Vic–Rupit (indicada pela prefeitura; horários no site da Sagalés).",
+      "source": "https://www.rupitpruit.cat/turisme/com-arribar-hi/"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Horários e número da linha de ônibus",
+      "Preço do estacionamento",
+      "Estado do percurso até o Salt de Sallent"
+    ],
+    "corrections": []
+  },
+  "montblanc": {
+    "transport": {
+      "text": "Rodalies regional, linha R14 (Barcelona–Lleida via Tarragona e Reus), até Montblanc.",
+      "source": "https://rodalies.gencat.cat/en/sobre-rodalies/linies-i-estacions/servei_regionals/r14/index.html"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": {
+      "text": "Mosteiro de Poblet: 10,50 €; reduzido 7,50 €; ingresso conjunto da Rota do Cister 18 € (consultado em dezembro de 2026).",
+      "source": "https://www.poblet.cat/ca/visita-turistica/"
+    },
+    "hours": {
+      "text": "Muralha (3 €), jan.–fev.: quinta a sábado 10h–14h e 16h–18h; domingos e feriados 10h–14h; fecha 1 e 6 jan. e 28–31 jan.",
+      "source": "https://www.montblancmedieval.cat/que-fer/visites-guiades/visita-lliure-a-la-muralla"
+    },
+    "booking": {
+      "text": "Visita guiada monumental: é obrigatório comprar o ingresso antecipadamente online.",
+      "source": "https://www.montblancmedieval.cat/que-fer/visites-guiades/visites-guiades-codetickets"
+    },
+    "pending": [
+      "Acesso a Poblet e Santes Creus sem carro",
+      "Horários de Santes Creus",
+      "Programa e datas da Setmana Medieval de 2027"
+    ],
+    "corrections": []
+  }
+}

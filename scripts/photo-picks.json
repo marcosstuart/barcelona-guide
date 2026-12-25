@@ -1,0 +1,522 @@
+[
+  {
+    "id": "home",
+    "place": "home",
+    "role": "hero",
+    "title": "File:Evening light over Barcelona.jpg",
+    "alt": "Vista aérea de Barcelona ao entardecer, com o porto e o mar em primeiro plano, a malha do Eixample e as montanhas ao fundo",
+    "caption": "Barcelona ao entardecer, do porto até à serra de Collserola."
+  },
+  {
+    "id": "sagrada-familia",
+    "place": "sagrada-familia",
+    "role": "hero",
+    "title": "File:SF octubre 26.jpg",
+    "alt": "As torres da Sagrada Família, com gruas, vistas por entre árvores e refletidas no lago",
+    "caption": "A Sagrada Família vista do lago da Plaça de Gaudí."
+  },
+  {
+    "id": "sagrada-familia-natividade",
+    "place": "sagrada-familia",
+    "role": "gallery",
+    "title": "File:Detalle da Sagrada Familia. Barcelona B22.jpg",
+    "alt": "Grupo escultórico em pedra num nicho rodeado de relevos na Sagrada Família",
+    "caption": "Detalhe escultórico da Sagrada Família."
+  },
+  {
+    "id": "sagrada-familia-vitrais",
+    "place": "sagrada-familia",
+    "role": "gallery",
+    "title": "File:Sagrada Familia Stained Glass 10.jpg",
+    "alt": "Vitrais em tons de vermelho, laranja e azul no interior da Sagrada Família",
+    "caption": "Os vitrais tingem o interior da basílica."
+  },
+  {
+    "id": "park-guell",
+    "place": "park-guell",
+    "role": "hero",
+    "title": "File:Güell BCN edited.jpg",
+    "alt": "Escadaria monumental do Park Güell com a fonte ao centro e a Sala Hipóstila no topo",
+    "caption": "A escadaria principal do Park Güell."
+  },
+  {
+    "id": "park-guell-drac",
+    "place": "park-guell",
+    "role": "gallery",
+    "title": "File:Reptil Parc Guell Barcelona.jpg",
+    "alt": "Salamandra revestida de mosaico colorido na escadaria do Park Güell",
+    "caption": "El Drac, a salamandra em trencadís."
+  },
+  {
+    "id": "park-guell-pavilhoes",
+    "place": "park-guell",
+    "role": "gallery",
+    "title": "File:Parc guell - panoramio.jpg",
+    "alt": "Os dois pavilhões de entrada do Park Güell com a cidade e o mar ao fundo",
+    "caption": "Os pavilhões da entrada, com Barcelona ao fundo."
+  },
+  {
+    "id": "casa-amatller",
+    "place": "passeig-de-gracia",
+    "role": "gallery",
+    "title": "File:Casa Amatller BCN.jpg",
+    "alt": "Fachada da Casa Amatller, com o seu remate escalonado",
+    "caption": "Casa Amatller, no Passeig de Gràcia."
+  },
+  {
+    "id": "casa-lleo-morera",
+    "place": "passeig-de-gracia",
+    "role": "gallery",
+    "title": "File:DiM Lleo Morera 9826 copia.jpg",
+    "alt": "Fachada de esquina da Casa Lleó Morera, coroada por um pequeno templete",
+    "caption": "Casa Lleó Morera, de Lluís Domènech i Montaner."
+  },
+  {
+    "id": "casa-batllo",
+    "place": "casa-batllo",
+    "role": "hero",
+    "title": "File:Casa Batllo Overview Barcelona Spain cut.jpg",
+    "alt": "Fachada da Casa Batlló, com varandas em forma de máscara e telhado ondulado",
+    "caption": "A fachada da Casa Batlló, no Passeig de Gràcia."
+  },
+  {
+    "id": "la-pedrera",
+    "place": "la-pedrera",
+    "role": "hero",
+    "title": "File:Casa Milà, general view.jpg",
+    "alt": "Fachada ondulada em pedra da Casa Milà, com varandas de ferro forjado",
+    "caption": "La Pedrera, na esquina do Passeig de Gràcia."
+  },
+  {
+    "id": "la-pedrera-anoitecer",
+    "place": "la-pedrera",
+    "role": "gallery",
+    "title": "File:Casa Milà - Barcelona, Spain - Jan 2007.jpg",
+    "alt": "A Casa Milà iluminada ao anoitecer, sob um céu azul escuro",
+    "caption": "La Pedrera ao anoitecer."
+  },
+  {
+    "id": "catedral",
+    "place": "barri-gotic",
+    "role": "gallery",
+    "title": "File:Barcelona Cathedral Saint Eulalia.jpg",
+    "alt": "Fachada gótica da Catedral de Barcelona com a torre central",
+    "caption": "A Catedral de Barcelona."
+  },
+  {
+    "id": "placa-del-rei",
+    "place": "barri-gotic",
+    "role": "gallery",
+    "title": "File:Palau Reial Major 2574.jpg",
+    "alt": "A Plaça del Rei com o Palácio Real Maior e a torre-mirante",
+    "caption": "O Palácio Real Maior, na Plaça del Rei."
+  },
+  {
+    "id": "placa-sant-jaume",
+    "place": "barri-gotic",
+    "role": "gallery",
+    "title": "File:Barcelona - Plaça Sant Jaume.jpg",
+    "alt": "A Plaça Sant Jaume, ampla e quase vazia, com o Palau de la Generalitat",
+    "caption": "O Palau de la Generalitat, na Plaça Sant Jaume."
+  },
+  {
+    "id": "santa-maria-del-mar",
+    "place": "santa-maria-del-mar",
+    "role": "hero",
+    "title": "File:Santa Maria del Mar - Nau interior.JPG",
+    "alt": "Nave de Santa Maria del Mar com colunas altas e abóbadas góticas",
+    "caption": "O interior de Santa Maria del Mar."
+  },
+  {
+    "id": "santa-maria-del-mar-fachada",
+    "place": "santa-maria-del-mar",
+    "role": "gallery",
+    "title": "File:Santa Maria del Mar, Barcelona 05.jpg",
+    "alt": "Fachada principal de Santa Maria del Mar, com rosácea e duas torres octogonais",
+    "caption": "A fachada principal e a rosácea."
+  },
+  {
+    "id": "la-rambla-boqueria",
+    "place": "la-rambla-boqueria",
+    "role": "hero",
+    "title": "File:Barcelona - Mercat de Sant Josep (la Boqueria) - Entrance.jpg",
+    "alt": "Arco de entrada do Mercat de la Boqueria, com vitrais coloridos e o brasão",
+    "caption": "A entrada do Mercat de Sant Josep, conhecido como La Boqueria."
+  },
+  {
+    "id": "palau-de-la-musica",
+    "place": "palau-de-la-musica",
+    "role": "hero",
+    "title": "File:Palau de la Música Catalana, the Catalan Concert Hall.jpg",
+    "alt": "Sala de concertos do Palau de la Música Catalana, com a claraboia de vidro colorido e o palco",
+    "caption": "A sala de concertos vista do balcão."
+  },
+  {
+    "id": "parc-de-la-ciutadella",
+    "place": "parc-de-la-ciutadella",
+    "role": "hero",
+    "title": "File:Ciutadella Park fountain.jpg",
+    "alt": "A Cascata Monumental do Parc de la Ciutadella refletida no lago",
+    "caption": "A Cascata Monumental."
+  },
+  {
+    "id": "arc-de-triomf",
+    "place": "arc-de-triomf",
+    "role": "hero",
+    "title": "File:Barcelona - Arc de Triomf (2).JPG",
+    "alt": "O Arc de Triomf em tijolo vermelho sob um céu azul",
+    "caption": "O Arc de Triomf."
+  },
+  {
+    "id": "barceloneta",
+    "place": "barceloneta",
+    "role": "hero",
+    "title": "File:Aerial view of Barceloneta Beach and Port Vell in Barcelona, Spain (51226238126).jpg",
+    "alt": "Vista aérea da praia e do bairro da Barceloneta junto ao Mediterrâneo",
+    "caption": "A praia e o bairro da Barceloneta."
+  },
+  {
+    "id": "castell-montjuic",
+    "place": "montjuic",
+    "role": "gallery",
+    "title": "File:Κάστρο Μονζουίκ 3231 - 3233.jpg",
+    "alt": "O fosso ajardinado e a ponte de entrada do Castelo de Montjuïc",
+    "caption": "O Castelo de Montjuïc."
+  },
+  {
+    "id": "anella-olimpica",
+    "place": "montjuic",
+    "role": "gallery",
+    "title": "File:Estadi Olímpic Lluís Companys.JPG",
+    "alt": "Interior do Estádio Olímpico Lluís Companys, com a pista de atletismo, ao entardecer",
+    "caption": "O Estádio Olímpico durante os Europeus de Atletismo de 2010."
+  },
+  {
+    "id": "placa-espanya-mnac",
+    "place": "placa-espanya-mnac",
+    "role": "hero",
+    "title": "File:Palau Nacional, Barcelona.jpg",
+    "alt": "O Palau Nacional, sede do MNAC, no alto de Montjuïc",
+    "caption": "O Palau Nacional, que acolhe o MNAC."
+  },
+  {
+    "id": "torres-venezianes",
+    "place": "placa-espanya-mnac",
+    "role": "gallery",
+    "title": "File:(Barcelona) Torres venecianes - El Tibidabo - Temple Expiatori del Sagrat Cor.jpg",
+    "alt": "As duas Torres Venezianas em tijolo, com o Tibidabo ao fundo",
+    "caption": "As Torres Venezianas, na entrada da Avinguda de la Reina Maria Cristina."
+  },
+  {
+    "id": "poble-espanyol",
+    "place": "placa-espanya-mnac",
+    "role": "gallery",
+    "title": "File:Poble Espanyol - Torres de Ávila.jpg",
+    "alt": "Entrada do Poble Espanyol entre duas torres de pedra inspiradas nas muralhas de Ávila",
+    "caption": "A entrada principal do Poble Espanyol."
+  },
+  {
+    "id": "bunkers-del-carmel",
+    "place": "bunkers-del-carmel",
+    "role": "hero",
+    "title": "File:Vista Barcelona des del Turó de la Rovira.jpg",
+    "alt": "Vista de Barcelona e do mar a partir das antigas posições militares do Turó de la Rovira",
+    "caption": "Barcelona vista do Turó de la Rovira."
+  },
+  {
+    "id": "mirador-de-lalcalde",
+    "place": "mirador-de-lalcalde",
+    "role": "hero",
+    "title": "File:Jardins del Mirador de l'Alcalde (Montjuïc - Barcelona) 06.JPG",
+    "alt": "Fontes em cascata entre palmeiras nos jardins do Mirador de l'Alcalde",
+    "caption": "Os jardins e as fontes do Mirador de l'Alcalde."
+  },
+  {
+    "id": "mirador-de-lalcalde-terraco",
+    "place": "mirador-de-lalcalde",
+    "role": "gallery",
+    "title": "File:Jardins del Mirador de l'Alcalde (Montjuïc - Barcelona) 05.JPG",
+    "alt": "Terraço com bancos e relvado virado para o mar",
+    "caption": "Um dos terraços ajardinados."
+  },
+  {
+    "id": "mirador-de-lalcalde-pavimento",
+    "place": "mirador-de-lalcalde",
+    "role": "gallery",
+    "title": "File:Jardins del Mirador de l'Alcalde (Montjuïc - Barcelona) 03.JPG",
+    "alt": "Pavimento decorado com círculos de diferentes tamanhos",
+    "caption": "O pavimento decorativo do miradouro."
+  },
+  {
+    "id": "sant-pau",
+    "place": "sant-pau",
+    "role": "hero",
+    "title": "File:Hospital Sant Pau, main facade.jpg",
+    "alt": "Fachada principal do Hospital de Sant Pau, em tijolo, com a torre do relógio",
+    "caption": "O Pavilhão da Administração do Recinte Modernista."
+  },
+  {
+    "id": "sant-pau-patio",
+    "place": "sant-pau",
+    "role": "gallery",
+    "title": "File:Hosp Sant Pau.jpg",
+    "alt": "Fachada do Hospital de Sant Pau com palmeiras",
+    "caption": "O Recinte Modernista de Sant Pau."
+  },
+  {
+    "id": "camp-nou",
+    "place": "camp-nou",
+    "role": "hero",
+    "title": "File:Camp Nou aerial.jpg",
+    "alt": "Vista aérea do Camp Nou e das ruas em redor, com a inscrição «Més que un club» nas bancadas",
+    "caption": "O Camp Nou em 2009, antes da remodelação."
+  },
+  {
+    "id": "camp-nou-acesso",
+    "place": "camp-nou",
+    "role": "gallery",
+    "title": "File:Camp Nou Experience ( Ank Kumar, INFOSYS Limited ) 04.jpg",
+    "alt": "Portão de acesso ao recinto do FC Barcelona",
+    "caption": "O acesso 9 ao recinto do clube, em 2014."
+  },
+  {
+    "id": "sagrada-familia-interior",
+    "place": "sagrada-familia",
+    "role": "gallery",
+    "title": "File:Sagrada Família, Columns.jpg",
+    "alt": "Colunas ramificadas e abóbadas no interior da Sagrada Família",
+    "caption": "As colunas do interior, que se ramificam como árvores."
+  },
+  {
+    "id": "sagrada-familia-abside",
+    "place": "sagrada-familia",
+    "role": "gallery",
+    "title": "File:Apse of the Sagrada Família, Barcelona, 2023.jpg",
+    "alt": "Abside da Sagrada Família com colunas altas, vitrais e o baldaquino sobre o altar",
+    "caption": "O altar e a abside."
+  },
+  {
+    "id": "passeig-de-gracia",
+    "place": "passeig-de-gracia",
+    "role": "hero",
+    "title": "File:Via Barcelona Casa Milà.JPG",
+    "alt": "O Passeig de Gràcia visto do alto, com as suas árvores e edifícios",
+    "caption": "O Passeig de Gràcia visto da Casa Milà."
+  },
+  {
+    "id": "casa-batllo-salao",
+    "place": "casa-batllo",
+    "role": "gallery",
+    "title": "File:CasaBatlló NobleFloor saloon stainedglass.jpg",
+    "alt": "Janelas curvas com vitrais no salão principal da Casa Batlló",
+    "caption": "O salão do piso nobre."
+  },
+  {
+    "id": "casa-batllo-patio",
+    "place": "casa-batllo",
+    "role": "gallery",
+    "title": "File:CasaBatllo inner courtyard.jpg",
+    "alt": "Pátio de luz revestido a azulejos azuis sob uma claraboia",
+    "caption": "O pátio de luz da Casa Batlló."
+  },
+  {
+    "id": "casa-batllo-telhado",
+    "place": "casa-batllo",
+    "role": "gallery",
+    "title": "File:CasaBatllo rooftop chimneys dragon.jpg",
+    "alt": "Chaminés revestidas de mosaico e o dorso ondulado do telhado da Casa Batlló",
+    "caption": "As chaminés e o telhado."
+  },
+  {
+    "id": "la-pedrera-apartamento",
+    "place": "la-pedrera",
+    "role": "gallery",
+    "title": "File:Barcelona i el modernisme.jpg",
+    "alt": "Quarto com cama de madeira decorada com motivos florais na Casa Milà",
+    "caption": "Um quarto no apartamento histórico da Pedrera."
+  },
+  {
+    "id": "la-pedrera-chamine",
+    "place": "la-pedrera",
+    "role": "gallery",
+    "title": "File:CasaMila-Badalot1.jpg",
+    "alt": "Chaminé escultórica no terraço da Casa Milà",
+    "caption": "Uma das chaminés do terraço."
+  },
+  {
+    "id": "barri-gotic",
+    "place": "barri-gotic",
+    "role": "hero",
+    "title": "File:Plaza de San Felipe Neri. Barcelona.jpg",
+    "alt": "A praça de Sant Felip Neri, com uma fonte, árvores e a fachada da igreja",
+    "caption": "A Plaça de Sant Felip Neri, no Bairro Gótico."
+  },
+  {
+    "id": "barri-gotic-muralhas",
+    "place": "barri-gotic",
+    "role": "gallery",
+    "title": "File:Casa de l'Ardiaca 02.jpg",
+    "alt": "Torres e panos da antiga muralha romana junto à Catedral",
+    "caption": "Vestígios da muralha romana."
+  },
+  {
+    "id": "barri-gotic-augusto",
+    "place": "barri-gotic",
+    "role": "gallery",
+    "title": "File:Temple of Augustus, built during the Imperial period in the colony of Barcino (modern day Barcelona) as a place of worship for Emperor Augustus, Barcelona (21200840180).jpg",
+    "alt": "Colunas romanas com capitéis num pátio interior",
+    "caption": "As colunas do Templo de Augusto."
+  },
+  {
+    "id": "el-born",
+    "place": "el-born",
+    "role": "hero",
+    "title": "File:CC Born1.JPG",
+    "alt": "Fachada de ferro e vidro do antigo Mercat del Born",
+    "caption": "El Born Centre de Cultura i Memòria."
+  },
+  {
+    "id": "el-born-passeig",
+    "place": "el-born",
+    "role": "gallery",
+    "title": "File:Born antic, Barcelona.jpg",
+    "alt": "O antigo Mercat del Born visto ao fundo do Passeig del Born",
+    "caption": "O Passeig del Born e o antigo mercado."
+  },
+  {
+    "id": "el-born-montcada",
+    "place": "el-born",
+    "role": "gallery",
+    "title": "File:Carrer Montcada 8 del matí juny 2011.JPG",
+    "alt": "Rua estreita entre edifícios antigos, com um ciclista",
+    "caption": "O Carrer de Montcada de manhã."
+  },
+  {
+    "id": "la-rambla",
+    "place": "la-rambla-boqueria",
+    "role": "gallery",
+    "title": "File:La Rambla - panoramio (1).jpg",
+    "alt": "A Rambla cheia de gente, ladeada por árvores e edifícios",
+    "caption": "O passeio central da Rambla."
+  },
+  {
+    "id": "la-rambla-boqueria-floristas",
+    "place": "la-rambla-boqueria",
+    "role": "gallery",
+    "title": "File:050529 Barcelona 091.jpg",
+    "alt": "Bancas de flores no passeio da Rambla",
+    "caption": "As bancas de flores da Rambla."
+  },
+  {
+    "id": "palau-de-la-musica-claraboia",
+    "place": "palau-de-la-musica",
+    "role": "gallery",
+    "title": "File:Palau de la Música - Lluernari.JPG",
+    "alt": "Grande claraboia de vidro colorido no teto da sala de concertos",
+    "caption": "A claraboia central do Palau."
+  },
+  {
+    "id": "palau-de-la-musica-escultura",
+    "place": "palau-de-la-musica",
+    "role": "gallery",
+    "title": "File:Palau de la Música - Cavall alat.JPG",
+    "alt": "Escultura de um cavalo alado na sala de concertos",
+    "caption": "Um cavalo alado, junto ao palco."
+  },
+  {
+    "id": "palau-de-la-musica-fachada",
+    "place": "palau-de-la-musica",
+    "role": "gallery",
+    "title": "File:Barcelona, Palau de la Musica Catalana.jpg",
+    "alt": "Fachada do Palau de la Música, com arcos e grandes janelas, numa rua estreita",
+    "caption": "A fachada do Palau."
+  },
+  {
+    "id": "parc-de-la-ciutadella-parlamento",
+    "place": "parc-de-la-ciutadella",
+    "role": "gallery",
+    "title": "File:Ciutadella - Arsenal.jpg",
+    "alt": "O edifício do Parlamento da Catalunha diante de jardins",
+    "caption": "O Parlamento da Catalunha, no antigo arsenal da Ciutadella."
+  },
+  {
+    "id": "arc-de-triomf-passeio",
+    "place": "arc-de-triomf",
+    "role": "gallery",
+    "title": "File:Barcelona Arc de Triomf 2006 - panoramio.jpg",
+    "alt": "O Arc de Triomf visto ao fundo de uma avenida arborizada",
+    "caption": "O arco visto do Passeig de Sant Joan."
+  },
+  {
+    "id": "passeig-de-sant-joan",
+    "place": "passeig-de-sant-joan",
+    "role": "hero",
+    "title": "File:Barcelona - 021 (3466860566).jpg",
+    "alt": "Passeio central do Passeig de Sant Joan sob duas filas de árvores",
+    "caption": "O passeio arborizado."
+  },
+  {
+    "id": "passeig-de-sant-joan-verdaguer",
+    "place": "passeig-de-sant-joan",
+    "role": "gallery",
+    "title": "File:Passeig de Sant Joan Barcelona Catalonia.JPG",
+    "alt": "O monumento a Verdaguer no cruzamento do Passeig de Sant Joan",
+    "caption": "O monumento ao poeta Jacint Verdaguer."
+  },
+  {
+    "id": "barceloneta-praia",
+    "place": "barceloneta",
+    "role": "gallery",
+    "title": "File:La Barceloneta-doyler79.jpg",
+    "alt": "Extenso areal com o mar e o Hotel W ao fundo",
+    "caption": "A praia da Barceloneta com pouca gente."
+  },
+  {
+    "id": "gracia",
+    "place": "gracia",
+    "role": "hero",
+    "title": "File:41 Campanar de Gràcia.jpg",
+    "alt": "A torre do relógio da Plaça de la Vila de Gràcia, em tijolo e pedra",
+    "caption": "A torre do relógio de Gràcia."
+  },
+  {
+    "id": "gracia-praca",
+    "place": "gracia",
+    "role": "gallery",
+    "title": "File:Barcelona Gràcia 097 (8337672113).jpg",
+    "alt": "Praça com esplanadas, árvores e edifícios de varandas",
+    "caption": "Uma praça de Gràcia."
+  },
+  {
+    "id": "gracia-festa",
+    "place": "gracia",
+    "role": "gallery",
+    "title": "File:Festa major de la Vila de Gràcia (7992181119).jpg",
+    "alt": "Rua decorada com fitas vermelhas e brancas, com público a assistir a uma acrobata",
+    "caption": "A Festa Major de Gràcia."
+  },
+  {
+    "id": "montjuic",
+    "place": "montjuic",
+    "role": "hero",
+    "title": "File:260 Montjuïc i el Port Vell des de la terrassa del Museu d'Història de Catalunya.JPG",
+    "alt": "A colina de Montjuïc vista do Port Vell, com barcos em primeiro plano",
+    "caption": "Montjuïc visto da zona do porto."
+  },
+  {
+    "id": "tibidabo",
+    "place": "tibidabo",
+    "role": "hero",
+    "title": "File:107 Temple expiatori del Sagrat Cor del Tibidabo (Barcelona), des del parc d'atraccions.jpg",
+    "alt": "O Templo do Sagrado Coração, iluminado pelo sol, ao lado de grandes cubos coloridos com o nome Tibidabo",
+    "caption": "O templo do Sagrado Coração e o parque do Tibidabo."
+  },
+  {
+    "id": "tibidabo-vista",
+    "place": "tibidabo",
+    "role": "gallery",
+    "title": "File:Catalonia Panorama Tibidado 2003.jpg",
+    "alt": "Panorama de Barcelona e do Mediterrâneo a partir da serra",
+    "caption": "A vista a partir do Tibidabo."
+  }
+]

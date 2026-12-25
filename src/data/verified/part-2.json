@@ -1,0 +1,349 @@
+{
+  "la-molina-masella": {
+    "transport": {
+      "text": "La Molina: trem R3 (Rodalies), de L'Hospitalet em direção a Puigcerdà, até a estação de La Molina; de lá há ônibus até as pistas.",
+      "source": "https://pirineu365.cat/en/blog/come-to-the-mill-train-offer-skitren/"
+    },
+    "needsCar": "recomendado",
+    "season": {
+      "text": "La Molina: Inverno 2026-2027: de 4 de dezembro de 2026 a 4 de abril de 2027, sujeito às condições de neve.",
+      "source": "https://pirineu365.cat/en/noticia/pirineu365-unveils-the-2026-2027-winter-season-with-the-new-skiers-day-and-a-unified-online-store/"
+    },
+    "price": null,
+    "hours": {
+      "text": "La Molina: na temporada de neve, das 9h00 às 17h00; no Natal, das 9h00 às 13h00. Confirmar o calendário.",
+      "source": "https://pirineu365.cat/en/lamolina/resort/practical-information/"
+    },
+    "booking": {
+      "text": "La Molina: a compra nas bilheterias ou quiosques tem sobretaxa de 3 € em produtos disponíveis online (há exceções).",
+      "source": "https://pirineu365.cat/en/lamolina/resort/rates/"
+    },
+    "pending": [
+      "preço do forfait diário de La Molina",
+      "datas, horários e preços de Masella",
+      "transporte público até a Masella",
+      "trecho da R3 com ônibus substituto entre Barcelona e La Garriga/Centelles por obras (https://rodalies.gencat.cat/ca/detalls/article/02_02_PAT_R3)",
+      "condições atuais do ingresso combinado Skitren"
+    ],
+    "corrections": []
+  },
+  "vall-de-nuria": {
+    "transport": {
+      "text": "Trem R3 (Rodalies) até Ribes de Freser (Ribes-Enllaç) e depois trem de cremalheira até Núria, cerca de 40 min na cremalheira. Não há acesso de carro até o vale.",
+      "source": "https://turistren.cat/en/trains/cremallera-de-nuria/"
+    },
+    "needsCar": "não",
+    "season": {
+      "text": "Trem de cremalheira o ano todo. Temporada de inverno da estação de esqui: 4 de dezembro de 2026 a 4 de abril de 2027.",
+      "source": "https://pirineu365.cat/en/noticia/pirineu365-unveils-the-2026-2027-winter-season-with-the-new-skiers-day-and-a-unified-online-store/"
+    },
+    "price": {
+      "text": "Trem de cremalheira Ribes–Núria, ida e volta, 2026-2027: adulto 35,50 €, 4-13 anos 23 €, +65 anos 30 €; inclui o teleférico Coma del Clot (consultado em dezembro de 2026).",
+      "source": "https://turistren.cat/en/trains/cremallera-de-nuria/"
+    },
+    "hours": null,
+    "booking": {
+      "text": "Recomenda-se comprar antecipadamente as passagens do trem de cremalheira para garantir lugar.",
+      "source": "https://turistren.cat/es/trenes/cremallera-de-nuria/faqs/"
+    },
+    "pending": [
+      "horários do trem de cremalheira por data",
+      "trecho da R3 com ônibus substituto por obras (https://rodalies.gencat.cat/ca/detalls/article/02_02_PAT_R3)",
+      "preço atual do ingresso combinado TreNatura com a R3"
+    ],
+    "corrections": []
+  },
+  "vallter-port-del-comte": {
+    "transport": {
+      "text": "Vallter: ônibus TEISA Barcelona–Vic–Ripoll–Camprodon; na temporada de esqui, a TEISA tem conexão Camprodon–Setcases–Vallter. Para Port del Comte não foi verificado transporte até a estação.",
+      "source": "https://www.teisa-bus.com/ca/horaris"
+    },
+    "needsCar": "sim",
+    "season": {
+      "text": "Vallter: Inverno 2026-2027: de 4 de dezembro de 2026 a 4 de abril de 2027, sujeito às condições de neve.",
+      "source": "https://pirineu365.cat/en/noticia/pirineu365-unveils-the-2026-2027-winter-season-with-the-new-skiers-day-and-a-unified-online-store/"
+    },
+    "price": {
+      "text": "Port del Comte, forfait de 1 dia, adulto: 45,50 € (alta temporada) ou 39 € (baixa); seguro 4 € (consultado em dezembro de 2026).",
+      "source": "https://portdelcomte.net/tarifes-generals/"
+    },
+    "hours": {
+      "text": "Vallter: das 9h00 às 17h00 na alta e na baixa temporada; fechado em 25 de dezembro.",
+      "source": "https://pirineu365.cat/en/vallter/resort/practical-information/"
+    },
+    "booking": {
+      "text": "Vallter: na alta temporada é obrigatório comprar online, com antecedência, o forfait ou o ingresso de trenó.",
+      "source": "https://pirineu365.cat/en/vallter/resort/practical-information/"
+    },
+    "pending": [
+      "preço do forfait diário de Vallter",
+      "datas de abertura e fechamento e horários de Port del Comte",
+      "dias e horários do ônibus da neve para Vallter na temporada 2026-2027",
+      "transporte público até Port del Comte (há ônibus ALSA até Solsona: https://turismesolsones.com/en/guia-practica/com-arribar/)"
+    ],
+    "corrections": []
+  },
+  "garrotxa": {
+    "transport": {
+      "text": "Ônibus regular da TEISA saindo de Barcelona (também de Figueres, Girona, Ripoll e Vic) para localidades do parque natural.",
+      "source": "https://parcsnaturals.gencat.cat/en/xarxa-de-parcs/garrotxa/gaudeix-del-parc/com-accedir-hi/index.html"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "horários do ônibus Olot–Santa Pau e pontos junto aos vulcões",
+      "horários dos centros de informação",
+      "regras e preços dos estacionamentos",
+      "preços de visitas guiadas e passeios de balão"
+    ],
+    "corrections": []
+  },
+  "cap-de-creus-aiguamolls": {
+    "transport": {
+      "text": "Cap de Creus: ônibus para Cadaqués saindo da Estació del Nord, ou trem até Figueres e ônibus. Aiguamolls: trem até Figueres, ônibus até Castelló d'Empúries e cerca de 5 km a pé.",
+      "source": "https://www.visitcadaques.org/?lang=cad&sec=poble&sub=com_arribar",
+      "extraSources": [
+        "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguamolls-emporda/gaudeix-del-parc/com-accedir-hi/"
+      ]
+    },
+    "needsCar": "recomendado",
+    "season": {
+      "text": "Em 2026 houve restrições a veículos na estrada Cadaqués–Far de Cap de Creus, com ônibus de traslado: 28 março–31 maio (dias regulados) e 6 junho–31 agosto. Datas de 2027 ainda não publicadas.",
+      "source": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/gaudeix-del-parc/com-accedir-hi/"
+    },
+    "price": {
+      "text": "Ônibus de traslado do Cap de Creus em 2026, ida e volta: 7 € (14 a 65 anos), 5 € (6-14 e +65), grátis até 5 anos (consultado em dezembro de 2026).",
+      "source": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/com-accedir-hi/CAT-FAQS_RegulacioRNICapdeCreus.pdf"
+    },
+    "hours": {
+      "text": "Centro de informação El Cortalet (Aiguamolls): 9h00-18h30 de 1 março a 24 outubro; 9h00-17h00 de 25 outubro a 28 fevereiro.",
+      "source": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguamolls-emporda/el-parc/dades-dinteres/"
+    },
+    "booking": null,
+    "pending": [
+      "datas e preços do ônibus de traslado em 2027",
+      "horários e duração dos ônibus para Cadaqués e Castelló d'Empúries",
+      "preço do estacionamento nos Aiguamolls"
+    ],
+    "corrections": []
+  },
+  "mosteiros": {
+    "transport": {
+      "text": "Poblet: trem R13/R14 até l'Espluga de Francolí. Santes Creus: ônibus Valls–El Pont d'Armentera, com ponto no local. Sant Pere de Rodes: sem conexão verificada.",
+      "source": "https://www.larutadelcister.info/en/how-arrive",
+      "extraSources": [
+        "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/01_24_PATS/HORARIOS/R13_R14_-RT1-2026-RESTABLIMENT..pdf"
+      ]
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": {
+      "text": "Poblet: 10,50 € (reduzida 7,50 €). Santes Creus: 7 € (5 €). Conjunta Rota do Cister: 18 €. Sant Pere de Rodes: 7 €, mas durante obras cobra-se a reduzida, 5 € (consultado em dezembro de 2026).",
+      "source": "https://www.poblet.cat/ca/visita-turistica/",
+      "extraSources": [
+        "https://patrimoni.gencat.cat/ca/monuments/monuments/reial-monestir-de-santes-creus",
+        "https://patrimoni.gencat.cat/ca/monuments/monuments/conjunt-monumental-de-sant-pere-de-rodes"
+      ]
+    },
+    "hours": {
+      "text": "Santes Creus e Sant Pere de Rodes: ter-sáb 10h00-17h30 (out-abr) ou 19h00 (mai-set); dom e feriados 10h00-15h00; fecham às segundas que não são feriado, 25-26/12, 1 e 6/1.",
+      "source": "https://patrimoni.gencat.cat/ca/monuments/monuments/conjunt-monumental-de-sant-pere-de-rodes"
+    },
+    "booking": {
+      "text": "Visitas guiadas em grupo ou privadas em Santes Creus e Sant Pere de Rodes são reservadas diretamente em cada monumento.",
+      "source": "https://patrimoni.gencat.cat/ca/monuments/monuments/reial-monestir-de-santes-creus"
+    },
+    "pending": [
+      "horário regular atualizado de Poblet (confirmar na página oficial)",
+      "distância e conexão entre a estação de l'Espluga e Poblet",
+      "horários do ônibus para Santes Creus",
+      "transporte público até Sant Pere de Rodes"
+    ],
+    "corrections": []
+  },
+  "la-merce": {
+    "transport": {
+      "text": "Na edição de 2026 o metrô funcionou a noite toda nos dias 23, 25 e 26 de setembro; para os shows nas praias foi recomendada a L4.",
+      "source": "https://www.barcelona.cat/lamerce/en/faqs-0"
+    },
+    "needsCar": "não",
+    "season": {
+      "text": "Em torno de 24 de setembro. Última edição: 23 a 27 de setembro de 2026. Datas de 2027 ainda não publicadas.",
+      "source": "https://www.barcelona.cat/lamerce/en/faqs-0"
+    },
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "datas e programa de 2027"
+    ],
+    "corrections": []
+  },
+  "festa-major-gracia": {
+    "transport": null,
+    "needsCar": "não",
+    "season": {
+      "text": "Habitualmente em meados de agosto. Última edição: 15 a 21 de agosto de 2026, com discurso de abertura no dia 14. Datas de 2027 ainda não publicadas.",
+      "source": "https://www.barcelona.cat/culturapopular/ca/noticia/infobarcelonacaconsulta-el-programa-de-la-festa-major-de-gracia-2026_40491"
+    },
+    "price": {
+      "text": "O programa de 2026 anunciou mais de 900 atividades gratuitas (consultado em dezembro de 2026).",
+      "source": "https://www.barcelona.cat/culturapopular/ca/noticia/infobarcelonacaconsulta-el-programa-de-la-festa-major-de-gracia-2026_40491"
+    },
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "datas e programa de 2027"
+    ],
+    "corrections": []
+  },
+  "sant-jordi": {
+    "transport": null,
+    "needsCar": "não",
+    "season": {
+      "text": "23 de abril. Em 2026 houve uma grande área de pedestres com livros e rosas entre Diagonal, Gran Via, Balmes e Pau Claris, além de espaços nos distritos.",
+      "source": "https://www.barcelona.cat/culturapopular/ca/noticia/infobarcelonacasant-jordi-2026-tots-els-detalls-de-la-diada-entre-roses-i-llibres-2_1620455"
+    },
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "zonas e programa de 2027"
+    ],
+    "corrections": []
+  },
+  "sant-joan": {
+    "transport": {
+      "text": "Na edição de 2026 o metrô funcionou sem interrupção das 5h00 de 23 de junho até as 24h00 de 24 de junho.",
+      "source": "https://ajuntament.barcelona.cat/premsa/2026/06/21/dispositiu-dels-serveis-municipals-per-la-revetlla-de-sant-joan/"
+    },
+    "needsCar": "não",
+    "season": {
+      "text": "Noite de 23 para 24 de junho. Em 2026 as praias de Barcelona tinham de estar vazias às 6h00 do dia 24.",
+      "source": "https://ajuntament.barcelona.cat/premsa/2026/06/21/dispositiu-dels-serveis-municipals-per-la-revetlla-de-sant-joan/"
+    },
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "regras municipais e horários do metrô em 2027"
+    ],
+    "corrections": []
+  },
+  "la-patum": {
+    "transport": {
+      "text": "Ônibus L0225 (Barcelona Nord–Manresa–Berga–La Pobla de Lillet), com ponto no passeig de la Pau, em Berga.",
+      "source": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02225&project=001&network=cat&suplement=+&language=ca_ES"
+    },
+    "needsCar": "não",
+    "season": {
+      "text": "Semana do Corpus Christi. 2027 (calendário municipal): Patum em 26, 27 (Corpus), 29 e 30 de maio; Patum Infantil em 28; Patum de la Llar em 25.",
+      "source": "https://www.ajberga.cat/media/repository//noticies/doc/2026/20261214_Calendari_Berga2027.pdf"
+    },
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "horário do ônibus em 2027 (o consultado era válido até 1/12/2026)",
+      "regras de acesso, lotação e ingressos da edição de 2027"
+    ],
+    "corrections": [
+      "A UNESCO proclamou a Patum Obra-Prima em 2005 e a inscreveu na Lista Representativa em 2008; o guia menciona só 2005. https://ich.unesco.org/en/RL/patum-of-berga-00156"
+    ]
+  },
+  "santa-tecla": {
+    "transport": {
+      "text": "Trem saindo de Barcelona (serviços regionais, p. ex. R14, ou longa distância) até a estação central de Tarragona; a alta velocidade usa Camp de Tarragona, fora do centro.",
+      "source": "https://www.tarragonaturisme.cat/en/how-get-here"
+    },
+    "needsCar": "não",
+    "season": {
+      "text": "Em torno de 23 de setembro. Última edição: 15 a 24 de setembro de 2026. Datas de 2027 ainda não publicadas.",
+      "source": "https://www.tarragonaturisme.cat/en/events/santa-tecla"
+    },
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "datas e programa de 2027",
+      "alterações ferroviárias por obras na estação de Castelldefels (https://rodalies.gencat.cat/ca/inici/index.html)"
+    ],
+    "corrections": []
+  },
+  "carnaval-sitges": {
+    "transport": {
+      "text": "Trem Rodalies R2 Sud saindo de Barcelona (Sants, Passeig de Gràcia ou Estació de França) até Sitges.",
+      "source": "https://www.sitgesanytime.com/en/plan/how-to-get-here/train/"
+    },
+    "needsCar": "não",
+    "season": {
+      "text": "2027: Dijous Gras em 4 de fevereiro, Rua de la Disbauxa em 7, Rua de l'Extermini em 9 e Quarta-feira de Cinzas em 10.",
+      "source": "https://www.sitges.cat/serveis/festes/actualitat/noticies/el-casino-prado-fara-el-carnestoltes-i-la-reina-del-carnaval-de-sitges-2027"
+    },
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "horários e percursos dos desfiles de 2027",
+      "arquibancadas e respectivos preços",
+      "reforço de trens na volta"
+    ],
+    "corrections": []
+  },
+  "corpus-christi": {
+    "transport": null,
+    "needsCar": "não",
+    "season": {
+      "text": "Data móvel: Corpus em 27 de maio de 2027. Última edição em Barcelona: 4 a 7 de junho de 2026. Programa de 2027 ainda não publicado.",
+      "source": "https://www.ajberga.cat/media/repository//noticies/doc/2026/20261214_Calendari_Berga2027.pdf",
+      "extraSources": [
+        "https://www.barcelona.cat/culturapopular/es/noticia/infobarcelonaesbarcelona-se-prepara-para-vivir-el-corpus-2026_1638500"
+      ]
+    },
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "datas do programa de Barcelona em 2027",
+      "data das catifas de flores de Sitges em 2027 (em 2026: 7 de junho)",
+      "lista de claustros e pátios abertos"
+    ],
+    "corrections": []
+  },
+  "natal": {
+    "transport": null,
+    "needsCar": "não",
+    "season": {
+      "text": "Fira de Santa Llúcia, na Avinguda de la Catedral: em 2026, de 27 de novembro a 23 de dezembro. A Cavalgada de Reis acontece em 5 de janeiro.",
+      "source": "https://es.firadesantallucia.cat/la_fira.php",
+      "extraSources": [
+        "https://www.barcelona.cat/barcelonacultura/ca/barcelona-cultura/la-cavalcada-de-reis-tot-un-espectacle_1587461"
+      ]
+    },
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "percurso e horário da Cavalgada de Reis de 5 de janeiro de 2027",
+      "horário diário da Fira de Santa Llúcia",
+      "datas da Fira em 2027"
+    ],
+    "corrections": []
+  },
+  "tradicoes": {
+    "transport": null,
+    "needsCar": "não",
+    "season": null,
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "calendário oficial de apresentações castelleres",
+      "programas municipais de correfocs e sardanas"
+    ],
+    "corrections": []
+  }
+}

@@ -1,0 +1,809 @@
+{
+  "tossa-de-mar": {
+    "mode": "ônibus Moventis Sarfa, linha 2",
+    "from": "Estació del Nord",
+    "duration": {
+      "text": "Cerca de 1h20 (ex.: 08h00–09h20).",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/2_bcn-tossa-lloret.pdf"
+    },
+    "changes": "Sem baldeação.",
+    "frequency": {
+      "text": "Várias partidas diárias entre as 08h00 e as 22h00 (horário de outubro de 2025).",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/2_bcn-tossa-lloret.pdf"
+    },
+    "lastReturn": {
+      "text": "19h00 de Tossa (chega às 20h20 a Barcelona Nord).",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/2_bcn-tossa-lloret.pdf",
+      "asOf": "horário 01/10–31/10/2025"
+    },
+    "local": "A pé a partir da estação até a praia e à Vila Vella.",
+    "visit": {
+      "text": "Vila Vella de acesso livre; Museu do Farol 3 € (reduzido 1,50 €).",
+      "source": "https://visittossa.com/en/cultural-heritage/art-and-culture/tossas-lighthouse/"
+    },
+    "class": 1,
+    "why": "Ônibus direto, cerca de 1h20, com várias partidas e volta no fim do dia.",
+    "pending": [
+      "horário de inverno 2026-2027 (o que consultamos é de abril/maio e outubro de 2025)",
+      "preço da passagem",
+      "estacionamento"
+    ]
+  },
+  "cadaques": {
+    "mode": "ônibus Moventis Sarfa, linha 3 (ou carro)",
+    "from": "Estació del Nord",
+    "duration": {
+      "text": "Cerca de 2h45 (12h00–14h45).",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/3_bcn_costa_brava_nord_092025-062026.pdf"
+    },
+    "changes": "Sem baldeação.",
+    "frequency": {
+      "text": "Inverno: ida às 12h00 e 20h45 (fim de semana) e 17h45 (dias úteis).",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/3_bcn_costa_brava_nord_092025-062026.pdf"
+    },
+    "lastReturn": {
+      "text": "Fim de semana: 17h00 (chega às 19h45). Dias úteis: só 07h15, sem ida e volta no mesmo dia.",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/3_bcn_costa_brava_nord_092025-062026.pdf",
+      "asOf": "horário 01/10/2025–31/05/2026"
+    },
+    "local": "A pé; Portlligat fica a uma curta caminhada.",
+    "visit": {
+      "text": "Casa-Museu de Portlligat 15,50 € (reduzido 12 €), reserva obrigatória; nov.–dez. terça a domingo, 10h30–18h.",
+      "source": "https://salvador-dali.org/museus/casa-salvador-dali-portlligat/info-practica/en_horaris-i-preus"
+    },
+    "class": 3,
+    "why": "Há ônibus direto, mas a ida e volta no mesmo dia só funciona no fim de semana, com poucas horas no local.",
+    "pending": [
+      "horário 2026-2027",
+      "preço do ônibus",
+      "estacionamento em Cadaqués"
+    ]
+  },
+  "cap-de-creus": {
+    "mode": "carro (ou ônibus até Cadaqués)",
+    "from": "Barcelona",
+    "changes": "De transporte público: ônibus até Cadaqués e depois a pé, ônibus de traslado sazonal ou táxi.",
+    "local": "Em 2026 houve restrições a veículos na estrada do farol, com ônibus de traslado (7 € ida e volta).",
+    "visit": {
+      "text": "Parque natural; ônibus de traslado 2026: 7 € (14–65 anos), 5 € (6–14 e +65).",
+      "source": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/com-accedir-hi/CAT-FAQS_RegulacioRNICapdeCreus.pdf"
+    },
+    "class": 4,
+    "why": "O farol fica além de Cadaqués e os horários do ônibus quase não deixam tempo no mesmo dia.",
+    "pending": [
+      "datas do ônibus de traslado 2027",
+      "tempo de direção",
+      "estacionamento"
+    ]
+  },
+  "aiguamolls": {
+    "mode": "carro (ou trem + ônibus + a pé)",
+    "from": "Barcelona",
+    "changes": "Trem até Figueres, ônibus até Castelló d'Empúries e cerca de 5 km a pé.",
+    "local": "Percursos a pé a partir do centro El Cortalet.",
+    "visit": {
+      "text": "Centro El Cortalet: 9h00–17h00 de 25 out. a 28 fev.; 9h00–18h30 de 1 mar. a 24 out.",
+      "source": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguamolls-emporda/el-parc/dades-dinteres/"
+    },
+    "class": 3,
+    "why": "Sem carro implica trem, ônibus e cerca de 5 km a pé.",
+    "pending": [
+      "tempo de viagem",
+      "preço e regras do estacionamento",
+      "horários do ônibus Figueres–Castelló d'Empúries"
+    ]
+  },
+  "begur": {
+    "mode": "ônibus Moventis Sarfa, linha 1 (ou carro)",
+    "from": "Barcelona",
+    "duration": {
+      "text": "Cerca de 2h35 (08h30–11h05).",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_03-05-10_2025_2.pdf"
+    },
+    "changes": "Sem baldeação.",
+    "frequency": {
+      "text": "Poucas partidas diretas por dia.",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_03-05-10_2025_2.pdf"
+    },
+    "lastReturn": {
+      "text": "18h10 de Begur (chega às 20h45).",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_03-05-10_2025_2.pdf",
+      "asOf": "horário 10/03–31/05 e 01/10–31/10/2025"
+    },
+    "local": "Centro a pé; calas afastadas.",
+    "class": 2,
+    "why": "Há ônibus direto, mas a viagem é longa e as calas pedem carro.",
+    "pending": [
+      "horário de inverno 2026-2027 (o que consultamos é de 2025)",
+      "preço da passagem",
+      "estacionamento"
+    ]
+  },
+  "peratallada-pals": {
+    "mode": "carro (ou ônibus Moventis até Pals)",
+    "from": "Barcelona",
+    "duration": {
+      "text": "Ônibus até Pals: cerca de 2h45 (08h30–11h15).",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_03-05-10_2025_2.pdf"
+    },
+    "changes": "De transporte público: trem até Flaçà e ônibus Moventis; a linha 22 liga La Bisbal, Peratallada, Pals e Begur.",
+    "lastReturn": {
+      "text": "18h00 de Pals (chega às 20h45). Peratallada: sem conexão direta.",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_03-05-10_2025_2.pdf",
+      "asOf": "horário 10/03–31/05 e 01/10–31/10/2025"
+    },
+    "local": "Centros históricos a pé; carro entre vilarejos.",
+    "visit": {
+      "text": "Pals, Torre de les Hores: 3 €; no inverno abre sábados, domingos e feriados, 10h30–14h30 e 15h–17h30.",
+      "source": "https://www.pals.cat/ca/agenda/visita-la-torre-de-les-hores/"
+    },
+    "class": 3,
+    "why": "Há ônibus direto até Pals, mas juntar Peratallada no mesmo dia pede carro.",
+    "pending": [
+      "horário de inverno 2026-2027 (o que consultamos é de 2025)",
+      "preço",
+      "estacionamento",
+      "frequência da linha 22"
+    ]
+  },
+  "palamos": {
+    "mode": "ônibus Moventis Sarfa, linha 1 (ou carro)",
+    "from": "Estació del Nord",
+    "duration": {
+      "text": "Cerca de 2h05 (08h30–10h35).",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_03-05-10_2025_2.pdf"
+    },
+    "changes": "Sem baldeação.",
+    "frequency": {
+      "text": "Várias partidas diárias a partir das 08h30 (primavera e outubro de 2025).",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_03-05-10_2025_2.pdf"
+    },
+    "lastReturn": {
+      "text": "18h40 de Palamós (chega às 20h45).",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_03-05-10_2025_2.pdf",
+      "asOf": "horário 10/03–31/05 e 01/10–31/10/2025"
+    },
+    "local": "Centro, porto e leilão de peixe a pé.",
+    "class": 1,
+    "why": "Ônibus direto em cerca de 2 horas, com várias partidas e volta no fim do dia.",
+    "pending": [
+      "horário de inverno 2026-2027 (o que consultamos é de 2025)",
+      "preço da passagem",
+      "estacionamento",
+      "Museu da Pesca: horário e preço"
+    ]
+  },
+  "l-escala": {
+    "mode": "ônibus Moventis Sarfa, linha 1 (ou carro)",
+    "from": "Estació del Nord",
+    "duration": {
+      "text": "Cerca de 3h15 (08h30–11h45).",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_03-05-10_2025_2.pdf"
+    },
+    "changes": "Sem baldeação.",
+    "frequency": {
+      "text": "Poucas partidas diretas por dia.",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_03-05-10_2025_2.pdf"
+    },
+    "lastReturn": {
+      "text": "17h30 de L'Escala (chega às 20h45).",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_03-05-10_2025_2.pdf",
+      "asOf": "horário 10/03–31/05 e 01/10–31/10/2025"
+    },
+    "local": "Centro a pé; Empúries fica junto à vila.",
+    "class": 3,
+    "why": "Ônibus direto mas lento (mais de 3 horas); de carro rende muito mais.",
+    "pending": [
+      "horário de inverno 2026-2027 (o que consultamos é de 2025)",
+      "preço da passagem",
+      "estacionamento",
+      "Empúries: horário e preço"
+    ]
+  },
+  "besalu": {
+    "mode": "ônibus TEISA (Barcelona–Olot por Banyoles)",
+    "from": "Barcelona, Gran Via (e c. Tarragona)",
+    "duration": {
+      "text": "Cerca de 1h40 (dias úteis 09h15–10h56; sábado e domingo 09h30–11h11).",
+      "source": "https://www.teisa-bus.com/pdf/pdf_linies80.pdf"
+    },
+    "changes": "Sem baldeação.",
+    "frequency": {
+      "text": "Poucas partidas; convém a das 09h15 (úteis) ou 09h30 (fim de semana).",
+      "source": "https://www.teisa-bus.com/pdf/pdf_linies80.pdf"
+    },
+    "lastReturn": {
+      "text": "De Besalú: dias úteis 17h25; sábado 16h55; domingo/feriado 18h55.",
+      "source": "https://www.teisa-bus.com/pdf/pdf_linies80.pdf",
+      "asOf": "horário válido desde 27/10/2025"
+    },
+    "local": "Tudo a pé.",
+    "visit": {
+      "text": "Visitas guiadas de Natal de 21/12/2026 a 04/01/2027, com reserva.",
+      "source": "https://besalu.cat/visites-guiades-a-lexcepcional-patrimoni-de-besalu-durant-els-dies-de-nadal-des-del-21-de-desembre-2026-fins-el-4-de-gener-de-2027-mes-informacio-i-reserves-a-turismeajbesalu-cat/"
+    },
+    "class": 1,
+    "why": "Ônibus direto da TEISA em cerca de 1h40, com volta à tarde todos os dias.",
+    "pending": [
+      "preço do trecho Barcelona–Besalú",
+      "estacionamento",
+      "preço do mikvé e visitas guiadas"
+    ]
+  },
+  "garrotxa": {
+    "mode": "carro (ou ônibus TEISA até Olot)",
+    "from": "Barcelona",
+    "local": "Parques de Can Serra (Fageda) e Santa Margarida; percursos a pé.",
+    "parking": {
+      "text": "Can Serra (só cartão): 0,034 €/min nas 2 primeiras horas, depois 0,017. Santa Margarida (só dinheiro): 4 € por carro em fins de semana, feriados e certas épocas.",
+      "source": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/garrotxa/gaudeix-parc/equipaments-itineraris/equipaments/espais-museistics/pagament-arees-ca.pdf"
+    },
+    "class": 3,
+    "why": "Há ônibus até Olot, mas os vulcões e o Fageda se conectam muito melhor de carro.",
+    "pending": [
+      "ônibus Olot–Santa Pau",
+      "tempo de viagem",
+      "se a tabela de estacionamento se mantém em 2027"
+    ]
+  },
+  "rupit": {
+    "mode": "carro (ou ônibus Sagalés por Vic)",
+    "from": "Barcelona",
+    "changes": "Barcelona–Vic e depois linha Sagalés para Rupit.",
+    "local": "Vilarejo a pé.",
+    "class": 3,
+    "why": "De ônibus exige baldeação em Vic, com horários que não foi possível ler.",
+    "pending": [
+      "horários das linhas 462/463 e e12",
+      "duração",
+      "preço",
+      "estacionamento"
+    ]
+  },
+  "vallter": {
+    "mode": "carro",
+    "from": "Barcelona",
+    "changes": "De transporte público: TEISA até Camprodon e conexão de neve a Vallter na época de esqui.",
+    "visit": {
+      "text": "9h00–17h00; fechado em 25/12; época 04/12/2026–04/04/2027; na alta temporada, compra online obrigatória.",
+      "source": "https://pirineu365.cat/en/vallter/resort/practical-information/"
+    },
+    "class": 4,
+    "why": "Estação de montanha: o ônibus via Camprodon não garante ida e volta prática.",
+    "pending": [
+      "ônibus da neve 2026-2027",
+      "tempo de direção",
+      "estacionamento",
+      "preço do forfait"
+    ]
+  },
+  "port-del-comte": {
+    "mode": "carro",
+    "from": "Barcelona",
+    "changes": "Ônibus só até Solsona; o resto em táxi.",
+    "visit": {
+      "text": "Forfait 1 dia adulto: 45,50 € (alta) ou 39 € (baixa); seguro 4 €.",
+      "source": "https://portdelcomte.net/tarifes-generals/"
+    },
+    "class": 4,
+    "why": "Não se verificou transporte público até a estação.",
+    "pending": [
+      "tempo de direção",
+      "estacionamento",
+      "datas e horários da estação"
+    ]
+  },
+  "poblet": {
+    "mode": "Trem + ônibus de substituição até L'Espluga de Francolí, depois a pé ou táxi",
+    "from": "Barcelona-Sants ou Estació de França",
+    "changes": "1 baldeação em La Plana-Picamoixons, mais o acesso final",
+    "frequency": {
+      "text": "Poucas conexões por dia.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf"
+    },
+    "lastReturn": {
+      "text": "Ônibus 18h36 de L'Espluga, chega a Sants às 20h42.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf",
+      "asOf": "2026-12-25"
+    },
+    "local": "Cerca de 3 km da estação de L'Espluga ao mosteiro.",
+    "class": 3,
+    "why": "Ônibus de substituição e 3 km finais tornam o carro recomendável.",
+    "pending": [
+      "Táxi ou ônibus local",
+      "Duração total"
+    ]
+  },
+  "santes-creus": {
+    "mode": "carro (ou via Valls)",
+    "from": "Barcelona",
+    "changes": "Até Valls e ônibus Valls–El Pont d'Armentera.",
+    "visit": {
+      "text": "7 € (5 €). Out.–abr. ter.–sáb. 10h–17h30; dom. e feriados 10h–15h; fecha às segundas, 25–26/12, 1 e 6/1.",
+      "source": "https://patrimoni.gencat.cat/ca/monuments/monuments/reial-monestir-de-santes-creus"
+    },
+    "class": 3,
+    "why": "Só há ônibus local a partir de Valls.",
+    "pending": [
+      "horários do ônibus Valls–Santes Creus",
+      "duração",
+      "estacionamento"
+    ]
+  },
+  "sant-pere-de-rodes": {
+    "mode": "carro",
+    "from": "Barcelona",
+    "visit": {
+      "text": "7 € (5 € durante obras). Out.–abr. ter.–sáb. 10h–17h30; dom. e feriados 10h–15h; fecha às segundas, 25–26/12, 1 e 6/1.",
+      "source": "https://patrimoni.gencat.cat/ca/monuments/monuments/conjunt-monumental-de-sant-pere-de-rodes"
+    },
+    "class": 4,
+    "why": "Mosteiro na serra, sem transporte público verificado.",
+    "pending": [
+      "tempo de direção",
+      "estacionamento e acesso a pé"
+    ]
+  },
+  "cardona": {
+    "mode": "ônibus ALSA (ou carro)",
+    "from": "Estació del Nord",
+    "local": "Castelo e Muntanya de Sal são locais separados.",
+    "visit": {
+      "text": "Castelo 6 € (guiada 8 €), out.–abr. ter.–sáb. 10h–17h30, dom. 10h–15h. Muntanya de Sal: guiada, 12,75 €.",
+      "source": "https://patrimoni.gencat.cat/en/monuments/monuments/cardona-castle"
+    },
+    "class": 2,
+    "why": "Sem trem; há ônibus, mas os horários oficiais ficaram sem confirmação.",
+    "pending": [
+      "horários, duração e preço do ônibus (fonte oficial)",
+      "estacionamento",
+      "horário da Muntanya de Sal"
+    ]
+  },
+  "delta-de-lebre": {
+    "mode": "carro (ou Hife / trem até L'Aldea)",
+    "from": "Barcelona",
+    "local": "Deltebre e Sant Carles de la Ràpita (40.61781, 0.59001) são bases distintas.",
+    "class": 3,
+    "why": "Território extenso e disperso; mesmo com ônibus Hife ou trem, o carro é o que permite ver o delta.",
+    "pending": [
+      "horários e preços Hife (hife.es)",
+      "duração",
+      "conexão L'Aldea–Deltebre e Sant Carles de la Ràpita"
+    ]
+  },
+  "valls": {
+    "mode": "trem R13 (ou carro)",
+    "from": "Barcelona, Estació de França",
+    "visit": {
+      "text": "Gran Festa de la Calçotada: 31/01/2027.",
+      "source": "https://www.diarimes.com/ca/camp-tarragona/alt-camp/261020/45-gran-festa-calcotada-presenta-imatge-l-edicio-2027_239132.html"
+    },
+    "class": 2,
+    "why": "Há trem R13, mas com poucas alternativas; confirmar no fim de semana da festa.",
+    "pending": [
+      "horários e duração 2027",
+      "preço",
+      "estacionamento no dia da festa"
+    ]
+  },
+  "berga": {
+    "mode": "ônibus (linha L0225) ou carro pela C-16",
+    "from": "Barcelona Nord",
+    "duration": {
+      "text": "De carro: cerca de 1 hora (110 km, C-16).",
+      "source": "http://www.turismeberga.cat/la-ciutat/com-arribar"
+    },
+    "changes": "Sem baldeação.",
+    "local": "Ponto no passeig de la Pau; centro a pé.",
+    "visit": {
+      "text": "Patum 2027: 26, 27, 29 e 30 de maio; Patum Infantil dia 28.",
+      "source": "https://www.ajberga.cat/media/repository//noticies/doc/2026/20261214_Calendari_Berga2027.pdf"
+    },
+    "class": 2,
+    "why": "Há ônibus direto, mas na Patum as noites acabam tarde e a volta é incerta.",
+    "pending": [
+      "horários 2027",
+      "preço",
+      "estacionamento e transporte especial na Patum"
+    ]
+  },
+  "maresme": {
+    "mode": "trem Rodalies R1",
+    "from": "Barcelona",
+    "changes": "Sem baldeação.",
+    "local": "Praia, centro e Fundació Palau (c. Riera, 54) a pé.",
+    "visit": {
+      "text": "Fundació Palau, 1 out.–31 mai.: ter.–dom. 10h30–14h; qui.–sáb. também 17h–19h.",
+      "source": "https://www.fundaciopalau.cat/horaris-i-com-arribar-hi/"
+    },
+    "class": 1,
+    "why": "Caldes d'Estrac fica na linha R1, direto de Barcelona.",
+    "pending": [
+      "duração",
+      "preço do trem",
+      "preço atual da Fundació Palau"
+    ]
+  },
+  "sitges": {
+    "mode": "Trem Rodalies R2 Sud",
+    "from": "Barcelona-Sants, Passeig de Gràcia ou Estació de França",
+    "duration": {
+      "text": "Cerca de 35–40 min saindo de Sants.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R2.pdf"
+    },
+    "changes": "Direto",
+    "frequency": {
+      "text": "Vários trens por hora durante o dia.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R2.pdf"
+    },
+    "lastReturn": {
+      "text": "22h22 de Sitges (chega a Sants às 23h05); igual em dias úteis e fins de semana. Horário de 1 set. 2026.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R2.pdf",
+      "asOf": "2026-09-01"
+    },
+    "class": 1,
+    "why": "Trem direto, frequente e com volta tarde.",
+    "pending": [
+      "Preço da passagem",
+      "Distância a pé",
+      "Horários especiais de festas"
+    ]
+  },
+  "montserrat": {
+    "mode": "Trem FGC R5 + trem de cremalheira (ou teleférico Aeri)",
+    "from": "Barcelona-Plaça Espanya",
+    "duration": {
+      "text": "Cerca de 1h05 até Monistrol, mais uns 15 min de trem de cremalheira.",
+      "source": "https://www.fgc.cat/wp-content/uploads/2026/01/R5_Manresa_LA.pdf"
+    },
+    "changes": "Baldeação em Monistrol de Montserrat (trem de cremalheira) ou no Aeri",
+    "frequency": {
+      "text": "R5 cerca de uma vez por hora; trem de cremalheira 2 por hora na baixa temporada.",
+      "source": "https://turistren.cat/en/trains/montserrat-rack-railway-and-funiculars/"
+    },
+    "lastReturn": {
+      "text": "Trem de cremalheira: última descida 18h15 na baixa temporada (19h15 em certas datas). Último R5 de Monistrol para Barcelona 22h41 (sábados/feriados, horário de jan. 2026).",
+      "source": "https://turistren.cat/en/trains/montserrat-rack-railway-and-funiculars/",
+      "asOf": "2026-12-25"
+    },
+    "price": {
+      "text": "Trem de cremalheira: 9 € ida / 15 € ida e volta (adulto); FGC à parte.",
+      "source": "https://turistren.cat/en/trains/montserrat-rack-railway-and-funiculars/"
+    },
+    "local": "O trem de cremalheira deixa ao lado do mosteiro.",
+    "class": 1,
+    "why": "Conexão pensada para visitantes; só é preciso ficar atento à última descida.",
+    "pending": [
+      "Preço do FGC isolado",
+      "Último R5 em dias úteis"
+    ]
+  },
+  "girona": {
+    "mode": "Alta velocidade (AVE/AVANT) ou regional R11",
+    "from": "Barcelona-Sants",
+    "duration": {
+      "text": "39–46 min em AVE/AVANT; cerca de 1h30 no regional.",
+      "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=79300&ID=s&SF=5"
+    },
+    "changes": "Direto",
+    "frequency": {
+      "text": "Várias partidas por dia, de alta velocidade e regionais.",
+      "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=79300&ID=s&SF=5"
+    },
+    "lastReturn": {
+      "text": "25 dez. (feriado): AVANT 19h52 (41 min) e regional 21h23 (chega 22h52). Dias úteis: regional R11 às 21h19 (horário de jul. 2026). Confirmar na data.",
+      "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=79300&D=BARCE&ID=s&SF=5",
+      "asOf": "2026-12-25"
+    },
+    "price": {
+      "text": "Ida: regional a partir de 8,95 €; AVANT 17,40 €; AVE a partir de 36,50 €. Ida e volta não confirmada.",
+      "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=79300&ID=s&SF=5"
+    },
+    "class": 1,
+    "why": "Menos de 1 hora em alta velocidade.",
+    "pending": [
+      "Distância a pé",
+      "Última partida em dia útil de alta velocidade"
+    ]
+  },
+  "figueres": {
+    "mode": "Alta velocidade até Figueres-Vilafant, ou regional R11 até Figueres",
+    "from": "Barcelona-Sants",
+    "duration": {
+      "text": "53 min a 1h05 até Vilafant; cerca de 2h no regional.",
+      "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=04307&ID=s&SF=5"
+    },
+    "changes": "Direto; em Vilafant há ônibus de conexão ao centro",
+    "frequency": {
+      "text": "14 partidas para Vilafant em 25 dez.",
+      "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=04307&ID=s&SF=5"
+    },
+    "lastReturn": {
+      "text": "De Vilafant: AVANT 19h35 (25 dez.). Regional R11 de Figueres: por volta das 20h46 em dias úteis e 20h49 no fim de semana.",
+      "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=04307&D=BARCE&ID=s&SF=5",
+      "asOf": "2026-12-25"
+    },
+    "price": {
+      "text": "Ida: AVANT 22,40 €; AVE a partir de 41,60 €.",
+      "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=04307&ID=s&SF=5"
+    },
+    "class": 1,
+    "why": "Alta velocidade em cerca de 1 hora e museu acessível sem carro.",
+    "pending": [
+      "Preço do regional",
+      "Distância a pé ao Teatro-Museu"
+    ]
+  },
+  "tarragona": {
+    "mode": "Trem regional (R15, R14, R16, R17)",
+    "from": "Barcelona-Sants, Passeig de Gràcia ou Estació de França",
+    "duration": {
+      "text": "Cerca de 1h15 saindo de Sants.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf"
+    },
+    "changes": "Direto",
+    "frequency": {
+      "text": "Cerca de 1–2 trens por hora.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf"
+    },
+    "lastReturn": {
+      "text": "22h26 de Tarragona (chega a Sants às 23h39). Horário de 13 out. 2026.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf",
+      "asOf": "2026-10-13"
+    },
+    "class": 1,
+    "why": "Direto, frequente e com volta tarde.",
+    "pending": [
+      "Preço",
+      "Distância a pé"
+    ]
+  },
+  "portaventura": {
+    "mode": "Trem regional R17 (ou RT2 com conexão)",
+    "from": "Barcelona-Sants, Passeig de Gràcia ou Estació de França",
+    "duration": {
+      "text": "Cerca de 1h25 saindo de Sants no R17 direto.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf"
+    },
+    "changes": "Direto em poucos trens; nos demais, baldeação em Tarragona",
+    "frequency": {
+      "text": "R17 direto só 3 vezes por dia na ida (França 8h15, 10h15, 12h15).",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf"
+    },
+    "lastReturn": {
+      "text": "R17 direto: 21h41 de Salou-PortAventura (chega a Sants às 23h09); o anterior sai muito mais cedo. Horário de 8 jun. 2026; há também RT2 até Tarragona.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf",
+      "asOf": "2026-06-08"
+    },
+    "price": {
+      "text": "Ingresso combinado trem ida e volta + entrada: 51,95 € adulto; 46,95 € reduzido (até 6 jan. 2027).",
+      "source": "https://rodalies.gencat.cat/en/nou-bitllets-combinats/portaventura/index.html"
+    },
+    "class": 2,
+    "why": "Há trem direto e ingresso combinado, mas com poucos horários.",
+    "pending": [
+      "Distância estação–entrada",
+      "Horário de fechamento do parque na data",
+      "Horário R17 após 6 jan. 2027"
+    ]
+  },
+  "montblanc": {
+    "mode": "Trem regional até La Plana-Picamoixons + ônibus de substituição (roubo de cabo)",
+    "from": "Barcelona-Sants ou Estació de França",
+    "duration": {
+      "text": "Cerca de 2h (trem + ônibus).",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf"
+    },
+    "changes": "1 baldeação em La Plana-Picamoixons",
+    "frequency": {
+      "text": "Poucas conexões por dia.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf"
+    },
+    "lastReturn": {
+      "text": "Ônibus 18h46 de Montblanc, trem 19h14 em La Plana, chega a Sants às 20h42. Horário especial desde 28 jul. 2026.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf",
+      "asOf": "2026-12-25"
+    },
+    "class": 2,
+    "why": "Sem trens no trecho; restabelecimento previsto para o início de 2027.",
+    "pending": [
+      "Preço",
+      "Distância a pé",
+      "Data exata de restabelecimento"
+    ]
+  },
+  "vall-de-nuria": {
+    "mode": "R3 (ônibus até La Garriga + trem) + trem de cremalheira de Ribes",
+    "from": "Barcelona-Fabra i Puig (ônibus R3)",
+    "changes": "Ônibus–trem em La Garriga e trem–trem de cremalheira em Ribes-Enllaç",
+    "frequency": {
+      "text": "Poucos trens diretos até Ribes; trem de cremalheira a cada 1–2 h.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf"
+    },
+    "lastReturn": {
+      "text": "R3: último trem de Ribes de Freser 18h19 (horário de 16 dez. 2026). Trem de cremalheira: última descida no inverno a confirmar.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf",
+      "asOf": "2026-12-16"
+    },
+    "price": {
+      "text": "Trem de cremalheira ida e volta: 35,50 € adulto (sem o R3).",
+      "source": "https://turistren.cat/en/trains/cremallera-de-nuria/"
+    },
+    "local": "O trem de cremalheira (cerca de 40 min) chega ao santuário; não há estrada.",
+    "class": 2,
+    "why": "Possível num dia, mas longo, com ônibus e duas baldeações.",
+    "pending": [
+      "Última descida de inverno do trem de cremalheira",
+      "Duração total a partir de Barcelona",
+      "Preço do R3"
+    ]
+  },
+  "la-molina": {
+    "mode": "R3 (ônibus até La Garriga + trem) + ônibus local",
+    "from": "Barcelona-Fabra i Puig (ônibus R3)",
+    "changes": "Pelo menos ônibus–trem e ônibus local até as pistas",
+    "frequency": {
+      "text": "Poucos trens diretos até La Molina.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf"
+    },
+    "lastReturn": {
+      "text": "Último trem de La Molina 17h44 (16 dez. 2026). Há serviço rodoviário às 19h21 no horário especial; dias de circulação a confirmar.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf",
+      "asOf": "2026-12-16"
+    },
+    "local": "Ônibus da estação até Pista Llarga, cerca de 10 min.",
+    "class": 2,
+    "why": "Viável para esquiar num dia, mas demorado com as obras da R3.",
+    "pending": [
+      "Preço e datas do Skitren 2026-2027",
+      "Duração total",
+      "Dias do ônibus das 19h21"
+    ]
+  },
+  "colonia-guell": {
+    "mode": "Trem FGC S3, S4, S8 ou S9",
+    "from": "Barcelona-Plaça Espanya",
+    "duration": {
+      "text": "20–25 min.",
+      "source": "https://gaudicoloniaguell.org/en/info-practica-2/"
+    },
+    "changes": "Direto",
+    "frequency": {
+      "text": "S4 e outras linhas suburbanas várias vezes por hora.",
+      "source": "https://www.fgc.cat/wp-content/uploads/2026/01/R5_Manresa_LA.pdf"
+    },
+    "price": {
+      "text": "Combinado trem + cripta com audioguia: 15,80 € (reduzido 10,90 €).",
+      "source": "https://gaudicoloniaguell.org/en/info-practica-2/"
+    },
+    "class": 1,
+    "why": "Curto, direto e com ingresso combinado.",
+    "pending": [
+      "Último trem de volta",
+      "Distância a pé",
+      "Frequência exata"
+    ]
+  },
+  "sant-sadurni": {
+    "mode": "Trem Rodalies R4",
+    "from": "Barcelona-Sants ou Plaça Catalunya",
+    "duration": {
+      "text": "Cerca de 50 min saindo de Sants.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R4.pdf"
+    },
+    "changes": "Direto",
+    "frequency": {
+      "text": "Cerca de 2 trens por hora.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R4.pdf"
+    },
+    "lastReturn": {
+      "text": "22h36 de Sant Sadurní (chega a Sants às 23h28), dias úteis e fins de semana. Horário de 1 set. 2026.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R4.pdf",
+      "asOf": "2026-09-01"
+    },
+    "class": 1,
+    "why": "Direto e com volta tarde.",
+    "pending": [
+      "Preço",
+      "Distância às caves"
+    ]
+  },
+  "vic": {
+    "mode": "R3: ônibus até La Garriga/Centelles + trem, ou ônibus direto de substituição",
+    "from": "Barcelona-Fabra i Puig",
+    "changes": "Normalmente 1 (ônibus–trem)",
+    "frequency": {
+      "text": "Várias conexões por dia.",
+      "source": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3_BUS-I-TREN_A-partir-14_12_2026.pdf"
+    },
+    "lastReturn": {
+      "text": "Último trem de Vic 19h27 (ônibus 19h55 em Centelles, chega a Fabra i Puig 20h51); há conexões rodoviárias mais tarde. 16 dez. 2026.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf",
+      "asOf": "2026-12-16"
+    },
+    "class": 2,
+    "why": "As obras obrigam a usar ônibus até o 1.º trimestre de 2027.",
+    "pending": [
+      "Preço",
+      "Duração",
+      "Distância a pé",
+      "Dias de circulação dos ônibus"
+    ]
+  },
+  "montseny": {
+    "mode": "Trem até Sant Celoni + Bus Parc (linha 573) até Santa Fe",
+    "from": "Barcelona-Sants ou Passeig de Gràcia (R2 Nord/R11)",
+    "duration": {
+      "text": "Cerca de 50 min até Sant Celoni, mais cerca de 1h de ônibus.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf"
+    },
+    "changes": "1 baldeação em Sant Celoni",
+    "frequency": {
+      "text": "Bus Parc só aos fins de semana, de 2 em 2 horas (8h10–18h10).",
+      "source": "https://barcelonaurbana.com/ca/blog/la-mola-i-el-montseny-amb-el-bus-parc-horaris-preus-i-rutes"
+    },
+    "lastReturn": {
+      "text": "Bus de Santa Fe 19h10 (horário anunciado até 4 out. 2026, a confirmar). Trem de Sant Celoni por volta das 22h05 (fim de semana).",
+      "source": "https://barcelonaurbana.com/ca/blog/la-mola-i-el-montseny-amb-el-bus-parc-horaris-preus-i-rutes",
+      "asOf": "2026-10-04"
+    },
+    "price": {
+      "text": "Bus Parc: 2,65 € o dia. Trem a confirmar.",
+      "source": "https://barcelonaurbana.com/ca/blog/la-mola-i-el-montseny-amb-el-bus-parc-horaris-preus-i-rutes"
+    },
+    "local": "O ônibus deixa em Santa Fe, ponto de partida de percursos.",
+    "class": 3,
+    "why": "Só há ônibus em certos dias e o horário atual não está confirmado.",
+    "pending": [
+      "Horário do Bus Parc em vigor",
+      "Preço do trem"
+    ]
+  },
+  "ripoll": {
+    "mode": "R3: ônibus até La Garriga + trem",
+    "from": "Barcelona-Fabra i Puig",
+    "changes": "1 (ônibus–trem)",
+    "frequency": {
+      "text": "Cerca de um trem por hora em várias horas do dia.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf"
+    },
+    "lastReturn": {
+      "text": "Último trem de Ripoll 18h41 (16 dez. 2026); há ônibus às 21h00 no horário especial, dias a confirmar.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf",
+      "asOf": "2026-12-16"
+    },
+    "class": 2,
+    "why": "Viagem longa enquanto durar o ônibus da R3.",
+    "pending": [
+      "Preço",
+      "Duração total",
+      "Distância a pé",
+      "Dias do ônibus das 21h00"
+    ]
+  },
+  "reus": {
+    "mode": "Trem regional R15 (ou R14)",
+    "from": "Barcelona-Sants, Passeig de Gràcia ou Estació de França",
+    "duration": {
+      "text": "Cerca de 1h30 saindo de Sants.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf"
+    },
+    "changes": "Direto",
+    "frequency": {
+      "text": "Cerca de um trem por hora.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf"
+    },
+    "lastReturn": {
+      "text": "21h06 de Reus (chega a Sants às 22h39). Horário de 13 out. 2026.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf",
+      "asOf": "2026-10-13"
+    },
+    "class": 1,
+    "why": "Trem direto e regular.",
+    "pending": [
+      "Preço",
+      "Distância a pé"
+    ]
+  }
+}
