@@ -19,8 +19,7 @@
       "source": "https://www.museusdesitges.cat/en/schedule"
     },
     "pending": [
-      "Horário de inverno dos museus de Sitges",
-      "Tempo de viagem de trem",
+      "Horário dos museus de Sitges de novembro a março (a página oficial só publica o de abril a outubro)",
       "Preço atual da passagem de trem"
     ],
     "corrections": []
@@ -70,17 +69,18 @@
       "source": "https://tickets.catedraldegirona.cat/en/girona-cathedral-and-the-basilica-of-sant-feliu"
     },
     "hours": {
-      "text": "Museu de História dos Judeus (6 €): terça a sábado 10h–18h (julho e agosto até as 19h); domingo, segunda e feriados 10h–14h.",
-      "source": "https://web2.girona.cat/call/cat/info.php"
+      "text": "Catedral, de 1 de novembro a 14 de março: segunda a sábado, 10h–16h30; domingo, 12h–16h30. De 15 de março a 14 de junho e de 16 de setembro a 31 de outubro: segunda a sexta, 10h–17h30; sábado, 10h–18h30; domingo, 12h–17h30. De 15 de junho a 15 de setembro: segunda a sexta, 10h–18h30; sábado, 10h–19h30; domingo, 12h–18h30. Fecha em 25/12, 1/1, na Sexta-feira Santa e nas horas de culto extraordinário. Museu de História dos Judeus (6 €), o ano todo: terça a sábado, 10h–18h (julho e agosto até as 19h); domingo, segunda e feriados, 10h–14h.",
+      "source": "https://catedraldegirona.cat/visita-cultural-catedral/",
+      "extraSources": [
+        "https://web2.girona.cat/call/cat/info.php"
+      ]
     },
     "booking": {
       "text": "A Catedral vende ingressos online no seu site oficial, incluindo o ingresso combinado do conjunto episcopal (12 €).",
       "source": "https://tickets.catedraldegirona.cat/en/girona-episcopal"
     },
     "pending": [
-      "Horário atual da Catedral",
-      "Horário e preço dos Banhos Árabes",
-      "Estação de partida e duração exata do trem"
+      "Horário da visita só à Basílica de Sant Feliu"
     ],
     "corrections": []
   },
@@ -96,7 +96,7 @@
       "source": "https://salvador-dali.org/museus/teatre-museu-dali/info-practica/en_horaris-i-preus"
     },
     "hours": {
-      "text": "1 out.–31 dez.: terça a domingo, 10h30–18h. Julho e agosto: todos os dias, 9h–20h. Varia ao longo do ano.",
+      "text": "Teatro-Museu Dalí. De 1 de janeiro a 22 de março: terça a domingo, 10h30–18h. De 23 de março a 31 de maio: terça a domingo, 9h30–18h. Junho: terça a domingo, 10h30–18h. Julho e agosto: todos os dias, 9h–20h. Setembro: terça a domingo, 9h30–18h. De 1 de outubro a 31 de dezembro: terça a domingo, 10h30–18h. Última entrada 45 minutos antes. Fecha em 25/12 e 1/1; em 24/12, fecha às 15h. Abre em algumas segundas-feiras, como 28/12 e 5/1. O calendário oficial não diz o ano: confira a sua data.",
       "source": "https://salvador-dali.org/museus/teatre-museu-dali/info-practica/en_horaris-i-preus"
     },
     "booking": {
@@ -104,9 +104,7 @@
       "source": "https://salvador-dali.org/museus/teatre-museu-dali/info-practica/en_horaris-i-preus"
     },
     "pending": [
-      "Preço e horários do Castell de Sant Ferran",
-      "Duração da viagem de trem",
-      "Calendário de 2027 do Teatro-Museu"
+      "Preço e horários do Castell de Sant Ferran"
     ],
     "corrections": []
   },
@@ -126,14 +124,13 @@
       ]
     },
     "hours": {
-      "text": "Inverno (27 out.–31 mar.): terça a sábado, abertura 9h/9h30 e fechamento 18h30–20h conforme o recinto; domingo 9h30–14h30; fecha às segundas, salvo feriados.",
+      "text": "Recintos romanos, de 1 de abril a 26 de outubro: terça a sábado, 9h–20h45; domingos e feriados, 9h–14h30. De 27 de outubro a 31 de março: terça a sábado, abertura às 9h ou 9h30 e fechamento entre 18h30 e 20h, conforme o recinto; domingos e feriados, 9h30–14h30. Fecham às segundas, salvo feriados programados.",
       "source": "https://www.tarragona.cat/patrimoni/museu-historia/horaris/horaris-dels-espais-patrimonials"
     },
     "booking": null,
     "pending": [
       "Horário do Museu Arqueológico nas festas",
-      "Preço da visita à Catedral",
-      "Duração da viagem e eventuais obras na linha"
+      "Preço da visita à Catedral"
     ],
     "corrections": []
   },
@@ -158,8 +155,7 @@
     },
     "pending": [
       "Calendário e horários de abertura de 2027",
-      "Temporada do Caribe Aquatic Park em 2027",
-      "Estação de partida em Barcelona"
+      "Temporada do Caribe Aquatic Park em 2027"
     ],
     "corrections": []
   },
@@ -201,8 +197,7 @@
     "booking": null,
     "pending": [
       "Data de reabertura do Museu Municipal",
-      "Horários atuais do Museu do Farol",
-      "Horários da linha de ônibus no inverno de 2026/2027"
+      "Horários atuais do Museu do Farol"
     ],
     "corrections": [
       "A filmagem de 'Pandora and the Flying Dutchman' em Tossa foi em 1950 (1951 é o ano de estreia): https://www.catalunya.com/tossa-de-mar-2-1-172023?language=en",
@@ -217,11 +212,11 @@
     "needsCar": "recomendado",
     "season": null,
     "price": {
-      "text": "Casa-Museu de Portlligat (casa e olival): 15,50 €; reduzido 12 €. Julho e agosto: 18,50 € / 14 € (consultado em dezembro de 2026).",
+      "text": "Casa-Museu de Portlligat (casa e olival), de setembro a junho: 15,50 €; reduzido 12 €. Em julho e agosto: 18,50 €; reduzido 14 € (consultado em dezembro de 2026).",
       "source": "https://salvador-dali.org/museus/casa-salvador-dali-portlligat/info-practica/en_horaris-i-preus"
     },
     "hours": {
-      "text": "1 nov.–31 dez.: terça a domingo, 10h30–18h. O calendário publicado indica fechamento de 7 de janeiro a 11 de fevereiro.",
+      "text": "Casa-Museu de Portlligat. De 1 a 6 de janeiro: terça a domingo, 10h30–18h. Fechada de 7 de janeiro a 11 de fevereiro. De 12 de fevereiro a 31 de março: terça a domingo, 10h30–18h. De 1 de abril a 14 de junho: todos os dias, 10h30–18h. De 15 de junho a 13 de setembro: todos os dias, 9h30–20h. De 14 de setembro a 31 de outubro: todos os dias, 10h30–18h. De 1 de novembro a 31 de dezembro: terça a domingo, 10h30–18h. Fecha em 25/12 e 1/1. O calendário oficial não diz o ano: confira a sua data.",
       "source": "https://salvador-dali.org/museus/casa-salvador-dali-portlligat/info-practica/en_horaris-i-preus"
     },
     "booking": {
@@ -229,9 +224,8 @@
       "source": "https://salvador-dali.org/museus/casa-salvador-dali-portlligat/info-practica/en_horaris-i-preus"
     },
     "pending": [
-      "Horários de ônibus em vigor no inverno de 2026/2027",
-      "Restrições sazonais de acesso ao Cap de Creus",
-      "Duração da viagem saindo de Barcelona"
+      "Horários do ônibus em julho e agosto de 2027",
+      "Datas de 2027 da restrição a carros na estrada do Cap de Creus"
     ],
     "corrections": []
   },
@@ -249,7 +243,7 @@
       "source": "https://visitbegur.cat/en/plan/how-to-get-there/"
     },
     "pending": [
-      "Horários do ônibus direto a partir de 2 de janeiro de 2027",
+      "Tabela oficial do ônibus direto depois de 2 de janeiro de 2027 (por ora, só o planejador do operador mostra as saídas)",
       "Acesso a Calella, Llafranc e Tamariu de transporte público no inverno",
       "Regras de estacionamento e acesso às praias em 2027"
     ],
@@ -271,7 +265,6 @@
     "pending": [
       "Preço atual da visita ao mikvé e das visitas guiadas",
       "Horários do mikvé",
-      "Ponto de partida e horários atuais do ônibus",
       "Tarifas de estacionamento"
     ],
     "corrections": []
@@ -288,13 +281,12 @@
       "source": "https://www.pals.cat/ca/agenda/visita-la-torre-de-les-hores/"
     },
     "hours": {
-      "text": "Torre de les Hores, 19 out. 2026–14 mar. 2027: sábados, domingos e feriados, 10h30–14h30 e 15h–17h30.",
+      "text": "Torre de les Hores (Pals), de 19 de outubro de 2026 a 14 de março de 2027: sábados, domingos e feriados, 10h30–14h30 e 15h–17h30. Em 2026, na primavera (até 14/6): quarta a domingo, 10h30–14h30 e 16h30–19h30; no verão (15/6 a 30/9): quarta a domingo, 10h30–14h30 e 17h–20h; de 1 a 18/10: quarta a domingo, 10h30–14h30 e 15h–17h30. O horário da primavera e do verão de 2027 ainda não foi publicado.",
       "source": "https://www.pals.cat/ca/agenda/visita-la-torre-de-les-hores/"
     },
     "booking": null,
     "pending": [
       "Tarifas atuais de estacionamento em Peratallada e Pals",
-      "Frequência do ônibus no fim de semana",
       "Monumentos visitáveis em Peratallada"
     ],
     "corrections": []
@@ -310,7 +302,7 @@
     "hours": null,
     "booking": null,
     "pending": [
-      "Horários e número da linha de ônibus",
+      "Horários do ônibus",
       "Preço do estacionamento",
       "Estado do percurso até o Salt de Sallent"
     ],
@@ -336,8 +328,6 @@
       "source": "https://www.montblancmedieval.cat/que-fer/visites-guiades/visites-guiades-codetickets"
     },
     "pending": [
-      "Acesso a Poblet e Santes Creus sem carro",
-      "Horários de Santes Creus",
       "Programa e datas da Setmana Medieval de 2027"
     ],
     "corrections": []

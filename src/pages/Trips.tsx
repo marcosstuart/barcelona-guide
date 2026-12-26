@@ -12,19 +12,21 @@ import { PageHeader } from '../components/PageHeader'
 import { checkedNote } from '../components/PracticalInfo'
 import { OpenAll } from '../components/SeeList'
 import { Plan } from '../components/Plan'
-import { Point, Transit, transitIds } from '../components/Transport'
+import { CarInfo, Point, Transit, transitIds } from '../components/Transport'
 import { Block8, Icon, Picture } from '../components/ui'
-import { ticketLong } from '../cost'
+import { entryCost } from '../entry-cost'
+import { dayStops, routeVisits } from '../cost'
 import { beyondRoutes } from '../data/beyond-routes'
 import { access, dayTrips } from '../data/day-trips'
 import { useStory } from '../data/ficha'
+import { itineraries } from '../data/itineraries'
 import { tripPlans, type DayPlan } from '../data/trip-plans'
 import { kinds, lengthOf, lengths, nightsOf, seasons, trips, zones, type KindId, type SeasonId } from '../data/trips'
 import { tasteAt } from '../food'
-import { found, heroOf, useSaved, useTitle } from '../lib'
+import { heroOf, useSaved, useTitle } from '../lib'
 import { findPlace, placeUrl } from '../places'
 import { verifiedOf } from '../region'
-import { carLevel, routeCard, routeLevel, stopsOf, tripCard, tripPhoto } from '../trip-cards'
+import { carLevel, routeCard, routeLevel, stopsOf, tripCard, tripPhoto, tripVisits } from '../trip-cards'
 import { roadText, roads } from '../roads'
 import { NotFound } from './NotFound'
 
@@ -33,22 +35,22 @@ export default function Trips() {
   const f = useFilters()
   const { fav } = useSaved()
   const size = f.get('dias'), when = f.get('epoca') as SeasonId | '', kind = f.get('tema') as KindId | ''
-  const noCar = f.flag('semcarro'), favs = f.flag('favoritos')
+  const favs = f.flag('favoritos')
   const list = trips.filter(t =>
     (!size || lengthOf(t).id === size) && (!when || !t.seasons.length || t.seasons.includes(when)) &&
-    (!kind || t.kinds.includes(kind)) && (!noCar.on || t.car === 'não') && (!favs.on || fav.includes(`roteiro/${t.id}`)) &&
-    found(f.q, t.title, t.summary, ...t.days.map(d => d.title), ...stopsOf(t).map(s => findPlace(s)?.name)))
+    (!kind || t.kinds.includes(kind)) && f.byCar(carLevel[t.car]) && (!favs.on || fav.includes(`roteiro/${t.id}`)) &&
+    f.hit(`/roteiros/${t.id}`, t.title, t.summary, ...t.days.map(d => d.title), ...stopsOf(t).map(s => findPlace(s)?.name)))
   const three = threeDaysCard()
-  const classic = (!kind || kind === 'cidade' || kind === 'cultura') && (!size || size === '3-dias') && (!favs.on || [1, 2, 3].some(n => fav.includes(`tres-dias/${n}`))) && found(f.q, three.title, three.text)
+  const classic = (!kind || kind === 'cidade' || kind === 'cultura') && (!size || size === '3-dias') && (!favs.on || [1, 2, 3].some(n => fav.includes(`tres-dias/${n}`))) && f.byCar(1) && itineraries.some(d => f.hit(`/tres-dias/${d.day}`, three.title, three.text))
   // As ideias da Catalunha não têm época nem número de dias fixo: saem da lista quando se filtra por um deles.
-  const ideas = size || when || (kind && kind !== 'regional') ? [] : beyondRoutes.filter(r => (!noCar.on || routeLevel(r) <= 2) && (!favs.on || fav.includes(`rota/${r.n}`)) && found(f.q, r.title, ...r.steps, ...r.places.map(p => findPlace(p)?.name)))
+  const ideas = size || when || (kind && kind !== 'regional') ? [] : beyondRoutes.filter(r => f.byCar(routeLevel(r)) && (!favs.on || fav.includes(`rota/${r.n}`)) && f.hit(`/catalunha/rotas/${r.n}`, r.title, ...r.steps, ...r.places.map(p => findPlace(p)?.name)))
   return (
     <>
       <PageHeader cover title="Roteiros" sub="De um fim de semana a sete dias" photo={heroOf('cadaques')}>
         <p className="lead">De um fim de semana a uma semana inteira. A base é aqui em casa, em Barcelona; quando compensa dormir fora, dizemos em que zona.</p>
       </PageHeader>
       <div className="wrap">
-        <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('dias', lengths.map(l => ({ value: l.id, label: l.title })))} season={f.pick('epoca', options(seasons))} theme={f.pick('tema', options(kinds))} noCar={noCar} fav={favs}
+        <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('dias', lengths.map(l => ({ value: l.id, label: l.title })))} season={f.pick('epoca', options(seasons))} theme={f.pick('tema', options(kinds))} car={f.car} fav={favs}
           count={list.length + (classic ? 1 : 0) + ideas.length} noun={['roteiro', 'roteiros']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
         {lengths.map(l => {
           const group = [...(l.id === '3-dias' && classic ? [three] : []), ...list.filter(t => lengthOf(t).id === l.id).map(tripCard)]
@@ -95,7 +97,7 @@ export function TripPage() {
       summary={[t.summary]} story={story}
       days={t.days.map((d, i) => { const e = tripPlans[t.id][i], plan = typeof e === 'string' ? dayTrips.find(x => x.id === e)!.plan : e; return { title: d.title, texts: [d.title, d.text, ...plan.steps.map(s => s.what)] } })}
       info={{
-        custo: [{ text: ticketLong(stopsOf(t)), state: 'estimado' }, { text: 'Só ingressos: não inclui transporte, comida nem hospedagem.' }],
+        custo: [{ text: entryCost(tripVisits(t)), state: 'estimado' }, { text: 'Só ingressos: não inclui transporte, comida nem hospedagem.' }],
         duracao: [{ text: `${t.days.length} dias.`, state: 'recomendacao' }, { label: 'Onde dormir', text: nights.length ? `${nights.map(n => `${zones[n.zone].name} (${n.nights} ${n.nights === 1 ? 'noite' : 'noites'})`).join('; ')}.` : 'em casa, em Barcelona, todas as noites.' }],
         quando: [{ text: t.when, state: 'recomendacao' }],
         carro: [{ text: `${access[carLevel[t.car]]}.`, state: 'recomendacao' }],
@@ -120,7 +122,7 @@ export function TripPage() {
                       <p>{d.text}</p>
                       <span className="sight-more"><span className="when-closed">Ver o dia, hora a hora</span><span className="when-open">Fechar</span></span>
                     </summary>
-                    {d.stops.length > 0 && <p className="day-cost"><strong>Custo do dia:</strong> {ticketLong(d.stops)}</p>}
+                    {d.stops.length > 0 && <p className="day-cost"><strong>Custo do dia:</strong> {entryCost((trip && routeVisits(trip.id)) ?? dayStops(t.id, d.stops, i + 1))}</p>}
                     <Plan plan={plan} links={story?.links} from={i > 0 && t.days[i - 1].sleep ? `De ${zones[t.days[i - 1].sleep!].name.split(',')[0]}, onde você dormiu.` : 'De casa.'} to={d.sleep ? `Você dorme em ${zones[d.sleep].name.split(',')[0]}.` : 'De volta a casa.'} />
                     {trip && <Notice title="Se chover">{trip.rain} <Link to={`/passeios/${trip.id}`}>Transporte, preços e mapa deste passeio</Link></Notice>}
                     {(d.stops.length > 0 || d.spots) && (
@@ -142,7 +144,11 @@ export function TripPage() {
       }}
       arrive={away.length > 0 && (
         <>
-          <p>Transporte público a partir de Barcelona.</p>
+          {carLevel[t.car] >= 3 && <>
+            <p>Este roteiro foi pensado para ir de carro{t.car === 'recomendado' && ' (recomendado, mas não obrigatório)'}.</p>
+            <CarInfo ids={[...new Set(away.flatMap(transitIds))]} road={<ul className="car-days">{t.days.map((_, i) => { const r = roadText(`${t.id}-${i + 1}`); return r && <li key={i}>Dia {i + 1}: {r}.</li> })}</ul>} />
+          </>}
+          <p className="how">De transporte público, a partir de Barcelona</p>
           {away.map(s => {
             const f = verifiedOf(s)!.transport!, name = shortName(findPlace(s)!.name)
             const body = <><p>{f.text} <a className="src" href={f.source} target="_blank" rel="noreferrer">Fonte</a></p><Transit ids={transitIds(s)} /><p><Link to={placeUrl(s)}>Ficha de {name}</Link></p></>

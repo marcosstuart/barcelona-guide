@@ -2,7 +2,7 @@ import type { CardData } from './components/Card'
 import { access, type Access, type DayTrip } from './data/day-trips'
 import type { BeyondRoute } from './data/beyond-routes'
 import { nightsOf, seasons, type SeasonId, type Trip } from './data/trips'
-import { ticketShort } from './cost'
+import { routeVisits, ticketShort } from './cost'
 import { heroOf, photoById } from './lib'
 
 export const seasonText = (list: SeasonId[]) => (list.length ? list.map(s => seasons[s]).join(', ') : 'Todo o ano')
@@ -17,17 +17,19 @@ export const outingPlaces = (t: DayTrip) => visited[t.id] ?? (t.place ? [t.place
 export const outingPhoto = (t: DayTrip) => heroOf(t.cover) ?? photoById(t.cover)
 export const outingCard = (t: DayTrip): CardData => ({
   to: `/passeios/${t.id}`, title: t.title, kicker: `Passeio de um dia, ${seasonText(t.seasons).toLowerCase()}`, text: t.summary, photo: outingPhoto(t), id: `passeio/${t.id}`,
-  facts: [ticketShort(outingPlaces(t)), totals[t.total], access[t.access]],
+  facts: [ticketShort(routeVisits(t.id) ?? outingPlaces(t)), totals[t.total], access[t.access]],
 })
 
 /* Roteiros: o carro usa os mesmos quatro níveis do resto do guia. */
 export const carLevel: Record<Trip['car'], Access> = { não: 1, recomendado: 3, sim: 4 }
 export const stopsOf = (t: Trip) => t.days.flatMap(d => [...d.stops, ...(d.spots ?? []).flatMap(s => (s.place ? [s.place] : []))])
+/** Visitas que entram na conta de ingressos: as mesmas da cópia no planejador. */
+export const tripVisits = (t: Trip) => routeVisits(t.id) ?? stopsOf(t)
 export const tripPhoto = (t: Trip) => heroOf(t.cover) ?? photoById(t.cover)
 export const nightText = (t: Trip) => { const n = nightsOf(t).reduce((s, x) => s + x.nights, 0); return n ? `${n} ${n === 1 ? 'noite' : 'noites'} fora` : 'dormindo sempre em casa' }
 export const tripCard = (t: Trip): CardData => ({
   to: `/roteiros/${t.id}`, title: t.title, kicker: `${seasonText(t.seasons)}, ${nightText(t)}`, text: t.summary, photo: tripPhoto(t), id: `roteiro/${t.id}`,
-  facts: [ticketShort(stopsOf(t)), `${t.days.length} dias`, access[carLevel[t.car]]],
+  facts: [ticketShort(tripVisits(t)), `${t.days.length} dias`, access[carLevel[t.car]]],
 })
 
 /* Ideias de roteiro na Catalunha, sem horários */

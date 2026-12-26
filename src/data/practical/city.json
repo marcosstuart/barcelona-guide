@@ -12,12 +12,14 @@
       "text": "Estação Sagrada Família, linhas L2 e L5.",
       "source": "https://sagradafamilia.org/en/schedules-how-to-get"
     },
-    "booking": null,
+    "booking": {
+      "text": "Ingressos à venda só pela internet. Compre antes de ir.",
+      "source": "https://sagradafamilia.org/en/schedules-how-to-get"
+    },
     "visit": "1 h 30–2 h; mais 30 min com torres",
     "notes": [],
     "website": null,
     "pending": [
-      "regras de reserva"
     ],
     "stops": [
       {
@@ -60,8 +62,7 @@
     ],
     "website": null,
     "pending": [
-      "Horários por época do ano.",
-      "Bus Güell saindo de Alfons X: mencionado em resultados de pesquisa, mas não na página 'how to get there'."
+      "Se o horário das entradas muda conforme a época do ano"
     ],
     "stops": [
       {
@@ -96,7 +97,7 @@
     "visit": "1 h 15",
     "notes": [
       {
-        "text": "O texto do guia fala em 30 a 35 €. O site oficial indica agora ingressos a partir de 29 €.",
+        "text": "Se vir 30 a 35 € em \"Mais sobre custo\", é a faixa geral do texto original do guia. Vale o preço do site oficial: a partir de 29 €.",
         "source": null
       }
     ],
@@ -136,8 +137,7 @@
     ],
     "website": null,
     "pending": [
-      "preços e horário na página oficial, que não foi possível abrir (os valores vêm de resultados de pesquisa)",
-      "fechamento de 11 a 17/1/2027, visto só em fontes não oficiais"
+      "Preço e horário no site oficial (os daqui são estimativa)"
     ],
     "stops": [
       {
@@ -205,8 +205,7 @@
     "notes": [],
     "website": null,
     "pending": [
-      "Parada anual de manutenção do teleférico em 2027.",
-      "Estado do funicular de Montjuïc."
+      "Datas de 2027 da parada anual de manutenção do teleférico e do funicular"
     ],
     "stops": [
       {
@@ -283,9 +282,8 @@
     "notes": [],
     "website": null,
     "pending": [
-      "Horário de fechamento diário.",
-      "Conexão FGC/metrô até a Plaça Kennedy.",
-      "Ônibus 196 em substituição do Tramvia Blau (fechado)."
+      "Horário de fechamento de cada dia",
+      "Como chegar de trem ou metrô à Plaça Kennedy, de onde sai o ônibus de traslado T2C"
     ],
     "stops": [
       {
@@ -367,8 +365,8 @@
     ],
     "website": null,
     "pending": [
-      "Estado detalhado e calendário das obras.",
-      "Horário de domingo: pode ser reduzido; confira na compra."
+      "Calendário das obras do estádio",
+      "Horário de domingo, que pode ser reduzido"
     ],
     "stops": [
       {
@@ -439,7 +437,7 @@
     ],
     "website": null,
     "pending": [
-      "Alterações da Catedral em dias de festa religiosa."
+      "Horário da Catedral em cada dia de festa religiosa"
     ],
     "stops": [
       {
@@ -630,7 +628,6 @@
     "notes": [],
     "website": "https://www.barcelona.cat/ca/coneixbcn/pics/el-passeig-de-sant-joan-99400387388",
     "pending": [
-      "Verdaguer (L4/L5) como acesso ao trecho central"
     ],
     "stops": [
       {
@@ -663,7 +660,7 @@
     "notes": [],
     "website": null,
     "pending": [
-      "Linhas de ônibus"
+      "Linhas de ônibus que param perto da praia"
     ],
     "stops": [
       {

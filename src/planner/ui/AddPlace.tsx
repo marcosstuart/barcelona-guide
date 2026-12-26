@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../../components/ui'
 import { normalise } from '../../lib'
-import { places, ticket } from '../engine'
-import type { Trip } from '../types'
+import { nearDay, places, ticket } from '../engine'
+import type { PPlace, Trip } from '../types'
 
 /** Nomes legíveis dos tipos guardados nos dados. */
 const tipoName: Record<string, string> = { 'parque-tematico': 'parque temático', esqui: 'esqui e montanha', 'sem-classificar': 'outro lugar' }
@@ -20,6 +20,9 @@ export default function AddPlace({ trip, day, onPick, onClose }: { trip: Trip; d
   trip.days.forEach((d, i) => d.stops.forEach(s => { if (!where.has(s.p)) where.set(s.p, i + 1) }))
   const found = places.filter(p => normalise(`${p.nome} ${tipoOf(p.tipo)} ${p.dest} ${p.mun ?? ''}`).includes(normalise(q.trim())))
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
+  // sem busca, começa pelo que fica perto do dia
+  const near = q.trim() ? [] : nearDay(trip, day)
+  const groups: [string, PPlace[]][] = [['Perto deste dia', near], ...(['Barcelona', 'Catalunha'] as const).map((name): [string, PPlace[]] => [name, found.filter(p => p.bcn === (name === 'Barcelona') && !near.includes(p))])]
   return (
     <dialog ref={ref} className="mv-sheet" aria-labelledby="mv-add-title" onClose={onClose} onClick={e => { if (e.target === ref.current) close() }}>
       <div className="mv-sheet-in">
@@ -29,12 +32,11 @@ export default function AddPlace({ trip, day, onPick, onClose }: { trip: Trip; d
         </div>
         <label className="mv-field">
           <span>Buscar lugar</span>
-          <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Nome ou tipo" />
+          <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Nome ou tipo" onKeyDown={e => { if (e.key === 'Escape') { e.preventDefault(); close() } }} />
         </label>
         <p className="sr" aria-live="polite">{found.length} {found.length === 1 ? 'lugar' : 'lugares'}</p>
         <div className="mv-sheet-list">
-          {([['Barcelona', true], ['Catalunha', false]] as const).map(([name, bcn]) => {
-            const list = found.filter(p => p.bcn === bcn)
+          {groups.map(([name, list]) => {
             return list.length > 0 && (
               <section key={name}>
                 <h3>{name}</h3>

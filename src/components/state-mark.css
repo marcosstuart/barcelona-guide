@@ -8,3 +8,10 @@
 .mv-st-desconhecido i { width: 14px; height: 14px; border: 1px dotted var(--ink); font: 700 11px/12px var(--text); font-style: normal; text-align: center; color: var(--ink); }
 .mv-st-desconhecido i::before { content: '?'; }
 .mv-st-ajustado i { width: 0; height: 0; border: 6px solid transparent; border-top: 0; border-bottom: 11px solid var(--clay); }
+/* Versão discreta das fichas: a palavra só aparece na legenda e no que é estimado. */
+.mv-quiet { gap: 6px; font-weight: 400; }
+.mv-quiet.mv-st-confirmado i { width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--sea); }
+.mv-quiet.mv-st-recomendacao i { width: 7px; height: 7px; border-width: 1.5px; border-color: var(--line-strong); }
+.info-fact > .mv-st:not(.mv-quiet) { padding: 1px 8px; border-radius: var(--r); background: var(--clay-tint); color: var(--clay-dark); }
+.mv-legend { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 12px 0 0; }
+.mv-legend .mv-st { margin: 0; font-size: .8125rem; }

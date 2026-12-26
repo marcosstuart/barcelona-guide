@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode, type RefObject } from 'react'
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Credit, Icon, Rich } from './ui'
 import type { Photo, Sight } from '../data/types'
 import { asset } from '../lib'
@@ -42,10 +42,18 @@ export const Fold = ({ id, photo, line, more = 'Ver detalhes', children }: { id?
   </li>
 )
 
+const items = ':scope > li > details'
 /** Abre ou recolhe todos os itens de uma lista. */
 export function OpenAll({ list }: { list: RefObject<HTMLElement | null> }) {
   const [all, setAll] = useState(false)
-  const toggle = () => { list.current?.querySelectorAll('details').forEach(d => { d.open = !all }); setAll(!all) }
+  // O botão acompanha o que está aberto, também quando a página volta como estava.
+  useEffect(() => {
+    const el = list.current
+    const check = () => setAll(!el!.querySelector(`${items}:not([open])`))
+    el?.addEventListener('toggle', check, true)
+    return () => el?.removeEventListener('toggle', check, true)
+  }, [list])
+  const toggle = () => list.current?.querySelectorAll<HTMLDetailsElement>(items).forEach(d => { d.open = !all })
   return <p className="fold-all"><button type="button" onClick={toggle}>{all ? 'Recolher todos' : 'Abrir todos'}</button></p>
 }
 
@@ -60,13 +68,23 @@ export function FoldList({ count, children }: { count: number; children: ReactNo
   )
 }
 
+/** Num texto comprido, a primeira frase vem em destaque, como resumo; o resto segue abaixo, inteiro. */
+function Text({ list }: { list: string[] }) {
+  const [first = '', ...rest] = list
+  // Fim de frase: ponto seguido de maiúscula, longe de abreviações e de iniciais.
+  const cut = [...first.matchAll(/(?<=[\p{Ll}\d)»"”]{2})[.!?]["”»]?\s+(?=[\p{Lu}"“«])/gu)].map(m => m.index + m[0].trimEnd().length).find(i => i >= 40)
+  if (list.join(' ').length < 320 || (!cut && !rest.length)) return <>{list.map(p => <p key={p}>{p}</p>)}</>
+  const head = cut ? first.slice(0, cut) : first, tail = cut ? first.slice(cut).trim() : ''
+  return <><p className="sight-key">{head}</p>{tail && <p>{tail}</p>}{rest.map(p => <p key={p}>{p}</p>)}</>
+}
+
 function SightItem({ line, sight, photoOf, level }: { line: string; sight: Sight; photoOf: (id?: string | null) => Photo | undefined; level: 3 | 4 }) {
   const photo = photoOf(sight.photo), n = sight.highlights?.length ?? 0
   const H = `h${level}` as 'h3' | 'h4', Sub = `h${level + 1}` as 'h4' | 'h5'
   return (
     <Fold id={seeId(sight.name)} photo={photo} line={<Line text={line} name={sight.name} />} more={`Ver ${photo ? 'foto e ' : ''}detalhes${n ? ` e ${n} ${n === 1 ? 'imperdível' : 'imperdíveis'}` : ''}`}>
       {photo && <Figure photo={photo} sizes="(min-width: 900px) 56rem, 100vw" />}
-      {sight.text.map(p => <p key={p}>{p}</p>)}
+      <Text list={sight.text} />
       {!!sight.look?.length && <><H>Repare em</H><ul className="sight-look">{sight.look.map(t => <li key={t}>{t}</li>)}</ul></>}
       {n > 0 && <><H>Imperdíveis</H><ul className="sight-highlights">{sight.highlights!.map(h => {
         const hp = photoOf(h.photo)

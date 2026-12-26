@@ -4,10 +4,10 @@ import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Icon } from '../components/ui'
 import { useTitle } from '../lib'
-import { costText, forget, isoDate, lastDate, mark, organise, patchTrip, plan, progress, restore, today } from '../planner/engine'
+import { costText, fewerDays, forget, isoDate, lastDate, mark, organise, patchTrip, plan, progress, putOff, restore, today } from '../planner/engine'
 import { decodeTrip, saveTrip, shareUrl, tripUrl, useTrip } from '../planner/store'
 import type { Plan, Trip } from '../planner/types'
-import DayView, { postponeStop, stopDomId } from '../planner/ui/DayView'
+import DayView, { PutOff, postponeStop, stopDomId } from '../planner/ui/DayView'
 import ExportActions, { copyText } from '../planner/ExportActions'
 import StoreNotice from '../planner/ui/StoreNotice'
 import PrintView from '../planner/ui/PrintView'
@@ -55,6 +55,8 @@ export default function MyTrip() {
   return <Guard key={trip.id}><Editor trip={trip} readOnly={code !== null} /></Guard>
 }
 
+/** A viagem como estava antes de a lista acrescentar um lugar: a navegação a traz, para o “Desfazer” já valer ao abrir. Só vale enquanto nada mais mudou nela. */
+const prior = (state: any, trip: Trip): Trip | undefined => (state?.antes?.id === trip.id && state.edited === trip.edited ? state.antes : undefined)
 const paceName = { rapido: 'ritmo rápido', equilibrado: 'ritmo equilibrado', tranquilo: 'ritmo tranquilo' }
 const sessionKey = (id: string) => `mv-dia-${id}`
 const safe = <T,>(fn: () => T, fallback: T) => { try { return fn() } catch (e) { console.warn(e); return fallback } }
@@ -95,11 +97,11 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
   const [settings, setSettings] = useState(false)
   const { state } = useLocation()
   const [status, setText] = useState<string>(typeof state?.aviso === 'string' ? state.aviso : '')
-  const [undoable, setUndoable] = useState(false)
+  const [undoable, setUndoable] = useState(() => !!prior(state, trip))
   const setStatus = (text: string, undo = false) => { setText(text); setUndoable(undo) }
   const say = (text: string) => setStatus(text)
   const [error, setError] = useState('')
-  const [history, setHistory] = useState<Trip[]>([])
+  const [history, setHistory] = useState<Trip[]>(() => { const t = prior(state, trip); return t ? [t] : [] })
   const [link, setLink] = useState('')
   const current = useRef(trip)
   current.current = trip
@@ -116,6 +118,8 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
     const before = current.current
     try {
       const next = fn(before)
+      // nada mudou: não grava nem gasta um “Desfazer”
+      if (next === before) { setError(''); setStatus(typeof msg === 'function' ? msg() : msg ?? ''); return true }
       current.current = saveTrip(next)
       setHistory(h => [...h.slice(-19), before])
       setError('')
@@ -142,8 +146,29 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
     focusId.current = null
     let el = document.getElementById(id) as HTMLButtonElement | null
     if (el?.disabled) el = document.getElementById(id.startsWith('mv-up-') ? id.replace('mv-up-', 'mv-down-') : id.replace('mv-down-', 'mv-up-')) as HTMLButtonElement | null
-    el?.focus()
+    if (!el) return
+    // o foco vai para lá; a tela só anda se o elemento estiver fora dela, e nunca salta para o topo por causa de um dia que continua aberto
+    el.focus({ preventScroll: true })
+    const r = el.getBoundingClientRect()
+    if (r.bottom < 80 || r.top > window.innerHeight - 80) el.scrollIntoView({ block: id === 'mv-day-title' ? 'start' : 'nearest' })
   }, [trip])
+
+  // O aviso some sozinho; parado sobre ele, ou com o foco nele, espera. “Desfazer” continua no topo da página.
+  const [hold, setHold] = useState(false)
+  useEffect(() => {
+    if (!status || hold) return
+    const timer = setTimeout(() => setText(''), Math.max(6000, status.length * 70))
+    return () => clearTimeout(timer)
+  }, [status, hold])
+
+  // Sobram dias? A conta refaz a viagem várias vezes: espera a página assentar.
+  const [fewer, setFewer] = useState<Trip | null>(null)
+  useEffect(() => {
+    setFewer(null)
+    if (readOnly || hoje >= trip.date) return
+    const timer = setTimeout(() => setFewer(safe(() => fewerDays(trip), null)), 400)
+    return () => clearTimeout(timer)
+  }, [trip, readOnly, hoje])
 
   useEffect(() => {
     const box = tabs.current
@@ -188,7 +213,6 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
   const planDay = day >= 0 ? p.days[day] : undefined
   const done = progress(trip)
   const next = td?.next, nextKey = next?.stop.k
-  const skipped = trip.days.flatMap((d, i) => d.stops.filter(s => trip.done[s.k] === 'pulado').map(s => ({ ...s, day: i })))
   const started = hoje >= trip.date
   const over = hoje > end
   const back = (id: string, to?: number) => {
@@ -210,10 +234,13 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
         {td && (
           <section className="mv-today" aria-label="Hoje">
             <h2>Hoje · dia {td.day + 1}</h2>
+            {td.warns.length > 0 && <ul className="mv-today-warns">{td.warns.map(w => <li key={w.text}>{w.text}</li>)}</ul>}
+            {td.missed.length > 0 && <p>Já passou da hora prevista, sem marca: {td.missed.map(v => v.place.nome).join(', ')}. Marque como feito, pule ou adie.</p>}
             {td.next ? (
               <>
-                <p className="mv-next"><span>{td.next.start}</span><strong>{td.next.place.nome}</strong></p>
-                {td.leg && <p>{td.leg.text || `${td.leg.from} → ${td.leg.to}, ${dur(td.leg.min)}`}</p>}
+                <p className="mv-next"><span>{td.now ? 'Agora' : td.next.start}</span><strong>{td.next.place.nome}</strong></p>
+                {td.now && <p>Visita prevista das {td.next.start} às {td.next.end}.</p>}
+                {td.leg && !td.now && <p>{td.leg.text || `${td.leg.from} → ${td.leg.to}, ${dur(td.leg.min)}`}</p>}
                 <p>{td.next.open.text}</p>
                 <div className="mv-actions">
                   <button type="button" className="btn btn-light" onClick={() => { goDay(td.day); setTimeout(() => show(nextKey!), 0) }}>Ver a parada</button>
@@ -227,7 +254,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
                   )}
                 </div>
               </>
-            ) : <p>{trip.days[td.day]?.stops.length ? 'Não falta nenhuma parada por hoje.' : 'Sem paradas marcadas para hoje.'}</p>}
+            ) : <p>{trip.days[td.day]?.stops.length ? (td.missed.length ? 'A programação de hoje terminou.' : 'Não falta nenhuma parada por hoje.') : 'Sem paradas marcadas para hoje.'}</p>}
           </section>
         )}
 
@@ -235,7 +262,15 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
           {!readOnly && (started || done.feito + done.pulado > 0) && done.total > 0 && (
             <p className="mv-progress"><progress aria-label="Paradas feitas" max={done.total} value={done.feito} /> {done.feito} de {done.total} {done.total === 1 ? 'parada feita' : 'paradas feitas'}{done.pulado > 0 && `, ${done.pulado} ${done.pulado === 1 ? 'pulada' : 'puladas'}`}</p>
           )}
-          <CostBox label="Ingressos da viagem" cost={p.cost} days={p.days} />
+          <CostBox label="Ingressos da viagem" cost={p.cost} days={p.days} mode={trip.mode} people={trip.people} />
+          {!readOnly && (
+            <label className="mv-field mv-people"><span>Adultos</span>
+              <select value={trip.people ?? 1} onChange={e => { const people = Number(e.target.value); apply(t => patchTrip(t, { people }), `Conta de ingressos para ${people} ${people === 1 ? 'adulto' : 'adultos'}.`) }}>
+                {Array.from({ length: Math.max(8, trip.people ?? 1) }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
+              </select>
+              {(trip.people ?? 1) > 1 && !p.cost.eur && <small>Nenhum ingresso com preço entra na conta: o total não muda com o número de adultos.</small>}
+            </label>
+          )}
           <div className="mv-actions">
             <button type="button" className="btn btn-quiet" onClick={share}><Icon name="share" />Compartilhar</button>
             <button type="button" className="btn btn-quiet" onClick={() => window.print()}><Icon name="print" />Imprimir ou PDF</button>
@@ -245,23 +280,36 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
                 <button type="button" className="btn btn-quiet" aria-expanded={settings} aria-controls="mv-settings" onClick={() => setSettings(!settings)}><Icon name="sliders" />Ajustes</button>
                 <button type="button" className="btn btn-quiet" disabled={over} onClick={() => {
                   const before = new Set(current.current.out.map(o => o.p))
-                  let left: string[] = []
-                  apply(t => { const r = organise(t, undefined, hoje); left = r.out.filter(o => !before.has(o.p)).map(o => placeName(o.p)); return r }, () => `Viagem reorganizada.${left.length ? ` Ficou de fora: ${left.join(', ')}. O motivo está no fim da página.` : ''}`)
+                  let left: string[] = [], same = false
+                  apply(t => { const r = organise(t, undefined, hoje); same = r === t; left = r.out.filter(o => !before.has(o.p)).map(o => placeName(o.p)); return r }, () => same ? 'Nada mudou: o guia não encontrou uma ordem melhor do que esta, mantendo as bases e o que você bloqueou ou marcou.' : `Viagem reorganizada.${left.length ? ` Ficou de fora: ${left.join(', ')}. O motivo está no fim da página.` : ''}`)
                 }} aria-describedby="mv-organise-help">Reorganizar tudo</button>
                 <button type="button" className="btn btn-quiet" disabled={!history.length} onClick={undo}><Icon name="undo" />Desfazer</button>
               </>
             )}
           </div>
-          {!readOnly && <p className="fine" id="mv-organise-help">Ao reorganizar, paradas e dias bloqueados, durações e horas marcadas ficam como estão. O que você muda de dia ou de ordem fica bloqueado.{started && !over && ' Os dias que já passaram não mudam.'}</p>}
+          {!readOnly && <p className="fine" id="mv-organise-help">Ao reorganizar, paradas e dias bloqueados, durações e horas marcadas ficam como estão, e o que já foi feito também. O que você muda de dia ou de ordem fica onde pôs.{(trip.src || trip.days.some(d => d.ms)) && ' As bases de dormida e a sequência do roteiro são mantidas.'}{started && !over && ' Os dias que já passaram não mudam.'}</p>}
           {link && <label className="mv-field mv-linkbox"><span>Link da viagem</span><input readOnly value={link} onFocus={e => e.target.select()} /></label>}
           {!readOnly && <div id="mv-settings" hidden={!settings}>{settings && <Settings trip={trip} apply={apply} />}</div>}
         </div>
 
-        <div className="mv-toast" aria-live="polite">
-          {status && <p><span>{status}</span>{undoable && history.length > 0 && <button type="button" className="mv-toast-undo" onClick={() => { undo(); focusId.current = 'mv-day-title' }}>Desfazer</button>}<button type="button" className="mv-ico" aria-label="Fechar aviso" onClick={() => setStatus('')}><Icon name="close" /></button></p>}
+        <div className="mv-toast" aria-live="polite" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
+          {status && <p><span>{status}</span>{undoable && history.length > 0 && <button type="button" className="mv-toast-undo" onClick={() => { undo(); setHold(false) }}>Desfazer</button>}<button type="button" className="mv-ico" aria-label="Fechar aviso" onClick={() => { setStatus(''); setHold(false) }}><Icon name="close" /></button></p>}
         </div>
         <div role="alert">{error && <Notice kind="atencao">{error}</Notice>}</div>
 
+        {fewer && (
+          <Notice kind="dica" title={`Sobra tempo: estes lugares cabem em ${fewer.days.length} ${fewer.days.length === 1 ? 'dia' : 'dias'}.`}>
+            A viagem tem {trip.days.length}, e alguns acabam cedo.{' '}
+            <span className="actions">
+              <button type="button" className="btn btn-quiet" onClick={() => { const to = fewer; if (apply(() => to, `A viagem agora tem ${to.days.length} ${to.days.length === 1 ? 'dia' : 'dias'}.`)) goDay(0) }}>Reduzir para {fewer.days.length} {fewer.days.length === 1 ? 'dia' : 'dias'}</button>
+              <button type="button" className="btn btn-quiet" onClick={() => {
+                const i = p.days.reduce((b, d) => (d.visitMin < p.days[b].visitMin ? d.i : b), 0)
+                goDay(i)
+                setTimeout(() => { const el = document.getElementById('mv-suggest'); el?.scrollIntoView({ block: 'start' }); el?.focus({ preventScroll: true }) }, 50)
+              }}>Ver sugestões para o dia mais livre</button>
+            </span>
+          </Notice>
+        )}
         <Warns list={p.warns} />
         <details className="mv-key"><summary>O que significam os estados</summary><Legend /></details>
 
@@ -278,7 +326,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
         <div className="mv-grid">
           <div className="mv-main">
             {planDay ? (
-              <DayView key={day} day={planDay} trip={trip} apply={apply} readOnly={readOnly} live={!!td} goDay={goDay} refocus={id => { focusId.current = id }} />
+              <DayView key={day} day={planDay} trip={trip} apply={apply} readOnly={readOnly} hoje={hoje} live={!!td} goDay={goDay} refocus={id => { focusId.current = id }} />
             ) : (
               <section id="mv-day-title" tabIndex={-1} aria-label="Visão geral">
                 <ol className="mv-overview">
@@ -299,6 +347,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
                     )
                   })}
                 </ol>
+                {!readOnly && p.days.filter(d => putOff(trip, d.i).length > 0).map(d => <PutOff key={d.i} trip={trip} i={d.i} apply={apply} goDay={goDay} of />)}
               </section>
             )}
           </div>
@@ -311,22 +360,6 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
           </aside>
         </div>
 
-        {!readOnly && skipped.length > 0 && (
-          <section className="mv-out" aria-labelledby="mv-skip-title">
-            <h2 id="mv-skip-title">Puladas</h2>
-            <ul>
-              {skipped.map(x => (
-                <li key={x.k}>
-                  <span><strong>{placeName(x.p)}</strong><small>Dia {x.day + 1}</small></span>
-                  <span className="mv-out-actions">
-                    <button type="button" className="btn btn-quiet" aria-label={`Recuperar ${placeName(x.p)} no dia ${x.day + 1}`} onClick={() => apply(t => mark(t, x.k, null), `${placeName(x.p)} voltou ao dia ${x.day + 1}.`)}>Recuperar</button>
-                    {x.day < trip.days.length - 1 && <button type="button" className="btn btn-quiet" aria-label={`Adiar ${placeName(x.p)}`} onClick={() => postponeStop(apply, x.k, placeName(x.p))}>Adiar</button>}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
         {trip.out.length > 0 && (
           <section className="mv-out" aria-labelledby="mv-out-title">
             <h2 id="mv-out-title">Ficou de fora</h2>

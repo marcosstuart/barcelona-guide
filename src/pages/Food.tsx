@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Cards } from '../components/Card'
 import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
+import { Hits } from '../components/Hits'
 import { Notice } from '../components/Notice'
 import { Actions, PageHeader } from '../components/PageHeader'
 import { Items, dishCard, foodPhotoOf as photoOf } from '../components/Taste'
@@ -10,6 +11,7 @@ import { dishes, drinks, experiences, firstTastes, foodCalendar, foodIntro, food
 import { seasons, type SeasonId } from '../data/trips'
 import { dishSeasons } from '../food'
 import { found, photoById, useSaved, useTitle } from '../lib'
+import type { Hit } from '../search-index'
 
 const food = { to: '/comida', label: 'Comida' }
 const entryText = (e: FoodEntry) => [e.name, ...e.notes, ...e.facts.flatMap(f => [f.label, f.text, ...f.list.map(i => `${i.name} ${i.text}`)])].join(' ')
@@ -47,20 +49,25 @@ function useFood(bySeason = false) {
   const bar = (count: number, noun: [string, string]) => (
     <FilterBar q={f.q} onQ={f.onQ} season={bySeason ? f.pick('epoca', options(seasons)) : undefined} fav={favs} count={count} noun={noun} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
   )
-  return { keep, keepItems, bar }
+  /** Só com busca, e sem os filtros de época e de favoritos, que não valem para o resto da seção. */
+  const others = (shown: string[]): Hit[] => (f.q.trim() && !favs.on && !when ? f.index?.search(f.q).filter(h => h.group === 'Comida' && !shown.includes(h.to)) ?? [] : [])
+  return { keep, keepItems, bar, others }
 }
 
 const Group = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
   <section className="grp" aria-labelledby={`h-${id}`}><h2 id={`h-${id}`}>{title}</h2>{children}</section>
 )
 
+/** O que mais fala da busca nesta seção, fora da lista filtrada. */
+const Also = ({ list }: { list: Hit[] }) => list.length > 0 && <section className="grp" aria-labelledby="h-tambem"><h2 id="h-tambem">Também em Comida</h2><Hits list={list} /></section>
+
 export default function Food() {
   useTitle('Comida')
   // O mês só se sabe no aparelho de quem lê, não ao gerar a página.
   const [now, setNow] = useState(-1)
   useEffect(() => setNow(new Date().getMonth()), [])
-  const { keep, bar } = useFood(true)
-  const list = keep(dishes)
+  const { keep, bar, others } = useFood(true)
+  const list = keep(dishes), also = others(list.map(d => `/comida/pratos#${d.id}`))
   return (
     <>
       <PageHeader cover title="Comida" sub="O que comer, beber e provar na Catalunha" photo={photoById('comida-calcots') ?? photoOf('pa-amb-tomaquet')}>
@@ -72,9 +79,10 @@ export default function Food() {
         </p>
       </PageHeader>
       <div className="wrap">
-        {bar(list.length, ['prato', 'pratos'])}
+        {bar(list.length + also.length, also.length ? ['resultado', 'resultados'] : ['prato', 'pratos'])}
         <h2 className="sr">Lista de pratos</h2>
         <Cards items={list.map(dishCard)} />
+        <Also list={also} />
 
         <Group id="regioes" title="Cada região, a sua mesa">
           <ul className="tiles tiles-3">{foodRegions.map(r => <li key={r.id}><Link to={`/comida/regioes#${r.id}`}><Picture photo={photoOf(r.id)} sizes="(min-width: 900px) 33vw, 50vw" /><span>{r.name}</span></Link></li>)}</ul>
@@ -94,7 +102,7 @@ export default function Food() {
         </Group>
 
         <Group id="experiencias" title="Experiências gastronômicas que justificam uma viagem">
-          <Items items={experiences} />
+          <Items items={experiences} anchors />
           <p className="actions"><Link className="btn btn-quiet" to="/roteiros?tema=comida">Roteiros à mesa</Link></p>
         </Group>
       </div>
@@ -118,7 +126,7 @@ export function Dishes() {
           const items = list.filter(d => d.group === g)
           return items.length > 0 && <Group key={g} id={g} title={title}>{items.map(d => <Entry key={d.id} e={d} />)}</Group>
         })}
-        {sweet.length > 0 && <Group id="doces" title="Doces e sobremesas tradicionais">{sweets.intro.map(p => <p key={p}>{p}</p>)}<Items items={sweet} /></Group>}
+        {sweet.length > 0 && <Group id="doces" title="Doces e sobremesas tradicionais">{sweets.intro.map(p => <p key={p}>{p}</p>)}<Items items={sweet} anchors /></Group>}
       </div>
     </>
   )
@@ -150,7 +158,7 @@ export function Pantry() {
       <PageHeader cover title="Produtos e bebidas" crumbs={[food]} photo={photoOf('ratafia')} />
       <div className="wrap">
         {bar(goods.length + list.length, ['produto ou bebida', 'produtos e bebidas'])}
-        {goods.length > 0 && <Group id="produtos" title="Produtos locais que vale a pena conhecer">{products.intro.map(p => <p key={p}>{p}</p>)}<Items items={goods} /></Group>}
+        {goods.length > 0 && <Group id="produtos" title="Produtos locais que vale a pena conhecer">{products.intro.map(p => <p key={p}>{p}</p>)}<Items items={goods} anchors /></Group>}
         {list.length > 0 && <Group id="bebidas" title="Bebidas típicas">{list.map(d => <Entry key={d.id} e={d} />)}</Group>}
       </div>
     </>

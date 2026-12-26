@@ -1,3 +1,4 @@
+import { Suspense, lazy, useEffect, useState, type ComponentType } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { cityCard, dayCard } from '../city-cards'
 import { Cards } from '../components/Card'
@@ -12,12 +13,19 @@ const iconic = ['sagrada-familia', 'casa-batllo', 'palau-de-la-musica', 'park-gu
 
 const pins = attractions.map(a => ({ key: a.id, name: a.name, label: String(a.n), lat: a.lat, lng: a.lng }))
 
+/* "Continuar a sua viagem" é do planejador e só faz sentido no aparelho de quem lê: vem à parte, depois da página. */
+const [trip] = Object.values(import.meta.glob<Record<string, ComponentType>>('../planner/**/ActiveTripBanner.tsx'))
+const ActiveTrip = trip && lazy(async () => { const m = await trip(); return { default: m.ActiveTripBanner ?? m.default } })
+
 export default function Home() {
   useTitle('')
   const navigate = useNavigate()
   const cover = photoById('home')
+  const [here, setHere] = useState(false)
+  useEffect(() => setHere(true), [])
   return (
     <>
+      {here && ActiveTrip && <Suspense fallback={null}><ActiveTrip /></Suspense>}
       <section className="cover">
         {/* No celular em pé, a capa inteira ficaria ampliada e sem nitidez: usa um recorte vertical da mesma foto. */}
         <picture>

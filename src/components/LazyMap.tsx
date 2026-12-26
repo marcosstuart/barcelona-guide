@@ -8,6 +8,8 @@ class MapGuard extends Component<{ children: ReactNode }, { failed: boolean }> {
   render = () => (this.state.failed ? <p className="map-off">O mapa não carregou. Verifique a conexão e recarregue a página.</p> : this.props.children)
 }
 
+const wait = <p className="map-wait" role="status">Carregando o mapa…</p>
+
 /** O mapa e a biblioteca de mapas só carregam quando ele está prestes a aparecer na tela. */
 export default function LazyMap(props: ComponentProps<typeof MapView>) {
   const el = useRef<HTMLDivElement>(null)
@@ -17,5 +19,5 @@ export default function LazyMap(props: ComponentProps<typeof MapView>) {
     io.observe(el.current!)
     return () => io.disconnect()
   }, [])
-  return <div ref={el} className="map-slot">{near && <MapGuard><Suspense fallback={null}><MapView {...props} /></Suspense></MapGuard>}</div>
+  return <div ref={el} className="map-slot">{!near ? wait : <MapGuard><Suspense fallback={wait}><MapView {...props} /></Suspense></MapGuard>}</div>
 }

@@ -13,15 +13,17 @@ export const photoById = (id: string) => photos.find(p => p.id === id)
 export const heroOf = (place: string) => photos.find(p => p.place === place && p.role === 'hero')
 export const galleryOf = (place: string) => photos.filter(p => p.place === place && p.role === 'gallery')
 
-/** Nome ou texto da descrição contém a pesquisa, sem ligar a acentos. */
-export const matches = (p: Place & { region?: string }, q: string) => normalise([p.name, p.region, ...p.description].join(' ')).includes(normalise(q.trim()))
+/** Textos de um lugar em que a busca das listas procura. */
+export const placeText = (p: Place & { region?: string }) => [p.name, p.region, ...p.description]
 export const normalise = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
+/** Nome do site. O mesmo em scripts/prerender.ts, index.html e no manifesto. */
+const BRAND = 'Guia de Barcelona e Catalunha'
 export function useTitle(title?: string) {
   useEffect(() => {
     // Sem título: a página não existe, e quem o põe é o aviso.
     if (title === undefined) return
-    document.title = title ? `${title} — Barcelona, The City Guide` : 'Barcelona — The City Guide'
+    document.title = title ? `${title} — ${BRAND}` : BRAND
   }, [title])
 }
 
@@ -54,5 +56,8 @@ export const useSaved = () =>
 export const formatDistance = (m: number) =>
   m < 1000 ? `${Math.max(50, Math.round(m / 50) * 50)} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`
 
+export const words = (q: string) => normalise(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+/** Um texto já normalizado tem todas as palavras da busca; o plural também acha o singular. */
+export const hasAll = (text: string, q: string) => words(q).every(w => text.includes(w) || (w.length > 4 && w.endsWith('s') && text.includes(w.slice(0, -1))))
 /** A busca de todas as listas: sem ligar a acentos nem a maiúsculas. */
-export const found = (q: string, ...texts: (string | undefined)[]) => !q.trim() || normalise(texts.join(' ')).includes(normalise(q.trim()))
+export const found = (q: string, ...texts: (string | undefined)[]) => hasAll(normalise(texts.join(' ')), q)

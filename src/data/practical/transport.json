@@ -66,14 +66,18 @@
     },
     "local": "A pé; Portlligat fica a uma curta caminhada.",
     "visit": {
-      "text": "Casa-Museu de Portlligat 15,50 € (reduzido 12 €), reserva obrigatória; nov.–dez. terça a domingo, 10h30–18h.",
+      "text": "Casa-Museu de Portlligat, com reserva obrigatória: 15,50 € de setembro a junho (reduzido 12 €) e 18,50 € em julho e agosto (reduzido 14 €). Fecha de 7/1 a 11/2.",
       "source": "https://salvador-dali.org/museus/casa-salvador-dali-portlligat/info-practica/en_horaris-i-preus"
     },
     "class": 3,
     "why": "Há ônibus direto, mas a ida e volta no mesmo dia só funciona no fim de semana, com poucas horas no local.",
+    "parking": {
+      "text": "Estacionamento Saba, pago, na entrada da vila. O site de turismo indica também áreas gratuitas na Platja del Ros, em Sa Conca e em frente ao camping; a página não tem data, então siga as placas no local.",
+      "source": "https://www.visitcadaques.org/?lang=cad&sec=poble&sub=aparcaments"
+    },
     "pending": [
-      "preço do ônibus",
-      "estacionamento em Cadaqués"
+      "preço do ônibus de Barcelona a Cadaqués",
+      "tarifas dos estacionamentos"
     ],
     "options": [
       {
@@ -108,17 +112,19 @@
     "mode": "carro (ou ônibus até Cadaqués)",
     "from": "Barcelona",
     "changes": "De transporte público: ônibus até Cadaqués e depois a pé, ônibus de traslado sazonal ou táxi.",
-    "local": "Em 2026 houve restrições a veículos na estrada do farol, com ônibus de traslado (7 € ida e volta).",
+    "local": "Em 2026, carros e motos não passavam na estrada do farol de 1/7 a 13/9, todos os dias, das 9h30 às 21h30, nem em datas marcadas entre 28/3 e 1/11. Havia ônibus de traslado (7 € ida e volta).",
     "visit": {
       "text": "Parque natural; ônibus de traslado 2026: 7 € (14–65 anos), 5 € (6–14 e +65).",
       "source": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/com-accedir-hi/CAT-FAQS_RegulacioRNICapdeCreus.pdf"
     },
     "class": 4,
     "why": "O farol fica além de Cadaqués e os horários do ônibus quase não deixam tempo no mesmo dia.",
+    "parking": {
+      "text": "Nos dias de restrição, grátis no Corral d'en Morell, em Cadaqués, de onde sai o ônibus de traslado.",
+      "source": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/gaudeix-del-parc/com-accedir-hi/"
+    },
     "pending": [
-      "datas do ônibus de traslado 2027",
-      "tempo de direção",
-      "estacionamento"
+      "datas do ônibus de traslado 2027"
     ],
     "options": [
       {
@@ -273,7 +279,7 @@
     },
     "local": "Centros históricos a pé; carro entre vilarejos.",
     "visit": {
-      "text": "Pals, Torre de les Hores: 3 €; no inverno abre sábados, domingos e feriados, 10h30–14h30 e 15h–17h30.",
+      "text": "Pals, Torre de les Hores: 3 €. De 19/10/2026 a 14/3/2027 abre sábados, domingos e feriados, 10h30–14h30 e 15h–17h30; na primavera e no verão de 2026 abria de quarta a domingo.",
       "source": "https://www.pals.cat/ca/agenda/visita-la-torre-de-les-hores/"
     },
     "class": 3,
@@ -494,7 +500,6 @@
     "why": "Estação de montanha: o ônibus via Camprodon não garante ida e volta prática.",
     "pending": [
       "ônibus da neve 2026-2027",
-      "tempo de direção",
       "estacionamento",
       "preço do passe de esqui"
     ],
@@ -526,7 +531,6 @@
     "class": 4,
     "why": "Não se verificou transporte público até a estação.",
     "pending": [
-      "tempo de direção",
       "estacionamento",
       "datas e horários da estação"
     ],
@@ -640,7 +644,6 @@
     "class": 4,
     "why": "Mosteiro na serra, sem transporte público verificado.",
     "pending": [
-      "tempo de direção",
       "estacionamento e acesso a pé",
       "Transporte público até o mosteiro: parada de descida não confirmada"
     ]
@@ -799,6 +802,10 @@
       "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R2.pdf",
       "timetable": "2026-09-01"
     },
+    "works": {
+      "text": "Há obras na estação de Castelldefels. De 15 a 21 de dezembro de 2026 os trens pararam entre Vilanova i la Geltrú e Gavà, com ônibus no lugar deles, inclusive em Sitges. Até 26/12/2026 não encontramos novas datas de corte publicadas: confira os avisos da Rodalies antes de sair.",
+      "source": "https://rodalies.gencat.cat/ca/detalls/article/12_05_Castelldefels"
+    },
     "class": 1,
     "why": "Trem direto, frequente e com volta tarde.",
     "pending": [
@@ -897,7 +904,7 @@
       "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=79300&ID=s&SF=5"
     },
     "lastReturn": {
-      "text": "Sábado 26/12/2026: último regional 21h23 (chega 22h52) e último de alta velocidade 19h27 (chega 20h09). Dias úteis: regional R11 às 21h19 (horário de jul. 2026). Confirmar na data.",
+      "text": "Regional R11: por volta das 21h20 (21h19 em dias úteis, no horário de julho de 2026). Alta velocidade: acaba mais cedo e muda com o dia. Exemplo de um sábado, 26/12/2026: último de alta velocidade às 19h27 (chega 20h09) e último regional às 21h23 (chega 22h52).",
       "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=79300&D=BARCE&ID=s&SF=5",
       "timetable": "2026-12-26"
     },
@@ -951,7 +958,7 @@
       "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=04307&ID=s&SF=5"
     },
     "lastReturn": {
-      "text": "Sábado 26/12/2026: último de alta velocidade de Vilafant 19h10 (chega 20h09). Regional R11 de Figueres: por volta das 20h46 em dias úteis e 20h49 no fim de semana. Confirmar na data.",
+      "text": "Regional R11 de Figueres: por volta das 20h46 em dias úteis e 20h49 no fim de semana. Alta velocidade de Vilafant: acaba mais cedo e muda com o dia. Exemplo de um sábado, 26/12/2026: último às 19h10 (chega 20h09).",
       "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=04307&D=BARCE&ID=s&SF=5",
       "timetable": "2026-12-26"
     },
@@ -1011,6 +1018,10 @@
       "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf",
       "timetable": "2026-10-13"
     },
+    "works": {
+      "text": "Há obras na estação de Castelldefels, no caminho. De 15 a 21 de dezembro de 2026 os trens regionais do sul pararam num trecho, com ônibus no lugar deles. Até 26/12/2026 não encontramos novas datas de corte publicadas: confira os avisos da Rodalies antes de sair.",
+      "source": "https://rodalies.gencat.cat/ca/detalls/article/12_05_Castelldefels"
+    },
     "class": 1,
     "why": "Direto, frequente e com volta tarde.",
     "pending": [
@@ -1048,6 +1059,10 @@
       "text": "R17 direto: 21h41 de Salou-PortAventura (chega a Sants às 23h09); o anterior sai muito mais cedo. Horário de 8 jun. 2026; há também RT2 até Tarragona.",
       "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf",
       "timetable": "2026-06-08"
+    },
+    "works": {
+      "text": "Há obras na estação de Castelldefels, no caminho. De 15 a 21 de dezembro de 2026 os trens regionais do sul pararam num trecho, com ônibus no lugar deles. Até 26/12/2026 não encontramos novas datas de corte publicadas: confira os avisos da Rodalies antes de sair.",
+      "source": "https://rodalies.gencat.cat/ca/detalls/article/12_05_Castelldefels"
     },
     "price": {
       "text": "Ingresso combinado trem ida e volta + entrada: 51,95 € adulto; 46,95 € reduzido (até 6 jan. 2027).",

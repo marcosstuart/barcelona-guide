@@ -391,7 +391,7 @@ for (const b of beyond) if (b.seeGroups && JSON.stringify(b.seeGroups.flatMap((g
   const list = JSON.parse(readFileSync(join(root, 'src/data/stories.json'), 'utf8')) as Record<string, Story>
   const { traditions } = await import('../src/data/traditions.ts')
   const known: Record<string, string[]> = { passeio: dayTrips.map((t) => t.id), roteiro: trips.map((t) => t.id), dias: itineraries.map((d) => String(d.day)), rota: beyondRoutes.map((r) => String(r.n)) }
-  const routes = new Set(['/', '/lugares', '/mapa', '/passeios', '/roteiros', '/tres-dias', '/catalunha', '/catalunha/mapa', '/catalunha/rotas', '/catalunha/calendario', '/comida', '/comida/pratos', '/comida/regioes', '/comida/despensa', '/tradicoes', '/dicas', '/minha-viagem',
+  const routes = new Set(['/', '/lugares', '/mapa', '/passeios', '/roteiros', '/tres-dias', '/catalunha', '/catalunha/mapa', '/catalunha/rotas', '/catalunha/calendario', '/comida', '/comida/pratos', '/comida/regioes', '/comida/despensa', '/tradicoes', '/dicas', '/buscar', '/minha-viagem',
     ...attractions.map((a) => `/lugar/${a.id}`), ...beyond.map((b) => `/catalunha/${b.id}`), ...regionCategories.map((c) => `/catalunha/categoria/${c.id}`), ...traditions.map((t) => `/tradicoes/${t.id}`),
     ...known.passeio.map((x) => `/passeios/${x}`), ...known.roteiro.map((x) => `/roteiros/${x}`), ...known.dias.map((x) => `/tres-dias/${x}`), ...known.rota.map((x) => `/catalunha/rotas/${x}`)])
   const sections = ['por-que', 'historia', 'informacoes', 'o-que-ver', 'programacao', 'paradas', 'trilhas', 'fotos', 'como-chegar', 'dicas', 'mapa', 'o-que-provar', 'lugares', 'roteiros', 'fontes']

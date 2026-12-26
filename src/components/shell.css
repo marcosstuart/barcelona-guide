@@ -1,0 +1,42 @@
+/* Cabeçalho: nome do guia em duas linhas e a busca, em todas as páginas. */
+.brand { gap: 10px; }
+.brand-name { font-size: 1.3rem; line-height: 1.02; white-space: nowrap; }
+.brand-name small { display: block; font-size: .72em; }
+.foot-name .brand-name { font-size: clamp(1.7rem, 6vw, 2.6rem); white-space: normal; }
+.foot-name small { font-size: .55em; }
+.find { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; justify-content: center; font-weight: 500; text-decoration: none; }
+.find[aria-current] { color: var(--clay); }
+@media (min-width: 900px) { .top nav { margin-left: auto; } }
+.top .find { margin-left: 32px; }
+@media (max-width: 899px) { .top .find { margin-left: auto; } .brand-name { font-size: 1.2rem; } }
+@media (min-width: 900px) and (max-width: 1239px) { .top .find { margin-left: 16px; } .top .find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .top nav { gap: 18px; } .brand-name { font-size: 1.1rem; } }
+@media (min-width: 900px) and (max-width: 1099px) { .top nav { gap: 13px; } .top nav a { font-size: .9375rem; } .top { padding-inline: 24px; } }
+
+@media (max-width: 359px) { .top .find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+/* Índice no celular: tudo à vista, em duas colunas. */
+@media (max-width: 899px) {
+  .ficha-index { padding: 0 var(--gut) 12px; }
+  .ficha-index > p { padding-inline: 0; }
+  .ficha-index ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; padding: 0; overflow: visible; border-top: 1px solid var(--line); }
+  .ficha-index li { border-bottom: 1px solid var(--line); }
+  .ficha-index a { display: flex; height: 100%; padding: 6px 0; border: 0; border-radius: 0; line-height: 1.25; white-space: normal; text-decoration: underline; text-decoration-color: var(--clay); }
+}
+
+/* Barra de posição: fica na margem; o rótulo só aparece ao passar o mouse ou tocar. */
+.rail a .rail-tip, .rail a:hover .rail-tip { position: absolute; right: 100%; top: 50%; display: block; margin-right: 4px; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--paper); font-size: .875rem; font-weight: 550; white-space: nowrap; transform: translateY(-50%); }
+
+/* Voltar ao índice: no canto, encostado à barra de baixo (celular) ou na margem (telas largas). */
+.to-top { right: 0; bottom: var(--tabbar); width: 44px; height: 44px; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; box-shadow: none; }
+@media (min-width: 900px) { .to-top { right: 4px; bottom: 16px; width: 40px; border: 1px solid var(--line-strong); border-radius: var(--r); } }
+
+/* Mapa a carregar */
+.map-wait { display: grid; place-items: center; width: 100%; height: 100%; margin: 0; background: #e9e1d2; color: var(--soft); }
+.map.map-loading::before { content: 'Carregando o mapa…'; position: absolute; z-index: 450; left: 50%; top: 50%; padding: 6px 12px; border-radius: var(--r); background: var(--paper); color: var(--soft); font-size: .875rem; transform: translate(-50%, -50%); pointer-events: none; }
+
+/* Itens compridos: a primeira frase resume. */
+.sight-body p.sight-key { font: 550 1.125rem/1.5 var(--text); }
+.how { margin: 24px 0 10px; font-weight: 650; }
+.dated { display: block; margin-top: 2px; font-size: .9375rem; }
+.car-days li { padding-block: 2px; }
+@media print { .find { display: none; } }

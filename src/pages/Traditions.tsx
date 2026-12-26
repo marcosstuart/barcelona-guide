@@ -8,7 +8,7 @@ import { SeeList } from '../components/SeeList'
 import { Icon } from '../components/ui'
 import { beyond } from '../data/beyond'
 import { traditionGroups, traditions, traditionsIntro, type Tradition } from '../data/traditions'
-import { found, photoById, useSaved, useTitle } from '../lib'
+import { photoById, useSaved, useTitle } from '../lib'
 import { findPlace } from '../places'
 import { NotFound } from './NotFound'
 
@@ -29,7 +29,7 @@ export default function Traditions() {
   const f = useFilters()
   const { fav } = useSaved()
   const favs = f.flag('favoritos'), group = f.get('grupo')
-  const keep = (t: Tradition) => (!favs.on || fav.includes(`tradicao/${t.id}`)) && found(f.q, t.name, t.resumo, ...t.descricao, ...t.onde.map(o => o.lugar))
+  const keep = (t: Tradition) => (!favs.on || fav.includes(`tradicao/${t.id}`)) && f.hit(`/tradicoes/${t.id}`, t.name, t.resumo, ...t.descricao, ...t.onde.map(o => o.lugar))
   const groups = traditionGroups.filter(g => !group || g.id === group).map(g => ({ ...g, list: g.ids.map(byId).filter((t): t is Tradition => !!t && keep(t)) }))
   const count = groups.reduce((n, g) => n + g.list.length, 0)
   return (

@@ -64,10 +64,14 @@ export default function MapView({ pins, lines, selected, onSelect, cluster, bott
     map.current = m
     m.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>')
     if (!preview) L.control.zoom({ position: 'topright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(m)
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(m)
+    })
+    // O aviso sai com o primeiro pedaço do mapa, ou quando se vê que ele não vem.
+    const box = el.current!, shown = () => box.classList.remove('map-loading')
+    box.classList.add('map-loading')
+    tiles.once('tileload', shown).once('tileerror', shown).addTo(m)
     m.on('zoomend', () => el.current?.classList.toggle('map-labels', m.getZoom() >= labelZoom))
     lines?.forEach(l => L.polyline(l.points, { color: l.dashed ? '#1d5673' : '#b4472a', weight: l.dashed ? 2.5 : 4, opacity: l.dashed ? 0.7 : 0.9, dashArray: l.dashed ? '2 9' : undefined }).addTo(m))
     const target: L.LayerGroup = cluster

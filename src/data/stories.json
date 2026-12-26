@@ -297,7 +297,7 @@
       {
         "label": "Castell de Sant Ferran",
         "to": "/catalunha/figueres#ver-castelo-de-sant-ferran",
-        "href": "https://castellsantferran.com/"
+        "href": "https://patrimoni.gencat.cat/en/collection/castle-sant-ferran"
       },
       {
         "label": "centro histórico",
@@ -310,7 +310,8 @@
       {
         "label": "Cadaqués",
         "to": "/catalunha/cadaques",
-        "href": "https://www.visitcadaques.org/"
+        "href": "https://www.visitcadaques.org/",
+        "note": "para outro dia: não cabe neste passeio"
       }
     ],
     "sources": [

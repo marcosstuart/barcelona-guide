@@ -5,7 +5,9 @@ import { PageHeader } from '../components/PageHeader'
 import { Icon, Picture } from '../components/ui'
 import { access, type Access } from '../data/day-trips'
 import { heroOf, normalise, useTitle } from '../lib'
-import { addStop, bases, createTrip, fromRoute, isDate, isoDate as iso, lastDate, places, routes, ticket } from '../planner/engine'
+import { activeTrip, addStop, bases, createTrip, fromRoute, isDate, isoDate as iso, lastDate, places, routes, ticket } from '../planner/engine'
+import { ActiveTripBanner } from '../planner/ActiveTripBanner'
+import { baseLabel } from '../planner/ui/common'
 import StoreNotice from '../planner/ui/StoreNotice'
 import { deleteTrip, duplicateTrip, saveTrip, tripUrl, useTrips } from '../planner/store'
 import type { Mode, Pace, PPlace, Trip } from '../planner/types'
@@ -18,7 +20,6 @@ const MAX_DAYS = 21
 
 const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d) }
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
-const baseName = (id: string, nome: string) => (id === 'barcelona' ? 'Barcelona (casa)' : nome)
 const insideAndOut = places.filter(p => p.modo === 'ambos').map(p => p.id)
 const modeOfRoute = (carro: string): Mode => (carro === 'sim' || carro === 'recomendado' ? 'carro' : 'tp')
 
@@ -52,6 +53,7 @@ export default function MyTrips() {
       </PageHeader>
       <div className="wrap mv">
         <StoreNotice />
+        <ActiveTripBanner key={useTrips().map(t => t.id + t.date).join()} />
         <Saved />
         <NewTripForm />
       </div>
@@ -78,20 +80,34 @@ function Saved() {
   const add = (t: Trip) => {
     const has = new Set(t.days.flatMap(d => d.stops.map(s => s.p)))
     const next = ids.filter(id => !has.has(id)).reduce((x, id) => addStop(x, id, undefined, iso(new Date())), t)
-    if (next !== t) saveTrip(next)
-    navigate(tripUrl(t.id), { state: { aviso: leftOut(next, ids) } })
+    const saved = next !== t ? saveTrip(next) : undefined
+    const at = ids.flatMap(id => { const d = next.days.findIndex(x => x.stops.some(s => s.p === id)); return d < 0 ? [] : [`${namesOf([id])} ${has.has(id) ? 'já estava' : 'entrou'} no dia ${d + 1}.`] })
+    navigate(tripUrl(t.id), { state: { aviso: [...at, leftOut(next, ids)].filter(Boolean).join(' '), ...(saved && { antes: t, edited: saved.edited }) } })
   }
   const [asking, setAsking] = useState<string | null>(null)
   const [msg, setMsg] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
   const today = iso(new Date())
+  // a viagem de hoje; sem ela, a próxima; sem ela, a última em que se mexeu
+  const first = activeTrip(trips, new Date()) ?? trips.filter(t => t.date > today).sort((a, b) => a.date.localeCompare(b.date))[0] ?? trips[0]
   const duplicate = (t: Trip) => { duplicateTrip(t.id); setMsg(`Cópia de “${t.name}” criada.`) }
   const remove = (t: Trip) => { deleteTrip(t.id); setAsking(null); setMsg(`“${t.name}” apagada.`); heading.current?.focus() }
   return (
     <section className="mv-section" aria-labelledby="h-viagens">
       <h2 id="h-viagens" ref={heading} tabIndex={-1}>Suas viagens</h2>
       <p className="fine mv-status" aria-live="polite">{msg}</p>
-      {ids.length > 0 && <Notice title="Acrescentar à minha viagem">{namesOf(ids)}. {trips.length ? 'Escolha uma das viagens abaixo ou monte uma nova.' : 'Monte a viagem no formulário abaixo: a escolha já está marcada.'}</Notice>}
+      {ids.length > 0 && (
+        <Notice title="Acrescentar à minha viagem">
+          {namesOf(ids)}. {!trips.length && 'Monte a viagem no formulário abaixo: a escolha já está marcada.'}
+          {first && (
+            <span className="actions mvh-ask">
+              <button type="button" className="btn" onClick={() => add(first)}><Icon name="plus" />Acrescentar a “{first.name}”</button>
+              <a className="btn btn-quiet" href="#nova-viagem">Nova viagem</a>
+            </span>
+          )}
+          {trips.length > 1 && 'Ou escolha outra das viagens abaixo.'}
+        </Notice>
+      )}
       {!trips.length ? (
         <Notice title="Você ainda não tem nenhuma viagem."><a href="#nova-viagem">Comece a primeira aqui embaixo</a> ou parta de um dos <Link to="/roteiros">roteiros</Link>.</Notice>
       ) : (
@@ -229,6 +245,11 @@ function NewTripForm() {
           <Step title="2. Datas">
             <div className="mv-inputs">
               <label className="mv-input">Primeiro dia<input type="date" required value={date} onChange={e => setDate(e.target.value)} /></label>
+              <div className="mv-soon">
+                <p>{date === iso(new Date()) ? 'A viagem começa hoje.' : date === tomorrow() ? 'A viagem começa amanhã.' : 'Atalhos para a data:'}</p>
+                <button type="button" className="chip" aria-pressed={date === iso(new Date())} onClick={() => setDate(iso(new Date()))}>Hoje</button>
+                <button type="button" className="chip" aria-pressed={date === tomorrow()} onClick={() => setDate(tomorrow())}>Amanhã</button>
+              </div>
               <label className="mv-input">Número de dias
                 {start === 'roteiro'
                   ? <input type="text" readOnly value={route ? route.dias.length : ''} placeholder="Vem do roteiro" />
@@ -244,7 +265,7 @@ function NewTripForm() {
               <div className="mv-inputs">
                 {([['De onde sai', from, setFrom], ['Onde termina', to, setTo]] as const).map(([label, value, set]) => (
                   <label key={label} className="mv-input select">{label}
-                    <select value={value} onChange={e => set(e.target.value)}>{bases.map(b => <option key={b.id} value={b.id}>{baseName(b.id, b.nome)}</option>)}</select>
+                    <select value={value} onChange={e => set(e.target.value)}>{bases.map(b => <option key={b.id} value={b.id}>{baseLabel(b)}</option>)}</select>
                   </label>
                 ))}
               </div>
@@ -261,8 +282,8 @@ function NewTripForm() {
         </ol>
         <div className="mv-submit">
           <p className="mvh-error" role="alert">{error}</p>
+          {start === 'livre' && <p className="mv-total" aria-live="polite">{plural(picked.length, 'lugar', 'lugares')}</p>}
           <button type="submit" className="btn">Montar viagem</button>
-          {start === 'livre' && <p className="mv-total" aria-live="polite">{plural(picked.length, 'lugar escolhido', 'lugares escolhidos')}</p>}
         </div>
       </form>
     </section>
@@ -274,22 +295,25 @@ function RoutePicker({ value, onChange }: { value: string; onChange: (id: string
   const term = normalise(q.trim())
   const list = routes.filter(r => normalise(r.nome).includes(term))
   const chosen = routes.find(r => r.id === value)
-  const box = useRef<HTMLUListElement>(null)
-  // O roteiro que veio no endereço aparece à vista dentro da lista, sem mexer na página.
-  useEffect(() => {
-    const el = box.current, item = el?.querySelector('input:checked')?.closest('li')
-    if (el && item) el.scrollTop += item.getBoundingClientRect().top - el.getBoundingClientRect().top - 8
-  }, [value])
+  const [open, setOpen] = useState(!value)
+  // O roteiro que veio no endereço chega já escolhido: a lista recolhe e não se atravessa 47 opções para continuar.
+  useEffect(() => { if (value) setOpen(false) }, [value])
+  if (chosen && !open) return (
+    <div className="mvh-field mv-chosen">
+      <p><strong>{chosen.nome}</strong><small>{chosen.tipo === 'passeio' ? 'Passeio' : 'Roteiro'} · {plural(chosen.dias.length, 'dia', 'dias')}</small></p>
+      <button type="button" className="btn btn-quiet" onClick={() => setOpen(true)}>Trocar</button>
+    </div>
+  )
   return (
     <fieldset className="mvh-field">
       <legend>Roteiro ou passeio</legend>
       <Search label="Buscar pelo nome" value={q} onChange={setQ} />
       <p className="fine mv-status" aria-live="polite">{chosen ? `Escolhido: ${chosen.nome}` : plural(list.length, 'opção', 'opções')}</p>
-      <ul className="mv-list" ref={box}>
+      <ul className="mv-list">
         {list.map(r => (
           <li key={r.id}>
             <label className="mv-item">
-              <input type="radio" name="mv-route" checked={value === r.id} onChange={() => onChange(r.id)} />
+              <input type="radio" name="mv-route" checked={value === r.id} onChange={() => { onChange(r.id); setOpen(false) }} />
               <span><strong>{r.nome}</strong><small>{r.tipo === 'passeio' ? 'Passeio' : 'Roteiro'} · {plural(r.dias.length, 'dia', 'dias')}</small></span>
             </label>
           </li>
@@ -304,7 +328,8 @@ function PlacePicker({ picked, mode, outside, setOutside, toggle, clear }: { pic
   const see = (id: string, out: boolean) => setOutside(v => (out ? [...new Set([...v, id])] : v.filter(x => x !== id)))
   const [q, setQ] = useState('')
   const term = normalise(q.trim())
-  const list = places.filter(p => normalise(`${p.nome} ${p.mun ?? ''}`).includes(term))
+  const [only, setOnly] = useState<'todos' | 'bcn' | 'fora' | 'meus'>('todos')
+  const list = places.filter(p => normalise(`${p.nome} ${p.mun ?? ''}`).includes(term) && (only === 'todos' || (only === 'meus' ? picked.includes(p.id) : p.bcn === (only === 'bcn'))))
   const groups: [string, PPlace[]][] = [['Em Barcelona', list.filter(p => p.bcn)], ['Pela Catalunha', list.filter(p => !p.bcn)]]
   return (
     <>
@@ -313,6 +338,9 @@ function PlacePicker({ picked, mode, outside, setOutside, toggle, clear }: { pic
         <span>Ver edifícios só por fora (mais rápido e sem ingresso)</span>
       </label>
       <Search label="Buscar um lugar" value={q} onChange={setQ} />
+      <div className="mv-filter" role="group" aria-label="Mostrar">
+        {([['todos', 'Todos'], ['bcn', 'Barcelona'], ['fora', 'Catalunha'], ['meus', 'Escolhidos']] as const).map(([v, label]) => <button key={v} type="button" className="chip" aria-pressed={only === v} onClick={() => setOnly(v)}>{label}</button>)}
+      </div>
       <div className="mv-picked">
         <p aria-live="polite">{plural(picked.length, 'escolhido', 'escolhidos')}</p>
         {picked.length > 0 && <button type="button" className="btn btn-quiet" onClick={clear}>Limpar</button>}
@@ -343,7 +371,7 @@ function PlacePicker({ picked, mode, outside, setOutside, toggle, clear }: { pic
             </ul>
           </fieldset>
         ))}
-        {!list.length && <p>Nenhum lugar com esse nome.</p>}
+        {!list.length && <p>{only === 'meus' && !picked.length ? 'Você ainda não escolheu nenhum lugar.' : 'Nenhum lugar com esse nome.'}</p>}
       </div>
     </>
   )

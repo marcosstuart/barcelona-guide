@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type InputHTMLAttributes } from 'react'
 import { Notice } from '../../components/Notice'
 import { StateMark, stateName } from '../../components/StateMark'
-import { baseOf, costDetail, costOutside, costText, euro, optionPrice, placeOf } from '../engine'
-import type { Cost, PlanDay, Row, State, Trip, Warn } from '../types'
+import { baseOf, costDetail, costOutside, costText, euro, groupText, optionPrice, placeOf } from '../engine'
+import type { Cost, Mode, PlanDay, Row, State, Trip, Warn } from '../types'
 
 export type Apply = (fn: (t: Trip) => Trip, msg?: string | (() => string)) => boolean
 
@@ -27,20 +27,21 @@ export const Warns = ({ list }: { list: Warn[] }) => list.length ? (
 ) : null
 
 /** Total por adulto, com o que entra na conta e o que ficou de fora. `open`: tudo à vista, para o papel. */
-export function CostBox({ label, cost, days, open }: { label: string; cost: Cost; days: PlanDay[]; open?: boolean }) {
+export function CostBox({ label, cost, days, mode, people, open }: { label: string; cost: Cost; days: PlanDay[]; mode?: Mode; people?: number; open?: boolean }) {
   const c = costDetail(days)
   const body = (
     <dl className="mv-cost-list">
       {c.included.length > 0 && <><dt>Na conta</dt><dd>{c.included.map(x => `${x.nome}, ${euro(x.eur)}`).join('; ')}</dd></>}
       {c.unknown.length > 0 && <><dt>Pagos, sem preço confirmado</dt><dd>{c.unknown.join('; ')}</dd></>}
       {c.options.length > 0 && <><dt>Opcionais pagos, fora da conta</dt><dd>{c.options.map(x => `${x.nome}, ${optionPrice(x.eur)}`).join('; ')}</dd></>}
-      <dt>Também fora da conta</dt><dd>{costOutside.replace('Fora da conta: t', 'T')}</dd>
     </dl>
   )
   return (
     <div className="mv-cost">
       <p className="mv-head-cost"><strong>{label}:</strong> {costText(cost).replace(/ €/g, '\u00a0€')}.</p>
-      {open ? body : <details className="mv-more"><summary>O que entra nesta conta e o que fica fora</summary>{body}</details>}
+      {groupText(cost, people) && <p className="mv-sub">{groupText(cost, people).replace(/ €/g, '\u00a0€')}</p>}
+      {mode && <p className="mv-sub">{costOutside(mode)}</p>}
+      {(open || c.included.length + c.unknown.length + c.options.length === 0) ? open && body : <details className="mv-more"><summary>Quais ingressos entram nesta conta</summary>{body}</details>}
     </div>
   )
 }
@@ -62,7 +63,12 @@ export const longDate = (iso: string) => {
 
 /* Os nomes nunca podem derrubar a página. */
 export const placeName = (id: string) => { try { return placeOf(id)?.nome ?? id } catch { return id } }
-export const baseName = (id: string) => { try { return baseOf(id)?.nome ?? id } catch { return id } }
+/** Barcelona é a casa de quem viaja: o guia não sabe nem mostra o endereço. */
+export const HOME = 'Casa, em Barcelona'
+export const baseLabel = (b: { id: string; nome: string }) => (b.id === 'barcelona' ? HOME : b.nome)
+/** No meio de uma frase. */
+export const inText = (b: { id: string; nome: string }) => baseLabel(b).replace(/^Casa/, 'casa')
+export const baseName = (id: string) => { try { if (id === 'barcelona') return HOME; return baseOf(id)?.nome ?? id } catch { return id } }
 
 export const howName = { 'a-pe': 'A pé', carro: 'De carro', transporte: 'Transporte público', desconhecido: 'Deslocamento' } as const
 export type LegRow = Extract<Row, { type: 'leg' }>

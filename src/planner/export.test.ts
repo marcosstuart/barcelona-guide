@@ -121,7 +121,7 @@ checkAll('viagem vazia', e.createTrip({ date: '2027-05-01', days: 2, from: 'barc
 {
   const t = e.createTrip({ date: '2027-03-10', days: 2, from: 'barcelona', to: 'barcelona', mode: 'carro', pace: 'equilibrado', places: ['sagrada-familia', 'girona'] })
   const text = x.tripText(t, e.plan(t), fullUrl(t))
-  check('texto: custo é "a partir de" e diz o que falta', /Ingressos: a partir de .* sem contar .*opciona/.test(text) && /Opcionais pagos, fora da conta:/.test(text) && text.includes(e.costOutside))
+  check('texto: custo é "a partir de" e diz o que falta', /Ingressos: a partir de .* sem contar .*opciona/.test(text) && /Opcionais pagos, fora da conta:/.test(text) && text.includes('Fora da conta: '))
 }
 // e-mail de viagem longa cabe e leva o link
 {
@@ -156,6 +156,41 @@ checkAll('viagem vazia', e.createTrip({ date: '2027-05-01', days: 2, from: 'barc
   check('guardar: o aviso some quando volta a guardar', fresh.storeProblem() === null && box.get(KEY)!.includes('Voltou'))
   const old = Buffer.from(JSON.stringify({ ...v1, id: undefined, done: undefined })).toString('base64url')
   check('link: formato antigo continua abrindo', s.decodeTrip(old)?.name === 'Antiga' && s.decodeTrip(old)?.days[0].stops.length === 30)
+}
+
+// ───── correções do teste de uso ─────
+{
+  const t0 = e.fromRoute('primeiro-fim-de-semana', { date: '2027-05-11', mode: 'tp' }), first = t0.days[0].stops[0], second = t0.days[0].stops[1]
+  const t = e.patchTrip(e.mark(e.mark(t0, first.k, 'feito'), second.k, 'pulado'), { people: 3 }), p = e.plan(t), text = x.tripText(t, p, fullUrl(t))
+  check('texto: marca o que foi feito', new RegExp(`${e.placeOf(first.p).nome.replace(/[()]/g, '\\$&')}, .*\\(feito\\)`).test(text))
+  check('texto: a pulada não tem hora', text.includes(`(pulada) ${e.placeOf(second.p).nome}`))
+  check('texto: lugar livre com atração paga não é "grátis"', !/Gòtic\).*grátis/.test(text) && /entrada livre, com atrações pagas dentro/.test(text))
+  check('texto: total para o grupo', /Para 3 adultos: a partir de \d/.test(text) && /por adulto/.test(text))
+  check('texto: transporte público fala de passagens', /Fora da conta: passagens/.test(text))
+  const car = e.fromRoute('costa-brava-inteira', { date: '2027-07-12', mode: 'carro' }), cp = e.plan(car), ct = x.tripText(car, cp, fullUrl(car))
+  check('texto: carro diz combustível, pedágio e estacionamento', /Fora da conta: combustível, pedágio, estacionamento/.test(ct))
+  for (const tr of [t0, car, e.createTrip({ date: '2027-05-11', days: 4, from: 'barcelona', to: 'barcelona', mode: 'tp', pace: 'equilibrado', places: ['barri-gotic', 'el-born', 'gracia', 'montserrat', 'sitges', 'montjuic'] })]) {
+    const pl = e.plan(tr), days = x.tripText(tr, pl, fullUrl(tr)).split(/\nDIA /).slice(1)
+    check('texto: almoço em todos os dias que o têm', pl.days.every((d, i) => d.rows.filter(r => r.type === 'lunch').length === 0 || /almoço|lanche|piquenique/i.test(days[i])))
+    check('texto: atividades do roteiro entram', pl.days.every((d, i) => d.rows.every(r => r.type !== 'act' || days[i].includes(r.text))))
+  }
+  // cartão do roteiro e viagem copiada: a mesma conta
+  const tickets = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/route-tickets.json', import.meta.url), 'utf8')) as Record<string, string[]>
+  const paid = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/paid-inside.json', import.meta.url), 'utf8')), mainPrice = (id: string) => paid[id].find((x: any) => x.principal).adulto as number
+  const page = await import('../cost.ts')
+  for (const r of e.routes) {
+    // o texto do cartão e o da página, com o mesmo número da viagem copiada (data de preço-base)
+    const cost = e.plan(e.fromRoute(r.id, { date: '2027-05-11' })).cost, v = page.routeVisits(r.id), num = (t: string) => (/a partir de|Ingressos?:? \d/i.test(t) || /\d €/.test(t) ? +(t.match(/(\d+(?:,\d+)?) €/)?.[1] ?? '0').replace(',', '.') : 0)
+    if (v) {
+      if (cost.eur) for (const [where, text] of [['cartão', page.ticketShort(v)], ['página', page.ticketLong(v)]]) check(`custo: ${where} e viagem com o mesmo número`, Math.abs(num(text) - cost.eur) < 0.01, `${r.id}: "${text}" × ${e.costText(cost)}`)
+      else check('custo: sem ingresso certo, o cartão não promete total', num(page.ticketShort(v)) === 0 && (!/^Ingressos/.test(page.ticketShort(v)) || cost.unknown > 0), `${r.id}: "${page.ticketShort(v)}" × ${e.costText(cost)}`)
+    }
+    // cada atração principal entra na conta de um dia só
+    if (v) for (const m of v.filter(y => y.main)) check('custo: a principal conta só no dia da visita', r.dias.filter((_, i) => page.tickets(page.dayStops(r.id, [m.id], i + 1)).counted.length).length === 1 && page.tickets(page.dayStops(r.id, [m.id], (m.day ?? 0) + 1)).options.every(o => !o.principal), `${r.id} ${m.id}`)
+    check('custo: nunca "total desconhecido"', !/desconhecido/.test(e.costText(cost)), e.costText(cost))
+    const listed = (tickets[r.id] ?? []).reduce((n, v) => n + (v[0] === '-' ? 0 : v[0] === '+' ? mainPrice(v.slice(1).split('#')[0]) : e.ticket(v).eur ?? 0), 0), copy = e.plan(e.fromRoute(r.id, { date: '2027-05-11' })).cost.eur
+    check('custo: cartão e viagem copiada dão o mesmo', Math.abs(listed - copy) < 0.01, `${r.id}: ${listed} × ${copy}`)
+  }
 }
 
 console.log(`${total - failed}/${total} verificações passaram`)

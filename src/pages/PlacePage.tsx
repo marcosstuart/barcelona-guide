@@ -84,6 +84,7 @@ export default function PlacePage() {
   const trip = addToTrip([id])
   const steps = c?.stops ? <TransitSteps options={c.stops} /> : c?.metro && <p>{c.metro.text} <a className="src" href={c.metro.source} target="_blank" rel="noreferrer">Fonte</a></p>
   const ids = transitIds(id).filter(hasTransport)
+  const general = v?.transport ? <p>{v.transport.text} <a className="src" href={v.transport.source} target="_blank" rel="noreferrer">Fonte</a></p> : away?.glance.transport && <p>{away.glance.transport}.</p>
 
   return (
     <Ficha key={id}
@@ -106,9 +107,9 @@ export default function PlacePage() {
       gallery={galleryOf(id)}
       arrive={inCity ? steps : (v?.transport || away!.glance.transport || ids.length || points) && (
         <>
-          {v?.transport ? <p>{v.transport.text} <a className="src" href={v.transport.source} target="_blank" rel="noreferrer">Fonte</a></p> : away!.glance.transport && <p>{away!.glance.transport}.</p>}
           {points ? (
             <>
+              {general}
               <p>Esta página reúne lugares que ficam longe uns dos outros. Escolha antes de sair.</p>
               {points.map((p, n) => (
                 <div key={p.name} className="point">
@@ -118,7 +119,7 @@ export default function PlacePage() {
                 </div>
               ))}
             </>
-          ) : <TransportList ids={ids} />}
+          ) : ids.length ? <TransportList ids={ids}>{general}</TransportList> : general}
         </>
       )}
       tips={(!!c?.notes.length || away?.glance.effort || (away && isFestival(away))) && (

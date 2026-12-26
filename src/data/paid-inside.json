@@ -1,92 +1,79 @@
 {
   "passeig-de-gracia": [
-    { "nome": "Casa Batlló", "lugar": "casa-batllo", "adulto": null },
-    { "nome": "La Pedrera", "lugar": "la-pedrera", "adulto": null },
-    { "nome": "Casa Amatller", "adulto": null, "texto": "A página oficial só mostrava preços de Natal.", "fonte": "https://amatller.org/en/",
-      "horario": { "regras": [{ "abre": "10:00", "fecha": "20:00" }], "excecoes": [{ "datas": ["12-25", "12-26", "01-06"], "fechado": true }], "fonte": "https://amatller.org/en/" } }
+    {"nome": "Casa Batlló", "lugar": "casa-batllo", "adulto": null},
+    {"nome": "La Pedrera", "lugar": "la-pedrera", "adulto": null},
+    {"nome": "Casa Amatller", "adulto": null, "texto": "A página oficial só mostrava preços de Natal.", "fonte": "https://amatller.org/en/"}
   ],
   "barri-gotic": [
-    { "nome": "Catedral de Barcelona", "adulto": 16, "texto": "16 €; reduzido 14 €.", "fonte": "https://catedralbcn.org/en/tourist-visit/visiting-hours/",
-      "horario": { "regras": [{ "dias": [1, 2, 3, 4, 5], "abre": "09:30", "fecha": "18:30" }, { "dias": [6], "abre": "09:30", "fecha": "17:15" }, { "dias": [0], "abre": "14:00", "fecha": "17:00" }], "fonte": "https://catedralbcn.org/en/tourist-visit/visiting-hours/" } },
-    { "nome": "MUHBA Plaça del Rei", "adulto": 7.3, "texto": "7,30 €, ingresso combinado com outros espaços do museu.", "fonte": "https://www.barcelona.cat/museuhistoria/en/prices",
-      "horario": { "regras": [{ "dias": [2, 3, 4, 5, 6], "abre": "10:00", "fecha": "19:00" }, { "dias": [0], "abre": "10:00", "fecha": "20:00" }], "excecoes": [{ "datas": ["12-25"], "fechado": true }], "fonte": "https://www.barcelona.cat/museuhistoria/en/opening-hours" } }
+    {"nome": "Catedral de Barcelona", "principal": true, "adulto": 16, "texto": "16 €; reduzido 14 €.", "fonte": "https://catedralbcn.org/en/tourist-visit/visiting-hours/"},
+    {"nome": "MUHBA Plaça del Rei", "adulto": 7.3, "texto": "7,30 €, ingresso combinado com outros espaços do museu.", "fonte": "https://www.barcelona.cat/museuhistoria/en/prices"}
   ],
   "el-born": [
-    { "nome": "Santa Maria del Mar, visita guiada", "lugar": "santa-maria-del-mar", "adulto": null },
-    { "nome": "Museu Picasso", "adulto": null },
-    { "nome": "Sítio arqueológico do El Born CCM", "adulto": 4.2, "texto": "Só com visita guiada: 4,20 €; reduzido 2,90 €. O acesso ao edifício é gratuito.", "fonte": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born" }
+    {"nome": "Santa Maria del Mar, visita guiada", "lugar": "santa-maria-del-mar", "adulto": null},
+    {"nome": "Museu Picasso", "adulto": null},
+    {"nome": "Sítio arqueológico do El Born CCM", "adulto": 4.2, "texto": "Só com visita guiada: 4,20 €; reduzido 2,90 €. O acesso ao edifício é gratuito.", "fonte": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"}
   ],
   "parc-de-la-ciutadella": [
-    { "nome": "Zoo de Barcelona", "adulto": 23, "texto": "23 €; 13,90 € dos 3 aos 12 anos.", "fonte": "https://zoobarcelona.cat/en/plan-your-visit/tickets-and-subscriptions" },
-    { "nome": "Barco a remo no lago", "adulto": null }
+    {"nome": "Zoo de Barcelona", "adulto": 23, "texto": "23 €; 13,90 € dos 3 aos 12 anos.", "fonte": "https://zoobarcelona.cat/en/plan-your-visit/tickets-and-subscriptions"},
+    {"nome": "Barco a remo no lago", "adulto": null}
   ],
   "montjuic": [
-    { "nome": "Castelo de Montjuïc", "adulto": 12, "texto": "12 €; reduzido 8 €; grátis aos domingos depois das 15h e no 1.º domingo do mês.", "fonte": "https://ajuntament.barcelona.cat/castelldemontjuic/es/la-visita/informacion-practica",
-      "horario": { "regras": [{ "de": "11-01", "ate": "02-29", "abre": "10:00", "fecha": "18:00" }, { "de": "03-01", "ate": "10-31", "abre": "10:00", "fecha": "20:00" }], "excecoes": [{ "datas": ["12-25", "01-01"], "fechado": true }], "fonte": "https://ajuntament.barcelona.cat/castelldemontjuic/es/la-visita/informacion-practica" } },
-    { "nome": "Teleférico de Montjuïc", "adulto": 17.1, "texto": "Ida e volta, preço de novembro a fevereiro; no resto do ano, confira.", "fonte": "https://ajuntament.barcelona.cat/castelldemontjuic/es/la-visita/informacion-practica" },
-    { "nome": "MNAC", "lugar": "placa-espanya-mnac", "adulto": null },
-    { "nome": "Fundació Joan Miró", "adulto": null },
-    { "nome": "Poble Espanyol", "adulto": null }
+    {"nome": "Castelo de Montjuïc", "principal": true, "adulto": 12, "texto": "12 €; reduzido 8 €; grátis aos domingos depois das 15h e no 1.º domingo do mês.", "fonte": "https://ajuntament.barcelona.cat/castelldemontjuic/es/la-visita/informacion-practica"},
+    {"nome": "Teleférico de Montjuïc", "adulto": 17.1, "texto": "Ida e volta, preço de novembro a fevereiro; no resto do ano, confira.", "fonte": "https://ajuntament.barcelona.cat/castelldemontjuic/es/la-visita/informacion-practica"},
+    {"nome": "MNAC", "lugar": "placa-espanya-mnac", "adulto": null},
+    {"nome": "Fundació Joan Miró", "adulto": null},
+    {"nome": "Poble Espanyol", "adulto": null}
   ],
   "sitges": [
-    { "nome": "Museus do Cau Ferrat e de Maricel", "adulto": 12, "texto": "12 € pelos dois; grátis para menores de 16 anos.", "fonte": "https://www.museusdesitges.cat/en/fees",
-      "horario": { "regras": [{ "de": "04-01", "ate": "10-31", "dias": [0, 2, 3, 4, 5, 6], "abre": "10:00", "fecha": "19:00" }], "fonte": "https://www.museusdesitges.cat/en/schedule" } },
-    { "nome": "Palau de Maricel", "adulto": 12, "texto": "Visita guiada com lotação limitada, só em alguns dias.", "fonte": "https://www.museusdesitges.cat/en/fees" },
-    { "nome": "Fundació Stämpfli", "adulto": 7, "fonte": "https://www.museusdesitges.cat/en/fees" }
+    {"nome": "Museus do Cau Ferrat e de Maricel", "principal": true, "adulto": 12, "texto": "12 € pelos dois; grátis para menores de 16 anos.", "fonte": "https://www.museusdesitges.cat/en/fees"},
+    {"nome": "Palau de Maricel", "adulto": 12, "texto": "Visita guiada com lotação limitada, só em alguns dias.", "fonte": "https://www.museusdesitges.cat/en/fees"},
+    {"nome": "Fundació Stämpfli", "adulto": 7, "fonte": "https://www.museusdesitges.cat/en/fees"}
   ],
   "montserrat": [
-    { "nome": "Museu de Montserrat", "adulto": 12, "texto": "12 €; reduzido 10 €.", "fonte": "https://www.montserratvisita.com/en/culture/montserrat-museum",
-      "horario": { "regras": [{ "abre": "10:00", "fecha": "17:45" }], "excecoes": [{ "datas": ["12-25"], "abre": "10:00", "fecha": "14:00" }], "fonte": "https://www.montserratvisita.com/en/practical-information/opening-hours" } },
-    { "nome": "Basílica com acesso à imagem de La Moreneta", "adulto": 12, "texto": "12 € online; 14 € na bilheteria.", "fonte": "https://tickets.montserratvisita.com/en" },
-    { "nome": "Funicular de Sant Joan", "adulto": 17.75, "texto": "Ida e volta, preço de 2027. O funicular da Santa Cova está fora de serviço até novo aviso.", "fonte": "https://turistren.cat/en/trains/montserrat-rack-railway-and-funiculars/" }
+    {"nome": "Museu de Montserrat", "adulto": 12, "texto": "12 €; reduzido 10 €.", "fonte": "https://www.montserratvisita.com/en/culture/montserrat-museum", "horario": {"regras": [{"abre": "10:00", "fecha": "17:45"}], "excecoes": [{"datas": ["12-25"], "abre": "10:00", "fecha": "14:00"}], "fonte": "https://www.montserratvisita.com/en/practical-information/opening-hours"}},
+    {"nome": "Basílica com acesso à imagem de La Moreneta", "principal": true, "adulto": 12, "texto": "12 € online; 14 € na bilheteria.", "fonte": "https://tickets.montserratvisita.com/en"},
+    {"nome": "Funicular de Sant Joan", "adulto": 17.75, "texto": "Ida e volta, preço de 2027. O funicular da Santa Cova está fora de serviço até novo aviso.", "fonte": "https://turistren.cat/en/trains/montserrat-rack-railway-and-funiculars/"}
   ],
   "girona": [
-    { "nome": "Catedral e Basílica de Sant Feliu", "adulto": 7.5, "texto": "7,50 € pelas duas; reduzido 5 €.", "fonte": "https://tickets.catedraldegirona.cat/en/girona-cathedral-and-the-basilica-of-sant-feliu" },
-    { "nome": "Museu d'Història dels Jueus", "adulto": 6, "fonte": "https://web2.girona.cat/call/cat/info.php",
-      "horario": { "regras": [{ "de": "09-01", "ate": "06-30", "dias": [2, 3, 4, 5, 6], "abre": "10:00", "fecha": "18:00" }, { "de": "07-01", "ate": "08-31", "dias": [2, 3, 4, 5, 6], "abre": "10:00", "fecha": "19:00" }, { "dias": [0, 1], "abre": "10:00", "fecha": "14:00" }], "fonte": "https://web2.girona.cat/call/cat/info.php" } },
-    { "nome": "Banhos Árabes", "adulto": 3, "fonte": "https://www.banysarabs.cat/",
-      "horario": { "regras": [{ "dias": [1, 2, 3, 4, 5, 6], "abre": "10:00", "fecha": "18:00" }, { "dias": [0], "abre": "10:00", "fecha": "14:00" }], "excecoes": [{ "datas": ["01-01", "01-06", "12-24", "12-25", "12-26"], "fechado": true }], "fonte": "https://www.banysarabs.cat/" } },
-    { "nome": "Monestir de Sant Pere de Galligants", "adulto": null }
+    {"nome": "Catedral e Basílica de Sant Feliu", "principal": true, "adulto": 7.5, "texto": "7,50 € pelas duas; reduzido 5 €.", "fonte": "https://tickets.catedraldegirona.cat/en/girona-cathedral-and-the-basilica-of-sant-feliu"},
+    {"nome": "Museu d'Història dels Jueus", "adulto": 6, "fonte": "https://web2.girona.cat/call/cat/info.php"},
+    {"nome": "Banhos Árabes", "adulto": 3, "fonte": "https://www.banysarabs.cat/", "horario": {"regras": [{"dias": [1, 2, 3, 4, 5, 6], "abre": "10:00", "fecha": "18:00"}, {"dias": [0], "abre": "10:00", "fecha": "14:00"}], "excecoes": [{"datas": ["01-01", "01-06", "12-24", "12-25", "12-26"], "fechado": true}], "fonte": "https://www.banysarabs.cat/"}},
+    {"nome": "Monestir de Sant Pere de Galligants", "adulto": null}
   ],
   "figueres": [
-    { "nome": "Teatro-Museu Dalí", "adulto": 18.5, "texto": "A partir de 18,50 €; reduzido a partir de 15 €; grátis até os 8 anos.", "fonte": "https://salvador-dali.org/museus/teatre-museu-dali/info-practica/en_horaris-i-preus",
-      "horario": { "regras": [{ "de": "10-01", "ate": "12-31", "dias": [0, 2, 3, 4, 5, 6], "abre": "10:30", "fecha": "18:00" }, { "de": "07-01", "ate": "08-31", "abre": "09:00", "fecha": "20:00" }], "fonte": "https://salvador-dali.org/museus/teatre-museu-dali/info-practica/en_horaris-i-preus" } },
-    { "nome": "Castell de Sant Ferran", "lugar": "castell-de-sant-ferran", "adulto": null },
-    { "nome": "Museu del Joguet de Catalunya", "adulto": null },
-    { "nome": "Museu de l'Empordà", "adulto": null }
+    {"nome": "Teatro-Museu Dalí", "principal": true, "adulto": 18.5, "texto": "A partir de 18,50 €; reduzido a partir de 15 €; grátis até os 8 anos.", "fonte": "https://salvador-dali.org/museus/teatre-museu-dali/info-practica/en_horaris-i-preus"},
+    {"nome": "Castell de Sant Ferran", "lugar": "castell-de-sant-ferran", "adulto": null},
+    {"nome": "Museu del Joguet de Catalunya", "adulto": null},
+    {"nome": "Museu de l'Empordà", "adulto": null}
   ],
   "tarragona": [
-    { "nome": "Anfiteatro, circo, muralhas e outros recintos romanos", "adulto": 5, "texto": "5 € por recinto; 5 recintos por 15 €.", "fonte": "https://www.tarragona.cat/patrimoni/museu-historia/visites/preus-i-venda-dentrades",
-      "horario": { "regras": [{ "de": "10-27", "ate": "03-31", "dias": [2, 3, 4, 5, 6], "abre": "09:30", "fecha": "18:30" }, { "de": "10-27", "ate": "03-31", "dias": [0], "abre": "09:30", "fecha": "14:30" }], "fonte": "https://www.tarragona.cat/patrimoni/museu-historia/horaris/horaris-dels-espais-patrimonials" } },
-    { "nome": "Catedral de Tarragona", "adulto": null },
-    { "nome": "Museu Nacional Arqueològic", "adulto": 7, "texto": "7 €. Até 6 de janeiro de 2027, as novas salas são grátis, com reserva.", "fonte": "https://www.mnat.cat/en/" }
+    {"nome": "Anfiteatro, circo, muralhas e outros recintos romanos", "principal": true, "adulto": 5, "texto": "5 € por recinto; 5 recintos por 15 €.", "fonte": "https://www.tarragona.cat/patrimoni/museu-historia/visites/preus-i-venda-dentrades"},
+    {"nome": "Catedral de Tarragona", "adulto": null},
+    {"nome": "Museu Nacional Arqueològic", "adulto": 7, "texto": "7 €. Até 6 de janeiro de 2027, as novas salas são grátis, com reserva.", "fonte": "https://www.mnat.cat/en/"}
   ],
   "tossa-de-mar": [
-    { "nome": "Museu do Farol", "adulto": 3, "texto": "3 €; reduzido 1,50 €.", "fonte": "https://visittossa.com/en/cultural-heritage/art-and-culture/tossas-lighthouse/" }
+    {"nome": "Museu do Farol", "adulto": 3, "texto": "3 €; reduzido 1,50 €.", "fonte": "https://visittossa.com/en/cultural-heritage/art-and-culture/tossas-lighthouse/"}
   ],
   "cadaques": [
-    { "nome": "Casa-Museu Salvador Dalí, Portlligat", "adulto": 15.5, "porData": [{ "de": "07-01", "ate": "08-31", "adulto": 18.5 }], "texto": "Reserva antecipada obrigatória. 15,50 €; em julho e agosto, 18,50 €.", "fonte": "https://salvador-dali.org/museus/casa-salvador-dali-portlligat/info-practica/en_horaris-i-preus",
-      "horario": { "regras": [{ "de": "11-01", "ate": "12-31", "dias": [0, 2, 3, 4, 5, 6], "abre": "10:30", "fecha": "18:00" }], "fechado": [{ "de": "01-07", "ate": "02-11" }], "fonte": "https://salvador-dali.org/museus/casa-salvador-dali-portlligat/info-practica/en_horaris-i-preus" } }
+    {"nome": "Casa-Museu Salvador Dalí, Portlligat", "principal": true, "adulto": 15.5, "porData": [{"de": "07-01", "ate": "08-31", "adulto": 18.5}], "texto": "Reserva antecipada obrigatória. 15,50 €; em julho e agosto, 18,50 €.", "fonte": "https://salvador-dali.org/museus/casa-salvador-dali-portlligat/info-practica/en_horaris-i-preus"}
   ],
   "begur": [
-    { "nome": "Torre e farol de Sant Sebastià", "adulto": null, "fonte": "https://plus.palafrugell.cat/en/conjunt-monumental-de-sant-sebastia-de-la-guarda" }
+    {"nome": "Torre e farol de Sant Sebastià", "adulto": null, "fonte": "https://plus.palafrugell.cat/en/conjunt-monumental-de-sant-sebastia-de-la-guarda"}
   ],
   "besalu": [
-    { "nome": "Mikvé e visitas guiadas", "adulto": null }
+    {"nome": "Mikvé e visitas guiadas", "adulto": null}
   ],
   "pals": [
-    { "nome": "Torre de les Hores", "adulto": 3, "texto": "3 €; grátis para menores de 10 anos.", "fonte": "https://www.pals.cat/ca/agenda/visita-la-torre-de-les-hores/",
-      "horario": { "regras": [{ "de": "10-19", "ate": "03-14", "dias": [0, 6], "abre": "10:30", "fecha": "14:30" }, { "de": "10-19", "ate": "03-14", "dias": [0, 6], "abre": "15:00", "fecha": "17:30" }], "fonte": "https://www.pals.cat/ca/agenda/visita-la-torre-de-les-hores/" } }
+    {"nome": "Torre de les Hores", "adulto": 3, "texto": "3 €; grátis para menores de 10 anos.", "fonte": "https://www.pals.cat/ca/agenda/visita-la-torre-de-les-hores/"}
   ],
   "montblanc": [
-    { "nome": "Subida à muralha", "adulto": 3, "fonte": "https://www.montblancmedieval.cat/que-fer/visites-guiades/visita-lliure-a-la-muralla",
-      "horario": { "regras": [{ "de": "01-01", "ate": "02-29", "dias": [0, 4, 5, 6], "abre": "10:00", "fecha": "14:00" }, { "de": "01-01", "ate": "02-29", "dias": [4, 5, 6], "abre": "16:00", "fecha": "18:00" }], "excecoes": [{ "datas": ["01-01", "01-06", "01-28", "01-29", "01-30", "01-31"], "fechado": true }], "fonte": "https://www.montblancmedieval.cat/que-fer/visites-guiades/visita-lliure-a-la-muralla" } },
-    { "nome": "Museu Comarcal de la Conca de Barberà", "adulto": null, "fonte": "https://mccb.cat/espais/" }
+    {"nome": "Subida à muralha", "adulto": 3, "fonte": "https://www.montblancmedieval.cat/que-fer/visites-guiades/visita-lliure-a-la-muralla"},
+    {"nome": "Museu Comarcal de la Conca de Barberà", "adulto": null, "fonte": "https://mccb.cat/espais/"}
   ],
   "garrotxa": [
-    { "nome": "Voo de balão e visitas guiadas", "adulto": null }
+    {"nome": "Voo de balão e visitas guiadas", "adulto": null}
   ],
   "cap-de-creus": [
-    { "nome": "Ônibus de traslado até o farol", "adulto": 7, "texto": "Preço de 2026, ida e volta, nas épocas em que a estrada fecha para carros. Datas e preços de 2027 não publicados.", "fonte": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/com-accedir-hi/CAT-FAQS_RegulacioRNICapdeCreus.pdf" }
+    {"nome": "Ônibus de traslado de Cadaqués ao farol (preço de 2026)", "adulto": 7, "texto": "Preço de 2026, ida e volta, nas épocas em que a estrada fecha para carros. Datas e preços de 2027 não publicados.", "fonte": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/com-accedir-hi/CAT-FAQS_RegulacioRNICapdeCreus.pdf"}
   ]
 }

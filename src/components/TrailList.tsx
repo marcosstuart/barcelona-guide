@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import type { Photo, Trail } from '../data/types'
 import { placeUrl } from '../places'
 import { Figure, Fold, FoldList, Sources } from './SeeList'
+import { CarHint } from './Transport'
 import { Icon } from './ui'
 
 const tipos = { linear: 'Linear (só ida)', circular: 'Circular', 'ida-e-volta': 'Ida e volta' }
@@ -27,6 +28,7 @@ function TrailItem({ t, photo, id, link }: { t: Trail; photo?: Photo; id?: strin
       <p>{t.resumo}</p>
       <p><strong>Sinalização:</strong> {t.sinalizacao ?? missing}</p>
       <p><strong>Quando ir e cuidados:</strong> {t.quando ?? missing}</p>
+      <CarHint place={t.place} />
       <p><strong>Como chegar ao início:</strong> {t.comoChegar ?? missing}</p>
       <p className="actions">
         <a className="btn btn-quiet" href={t.infoUrl} target="_blank" rel="noreferrer">Onde se informar<Icon name="out" /></a>

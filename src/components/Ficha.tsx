@@ -48,7 +48,7 @@ type Part = { id: string; title: string; /** nome curto no índice */ short?: st
 
 export const Prose = ({ text }: { text: string[] }) => <div className="prose">{text.map(p => <p key={p}><Rich text={p} /></p>)}</div>
 
-/** O que há na página: um link por seção. No celular é uma fila que desliza. */
+/** O que há na página: um link por seção. No celular, em duas colunas. */
 function Index({ parts }: { parts: Part[] }) {
   const { search } = useLocation()
   return (
@@ -62,7 +62,9 @@ function Index({ parts }: { parts: Part[] }) {
 const hasPast = (s: Story) => !!(s.history?.length || s.curiosities?.length)
 
 /** Modelo único de ficha. A ordem das seções vive só aqui: o que não tem dado não aparece, e nenhuma seção muda de nome. */
-export function Ficha({ header, tabs, summary, history, story, days, kind = 'roteiro', info, body, trails, gallery, arrive, tips, map, taste, places, routes, sources, prev, next }: FichaProps) {
+export function Ficha({ header, tabs, summary, history, story, days, kind = 'roteiro', info, body, trails, gallery, arrive, tips, map, taste, places, routes: allRoutes, sources, prev, next }: FichaProps) {
+  // Um passeio e uma ideia de roteiro podem ter o mesmo nome ("Figueres e Dalí"): fica o primeiro, mais completo.
+  const routes = allRoutes?.filter((r, n) => allRoutes.findIndex(x => x.title === r.title) === n)
   const stops = story?.links?.length ? days ? linksByDay(story.links, days) : [{ title: '', links: uniqueLinks(story.links) }] : []
   const parts = ([
     story && { id: 'por-que', title: `Por que este ${kind}`, content: <><Prose text={story.why} />{!hasPast(story) && <Sources list={story.sources} />}</> },

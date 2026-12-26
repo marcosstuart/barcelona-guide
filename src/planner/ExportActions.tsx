@@ -20,6 +20,8 @@ export async function copyText(text: string): Promise<boolean> {
   try { return document.execCommand('copy') } catch { return false } finally { box.remove(); focused?.focus() }
 }
 
+const OPENING = 'Abrindo o seu app de e-mail… Se nada abrir, use “Copiar texto”.'
+
 export default function ExportActions({ trip, plan, readOnly, say }: { trip: Trip; plan: Plan; readOnly: boolean; /** Mostra o resultado no aviso da página */ say: (text: string) => void }) {
   const [manual, setManual] = useState('')
   const email = async () => {
@@ -27,11 +29,11 @@ export default function ExportActions({ trip, plan, readOnly, say }: { trip: Tri
       const url = shareUrl(trip)
       // Nos celulares os apps de e-mail aceitam o corpo inteiro; no computador alguns programas cortam links longos
       const full = `mailto:?subject=${encodeURIComponent(trip.name)}&body=${encodeURIComponent(tripText(trip, plan, url).replace(/\n/g, '\r\n'))}`
-      if (window.matchMedia?.('(pointer: coarse)').matches && full.length < 15000) { window.location.href = full; say(''); return }
+      if (window.matchMedia?.('(pointer: coarse)').matches && full.length < 15000) { window.location.href = full; say(OPENING); return }
       const draft = mailDraft(trip, plan, url)
-      let note = ''
+      let note = OPENING
       if (draft.level !== 'completa') {
-        note = 'Para caber no e-mail, a programação vai resumida.'
+        note += ' Para caber no e-mail, a programação vai resumida.'
         note += await copyText(tripText(trip, plan, url)) ? ' A versão completa foi copiada: cole no corpo se quiser.' : ' Para a versão completa, use “Copiar texto”.'
       }
       window.location.href = draft.href

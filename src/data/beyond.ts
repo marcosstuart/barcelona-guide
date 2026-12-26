@@ -698,7 +698,7 @@ export const beyond: BeyondPlace[] = [
         "list": [
           "Reservar a Casa-Museu de Portlligat com bastante antecedência: a capacidade é limitada.",
           "Confirmar acessos, estacionamento e eventuais restrições sazonais no Cap de Creus.",
-          "Em 2026, carros e motos não chegavam ao farol do Cap de Creus em julho e agosto (das 9h30 às 21h30) nem em várias datas da primavera e do outono; havia traslado pago desde o Corral d'en Morell. Confira o calendário no site do parque.",
+          "Em 2026, carros e motos não chegavam ao farol do Cap de Creus de 1/7 a 13/9 (todos os dias, das 9h30 às 21h30) nem em datas marcadas entre 28/3 e 1/11; havia traslado pago desde o Corral d'en Morell. Confira o calendário no site do parque.",
           "Reservar hospedagem na alta temporada.",
           "Verificar condições meteorológicas antes de fazer trilhas expostas ao vento."
         ]
@@ -1492,7 +1492,7 @@ export const beyond: BeyondPlace[] = [
           "Reservar visitas guiadas ou atividades de observação de aves quando necessário.",
           "Respeitar períodos de nidificação e zonas de proteção.",
           "Confirmar se determinados acessos rodoviários têm restrições na alta temporada.",
-          "Em 2026, carros e motos não chegavam ao farol do Cap de Creus em julho e agosto (das 9h30 às 21h30) nem em várias datas da primavera e do outono; havia traslado pago desde o Corral d'en Morell, em Cadaqués. Confira o calendário no site do parque."
+          "Em 2026, carros e motos não chegavam ao farol do Cap de Creus de 1/7 a 13/9 (todos os dias, das 9h30 às 21h30) nem em datas marcadas entre 28/3 e 1/11; havia traslado pago desde o Corral d'en Morell, em Cadaqués. Confira o calendário no site do parque."
         ]
       }
     ],

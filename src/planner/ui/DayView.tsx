@@ -1,12 +1,12 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Notice } from '../../components/Notice'
 import { TransitSteps } from '../../components/TransitSteps'
 import { Block8, Icon } from '../../components/ui'
-import { addDay, addStop, autoMinutes, bases, isTime, mark, moveStop, optionPrice, organise, patchDay, patchStop, postpone, removeDay, removeStop, suggest, ticket } from '../engine'
+import { addDay, addStop, autoMinutes, bases, dropAct, fixes, isTime, mark, moveStop, optionPrice, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
 import type { PlanDay, Trip } from '../types'
 import AddPlace from './AddPlace'
-import { CostBox, Draft, StateMark, Warns, baseName, dur, howName, legExtra, placeName, visitsOf, type Apply, type LegRow, type VisitRow } from './common'
+import { CostBox, Draft, StateMark, Warns, baseLabel, baseName, inText, dur, howName, legExtra, placeName, visitsOf, type Apply, type LegRow, type VisitRow } from './common'
 
 export const stopDomId = (k: string) => `mv-stop-${k}`
 
@@ -26,6 +26,8 @@ export function Leg({ row }: { row: LegRow }) {
         <p className="mv-line"><strong>{howName[row.how] ?? 'Deslocamento'}, {dur(row.min)}</strong> <StateMark state={row.state} /></p>
         <p className="mv-sub">{row.from} → {row.to}</p>
         {legExtra(row) && <p className="mv-sub">{legExtra(row)}</p>}
+        {row.nota && <p className="mv-sub">No roteiro: {row.nota}</p>}
+        <p className="mv-maplink"><a href={row.mapa} target="_blank" rel="noreferrer">Abrir no mapa<span className="sr">: {row.from} até {row.to}</span></a></p>
         {(row.detail || row.alt) && (
           <details className="mv-more">
             <summary>Mais sobre este trecho</summary>
@@ -39,11 +41,14 @@ export function Leg({ row }: { row: LegRow }) {
   )
 }
 
+/** Parada que ocupa o lugar desta depois que ela sai do dia, ou a lista das que saíram: o foco fica por perto e a tela não salta. */
+const neighbour = (trip: Trip, i: number, k: string) => { const s = trip.days[i].stops, j = s.findIndex(x => x.k === k), n = s[j + 1]; return n ? stopDomId(n.k) : 'mv-putoff' }
+
 function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus }: Common & { row: VisitRow; n: number; index: number; count: number; day: PlanDay }) {
   const { stop, place } = row
   const k = stop.k
   const move = (to: number, btn: string) => {
-    if (apply(t => moveStop(t, k, day.i, to, true), `${place.nome}: agora é a parada ${to + 1}. A ordem ficou bloqueada, para reorganizar não a desfazer.`)) refocus(`mv-${btn}-${k}`)
+    if (apply(t => moveStop(t, k, day.i, to, true), `${place.nome}: agora é a parada ${to + 1}. Fica nesta posição mesmo se você reorganizar o dia.`)) refocus(`mv-${btn}-${k}`)
   }
   const setMin = (min?: number) => apply(t => patchStop(t, k, { min }), min ? `Duração de ${place.nome}: ${dur(min)}.` : `Duração automática para ${place.nome}.`)
   const clamp = (v: number) => Math.min(1440, Math.max(5, Math.round(v)))
@@ -67,12 +72,12 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
     <div className="mv-track" role="group" aria-label={`Acompanhamento de ${place.nome}`}>
       <button type="button" className="chip" aria-pressed={row.status === 'feito'} onClick={() => toggle('feito')}><Icon name="check" />Feito</button>
       <button type="button" className="chip" aria-pressed={row.status === 'pulado'} onClick={() => toggle('pulado')}><Icon name="arrow" />Pular</button>
-      {day.i < trip.days.length - 1 && row.status !== 'feito' && <button type="button" className="chip" onClick={() => { if (postponeStop(apply, k, place.nome)) refocus('mv-day-title') }}><Icon name="calendar" />Adiar</button>}
+      {day.i < trip.days.length - 1 && row.status !== 'feito' && <button type="button" className="chip" onClick={() => { if (postponeStop(apply, k, place.nome)) refocus(neighbour(trip, day.i, k)) }}><Icon name="calendar" />Adiar</button>}
     </div>
   )
   return (
     <li id={stopDomId(k)} tabIndex={-1} className={`mv-row mv-visit ${row.status ? `mv-${row.status}` : ''}`}>
-      <div className="mv-time"><Block8>{n}</Block8><span>{row.start}</span><small>{row.end}</small></div>
+      <div className="mv-time"><Block8>{n}</Block8>{row.status !== 'pulado' && <><span>{row.start}</span><small>{row.end}</small></>}</div>
       <div className="mv-body">
         <h3><Link to={place.url}>{place.nome}</Link></h3>
         {(row.fixed || stop.lock || row.status || fora) && (
@@ -83,6 +88,8 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
             {stop.lock && <span className="mv-badge"><Icon name="lock" />Bloqueada</span>}
           </p>
         )}
+        {row.roteiro && row.status !== 'pulado' && <p className="mv-sub">No roteiro: {row.roteiro}</p>}
+        {row.status === 'pulado' ? <p className="mv-sub">Você pulou esta parada: ela não conta no horário nem nos ingressos.</p> : <>
         {place.modo === 'ambos' && !readOnly && (
           <div className="mv-mode" role="group" aria-label={`Como ver ${place.nome}`}>{option(false)}{option(true)}</div>
         )}
@@ -90,8 +97,9 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
         {row.why && <p className="mv-sub">{row.why}</p>}
         <p className="mv-line mv-open">{row.open.text} <StateMark state={row.open.state} /></p>
         <Price place={place} cost={row.cost} fora={fora} options={row.options ?? []} />
-        {row.booking && <p className="mv-line"><strong>Reserva:</strong> {row.booking}</p>}
+        {row.booking && <p className="mv-line"><strong>Reserva:</strong> {row.booking.replace(/^Reserva (\S)/, (_, c: string) => c)}</p>}
         <Warns list={day.warns.filter(w => w.stop === k)} />
+        </>}
         {!readOnly && (live ? tracking : <details className="mv-more"><summary>Acompanhamento</summary>{tracking}</details>)}
         {!readOnly && (
           <div className="mv-controls">
@@ -103,7 +111,7 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
                 <label className="mv-field"><span>Dia</span>
                   <select value={day.i} onChange={e => {
                     const to = Number(e.target.value)
-                    if (apply(t => moveStop(t, k, to, t.days[to].stops.length, true), `${place.nome} foi para o dia ${to + 1}. A parada ficou bloqueada nele.`)) refocus('mv-day-title')
+                    if (apply(t => moveStop(t, k, to, t.days[to].stops.length, true), `${place.nome} foi para o dia ${to + 1}. Fica nele mesmo se você reorganizar a viagem.`)) refocus(neighbour(trip, day.i, k))
                   }}>
                     {trip.days.map((_, i) => <option key={i} value={i}>Dia {i + 1}</option>)}
                   </select>
@@ -129,7 +137,7 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
                   <button type="button" className="chip" aria-pressed={!!stop.lock} onClick={() => apply(t => patchStop(t, k, { lock: stop.lock ? undefined : true }), stop.lock ? 'Parada desbloqueada.' : 'Parada bloqueada: reorganizar não a muda de dia.')}>
                     <Icon name={stop.lock ? 'lock' : 'unlock'} />{stop.lock ? 'Bloqueada' : 'Bloquear'}
                   </button>
-                  <button type="button" className="btn btn-quiet" onClick={() => { if (apply(t => removeStop(t, k), `${place.nome} saiu do dia. Está em “Ficou de fora”, se quiser repor.`)) refocus('mv-day-title') }}><Icon name="trash" />Remover</button>
+                  <button type="button" className="btn btn-quiet" onClick={() => { if (apply(t => removeStop(t, k), `${place.nome} saiu do dia. Está em “Ficou de fora”, se quiser repor.`)) refocus(neighbour(trip, day.i, k)) }}><Icon name="trash" />Remover</button>
                 </div>
               </div>
             </details>
@@ -149,9 +157,10 @@ function Price({ place, cost, fora, options }: { place: VisitRow['place']; cost:
         <span className={`mv-tag ${cost.eur ? 'mv-tag-paid' : cost.eur === null ? 'mv-tag-unknown' : ''}`}>
           {fora && cost.eur === 0 ? 'grátis (só por fora)' : cost.text}
         </span>
-        {!fora && fonte && <a href={fonte} target="_blank" rel="noreferrer">Fonte do preço</a>}
+        {!fora && (cost.fonte ?? fonte) && <a href={cost.fonte ?? fonte!} target="_blank" rel="noreferrer">Fonte do preço</a>}
       </p>
-      {!fora && texto && <p className="mv-sub">{texto}</p>}
+      {/* onde a entrada é livre, a lista das atrações de dentro já traz cada preço na data */}
+      {!fora && texto && !(place.modo === 'livre' && options.length) && <p className="mv-sub">{texto}</p>}
       {options.length > 0 && (
         <details className="mv-more">
           <summary>{options.length} {options.length === 1 ? 'atração paga opcional' : 'atrações pagas opcionais'}, fora da conta</summary>
@@ -169,10 +178,10 @@ function Price({ place, cost, fora, options }: { place: VisitRow['place']; cost:
   )
 }
 
-function Suggestions({ title, list, onAdd }: { title: string; list: { p: string; why?: string }[]; onAdd: (p: string) => void }) {
+function Suggestions({ title, list, onAdd, id }: { id?: string; title: string; list: { p: string; why?: string }[]; onAdd: (p: string) => void }) {
   if (!list.length) return null
   return (
-    <section className="mv-suggest">
+    <section className="mv-suggest" id={id} tabIndex={-1}>
       <h3>{title}</h3>
       <ul>
         {list.map(s => (
@@ -186,7 +195,32 @@ function Suggestions({ title, list, onAdd }: { title: string; list: { p: string;
   )
 }
 
-export default function DayView(props: Common & { day: PlanDay; goDay: (i: number) => void }) {
+/** O que saiu deste dia: adiado (e para onde foi), pulado ou retirado, com o caminho de volta. */
+export function PutOff({ trip, i, apply, goDay, of }: { /** Diz o dia no título, quando há vários */ of?: boolean; trip: Trip; i: number; apply: Apply; goDay: (i: number) => void }) {
+  const list = putOff(trip, i)
+  return (
+    <section id={of ? undefined : 'mv-putoff'} className="mv-out mv-putoff" tabIndex={-1} aria-labelledby={`mv-putoff-${i}`} hidden={!list.length}>
+      <h3 id={`mv-putoff-${i}`}>Adiadas e puladas{of && ` do dia ${i + 1}`}</h3>
+      <ul>
+        {list.map(x => {
+          const name = placeName(x.p), back = (fn: (t: Trip) => Trip) => apply(fn, `${name} voltou ao dia ${i + 1}.`)
+          return (
+            <li key={x.k ?? x.p}>
+              <span><strong>{name}</strong><small>{x.to !== undefined ? `Foi para o dia ${x.to + 1}.` : x.k ? 'Pulada.' : x.why}</small></span>
+              <span className="mv-out-actions">
+                {x.to !== undefined && <button type="button" className="btn btn-quiet" aria-label={`Ver o dia ${x.to + 1}, para onde foi ${name}`} onClick={() => goDay(x.to!)}>Ver o dia {x.to + 1}</button>}
+                <button type="button" className="btn btn-quiet" aria-label={`Trazer ${name} de volta ao dia ${i + 1}`} onClick={() => back(t => (x.to !== undefined ? moveStop(t, x.k!, i, t.days[i].stops.length) : x.k ? mark(t, x.k, null) : restore(t, x.p, t.out.find(o => o.p === x.p)?.why === x.why && t.out.find(o => o.p === x.p)?.d === i ? undefined : i)))}>Trazer de volta</button>
+                {x.k && x.to === undefined && i < trip.days.length - 1 && <button type="button" className="btn btn-quiet" aria-label={`Adiar ${name}`} onClick={() => postponeStop(apply, x.k!, name)}>Adiar</button>}
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+export default function DayView(props: Common & { hoje: string; day: PlanDay; goDay: (i: number) => void }) {
   const { day, trip, apply, readOnly, goDay } = props
   const [adding, setAdding] = useState(false)
   const [confirming, setConfirming] = useState(false)
@@ -195,6 +229,24 @@ export default function DayView(props: Common & { day: PlanDay; goDay: (i: numbe
   const visits = visitsOf(day)
   const last = i === trip.days.length - 1
   const legMin = day.rows.reduce((n, r) => n + (r.type === 'leg' ? r.min : 0), 0)
+  // horários que não fecham: as saídas concretas, já experimentadas pelo motor
+  const past = day.date < props.hoje
+  const trouble = useMemo(() => {
+    if (readOnly || past) return { list: [], order: false }
+    try {
+      const list = fixes(trip, i), r = list.length ? organise(trip, i, props.hoje) : trip, order = r !== trip
+      // não propõe tirar o que a nova ordem resolve
+      const still = order ? fixes(r, i) : list
+      return { list: list.map(f => (f.last && !still.some(x => x.k === f.k) ? { ...f, actions: [] } : f)), order }
+    } catch { return { list: [], order: false } }
+  }, [trip, i, readOnly, past, props.hoje])
+  const reorder = () => {
+    let same = false, left: ReturnType<typeof fixes> = []
+    apply(t => { const r = organise(t, i, props.hoje); same = r === t; left = fixes(r, i); return r }, () => {
+      const how = left.map(f => f.actions[0].label).join('; ')
+      return `${same ? (left.length ? `A ordem não resolve os horários do dia ${i + 1}.` : `Nada mudou: nenhuma outra ordem melhora o dia ${i + 1} o bastante, sem mexer no que você marcou ou bloqueou.`) : `Dia ${i + 1} reorganizado.`}${how ? ` ${same ? 'O que resolve' : 'Ainda falta'}: ${how}. Os botões estão em “Para caber nos horários”.` : ''}`
+    })
+  }
   const inTrip = new Set(trip.days.flatMap(d => d.stops.map(s => s.p)))
   let tips: { p: string; why: string }[] = []
   if (!readOnly) { try { tips = suggest(trip, i).slice(0, 5) } catch { /* sem sugestões */ } }
@@ -209,18 +261,20 @@ export default function DayView(props: Common & { day: PlanDay; goDay: (i: numbe
   }
   const atStops = day.warns.filter(w => w.stop && w.level === 'atencao' && visits.some(v => v.stop.k === w.stop))
   const elsewhere = day.warns.filter(w => !w.stop || !visits.some(v => v.stop.k === w.stop))
+  const useful = usefulBases(trip)
   let n = 0
   return (
     <section className="mv-day" aria-labelledby="mv-day-title">
       <header className="mv-day-head">
         <h2 id="mv-day-title" tabIndex={-1}>{day.label}</h2>
-        <p className="mv-sub">Dia {i + 1} de {trip.days.length}. Saída de {day.from.nome}.</p>
+        <p className="mv-sub">Dia {i + 1} de {trip.days.length}. Saída de {inText(day.from)}.</p>
         {readOnly || last ? (
-          <p className="mv-line"><strong>{last ? 'Destino final:' : 'Onde se dorme:'}</strong> {day.to.nome}</p>
+          <p className="mv-line"><strong>{last ? 'Destino final:' : 'Onde se dorme:'}</strong> {baseLabel(day.to)}</p>
         ) : (
           <label className="mv-field mv-sleep"><span>Onde se dorme</span>
             <select value={raw.sleep} onChange={e => apply(t => patchDay(t, i, { sleep: e.target.value }), `Pernoite do dia ${i + 1}: ${baseName(e.target.value)}.`)}>
-              {bases.map(b => <option key={b.id} value={b.id}>{b.nome}</option>)}
+              {bases.filter(b => useful.includes(b.id)).map(b => <option key={b.id} value={b.id}>{baseLabel(b)}</option>)}
+              <optgroup label="Outras bases">{bases.filter(b => !useful.includes(b.id)).map(b => <option key={b.id} value={b.id}>{b.nome}</option>)}</optgroup>
             </select>
           </label>
         )}
@@ -230,8 +284,20 @@ export default function DayView(props: Common & { day: PlanDay; goDay: (i: numbe
           <div><dt>Tempo livre</dt><dd>{dur(day.freeMin)}</dd></div>
           <div><dt>Horário</dt><dd>{visits.length || legMin ? `${day.start}–${day.end}` : '—'}</dd></div>
         </dl>
-        <CostBox label="Ingressos do dia" cost={day.cost} days={[day]} />
+        <CostBox label="Ingressos do dia" cost={day.cost} days={[day]} people={trip.people} />
         <Warns list={elsewhere} />
+        {trouble.list.length > 0 && (
+          <section className="mv-fixes" aria-labelledby="mv-fixes-title">
+            <h3 id="mv-fixes-title">Para caber nos horários</h3>
+            {trouble.order && <p><button type="button" className="btn btn-light" onClick={reorder}>Mudar a ordem do dia</button></p>}
+            {trouble.list.map(f => (
+              <div key={f.k + f.text}>
+                <p>{f.text}</p>
+                {f.actions.length > 0 && <p className="actions">{f.actions.map(a => <button key={a.label} type="button" className="btn btn-light" onClick={() => { if (apply(() => a.trip, a.done)) toTitle() }}>{a.label}</button>)}</p>}
+              </div>
+            ))}
+          </section>
+        )}
         {atStops.length > 0 && (
           <p className="mv-atstops"><strong>Atenção nas paradas:</strong>{' '}
             {visits.filter(v => atStops.some(w => w.stop === v.stop.k)).map(v => (
@@ -257,7 +323,7 @@ export default function DayView(props: Common & { day: PlanDay; goDay: (i: numbe
         )}
       </header>
 
-      {!raw.stops.length && (
+      {!raw.stops.length && !raw.acts?.length && (
         <Notice title="Este dia ainda está vazio.">{readOnly ? '' : 'Acrescente um lugar ou escolha uma das sugestões abaixo.'}</Notice>
       )}
 
@@ -269,12 +335,21 @@ export default function DayView(props: Common & { day: PlanDay; goDay: (i: numbe
               const index = raw.stops.findIndex(s => s.k === r.stop.k)
               return <Visit key={r.stop.k} {...props} row={r} n={++n} index={index} count={raw.stops.length} />
             }
+            if (r.type === 'act') return (
+              <li key={`act-${r.act.d}-${r.act.n}`} className="mv-row mv-act">
+                <div className="mv-time">{r.start}{r.min > 0 && <small>{r.end}</small>}</div>
+                <div className="mv-body">
+                  <p className="mv-line"><strong>{r.text}</strong></p>
+                  <p className="mv-sub">{r.min > 0 ? `${dur(r.min)}, segundo o roteiro.` : 'Do roteiro, sem duração definida.'} {!readOnly && <button type="button" className="mv-link" aria-label={`Tirar do dia: ${r.text}`} onClick={() => apply(t => dropAct(t, i, r.act.d, r.act.n), 'Atividade retirada do dia.')}>Tirar do dia</button>}</p>
+                </div>
+              </li>
+            )
             return (
               <li key={`${r.type}-${x}`} className={`mv-row mv-${r.type}`}>
                 <div className="mv-time">{r.start}</div>
                 <div className="mv-body">
                   <p className="mv-line"><strong>{r.type === 'lunch' ? 'Almoço' : 'Tempo livre'}, {dur(r.min)}</strong> {r.type === 'lunch' && <StateMark state={r.state} />}</p>
-                  {r.text && <p className="mv-sub">{r.text}</p>}
+                  {r.text && r.text !== 'Tempo livre' && <p className="mv-sub">{r.text}</p>}
                 </div>
               </li>
             )
@@ -282,15 +357,17 @@ export default function DayView(props: Common & { day: PlanDay; goDay: (i: numbe
         </ol>
       )}
 
+      {!readOnly && <PutOff trip={trip} i={i} apply={apply} goDay={goDay} />}
+
       {!readOnly && (
         <>
           <div className="mv-day-actions">
             <button type="button" className="btn" onClick={() => setAdding(true)}><Icon name="plus" />Acrescentar lugar</button>
-            <button type="button" className="btn btn-quiet" disabled={raw.stops.length < 2 || raw.lock} onClick={() => apply(t => organise(t, i), `Dia ${i + 1} reorganizado.`)}>Reorganizar este dia</button>
+            <button type="button" className="btn btn-quiet" disabled={raw.stops.length < 2 || raw.lock || day.date < props.hoje} onClick={reorder}>Reorganizar este dia</button>
           </div>
           {raw.lock && <p className="fine">O dia está bloqueado: desbloqueie para reorganizar.</p>}
           {!raw.stops.length && <Suggestions title="À escolha, segundo o roteiro" list={choice.map(p => ({ p }))} onAdd={add} />}
-          <Suggestions title="Sugestões para este dia" list={tips.filter(s => raw.stops.length || !choice.includes(s.p))} onAdd={add} />
+          <Suggestions id="mv-suggest" title="Sugestões para este dia" list={tips.filter(s => raw.stops.length || !choice.includes(s.p))} onAdd={add} />
           {adding && <AddPlace trip={trip} day={i} onPick={add} onClose={() => setAdding(false)} />}
         </>
       )}

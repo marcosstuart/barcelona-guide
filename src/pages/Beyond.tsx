@@ -11,7 +11,8 @@ import { PageHeader } from '../components/PageHeader'
 import { Timeline } from '../components/Timeline'
 import { TransportList, hasTransport, transitIds } from '../components/Transport'
 import { Block8, Icon, Picture } from '../components/ui'
-import { addToTrip, ticketLong } from '../cost'
+import { addToTrip } from '../cost'
+import { entryCost } from '../entry-cost'
 import { accessOf } from '../data/access'
 import { beyond, festivalsIntro, regionCategories, type BeyondPlace } from '../data/beyond'
 import { beyondRoutes } from '../data/beyond-routes'
@@ -19,12 +20,12 @@ import legsJson from '../data/beyond-routes-lines.json'
 import { calendar } from '../data/calendar'
 import { access, dayTrips } from '../data/day-trips'
 import { useStory } from '../data/ficha'
-import { trips } from '../data/trips'
+import { lengthOf, lengths, trips } from '../data/trips'
 import { tasteAt } from '../food'
-import { formatDistance, found, heroOf, matches, useSaved, useTitle } from '../lib'
+import { formatDistance, heroOf, placeText, useSaved, useTitle } from '../lib'
 import { findPlace } from '../places'
 import { inCategory } from '../region'
-import { outingCard, routeCard, routeLevel, stopsOf, tripCard } from '../trip-cards'
+import { carLevel, outingCard, routeCard, routeLevel, stopsOf, tripCard } from '../trip-cards'
 import { NotFound } from './NotFound'
 
 const legs = legsJson as unknown as Record<string, { from: number; to: number; m: number; line: [number, number][] }[]>
@@ -34,12 +35,12 @@ const stays = { 'meio-dia': 'Meio dia', dia: 'Dia inteiro', 'fim-de-semana': 'Fi
 function usePlaceFilter(all: BeyondPlace[], byCategory: boolean) {
   const f = useFilters()
   const { fav } = useSaved()
-  const cat = byCategory ? f.get('categoria') : '', stay = f.get('tempo'), noCar = f.flag('semcarro'), favs = f.flag('favoritos')
+  const cat = byCategory ? f.get('categoria') : '', stay = f.get('tempo'), favs = f.flag('favoritos')
   const list = all.filter(b =>
-    (!f.q || matches(b, f.q)) && (!cat || b.categories.some(c => c === cat)) && (!stay || b.stays?.some(s => s === stay)) &&
-    (!noCar.on || accessOf[b.id] <= 2) && (!favs.on || fav.includes(b.id)))
+    f.hit(`/catalunha/${b.id}`, ...placeText(b)) && (!cat || b.categories.some(c => c === cat)) && (!stay || b.stays?.some(s => s === stay)) &&
+    f.byCar(accessOf[b.id]) && (!favs.on || fav.includes(b.id)))
   const bar = (
-    <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('tempo', options(stays))} noCar={noCar} fav={favs} categories={byCategory ? f.pick('categoria', regionCategories.map(c => ({ value: c.id, label: c.title }))) : undefined}
+    <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('tempo', options(stays))} car={f.car} fav={favs} categories={byCategory ? f.pick('categoria', regionCategories.map(c => ({ value: c.id, label: c.title }))) : undefined}
       count={list.length} noun={['lugar', 'lugares']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
   )
   return { list, bar }
@@ -55,6 +56,7 @@ export default function Beyond() {
         <p className="actions">
           <Link className="btn btn-quiet" to="/catalunha/mapa"><Icon name="map" />Mapa da Catalunha</Link>
           <Link className="btn btn-quiet" to="/catalunha/rotas">Roteiros na Catalunha</Link>
+          <Link className="btn btn-quiet" to="/roteiros">Todos os roteiros, de 2 a 7 dias</Link>
           <Link className="btn btn-quiet" to="/catalunha/calendario"><Icon name="days" />Calendário de festas</Link>
         </p>
       </PageHeader>
@@ -143,21 +145,26 @@ export function Calendar() {
   )
 }
 
+/** "Um dia ou fim de semana" vale para os dois filtros. */
+const routeDays = (text: string) => [/^um dia/i.test(text) && '1-dia', /dois dias|fim de semana/i.test(text) && 'fim-de-semana']
 export function RegionRoutes() {
   useTitle('Roteiros na Catalunha')
   const f = useFilters()
   const { fav } = useSaved()
-  const noCar = f.flag('semcarro'), favs = f.flag('favoritos')
-  const list = beyondRoutes.filter(r => (!noCar.on || routeLevel(r) <= 2) && (!favs.on || fav.includes(`rota/${r.n}`)) && found(f.q, r.title, ...r.steps, ...r.places.map(p => findPlace(p)?.name)))
+  const favs = f.flag('favoritos'), size = f.get('duracao')
+  const list = beyondRoutes.filter(r => (!size || routeDays(r.duration).includes(size)) && f.byCar(routeLevel(r)) && (!favs.on || fav.includes(`rota/${r.n}`)) && f.hit(`/catalunha/rotas/${r.n}`, r.title, ...r.steps, ...r.places.map(p => findPlace(p)?.name)))
+  // Os roteiros de vários dias que saem de Barcelona, para esta página não parecer a lista inteira.
+  const long = trips.filter(t => stopsOf(t).some(s => beyond.some(b => b.id === s)) && (!size || lengthOf(t).id === size) && f.byCar(carLevel[t.car]) && (!favs.on || fav.includes(`roteiro/${t.id}`)) && f.hit(`/roteiros/${t.id}`, t.title, t.summary))
   return (
     <>
-      <PageHeader cover title="Roteiros na Catalunha" sub="Nove ideias, sem horários" crumbs={[catalonia, { to: '/roteiros', label: 'Roteiros' }]} photo={heroOf('besalu')}>
+      <PageHeader cover title="Roteiros na Catalunha" sub="De um dia a uma semana" crumbs={[catalonia, { to: '/roteiros', label: 'Roteiros' }]} photo={heroOf('besalu')}>
         <p className="lead">São propostas editoriais, não horários fechados. Confirme os transportes antes de sair.</p>
+        <p className="actions"><Link className="btn" to="/roteiros">Ver todos os roteiros</Link><Link className="btn btn-quiet" to="/passeios">Passeios de um dia</Link></p>
       </PageHeader>
       <div className="wrap">
-        <FilterBar q={f.q} onQ={f.onQ} noCar={noCar} fav={favs} count={list.length} noun={['roteiro', 'roteiros']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
-        <h2 className="sr">Lista de roteiros</h2>
-        <Cards items={list.map(routeCard)} />
+        <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('duracao', [{ value: '1-dia', label: '1 dia' }, ...lengths.map(l => ({ value: l.id, label: l.title }))])} car={f.car} fav={favs} count={list.length + long.length} noun={['roteiro', 'roteiros']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+        {list.length > 0 && <section className="grp" aria-labelledby="h-ideias"><h2 id="h-ideias">Ideias de um ou dois dias, sem horários</h2><Cards items={list.map(routeCard)} /></section>}
+        {long.length > 0 && <section className="grp" aria-labelledby="h-longos"><h2 id="h-longos">De um fim de semana a sete dias, hora a hora</h2><Cards items={long.map(tripCard)} /></section>}
       </div>
     </>
   )
@@ -193,7 +200,7 @@ export function RegionRoute() {
       story={story}
       summary={[r.profile ?? `${r.mode === 'escolha' ? 'À escolha' : 'Na ordem'}: ${places.map(p => p.name.split(' — ')[0]).join(', ')}.`]}
       info={{
-        custo: [{ text: ticketLong(r.places), state: 'estimado' }],
+        custo: [{ text: entryCost(r.places), state: 'estimado' }],
         duracao: [{ text: `${r.duration}.`, state: 'recomendacao' }, { label: 'Pernoite', text: `${r.overnight}.`, state: 'recomendacao' }, total > 0 && { label: r.mode === 'pe' ? 'A pé, entre as paradas' : 'De carro, entre as paradas', text: `cerca de ${formatDistance(total)}.`, state: 'estimado' }],
         carro: [{ text: `${access[routeLevel(r)]}.`, state: 'recomendacao' }, { label: 'Transporte recomendado', text: `${r.transport}.`, state: 'recomendacao' }],
         reserva: [{ text: r.booking, state: 'recomendacao' }],

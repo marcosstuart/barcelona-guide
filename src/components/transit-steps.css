@@ -7,3 +7,5 @@
 .transit dd { margin: 0; overflow-wrap: anywhere; }
 .transit .transit-off dd { font-weight: 600; }
 .transit-src { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 6px 0 0; font-size: .8125rem; color: var(--soft); }
+.transit-pick { margin: 12px 0 0; font-weight: 550; }
+.transit-n { margin: 0 0 6px; font-weight: 650; }

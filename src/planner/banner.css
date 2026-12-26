@@ -1,0 +1,6 @@
+/* Cartão "Em viagem hoje", na página inicial e em Minha viagem. */
+.trip-now { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-block: 20px; padding: 16px 20px; border-radius: var(--r); background: var(--sea); color: #fff; }
+.trip-now p { flex: 1 1 220px; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.trip-now strong { display: block; font-size: 1.125rem; line-height: 1.3; }
+/* Fora da coluna de texto (página inicial), é uma faixa de ponta a ponta. */
+:not(.wrap) > .trip-now { margin: 0; border-radius: 0; padding-inline: max(var(--gut), calc((100vw - 1400px) / 2 + var(--gut))); }

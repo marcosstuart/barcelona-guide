@@ -5,14 +5,9 @@ import { Icon } from './Icon'
 export function BackToTop({ path }: { path: string }) {
   const [on, setOn] = useState(false)
   useEffect(() => {
-    let last = scrollY
-    // Só ao subir a página: descendo, ele taparia o texto.
-    const check = () => {
-      const y = scrollY
-      if (Math.abs(y - last) < 8) return
-      setOn(y > innerHeight * 2.5 && (y < last || document.activeElement?.className === 'to-top'))
-      last = y
-    }
+    // Sempre à mão depois da primeira tela.
+    const check = () => setOn(scrollY > innerHeight)
+    check()
     addEventListener('scroll', check, { passive: true })
     return () => removeEventListener('scroll', check)
   }, [path])

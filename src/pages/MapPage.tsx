@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { FilterBar } from '../components/FilterBar'
+import { FilterBar, useIndex } from '../components/FilterBar'
 import LazyMap from '../components/LazyMap'
 import { Block8, Icon, Picture } from '../components/ui'
 import { attractions } from '../data/attractions'
 import { beyond, regionCategories } from '../data/beyond'
 import { categories } from '../data/categories'
-import { heroOf, normalise, useTitle } from '../lib'
+import { found, heroOf, placeText, useTitle } from '../lib'
 import { placeUrl } from '../places'
 
 const scopes = {
@@ -27,6 +27,7 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
   const place = places.find(a => a.id === selected)
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
+  const { index } = useIndex(!!q.trim())
   const [recentre, setRecentre] = useState(0)
   const mobile = useSyncExternalStore(onResize, () => matchMedia('(max-width: 899px) and (min-height: 501px)').matches, () => false)
   const drag = useRef<{ y: number; moved: boolean } | null>(null)
@@ -44,7 +45,7 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
     const d = e.clientY - drag.current.y
     if (Math.abs(d) > 24) { drag.current.moved = true; setOpen(d < 0) }
   }
-  const list = places.filter(a => normalise(a.name).includes(normalise(q.trim())))
+  const list = places.filter(a => found(q, ...placeText(a)) || index?.inPage(placeUrl(a.id), q))
 
   return (
     <div className="mapper">

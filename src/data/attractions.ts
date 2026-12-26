@@ -182,7 +182,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.3917,
     "lng": 2.1649,
-    "priceTag": "cerca de 30–35 €",
+    "priceTag": "a partir de 29 €",
     "nearby": [
       "passeig-de-gracia",
       "la-pedrera",
@@ -232,7 +232,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.3953,
     "lng": 2.1619,
-    "priceTag": "cerca de 29 € ou mais",
+    "priceTag": "cerca de 29 €",
     "nearby": [
       "passeig-de-gracia",
       "casa-batllo",
@@ -392,7 +392,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.3838,
     "lng": 2.182,
-    "priceTag": "Varia com a visita",
+    "priceTag": "8 € (visita cultural)",
     "nearby": [
       "el-born",
       "barri-gotic",
@@ -1099,7 +1099,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.3809,
     "lng": 2.1228,
-    "priceTag": "Preço variável",
+    "priceTag": "a partir de 28 €",
     "nearby": [
       "placa-espanya-mnac",
       "montjuic",

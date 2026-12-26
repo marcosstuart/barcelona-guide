@@ -5,7 +5,7 @@ import { PageHeader } from '../components/PageHeader'
 import { attractions } from '../data/attractions'
 import { beyond } from '../data/beyond'
 import { categories, themes } from '../data/categories'
-import { heroOf, matches, useSaved, useTitle } from '../lib'
+import { heroOf, placeText, useSaved, useTitle } from '../lib'
 
 export default function Explore() {
   useTitle('Lugares')
@@ -17,8 +17,8 @@ export default function Explore() {
     (!cat || a.category === cat) &&
     (!theme || a.themes.some(t => t === theme)) &&
     (!favs.on || fav.includes(a.id)) &&
-    (!f.q || matches(a, f.q)))
-  const awayFav = favs.on && !cat && !theme ? beyond.filter(b => fav.includes(b.id) && matches(b, f.q)) : []
+    f.hit(`/lugar/${a.id}`, ...placeText(a)))
+  const awayFav = favs.on && !cat && !theme ? beyond.filter(b => fav.includes(b.id) && f.hit(`/catalunha/${b.id}`, ...placeText(b))) : []
   const visited = attractions.filter(a => seen.includes(a.id)).length
 
   return (

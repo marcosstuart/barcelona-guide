@@ -28,7 +28,6 @@
       "preço do passe de esqui diário só de La Molina",
       "datas e horários de Masella",
       "transporte público até a Masella",
-      "trecho da R3 com ônibus substituto entre Barcelona e La Garriga/Centelles por obras (https://rodalies.gencat.cat/ca/detalls/article/02_02_PAT_R3)",
       "condições atuais do ingresso combinado Skitren"
     ],
     "corrections": []
@@ -53,8 +52,8 @@
       "source": "https://turistren.cat/es/trenes/cremallera-de-nuria/faqs/"
     },
     "pending": [
-      "horários do trem de cremalheira por data",
-      "trecho da R3 com ônibus substituto por obras (https://rodalies.gencat.cat/ca/detalls/article/02_02_PAT_R3)",
+      "horários do trem de cremalheira fora do inverno de 2026-2027",
+      "data do fim das obras da R3 (até lá, um trecho é de ônibus: https://rodalies.gencat.cat/ca/detalls/article/02_02_PAT_R3)",
       "preço atual do ingresso combinado TreNatura com a R3"
     ],
     "corrections": []
@@ -104,7 +103,6 @@
     "pending": [
       "horários do ônibus Olot–Santa Pau e pontos junto aos vulcões",
       "horários dos centros de informação",
-      "regras e preços dos estacionamentos",
       "preços de visitas guiadas e passeios de balão"
     ],
     "corrections": []
@@ -119,7 +117,7 @@
     },
     "needsCar": "recomendado",
     "season": {
-      "text": "Em 2026 houve restrições a veículos na estrada Cadaqués–Far de Cap de Creus, com ônibus de traslado: 28 março–31 maio (dias regulados) e 6 junho–31 agosto. Datas de 2027 ainda não publicadas.",
+      "text": "Regra de 2026 na estrada de Cadaqués ao farol do Cap de Creus: carros e motos proibidos todos os dias de 1/7 a 13/9, das 9h30 às 21h30, e em datas marcadas do resto da temporada, entre 28/3 e 1/11 (em junho, das 9h30 às 21h30; nas outras, das 9h30 às 19h). Nos dias de restrição havia ônibus de traslado de 28/3 a 31/5 e de 6/6 a 31/8. As datas de 2027 ainda não foram publicadas.",
       "source": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/gaudeix-del-parc/com-accedir-hi/"
     },
     "price": {
@@ -132,8 +130,8 @@
     },
     "booking": null,
     "pending": [
-      "datas e preços do ônibus de traslado em 2027",
-      "horários e duração dos ônibus para Cadaqués e Castelló d'Empúries",
+      "datas da restrição a carros e do ônibus de traslado em 2027",
+      "horários do ônibus de Figueres a Castelló d'Empúries",
       "preço do estacionamento nos Aiguamolls"
     ],
     "corrections": []
@@ -165,7 +163,7 @@
       "source": "https://patrimoni.gencat.cat/ca/monuments/monuments/reial-monestir-de-santes-creus"
     },
     "pending": [
-      "distância e conexão entre a estação de l'Espluga e Poblet",
+      "táxi ou ônibus entre a estação de L'Espluga e Poblet (cerca de 3 km)",
       "horários do ônibus para Santes Creus",
       "transporte público até Sant Pere de Rodes"
     ],
@@ -275,8 +273,7 @@
     "hours": null,
     "booking": null,
     "pending": [
-      "datas e programa de 2027",
-      "alterações ferroviárias por obras na estação de Castelldefels (https://rodalies.gencat.cat/ca/inici/index.html)"
+      "datas e programa de 2027"
     ],
     "corrections": []
   },

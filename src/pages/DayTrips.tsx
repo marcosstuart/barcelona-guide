@@ -7,13 +7,14 @@ import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Plan } from '../components/Plan'
 import { checkedNote, type InfoFact } from '../components/PracticalInfo'
-import { TransportList, fareFacts, hasTransport } from '../components/Transport'
-import { ticketLong } from '../cost'
+import { CarInfo, TransportList, fareFacts, hasTransport } from '../components/Transport'
+import { entryCost } from '../entry-cost'
+import { routeVisits } from '../cost'
 import { access, dayTrips, overnight, type Access } from '../data/day-trips'
 import { useStory } from '../data/ficha'
 import { seasons, trips, type SeasonId } from '../data/trips'
 import { tasteAt } from '../food'
-import { found, heroOf, photoById, useSaved, useTitle } from '../lib'
+import { heroOf, photoById, useSaved, useTitle } from '../lib'
 import { findPlace, placeUrl } from '../places'
 import { verifiedOf } from '../region'
 import { outingCard, outingPhoto, outingPlaces, seasonText, stopsOf, totals, tripCard } from '../trip-cards'
@@ -24,18 +25,16 @@ export default function DayTrips() {
   useTitle('Passeios')
   const f = useFilters()
   const { fav } = useSaved()
-  const when = f.get('epoca') as SeasonId | '', size = f.get('duracao'), noCar = f.flag('semcarro'), favs = f.flag('favoritos')
-  // Endereços antigos com ?acesso=1 ou 2 continuam a filtrar.
-  const level = Number(f.get('acesso')) || (noCar.on ? 2 : 4)
-  const list = dayTrips.filter(t => t.access <= level && (!when || !t.seasons.length || t.seasons.includes(when)) && (!size || t.total === size)
-    && (!favs.on || fav.includes(`passeio/${t.id}`)) && found(f.q, t.title, t.summary, ...t.stops.map(s => s.name)))
+  const when = f.get('epoca') as SeasonId | '', size = f.get('duracao'), favs = f.flag('favoritos')
+  const list = dayTrips.filter(t => f.byCar(t.access) && (!when || !t.seasons.length || t.seasons.includes(when)) && (!size || t.total === size)
+    && (!favs.on || fav.includes(`passeio/${t.id}`)) && f.hit(`/passeios/${t.id}`, t.title, t.summary, ...t.stops.map(s => s.name)))
   return (
     <>
       <PageHeader cover title="Passeios" sub="Ir e voltar no mesmo dia" photo={heroOf('sitges')}>
         <p className="lead">Você sai de manhã e volta para dormir em casa. Cada passeio traz uma programação com horários sugeridos, transporte, almoço e o que fazer se chover.</p>
       </PageHeader>
       <div className="wrap">
-        <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} noCar={noCar} fav={favs} count={list.length} noun={['passeio', 'passeios']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+        <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} fav={favs} count={list.length} noun={['passeio', 'passeios']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
         <h2 className="sr">Lista de passeios</h2>
         <Cards items={list.map(outingCard)} />
 
@@ -71,6 +70,7 @@ export function DayTripPage() {
   const sure = (f: { text: string; source: string } | null | undefined, label?: string): InfoFact | null => (f ? { label, text: f.text, source: f.source, state: 'confirmado' } : null)
   const card = outingCard(t)
   const inside = outingPlaces(t)
+  const byCar = road && <CarInfo ids={infos} road={<>Ida e volta: {roadText(`dia-${t.id}`)}{t.stops.some(s => s.rail) && ', até Ribes de Freser'}.</>} />
   return (
     <Ficha key={t.id}
       header={{
@@ -80,7 +80,7 @@ export function DayTripPage() {
       }}
       summary={[t.summary]} story={story} kind="passeio"
       info={{
-        custo: [{ text: ticketLong(inside), state: 'estimado' }, sure(v?.price, 'Ingresso'), ...fareFacts(infos, true)],
+        custo: [{ text: entryCost(routeVisits(t.id) ?? inside), state: 'estimado' }, sure(v?.price, 'Ingresso'), ...fareFacts(infos, true)],
         duracao: [{ text: `${totals[t.total]}, com a viagem.`, state: 'recomendacao' }, { label: 'No destino', text: `${t.there}.`, state: 'recomendacao' }],
         quando: [{ text: `${seasonText(t.seasons)}.`, state: 'recomendacao' }, sure(v?.hours, 'Horários')],
         carro: [{ text: `${access[t.access]}.`, state: 'recomendacao' }],
@@ -99,8 +99,9 @@ export function DayTripPage() {
       gallery={t.cover.startsWith('passeio-') && photoById(t.cover) !== outingPhoto(t) ? [photoById(t.cover)!] : undefined}
       arrive={(infos.length > 0 || road) && (
         <>
-          <TransportList ids={infos} />
-          {road && <dl className="facts-dl"><div><dt>De carro, ida e volta</dt><dd>{roadText(`dia-${t.id}`)!.replace(/^c/, 'C')}{t.stops.some(s => s.rail) && ', até Ribes de Freser'}.</dd></div></dl>}
+          {t.access >= 3 && byCar}
+          <TransportList ids={infos} car={false}>{t.access >= 3 && byCar && <p className="how">De transporte público</p>}</TransportList>
+          {t.access < 3 && byCar}
           <p className="fine">{checkedNote} Veja com atenção o horário da última volta.</p>
         </>
       )}

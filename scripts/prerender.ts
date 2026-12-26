@@ -18,7 +18,7 @@ import type { Photo, Place } from '../src/data/types.ts'
 const root = join(import.meta.dirname, '..')
 const dist = join(root, 'dist')
 const site = (process.env.SITE_URL ?? '').trim().replace(/\/+$/, '')
-const BRAND = 'Barcelona, The City Guide'
+const BRAND = 'Guia de Barcelona e Catalunha'
 
 const shell = readFileSync(join(dist, 'index.html'), 'utf8')
 const META = /<!--meta-->[\s\S]*?<!--\/meta-->/
@@ -53,7 +53,7 @@ const page = (route: string, name: string, description: string): Page => ({ rout
 const pages: Page[] = [
   {
     route: '',
-    title: 'Barcelona — The City Guide',
+    title: BRAND,
     description: 'Um guia para os amigos que nos visitam: 22 lugares em Barcelona, três dias organizados e a Catalunha em volta.',
   },
   page('lugares', 'Lugares', 'Os 22 lugares do guia de Barcelona, por categoria e por tema.'),
@@ -83,6 +83,7 @@ const pages: Page[] = [
     const hero = photos.find((f) => f.id === `tradicao-${t.id}`)
     return { ...page(`tradicoes/${t.id}`, t.name, t.resumo), image: hero && `${hero.file}.jpg`, alt: hero?.alt }
   }),
+  { ...page('buscar', 'Buscar', 'Busca em lugares, passeios, roteiros, trilhas, festas, comida e tradições do guia.'), hidden: true },
   page('dicas', 'Dicas práticas', 'Como organizar as visitas, reservas, transportes, segurança e gastronomia em Barcelona.'),
   page('creditos', 'Créditos', 'Créditos das fotografias, dos mapas e dos percursos usados no guia.'),
   ...(beyond.length
@@ -110,7 +111,7 @@ const manifest = JSON.parse(readFileSync(manifestFile, 'utf8')) as Record<string
 const base = /<script type="module"[^>]* src="(.*?)assets\//.exec(shell)?.[1] ?? '/'
 const sources: [RegExp, string][] = [
   [/^$/, 'Home'], [/^lugares$/, 'Explore'], [/^(catalunha\/)?mapa$/, 'MapPage'], [/^tres-dias/, 'Days'], [/^lugar\//, 'PlacePage'], [/^chegar$/, 'Arrive'], [/^passeios/, 'DayTrips'], [/^roteiros/, 'Trips'],
-  [/^minha-viagem$/, 'MyTrips'], [/^minha-viagem\//, 'MyTrip'], [/^comida/, 'Food'], [/^tradicoes/, 'Traditions'], [/^dicas$/, 'Tips'], [/^creditos$/, 'Credits'], [/^catalunha($|\/(categoria|rotas|calendario))/, 'Beyond'], [/^catalunha\//, 'PlacePage'],
+  [/^minha-viagem$/, 'MyTrips'], [/^minha-viagem\//, 'MyTrip'], [/^comida/, 'Food'], [/^tradicoes/, 'Traditions'], [/^dicas$/, 'Tips'], [/^buscar$/, 'Search'], [/^creditos$/, 'Credits'], [/^catalunha($|\/(categoria|rotas|calendario))/, 'Beyond'], [/^catalunha\//, 'PlacePage'],
 ]
 function links(route: string) {
   const js = new Set<string>(), css = new Set<string>()

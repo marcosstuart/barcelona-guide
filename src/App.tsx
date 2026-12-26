@@ -3,6 +3,7 @@ import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import { BackToTop } from './components/BackToTop'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { Icon, type IconName } from './components/Icon'
+import './components/shell.css'
 import { useOpenForPrint, useScroll } from './scroll'
 
 // Cada seção carrega só quando é aberta: a página inicial não traz os textos do guia inteiro.
@@ -23,6 +24,7 @@ const Trips = lazy(tripsPage), TripPage = page(tripsPage, 'TripPage')
 const traditionsPage = () => import('./pages/Traditions')
 const Traditions = lazy(traditionsPage), TraditionPage = page(traditionsPage, 'TraditionPage')
 const Credits = lazy(() => import('./pages/Credits')), Tips = lazy(() => import('./pages/Tips'))
+const Search = lazy(() => import('./pages/Search'))
 const NotFound = page(() => import('./pages/NotFound'), 'NotFound')
 const MapPage = lazy(() => import('./pages/MapPage'))
 const MyTrips = lazy(() => import('./pages/MyTrips'))
@@ -47,6 +49,8 @@ const Mark = () => (
   </svg>
 )
 
+const Name = () => <span className="brand-name">Guia de Barcelona <small>e Catalunha</small></span>
+
 export default function App() {
   const { pathname } = useLocation()
   const isDays = pathname.startsWith('/tres-dias')
@@ -60,12 +64,13 @@ export default function App() {
     <div className={isMap ? 'shell shell-map' : 'shell'}>
       <a className="skip" href="#conteudo" onClick={e => { e.preventDefault(); document.getElementById('conteudo')?.focus() }}>Pular para o conteúdo</a>
       <header className="top">
-        <Link to="/" className="brand"><Mark />Barcelona</Link>
+        <Link to="/" className="brand"><Mark /><Name /></Link>
         <nav aria-label="Principal">
           {nav.map(n => (
             <Link key={n.to} to={n.to} className={n.to === section ? 'active' : undefined} aria-current={n.to === section ? (pathname.replace(/\/+$/, '') === n.to ? 'page' : 'true') : undefined}><Icon name={n.icon} /><span>{n.label}</span></Link>
           ))}
         </nav>
+        <Link to="/buscar" className="find" aria-current={pathname.startsWith('/buscar') ? 'page' : undefined}><Icon name="search" /><span>Buscar</span></Link>
       </header>
       <main id="conteudo" tabIndex={-1}>
         <ErrorBoundary page={pathname}>
@@ -90,6 +95,7 @@ export default function App() {
               <Route path="/tradicoes" element={<Traditions />} />
               <Route path="/tradicoes/:id" element={<TraditionPage />} />
               <Route path="/lugar/:id" element={<PlacePage />} />
+              <Route path="/buscar" element={<Search />} />
               <Route path="/dicas" element={<Tips />} />
               <Route path="/creditos" element={<Credits />} />
               <Route path="/catalunha" element={<Beyond />} />
@@ -106,7 +112,7 @@ export default function App() {
       {!isMap && !pathname.startsWith('/minha-viagem') && <BackToTop path={pathname} />}
       {!isMap && (
         <footer className="foot">
-          <p className="foot-name"><Mark />Barcelona</p>
+          <p className="foot-name"><Mark /><Name /></p>
           <p>Um guia para os amigos que ficam aqui em casa.</p>
           <p className="foot-links"><Link to="/chegar">Do aeroporto a casa</Link><Link to="/dicas">Dicas práticas</Link><Link to="/creditos">Créditos</Link></p>
           <p className="fine">Preços indicativos. Confirme sempre valores e horários nos sites oficiais.</p>
