@@ -61,6 +61,33 @@
         {
           "name": "Wikipédia em catalão: Sitges",
           "url": "https://ca.wikipedia.org/wiki/Sitges"
+        },
+        {
+          "name": "Diputació de Barcelona (patrimônio): sarcófago do Racó de la Calma",
+          "url": "https://patrimonicultural.diba.cat/print/pdf/node/68409"
+        }
+      ],
+      "highlights": [
+        {
+          "name": "Racó de la Calma",
+          "photo": "sight-sitges-raco",
+          "text": [
+            "É o larguinho da Carrer de Fonollar, entre o Cau Ferrat e o Maricel. Procure o sarcófago romano-cristão dos séculos III e IV, achado no século XIX e usado hoje como pia de duas fontes com cabeças de feras; acima dele, o brasão da vila e azulejos avisando para não beber a água. Os capitéis esculpidos do Maricel também estão ali."
+          ]
+        },
+        {
+          "name": "Palau del Rei Moro",
+          "photo": "sight-sitges-rei-moro",
+          "text": [
+            "Edifício gótico na Carrer d’en Bosc, a rua apontada como a mais antiga de Sitges. É para ver por fora, em poucos minutos."
+          ]
+        },
+        {
+          "name": "Muralha medieval",
+          "photo": null,
+          "text": [
+            "Os restos aparecem a partir da Carrer de la Davallada; siga pela Carrer d’en Bosc, que acompanha os muros."
+          ]
         }
       ]
     },
@@ -104,6 +131,51 @@
         {
           "name": "Wikipédia em catalão: Sitges",
           "url": "https://ca.wikipedia.org/wiki/Sitges"
+        },
+        {
+          "name": "Visit Sitges: praias",
+          "url": "https://www.visitsitges.com/en/sitges-beaches/"
+        },
+        {
+          "name": "Renfe: praias de Sitges",
+          "url": "https://www.renfe.com/es/en/inspirate/experiencias/playas/playas-sitges"
+        }
+      ],
+      "highlights": [
+        {
+          "name": "Sant Sebastià",
+          "photo": "sight-sitges-sebastia",
+          "text": [
+            "Praia de bairro, ao lado da ermida e dos museus, com terraços de restaurantes e estrutura completa. É a preferida de muitas famílias."
+          ]
+        },
+        {
+          "name": "La Fragata",
+          "photo": "sight-sitges-igreja",
+          "text": [
+            "Aos pés da igreja, movimentada, com jovens, famílias e o clube náutico."
+          ]
+        },
+        {
+          "name": "La Ribera",
+          "photo": "sight-sitges-ribera",
+          "text": [
+            "No meio do passeio central, bem cheia, com rampas de acesso e serviços."
+          ]
+        },
+        {
+          "name": "Balmins",
+          "photo": "sight-sitges-balmins",
+          "text": [
+            "Três pequenas enseadas no caminho para o porto de Aiguadolç, a uns 10 minutos do centro antigo, com público misto e área de nudismo."
+          ]
+        },
+        {
+          "name": "Terramar",
+          "photo": "sight-sitges-terramar",
+          "text": [
+            "Mais afastada e tranquila, a oeste. Tem pedrinhas, então leve sapatilha de água."
+          ]
         }
       ]
     },
@@ -129,6 +201,43 @@
       "look": [
         "A sala do chafariz, forrada de azulejos e cerâmica.",
         "Os vitrais do grande salão, voltados para o mar."
+      ],
+      "highlights": [
+        {
+          "name": "Gran Saló e os vitrais",
+          "photo": "sight-sitges-gran-salo",
+          "text": [
+            "O salão grande, com janelas de vidro colorido viradas para o mar, guarda a coleção de vidros. É o ambiente mais marcante da casa."
+          ]
+        },
+        {
+          "name": "Os dois El Greco",
+          "photo": "sight-sitges-greco",
+          "text": [
+            "As Lágrimas de São Pedro e a Madalena Penitente, comprados por Rusiñol em Paris em 1894 e recebidos na vila com cortejo."
+          ]
+        },
+        {
+          "name": "Os ferros forjados",
+          "photo": "sight-sitges-ferro",
+          "text": [
+            "A coleção que deu nome à casa e que é, com a pintura, a mais numerosa. Inclui uma porta da Cerdanya datada entre os anos 1022 e 1160, apresentada como a porta mais antiga conservada e datada da Catalunha."
+          ]
+        },
+        {
+          "name": "Sala do Brollador e cozinha-refeitório",
+          "photo": null,
+          "text": [
+            "As salas onde se concentram mais de duzentas peças de cerâmica, do século XIV ao XIX. A do chafariz também tem os vidros antigos."
+          ]
+        },
+        {
+          "name": "Os pintores modernos",
+          "photo": null,
+          "text": [
+            "Procure o Nu femení, de Ramon Casas, e A menina do cravo, de Rusiñol, além de obras de Picasso e outros."
+          ]
+        }
       ]
     },
     {
@@ -148,6 +257,36 @@
         {
           "name": "Museus de Sitges (oficial): Museu do Cau Ferrat",
           "url": "https://museusdesitges.cat/en/museum/cau-ferrat/cau-ferrat-museum"
+        }
+      ],
+      "highlights": [
+        {
+          "name": "Românico e gótico",
+          "photo": "sight-sitges-natividade",
+          "text": [
+            "O Pantocrator de Santa Maria de Cap d’Aran, mural do século XII, e painéis góticos como a Natividade de Pere Serra."
+          ]
+        },
+        {
+          "name": "Os painéis de Sert",
+          "photo": "sight-sitges-sert",
+          "text": [
+            "Murais de Josep Maria Sert sobre a Primeira Guerra Mundial, ligados à história do conjunto Maricel."
+          ]
+        },
+        {
+          "name": "Luministas de Sitges",
+          "photo": "sight-sitges-luministas",
+          "text": [
+            "Os pintores da chamada Escola Luminista, ponte entre Fortuny e os modernistas, que pintaram as praias, as festas e a colheita da vila."
+          ]
+        },
+        {
+          "name": "Llimona, Gargallo e Casas",
+          "photo": "sight-sitges-desconsol",
+          "text": [
+            "Entre os destaques estão a escultura Desconsol, de Josep Llimona, A ceifadora, de Pau Gargallo, e o retrato de Charles Deering por Ramon Casas."
+          ]
         }
       ]
     },
@@ -173,6 +312,36 @@
       "look": [
         "Os capitéis esculpidos por Pere Jou, com fábulas e personagens da época.",
         "A torre com ameias e a imagem de São Miguel, voltada para o baluarte."
+      ],
+      "highlights": [
+        {
+          "name": "Claustro",
+          "photo": "sight-sitges-claustro",
+          "text": [
+            "Arcos e azulejos ao redor de uma fonte; entra na visita guiada."
+          ]
+        },
+        {
+          "name": "Capitéis de Pere Jou",
+          "photo": "sight-sitges-capitel",
+          "text": [
+            "São cerca de cinquenta, esculpidos por Pere Jou. Alguns se veem de graça por fora, no Racó de la Calma."
+          ]
+        },
+        {
+          "name": "Salões",
+          "photo": null,
+          "text": [
+            "O Salão de Ouro, o Salão Azul, o da Capela e o do Navio. No conjunto há ainda uma grande chaminé de alabastro vinda do Palau de la Generalitat."
+          ]
+        },
+        {
+          "name": "Terraços e pátios",
+          "photo": "sight-sitges-galeria",
+          "text": [
+            "Voltados para o Mediterrâneo, recebem concertos e jantares no verão."
+          ]
+        }
       ]
     },
     {
@@ -208,6 +377,15 @@
           "name": "Ajuntament de Sitges: o antigo mercado",
           "url": "https://www.sitges.cat/lamemoriadelescases/en/anticmercat.html"
         }
+      ],
+      "highlights": [
+        {
+          "name": "Antigo mercado",
+          "photo": "sight-sitges-antigo-mercado",
+          "text": [
+            "O mercado coberto de 1890, na Plaça de l’Ajuntament, de tijolo aparente. Hoje abriga a Casa Bacardí."
+          ]
+        }
       ]
     },
     {
@@ -232,6 +410,29 @@
           "name": "Turisme de Sitges (oficial): Mar de Malvasia",
           "url": "https://www.sitgesanytime.com/en/experiencies/mar-de-malvasia-sea-of-malvasia/"
         }
+      ],
+      "highlights": [
+        {
+          "name": "Xató",
+          "photo": null,
+          "text": [
+            "Escarola com bacalhau, atum, anchovas e azeitonas, com molho tipo romesco. É o prato a provar; veja a foto acima."
+          ]
+        },
+        {
+          "name": "Malvasia de Sitges",
+          "photo": "sight-sitges-malvasia",
+          "text": [
+            "Vinho doce de uma uva ligada à história da vila, tomado sobretudo com a sobremesa. Os pintores de Sitges retrataram a colheita."
+          ]
+        },
+        {
+          "name": "Peixes e frutos do mar",
+          "photo": null,
+          "text": [
+            "A pesca artesanal é tradição local; pergunte pelo peixe do dia."
+          ]
+        }
       ]
     },
     {
@@ -251,6 +452,43 @@
         {
           "name": "Wikipédia em catalão: Sitges",
           "url": "https://ca.wikipedia.org/wiki/Sitges"
+        }
+      ],
+      "highlights": [
+        {
+          "name": "Carnaval",
+          "photo": "sight-sitges-festas",
+          "text": [
+            "Da quinta-feira gorda à Quarta-feira de Cinzas. Os desfiles principais são a Rua de la Disbauxa, no domingo, e a Rua de l’Extermini, na terça."
+          ]
+        },
+        {
+          "name": "Corpus Christi",
+          "photo": null,
+          "text": [
+            "Em junho, o centro se cobre de tapetes de flores antes da procissão."
+          ]
+        },
+        {
+          "name": "Festa Major de Sant Bartomeu",
+          "photo": "sight-sitges-pilar",
+          "text": [
+            "Em agosto, em torno do dia 24, com danças tradicionais e torres humanas."
+          ]
+        },
+        {
+          "name": "Fogo na Festa Major",
+          "photo": "sight-sitges-correfoc",
+          "text": [
+            "Correfoc e fogos de artifício fecham o programa; vá de algodão e mantenha distância se não quiser se chamuscar."
+          ]
+        },
+        {
+          "name": "Festival de Cinema",
+          "photo": null,
+          "text": [
+            "Em outubro, dedicado ao cinema fantástico e de terror."
+          ]
         }
       ]
     }

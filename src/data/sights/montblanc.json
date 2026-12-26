@@ -1,0 +1,520 @@
+{
+  "place": "montblanc",
+  "items": [
+    {
+      "see": 0,
+      "name": "Muralhas medievais e torres",
+      "photo": "sight-montblanc-muralhas",
+      "text": [
+        "São o motivo de Montblanc ser chamada de vila medieval. O recinto do século XIV tem cerca de 1.500 metros de perímetro e umas trinta torres, erguidas com pedra, argamassa e taipa, com blocos bem talhados nos cantos.",
+        "A obra fez parte das fortificações que o rei Pere III, o Cerimonioso, mandou fazer nas principais vilas durante a guerra contra Pedro, o Cruel, de Castela, e teve a participação dos próprios moradores. Depois, a muralha perdeu função, ganhou casas encostadas e só começou a ser recuperada no século XX.",
+        "Contorne o perímetro a pé e, se o trecho visitável estiver aberto, suba: o acesso é pela torre ao lado do Portal de Sant Francesc. Reserve cerca de uma hora. Com mau tempo a subida pode ser fechada."
+      ],
+      "look": [
+        "As torres abertas pelo lado de dentro, com três faces voltadas para fora.",
+        "As seteiras e os matacães, de onde se defendia a muralha."
+      ],
+      "highlights": [
+        {
+          "name": "Trecho visitável da muralha",
+          "photo": "sight-montblanc-adarve",
+          "text": [
+            "É a chance de ver a vila de cima e entender o tamanho da defesa. A entrada é paga e tem dias próprios de abertura, então confira antes de ir."
+          ]
+        },
+        {
+          "name": "Torre dels Cinc Cantons",
+          "photo": null,
+          "text": [
+            "No ângulo nordeste, é a única torre de base pentagonal. As torres daqui medem de 16 a 20 metros. É propriedade particular, então você a vê por fora."
+          ]
+        },
+        {
+          "name": "Muralha de Sant Jordi",
+          "photo": "sight-montblanc-sant-jordi",
+          "text": [
+            "O trecho oeste leva o nome do santo e concentra a tradição do dragão."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Montblanc Medieval (turismo oficial): recinto muralhado",
+          "url": "https://www.montblancmedieval.cat/que-fer/visita-lliure-a-la-muralla"
+        },
+        {
+          "name": "Montblanc Medieval (turismo oficial): Torre dels Cinc Cantons",
+          "url": "https://www.montblancmedieval.cat/que-fer/monuments/militars/torre-dels-cinc-cantons"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Portais históricos",
+      "photo": "sight-montblanc-bove",
+      "text": [
+        "A muralha tinha originalmente só quatro entradas, uma para cada ponto cardeal: Sant Antoni, Sant Francesc, Sant Jordi e Bové. Duas delas são torres-portal que chegaram muito bem até hoje, e as outras duas foram derrubadas no século XIX para as carroças passarem e depois reconstruídas.",
+        "Dá para passar pelos quatro numa volta de meia hora a quarenta minutos."
+      ],
+      "highlights": [
+        {
+          "name": "Portal de Sant Jordi",
+          "photo": null,
+          "text": [
+            "Voltado para oeste, para as montanhas de Prades, tem três andares e porta levadiça de grade. Um mosaico lembra que, segundo a lenda, foi ali que São Jorge matou o dragão."
+          ]
+        },
+        {
+          "name": "Portal de Bové",
+          "photo": "sight-montblanc-bove",
+          "text": [
+            "O acesso do leste. É a única torre construída com as quatro faces, tem matacão de defesa e o encaixe da grade. Hoje abriga o grupo de dança de bastões da vila."
+          ]
+        },
+        {
+          "name": "Portal de Sant Antoni",
+          "photo": null,
+          "text": [
+            "Era a saída para Lleida pela estrada real. Demolido no século XIX e reconstruído no fim dos anos 1990, hoje sua torre é sede do conselho da denominação de origem de vinhos Conca de Barberà."
+          ]
+        },
+        {
+          "name": "Portal de Sant Francesc",
+          "photo": "sight-montblanc-sant-francesc",
+          "text": [
+            "Dava para o caminho de Tarragona. Foi reconstruído em 2022, e é pela torre ao lado que se entra no trecho visitável da muralha."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Montblanc Medieval (turismo oficial): recinto muralhado",
+          "url": "https://www.montblancmedieval.cat/que-fer/visita-lliure-a-la-muralla"
+        },
+        {
+          "name": "Montblanc Medieval (turismo oficial): Portal de Sant Jordi",
+          "url": "https://www.montblancmedieval.cat/que-fer/monuments/militars/portal-de-sant-jordi"
+        },
+        {
+          "name": "Montblanc Medieval (turismo oficial): Portal de Bové",
+          "url": "https://www.montblancmedieval.cat/que-fer/monuments/militars/portal-de-bove"
+        },
+        {
+          "name": "Montblanc Medieval (turismo oficial): Portal de Sant Antoni",
+          "url": "https://www.montblancmedieval.cat/que-fer/monuments/militars/portal-de-sant-antoni"
+        },
+        {
+          "name": "Montblanc Medieval (turismo oficial): Portal de Sant Francesc",
+          "url": "https://www.montblancmedieval.cat/que-fer/monuments/militars/portal-de-sant-francesc"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Igreja de Santa Maria la Major",
+      "photo": "sight-montblanc-santa-maria",
+      "text": [
+        "Fica no ponto mais alto da vila, onde antes havia uma igreja românica que ficou pequena. A obra gótica do século XIV foi feita por etapas e ficou inacabada por causa da crise trazida pela Peste Negra.",
+        "A fachada gótica foi destruída na Guerra dos Segadores, no século XVII; por isso você encontra uma fachada barroca cobrindo um interior gótico de grandes dimensões, com uma nave longa e abóbadas de cruzaria. Reserve de 30 a 45 minutos."
+      ],
+      "look": [
+        "As chaves das abóbadas, esculpidas com cenas do Antigo Testamento."
+      ],
+      "highlights": [
+        {
+          "name": "Órgão barroco",
+          "photo": "sight-montblanc-orgao",
+          "text": [
+            "É apontado como um dos mais importantes da Catalunha."
+          ]
+        },
+        {
+          "name": "Mare de Déu del Cor",
+          "photo": "sight-montblanc-cor",
+          "text": [
+            "Grande imagem gótica da Virgem em madeira policromada. Procure também o retábulo de São Bernardo e São Barnabé."
+          ]
+        },
+        {
+          "name": "Fachada barroca",
+          "photo": "sight-montblanc-santa-maria",
+          "text": [
+            "Do século XVII, substituiu a gótica perdida na guerra."
+          ]
+        },
+        {
+          "name": "Terraço",
+          "photo": null,
+          "text": [
+            "Há visita paga ao terraço da igreja, além da entrada no templo. Confira os horários no local."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Montblanc Medieval (turismo oficial): igreja de Santa Maria",
+          "url": "https://www.montblancmedieval.cat/que-fer/monuments/religiosos/esglesia-de-santa-maria"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Plaça Major e ruas do centro",
+      "photo": "sight-montblanc-placa-major",
+      "text": [
+        "A praça, antigo Mercadal, é o centro da vida de Montblanc e o ponto de onde se espalham as ruas do núcleo medieval. Em volta dela estão a prefeitura, os pórticos e casarões de famílias da vila.",
+        "Caminhe sem pressa pelas ruas em torno por uns 45 minutos. Perto dali, a igreja de Sant Miquel, de fachada românica, sediou Cortes catalãs em 1307 e 1370 e guarda um teto de madeira policromada, visitável em visitas guiadas."
+      ],
+      "highlights": [
+        {
+          "name": "Casa de la Vila",
+          "photo": "sight-montblanc-casa-vila",
+          "text": [
+            "Origem nos séculos XIII e XIV, muito danificada no século XVII e refeita em 2001 com a fachada e os arcos preservados. A restauração de 1979 revelou a janela gótica."
+          ]
+        },
+        {
+          "name": "Porxos de Cal Malet",
+          "photo": "sight-montblanc-porxos",
+          "text": [
+            "Sob os pórticos estão as antigas medidas oficiais de cereal, em pedra, usadas de 1752 a 1905."
+          ]
+        },
+        {
+          "name": "Font Major",
+          "photo": "sight-montblanc-font",
+          "text": [
+            "Fonte de três bicas com bebedouro, do fim do século XVIII, criada para trazer água de fora por causa de uma epidemia. No alto, o escudo de Felipe V entre os da Catalunha e de Montblanc."
+          ]
+        },
+        {
+          "name": "Igreja de Sant Miquel",
+          "photo": "sight-montblanc-sant-miquel",
+          "text": [
+            "Fachada românica, interior gótico de uma só nave e um belo forro de madeira pintado."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Montblanc Medieval (turismo oficial): Font Major",
+          "url": "https://www.montblancmedieval.cat/que-fer/monuments/civils/font-major"
+        },
+        {
+          "name": "Montblanc Medieval (turismo oficial): Casa de la Vila",
+          "url": "https://www.montblancmedieval.cat/que-fer/monuments/civils/casa-de-la-vila"
+        },
+        {
+          "name": "Montblanc Medieval (turismo oficial): Porxos de Cal Malet",
+          "url": "https://www.montblancmedieval.cat/que-fer/monuments/civils/porxos-de-cal-malet"
+        },
+        {
+          "name": "Montblanc Medieval (turismo oficial): Casa Desclergue",
+          "url": "https://www.montblancmedieval.cat/que-fer/monuments/civils/casa-desclergue"
+        },
+        {
+          "name": "Montblanc Medieval (turismo oficial): igreja de Sant Miquel",
+          "url": "https://www.montblancmedieval.cat/que-fer/monuments/religiosos/esglesia-de-sant-miquel"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Antigo bairro judeu",
+      "photo": "sight-montblanc-call",
+      "text": [
+        "Montblanc teve um call, o bairro judeu, com cerca de sessenta famílias, três portas de acesso, sinagoga, comércios e um cemitério fora dos muros. A comunidade viveu três séculos ali, entre privilégios reais comprados com contribuições e saques da população.",
+        "No fim do século XV, com os processos da Inquisição, os judeus fugiram em massa, boa parte para Menorca. Hoje resta uma rua que guarda o nome, com um pequeno arco medieval. É uma passada de poucos minutos, mais pela história do que pelo que se vê."
+      ],
+      "look": [
+        "O pequeno arco medieval."
+      ],
+      "sources": [
+        {
+          "name": "Montblanc Medieval (turismo oficial): bairro judeu",
+          "url": "https://www.montblancmedieval.cat/que-fer/monuments/civils/carrer-dels-jueus"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Museu Comarcal de la Conca de Barberà",
+      "photo": "sight-montblanc-museu",
+      "text": [
+        "A sede fica no Casal dels Josa, um casarão no carrer Josa, e conta a história da comarca da pré-história à época moderna. No térreo estão os ofícios tradicionais; no primeiro andar, a Conca antiga e medieval; no segundo, a época moderna.",
+        "Há um ingresso combinado com os outros dois espaços do museu em Montblanc. Para a sede, conte uma hora; com os três, duas horas ou um pouco mais. Fecha às segundas."
+      ],
+      "highlights": [
+        {
+          "name": "Sala dos ofícios",
+          "photo": null,
+          "text": [
+            "Seleiro, carpinteiro de carroças, tanoeiro, tosquiador, pastor, lenhador e carvoeiro: ofícios da comarca ao lado de atividades mais industriais, como o moinho de papel."
+          ]
+        },
+        {
+          "name": "Conca antiga e medieval",
+          "photo": null,
+          "text": [
+            "Da pré-história, com a arte rupestre, aos iberos e romanos; depois, a sociedade feudal, os burgueses e a convivência com os judeus."
+          ]
+        },
+        {
+          "name": "CIAR Muntanyes de Prades",
+          "photo": null,
+          "text": [
+            "Centro dedicado à arte rupestre das montanhas de Prades, de estilo levantino, com uma linha do tempo geológica e a natureza da serra."
+          ]
+        },
+        {
+          "name": "Museu d'Art Frederic Marès",
+          "photo": null,
+          "text": [
+            "Coleção de pinturas e sobretudo esculturas religiosas que o artista Frederic Marès doou à vila, da Idade Média à época contemporânea. Inclui uma figura de bronze dele, Joventut. Fica na antiga prisão, na rua Pedrera."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Museu Comarcal: os espaços",
+          "url": "https://mccb.cat/espais/"
+        },
+        {
+          "name": "Museu Comarcal: Museu d'Art Frederic Marès",
+          "url": "https://mccb.cat/espais/museu-mares/"
+        },
+        {
+          "name": "Museu Comarcal: CIAR Muntanyes de Prades",
+          "url": "https://mccb.cat/espais/ciar/"
+        },
+        {
+          "name": "Museu Comarcal: moinhos da vila",
+          "url": "https://mccb.cat/espais/molins-vila/"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Ponte medieval e margens do Francolí",
+      "photo": "sight-montblanc-ponte",
+      "text": [
+        "O Pont Vell ficava no caminho real. Pode ter origem romana, mas o que se vê hoje é do século XII. Havia um arco em cada ponta, um com o escudo da vila e outro com um anjo, demolidos no século XIX para as carroças passarem. A ponte também sofreu com enchentes e tentativas de destruição.",
+        "Vale pela vista da vila com as muralhas. É um passeio de meia hora, ida e volta a partir do centro."
+      ],
+      "highlights": [
+        {
+          "name": "Vista a partir da ponte",
+          "photo": "sight-montblanc-ponte-vista",
+          "text": [
+            "Um dos bons ângulos para fotografar Montblanc."
+          ]
+        },
+        {
+          "name": "Molins de la Vila",
+          "photo": null,
+          "text": [
+            "Perto dos rios Anguera e Francolí há moinhos de farinha do século XIV. O maior e mais bem conservado é o Molí de la Volta. A visita é só em grupo, combinada com o museu."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Montblanc Medieval (turismo oficial): Pont Vell",
+          "url": "https://www.montblancmedieval.cat/que-fer/monuments/civils/pont-vell"
+        },
+        {
+          "name": "Museu Comarcal: moinhos da vila",
+          "url": "https://mccb.cat/espais/molins-vila/"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Setmana Medieval de Sant Jordi",
+      "photo": "sight-montblanc-setmana",
+      "text": [
+        "Segundo a tradição recolhida pelo folclorista Joan Amades, foi em Montblanc que São Jorge matou o dragão. Desde 1987 a vila celebra isso em abril, perto do dia 23: moradores se vestem de época, as ruas são decoradas e há dezenas de atos ao longo de mais de uma semana.",
+        "Se a sua viagem coincidir, chegue cedo, vá de calçado confortável, conte com muita gente, sobretudo nos dias de mercado, e compre antes os ingressos dos espetáculos pagos. O programa do ano sai no site oficial."
+      ],
+      "highlights": [
+        {
+          "name": "Representação da lenda de Sant Jordi",
+          "photo": "sight-montblanc-cavaleiros",
+          "text": [
+            "É o ato central: teatro de grande formato junto às muralhas, com luz, som e fogo, contando a chegada do dragão, o sorteio da princesa e a vitória do cavaleiro. Pago."
+          ]
+        },
+        {
+          "name": "Mercado medieval e mostra de ofícios",
+          "photo": null,
+          "text": [
+            "O ato mais concorrido: bancas pelo centro histórico e, na praça, ofícios como tanoeiro, ferreiro e cerieiro. Dura dois dias."
+          ]
+        },
+        {
+          "name": "Dracum Nocte",
+          "photo": null,
+          "text": [
+            "A noite dedicada ao dragão e às forças do mal, com fogo e projeções na muralha. Na edição de 2026 abriu a programação, era paga e recomendada para maiores de 12 anos."
+          ]
+        },
+        {
+          "name": "Cortes Catalanas",
+          "photo": null,
+          "text": [
+            "Encenações das Cortes reunidas em Montblanc em 1307 e 1414, nas próprias igrejas de Sant Miquel e Santa Maria."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Setmana Medieval: programa oficial",
+          "url": "https://www.setmanamedieval.cat/programa/"
+        },
+        {
+          "name": "Viquipèdia em catalão: Setmana Medieval de la Llegenda de Sant Jordi",
+          "url": "https://ca.wikipedia.org/wiki/Setmana_Medieval_de_la_Llegenda_de_Sant_Jordi"
+        }
+      ]
+    },
+    {
+      "see": 8,
+      "name": "Mosteiro de Poblet",
+      "photo": "sight-montblanc-poblet",
+      "text": [
+        "Fundado em 1150 por doação de Ramon Berenguer IV, é um dos grandes conjuntos cistercienses da Europa, ainda habitado por monges, e Patrimônio da Humanidade desde 1991. Pere III, o Cerimonioso, fez dele o panteão dos reis da Coroa de Aragão e o cercou de muralhas.",
+        "Fica a poucos quilômetros de Montblanc, ao pé das montanhas de Prades. Reserve cerca de duas horas e, sendo uma comunidade viva, vista-se e fale com discrição."
+      ],
+      "look": [
+        "A sobriedade quase sem decoração, marca da ordem cisterciense."
+      ],
+      "highlights": [
+        {
+          "name": "Igreja maior e tumbas reais",
+          "photo": "sight-montblanc-poblet-tumbas",
+          "text": [
+            "Basílica de três naves e sete capelas na cabeceira, consagrada apenas em 1695 e muito luminosa no meio do dia. Ali está o panteão real."
+          ]
+        },
+        {
+          "name": "Claustro e templete da fonte",
+          "photo": "sight-montblanc-poblet-claustro",
+          "text": [
+            "Começado no século XII e terminado no XIII, liga os principais ambientes. Diante do refeitório, um pequeno pavilhão abriga a fonte onde os monges se lavavam."
+          ]
+        },
+        {
+          "name": "Sala capitular",
+          "photo": "sight-montblanc-poblet-capitular",
+          "text": [
+            "Do século XIII, é considerada uma das mais belas da ordem. É onde a comunidade se reúne e onde antigamente os abades eram enterrados."
+          ]
+        },
+        {
+          "name": "Dormitório dos monges",
+          "photo": "sight-montblanc-poblet-dormitorio",
+          "text": [
+            "Um enorme salão do século XIII com telhado de madeira sobre dezenove arcos."
+          ]
+        },
+        {
+          "name": "Muralhas e Porta Reial",
+          "photo": "sight-montblanc-poblet-porta",
+          "text": [
+            "São 608 metros de perímetro, 11 de altura e 2 de espessura, com torres; as duas que ladeiam a porta reial impressionam logo na chegada."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Monestir de Poblet: história",
+          "url": "https://www.poblet.cat/ca/el-monument/historia/"
+        },
+        {
+          "name": "Monestir de Poblet: igreja maior",
+          "url": "https://www.poblet.cat/ca/el-monument/esglesia-major/"
+        },
+        {
+          "name": "Monestir de Poblet: claustro maior",
+          "url": "https://www.poblet.cat/ca/el-monument/claustre-major/"
+        },
+        {
+          "name": "Monestir de Poblet: sala capitular",
+          "url": "https://www.poblet.cat/ca/el-monument/sala-capitular/"
+        },
+        {
+          "name": "Monestir de Poblet: dormitório",
+          "url": "https://www.poblet.cat/ca/el-monument/dormitori-dels-monjos/"
+        },
+        {
+          "name": "Monestir de Poblet: refeitório",
+          "url": "https://www.poblet.cat/ca/el-monument/el-refetor-dels-monjos/"
+        },
+        {
+          "name": "Monestir de Poblet: torres e muralha",
+          "url": "https://www.poblet.cat/ca/el-monument/torres-i-muralla/"
+        },
+        {
+          "name": "Viquipèdia em catalão: Poblet",
+          "url": "https://ca.wikipedia.org/wiki/Reial_Monestir_de_Santa_Maria_de_Poblet"
+        }
+      ]
+    },
+    {
+      "see": 9,
+      "name": "Mosteiro de Santes Creus",
+      "photo": "sight-montblanc-santes-creus",
+      "text": [
+        "É o outro grande mosteiro da Rota do Cister, à beira do rio Gaià, no município de Aiguamúrcia. Fundado em meados do século XII, teve monges até 1835 e hoje é o único dos três sem vida monástica, o que permite percorrer os ambientes como um museu, inclusive com uma projeção sobre o mundo cisterciense.",
+        "Fica mais longe de Montblanc que Poblet e pede um desvio de carro: conte uma hora e meia a duas de visita."
+      ],
+      "highlights": [
+        {
+          "name": "Claustro gótico",
+          "photo": "sight-montblanc-sc-claustro",
+          "text": [
+            "Mandado construir por Jaume II em 1331 sobre o antigo românico, do qual sobrou o pavilhão do lavatório. Ganhou impulso com o escultor inglês Reinard Fonoll: procure figuras nos capitéis."
+          ]
+        },
+        {
+          "name": "Tumbas reais",
+          "photo": "sight-montblanc-sc-tumbas",
+          "text": [
+            "Aos lados do altar, sob baldaquinos góticos: Pere o Grande, num sarcófago feito de uma banheira de pórfiro, com o almirante Roger de Llúria a seus pés, e Jaume II com Blanca de Anjou."
+          ]
+        },
+        {
+          "name": "Sala capitular",
+          "photo": "sight-montblanc-sc-capitular",
+          "text": [
+            "Quadrada, com nove abóbadas sobre quatro colunas."
+          ]
+        },
+        {
+          "name": "Dormitório",
+          "photo": "sight-montblanc-sc-dormitorio",
+          "text": [
+            "Uma nave de 46 metros com arcos-diafragma; pela boa acústica, hoje serve de auditório."
+          ]
+        },
+        {
+          "name": "Palácio real",
+          "photo": "sight-montblanc-sc-palacio",
+          "text": [
+            "Erguido para hospedar reis e corte, em volta de dois pátios contíguos."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "La Ruta del Cister: Santes Creus",
+          "url": "https://www.larutadelcister.info/ca/reial-monestir-de-santes-creus"
+        },
+        {
+          "name": "Viquipèdia em catalão: Monestir de Santes Creus",
+          "url": "https://ca.wikipedia.org/wiki/Monestir_de_Santes_Creus"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "slug": "v-esqui",
+    "title": "Vallter2000.jpg",
+    "alt": "Base da estação de Vallter no verão, com estacionamento, prédios e montanhas",
+    "caption": "A base de Vallter fora da temporada"
+  },
+  {
+    "slug": "v-circo",
+    "title": "Gra de Fajol i Gra de Fajol Petit.jpg",
+    "alt": "Circo de montanhas com os dois picos do Gra de Fajol",
+    "caption": "O circo glacial e o Gra de Fajol"
+  },
+  {
+    "slug": "v-fonte",
+    "title": "Sources du Ter.jpg",
+    "alt": "Vale de alta montanha com a estrada e as encostas da estação",
+    "caption": "O vale onde nasce o Ter"
+  },
+  {
+    "slug": "v-fajol",
+    "title": "El Gra de Fajol amb el Gra de Fajol Petit al davant vistos des del Costabona P1290444.jpg",
+    "alt": "Gra de Fajol visto de longe, entre cristas",
+    "caption": "Gra de Fajol visto do Costabona"
+  },
+  {
+    "slug": "v-trilha",
+    "title": "Refugi-ulldeter.jpg",
+    "alt": "Refúgio de montanha de pedra com varanda envidraçada",
+    "caption": "O refúgio de Ulldeter"
+  },
+  {
+    "slug": "v-mirante",
+    "title": "Ull de Ter des del coll de la Marrana 106-0632 IMG.jpg",
+    "alt": "Vale de Ulldeter visto do colo, sob céu com nuvens",
+    "caption": "Ull de Ter visto do Coll de la Marrana"
+  },
+  {
+    "slug": "p-esqui",
+    "title": "Port del Comte-Estivella.JPG",
+    "alt": "Encostas nevadas com pistas abertas no bosque e um teleférico de cadeiras",
+    "caption": "Pistas de Port del Comte vistas de l'Estivella"
+  },
+  {
+    "slug": "p-kids",
+    "title": "Port del Comte (trineus 2).JPG",
+    "alt": "Trenós de plástico na neve e crianças brincando",
+    "caption": "Área de trenós"
+  },
+  {
+    "slug": "p-parque",
+    "title": "Port del Comte (trineus).JPG",
+    "alt": "Pessoas descendo de trenó numa encosta suave, com montanhas ao fundo",
+    "caption": "Descida de trenó em Port del Comte"
+  },
+  {
+    "slug": "p-natureza",
+    "title": "COLL DE TANCALAPORTA - BÒFIA - IB-516.jpg",
+    "alt": "Serra com bosques de pinheiros e paredes de rocha vistos do alto",
+    "caption": "A serra do Port del Comte"
+  },
+  {
+    "slug": "p-morreres",
+    "title": "Puig de les Morreres des del Pedró.jpg",
+    "alt": "Cume arredondado coberto de neve acima de um mar de névoa",
+    "caption": "Puig de les Morreres visto do Pedró"
+  },
+  {
+    "slug": "p-pedro",
+    "title": "PEDRÓ DELS QUATRE BATLLES - BÒFIA - IB-488.jpg",
+    "alt": "Encosta de pedra clara com pinheiros esparsos até o cume",
+    "caption": "O Pedró dels Quatre Batlles"
+  },
+  {
+    "slug": "setcases",
+    "title": "Setcases des de la Creueta (desembre 2013) - panoramio.jpg",
+    "alt": "Cruz de ferro acima do povoado de Setcases no fundo do vale",
+    "caption": "Setcases vista da Creueta"
+  },
+  {
+    "slug": "setcases-ruas",
+    "title": "Setcases-2021 (1).jpg",
+    "alt": "Casas de pedra e torre da igreja entre árvores",
+    "caption": "O povoado de Setcases"
+  },
+  {
+    "slug": "pont-nou",
+    "title": "Camprodon, Pont Nou - panoramio.jpg",
+    "alt": "Ponte de pedra em arcos sobre o Ter, com casas ao fundo",
+    "caption": "Pont Nou de Camprodon"
+  },
+  {
+    "slug": "sant-pere",
+    "title": "Monestir de Sant Pere (Camprodon) - 1.jpg",
+    "alt": "Igreja românica de pedra com torre, diante de um gramado",
+    "caption": "Sant Pere de Camprodon"
+  },
+  {
+    "slug": "solsona",
+    "title": "Solsona (Lleida, Spain).jpg",
+    "alt": "Rotatória diante do portal e das casas do centro de Solsona",
+    "caption": "Entrada do centro antigo de Solsona"
+  },
+  {
+    "slug": "catedral",
+    "title": "Cathedral of Solsona (1).jpg",
+    "alt": "Absides de pedra e campanário da catedral",
+    "caption": "A catedral de Solsona"
+  },
+  {
+    "slug": "portal",
+    "title": "Portal del Pont in Solsona (1).jpg",
+    "alt": "Portal monumental de pedra numa fachada do centro",
+    "caption": "Portal del Pont"
+  }
+]
