@@ -3,6 +3,7 @@ import { placeCard } from '../cards'
 import { Cards } from '../components/Card'
 import { Ficha, around } from '../components/Ficha'
 import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
+import { DayRoute, KmlDownload } from '../components/GoogleMaps'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Plan } from '../components/Plan'
@@ -14,6 +15,7 @@ import { access, dayTrips, overnight, type Access } from '../data/day-trips'
 import { useStory } from '../data/ficha'
 import { seasons, trips, type SeasonId } from '../data/trips'
 import { tasteAt } from '../food'
+import { outingDays } from '../guide-days'
 import { heroOf, photoById, useSaved, useTitle } from '../lib'
 import { findPlace, placeUrl } from '../places'
 import { verifiedOf } from '../region'
@@ -68,7 +70,7 @@ export function DayTripPage() {
   const infos = (t.info ?? [t.place === 'la-molina-masella' ? 'la-molina' : t.id]).filter(hasTransport)
   const { prev, next } = around(dayTrips, dayTrips.indexOf(t))
   const sure = (f: { text: string; source: string } | null | undefined, label?: string): InfoFact | null => (f ? { label, text: f.text, source: f.source, state: 'confirmado' } : null)
-  const card = outingCard(t)
+  const card = outingCard(t), route = outingDays(t)
   const inside = outingPlaces(t)
   const byCar = road && <CarInfo ids={infos} road={<>Ida e volta: {roadText(`dia-${t.id}`)}{t.stops.some(s => s.rail) && ', até Ribes de Freser'}.</>} />
   return (
@@ -91,6 +93,7 @@ export function DayTripPage() {
         title: 'Programação',
         content: (
           <>
+            <DayRoute day={route[0]} of={t.title} />
             <Plan plan={t.plan} links={story?.links} />
             <p className="fine">Horários sugeridos para dar ritmo ao dia. Não são horários de transporte nem de abertura.</p>
           </>
@@ -114,7 +117,7 @@ export function DayTripPage() {
         </>
       }
       map={{
-        label: `Mapa do passeio: ${t.title}`,
+        label: `Mapa do passeio: ${t.title}`, extra: <KmlDownload name={t.title} days={route} />,
         pins: (t.pinOrder?.map(i => t.stops[i]) ?? t.stops).map((s, i) => ({ key: s.name, name: s.name, label: String(i + 1), lat: s.lat, lng: s.lng })),
         lines: road && t.access >= 3 ? [{ points: road.line }] : [],
         legend: road && t.access >= 3 ? [{ kind: 'walk', text: 'De carro' }] : undefined,

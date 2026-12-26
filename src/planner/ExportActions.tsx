@@ -1,7 +1,9 @@
-/** Botões "Enviar por e-mail" e "Adicionar ao calendário" do cabeçalho da viagem. */
+/** Botões de exportar do cabeçalho da viagem: e-mail, texto, calendário e Google Maps. */
 import { useState } from 'react'
+import { KmlHelp, siteUrl } from '../components/GoogleMaps'
 import { Icon } from '../components/ui'
-import { downloadIcs, mailDraft, tripText } from './export'
+import { downloadKml, hasStops } from '../gmaps'
+import { downloadIcs, mailDraft, mapDays, tripText } from './export'
 import { shareUrl } from './store'
 import type { Plan, Trip } from './types'
 
@@ -28,7 +30,8 @@ export default function ExportActions({ trip, plan, readOnly, say }: { trip: Tri
     try {
       const url = shareUrl(trip)
       // Nos celulares os apps de e-mail aceitam o corpo inteiro; no computador alguns programas cortam links longos
-      const full = `mailto:?subject=${encodeURIComponent(trip.name)}&body=${encodeURIComponent(tripText(trip, plan, url).replace(/\n/g, '\r\n'))}`
+      const whole = (maps: boolean) => `mailto:?subject=${encodeURIComponent(trip.name)}&body=${encodeURIComponent(tripText(trip, plan, url, maps).replace(/\n/g, '\r\n'))}`
+      const full = whole(true).length < 15000 ? whole(true) : whole(false)
       if (window.matchMedia?.('(pointer: coarse)').matches && full.length < 15000) { window.location.href = full; say(OPENING); return }
       const draft = mailDraft(trip, plan, url)
       let note = OPENING
@@ -63,13 +66,23 @@ export default function ExportActions({ trip, plan, readOnly, say }: { trip: Tri
       say('Não foi possível criar o arquivo de calendário.')
     }
   }
+  const days = mapDays(trip, plan)
+  const maps = () => {
+    try {
+      downloadKml(trip.name, days, siteUrl())
+      say('Arquivo KML baixado. Se mudar a viagem, baixe de novo.')
+    } catch (e) {
+      console.warn(e)
+      say('Não foi possível criar o arquivo para o Google Maps.')
+    }
+  }
   return (
     <>
       <button type="button" className="btn btn-quiet" onClick={email}><Icon name="mail" />Enviar por e-mail</button>
       <button type="button" className="btn btn-quiet" onClick={copy}>Copiar texto</button>
       <button type="button" className="btn btn-quiet" onClick={calendar}><Icon name="calendar" />Adicionar ao calendário</button>
+      {hasStops(days) && <button type="button" className="btn btn-quiet" aria-describedby="mv-kml" onClick={maps}><Icon name="down" />Baixar para o Google Maps (KML)</button>}
       {manual && <label className="mv-field mv-linkbox mv-manual"><span>Programação em texto</span><textarea readOnly rows={8} value={manual} onFocus={e => e.target.select()} /></label>}
-
     </>
   )
 }

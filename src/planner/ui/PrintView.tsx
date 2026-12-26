@@ -1,5 +1,6 @@
 import { costText, optionPrice } from '../engine'
-import { lunchLine } from '../export'
+import { dayLinks, linkText, modeName } from '../../gmaps'
+import { lunchLine, mapDay } from '../export'
 import type { Plan, Trip } from '../types'
 import { CostBox, Legend, StateMark, Warns, baseLabel, dur, inText, howName, legExtra, longDate, placeName } from './common'
 
@@ -12,11 +13,12 @@ export default function PrintView({ trip, plan, summary, end }: { trip: Trip; pl
       <CostBox label="Ingressos da viagem" cost={plan.cost} days={plan.days} mode={trip.mode} people={trip.people} open />
       <Legend />
       <Warns list={plan.warns} />
-      {plan.days.map(d => (
+      {plan.days.map(d => { const route = mapDay(trip, d), links = dayLinks(route); return (
         <section key={d.i} className="mv-print-day">
           <h2>Dia {d.i + 1}: {d.label}</h2>
           <p>Saída de {inText(d.from)}. {d.i === plan.days.length - 1 ? 'Destino final' : 'Pernoite'}: {baseLabel(d.to)}.</p>
           <p><strong>Ingressos do dia:</strong> {costText(d.cost)}.</p>
+          {links.length > 0 && <p><strong>Abrir no Google Maps:</strong> {links.map((l, i) => <span key={l.href}>{i > 0 && '; '}<a href={l.href}>{links.length > 1 ? linkText(l, i, route) : `rota do dia, ${modeName[l.mode]}`}</a></span>)}.</p>}
           <Warns list={d.warns.filter(w => !w.stop)} />
           {!trip.days[d.i]?.stops.length && <p>Dia sem paradas.</p>}
           <ol>
@@ -45,7 +47,7 @@ export default function PrintView({ trip, plan, summary, end }: { trip: Trip; pl
             ))}
           </ol>
         </section>
-      ))}
+      ) })}
       {trip.out.length > 0 && (
         <section>
           <h2>Ficou de fora</h2>

@@ -1,4 +1,5 @@
 /** Verifica se os dados do site estão completos e fiéis a content/guia-original.md. Uso: npm run check */
+import { routeStops } from './build-route-stops.ts'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { attractions } from '../src/data/attractions.ts'
@@ -418,6 +419,9 @@ for (const b of beyond) if (b.seeGroups && JSON.stringify(b.seeGroups.flatMap((g
     }
   }
 }
+
+// Paradas dos links do Google Maps: iguais às da programação (gerado de planner.json)
+if (JSON.stringify(routeStops()) !== readFileSync(join(root, 'src/data/route-stops.json'), 'utf8')) fail('route-stops.json está desatualizado: execute node scripts/build-route-stops.ts.')
 
 // 12. Preços do planejador: modos de visita e atrações pagas dentro de lugares de acesso livre (src/data/paid-inside.json)
 {

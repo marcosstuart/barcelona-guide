@@ -1,11 +1,12 @@
 import { Component, Suspense, lazy, type ReactNode } from 'react'
 import type { Line, Pin } from '../../components/MapView'
 import type { PlanDay } from '../types'
+import { dayColours } from '../../gmaps'
 import { visitsOf } from './common'
 
 const MapView = lazy(() => import('../../components/MapView'))
 
-export const dayColours = ['#a83f24', '#174a63', '#4c6b2f', '#7a3e78', '#8a5a00', '#1f6f6a', '#5a4a3a']
+export { dayColours }
 
 class MapGuard extends Component<{ children: ReactNode }, { bad: boolean }> {
   state = { bad: false }

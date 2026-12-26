@@ -5,6 +5,7 @@ import { threeDaysCard } from '../city-cards'
 import { Cards } from '../components/Card'
 import { Ficha, around } from '../components/Ficha'
 import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
+import { DayRoute, KmlDownload } from '../components/GoogleMaps'
 import { googleMaps, type MapBlockProps } from '../components/MapBlock'
 import type { Line } from '../components/MapView'
 import { Notice } from '../components/Notice'
@@ -23,6 +24,7 @@ import { itineraries } from '../data/itineraries'
 import { tripPlans, type DayPlan } from '../data/trip-plans'
 import { kinds, lengthOf, lengths, nightsOf, seasons, trips, zones, type KindId, type SeasonId } from '../data/trips'
 import { tasteAt } from '../food'
+import { tripDays } from '../guide-days'
 import { heroOf, useSaved, useTitle } from '../lib'
 import { findPlace, placeUrl } from '../places'
 import { verifiedOf } from '../region'
@@ -76,7 +78,7 @@ export function TripPage() {
   const days = useRef<HTMLOListElement>(null)
   useTitle(t?.title)
   if (!t) return <NotFound />
-  const nights = nightsOf(t)
+  const nights = nightsOf(t), routes = tripDays(t)
   const pins: MapBlockProps['pins'] = []
   t.days.forEach((d, i) => {
     const all = [...d.stops.map(s => findPlace(s)!), ...(d.spots ?? []).map(s => ({ ...s, id: s.name }))]
@@ -123,6 +125,7 @@ export function TripPage() {
                       <span className="sight-more"><span className="when-closed">Ver o dia, hora a hora</span><span className="when-open">Fechar</span></span>
                     </summary>
                     {d.stops.length > 0 && <p className="day-cost"><strong>Custo do dia:</strong> {entryCost((trip && routeVisits(trip.id)) ?? dayStops(t.id, d.stops, i + 1))}</p>}
+                    <DayRoute day={routes[i]} of={`dia ${i + 1}`} />
                     <Plan plan={plan} links={story?.links} from={i > 0 && t.days[i - 1].sleep ? `De ${zones[t.days[i - 1].sleep!].name.split(',')[0]}, onde você dormiu.` : 'De casa.'} to={d.sleep ? `Você dorme em ${zones[d.sleep].name.split(',')[0]}.` : 'De volta a casa.'} />
                     {trip && <Notice title="Se chover">{trip.rain} <Link to={`/passeios/${trip.id}`}>Transporte, preços e mapa deste passeio</Link></Notice>}
                     {(d.stops.length > 0 || d.spots) && (
@@ -165,7 +168,7 @@ export function TripPage() {
       )}
       map={{
         label: `Mapa do roteiro: ${t.title}`, pins, lines,
-        legend: lines.length ? [{ kind: 'walk', text: 'De carro' }] : undefined, note: 'O número indica o dia.',
+        legend: lines.length ? [{ kind: 'walk', text: 'De carro' }] : undefined, note: 'O número indica o dia.', extra: <KmlDownload name={t.title} days={routes} />,
         fitZoom: inTown ? 15 : 11, focusZoom: inTown ? 15 : 11, labelZoom: inTown ? 14 : 9, seeOn: inTown ? '/mapa' : '/catalunha/mapa',
       }}
       taste={tasteAt(stopsOf(t), t.seasons)}

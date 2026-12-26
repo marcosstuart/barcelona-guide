@@ -20,12 +20,14 @@ export type MapBlockProps = {
   fitZoom?: number
   labelZoom?: number
   focusZoom?: number
+  /** Depois do mapa: o arquivo para o Google Maps */
+  extra?: ReactNode
   /** Ponto pedido por outra parte da página; o objeto muda a cada pedido */
   ask?: { key: string } | null
 }
 
 /** Mapa único das fichas: mapa, legenda, lista numerada com Google e Apple Maps, "Ver no mapa". */
-export function MapBlock({ label, pins, lines, legend, note, seeOn, ask, ...zoom }: MapBlockProps) {
+export function MapBlock({ label, pins, lines, legend, note, seeOn, extra, ask, ...zoom }: MapBlockProps) {
   const [picked, setPicked] = useState<string | null>(null)
   const box = useRef<HTMLDivElement>(null)
   // Numa lista longa, o mapa pode ter ficado fora da tela.
@@ -45,6 +47,7 @@ export function MapBlock({ label, pins, lines, legend, note, seeOn, ask, ...zoom
         ))}
       </ol>
       {seeOn && <p className="actions"><Link className="btn btn-quiet" to={seeOn}><Icon name="map" />Ver no mapa</Link></p>}
+      {extra}
     </Section>
   )
 }

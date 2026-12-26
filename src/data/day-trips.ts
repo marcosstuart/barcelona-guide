@@ -285,8 +285,7 @@ export const dayTrips: DayTrip[] = [
   },
   {
     id: 'cardona', title: 'Cardona: castelo e montanha de sal', cover: 'passeio-cardona', access: 3, total: 'dia inteiro', there: '4–5 h', seasons: [],
-    // A programação começa pela montanha de sal; a ordem de `stops` é usada pelo planejador.
-    stops: [{ name: 'Castelo de Cardona', lat: 41.9145, lng: 1.6845 }, { name: 'Parque Cultural da Montanha de Sal', lat: 41.9053, lng: 1.6731 }], pinOrder: [1, 0],
+    stops: [{ name: 'Castelo de Cardona', lat: 41.9145, lng: 1.6845 }, { name: 'Parque Cultural da Montanha de Sal', lat: 41.9053, lng: 1.6731 }],
     summary: 'Uma fortaleza no alto e galerias de sal por baixo. Diferente de tudo o resto neste guia.',
     plan: p('normal', [
       ['08:45', 'Saída de casa, de carro.'],

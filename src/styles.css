@@ -550,6 +550,14 @@ details.point[open] { padding-bottom: 20px; }
 .mb-links { display: flex; gap: 18px; font-size: .9375rem; }
 .mb-links a { padding-block: 10px; }
 
+/* Google Maps: rota do dia e arquivo KML */
+.gmaps { margin: 18px 0; }
+.gmaps .fine { margin: 8px 0 0; }
+.gmaps-t { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-weight: 550; }
+.gmaps-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.gmaps-links li { max-width: 100%; }
+.gmaps .btn { max-width: 100%; text-align: left; overflow-wrap: anywhere; }
+
 /* Fotos da ficha */
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; }
 .gallery figure:only-child, .gallery figure:last-child:nth-child(odd) { grid-column: 1 / -1; }

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { placeCard } from '../cards'
 import { dayVisits } from '../city-cards'
 import { Ficha, around } from '../components/Ficha'
+import { DayRoute, KmlDownload } from '../components/GoogleMaps'
 import type { MapBlockProps } from '../components/MapBlock'
 import type { Line } from '../components/MapView'
 import { linkFirst } from '../components/Linked'
@@ -16,6 +17,7 @@ import { itineraries, type Itinerary, type Stop } from '../data/itineraries'
 import routes from '../data/routes.json'
 import { trips } from '../data/trips'
 import { tasteAt } from '../food'
+import { cityDays, threeDays } from '../guide-days'
 import { formatDistance, photoById, useTitle } from '../lib'
 import { findPlace, placeUrl } from '../places'
 import { stopsOf, tripCard } from '../trip-cards'
@@ -74,7 +76,7 @@ export default function Days() {
       extra: s.pause && <p className="tl-pause"><Icon name="cup" /><span><strong>{s.pause.label}.</strong> {s.pause.text}</span></p>,
     }
   }
-  const items = d.stops.map(item)
+  const items = d.stops.map(item), routes = cityDays()
 
   return (
     <Ficha
@@ -101,6 +103,7 @@ export default function Days() {
         title: 'Programação',
         content: (
           <>
+            <DayRoute day={routes[itineraries.indexOf(d)]} of={`dia ${d.day}`} />
             <Timeline items={firstExtra < 0 ? items : items.slice(0, firstExtra)} />
             {firstExtra >= 0 && <><h3 className="tl-extra">{d.stops.length - firstExtra > 1 ? 'Para terminar o dia, escolha uma' : 'Se ainda houver energia'}</h3><Timeline items={items.slice(firstExtra)} /></>}
             <p className="fine">Tempos de visita estimados. As distâncias a pé são calculadas sobre o mapa do OpenStreetMap; confirme transportes e horários no próprio dia.</p>
@@ -109,7 +112,7 @@ export default function Days() {
       }}
       tips={<Notice title="Não é preciso ver tudo.">{d.advice}</Notice>}
       map={{
-        label: `Mapa do dia ${d.day}`, pins, lines: lines(d), ask, seeOn: '/mapa',
+        label: `Mapa do dia ${d.day}`, pins, lines: lines(d), ask, seeOn: '/mapa', extra: <KmlDownload name={threeDays} days={routes} label="Baixar os três dias para o Google Maps (KML)" />,
         legend: [{ kind: 'walk', text: 'A pé' }, { kind: 'ride', text: 'Transporte, traçado aproximado' }, { kind: 'opt', text: 'Opcional' }],
       }}
       taste={tasteAt(ids)}

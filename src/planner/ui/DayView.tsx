@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { DayRoute } from '../../components/GoogleMaps'
 import { Notice } from '../../components/Notice'
 import { TransitSteps } from '../../components/TransitSteps'
 import { Block8, Icon } from '../../components/ui'
 import { addDay, addStop, autoMinutes, bases, dropAct, fixes, isTime, mark, moveStop, optionPrice, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
+import { mapDay } from '../export'
 import type { PlanDay, Trip } from '../types'
 import AddPlace from './AddPlace'
 import { CostBox, Draft, StateMark, Warns, baseLabel, baseName, inText, dur, howName, legExtra, placeName, visitsOf, type Apply, type LegRow, type VisitRow } from './common'
@@ -284,6 +286,7 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
           <div><dt>Tempo livre</dt><dd>{dur(day.freeMin)}</dd></div>
           <div><dt>Horário</dt><dd>{visits.length || legMin ? `${day.start}–${day.end}` : '—'}</dd></div>
         </dl>
+        <DayRoute day={mapDay(trip, day)} of={`dia ${i + 1}`} />
         <CostBox label="Ingressos do dia" cost={day.cost} days={[day]} people={trip.people} />
         <Warns list={elsewhere} />
         {trouble.list.length > 0 && (

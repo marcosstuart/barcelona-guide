@@ -3,6 +3,7 @@
  * Funções puras, menos downloadIcs. `url` é o link compartilhável da viagem (shareUrl em store.ts).
  */
 import { costDetail, costOutside, costText, euro, groupText, optionPrice, placeOf } from './engine.ts'
+import { centre, dayLines, saveFile, type MapDay, type MapPoint } from '../gmaps.ts'
 import type { Plan, PlanDay, Row, Trip, Warn } from './types'
 
 type Leg = Extract<Row, { type: 'leg' }>
@@ -59,8 +60,28 @@ const title = (trip: Trip) => {
 /** O almoço com o texto do roteiro, quando ele traz um. */
 export const lunchLine = (text: string, time: string) => (/^(almoço|lanche|piquenique)/i.test(text) ? `${text.replace(/\.$/, '')} (${time})` : `Almoço (${time}). ${text}`)
 
-function dayFull(plan: Plan, d: PlanDay): string[] {
+/** Um dia da viagem para o Google Maps: as paradas não puladas, na ordem do plano. De casa só se sabe o centro da cidade. */
+export function mapDay(trip: Trip, d: PlanDay): MapDay {
+  const base = (b: PlanDay['from']): MapPoint => (b.id === 'barcelona' ? centre : { name: b.nome, lat: b.lat, lng: b.lng })
+  const outside = d.rows.filter((r): r is Leg => r.type === 'leg' && !!r.fora)
+  // Numa viagem de carro, o motor pode preferir o trem num dia
+  const by = trip.mode === 'carro' && (outside.some(r => r.how === 'carro') || !outside.some(r => r.how === 'transporte')) ? 'driving' : 'transit'
+  return {
+    title: dayDate(d.date), by, from: base(d.from), to: base(d.to),
+    stops: liveVisits(d).map(({ place: p, start, min, state, fora }) => {
+      const station = by === 'driving' && p.via ? placeOf(p.via) : undefined
+      return {
+        name: p.nome + (fora ? ' (só por fora)' : ''), lat: p.lat, lng: p.lng, url: p.url, time: start, ...(state === 'desconhecido' ? {} : { stay: dur(min) }),
+        ...(station ? { station: { name: station.nome, lat: station.lat, lng: station.lng } } : {}),
+      }
+    }),
+  }
+}
+export const mapDays = (trip: Trip, plan: Plan) => plan.days.map(d => mapDay(trip, d))
+
+function dayFull(trip: Trip, plan: Plan, d: PlanDay, maps: boolean): string[] {
   const out = [`DIA ${d.i + 1} · ${dayDate(d.date)}`, sleepLine(plan, d)]
+  if (maps) out.push(...dayLines(mapDay(trip, d)))
   if (d.cost.eur || d.cost.unknown || d.cost.options) out.push(`Ingressos do dia: ${costText(d.cost)}`)
   for (const w of important(d.warns.filter(w => !w.stop))) out.push(`! Atenção: ${w.text}`)
   if (!d.rows.some(r => r.type === 'visit')) out.push('Sem paradas marcadas.')
@@ -93,11 +114,11 @@ const costLines = (plan: Plan) => {
 const compose = (trip: Trip, plan: Plan, url: string, body: string[], note = ESTIMATE) =>
   [...title(trip), costLine(trip, plan), '', ...body, 'Abrir a viagem no guia:', url, '', note].join('\n')
 
-/** Programação completa em texto simples. */
-export const tripText = (trip: Trip, plan: Plan, url: string) =>
+/** Programação completa em texto simples. `maps`: com os links do Google Maps de cada dia. */
+export const tripText = (trip: Trip, plan: Plan, url: string, maps = true) =>
   compose(trip, plan, url, [
     ...important(plan.warns).flatMap(w => [`! Atenção: ${w.text}`, '']),
-    ...plan.days.flatMap(d => [...dayFull(plan, d), '']),
+    ...plan.days.flatMap(d => [...dayFull(trip, plan, d, maps), '']),
     ...(costLines(plan).length ? ['CUSTO DOS INGRESSOS', ...costLines(plan), ''] : []),
     ...(trip.out.length ? ['FICOU DE FORA', ...trip.out.map(o => `${placeOf(o.p).nome}: ${o.why}`), ''] : []),
   ])
@@ -121,7 +142,7 @@ export function mailDraft(trip: Trip, plan: Plan, url: string): { href: string; 
     '',
   ], 'Resumo; horários no link. São estimativas.')
 
-  const tries: [MailLevel, () => string][] = [['completa', () => tripText(trip, plan, url)], ['compacta', compact], ['resumo', summary]]
+  const tries: [MailLevel, () => string][] = [['completa', () => tripText(trip, plan, url)], ['completa', () => tripText(trip, plan, url, false)], ['compacta', compact], ['resumo', summary]]
   for (const [level, body] of tries) {
     const h = href(subject, body())
     if (h.length <= MAILTO_MAX) return { href: h, level, hasLink: true }
@@ -243,13 +264,4 @@ export const icsName = (trip: Trip) =>
   `${trip.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'minha-viagem'}.ics`
 
 /** Entrega o arquivo ao navegador; no celular ele abre no app de calendário. */
-export function downloadIcs(trip: Trip, plan: Plan, url: string) {
-  const href = URL.createObjectURL(new Blob([tripIcs(trip, plan, url)], { type: 'text/calendar;charset=utf-8' }))
-  const a = document.createElement('a')
-  a.href = href
-  a.download = icsName(trip)
-  document.body.append(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(href), 60_000)
-}
+export const downloadIcs = (trip: Trip, plan: Plan, url: string) => saveFile(icsName(trip), 'text/calendar', tripIcs(trip, plan, url))

@@ -1,9 +1,12 @@
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { KmlHelp } from '../components/GoogleMaps'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Icon } from '../components/ui'
+import { hasStops } from '../gmaps'
 import { useTitle } from '../lib'
+import { mapDays } from '../planner/export'
 import { costText, fewerDays, forget, isoDate, lastDate, mark, organise, patchTrip, plan, progress, putOff, restore, today } from '../planner/engine'
 import { decodeTrip, saveTrip, shareUrl, tripUrl, useTrip } from '../planner/store'
 import type { Plan, Trip } from '../planner/types'
@@ -287,6 +290,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
               </>
             )}
           </div>
+          {hasStops(mapDays(trip, p)) && <KmlHelp id="mv-kml" />}
           {!readOnly && <p className="fine" id="mv-organise-help">Ao reorganizar, paradas e dias bloqueados, durações e horas marcadas ficam como estão, e o que já foi feito também. O que você muda de dia ou de ordem fica onde pôs.{(trip.src || trip.days.some(d => d.ms)) && ' As bases de dormida e a sequência do roteiro são mantidas.'}{started && !over && ' Os dias que já passaram não mudam.'}</p>}
           {link && <label className="mv-field mv-linkbox"><span>Link da viagem</span><input readOnly value={link} onFocus={e => e.target.select()} /></label>}
           {!readOnly && <div id="mv-settings" hidden={!settings}>{settings && <Settings trip={trip} apply={apply} />}</div>}
