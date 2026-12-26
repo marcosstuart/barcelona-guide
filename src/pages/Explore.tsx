@@ -3,6 +3,7 @@ import { Cards } from '../components/Card'
 import { FilterBar, noFavourites, useFilters } from '../components/FilterBar'
 import { PageHeader } from '../components/PageHeader'
 import { Group, Paged } from '../components/Paged'
+import { Shortcuts } from '../components/Shortcuts'
 import { attractions } from '../data/attractions'
 import { beyond } from '../data/beyond'
 import { categories, themes } from '../data/categories'
@@ -28,6 +29,7 @@ export default function Explore() {
     <>
       <PageHeader cover title="Lugares" sub="22 lugares em Barcelona" photo={heroOf('park-guell')}>
         <p className="lead">Uma pequena colônia romana, uma capital medieval, uma cidade modernista. Escolha por onde começar.</p>
+        <Shortcuts links={[{ to: '/museus', icon: 'museum', label: 'Museus de Barcelona' }, { to: '/ja-vi', icon: 'check', label: 'Já vi' }]} />
       </PageHeader>
       <Paged parts={[...groups.map(g => ({ id: g.id, title: g.short })), awayFav.length > 0 && { id: 'catalunha', title: 'Catalunha' }]}>
       <div className="wrap">

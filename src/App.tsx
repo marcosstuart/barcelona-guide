@@ -42,7 +42,7 @@ const nav: { to: string; label: React.ReactNode; icon: IconName; /** no celular 
   { to: '/catalunha', label: 'Catalunha', icon: 'peaks' },
   { to: '/comida', label: 'Comida', icon: 'cup' },
   { to: '/tradicoes', label: 'Tradições', icon: 'flame' },
-  { to: '/minha-viagem', label: <><span className="nav-long">Minha </span><span className="nav-cap">viagem</span></>, icon: 'trip' },
+  { to: '/minha-viagem', label: <><span className="nav-long">Minha </span><span className="nav-cap">viagem</span></>, icon: 'trip', wide: true },
 ]
 
 /** Marca: um quarteirão do Eixample com as quatro barras da bandeira catalã. */
@@ -74,8 +74,11 @@ export default function App() {
             <Link key={n.to} to={n.to} className={[n.wide && 'nav-wide', n.to === section && 'active'].filter(Boolean).join(' ') || undefined} aria-current={n.to === section ? (pathname.replace(/\/+$/, '') === n.to ? 'page' : 'true') : undefined}><Icon name={n.icon} /><span>{n.label}</span></Link>
           ))}
         </nav>
-        <Link to="/museus" className="find top-museus" aria-current={section === '/museus' ? 'page' : undefined}><Icon name="museum" /><span>Museus</span></Link>
-        <Link to="/buscar" className="find" aria-current={pathname.startsWith('/buscar') ? 'page' : undefined}><Icon name="search" /><span>Buscar</span></Link>
+        <div className="top-tools">
+          <Link to="/ja-vi" className="find" aria-current={pathname.startsWith('/ja-vi') ? 'page' : undefined}><Icon name="check" /><span>Já vi</span></Link>
+          <Link to="/minha-viagem" className="find top-trip" aria-current={section === '/minha-viagem' ? 'page' : undefined}><Icon name="trip" /><span>Viagem</span></Link>
+          <Link to="/buscar" className="find" aria-current={pathname.startsWith('/buscar') ? 'page' : undefined}><Icon name="search" /><span>Buscar</span></Link>
+        </div>
       </header>
       <main id="conteudo" tabIndex={-1}>
         <ErrorBoundary page={pathname}>
