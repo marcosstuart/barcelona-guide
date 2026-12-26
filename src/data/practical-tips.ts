@@ -9,7 +9,7 @@ export const intro: string[] = [
 ]
 
 export const organiseIntro: string[] = [
-  "Barcelona é uma cidade relativamente fácil de explorar, mas algumas atrações ficam em zonas diferentes e exigem mais tempo de deslocação.",
+  "Barcelona é uma cidade relativamente fácil de explorar, mas algumas atrações ficam em zonas diferentes e exigem mais tempo de deslocamento.",
   "Uma boa estratégia é agrupar as visitas por região."
 ]
 
@@ -169,7 +169,7 @@ export const tips: Group[] = [
         "p": "Não tente transformar a visita numa corrida entre monumentos. Barcelona é uma cidade para caminhar, descobrir pequenas praças, parar num bar com mesas ao ar livre, comer umas tapas e observar a vida nas ruas."
       },
       {
-        "p": "Os monumentos contam a história da cidade, mas são também os seus bairros, mercados, cafés e espaços públicos que fazem de Barcelona um lugar tão especial."
+        "p": "Os monumentos contam a história da cidade, mas são também seus bairros, mercados, cafés e espaços públicos que fazem de Barcelona um lugar tão especial."
       }
     ]
   }

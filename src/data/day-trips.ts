@@ -73,7 +73,7 @@ export const dayTrips: DayTrip[] = [
       ['11:00', 'Catedral e Sant Feliu.', '1 h 30'],
       ['12:45', 'Call Jueu e Museu de História dos Judeus.', '1 h'],
       ['14:00', 'Almoço no Barri Vell.', '1 h 15'],
-      ['15:30', 'Passeio pelas muralhas, de norte para sul, terminando perto da estação.', '1 h 15'],
+      ['15:30', 'Passeio pelas muralhas, do norte para o sul, terminando perto da estação.', '1 h 15'],
       ['17:00', 'Xuixo, café e trem de volta para casa.'],
     ]),
     book: 'Trem rápido, com antecedência. Em maio, no Temps de Flors, reserve também a mesa.', rain: 'Catedral, museu dos judeus e banhos árabes. Deixe as muralhas.', kids: 'Bom, mas com muitas escadas. Carrinho de bebê só na parte baixa.',
@@ -183,7 +183,7 @@ export const dayTrips: DayTrip[] = [
   {
     id: 'emporda', info: ['peratallada', 'pals'], title: 'Peratallada, Pals e o mar', cover: 'peratallada-pals', place: 'peratallada-pals', access: 3, total: 'dia longo', there: '6 h', seasons: ['primavera', 'verao', 'outono'],
     stops: [{ name: 'Peratallada', lat: 41.9778, lng: 3.0899 }, { name: 'Pals', lat: 41.971, lng: 3.148 }, { name: 'Calella de Palafrugell', lat: 41.8881, lng: 3.1836 }],
-    summary: 'Duas vilas medievais e, para acabar, uma enseada. Uma só.',
+    summary: 'Duas vilas medievais e, para terminar, uma enseada. Uma só.',
     plan: p('exigente', [
       ['08:15', 'Saída de casa, de carro.'],
       ['10:15', 'Peratallada.', '1 h 15'],
@@ -230,13 +230,13 @@ export const dayTrips: DayTrip[] = [
     summary: 'Esqui ou trenó e volta no mesmo dia, para quem não se importa de madrugar.',
     plan: p('exigente', [
       ['06:45', 'Saída de casa. De carro são cerca de duas horas sem trânsito nem neve.'],
-      ['09:15', 'Material e forfait, comprado antes pela internet.', '45 min'],
+      ['09:15', 'Equipamento e passe de esqui, comprados antes pela internet.', '45 min'],
       ['10:00', 'Pistas ou aula de iniciação.', '3 h'],
       ['13:00', 'Almoço cedo.', '45 min'],
       ['13:45', 'Mais pistas.', '2 h'],
       ['16:00', 'Volta para casa, antes da fila de carros.'],
     ]),
-    book: 'Forfait, aluguel e aulas.', rain: 'Chuva embaixo pode ser neve em cima, ou pista fechada. Decida pelo boletim da estação.', kids: 'Bom, com aula marcada.',
+    book: 'Passe de esqui, aluguel e aulas.', rain: 'Chuva embaixo pode ser neve em cima, ou pista fechada. Decida pelo boletim da estação.', kids: 'Bom, com aula marcada.',
     care: 'Leve correntes e confirme o estado da estrada. Masella fica ao lado e o domínio é interligado.',
   },
   {
@@ -255,10 +255,10 @@ export const dayTrips: DayTrip[] = [
   {
     id: 'penedes', info: ['sant-sadurni'], title: 'Cava em Sant Sadurní d’Anoia', cover: 'passeio-penedes', access: 1, total: 'dia inteiro', there: '4–5 h', seasons: [],
     stops: [{ name: 'Sant Sadurní d’Anoia', lat: 41.4254, lng: 1.7852 }],
-    summary: 'Uma vinícola, uma prova e um almoço sem pressa. De trem, para todos poderem brindar.',
+    summary: 'Uma vinícola, uma degustação e um almoço sem pressa. De trem, para todos poderem brindar.',
     plan: p('leve', [
       ['10:00', 'Trem para Sant Sadurní d’Anoia.'],
-      ['11:15', 'Visita a uma vinícola, com prova.', '1 h 30'],
+      ['11:15', 'Visita a uma vinícola, com degustação.', '1 h 30'],
       ['13:15', 'Almoço na vila.', '1 h 45'],
       ['15:15', 'Centro histórico, ou uma segunda vinícola menor.', '1 h 15'],
       ['17:00', 'Trem de volta para casa.'],
@@ -301,7 +301,7 @@ export const dayTrips: DayTrip[] = [
 /** Destinos que pedem noite fora, com a razão e o roteiro que os trata bem. */
 export const overnight: { place: string; name: string; why: string; trips: string[] }[] = [
   { place: 'cadaques', name: 'Cadaqués e Cap de Creus', why: 'São mais de duas horas de carro para cada lado, com serra no fim. Na ida e volta passa-se mais tempo na estrada do que na vila.', trips: ['na-terra-de-dali', 'costa-brava-inteira'] },
-  { place: 'begur', name: 'Begur e as suas enseadas', why: 'A graça está na praia de manhã cedo e no fim da tarde, quando quem veio passar o dia já partiu.', trips: ['costa-brava', 'emporda-a-mesa'] },
+  { place: 'begur', name: 'Begur e suas enseadas', why: 'A graça está na praia de manhã cedo e no fim da tarde, quando quem veio passar o dia já foi embora.', trips: ['costa-brava', 'emporda-a-mesa'] },
   { place: 'costa-brava', name: 'Costa Brava', why: 'É uma costa inteira, não um destino. Num só dia, escolha Tossa de Mar.', trips: ['costa-brava-inteira'] },
   { place: 'cap-de-creus-aiguamolls', name: 'Aiguamolls de l’Empordà', why: 'Fica longe de Cap de Creus. Quem quer ver aves vai cedo, a partir de uma noite na região de Figueres ou Roses.', trips: ['na-terra-de-dali'] },
   { place: 'mosteiros', name: 'Sant Pere de Rodes', why: 'Está junto a Cadaqués, no extremo oposto a Poblet e Santes Creus. Junte-o a uma viagem ao Empordà.', trips: ['costa-brava-inteira'] },

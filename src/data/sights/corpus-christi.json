@@ -1,0 +1,219 @@
+{
+  "place": "corpus-christi",
+  "items": [
+    {
+      "see": 0,
+      "name": "L’ou com balla",
+      "photo": "sight-corpus-christi-ou-catedral",
+      "text": [
+        "Um ovo, normalmente esvaziado, é colocado sobre o jato de uma fonte enfeitada de flores e fica ali girando e “dançando” sem cair. Ovo, água e flores são símbolos de fertilidade e renovação, ligados à primavera, e a tradição popular vê no ovo a imagem da hóstia.",
+        "O costume é documentado pelo menos desde 1636, quando as contas da catedral registram a compra de ovos para a fonte; enfeitá-la já se fazia em 1580. Ver é rápido e, em geral, de graça: dá para visitar vários pátios do Bairro Gótico numa manhã. Confira no programa do ano quais abrem."
+      ],
+      "highlights": [
+        {
+          "name": "Claustro da Catedral",
+          "photo": null,
+          "text": [
+            "É o endereço mais tradicional: a fonte do claustro, A foto acima é de um ovo dançando na catedral."
+          ]
+        },
+        {
+          "name": "Casa de l’Ardiaca",
+          "photo": "sight-corpus-christi-ou-ardiaca",
+          "text": [
+            "O outro lugar clássico, um pequeno pátio ao lado da catedral."
+          ]
+        },
+        {
+          "name": "Museu Frederic Marès e outros pátios",
+          "photo": "sight-corpus-christi-ou-mares",
+          "text": [
+            "O museu, o Palau del Lloctinent, a Acadèmia de Bones Lletres, o Ateneu Barcelonès e a paróquia da Concepció também costumam montar o seu."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Barcelona Cultura Popular (oficial): l’ou com balla",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/festival-characters-and-elements/ou-com-balla"
+        },
+        {
+          "name": "Barcelona Cultura Popular (oficial): Corpus Christi",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/corpus-christi"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Tapetes de flores e enramadas",
+      "photo": "sight-corpus-christi-tapetes",
+      "text": [
+        "Em várias cidades catalãs, Corpus é a festa das ruas enfeitadas. Os tapetes (catifes) são desenhos feitos no chão com flores, pétalas e outros materiais; as enramadas são as decorações que cobrem as ruas, herdeiras das antigas guirlandas de ramos penduradas nas casas.",
+        "Os tapetes duram pouco: ficam prontos de manhã e a procissão passa por cima. Vá cedo e caminhe pelas bordas."
+      ],
+      "highlights": [
+        {
+          "name": "A montagem dos tapetes",
+          "photo": "sight-corpus-christi-fazendo",
+          "text": [
+            "Os moradores desenham o motivo no chão e preenchem com flores. Em muitos lugares você pode ver o trabalho na véspera ou de manhã cedo."
+          ]
+        },
+        {
+          "name": "As enramadas",
+          "photo": "sight-corpus-christi-enramada",
+          "text": [
+            "Em Sallent, moradores passam meses preparando os materiais, e cada rua tem seu tema. Aqui o que se olha é o teto, não o chão."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Patrimônio cultural da Catalunha: Enramades de Arbúcies",
+          "url": "https://patrimoni.gencat.cat/en/collection/arbucies-festival-enramades"
+        },
+        {
+          "name": "Barcelona és molt més: Enramades de Sallent",
+          "url": "https://www.barcelonaesmoltmes.cat/-/enramades-de-sallent"
+        },
+        {
+          "name": "Turisme de Sitges (oficial): Corpus de Sitges",
+          "url": "https://www.sitgesanytime.com/en/sitges-corpus-christi-a-unique-festival-not-to-be-missed-2/"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Procissões e cortejos",
+      "photo": "sight-corpus-christi-procissao",
+      "text": [
+        "O Corpus Christi celebra a Eucaristia, e a procissão é o seu centro religioso. Na Catalunha ela ganhou ao redor um cortejo festivo de gigantes, animais e danças, que você pode assistir da calçada sem precisar participar da parte religiosa.",
+        "As procissões acontecem em datas móveis, na quinta de Corpus ou no domingo seguinte, conforme a cidade."
+      ],
+      "sources": [
+        {
+          "name": "Barcelona Cultura Popular (oficial): Corpus Christi",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/corpus-christi"
+        },
+        {
+          "name": "Turisme de Sitges (oficial): Corpus de Sitges",
+          "url": "https://www.sitgesanytime.com/en/sitges-corpus-christi-a-unique-festival-not-to-be-missed-2/"
+        },
+        {
+          "name": "Patrimônio cultural da Catalunha: Enramades de Arbúcies",
+          "url": "https://patrimoni.gencat.cat/en/collection/arbucies-festival-enramades"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Corpus de Sitges",
+      "photo": "sight-corpus-christi-sitges",
+      "text": [
+        "É o mais conhecido pelos tapetes de flores. A festa é documentada desde 1358, e os tapetes cobrem as ruas há quase duzentos anos, com reconhecimento da Generalitat como festa de interesse nacional.",
+        "É um bate-volta fácil de trem. Reserve pelo menos meio dia e junte o centro antigo à visita."
+      ],
+      "highlights": [
+        {
+          "name": "Os tapetes de cravos",
+          "photo": "sight-corpus-christi-sitges-jesus",
+          "text": [
+            "Os moradores desenham e preenchem com flores, principalmente cravos; escolas e entidades fazem os seus. Em uma edição recente foram 30 tapetes, de cerca de 20 a 700 metros quadrados. Ficam prontos na manhã do domingo de Corpus, e a preparação começa na tarde anterior. Nas paredes, azulejos lembram os premiados."
+          ]
+        },
+        {
+          "name": "A procissão do domingo à tarde",
+          "photo": null,
+          "text": [
+            "Passa sobre os tapetes com gigantes, o dragão, a águia e o Ball de la Moixiganga, com coletes cobertos de flores."
+          ]
+        },
+        {
+          "name": "L’ou com balla no Maricel",
+          "photo": null,
+          "text": [
+            "No domingo, há um ovo dançando na fonte da entrada do Palau de Maricel, costume documentado desde pelo menos 1886."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Turisme de Sitges (oficial): Corpus de Sitges",
+          "url": "https://www.sitgesanytime.com/en/sitges-corpus-christi-a-unique-festival-not-to-be-missed-2/"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Corpus de Barcelona",
+      "photo": "sight-corpus-christi-barcelona",
+      "text": [
+        "A procissão é registrada desde 1320. Tem duas partes: o cortejo festivo da cultura popular pelas ruas do centro e a procissão religiosa até a catedral, com a custódia sobre o trono do rei Martí. Interrompida no fim dos anos 1970, voltou em 1992 e hoje é no domingo seguinte à quinta de Corpus.",
+        "Combine com um passeio pelos pátios com o ou com balla: tudo fica no Bairro Gótico."
+      ],
+      "highlights": [
+        {
+          "name": "Os gigantes de Corpus, Hereu e Borda",
+          "photo": "sight-corpus-christi-hereu",
+          "text": [
+            "Criados em 1919 e restaurados em 1987, abrem a procissão da catedral com a sua própria dança."
+          ]
+        },
+        {
+          "name": "A Àliga, o Leão, a Víbria e o bestiário",
+          "photo": "sight-corpus-christi-aliga",
+          "text": [
+            "As figuras saem da prefeitura, com seus grupos de música, em direção à Avinguda de la Catedral. Há também uma exposição delas na prefeitura."
+          ]
+        },
+        {
+          "name": "Plaça de Sant Jaume",
+          "photo": null,
+          "text": [
+            "Na quinta de Corpus há sardana na praça, e no domingo à tarde os gigantes dançam ali para dar início ao cortejo."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Barcelona Cultura Popular (oficial): Corpus Christi",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/corpus-christi"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Arbúcies, Sallent e outras localidades",
+      "photo": "sight-corpus-christi-arbucies",
+      "text": [
+        "Se você tiver um dia e quiser ver o Corpus fora do roteiro mais conhecido, duas vilas do interior se destacam. As datas não são as mesmas em todo lugar: confira o programa municipal antes de ir."
+      ],
+      "highlights": [
+        {
+          "name": "Enramades de Arbúcies",
+          "photo": "sight-corpus-christi-arbucies-bruxa",
+          "text": [
+            "Vila na comarca da Selva, em Girona, com registros da festa desde o século XVI. Os tapetes de pétalas se fazem no domingo anterior a Corpus, desde 1947 com desenhos. Desde 1977, um desfile com gigantes e carros substituiu a antiga procissão, e cada bairro apresenta sua dança."
+          ]
+        },
+        {
+          "name": "Enramades de Sallent",
+          "photo": "sight-corpus-christi-sallent",
+          "text": [
+            "Na comarca do Bages, uma tradição de cerca de seiscentos anos que nasceu junto com a procissão. As ruas ficam decoradas por vários dias, e a noite da quarta-feira de Corpus é o melhor momento."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Patrimônio cultural da Catalunha: Enramades de Arbúcies",
+          "url": "https://patrimoni.gencat.cat/en/collection/arbucies-festival-enramades"
+        },
+        {
+          "name": "Barcelona és molt més: Enramades de Sallent",
+          "url": "https://www.barcelonaesmoltmes.cat/-/enramades-de-sallent"
+        }
+      ]
+    }
+  ]
+}

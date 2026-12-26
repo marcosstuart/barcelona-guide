@@ -100,15 +100,15 @@ export const beyond: BeyondPlace[] = [
       "Praias urbanas, incluindo Platja de Sant Sebastià e Platja de la Fragata.",
       "Museu del Cau Ferrat, antiga casa-ateliê de Santiago Rusiñol, com arte e objetos de coleção.",
       "Museu de Maricel, com coleções de arte e vistas sobre o Mediterrâneo.",
-      "Palau de Maricel e os seus espaços arquitetônicos, conforme o regime de visita.",
+      "Palau de Maricel e seus espaços arquitetônicos, conforme o regime de visita.",
       "Fundació Stämpfli, dedicada à arte contemporânea.",
       "Mercat Municipal e ruas comerciais.",
       "Provar a cozinha local, incluindo pratos de peixe e arroz, sem transformar a visita numa lista de restaurantes.",
       "Se a visita coincidir com o calendário, assistir ao Carnaval, Corpus Christi, Festa Major ou Festival Internacional de Cinema Fantástico."
     ],
     "history": [
-      "Sitges se desenvolveu historicamente como povoado marítimo e agrícola, ligado à pesca, aos vinhedos e ao comércio costeiro. Durante séculos, a vila manteve uma escala relativamente pequena, marcada pela relação direta com o mar. A partir do século XIX, a atividade comercial e a emigração — incluindo habitantes que fizeram fortuna nas Américas e regressaram — contribuíram para a transformação urbana. As casas de indianos, também chamadas casas de americanos, recordam essa circulação atlântica de pessoas e riqueza.",
-      "No final do século XIX, Sitges se tornou um centro importante do modernismo e da vida artística catalã. Santiago Rusiñol, pintor, escritor e figura central do modernismo, instalou ali a sua casa-ateliê, o Cau Ferrat, que se tornou ponto de encontro de artistas e intelectuais. A vila passou a se associar à experimentação artística, à vida cultural e a uma imagem de abertura cosmopolita. A igreja de Sant Bartomeu i Santa Tecla, situada sobre a linha costeira, se tornou o símbolo visual da localidade. A identidade de Sitges continua combinando patrimônio marítimo, cultura, festas populares e turismo."
+      "Sitges se desenvolveu historicamente como povoado marítimo e agrícola, ligado à pesca, aos vinhedos e ao comércio costeiro. Durante séculos, a vila manteve uma escala relativamente pequena, marcada pela relação direta com o mar. A partir do século XIX, a atividade comercial e a emigração — incluindo moradores que fizeram fortuna nas Américas e voltaram — contribuíram para a transformação urbana. As casas de indianos, também chamadas casas de americanos, lembram essa circulação atlântica de pessoas e riqueza.",
+      "No final do século XIX, Sitges se tornou um centro importante do modernismo e da vida artística catalã. Santiago Rusiñol, pintor, escritor e figura central do modernismo, instalou ali sua casa-ateliê, o Cau Ferrat, que se tornou ponto de encontro de artistas e intelectuais. A vila passou a se associar à experimentação artística, à vida cultural e a uma imagem de abertura cosmopolita. A igreja de Sant Bartomeu i Santa Tecla, situada sobre a linha costeira, se tornou o símbolo visual da localidade. A identidade de Sitges continua combinando patrimônio marítimo, cultura, festas populares e turismo."
     ]
   },
   {
@@ -146,7 +146,7 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "description": [
-      "Montserrat é um maciço montanhoso de formas rochosas muito particulares, situado a cerca de uma hora de Barcelona. É simultaneamente um espaço natural protegido, um dos centros espirituais mais importantes da Catalunha e um destino de caminhadas e mirantes. O mosteiro beneditino e a imagem da Mare de Déu de Montserrat, conhecida como La Moreneta, são o centro da visita."
+      "Montserrat é um maciço montanhoso de formas rochosas muito particulares, situado a cerca de uma hora de Barcelona. É ao mesmo tempo um espaço natural protegido, um dos centros espirituais mais importantes da Catalunha e um destino de caminhadas e mirantes. O mosteiro beneditino e a imagem da Mare de Déu de Montserrat, conhecida como La Moreneta, são o centro da visita."
     ],
     "cost": [
       {
@@ -220,7 +220,7 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "description": [
-      "Girona é uma das cidades históricas mais interessantes da Catalunha. O seu centro antigo, construído em torno do rio Onyar e de uma colina dominada pela catedral, conserva vestígios romanos, medievais, judaicos, românicos, góticos e barrocos. É uma excelente excursão de um dia a partir de Barcelona e pode ser combinada com outros destinos da província de Girona."
+      "Girona é uma das cidades históricas mais interessantes da Catalunha. Seu centro antigo, construído em torno do rio Onyar e de uma colina dominada pela catedral, conserva vestígios romanos, medievais, judaicos, românicos, góticos e barrocos. É uma excelente excursão de um dia a partir de Barcelona e pode ser combinada com outros destinos da província de Girona."
     ],
     "cost": [
       {
@@ -242,7 +242,7 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "see": [
-      "Catedral de Girona e a sua grande escadaria.",
+      "Catedral de Girona e sua grande escadaria.",
       "Nave gótica da catedral, uma das mais largas da arquitetura gótica.",
       "Call Jueu, antigo bairro judaico, com ruas estreitas e pátios medievais.",
       "Museu d'Història dels Jueus e o legado da comunidade judaica medieval.",
@@ -337,8 +337,8 @@ export const beyond: BeyondPlace[] = [
       "Rota Dalí: Figueres, Casa-Museu de Portlligat e Castell Gala Dalí em Púbol."
     ],
     "history": [
-      "Figueres cresceu como centro comercial e administrativo do Empordà, beneficiando-se de sua posição entre o interior catalão, os Pireneus e a fronteira francesa. A cidade conservou vestígios do recinto medieval, mas a sua expansão urbana ganhou força nos séculos XIX e XX, quando a Rambla se tornou o eixo cívico e comercial.",
-      "A ligação com Salvador Dalí transformou profundamente a projeção internacional de Figueres. Dalí nasceu na cidade em 1904 e escolheu o antigo teatro municipal, parcialmente destruído, para criar o seu Teatro-Museu. O artista participou diretamente da concepção do edifício, transformando-o numa obra total, com elementos arquitetônicos, cenográficos e artísticos que fazem parte da experiência. O museu foi inaugurado em 1974 e Dalí está sepultado na cripta do próprio edifício. A poucos passos, a cidade conserva uma história mais ampla: o Castell de Sant Ferran, construído no século XVIII, testemunha a importância militar da fronteira e é uma das maiores fortalezas abaluartadas da Europa."
+      "Figueres cresceu como centro comercial e administrativo do Empordà, beneficiando-se de sua posição entre o interior catalão, os Pireneus e a fronteira francesa. A cidade conservou vestígios do recinto medieval, mas sua expansão urbana ganhou força nos séculos XIX e XX, quando a Rambla se tornou o eixo cívico e comercial.",
+      "A ligação com Salvador Dalí transformou profundamente a projeção internacional de Figueres. Dalí nasceu na cidade em 1904 e escolheu o antigo teatro municipal, parcialmente destruído, para criar seu Teatro-Museu. O artista participou diretamente da concepção do edifício, transformando-o numa obra total, com elementos arquitetônicos, cenográficos e artísticos que fazem parte da experiência. O museu foi inaugurado em 1974 e Dalí está sepultado na cripta do próprio edifício. A poucos passos, a cidade conserva uma história mais ampla: o Castell de Sant Ferran, construído no século XVIII, testemunha a importância militar da fronteira e é uma das maiores fortalezas abaluartadas da Europa."
     ]
   },
   {
@@ -402,18 +402,18 @@ export const beyond: BeyondPlace[] = [
       "Muralhas romanas e Passeig Arqueològic.",
       "Fórum Provincial e vestígios do Fórum da Colônia.",
       "Catedral de Tarragona e claustro.",
-      "Museu Nacional Arqueològic, conforme a sua localização e funcionamento na data da visita.",
+      "Museu Nacional Arqueològic, conforme sua localização e funcionamento na data da visita.",
       "Balcó del Mediterrani, mirante sobre o mar.",
       "Rambla Nova.",
       "Part Alta, o núcleo histórico.",
       "Necrópole Paleocristã.",
       "Pont del Diable, aqueduto romano nos arredores.",
-      "Praias e enseadas próximas, como a Platja del Miracle e a zona de Tamarit.",
-      "Tarraco Viva, festival de recriação histórica romana."
+      "Praias e enseadas próximas, como a Platja del Miracle e a região de Tamarit.",
+      "Tarraco Viva, festival de reconstituição histórica romana."
     ],
     "history": [
-      "Tarraco foi uma das principais cidades romanas da Península Ibérica e desempenhou um papel central na organização administrativa e militar da Hispânia. A sua importância cresceu durante a expansão romana e a cidade se tornou capital da província Hispania Citerior, mais tarde Tarraconensis. A presença romana é visível na escala dos monumentos e na forma como o tecido urbano moderno incorpora estruturas antigas.",
-      "O anfiteatro, construído junto ao mar, acolhia espetáculos públicos e testemunha a dimensão cívica da cidade romana. O circo era dedicado às corridas de carros e tinha uma capacidade muito superior à de um simples espaço de entretenimento local. Ao longo dos séculos, Tarragona foi transformada por diferentes culturas e poderes, incluindo a época visigótica, islâmica e medieval cristã. A catedral foi construída sobre estruturas religiosas anteriores, ilustrando a continuidade e transformação dos espaços urbanos. O conjunto arqueológico de Tarraco foi inscrito na lista do Patrimônio Mundial em 2000."
+      "Tarraco foi uma das principais cidades romanas da Península Ibérica e desempenhou um papel central na organização administrativa e militar da Hispânia. Sua importância cresceu durante a expansão romana e a cidade se tornou capital da província Hispania Citerior, mais tarde Tarraconensis. A presença romana é visível na escala dos monumentos e na forma como o tecido urbano moderno incorpora estruturas antigas.",
+      "O anfiteatro, construído junto ao mar, recebia espetáculos públicos e testemunha a dimensão cívica da cidade romana. O circo era dedicado às corridas de carros e tinha uma capacidade muito superior à de um simples espaço de entretenimento local. Ao longo dos séculos, Tarragona foi transformada por diferentes culturas e poderes, incluindo a época visigótica, islâmica e medieval cristã. A catedral foi construída sobre estruturas religiosas anteriores, ilustrando a continuidade e transformação dos espaços urbanos. O conjunto arqueológico de Tarraco foi inscrito na lista do Patrimônio Mundial em 2000."
     ]
   },
   {
@@ -448,7 +448,7 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "description": [
-      "PortAventura World, em Salou e Vila-seca, é um grande complexo de entretenimento que inclui PortAventura Park, Ferrari Land e Caribe Aquatic Park. É uma opção de dia inteiro, especialmente para famílias e visitantes que procuram montanhas-russas, espetáculos e atrações temáticas. Ferrari Land é o parque dedicado à marca italiana Ferrari — não deve ser confundido com Ferrari World, que fica em Abu Dhabi."
+      "PortAventura World, em Salou e Vila-seca, é um grande complexo de entretenimento que inclui PortAventura Park, Ferrari Land e Caribe Aquatic Park. É uma opção de dia inteiro, especialmente para famílias e visitantes que buscam montanhas-russas, espetáculos e atrações temáticas. Ferrari Land é o parque dedicado à marca italiana Ferrari — não deve ser confundido com Ferrari World, que fica em Abu Dhabi."
     ],
     "cost": [
       {
@@ -471,7 +471,7 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "see": [
-      "PortAventura Park e as suas áreas temáticas.",
+      "PortAventura Park e suas áreas temáticas.",
       "Montanhas-russas emblemáticas, incluindo atrações de grande intensidade.",
       "Espetáculos e desfiles, cujo programa varia por temporada.",
       "Ferrari Land e as atrações dedicadas à velocidade e à marca Ferrari.",
@@ -482,7 +482,7 @@ export const beyond: BeyondPlace[] = [
       "Hotéis temáticos do complexo, se a visita justificar pernoite."
     ],
     "history": [
-      "PortAventura abriu em 1995 e se tornou um dos grandes parques temáticos do sul da Europa. A sua localização na Costa Daurada foi escolhida para combinar turismo balneário, acessibilidade e uma oferta de entretenimento capaz de prolongar a estadia dos visitantes. Ao longo dos anos, o complexo se expandiu com novas áreas temáticas, hotéis, parque aquático e atrações de maior dimensão.",
+      "PortAventura abriu em 1995 e se tornou um dos grandes parques temáticos do sul da Europa. Sua localização na Costa Daurada foi escolhida para combinar turismo balneário, acessibilidade e uma oferta de entretenimento capaz de prolongar a estadia dos visitantes. Ao longo dos anos, o complexo se expandiu com novas áreas temáticas, hotéis, parque aquático e atrações de maior dimensão.",
       "Ferrari Land abriu em 2017, trazendo para a Europa um parque temático centrado na marca italiana e na sua associação à velocidade, engenharia e competição automobilística. O complexo é uma experiência comercial e de entretenimento contemporânea, diferente dos destinos históricos e naturais do guia. A visita deve ser planejada em função dos horários e da abertura efetiva de cada parque, que não é igual durante todo o ano."
     ]
   },
@@ -548,13 +548,13 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "see": [
-      "Tossa de Mar e a sua Vila Vella fortificada.",
-      "Cadaqués e a ligação ao universo de Dalí.",
-      "Cap de Creus e os seus percursos costeiros.",
+      "Tossa de Mar e sua Vila Vella fortificada.",
+      "Cadaqués e a ligação com o universo de Dalí.",
+      "Cap de Creus e seus percursos costeiros.",
       "Begur e as enseadas de Aiguablava, Sa Tuna e Sa Riera.",
       "Calella de Palafrugell e as praias de Port Bo e Canadell.",
       "Llafranc e o caminho até o Far de Sant Sebastià.",
-      "Tamariu e a sua enseada.",
+      "Tamariu e sua enseada.",
       "Pals e Peratallada, no interior próximo da costa.",
       "Palamós, porto, Museu de la Pesca e praias.",
       "L'Escala e as ruínas greco-romanas d'Empúries.",
@@ -601,7 +601,7 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "description": [
-      "Tossa de Mar é uma das localidades costeiras mais emblemáticas da Costa Brava. A sua imagem mais conhecida é a Vila Vella, núcleo medieval fortificado que se ergue sobre a praia e o mar. A combinação de muralhas, ruas estreitas, praias e enseadas a torna uma excelente primeira introdução à Costa Brava."
+      "Tossa de Mar é uma das localidades costeiras mais emblemáticas da Costa Brava. Sua imagem mais conhecida é a Vila Vella, núcleo medieval fortificado que se ergue sobre a praia e o mar. A combinação de muralhas, ruas estreitas, praias e enseadas a torna uma excelente primeira introdução à Costa Brava."
     ],
     "cost": [
       {
@@ -634,7 +634,7 @@ export const beyond: BeyondPlace[] = [
       "Ruas comerciais e casas do centro histórico."
     ],
     "history": [
-      "A Vila Vella é um dos conjuntos fortificados costeiros mais conhecidos da Catalunha. As muralhas e torres foram construídas para proteger o povoado e os seus habitantes num período em que os ataques marítimos e a pirataria eram ameaças reais. O núcleo medieval conserva a estrutura de ruas estreitas e uma relação muito direta com o relevo e o mar.",
+      "A Vila Vella é um dos conjuntos fortificados costeiros mais conhecidos da Catalunha. As muralhas e torres foram construídas para proteger o povoado e seus habitantes num período em que os ataques marítimos e a pirataria eram ameaças reais. O núcleo medieval conserva a estrutura de ruas estreitas e uma relação muito direta com o relevo e o mar.",
       "Tossa também ganhou notoriedade cultural no século XX. A paisagem atraiu artistas e visitantes estrangeiros, e a localidade ficou associada à atriz Ava Gardner após a filmagem de Pandora and the Flying Dutchman, em 1950. A escultura dedicada à atriz se tornou uma curiosidade local. Hoje, Tossa combina a herança medieval com turismo balneário e atividades de natureza."
     ]
   },
@@ -677,7 +677,7 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "description": [
-      "Cadaqués é uma vila costeira de casas brancas, ruas estreitas e pequenas enseadas, situada numa zona de geografia acidentada no extremo nordeste da Catalunha. A sua ligação a Salvador Dalí, a proximidade de Portlligat e a paisagem quase lunar do Cap de Creus fazem deste conjunto uma das experiências mais singulares da região. A distância e o acesso tornam aconselhável dedicar-lhe um dia inteiro ou, idealmente, uma noite."
+      "Cadaqués é uma vila costeira de casas brancas, ruas estreitas e pequenas enseadas, situada numa área de geografia acidentada no extremo nordeste da Catalunha. Sua ligação com Salvador Dalí, a proximidade de Portlligat e a paisagem quase lunar do Cap de Creus fazem deste conjunto uma das experiências mais singulares da região. Pela distância e pelo acesso, vale a pena dedicar um dia inteiro ou, melhor ainda, passar uma noite."
     ],
     "cost": [
       {
@@ -709,11 +709,11 @@ export const beyond: BeyondPlace[] = [
       "Portlligat e a paisagem que inspirou Dalí.",
       "Passeios de barco, caiaque e atividades náuticas.",
       "Gastronomia local de peixes e frutos do mar.",
-      "Percursos a pé costeiros, respeitando a sinalização e as condições do tempo."
+      "Caminhadas pela costa, respeitando a sinalização e as condições do tempo."
     ],
     "history": [
-      "A posição relativamente isolada de Cadaqués, protegida por uma geografia montanhosa e com acessos historicamente difíceis, ajudou a preservar a sua identidade de vila de pescadores. A economia local esteve ligada à pesca, à vinha e ao comércio marítimo. A paisagem e a luz atraíram artistas e intelectuais, sobretudo no século XX.",
-      "Salvador Dalí estabeleceu em Portlligat a sua casa e ateliê, desenvolvendo ali um ambiente doméstico e criativo muito particular. A casa cresceu ao longo do tempo a partir de pequenas construções de pescadores, sendo adaptada pelo artista e por Gala. A paisagem de Cap de Creus, com rochas erodidas pelo vento e pelo mar, influenciou profundamente o imaginário surrealista de Dalí. O parque natural protege uma das paisagens geológicas mais singulares do Mediterrâneo ocidental."
+      "A posição relativamente isolada de Cadaqués, protegida por uma geografia montanhosa e com acessos historicamente difíceis, ajudou a preservar sua identidade de vila de pescadores. A economia local esteve ligada à pesca, aos vinhedos e ao comércio marítimo. A paisagem e a luz atraíram artistas e intelectuais, sobretudo no século XX.",
+      "Salvador Dalí estabeleceu em Portlligat sua casa e ateliê, desenvolvendo ali um ambiente doméstico e criativo muito particular. A casa cresceu ao longo do tempo a partir de pequenas construções de pescadores, sendo adaptada pelo artista e por Gala. A paisagem de Cap de Creus, com rochas erodidas pelo vento e pelo mar, influenciou profundamente o imaginário surrealista de Dalí. O parque natural protege uma das paisagens geológicas mais singulares do Mediterrâneo ocidental."
     ]
   },
   {
@@ -756,7 +756,7 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "description": [
-      "Esta zona do Baix Empordà concentra algumas das paisagens costeiras mais características da Costa Brava: pequenas praias, enseadas entre pinheiros, antigos bairros de pescadores e núcleos históricos no interior. Begur funciona como ponto de conexão entre o patrimônio medieval e as praias; Calella de Palafrugell, Llafranc e Tamariu oferecem ambientes costeiros distintos."
+      "Essa área do Baix Empordà concentra algumas das paisagens costeiras mais características da Costa Brava: pequenas praias, enseadas entre pinheiros, antigos bairros de pescadores e núcleos históricos no interior. Begur funciona como ponto de conexão entre o patrimônio medieval e as praias; Calella de Palafrugell, Llafranc e Tamariu oferecem ambientes costeiros distintos."
     ],
     "cost": [
       {
@@ -781,16 +781,16 @@ export const beyond: BeyondPlace[] = [
       "Centro histórico de Begur e casas de indianos.",
       "Sa Tuna, Aiguablava e Sa Riera.",
       "Calella de Palafrugell e as antigas casas de pescadores.",
-      "Port Bo e as suas arcadas junto à praia.",
+      "Port Bo e suas arcadas junto à praia.",
       "Llafranc e o passeio marítimo.",
-      "Far de Sant Sebastià e o seu mirante.",
+      "Far de Sant Sebastià e seu mirante.",
       "Tamariu e a enseada.",
       "Camí de Ronda entre localidades, selecionando trechos.",
       "Passeios de barco, caiaque e snorkeling.",
       "Pals e Peratallada como complemento de interior."
     ],
     "history": [
-      "O litoral desta zona foi marcado pela pesca, pela navegação de pequena escala e por comunidades que viviam entre o mar e a agricultura do interior. As antigas casas de pescadores de Calella e os pequenos portos naturais recordam uma economia marítima anterior ao turismo de massa. Begur, por sua vez, se desenvolveu em torno do castelo medieval e conserva vestígios de períodos de defesa costeira.",
+      "O litoral dessa área foi marcado pela pesca, pela navegação de pequena escala e por comunidades que viviam entre o mar e a agricultura do interior. As antigas casas de pescadores de Calella e os pequenos portos naturais lembram uma economia marítima anterior ao turismo de massa. Begur, por sua vez, se desenvolveu em torno do castelo medieval e conserva vestígios de períodos de defesa costeira.",
       "No século XIX, muitos habitantes emigraram para as Américas e alguns voltaram com riqueza, construindo casas de inspiração colonial conhecidas como casas de indianos. Estas construções são uma das marcas arquitetônicas de Begur. A partir do século XX, as praias e enseadas se tornaram destinos de férias, mas a escala dos antigos núcleos costeiros continua sendo parte essencial do seu encanto."
     ]
   },
@@ -858,7 +858,7 @@ export const beyond: BeyondPlace[] = [
       "Pequenas lojas de artesanato e produtos locais."
     ],
     "history": [
-      "Besalú foi um importante centro político na Alta Idade Média e chegou a ser sede de um condado independente. A sua posição, junto ao rio e em rotas que ligavam o interior à costa e aos Pireneus, favoreceu o comércio e o desenvolvimento urbano. A ponte fortificada, cuja configuração atual é medieval, controlava a passagem sobre o Fluvià e servia simultaneamente como infraestrutura e defesa.",
+      "Besalú foi um importante centro político na Alta Idade Média e chegou a ser sede de um condado independente. Sua posição, junto ao rio e em rotas que ligavam o interior à costa e aos Pireneus, favoreceu o comércio e o desenvolvimento urbano. A ponte fortificada, cuja configuração atual é medieval, controlava a passagem sobre o Fluvià e servia ao mesmo tempo como infraestrutura e defesa.",
       "A vila abrigou uma comunidade judaica com presença documentada durante a Idade Média. O mikvé, associado ao ritual de purificação judaico, é um testemunho raro desse passado. A expulsão dos judeus em 1492 encerrou uma parte importante da história social da vila. Besalú conserva uma imagem urbana muito coerente, mas deve ser interpretada como um povoado vivo, com sucessivas transformações ao longo dos séculos, e não como um cenário congelado no tempo."
     ]
   },
@@ -956,8 +956,8 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "history": [
-      "Peratallada deve o seu nome à pedra talhada, elemento que caracteriza as ruas, fossos e estruturas defensivas do núcleo antigo. A vila cresceu em torno do castelo e do sistema de muralhas, que protegiam a população e controlavam os acessos. A arquitetura preservada permite compreender como se organizava um pequeno povoado senhorial medieval.",
-      "Pals ocupa uma posição elevada sobre a planície do Empordà. A sua torre românica, conhecida como Torre de les Hores, é um dos elementos mais antigos e reconhecíveis do conjunto. A vila foi marcada por períodos de declínio e recuperação, e a conservação do centro histórico se tornou um elemento central da sua identidade contemporânea. A paisagem agrícola do entorno, incluindo os arrozais, recorda que esses vilarejos não eram apenas centros defensivos: estavam integrados numa economia rural."
+      "Peratallada deve seu nome à pedra talhada, elemento que caracteriza as ruas, fossos e estruturas defensivas do núcleo antigo. A vila cresceu em torno do castelo e do sistema de muralhas, que protegiam a população e controlavam os acessos. A arquitetura preservada permite compreender como se organizava um pequeno povoado senhorial medieval.",
+      "Pals ocupa uma posição elevada sobre a planície do Empordà. Sua torre românica, conhecida como Torre de les Hores, é um dos elementos mais antigos e reconhecíveis do conjunto. A vila foi marcada por períodos de declínio e recuperação, e a conservação do centro histórico se tornou um elemento central da sua identidade contemporânea. A paisagem agrícola do entorno, incluindo os arrozais, lembra que esses vilarejos não eram apenas centros defensivos: estavam integrados numa economia rural."
     ]
   },
   {
@@ -1027,7 +1027,7 @@ export const beyond: BeyondPlace[] = [
       "Pruit e a paisagem rural do entorno."
     ],
     "history": [
-      "Rupit se desenvolveu num território de montanha onde a agricultura, a criação de gado e a exploração florestal condicionaram a vida cotidiana. O núcleo de pedra conserva uma imagem de povoado rural histórico, com ruas estreitas adaptadas ao relevo. O castelo medieval, hoje em ruínas, recorda a função defensiva e senhorial do local.",
+      "Rupit se desenvolveu num território de montanha onde a agricultura, a criação de gado e a exploração florestal moldaram a vida cotidiana. O núcleo de pedra conserva uma imagem de povoado rural histórico, com ruas estreitas adaptadas ao relevo. O castelo medieval, hoje em ruínas, lembra a função defensiva e senhorial do local.",
       "A ponte suspensa se tornou um dos símbolos da vila, mas a paisagem do entorno é igualmente importante. O Collsacabra é uma região de planaltos, falésias e vales profundos, moldada por processos geológicos e pela ocupação rural. O Salt de Sallent é uma das cascatas mais conhecidas da região, especialmente impressionante após períodos de chuva. A visita deve respeitar as condições naturais, pois o terreno pode ser escorregadio e os mirantes não têm todos proteções equivalentes."
     ]
   },
@@ -1068,7 +1068,7 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "description": [
-      "Montblanc é uma vila medieval murada na província de Tarragona, conhecida pelas muralhas, torres, portas e pela ligação com a lenda de Sant Jordi. É também uma boa base para explorar o patrimônio cisterciense da região, incluindo o Mosteiro de Poblet e, num percurso mais alargado, Santes Creus."
+      "Montblanc é uma vila medieval murada na província de Tarragona, conhecida pelas muralhas, torres, portas e pela ligação com a lenda de Sant Jordi. É também uma boa base para explorar o patrimônio cisterciense da região, incluindo o Mosteiro de Poblet e, num roteiro mais amplo, Santes Creus."
     ],
     "cost": [
       {
@@ -1117,7 +1117,7 @@ export const beyond: BeyondPlace[] = [
     "lat": 42.3445,
     "lng": 1.9558,
     "areaNote": "Ponto representativo: La Molina",
-    "priceTag": "Forfait e aluguel pagos",
+    "priceTag": "Passe de esqui e aluguel pagos",
     "glance": {
       "stay": "Dia inteiro ou fim de semana",
       "transport": "Carro recomendado",
@@ -1146,14 +1146,14 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "description": [
-      "La Molina e Masella são duas estações de esqui vizinhas na Cerdanya, ligadas pelo domínio Alp 2500. La Molina é uma das estações históricas do esqui catalão e tem uma oferta diversificada para famílias e iniciantes; Masella é conhecida pela extensão do domínio esquiável e pela orientação de algumas pistas. A experiência não se limita ao esqui: há atividades de neve e opções de montanha em outras épocas do ano."
+      "La Molina e Masella são duas estações de esqui vizinhas na Cerdanya, ligadas pelo domínio Alp 2500. La Molina é uma das estações históricas do esqui catalão e tem uma oferta diversificada para famílias e iniciantes; Masella é conhecida pela extensão da área esquiável e pela orientação de algumas pistas. A experiência não se limita ao esqui: há atividades de neve e opções de montanha em outras épocas do ano."
     ],
     "cost": [
       {
         "list": [
-          "Forfait, aluguel de equipamento, aulas e estacionamento são pagos.",
+          "Passe de esqui (forfait), aluguel de equipamento, aulas e estacionamento são pagos.",
           "Os preços variam por data, idade, duração e compra antecipada.",
-          "Atividades não relacionadas com esqui podem ter tarifas próprias.",
+          "Atividades não relacionadas ao esqui podem ter tarifas próprias.",
           "Hospedagem e alimentação variam conforme a época."
         ]
       }
@@ -1161,7 +1161,7 @@ export const beyond: BeyondPlace[] = [
     "booking": [
       {
         "list": [
-          "Comprar forfait e reservar aulas e equipamento antecipadamente em fins de semana e férias escolares.",
+          "Comprar o passe de esqui e reservar aulas e equipamento antecipadamente em fins de semana e férias escolares.",
           "Verificar quais pistas e meios de elevação estão abertos.",
           "Confirmar condições de neve e meteorologia no próprio dia.",
           "Consultar separadamente La Molina e Masella, pois são operadores diferentes."
@@ -1224,7 +1224,7 @@ export const beyond: BeyondPlace[] = [
       {
         "list": [
           "O trem de cremalheira é pago.",
-          "Atividades de neve, aluguel de material, teleférico e experiências adicionais têm custos próprios.",
+          "Atividades de neve, aluguel de equipamento, teleférico e experiências adicionais têm custos próprios.",
           "Algumas trilhas são gratuitas.",
           "Hospedagem no vale e refeições têm preços próprios."
         ]
@@ -1243,7 +1243,7 @@ export const beyond: BeyondPlace[] = [
     "see": [
       "Viagem no trem de cremalheira.",
       "Santuari de la Mare de Déu de Núria.",
-      "Lago e paisagem envolvente.",
+      "Lago e paisagem ao redor.",
       "Caminhadas de diferentes níveis, conforme a estação e as condições.",
       "Atividades de neve, como trenós e raquetes, quando disponíveis.",
       "Esqui numa escala menor do que a das grandes estações.",
@@ -1253,7 +1253,7 @@ export const beyond: BeyondPlace[] = [
     ],
     "history": [
       "O vale de Núria foi durante séculos um espaço de pastoreio e circulação de montanha, associado a caminhos transpirenaicos e à vida rural de altitude. O santuário se tornou um importante centro de devoção mariana. A tradição local liga a imagem da Virgem a São Gil, que teria vivido no vale no início da Idade Média, embora a narrativa pertença ao universo da tradição religiosa.",
-      "A construção da ferrovia de cremalheira, inaugurada em 1931, transformou o acesso ao vale e permitiu desenvolver o turismo de montanha sem abrir uma estrada convencional até o núcleo do santuário. A experiência atual mantém essa singularidade: a chegada é feita por uma linha ferroviária que sobe progressivamente até o vale, oferecendo vistas sobre os Pireneus. Núria é simultaneamente destino espiritual, natural e recreativo."
+      "A construção da ferrovia de cremalheira, inaugurada em 1931, transformou o acesso ao vale e permitiu desenvolver o turismo de montanha sem abrir uma estrada convencional até o núcleo do santuário. A experiência atual mantém essa singularidade: a chegada é feita por uma linha ferroviária que sobe progressivamente até o vale, oferecendo vistas sobre os Pireneus. Núria é ao mesmo tempo destino espiritual, natural e recreativo."
     ]
   },
   {
@@ -1301,7 +1301,7 @@ export const beyond: BeyondPlace[] = [
     "cost": [
       {
         "list": [
-          "Forfait, aulas, aluguel de equipamento e serviços de neve são pagos.",
+          "Passe de esqui (forfait), aulas, aluguel de equipamento e serviços de neve são pagos.",
           "Preços e abertura variam com a temporada.",
           "Caminhadas fora da época de esqui podem ser gratuitas, mas exigem preparação e avaliação das condições."
         ]
@@ -1313,7 +1313,7 @@ export const beyond: BeyondPlace[] = [
           "Consultar sempre os sites oficiais antes de partir.",
           "Confirmar abertura de pistas, meios de elevação, estradas e serviços.",
           "Reservar aulas e equipamento em datas de maior demanda.",
-          "Não assumir que há neve ou que a estação está aberta apenas por ser inverno."
+          "Não presumir que há neve ou que a estação está aberta apenas por ser inverno."
         ]
       }
     ],
@@ -1408,7 +1408,7 @@ export const beyond: BeyondPlace[] = [
         "list": [
           "Consultar os acessos e estacionamentos oficiais antes de visitar.",
           "Reservar atividades guiadas ou passeios de balão.",
-          "Verificar regras de conservação, especialmente em períodos de maior afluência.",
+          "Verificar regras de conservação, especialmente em períodos de maior movimento.",
           "Usar calçado adequado e permanecer nos caminhos sinalizados."
         ]
       }
@@ -1419,7 +1419,7 @@ export const beyond: BeyondPlace[] = [
       "Cratera de Santa Margarida e ermida no interior.",
       "Vulcão Montsacopa, junto a Olot.",
       "Trilhas entre vulcões e florestas.",
-      "Olot e o seu patrimônio urbano.",
+      "Olot e seu patrimônio urbano.",
       "Santa Pau, vilarejo medieval e gastronomia local.",
       "Castellfollit de la Roca, povoado sobre uma falésia basáltica.",
       "Passeios de bicicleta e atividades guiadas.",
@@ -1523,7 +1523,7 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "history": [
-      "Cap de Creus é um dos extremos orientais da Península Ibérica e apresenta uma geologia muito antiga, profundamente esculpida pela erosão do mar e da tramontana, o vento forte característico da região. As rochas deformadas e as formas pouco habituais da costa inspiraram artistas e contribuíram para a imagem quase surreal da paisagem.",
+      "Cap de Creus é um dos extremos orientais da Península Ibérica e apresenta uma geologia muito antiga, profundamente esculpida pela erosão do mar e da tramontana, o vento forte característico da região. As rochas deformadas e as formas incomuns da costa inspiraram artistas e contribuíram para a imagem quase surreal da paisagem.",
       "Aiguamolls de l'Empordà é uma zona úmida que sobreviveu a grandes transformações agrícolas e urbanísticas. A proteção do parque foi importante para conservar habitats de aves e outros animais. A região demonstra que a Costa Brava não é apenas praia: inclui ecossistemas frágeis, paisagens abertas e uma biodiversidade que merece uma visita própria."
     ]
   },
@@ -1575,7 +1575,7 @@ export const beyond: BeyondPlace[] = [
         "list": [
           "Os mosteiros têm ingressos e modalidades de visita.",
           "Visitas guiadas podem ter custo adicional.",
-          "O acesso exterior e os percursos na paisagem envolvente podem ser gratuitos, conforme as regras locais."
+          "O acesso exterior e os percursos na paisagem do entorno podem ser gratuitos, conforme as regras locais."
         ]
       }
     ],
@@ -1584,7 +1584,7 @@ export const beyond: BeyondPlace[] = [
         "list": [
           "Confirmar horários e comprar ingressos nos sites oficiais.",
           "Reservar visitas guiadas quando disponíveis.",
-          "Verificar regras de vestuário, fotografia e acesso a espaços religiosos.",
+          "Verificar regras de vestimenta, fotografia e acesso a espaços religiosos.",
           "Para Sant Pere de Rodes, considerar o acesso rodoviário e as condições meteorológicas."
         ]
       }
@@ -1594,13 +1594,13 @@ export const beyond: BeyondPlace[] = [
       "Dependências monásticas.",
       "Panteão real e ligação à monarquia da Coroa de Aragão.",
       "Arquitetura cisterciense e organização do mosteiro.",
-      "Igreja e claustro.",
+      "Igreja e claustro de Santes Creus.",
       "Túmulos reais.",
       "Sala capitular e espaços monásticos.",
       "Relação com a paisagem agrícola do Alt Camp.",
       "Igreja românica.",
       "Claustro e dependências monásticas.",
-      "Estruturas defensivas e ruínas envolventes.",
+      "Estruturas defensivas e ruínas ao redor.",
       "Mirantes sobre Port de la Selva e Cap de Creus.",
       "Trilhas na serra de Verdera."
     ],
@@ -1617,7 +1617,7 @@ export const beyond: BeyondPlace[] = [
       {
         "title": "Santes Creus",
         "items": [
-          "Igreja e claustro.",
+          "Igreja e claustro de Santes Creus.",
           "Túmulos reais.",
           "Sala capitular e espaços monásticos.",
           "Relação com a paisagem agrícola do Alt Camp."
@@ -1628,14 +1628,14 @@ export const beyond: BeyondPlace[] = [
         "items": [
           "Igreja românica.",
           "Claustro e dependências monásticas.",
-          "Estruturas defensivas e ruínas envolventes.",
+          "Estruturas defensivas e ruínas ao redor.",
           "Mirantes sobre Port de la Selva e Cap de Creus.",
           "Trilhas na serra de Verdera."
         ]
       }
     ],
     "history": [
-      "A ordem cisterciense teve um papel decisivo na expansão monástica e agrícola da Catalunha medieval. Poblet e Santes Creus foram centros religiosos, econômicos e políticos, com extensas propriedades e ligações à nobreza e à monarquia. Poblet se tornou panteão de reis da Coroa de Aragão, o que reforça a sua importância histórica.",
+      "A ordem cisterciense teve um papel decisivo na expansão monástica e agrícola da Catalunha medieval. Poblet e Santes Creus foram centros religiosos, econômicos e políticos, com extensas propriedades e ligações à nobreza e à monarquia. Poblet se tornou panteão de reis da Coroa de Aragão, o que reforça sua importância histórica.",
       "Sant Pere de Rodes representa uma tradição monástica diferente, de origem mais antiga e ligada à expansão do românico. A localização, isolada e elevada, permitia controlar visualmente uma vasta área costeira e interior. O mosteiro teve grande influência religiosa e econômica na região, mas entrou em declínio ao longo da época moderna. Hoje, os três conjuntos permitem compreender diferentes dimensões do monaquismo, da arquitetura e do poder medieval na Catalunha."
     ]
   },
@@ -1746,7 +1746,7 @@ export const beyond: BeyondPlace[] = [
         "list": [
           "Não é necessária reserva para visitar as ruas.",
           "Consultar o mapa e programa oficial para horários e atividades.",
-          "Evitar chegar apenas à noite nos dias de maior afluência se quiser observar as decorações com calma."
+          "Evitar chegar apenas à noite nos dias de maior movimento se quiser observar as decorações com calma."
         ]
       }
     ],
@@ -1875,7 +1875,7 @@ export const beyond: BeyondPlace[] = [
     ],
     "see": [
       "Fogueiras autorizadas e celebrações de bairro.",
-      "Fogos de artifício e petardos, respeitando as regras de segurança.",
+      "Fogos de artifício e bombinhas, respeitando as regras de segurança.",
       "Festas nas praias e junto ao mar.",
       "Provar coca de Sant Joan.",
       "Música, dança e encontros comunitários.",
@@ -1883,7 +1883,7 @@ export const beyond: BeyondPlace[] = [
     ],
     "history": [
       "Sant Joan combina tradições cristãs com celebrações muito mais antigas associadas ao solstício de verão, ao fogo e à renovação. O fogo é o elemento central: simboliza luz, purificação e passagem para uma nova estação. Ao longo do tempo, a festa integrou práticas religiosas, comunitárias e populares.",
-      "A Flama del Canigó é uma tradição contemporânea de forte simbolismo catalão: uma chama é levada do Canigó e distribuída por localidades para acender fogueiras de Sant Joan. A coca, geralmente enriquecida com fruta cristalizada ou creme, se tornou um dos símbolos gastronômicos da noite. A festa é animada, mas envolve riscos associados a fogos e petardos; o visitante deve seguir as instruções locais."
+      "A Flama del Canigó é uma tradição contemporânea de forte simbolismo catalão: uma chama é levada do Canigó e distribuída por localidades para acender fogueiras de Sant Joan. A coca, geralmente enriquecida com frutas cristalizadas ou creme, se tornou um dos símbolos gastronômicos da noite. A festa é animada, mas envolve riscos associados a fogos e bombinhas; o visitante deve seguir as instruções locais."
     ]
   },
   {
@@ -1921,7 +1921,7 @@ export const beyond: BeyondPlace[] = [
       {
         "list": [
           "Assistir a vários atos em espaço público pode ser gratuito, mas o acesso a alguns espaços e sessões pode ser restrito.",
-          "Lugares em zonas específicas podem exigir ingresso ou controle de capacidade.",
+          "Lugares em áreas específicas podem exigir ingresso ou controle de capacidade.",
           "Transporte e hospedagem em Berga podem exigir planejamento."
         ]
       }
@@ -1947,7 +1947,7 @@ export const beyond: BeyondPlace[] = [
       "Atos diurnos e noturnos, que têm ambientes diferentes."
     ],
     "history": [
-      "A Patum tem raízes nas representações parateatrais que acompanhavam as procissões medievais de Corpus Christi. Estas representações dramatizavam episódios religiosos e figuras simbólicas, evoluindo ao longo dos séculos para uma celebração popular com identidade própria. A festa está documentada desde o século XV e a sua estrutura foi sendo transformada, mas manteve personagens, músicas e sequências reconhecíveis.",
+      "A Patum tem raízes nas representações parateatrais que acompanhavam as procissões medievais de Corpus Christi. Estas representações dramatizavam episódios religiosos e figuras simbólicas, evoluindo ao longo dos séculos para uma celebração popular com identidade própria. A festa está documentada desde o século XV e sua estrutura foi se transformando, mas manteve personagens, músicas e sequências reconhecíveis.",
       "O momento dos Plens é o mais intenso: figuras cobertas de fogo e faíscas dançam ao ritmo do tambor numa praça cheia de participantes. A Patum não é apenas um espetáculo para observar; é uma tradição comunitária transmitida entre gerações. A UNESCO a proclamou obra-prima do patrimônio imaterial em 2005 e a inscreveu na Lista Representativa em 2008. Por envolver pirotecnia e multidões, deve ser vivida com atenção às regras de segurança e às indicações dos organizadores."
     ]
   },
@@ -1980,7 +1980,7 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "description": [
-      "Santa Tecla é a festa maior de Tarragona, celebrada em torno de 23 de setembro. A cidade se enche de cortejos, música, castellers, gigantes, elementos de fogo e manifestações de cultura popular. É uma das melhores ocasiões para conhecer a tradição festiva de Tarragona para além do seu patrimônio romano."
+      "Santa Tecla é a festa maior de Tarragona, celebrada em torno de 23 de setembro. A cidade se enche de cortejos, música, castellers, gigantes, elementos de fogo e manifestações de cultura popular. É uma das melhores ocasiões para conhecer a tradição festiva de Tarragona além do seu patrimônio romano."
     ],
     "cost": [
       {
@@ -2011,8 +2011,8 @@ export const beyond: BeyondPlace[] = [
       "Combinar a festa com a visita ao patrimônio romano."
     ],
     "history": [
-      "A festa está ligada à devoção a Santa Tecla, padroeira de Tarragona, e se desenvolveu ao longo de séculos como celebração religiosa e cívica. A sua estrutura atual combina procissões, elementos de cultura popular e programação contemporânea. A cidade preserva uma tradição muito forte de figuras festivas, música e pirotecnia.",
-      "Santa Tecla permite observar como as festas maiores catalãs articulam identidade local, memória religiosa e participação comunitária. A presença dos castellers, gigantes e grupos de fogo aproxima a celebração de outras festas da região, mas cada cidade mantém os seus próprios elementos e sequências tradicionais."
+      "A festa está ligada à devoção a Santa Tecla, padroeira de Tarragona, e se desenvolveu ao longo de séculos como celebração religiosa e cívica. Sua estrutura atual combina procissões, elementos de cultura popular e programação contemporânea. A cidade preserva uma tradição muito forte de figuras festivas, música e pirotecnia.",
+      "Santa Tecla permite observar como as festas maiores catalãs articulam identidade local, memória religiosa e participação comunitária. A presença dos castellers, gigantes e grupos de fogo aproxima a celebração de outras festas da região, mas cada cidade mantém seus próprios elementos e sequências tradicionais."
     ]
   },
   {
@@ -2044,12 +2044,12 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "description": [
-      "O Carnaval de Sitges é um dos carnavais mais conhecidos da Catalunha, marcado por desfiles de grande dimensão, fantasias elaboradas, música e ambiente festivo. A programação se concentra nos dias anteriores à Quaresma, com atos que atraem visitantes de toda a região e do estrangeiro."
+      "O Carnaval de Sitges é um dos carnavais mais conhecidos da Catalunha, marcado por desfiles de grande dimensão, fantasias elaboradas, música e ambiente festivo. A programação se concentra nos dias anteriores à Quaresma, com atos que atraem visitantes de toda a região e do exterior."
     ],
     "cost": [
       {
         "list": [
-          "Assistir às ruas e a vários momentos dos desfiles pode ser gratuito.",
+          "Assistir na rua a vários momentos dos desfiles pode ser gratuito.",
           "Arquibancadas, festas privadas e eventos específicos podem ser pagos.",
           "Hospedagem e restaurantes ficam particularmente concorridos."
         ]
@@ -2075,7 +2075,7 @@ export const beyond: BeyondPlace[] = [
     ],
     "history": [
       "O Carnaval de Sitges se desenvolveu a partir de tradições populares de inversão social, sátira e celebração antes do período de Quaresma. Ao longo do século XX, ganhou uma identidade própria e se tornou um dos grandes eventos festivos da região. A criatividade dos grupos, a elaboração dos trajes e a dimensão dos desfiles são elementos centrais.",
-      "Sitges tem também uma história de abertura cultural e diversidade que se reflete na atmosfera do Carnaval. A festa deve ser entendida como um evento de grande afluência, com programação que muda anualmente. Para o visitante, a experiência depende de escolher bem o desfile e o horário, e de organizar antecipadamente transporte e hospedagem."
+      "Sitges tem também uma história de abertura cultural e diversidade que se reflete na atmosfera do Carnaval. A festa deve ser entendida como um evento de grande público, com programação que muda anualmente. Para o visitante, a experiência depende de escolher bem o desfile e o horário, e de organizar antecipadamente transporte e hospedagem."
     ]
   },
   {
@@ -2199,7 +2199,7 @@ export const beyond: BeyondPlace[] = [
     ],
     "history": [
       "As tradições natalinas catalãs misturam elementos cristãos, rurais e populares. O Tió de Nadal é um tronco decorado que, em muitas famílias, é alimentado simbolicamente durante o Advento e, na noite de Natal, é coberto com uma manta e batido pelas crianças para que “ofereça” doces e pequenos presentes. O caganer é uma figura tradicional dos presépios, representada numa posição cômica e associada, em interpretações populares, à fertilidade e à prosperidade.",
-      "A Fira de Santa Llúcia, em Barcelona, tem uma longa história como mercado de produtos natalinos e figuras de presépio. A Cavalcada de Reis, a 5 de janeiro, celebra a chegada dos Reis Magos e é especialmente importante para as crianças. Estas tradições são uma forma de compreender a cultura doméstica e comunitária catalã além dos monumentos."
+      "A Fira de Santa Llúcia, em Barcelona, tem uma longa história como mercado de produtos natalinos e figuras de presépio. A Cavalcada de Reis, em 5 de janeiro, celebra a chegada dos Reis Magos e é especialmente importante para as crianças. Estas tradições são uma forma de compreender a cultura doméstica e comunitária catalã além dos monumentos."
     ]
   },
   {
@@ -2233,12 +2233,12 @@ export const beyond: BeyondPlace[] = [
       }
     ],
     "description": [
-      "Estas tradições não pertencem a uma única festa ou cidade. São expressões de cultura popular que aparecem em festas maiores e celebrações locais por toda a Catalunha. Merecem uma página própria para explicar ao visitante o que está vendo quando encontra uma atuação ou cortejo."
+      "Estas tradições não pertencem a uma única festa ou cidade. São expressões de cultura popular que aparecem em festas maiores e celebrações locais por toda a Catalunha. Merecem uma página própria para explicar ao visitante o que está vendo quando encontra uma apresentação ou cortejo."
     ],
     "cost": [
       {
         "list": [
-          "Muitas atuações em espaço público são gratuitas.",
+          "Muitas apresentações em espaço público são gratuitas.",
           "Festas, espetáculos ou eventos organizados podem ter condições específicas."
         ]
       }
@@ -2247,7 +2247,7 @@ export const beyond: BeyondPlace[] = [
       {
         "list": [
           "Normalmente não é necessária reserva para assistir na rua.",
-          "Consultar calendários de colles castelleres e programas municipais para encontrar atuações.",
+          "Consultar calendários de colles castelleres e programas municipais para encontrar apresentações.",
           "Nos correfocs, seguir instruções de segurança e recomendações sobre roupa."
         ]
       }
@@ -2256,14 +2256,14 @@ export const beyond: BeyondPlace[] = [
       "Castells: torres humanas construídas por colles castelleres.",
       "Enxaneta: a criança ou participante que chega ao topo da torre.",
       "Pinya: base humana que sustenta a estrutura.",
-      "Gegants: grandes figuras transportadas por participantes em cortejos.",
+      "Gegants: grandes figuras carregadas por participantes em cortejos.",
       "Capgrossos: figuras de cabeças grandes que dançam e interagem com o público.",
       "Correfocs: grupos de diabos e figuras que dançam com fogo e pirotecnia.",
       "Grallers e tabalers: músicos que acompanham os cortejos e os castells.",
       "Sardana: dança tradicional em círculo, acompanhada por cobla."
     ],
     "history": [
-      "Os castells se desenvolveram sobretudo na região de Tarragona e do Penedès, a partir de tradições de danças e construções humanas que evoluíram para torres de grande complexidade. As colles castelleres são associações comunitárias que treinam durante o ano e participam em atuações públicas. A prática foi reconhecida pela UNESCO como Patrimônio Cultural Imaterial em 2010.",
+      "Os castells se desenvolveram sobretudo na região de Tarragona e do Penedès, a partir de tradições de danças e construções humanas que evoluíram para torres de grande complexidade. As colles castelleres são associações comunitárias que treinam durante o ano e participam de apresentações públicas. A prática foi reconhecida pela UNESCO como Patrimônio Cultural Imaterial em 2010.",
       "Os gegants e capgrossos têm raízes em procissões e festas religiosas medievais, mas se tornaram personagens centrais da cultura festiva municipal. Os correfocs evoluíram de representações de diabos e fogo associadas a cortejos populares. A sardana, por sua vez, se tornou um símbolo de identidade cultural catalã, com música própria e dança coletiva. Estas tradições ajudam a compreender a importância da participação comunitária na cultura local."
     ]
   }

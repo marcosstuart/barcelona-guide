@@ -85,7 +85,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
   'neve-fim-de-semana': [
     d('exigente', [
       ['Cedo', 'Primeira conexão possível da R3 para La Molina, com ônibus até La Garriga enquanto houver obras. É uma viagem longa: leve café da manhã.', ''],
-      ['Manhã', 'Ônibus até as pistas, aluguel de material e primeira descida.', '2 h 30'],
+      ['Manhã', 'Ônibus até as pistas, aluguel de equipamento e primeira descida.', '2 h 30'],
       ['Almoço', 'Na estação de esqui, cedo, antes da fila.', '1 h'],
       ['Tarde', 'Pistas, aula de iniciação ou brincadeira na neve.', '2 h 30'],
       ['Fim da tarde', 'Ônibus para a estação e trem até Ribes de Freser. Confirme de manhã o horário do último.', ''],
@@ -410,7 +410,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['10:00', 'Manhã livre em Olot, com mercado ou museu, conforme o dia.', '1 h 30'],
       ['12:00', 'Estrada para Ripoll.', '45 min'],
       ['13:00', 'Almoço em Ripoll.', '1 h 15'],
-      ['14:30', 'Mosteiro de Santa Maria e o seu portal românico.', '1 h'],
+      ['14:30', 'Mosteiro de Santa Maria e seu portal românico.', '1 h'],
       ['16:00', 'Chegada a Ribes de Freser.', '30 min'],
     ]),
     d('normal', [

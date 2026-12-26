@@ -79,14 +79,14 @@
   },
   {
     "slug": "sc-fachada",
-    "title": "Santes Creus, monestir-PM 11310.jpg",
-    "alt": "Portada românica em arco na fachada da igreja de Santes Creus",
-    "caption": "Portada da igreja"
+    "title": "WLM14ES - Façana sudoccidental de l'esglèsia, Reial Monestir de Santes Creus, Aiguamurcia, Alt Camp - MARIA ROSA FERRE.jpg",
+    "alt": "Fachada de pedra da igreja de Santes Creus, coroada por ameias",
+    "caption": "A fachada fortificada da igreja"
   },
   {
     "slug": "sc-tumba-pere",
-    "title": "Santes Creus, monestir-PM 66193.jpg",
-    "alt": "Túmulo de Pedro, o Grande, sob um baldaquino gótico",
+    "title": "Monestir de Santes Creus - Tomba Pere el Gran.JPG",
+    "alt": "Túmulo de Pedro, o Grande, sob um baldaquino gótico dentro da igreja",
     "caption": "Túmulo de Pere el Gran"
   },
   {
@@ -115,21 +115,21 @@
   },
   {
     "slug": "sc-paisagem",
-    "title": "Santes Creus E PM 011355.jpg",
-    "alt": "Mosteiro de Santes Creus visto entre árvores floridas e colinas",
+    "title": "WLM14ES - Vista general del Reial Monestir de Santes Creus, Aiguamurcia, Alt Camp - MARIA ROSA FERRE (2).jpg",
+    "alt": "Mosteiro de Santes Creus entre vinhedos outonais e colinas",
     "caption": "Santes Creus na paisagem do Alt Camp"
   },
   {
     "slug": "spr-igreja",
-    "title": "Rodes01.jpg",
+    "title": "El Port de la Selva Sant Pere de Rodes Interior 660.jpg",
     "alt": "Nave românica alta com colunas sobrepostas em Sant Pere de Rodes",
     "caption": "Nave de Sant Pere de Rodes"
   },
   {
     "slug": "spr-capiteis",
-    "title": "Sant Pere de Rodes PM 084063 E.jpg",
-    "alt": "Capitéis esculpidos com folhagens e entrelaçados",
-    "caption": "Capitéis da igreja"
+    "title": "El Port de la Selva Sant Pere de Rodes Interior 655.jpg",
+    "alt": "Colunas com capitéis esculpidos na nave da igreja",
+    "caption": "Colunas e capitéis da igreja"
   },
   {
     "slug": "spr-cabestany",
@@ -139,13 +139,13 @@
   },
   {
     "slug": "spr-claustro",
-    "title": "Sant Pere de Rodes PM 084069 E.jpg",
-    "alt": "Claustro com arcadas duplas sob o campanário de Sant Pere de Rodes",
-    "caption": "Claustro e campanário"
+    "title": "Sant Pere de Rodes Catalonia Interior.jpg",
+    "alt": "Pátios de pedra, escadaria e torres do mosteiro",
+    "caption": "Pátios e campanário do mosteiro"
   },
   {
     "slug": "spr-campanario",
-    "title": "Sant Pere de Rodes09.jpg",
+    "title": "CampanarMonestir.JPG",
     "alt": "Campanário quadrado de pedra com janelas em arco",
     "caption": "O campanário do século XII"
   },
@@ -196,5 +196,17 @@
     "title": "Sant Pere de Rodes 1108130016 07.JPG",
     "alt": "Vales verdes descendo até o mar vistos de Sant Pere de Rodes",
     "caption": "O litoral visto da serra de Rodes"
+  },
+  {
+    "slug": "spr-cripta-altar",
+    "title": "El Port de la Selva Sant Pere de Rodes Cripta 675.jpg",
+    "alt": "Passagem abobadada de pedra com uma coluna central na cripta",
+    "caption": "A cripta de Sant Pere de Rodes"
+  },
+  {
+    "slug": "sc-tumba-jaume",
+    "title": "Santes Creus, monestir-PM 66192.jpg",
+    "alt": "Figuras deitadas do rei e da rainha esculpidas sobre o túmulo",
+    "caption": "Túmulo de Jaume II e Blanca d'Anjou"
   }
 ]

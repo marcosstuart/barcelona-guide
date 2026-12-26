@@ -1,39 +1,15 @@
 [
   {
     "slug": "tossa",
-    "title": "Costa Brava - Tossa de Mar - La Vila Vella - Old Town Fortifications - View NNE on Platja Gran & Mediterranean Sea Coast.jpg",
-    "alt": "Baía de Tossa com a praia grande vista do alto da Vila Vella",
-    "caption": "A baía de Tossa vista da Vila Vella"
+    "title": "Castell de Tossa de Mar des de la platja.JPG",
+    "alt": "Vila Vella de Tossa sobre o cabo, vista da praia",
+    "caption": "A Vila Vella vista da praia"
   },
   {
     "slug": "muralha",
-    "title": "Costa Brava - Tossa de Mar - La Vila Vella - 14th Century Old Town Fortifications - View West towards Torre de les Hores - Platja Gran.jpg",
-    "alt": "Muralha de pedra da Vila Vella com a cidade ao fundo",
-    "caption": "As muralhas de Tossa"
-  },
-  {
-    "slug": "portal",
-    "title": "108 Carrer d'Ignasi Melé (la Vila Vella, Tossa de Mar), al fons la torre de les Hores.jpg",
-    "alt": "Ruela de pedra com torre redonda ao fundo",
-    "caption": "A torre das Horas, junto à entrada"
-  },
-  {
-    "slug": "igreja",
-    "title": "071 Església vella de Sant Vicenç (Tossa de Mar), ruïnes de la nau.jpg",
-    "alt": "Ruínas góticas sem telhado da igreja velha",
-    "caption": "A igreja velha de Sant Vicenç"
-  },
-  {
-    "slug": "farol",
-    "title": "079 Far de Tossa de Mar.jpg",
-    "alt": "Prédio branco do farol de Tossa",
-    "caption": "O farol de Tossa"
-  },
-  {
-    "slug": "museu",
-    "title": "092 Museu Municipal de Tossa de Mar, antic palau del Batlle, al fons la torre des Codolar.jpg",
-    "alt": "Fachada do museu junto a uma torre redonda da muralha",
-    "caption": "O museu e a torre do Codolar"
+    "title": "036 Muralla de Tossa de Mar, des del passeig de la Vila Vella, al fons la torre de Joanàs.jpg",
+    "alt": "Muralha de pedra com uma torre redonda ao fundo",
+    "caption": "A muralha e a torre d'en Joanàs"
   },
   {
     "slug": "cadaques",
@@ -55,15 +31,15 @@
   },
   {
     "slug": "portlligat",
-    "title": "Barques a portlligat - panoramio.jpg",
-    "alt": "Barcos na praia de seixos de Portlligat",
-    "caption": "A enseada de Portlligat"
+    "title": "Port Lligat 1.jpg",
+    "alt": "Trecho da enseada de Portlligat com barcos, visto entre árvores",
+    "caption": "Portlligat entre as árvores"
   },
   {
     "slug": "creus",
-    "title": "Far cap de Creus.jpg",
-    "alt": "Penhascos escuros com o farol no alto",
-    "caption": "O Cap de Creus"
+    "title": "Cap de Creus - 3 von 12.jpg",
+    "alt": "Construções e farol no alto de um morro rochoso, com estacionamento",
+    "caption": "O farol no alto do Cap de Creus"
   },
   {
     "slug": "creus-farol",
@@ -79,9 +55,9 @@
   },
   {
     "slug": "creus-tudela",
-    "title": "Cala Jugadora.jpg",
-    "alt": "Enseada azul entre encostas rochosas",
-    "caption": "A cala Jugadora, uma das indicadas para banho"
+    "title": "228-Parc Cap de Creus.jpg",
+    "alt": "Camadas de rocha dobrada no Cap de Creus",
+    "caption": "Rochas dobradas no parque de Cap de Creus"
   },
   {
     "slug": "creus-rocha",
@@ -91,20 +67,20 @@
   },
   {
     "slug": "creus-cami",
-    "title": "From Cap de Creus, direction to Cadaqués.jpg",
-    "alt": "Trilha entre rochas com enseadas ao longe",
-    "caption": "Caminho na direção de Cadaqués"
+    "title": "100-Parc Cap de Creus.jpg",
+    "alt": "Rocha cheia de cavidades abertas pela erosão",
+    "caption": "Rocha esculpida pelo vento e pelo sal"
   },
   {
     "slug": "aiguablava",
-    "title": "Aigua Blava Bay.jpg",
-    "alt": "Água turquesa e barcos na baía de Aiguablava",
-    "caption": "A baía de Aiguablava"
+    "title": "Platja d'Aiguablava, 2.jpg",
+    "alt": "Enseada de água clara junto a um morro coberto de pinheiros",
+    "caption": "A enseada de Aiguablava"
   },
   {
     "slug": "sa-tuna",
-    "title": "Sa Tuna bei Begur.jpg",
-    "alt": "Barcos na praia diante das casas de Sa Tuna",
+    "title": "Sa Tuna.jpg",
+    "alt": "Enseada de Sa Tuna com casas junto à água",
     "caption": "A enseada de Sa Tuna"
   },
   {
@@ -115,15 +91,15 @@
   },
   {
     "slug": "port-bo",
-    "title": "Calella de Palafrugell, Costa Brava, Katalonien (Spanien).jpg",
-    "alt": "Praia com arcadas brancas vista entre pinheiros",
-    "caption": "O Port Bo"
+    "title": "Plaça de Port Bo - panoramio.jpg",
+    "alt": "Casas brancas e degraus de pedra no Port Bo",
+    "caption": "Casas brancas no Port Bo"
   },
   {
     "slug": "canadell",
-    "title": "Platja del Canadell (25471840393).jpg",
-    "alt": "Praia do Canadell e pontal com pinheiros",
-    "caption": "O Canadell"
+    "title": "Platja del Canadell, panoràmica.jpg",
+    "alt": "Panorama da praia do Canadell",
+    "caption": "A praia do Canadell"
   },
   {
     "slug": "golfet",
@@ -133,9 +109,9 @@
   },
   {
     "slug": "pelegri",
-    "title": "Calella de Palafrugell - panoramio (4).jpg",
-    "alt": "Vista de Calella a partir de um mirante de pedra",
-    "caption": "Calella vista do lado sul"
+    "title": "Port Pelegrí.jpg",
+    "alt": "Praia de Port Pelegrí com banhistas e um barco",
+    "caption": "O Port Pelegrí no verão"
   },
   {
     "slug": "llafranc",
@@ -163,27 +139,21 @@
   },
   {
     "slug": "pedrosa",
-    "title": "Cala Pedrosa, Tamariu.jpg",
-    "alt": "Praia de seixos da Cala Pedrosa",
+    "title": "Cala Pedrosa (juny 2006) - panoramio - EliziR.jpg",
+    "alt": "Mar e costa rochosa da Cala Pedrosa, entre pinheiros",
     "caption": "A Cala Pedrosa"
   },
   {
     "slug": "pals",
-    "title": "Gothic Quarter of Pals (55525699784).jpg",
-    "alt": "Rua de pedra com balcões no centro gótico de Pals",
-    "caption": "O centro gótico de Pals"
-  },
-  {
-    "slug": "pals-torre",
-    "title": "Torre de les Hores (55526202103).jpg",
-    "alt": "Torre redonda de pedra sobre as casas",
-    "caption": "A Torre de les Hores"
+    "title": "Medieval Pals (55523660392).jpg",
+    "alt": "Casas de pedra no centro medieval de Pals",
+    "caption": "Pals medieval"
   },
   {
     "slug": "pals-igreja",
-    "title": "St. Peter's Church in Pals (55526545726).jpg",
-    "alt": "Fachada de pedra da igreja de Sant Pere",
-    "caption": "A igreja de Sant Pere"
+    "title": "Catalan Gothic Architecture (55527444750).jpg",
+    "alt": "Abóbadas góticas de pedra no interior da igreja de Sant Pere, em Pals",
+    "caption": "A nave gótica da igreja de Sant Pere"
   },
   {
     "slug": "pals-mirador",
@@ -199,14 +169,14 @@
   },
   {
     "slug": "peratallada-fosso",
-    "title": "Portal de la Verge (55520910196).jpg",
-    "alt": "Portal em arco na muralha de Peratallada",
-    "caption": "O Portal de la Verge, na muralha"
+    "title": "Carrer de la Roca (55521015726).jpg",
+    "alt": "Rua entre muros de pedra em Peratallada",
+    "caption": "O Carrer de la Roca"
   },
   {
     "slug": "palamos",
     "title": "Sunrise over the sea at Palamos - December 2023.jpg",
-    "alt": "Amanhecer sobre o mar em Palamós",
+    "alt": "Sol baixo sobre o mar em Palamós",
     "caption": "O mar em Palamós"
   },
   {
@@ -240,12 +210,6 @@
     "caption": "Mosaico numa casa romana"
   },
   {
-    "slug": "asclepi",
-    "title": "Temple to Serapis at Empúries.jpg",
-    "alt": "Ruínas de um templo com o mar ao fundo",
-    "caption": "O setor dos templos"
-  },
-  {
     "slug": "sant-marti",
     "title": "Empúries - Església de Sant Martí.jpg",
     "alt": "Fachada de pedra da igreja de Sant Martí d'Empúries",
@@ -255,7 +219,7 @@
     "slug": "medes",
     "title": "Meda Petita - 17072008 131708 31885 - WLE Spain 2015.jpg",
     "alt": "Ilhota rochosa vista do mar",
-    "caption": "As ilhas Medes"
+    "caption": "A Meda Petita"
   },
   {
     "slug": "meda-gran",
@@ -284,13 +248,121 @@
   {
     "slug": "cami-calella",
     "title": "Port bo-calella de palafurgell-8-2013 (2).JPG",
-    "alt": "Porta azul sob as arcadas do Port Bo",
-    "caption": "Sob as arcadas, no caminho por Calella"
+    "alt": "Porta azul e janela com grade sob vigas de madeira",
+    "caption": "Uma porta azul no Port Bo"
   },
   {
     "slug": "cami-far",
-    "title": "En el cami de ronda a Llafranc 1.JPG",
-    "alt": "Mar e rochas vistos do caminho de ronda",
-    "caption": "O caminho de ronda perto de Llafranc"
+    "title": "Llafranc 2022-10-26 10.04.38.jpg",
+    "alt": "Caminhantes em uma escadaria entre casas em Llafranc",
+    "caption": "Uma escadaria em Llafranc"
+  },
+  {
+    "slug": "begur",
+    "title": "Begur-Castell-20180719 200758.jpg",
+    "alt": "Casas de Begur sob o morro do castelo",
+    "caption": "Begur e o castelo no alto"
+  },
+  {
+    "slug": "begur-castelo",
+    "title": "Castell de Begur.jpg",
+    "alt": "Muralhas em ruínas do castelo com vista para o mar",
+    "caption": "No alto do castelo de Begur"
+  },
+  {
+    "slug": "sa-riera",
+    "title": "Sa Riera view.jpg",
+    "alt": "Enseada de Sa Riera vista do alto entre pinheiros",
+    "caption": "Sa Riera vista do alto"
+  },
+  {
+    "slug": "aigua-xelida",
+    "title": "Cala d'Aigua Xelida, Tamariu, Palafrugell, Costa Brava, Catalunya.jpg",
+    "alt": "Pequena enseada de água verde entre pinheiros",
+    "caption": "Aigua Xelida"
+  },
+  {
+    "slug": "llafranc-porto",
+    "title": "Port de Llafranc - panoramio.jpg",
+    "alt": "Porto de Llafranc com a praia ao fundo",
+    "caption": "O porto de Llafranc"
+  },
+  {
+    "slug": "sant-sebastia",
+    "title": "ES5120015-Litoral de Bajo Ampurdan-Llanfranc (Faro Sant Sebastia) AGA3716.jpg",
+    "alt": "Vista do alto de Sant Sebastià sobre a baía de Llafranc",
+    "caption": "A vista do alto de Sant Sebastià"
+  },
+  {
+    "slug": "castell",
+    "title": "62 Platja de Cala Castell (Palamós).jpg",
+    "alt": "Praia de Castell com pinheiros ao redor",
+    "caption": "A Platja de Castell"
+  },
+  {
+    "slug": "poblat",
+    "title": "73 Punta de Castell (Palamós), amb les restes del poblat ibèric.jpg",
+    "alt": "Promontório com pinheiros diante de barcos",
+    "caption": "A Punta de Castell, onde fica o povoado ibérico"
+  },
+  {
+    "slug": "formigues",
+    "title": "Illes Formigues 2022.jpg",
+    "alt": "Ilhotas avermelhadas em mar calmo",
+    "caption": "As ilhas Formigues"
+  },
+  {
+    "slug": "portal",
+    "title": "041 Muralla de Tossa de Mar, des del passeig de la Vila Vella, al fons la torre de les Hores.jpg",
+    "alt": "Muralha com a torre das Horas ao fundo",
+    "caption": "A torre das Horas, junto à entrada"
+  },
+  {
+    "slug": "igreja",
+    "title": "068 Església vella de Sant Vicenç (Tossa de Mar), ruïnes de l'absis.jpg",
+    "alt": "Ruínas da abside da igreja velha",
+    "caption": "A abside da igreja de Sant Vicenç"
+  },
+  {
+    "slug": "farol",
+    "title": "2016 Far de Tossa de Mar 01.jpg",
+    "alt": "Farol de Tossa de Mar",
+    "caption": "O farol de Tossa"
+  },
+  {
+    "slug": "pals-torre",
+    "title": "22 Torre de les Hores (Pals).jpg",
+    "alt": "Torre redonda de pedra em Pals",
+    "caption": "A Torre de les Hores"
+  },
+  {
+    "slug": "aiguafreda",
+    "title": "Aiguafreda - panoramio.jpg",
+    "alt": "Enseada de Aiguafreda entre rochas e árvores",
+    "caption": "Aiguafreda"
+  },
+  {
+    "slug": "cami-golfet",
+    "title": "Detall del Cap Roig vist des la platja del Golfet (Calella de Palafrugell) - panoramio.jpg",
+    "alt": "Cap Roig visto da praia do Golfet",
+    "caption": "O Cap Roig visto do Golfet"
+  },
+  {
+    "slug": "museu",
+    "title": "Museu Municipal de Tossa de Mar interiors 02.jpg",
+    "alt": "Sala de exposição do Museu Municipal de Tossa",
+    "caption": "Dentro do museu"
+  },
+  {
+    "slug": "caiac",
+    "title": "Cala-d'Aiguablava-Begur 20180717 113749.jpg",
+    "alt": "Casas sobre uma enseada de água clara com barcos",
+    "caption": "Uma enseada em Aiguablava"
+  },
+  {
+    "slug": "cami-pedrosa",
+    "title": "Cala Gamarús (25467778033).jpg",
+    "alt": "Rochas e ondas na Cala Gamarús",
+    "caption": "A Cala Gamarús"
   }
 ]

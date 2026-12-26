@@ -19,7 +19,7 @@
       "source": "https://pirineu365.cat/en/lamolina/resort/rates/"
     },
     "pending": [
-      "preço do forfait diário de La Molina",
+      "preço do passe de esqui diário de La Molina",
       "datas, horários e preços de Masella",
       "transporte público até a Masella",
       "trecho da R3 com ônibus substituto entre Barcelona e La Garriga/Centelles por obras (https://rodalies.gencat.cat/ca/detalls/article/02_02_PAT_R3)",
@@ -64,7 +64,7 @@
       "source": "https://pirineu365.cat/en/noticia/pirineu365-unveils-the-2026-2027-winter-season-with-the-new-skiers-day-and-a-unified-online-store/"
     },
     "price": {
-      "text": "Port del Comte, forfait de 1 dia, adulto: 45,50 € (alta temporada) ou 39 € (baixa); seguro 4 € (consultado em dezembro de 2026).",
+      "text": "Port del Comte, passe de esqui de 1 dia, adulto: 45,50 € (alta temporada) ou 39 € (baixa); seguro 4 € (consultado em dezembro de 2026).",
       "source": "https://portdelcomte.net/tarifes-generals/"
     },
     "hours": {
@@ -72,11 +72,11 @@
       "source": "https://pirineu365.cat/en/vallter/resort/practical-information/"
     },
     "booking": {
-      "text": "Vallter: na alta temporada é obrigatório comprar online, com antecedência, o forfait ou o ingresso de trenó.",
+      "text": "Vallter: na alta temporada é obrigatório comprar online, com antecedência, o passe de esqui ou o ingresso de trenó.",
       "source": "https://pirineu365.cat/en/vallter/resort/practical-information/"
     },
     "pending": [
-      "preço do forfait diário de Vallter",
+      "preço do passe de esqui diário de Vallter",
       "datas de abertura e fechamento e horários de Port del Comte",
       "dias e horários do ônibus da neve para Vallter na temporada 2026-2027",
       "transporte público até Port del Comte (há ônibus ALSA até Solsona: https://turismesolsones.com/en/guia-practica/com-arribar/)"
@@ -141,7 +141,7 @@
     "needsCar": "recomendado",
     "season": null,
     "price": {
-      "text": "Poblet: 10,50 € (reduzida 7,50 €). Santes Creus: 7 € (5 €). Conjunta Rota do Cister: 18 €. Sant Pere de Rodes: 7 €, mas durante obras cobra-se a reduzida, 5 € (consultado em dezembro de 2026).",
+      "text": "Poblet: 10,50 € (reduzida 7,50 €). Santes Creus: 7 € (5 €). Ingresso conjunto da Rota do Cister: 18 €. Sant Pere de Rodes: 7 €, mas durante obras cobra-se a reduzida, 5 € (consultado em dezembro de 2026).",
       "source": "https://www.poblet.cat/ca/visita-turistica/",
       "extraSources": [
         "https://patrimoni.gencat.cat/ca/monuments/monuments/reial-monestir-de-santes-creus",

@@ -10,7 +10,7 @@ export const zones: Record<ZoneId, { name: string; lat: number; lng: number; why
   girona: { name: 'Girona, junto ao Barri Vell', lat: 41.985, lng: 2.824, why: 'Dá para ir a pé ao centro histórico e à estação, e as muralhas no fim da tarde são quase só para quem dorme na cidade.' },
   ribes: { name: 'Ribes de Freser', lat: 42.3056, lng: 2.1683, why: 'É daqui que parte o trem de cremalheira para Núria, e a mesma linha de trem serve La Molina. Se esgotar, procure no vale, em direção a Queralbs ou Ripoll.' },
   begur: { name: 'Begur ou Palafrugell', lat: 41.9545, lng: 3.2075, why: 'Ficam no meio das enseadas e das vilas medievais. Begur tem mais encanto; Palafrugell é mais prática para ônibus e compras.' },
-  cadaques: { name: 'Cadaqués', lat: 42.2887, lng: 3.2776, why: 'No fim do dia, quando os visitantes partem, a vila muda por completo. Se esgotar, Roses fica do outro lado da serra.' },
+  cadaques: { name: 'Cadaqués', lat: 42.2887, lng: 3.2776, why: 'No fim do dia, quando os visitantes vão embora, a vila muda por completo. Se esgotar, Roses fica do outro lado da serra.' },
   olot: { name: 'Olot ou Santa Pau', lat: 42.1822, lng: 2.489, why: 'Olot tem mais serviços e transportes; Santa Pau é uma vila medieval pequena, bem perto dos vulcões.' },
   montblanc: { name: 'Montblanc, dentro ou perto das muralhas', lat: 41.3762, lng: 1.1621, why: 'Está entre os mosteiros e tem estação de trem. À noite, a vila murada fica muito tranquila.' },
   daurada: { name: 'Tarragona ou Salou', lat: 41.1144, lng: 1.2588, why: 'Tarragona junta a cidade romana, o mar e a estação; Salou fica mais perto do parque.' },
@@ -224,7 +224,7 @@ export const trips: Trip[] = [
     when: 'Da primavera ao outono. Fora do verão, com muito menos gente.',
     days: [
       { title: 'Palamós', stops: [], spots: [{ name: 'Palamós', lat: 41.8497, lng: 3.1291 }], text: 'Vila de pescadores e terra da gamba mais famosa da costa. Siga para Begur no fim do dia.', move: 'De carro.', sleep: 'begur', drive: true },
-      { title: 'Arroz e anchovas', stops: ['peratallada-pals'], spots: [{ name: 'L’Escala', lat: 42.1242, lng: 3.1313 }], text: 'Pals e os seus arrozais de manhã; à tarde, L’Escala e a tradição da salga.', move: 'De carro.', sleep: 'begur', drive: true },
+      { title: 'Arroz e anchovas', stops: ['peratallada-pals'], spots: [{ name: 'L’Escala', lat: 42.1242, lng: 3.1313 }], text: 'Pals e seus arrozais de manhã; à tarde, L’Escala e a tradição da salga.', move: 'De carro.', sleep: 'begur', drive: true },
       { title: 'Xuixo em Girona', stops: ['girona'], text: 'Um passeio pelo centro e o doce frito, recheado de creme, que é a marca da cidade.', move: 'De carro.', drive: true },
     ],
     book: ['Hospedagem, com antecedência no verão', 'Visita a uma casa de anchovas, se houver'],
@@ -259,7 +259,7 @@ export const trips: Trip[] = [
     when: 'Final de outubro e novembro, pelas cores. Na primavera, pelo verde.',
     days: [
       { title: 'Besalú', stops: ['besalu'], text: 'Ponte, bairro judeu e almoço sem pressa antes de subir para a Garrotxa.', move: 'De carro.', sleep: 'olot', drive: true },
-      { title: 'Fageda e crateras', stops: ['garrotxa'], text: 'O percurso clássico junta a Fageda d’en Jordà, Santa Margarida e o Croscat. Faça só uma parte se preferir.', move: 'A pé, por trilhos marcados.', sleep: 'olot' },
+      { title: 'Fageda e crateras', stops: ['garrotxa'], text: 'O percurso clássico junta a Fageda d’en Jordà, Santa Margarida e o Croscat. Faça só uma parte se preferir.', move: 'A pé, por trilhas sinalizadas.', sleep: 'olot' },
       { title: 'Rupit e o Salt de Sallent', stops: ['rupit'], text: 'Vilarejo de pedra, ponte suspensa e caminhada até a cachoeira.', move: 'De carro, com volta por Vic.', drive: true },
     ],
     book: ['Hospedagem, nos fins de semana de outono', 'Estacionamento da Fageda, se for exigido'],
@@ -366,7 +366,7 @@ export const trips: Trip[] = [
       { title: 'Girona', stops: ['girona'], text: 'Muralhas e jardins em flor.', move: 'Trem; na cidade, a pé.' },
     ],
     book: ['Sagrada Família e Park Güell', 'Casas de Gaudí no próprio dia 23: confirme se há horários especiais'],
-    care: 'As datas da Setmana Medieval de 2027 ainda estão por confirmar. No dia 23, conte com multidões no fim da tarde.',
+    care: 'As datas da Setmana Medieval de 2027 ainda não foram confirmadas. No dia 23, conte com multidões no fim da tarde.',
   },
   {
     id: 'setembro-em-festa', title: 'Setembro em festa', cover: 'la-merce', kinds: ['festas', 'cidade', 'mar'], seasons: ['outono', 'verao'], car: 'não',

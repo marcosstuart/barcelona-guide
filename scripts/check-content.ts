@@ -225,7 +225,8 @@ for (const m of calendar) for (const e of m.entries) if (!beyond.some((b) => b.i
   for (const f of ['photos.json', 'photos-beyond.json', 'photos-food.json', 'photos-daytrips.json', 'photos-traditions.json', 'photos-sights.json'])
     for (const p of JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8'))) {
       const other = used.get(p.source)
-      if (other) fail(`"${p.id}" e "${other}" usam a mesma fotografia.`)
+      // um detalhe de "O que ver" pode repetir a foto de outra ficha quando fala do mesmo lugar (Costa Brava cobre Begur, Tossa, Cadaqués...)
+      if (other && !(p.role === 'sight' && !other.startsWith(`sight-${p.place}-`))) fail(`"${p.id}" e "${other}" usam a mesma fotografia.`)
       used.set(p.source, p.id)
     }
 }

@@ -10,7 +10,7 @@ export const accessOf: Record<string, Access> = {
 }
 export const accessText = (id: string) => (accessOf[id] ? access[accessOf[id]] : undefined)
 
-/** Fichas que juntam vários lugares: cada um com o seu ponto e a sua forma de chegar. */
+/** Fichas que juntam vários lugares: cada um com seu ponto e sua forma de chegar. */
 export const separatePoints: Record<string, { name: string; lat: number; lng: number; how: string; transport?: string }[]> = {
   mosteiros: [
     { name: 'Poblet', lat: 41.3811, lng: 1.0825, transport: 'poblet', how: 'Junto a Montblanc. Combina com a vila no mesmo dia.' },
@@ -22,7 +22,7 @@ export const separatePoints: Record<string, { name: string; lat: number; lng: nu
     { name: 'Port del Comte', lat: 42.1694, lng: 1.5696, transport: 'port-del-comte', how: 'Acima de Solsona, nos Pireneus de Lleida. Fica em outra região: escolha uma das duas.' },
   ],
   'cap-de-creus-aiguamolls': [
-    { name: 'Cap de Creus', lat: 42.3189, lng: 3.3159, transport: 'cap-de-creus', how: 'Para lá de Cadaqués, onde convém dormir.' },
-    { name: 'Aiguamolls de l’Empordà', lat: 42.2246, lng: 3.093, transport: 'aiguamolls', how: 'Zona úmida e plana junto a Castelló d’Empúries. Pede uma manhã própria, com binóculos.' },
+    { name: 'Cap de Creus', lat: 42.3189, lng: 3.3159, transport: 'cap-de-creus', how: 'Depois de Cadaqués, onde convém dormir.' },
+    { name: 'Aiguamolls de l’Empordà', lat: 42.2246, lng: 3.093, transport: 'aiguamolls', how: 'Zona úmida e plana junto a Castelló d’Empúries. Exige uma manhã só para ela, com binóculos.' },
   ],
 }

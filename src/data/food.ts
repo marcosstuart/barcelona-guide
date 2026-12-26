@@ -5,7 +5,7 @@ export type FoodEntry = { id: string; name: string; facts: { label: string; text
 export const foodIntro = [
   "A gastronomia catalã é uma parte essencial da identidade da região. Combina produtos do Mediterrâneo, tradições agrícolas do interior, cozinha de montanha e influências de séculos de comércio e contato com outras culturas.",
   "Não se trata apenas de provar pratos típicos. Muitos estão ligados a uma estação do ano, a uma festa popular ou a uma região específica. Há pratos que fazem parte de celebrações familiares, produtos que só se encontram na sua melhor época e tradições gastronômicas que justificam uma viagem por si só.",
-  "Esta seção apresenta os pratos, produtos e bebidas que vale a pena conhecer, explicando a sua origem, onde são mais característicos e quando experimentá-los."
+  "Esta seção apresenta os pratos, produtos e bebidas que vale a pena conhecer, explicando sua origem, onde são mais característicos e quando experimentá-los."
 ]
 
 export const dishes: (FoodEntry & { group: 'barcelona' | 'epoca' })[] = [
@@ -311,7 +311,7 @@ export const dishes: (FoodEntry & { group: 'barcelona' | 'epoca' })[] = [
       },
       {
         "label": "Quando",
-        "text": "Principalmente a 26 de dezembro, embora hoje sejam servidos durante todo o ano.",
+        "text": "Principalmente em 26 de dezembro, embora hoje sejam servidos durante todo o ano.",
         "list": []
       },
       {
@@ -387,7 +387,7 @@ export const dishes: (FoodEntry & { group: 'barcelona' | 'epoca' })[] = [
     "facts": [
       {
         "label": "O que é",
-        "text": "Salada de escarola acompanhada por bacalhau, atum, anchovas e azeitonas, servida com um molho espesso feito com frutos secos, alho, pão, azeite e outros ingredientes.",
+        "text": "Salada de escarola acompanhada por bacalhau, atum, anchovas e azeitonas, servida com um molho espesso feito com oleaginosas, alho, pão, azeite e outros ingredientes.",
         "list": []
       },
       {
@@ -510,7 +510,7 @@ export const dishes: (FoodEntry & { group: 'barcelona' | 'epoca' })[] = [
     "facts": [
       {
         "label": "O que é",
-        "text": "Panellets são pequenos doces tradicionais feitos sobretudo com amêndoa e açúcar, frequentemente cobertos com pinhões. São consumidos juntamente com castanhas assadas e, por vezes, batata-doce.",
+        "text": "Panellets são pequenos doces tradicionais feitos sobretudo com amêndoa e açúcar, frequentemente cobertos com pinhões. São consumidos juntamente com castanhas assadas e, às vezes, batata-doce.",
         "list": []
       },
       {
@@ -640,7 +640,7 @@ export const foodRegions: FoodEntry[] = [
         "list": [
           {
             "name": "Suquet de peix",
-            "text": "guisado tradicional de peixe, preparado com batata, caldo e, por vezes, picada de frutos secos."
+            "text": "guisado tradicional de peixe, preparado com batata, caldo e, às vezes, picada de oleaginosas."
           },
           {
             "name": "Arròs de Pals",
@@ -660,7 +660,7 @@ export const foodRegions: FoodEntry[] = [
           },
           {
             "name": "Bunyols de l’Empordà",
-            "text": "pequenos fritos doces tradicionais, particularmente associados à Quaresma."
+            "text": "pequenos doces fritos tradicionais, particularmente associados à Quaresma."
           }
         ]
       },
@@ -696,7 +696,7 @@ export const foodRegions: FoodEntry[] = [
           },
           {
             "name": "Coca de recapte",
-            "text": "massa de pão coberta com legumes assados, como pimentão e berinjela, por vezes acompanhada de sardinha ou arenque. A tradição é sobretudo da região de Lleida."
+            "text": "massa de pão coberta com legumes assados, como pimentão e berinjela, às vezes acompanhada de sardinha ou arenque. A tradição é sobretudo da região de Lleida."
           },
           {
             "name": "Maçãs de Girona",
@@ -728,7 +728,7 @@ export const foodRegions: FoodEntry[] = [
         "list": [
           {
             "name": "Romesco",
-            "text": "molho feito com ingredientes como tomate, alho, frutos secos, azeite e ñora."
+            "text": "molho feito com ingredientes como tomate, alho, oleaginosas, azeite e ñora."
           },
           {
             "name": "Cassola de romesco",
@@ -759,7 +759,7 @@ export const foodRegions: FoodEntry[] = [
       }
     ],
     "notes": [
-      "A gastronomia de Tarragona combina cozinha marítima, produtos agrícolas do interior, frutos secos e a tradição do romesco."
+      "A gastronomia de Tarragona combina cozinha marítima, produtos agrícolas do interior, oleaginosas e a tradição do romesco."
     ]
   },
   {
@@ -908,7 +908,7 @@ export const products = {
     },
     {
       "name": "Avelã de Reus",
-      "text": "fruto seco tradicional do Camp de Tarragona."
+      "text": "oleaginosa tradicional do Camp de Tarragona."
     },
     {
       "name": "Fesols de Santa Pau",
@@ -1039,7 +1039,7 @@ export const sweets = {
     },
     {
       "name": "Bunyols de l’Empordà",
-      "text": "fritos doces tradicionais, especialmente associados à Quaresma."
+      "text": "doces fritos tradicionais, especialmente associados à Quaresma."
     },
     {
       "name": "Xuixo de Girona",
@@ -1091,11 +1091,11 @@ export const foodCalendar = {
     },
     {
       "month": "Julho",
-      "text": "Fruta de verão, peixe, frutos do mar e arroz"
+      "text": "Frutas de verão, peixe, frutos do mar e arroz"
     },
     {
       "month": "Agosto",
-      "text": "Fruta de verão, arroz e cozinha mediterrânea"
+      "text": "Frutas de verão, arroz e cozinha mediterrânea"
     },
     {
       "month": "Setembro",

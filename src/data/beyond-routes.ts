@@ -22,11 +22,11 @@ export const beyondRoutes: BeyondRoute[] = [
     "profile": "Perfil: cultura, paisagem, espiritualidade e caminhada.",
     "steps": [
       "Partida de Barcelona de manhã.",
-      "Chegada a Montserrat por trem e trem de cremalheira ou teleférico.",
+      "Chegada a Montserrat de trem e trem de cremalheira ou teleférico.",
       "Visita ao mosteiro, basílica e La Moreneta.",
       "Almoço.",
-      "Escolher um percurso pedestre ou funicular/mirante, de acordo com a condição física.",
-      "Volta ao final da tarde."
+      "Escolher uma caminhada ou funicular/mirante, de acordo com a condição física.",
+      "Volta no fim da tarde."
     ],
     "places": [
       "montserrat"
@@ -382,9 +382,9 @@ export const beyondRoutes: BeyondRoute[] = [
       "vallter-port-del-comte"
     ],
     "duration": "Um dia ou fim de semana",
-    "overnight": "Aconselhada para uma visita relaxada",
-    "transport": "Trem e trem de cremalheira para Vall de Núria; carro recomendado para as restantes",
-    "booking": "Convém comprar antes o forfait, o aluguel e as aulas. Verifique neve, abertura e estradas.",
+    "overnight": "Recomendada para uma visita tranquila",
+    "transport": "Trem e trem de cremalheira para Vall de Núria; carro recomendado para as demais",
+    "booking": "Convém comprar antes o passe de esqui, o aluguel e as aulas. Verifique neve, abertura e estradas.",
     "mode": "escolha",
     "stops": [
       {
@@ -422,7 +422,7 @@ export const beyondRoutes: BeyondRoute[] = [
     "profile": "Perfil: arquitetura, história religiosa e paisagem.",
     "steps": [
       "Poblet e Montblanc num dia, se a logística permitir.",
-      "Santes Creus pode ser acrescentado numa rota mais longa.",
+      "Santes Creus pode ser incluído em um roteiro mais longo.",
       "Sant Pere de Rodes deve ser combinado com o Alt Empordà, Cap de Creus ou Cadaqués."
     ],
     "places": [

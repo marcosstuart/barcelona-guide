@@ -78,10 +78,10 @@
   "caption": "A cripta"
  },
  {
-  "slug": "brinquedos",
+  "slug": "entrada-joguet",
   "title": "Museu Joguet.jpg",
-  "alt": "Vitrine do museu com brinquedos antigos",
-  "caption": "Uma parte da coleção"
+  "alt": "Porta do Museu do Brinquedo com uma amarelinha no piso",
+  "caption": "A entrada do museu"
  },
  {
   "slug": "cavalaricas",
@@ -98,8 +98,8 @@
  {
   "slug": "defesas",
   "title": "Castell de Sant Ferran (Figueres) - 1.jpg",
-  "alt": "Muralhas e fosso da fortaleza de Sant Ferran",
-  "caption": "Muralhas e defesas"
+  "alt": "Vista aérea da fortaleza em forma de estrela, com fossos e defesas externas",
+  "caption": "A fortaleza vista do alto"
  },
  {
   "slug": "salleres",
@@ -121,9 +121,9 @@
  },
  {
   "slug": "pubol",
-  "title": "Púbol Baix Empordà Catalunya (cropped).JPG",
-  "alt": "Castelo de pedra e torre de igreja vistos de um campo",
-  "caption": "Púbol"
+  "title": "080 Castell de Púbol (Casa Museu Gala Dalí), façana exterior.jpg",
+  "alt": "Fachada externa de pedra do castelo de Púbol",
+  "caption": "O castelo de Púbol"
  },
  {
   "slug": "pubol-jardim",

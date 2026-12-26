@@ -496,7 +496,7 @@
       "ônibus da neve 2026-2027",
       "tempo de direção",
       "estacionamento",
-      "preço do forfait"
+      "preço do passe de esqui"
     ],
     "options": [
       {
@@ -520,7 +520,7 @@
     "from": "Barcelona",
     "changes": "Ônibus só até Solsona; o resto em táxi.",
     "visit": {
-      "text": "Forfait 1 dia adulto: 45,50 € (alta) ou 39 € (baixa); seguro 4 €.",
+      "text": "Passe de esqui de 1 dia, adulto: 45,50 € (alta) ou 39 € (baixa); seguro 4 €.",
       "source": "https://portdelcomte.net/tarifes-generals/"
     },
     "class": 4,
@@ -1218,7 +1218,7 @@
       "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf"
     },
     "price": {
-      "text": "Ônibus da estação até as pistas: 5 € a ida; grátis com Skitren ou forfait de temporada. Último retorno das pistas às 18h30.",
+      "text": "Ônibus da estação até as pistas: 5 € a ida; grátis com Skitren ou passe de temporada. Último retorno das pistas às 18h30.",
       "source": "https://pirineu365.cat/es/lamolina/estacion/informacion-practica/"
     },
     "options": [

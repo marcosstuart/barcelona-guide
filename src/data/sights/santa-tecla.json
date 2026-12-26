@@ -1,0 +1,292 @@
+{
+  "place": "santa-tecla",
+  "items": [
+    {
+      "see": 0,
+      "name": "Seguici Popular e cortejos",
+      "photo": "sight-santa-tecla-seguici",
+      "text": [
+        "O Seguici é o cortejo que define a festa: um conjunto de danças, animais fantásticos, gigantes, representações e peças faladas que acompanha Santa Tecla desde o século XIV. Muito do que você vê hoje foi recuperado a partir do fim dos anos 1970, com a volta dos governos municipais democráticos.",
+        "A primeira saída completa é no dia 22, a Vigília. No dia 23, dia da santa, ele acompanha a bandeira pela manhã e à tarde abre caminho pela Part Alta (o centro antigo) para a procissão com o relicário do braço de Santa Tecla, que chegou à cidade em 1321."
+      ],
+      "highlights": [
+        {
+          "name": "A Àliga",
+          "photo": "sight-santa-tecla-seguici",
+          "text": [
+            "A águia de Tarragona, recuperada em 1984, leva coroa, uma pomba branca no bico e, no peito, as quatro ondas vermelhas do brasão da cidade."
+          ]
+        },
+        {
+          "name": "A Baixada de l’Àliga",
+          "photo": "sight-santa-tecla-baixada",
+          "text": [
+            "À meia-noite do dia 21 a águia desce as escadarias da catedral até a prefeitura, com a Mulassa (a mula) e o Leão. A escadaria e as ruas ficam lotadas: chegue com muita antecedência ou veja de mais longe."
+          ]
+        },
+        {
+          "name": "A Víbria",
+          "photo": "sight-santa-tecla-vibria",
+          "text": [
+            "Um ser fantástico com cabeça e garras de águia, peito de mulher e cauda de dragão, que solta fogo. Foi recuperada em 1993 pelos diables do bairro marítimo do Serrallo. Sai no Seguici junto com o Drac de Sant Roc, o dragão da festa."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Tarragona: Seguici Popular",
+          "url": "https://www.tarragona.cat/cultura/festes-i-cultura-popular/santa-tecla/descobreix-la-festa/seguici-popular"
+        },
+        {
+          "name": "Wikipédia em catalão: Festes de Santa Tecla de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Festes_de_Santa_Tecla_de_Tarragona"
+        },
+        {
+          "name": "Wikipédia em catalão: Seguici Popular de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Seguici_Popular_de_Tarragona"
+        },
+        {
+          "name": "Tarragona Turisme (oficial): Santa Tecla",
+          "url": "https://www.tarragonaturisme.cat/en/events/santa-tecla"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Castellers",
+      "photo": "sight-santa-tecla-castells",
+      "text": [
+        "As torres humanas são parte central de Santa Tecla e ganharam esse protagonismo no século XIX. A cidade tem quatro colles (equipes): Xiquets de Tarragona, Colla Jove Xiquets de Tarragona, Xiquets del Serrallo e a Castellera de Sant Pere i Sant Pau. As construções podem chegar a dez andares.",
+        "Repare no silêncio enquanto a torre sobe e na explosão de aplausos quando a criança do topo levanta a mão."
+      ],
+      "highlights": [
+        {
+          "name": "Pilars caminant na catedral",
+          "photo": "sight-santa-tecla-pilar",
+          "text": [
+            "É a imagem mais característica da festa: um pilar, torre de uma pessoa por andar, que caminha e sobe e desce as escadarias da catedral."
+          ]
+        },
+        {
+          "name": "Diada do primeiro domingo",
+          "photo": "sight-santa-tecla-diada",
+          "text": [
+            "No primeiro domingo da festa acontece a grande exibição, com algumas das colles mais importantes e as duas locais mais bem colocadas do ano anterior."
+          ]
+        },
+        {
+          "name": "Castells dos dias 23 e 24",
+          "photo": "sight-santa-tecla-serrallo",
+          "text": [
+            "Ao meio-dia do dia 23 e de novo no dia 24, dia da Mercè, as colles da cidade voltam à praça. O dia 24 é considerado o dia das torres humanas, com os pilares caminhantes das equipes de Tarragona."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Festes de Santa Tecla de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Festes_de_Santa_Tecla_de_Tarragona"
+        },
+        {
+          "name": "Tarragona Turisme (oficial): Santa Tecla",
+          "url": "https://www.tarragonaturisme.cat/en/events/santa-tecla"
+        },
+        {
+          "name": "Ajuntament de Tarragona: história da festa",
+          "url": "https://www.tarragona.cat/cultura/festes-i-cultura-popular/santa-tecla/tecla-700/historia"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Gegants e capgrossos",
+      "photo": "sight-santa-tecla-gegants",
+      "text": [
+        "Os gigantes e os cabeçudos saem dentro do Seguici. Os gigantes dançam girando, e os cabeçudos, chamados aqui de nanos, ficam perto do público e encantam as crianças.",
+        "São três grupos de gigantes: os Gegants Vells, as peças mais antigas do cortejo atual; os Gegants Moros, estreados em 1851 e refeitos em 1985; e os Gegantons Negritos, de 1856 e 1859, hoje lembrados também como retrato de uma época de colonialismo (desde 2006 saem réplicas). Há os Nanos Vells, treze cabeçudos de 1865 liderados pelo Nano Capitão, e os Nanos Nous, que retratam tarragonenses da segunda metade do século XX."
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Tarragona: Seguici Popular",
+          "url": "https://www.tarragona.cat/cultura/festes-i-cultura-popular/santa-tecla/descobreix-la-festa/seguici-popular"
+        },
+        {
+          "name": "Wikipédia em catalão: Seguici Popular de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Seguici_Popular_de_Tarragona"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Balls parlats e danças",
+      "photo": "sight-santa-tecla-balls",
+      "text": [
+        "Os balls são as danças do Seguici; os balls parlats (“bailes falados”) misturam dança, diálogo e encenação, num teatro de rua em catalão que vale pela música e pelo gesto mesmo para quem não entende o texto. As primeiras apresentações completas são no dia 22."
+      ],
+      "highlights": [
+        {
+          "name": "Ball de Diables",
+          "photo": "sight-santa-tecla-correfoc",
+          "text": [
+            "Abre o Seguici. Recuperado em 1984, une pirotecnia e uma peça falada própria."
+          ]
+        },
+        {
+          "name": "Ball de Dames i Vells",
+          "photo": null,
+          "text": [
+            "Hoje fora do Seguici, apresenta-se durante a festa satirizando os poderes e os problemas da cidade, com humor e duplo sentido."
+          ]
+        },
+        {
+          "name": "Moixiganga",
+          "photo": null,
+          "text": [
+            "Grupo que forma torres baixas representando cenas da Paixão de Jesus. Aparece na Vigília e, no dia 18, num ato não oficial, coloca o lenço carmesim da festa diante da imagem da santa, perto da catedral."
+          ]
+        },
+        {
+          "name": "Bastons, pastorets, gitanes e outros",
+          "photo": null,
+          "text": [
+            "O cortejo tem ainda danças de bastões, de pastorinhos, de ciganas, de valencianos, dos Sete Pecados Capitais, dos Titãs e o Ball de Turcs i Cavallets, entre outros."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Tarragona: Seguici Popular",
+          "url": "https://www.tarragona.cat/cultura/festes-i-cultura-popular/santa-tecla/descobreix-la-festa/seguici-popular"
+        },
+        {
+          "name": "Wikipédia em catalão: Seguici Popular de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Seguici_Popular_de_Tarragona"
+        },
+        {
+          "name": "Wikipédia em catalão: Festes de Santa Tecla de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Festes_de_Santa_Tecla_de_Tarragona"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Correfoc e fogo",
+      "photo": "sight-santa-tecla-correfoc",
+      "text": [
+        "No correfoc, diabos e bestas avançam pelas ruas soltando fogos sobre quem quiser dançar por baixo. O grande é no dia 24, seguido da traca (uma longa sequência de estouros) e da última queima de fogos. Há também um Correfoc Petit, para crianças, na Rambla Nova no dia 20.",
+        "No dia 23, depois da procissão, há fogos de artifício junto ao mar, na Punta del Miracle. Se for entrar no correfoc, cubra braços, pernas e cabeça com algodão velho e use sapato fechado; se preferir só assistir, fique atrás e longe das bestas."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Festes de Santa Tecla de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Festes_de_Santa_Tecla_de_Tarragona"
+        },
+        {
+          "name": "Ajuntament de Tarragona: Seguici Popular",
+          "url": "https://www.tarragona.cat/cultura/festes-i-cultura-popular/santa-tecla/descobreix-la-festa/seguici-popular"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Concertos e atividades de rua",
+      "photo": "sight-santa-tecla-musica",
+      "text": [
+        "São dez dias de festa, com centenas de atividades organizadas por dezenas de grupos da cidade. A abertura, no dia 14, tem o anúncio do prefeito, a primeira tronada (salva de estouros) e concertos.",
+        "O dia 22 começa com a entrada dos músicos tradicionais na cidade, e a noite seguinte vira a Revetlla, com muitas apresentações até as matinades (alvorada com música) do dia 23. Baixe o programa oficial para escolher."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Festes de Santa Tecla de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Festes_de_Santa_Tecla_de_Tarragona"
+        },
+        {
+          "name": "Ajuntament de Tarragona: história da festa",
+          "url": "https://www.tarragona.cat/cultura/festes-i-cultura-popular/santa-tecla/tecla-700/historia"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Gastronomia e encontros nas praças",
+      "photo": "sight-santa-tecla-pracas",
+      "text": [
+        "A festa se vive de pé, nas praças da Part Alta, entre um ato e outro, e tem comidas e bebida próprias que vale procurar nos bares e confeitarias."
+      ],
+      "highlights": [
+        {
+          "name": "Braç de Santa Tecla",
+          "photo": null,
+          "text": [
+            "Doce tradicional cujo nome lembra a relíquia do braço da santa. No dia 20 há um gigante, de cerca de 75 metros, repartido em cerca de 2.000 porções."
+          ]
+        },
+        {
+          "name": "Espineta amb caragolins",
+          "photo": null,
+          "text": [
+            "Prato tradicional do dia 23: espineta (peixe em salga, de atum) com caracoizinhos, cebola, alho, berinjela, pimentão, ervas e azeitonas."
+          ]
+        },
+        {
+          "name": "Mamadeta",
+          "photo": null,
+          "text": [
+            "A bebida da festa: granizado de limão com licor Chartreuse verde e amarelo. É forte, apesar de refrescante."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Festes de Santa Tecla de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Festes_de_Santa_Tecla_de_Tarragona"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Patrimônio romano",
+      "photo": "sight-santa-tecla-amfiteatre",
+      "text": [
+        "Tarragona foi Tàrraco, capital de uma grande província romana, e o conjunto arqueológico é Patrimônio Mundial desde 2000. Os principais monumentos ficam perto dos lugares da festa, então dá para visitar de manhã e voltar às praças à tarde. Reserve ao menos meio dia."
+      ],
+      "highlights": [
+        {
+          "name": "Anfiteatro",
+          "photo": "sight-santa-tecla-amfiteatre",
+          "text": [
+            "Da segunda metade do século I, fora das muralhas e junto ao mar, para cerca de 14 mil pessoas. Na arena foi executado em 259 o bispo Frutuoso, e sobre o local se ergueram depois uma basílica visigótica e uma igreja românica, cujas ruínas você vê."
+          ]
+        },
+        {
+          "name": "Circo romano",
+          "photo": "sight-santa-tecla-circ",
+          "text": [
+            "Ficava entre a parte oficial da cidade, no alto, e os bairros que desciam até o porto, e recebia corridas de carros puxados a cavalos. Hoje se percorrem restos das arquibancadas e longas galerias abobadadas."
+          ]
+        },
+        {
+          "name": "Muralhas e Passeig Arqueològic",
+          "photo": "sight-santa-tecla-muralla",
+          "text": [
+            "São a construção romana mais antiga conservada da cidade, começada no fim do século III a.C. O Passeig Arqueològic é um jardim entre a muralha romana e uma contramuralha do século XVIII; repare na base de blocos enormes e nas torres."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Tàrraco",
+          "url": "https://ca.wikipedia.org/wiki/T%C3%A0rraco"
+        },
+        {
+          "name": "Wikipédia em catalão: Amfiteatre de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Amfiteatre_de_Tarragona"
+        },
+        {
+          "name": "Wikipédia em catalão: Muralles de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Muralles_de_Tarragona"
+        }
+      ]
+    }
+  ]
+}
