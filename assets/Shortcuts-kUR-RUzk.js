@@ -1,0 +1,1 @@
+import{i,n,r}from"./index-7kgRA0Zs.js";var t=r(),e=({links:r})=>t.jsx(`ul`,{className:`shortcuts`,children:r.map(r=>t.jsx(`li`,{children:t.jsxs(i,{to:r.to,"aria-label":r.name,children:[t.jsx(n,{name:r.icon}),r.name&&t.jsx(`span`,{className:`sc-long`,children:r.name}),t.jsx(`span`,{className:r.name&&`sc-short`,children:r.label})]})},r.to))});export{e as t};
