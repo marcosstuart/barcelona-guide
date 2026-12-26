@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://marcosstuart.github.io/barcelona-guide/sitemap.xml
