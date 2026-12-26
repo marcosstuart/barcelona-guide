@@ -9,7 +9,7 @@ import { Figure, Fold, FoldList, Sources } from '../components/SeeList'
 import { QuietMark, StateLegend, StateMark } from '../components/StateMark'
 import { Icon } from '../components/ui'
 import { consulted, museumPhoto, museumTypes, museumZones, museums, type Museum } from '../data/museums'
-import { found, heroOf, useTitle } from '../lib'
+import { found, heroOf, setSeen, useSaved, useTitle } from '../lib'
 
 const text = (m: Museum) => [m.name, m.area, museumTypes[m.type], ...m.text, m.tip, ...m.look].join(' ')
 
@@ -39,8 +39,9 @@ function Free() {
 function Item({ m, n, onMap, level = 3 }: { m: Museum; n: number; onMap: () => void; level?: 3 | 4 }) {
   const H = `h${level}` as 'h3' | 'h4'
   const photo = museumPhoto(m.id)
+  const seen = useSaved().seen.includes(`museu/${m.id}`)
   return (
-    <Fold id={m.id} photo={photo} line={<><strong>{n}. {m.name}</strong><span className="fine">{museumTypes[m.type]} · {m.area}{m.closed && ` · ${m.closed}`}</span></>}>
+    <Fold id={m.id} photo={photo} line={<><strong>{n}. {m.name}</strong><span className="fine">{museumTypes[m.type]} · {m.area}{m.closed && ` · ${m.closed}`}{seen && ' · Já vi'}</span></>}>
       {photo && <Figure photo={photo} sizes="(min-width: 900px) 56rem, 100vw" />}
       {m.text.map(p => <p key={p}>{p}</p>)}
       <p className="museum-tip">{m.tip} <StateMark state="recomendacao" /></p>
@@ -59,6 +60,7 @@ function Item({ m, n, onMap, level = 3 }: { m: Museum; n: number; onMap: () => v
       {m.note && <p className="fine">{m.note}</p>}
       {m.guide?.map(g => <p key={g.to}>Este museu entra na ficha <Link to={g.to}>{g.label}</Link> do guia.</p>)}
       <p className="actions">
+        <button type="button" className="chip" aria-pressed={seen} onClick={() => setSeen([`museu/${m.id}`], !seen)}><Icon name="check" />Já vi</button>
         <a className="btn btn-quiet" href={googleMaps(m)} target="_blank" rel="noreferrer" aria-label={`Abrir ${m.name} no Google Maps`}><Icon name="map" />Abrir no Google Maps</a>
         <a className="btn btn-quiet" href={m.website} target="_blank" rel="noreferrer" aria-label={`Site oficial: ${m.name}`}><Icon name="out" />Site oficial</a>
         <button type="button" className="btn btn-quiet" onClick={onMap}><Icon name="pin" />Ver no mapa abaixo</button>
@@ -75,8 +77,9 @@ export default function Museums() {
   const { search } = useLocation()
   const navigate = useNavigate()
   const [ask, setAsk] = useState<{ key: string } | null>(null)
-  const type = f.get('tipo'), sunday = f.flag('domingo'), kids = f.flag('criancas'), byZone = f.flag('bairro')
-  const list = museums.filter(m => (!type || m.type === type) && (!sunday.on || m.free.firstSunday) && (!kids.on || m.kids) && found(f.q, text(m)))
+  const type = f.get('tipo'), sunday = f.flag('domingo'), kids = f.flag('criancas'), left = f.flag('falta'), byZone = f.flag('bairro')
+  const { seen } = useSaved()
+  const list = museums.filter(m => (!type || m.type === type) && (!sunday.on || m.free.firstSunday) && (!kids.on || m.kids) && (!left.on || !seen.includes(`museu/${m.id}`)) && found(f.q, text(m)))
   const n = (m: Museum) => museums.indexOf(m) + 1
   const toMap = (key: string) => { setAsk({ key }); navigate({ search, hash: 'mapa' }) }
   // Limpar tira os filtros e a busca, mas mantém a ordem escolhida.
@@ -85,7 +88,7 @@ export default function Museums() {
   const parts = [{ id: 'gratis', title: 'Quando é grátis' }, { id: 'museus', title: 'Os museus', count: museums.length }, ...(list.length ? [{ id: 'mapa', title: 'Mapa' }] : []), { id: 'monumentos', title: 'Gaudí e monumentos' }]
   return (
     <article className="ficha">
-      <PageHeader cover title="Museus de Barcelona" sub="Arte, história, ciência, mar, design, música e programas com crianças" crumbs={[{ to: '/', label: 'Início' }]} photo={heroOf('placa-espanya-mnac')}>
+      <PageHeader cover title="Museus de Barcelona" sub="Arte, história, ciência, mar, design, música e programas com crianças" crumbs={[{ to: '/lugares', label: 'Lugares' }]} photo={heroOf('placa-espanya-mnac')}>
         <p className="read">Uma seleção de {museums.length} museus e centros de exposição, do Picasso ao museu do Barça. Toque em um nome para ver o que há lá dentro, quanto custa e quando abre. Preços e horários foram consultados em {consulted}, em pleno inverno: no verão alguns horários mudam.</p>
       </PageHeader>
       <Paged parts={parts}>
@@ -96,7 +99,7 @@ export default function Museums() {
       <Free />
       <Section id="museus" title="Os museus">
         <FilterBar q={f.q} onQ={f.onQ} categories={f.pick('tipo', options(museumTypes))}
-          toggles={[{ label: 'Grátis no 1.º domingo', ...sunday }, { label: 'Bom com crianças (sugestão)', ...kids }]}
+          toggles={[{ label: 'Grátis no 1.º domingo', ...sunday }, { label: 'Bom com crianças (sugestão)', ...kids }, { label: 'Ainda não vi', ...left }]}
           order={{ value: byZone.on ? 'bairro' : 'tema', onChange: v => { if ((v === 'bairro') !== byZone.on) byZone.toggle() }, options: [{ value: 'tema', label: 'Por tema' }, { value: 'bairro', label: 'Por bairro' }] }}
           count={list.length} noun={['museu', 'museus']} clear={clear} />
         {byZone.on ? museumZones.map(z => ({ z, some: list.filter(m => m.zone === z.id) })).filter(g => g.some.length > 0).map(({ z, some }) => (

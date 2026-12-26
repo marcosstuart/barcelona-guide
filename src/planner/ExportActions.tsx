@@ -165,7 +165,7 @@ export default function ExportActions({ trip, plan, readOnly, say, share, childr
           {option('down', 'Baixar PDF', 'A programação completa, para ler ou imprimir', savePdf)}
           {option('calendar', 'Adicionar ao calendário', 'Um evento por parada (arquivo ICS)', calendar)}
           {hasMap && option('map', 'Baixar para o Google Maps', 'Todas as paradas num mapa (arquivo KML)', maps, { 'aria-describedby': 'mv-kml' })}
-          {option('days', 'Copiar texto', 'Para colar numa mensagem ou nota', copy)}
+          {option('copy', 'Copiar texto', 'Para colar numa mensagem ou nota', copy)}
           {option('print', 'Imprimir', 'Direto na impressora', () => window.print(), { className: 'mv-send-print' })}
         </ul>
         <div role="status" ref={noteBox}>
@@ -173,7 +173,7 @@ export default function ExportActions({ trip, plan, readOnly, say, share, childr
           {note && <Notice kind={note.bad ? 'atencao' : 'dica'} title={note.title}>{note.text}{note.mail && <> Se o e-mail não abriu, <a href={note.mail}>abra-o por aqui</a>.</>}</Notice>}
         </div>
         {manual && <label className="mv-field mv-linkbox mv-manual"><span>Programação em texto</span><textarea readOnly rows={8} value={manual} onFocus={e => e.target.select()} /></label>}
-        {hasMap && <KmlHelp id="mv-kml" />}
+        {hasMap && <details className="mv-more mv-kml-how"><summary>Como pôr no Google Maps</summary><KmlHelp id="mv-kml" /></details>}
       </div>
     </>
   )

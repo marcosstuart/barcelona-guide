@@ -1,6 +1,6 @@
 /** Minha viagem: viagens guardadas só neste dispositivo, e o código de partilha por link. */
 import { useSyncExternalStore } from 'react'
-import { WHY, isDate, isTime, places, bases, routes } from './engine.ts'
+import { WHY, isDate, isTime, places, bases, routeById } from './engine.ts'
 import type { Trip } from './types'
 
 const KEY = 'barcelona-guide-viagens'
@@ -62,7 +62,7 @@ export function clean(v: any): Trip | null {
   const okBase = (b: unknown): b is string => typeof b === 'string' && (!bases.length || bases.some(x => x.id === b))
   const seen = new Set<string>(), whole = (x: any, max: number) => Number.isInteger(x) && x >= 0 && x < max
   // horas e textos do roteiro só valem enquanto o roteiro existir com esses passos
-  const src = typeof v.src === 'string' ? routes.find(r => r.id === v.src) : undefined, step = (d: any, n: any) => !!src?.dias[d]?.passos?.[n]
+  const src = typeof v.src === 'string' ? routeById(v.src) : undefined, step = (d: any, n: any) => !!src?.dias[d]?.passos?.[n]
   const okStep = (x: unknown) => typeof x === 'string' && /^\d+\.\d+$/.test(x) && step(+x.split('.')[0], +x.split('.')[1])
   const days = v.days.map((d: any, i: number) => ({
     sleep: okBase(d?.sleep) ? d.sleep : 'barcelona',

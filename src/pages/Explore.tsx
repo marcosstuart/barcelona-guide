@@ -21,7 +21,7 @@ export default function Explore() {
     (!favs.on || fav.includes(a.id)) &&
     f.hit(`/lugar/${a.id}`, ...placeText(a)))
   const awayFav = favs.on && !cat && !theme ? beyond.filter(b => fav.includes(b.id) && f.hit(`/catalunha/${b.id}`, ...placeText(b))) : []
-  const visited = attractions.filter(a => seen.includes(a.id)).length
+  const visited = list.filter(a => seen.includes(a.id)).length
 
   const groups = categories.map(c => ({ ...c, items: list.filter(a => a.category === c.id) })).filter(g => g.items.length > 0)
 
@@ -29,7 +29,7 @@ export default function Explore() {
     <>
       <PageHeader cover title="Lugares" sub="22 lugares em Barcelona" photo={heroOf('park-guell')}>
         <p className="lead">Uma pequena colônia romana, uma capital medieval, uma cidade modernista. Escolha por onde começar.</p>
-        <Shortcuts links={[{ to: '/museus', icon: 'museum', label: 'Museus de Barcelona' }, { to: '/ja-vi', icon: 'check', label: 'Já vi' }]} />
+        <Shortcuts links={[{ to: '/museus', icon: 'museum', label: 'Museus de Barcelona' }]} />
       </PageHeader>
       <Paged parts={[...groups.map(g => ({ id: g.id, title: g.short })), awayFav.length > 0 && { id: 'catalunha', title: 'Catalunha' }]}>
       <div className="wrap">

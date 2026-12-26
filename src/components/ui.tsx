@@ -15,6 +15,7 @@ export function Picture({ photo, sizes, eager, className }: { photo?: Photo; siz
       sizes={sizes}
       width={photo.width}
       height={photo.height}
+      style={photo.focus ? { objectPosition: photo.focus } : undefined}
       alt={photo.alt}
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}

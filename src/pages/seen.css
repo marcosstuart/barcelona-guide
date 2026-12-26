@@ -18,12 +18,16 @@
 .seen-done .seen-thumb { opacity: .55; }
 .seen-done p a { color: var(--soft); }
 .seen-show { align-items: center; margin-top: 40px; }
-.seen-group { margin-top: 24px; border-top: 3px solid var(--ink); }
+.seen-group { margin-top: 24px; border-top: 1px solid var(--line); }
+.seen-show + .seen-group { border-top: 3px solid var(--ink); }
+.seen h2 + .fine { margin-top: 10px; }
+.seen-bar + .fine { margin-top: 12px; }
+.seen-check { margin-right: -10px; }
 .seen-group summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 16px; padding-block: 16px 8px; cursor: pointer; list-style: none; }
 .seen-group summary::-webkit-details-marker { display: none; }
 .seen-group summary h2 { margin: 0; }
-.seen-group summary h2::after { content: '+'; margin-left: 10px; color: var(--clay); font-family: var(--text); }
-.seen-group details[open] summary h2::after { content: '−'; }
+.seen-group summary .fine::after { content: '+'; display: inline-block; width: 1em; margin-left: 10px; color: var(--clay); font-size: 1.25rem; font-weight: 600; text-align: center; }
+.seen-group details[open] summary .fine::after { content: '−'; }
 .seen-group summary .seen-bar { grid-column: 1 / -1; max-width: none; height: 6px; }
 .seen-clear { margin-top: 40px; }
 .seen-clear button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

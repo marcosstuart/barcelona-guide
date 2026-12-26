@@ -5,7 +5,7 @@ import { PageHeader } from '../components/PageHeader'
 import { Icon, Picture } from '../components/ui'
 import { access, type Access } from '../data/day-trips'
 import { heroOf, normalise, useTitle } from '../lib'
-import { activeTrip, addStop, bases, createTrip, fromRoute, isDate, isoDate as iso, lastDate, places, routes, ticket } from '../planner/engine'
+import { activeTrip, addStop, bases, createTrip, fromRoute, isDate, isoDate as iso, lastDate, places, startRoutes as routes, ticket } from '../planner/engine'
 import { ActiveTripBanner } from '../planner/ActiveTripBanner'
 import { baseLabel } from '../planner/ui/common'
 import StoreNotice from '../planner/ui/StoreNotice'
@@ -180,6 +180,7 @@ const Search = ({ label, value, onChange }: { label: string; value: string; onCh
 
 function NewTripForm() {
   const navigate = useNavigate()
+  const trips = useTrips()
   const [params] = useSearchParams()
   const asked = useAsked()
   const wanted = params.get('roteiro')
@@ -225,6 +226,9 @@ function NewTripForm() {
       const trip = start === 'roteiro'
         ? fromRoute(routeId, { date, mode, pace })
         : createTrip({ date, days, from, to, mode, pace, places: start === 'livre' ? picked : [], fora: outside })
+      // Duas viagens com o mesmo nome confundem a lista: a segunda ganha número.
+      const names = new Set(trips.map(t => t.name))
+      if (names.has(trip.name)) { let n = 2; while (names.has(`${trip.name} (${n})`)) n++; trip.name = `${trip.name} (${n})` }
       saveTrip(trip)
       navigate(tripUrl(trip.id), { state: { aviso: leftOut(trip, trip.out.map(o => o.p)) } })
     } catch {
@@ -293,7 +297,8 @@ function NewTripForm() {
 function RoutePicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
   const [q, setQ] = useState('')
   const term = normalise(q.trim())
-  const list = routes.filter(r => normalise(r.nome).includes(term))
+  // "3 dias" também acha: o número de dias entra na busca.
+  const list = routes.filter(r => normalise(`${r.nome} ${r.dias.length} dias ${r.dias.length} dia`).includes(term))
   const chosen = routes.find(r => r.id === value)
   const [open, setOpen] = useState(!value)
   // O roteiro que veio no endereço chega já escolhido: a lista recolhe e não se atravessa 47 opções para continuar.

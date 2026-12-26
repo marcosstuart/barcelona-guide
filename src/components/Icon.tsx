@@ -29,6 +29,8 @@ const paths = {
   undo: 'M8.500 5L4 9.500 8.500 14M4 9.500h10a6 6 0 0 1 0 12h-3',
   sliders: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5',
   lock: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',
+  copy: 'M9 9h11v11H9zM15 9V4H4v11h5',
+  jar: 'M8 3.500h8v3H8zM7 6.500h10l1.500 3v10.500h-13V9.500zM9 13h6',
   unlock: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 6.800-1.200',
 }
 export type IconName = keyof typeof paths

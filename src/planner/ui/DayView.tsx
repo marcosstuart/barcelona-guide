@@ -286,7 +286,6 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
           <div><dt>Tempo livre</dt><dd>{dur(day.freeMin)}</dd></div>
           <div><dt>Horário</dt><dd>{visits.length || legMin ? `${day.start}–${day.end}` : '—'}</dd></div>
         </dl>
-        <DayRoute day={mapDay(trip, day)} of={`dia ${i + 1}`} />
         <CostBox label="Ingressos do dia" cost={day.cost} days={[day]} people={trip.people} />
         <Warns list={elsewhere} />
         {trouble.list.length > 0 && (
@@ -307,22 +306,6 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
               <button key={v.stop.k} type="button" className="mv-link" onClick={() => document.getElementById(stopDomId(v.stop.k))?.focus()}>{v.place.nome}</button>
             ))}
           </p>
-        )}
-        {!readOnly && (
-          <div className="mv-day-actions">
-            <button type="button" className="chip" aria-pressed={!!raw.lock} onClick={() => apply(t => patchDay(t, i, { lock: raw.lock ? undefined : true }), raw.lock ? 'Dia desbloqueado.' : 'Dia bloqueado: reorganizar não mexe nele.')}>
-              <Icon name={raw.lock ? 'lock' : 'unlock'} />{raw.lock ? 'Dia bloqueado' : 'Bloquear dia'}
-            </button>
-            <button type="button" className="btn btn-quiet" disabled={trip.days.length >= 21} onClick={() => { if (apply(t => addDay(t, i), `Novo dia ${i + 2} criado.`)) { goDay(i + 1); toTitle() } }}><Icon name="plus" />Dia depois deste</button>
-            <button type="button" id="mv-del-day" className="btn btn-quiet" disabled={trip.days.length <= 1} aria-expanded={confirming} onClick={() => setConfirming(!confirming)}><Icon name="trash" />Remover dia</button>
-          </div>
-        )}
-        {confirming && (
-          <div className="mv-confirm" role="group" aria-label="Confirmar remoção do dia">
-            <p>Remover o dia {i + 1}? {raw.stops.length ? 'As paradas dele vão para “Ficou de fora”.' : 'Ele não tem paradas.'}</p>
-            <button type="button" className="btn" onClick={() => { setConfirming(false); if (apply(t => removeDay(t, i), `Dia ${i + 1} removido.`)) { goDay(Math.max(0, i - 1)); toTitle() } }}>Remover</button>
-            <button type="button" className="btn btn-quiet" onClick={() => { setConfirming(false); document.getElementById('mv-del-day')?.focus() }}>Cancelar</button>
-          </div>
         )}
       </header>
 
@@ -360,6 +343,7 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
         </ol>
       )}
 
+      <DayRoute day={mapDay(trip, day)} of={`dia ${i + 1}`} />
       {!readOnly && <PutOff trip={trip} i={i} apply={apply} goDay={goDay} />}
 
       {!readOnly && (
@@ -373,6 +357,22 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
           <Suggestions id="mv-suggest" title="Sugestões para este dia" list={tips.filter(s => raw.stops.length || !choice.includes(s.p))} onAdd={add} />
           {adding && <AddPlace trip={trip} day={i} onPick={add} onClose={() => setAdding(false)} />}
         </>
+      )}
+      {!readOnly && (
+        <div className="mv-day-actions mv-day-manage">
+          <button type="button" className="chip" aria-pressed={!!raw.lock} onClick={() => apply(t => patchDay(t, i, { lock: raw.lock ? undefined : true }), raw.lock ? 'Dia desbloqueado.' : 'Dia bloqueado: reorganizar não mexe nele.')}>
+            <Icon name={raw.lock ? 'lock' : 'unlock'} />{raw.lock ? 'Dia bloqueado' : 'Bloquear dia'}
+          </button>
+          <button type="button" className="btn btn-quiet" disabled={trip.days.length >= 21} onClick={() => { if (apply(t => addDay(t, i), `Novo dia ${i + 2} criado.`)) { goDay(i + 1); toTitle() } }}><Icon name="plus" />Dia depois deste</button>
+          <button type="button" id="mv-del-day" className="btn btn-quiet" disabled={trip.days.length <= 1} aria-expanded={confirming} onClick={() => setConfirming(!confirming)}><Icon name="trash" />Remover dia</button>
+        </div>
+      )}
+      {confirming && (
+        <div className="mv-confirm" role="group" aria-label="Confirmar remoção do dia">
+          <p>Remover o dia {i + 1}? {raw.stops.length ? 'As paradas dele vão para “Ficou de fora”.' : 'Ele não tem paradas.'}</p>
+          <button type="button" className="btn" onClick={() => { setConfirming(false); if (apply(t => removeDay(t, i), `Dia ${i + 1} removido.`)) { goDay(Math.max(0, i - 1)); toTitle() } }}>Remover</button>
+          <button type="button" className="btn btn-quiet" onClick={() => { setConfirming(false); document.getElementById('mv-del-day')?.focus() }}>Cancelar</button>
+        </div>
       )}
     </section>
   )

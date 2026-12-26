@@ -197,3 +197,10 @@
   .mv-print .mv-cost-list dd { color: #000; margin-bottom: 3px; }
   .mv-print .notice { background: none; border-color: #000; }
 }
+
+/* Ações da viagem: alturas iguais; no celular, "Enviar ou baixar" ocupa a linha. As ações de gerir o dia vêm depois da lista. */
+.mv-actions .btn { min-height: 48px; }
+@media (max-width: 599px) { .mv-actions > .btn:first-child { flex: 1 0 100%; } }
+.mv-day-manage { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
+.mv-kml-how { margin-top: 8px; }
+.mv-more .mv-people { margin-top: 12px; }

@@ -6,7 +6,7 @@ import { Hits } from '../components/Hits'
 import { Notice } from '../components/Notice'
 import { Actions, PageHeader } from '../components/PageHeader'
 import { Group, MainList, Paged } from '../components/Paged'
-import { Shortcuts } from '../components/Shortcuts'
+import { Intro, Shortcuts } from '../components/Shortcuts'
 import { Items, dishCard, foodPhotoOf as photoOf } from '../components/Taste'
 import { Credit, Picture } from '../components/ui'
 import { dishes, drinks, experiences, firstTastes, foodCalendar, foodIntro, foodRegions, products, sweets, type FoodEntry, type FoodItem } from '../data/food'
@@ -69,10 +69,10 @@ export default function Food() {
   return (
     <>
       <PageHeader cover title="Comida" sub="O que comer, beber e provar na Catalunha" photo={photoById('comida-calcots') ?? photoOf('pa-amb-tomaquet')}>
-        {foodIntro.map(p => <p key={p} className="read">{p}</p>)}
+        <Intro text={foodIntro} />
         <Shortcuts links={[
           { to: '/comida/pratos', icon: 'cup', label: 'Pratos e doces' },
-          { to: '/comida/despensa', icon: 'grid', label: 'Produtos e bebidas' },
+          { to: '/comida/despensa', icon: 'jar', label: 'Produtos e bebidas' },
           { to: '/comida/regioes', icon: 'pin', label: 'Por região', name: 'Especialidades por região' },
         ]} />
       </PageHeader>

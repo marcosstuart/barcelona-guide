@@ -33,6 +33,8 @@ export type Photo = {
   file: string
   width: number
   height: number
+  /** Ponto que não pode ficar fora do recorte (object-position), quando o centro não serve */
+  focus?: string
   alt: string
   caption: string
   title: string

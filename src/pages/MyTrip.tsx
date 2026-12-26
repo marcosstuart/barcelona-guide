@@ -262,15 +262,14 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
           {!readOnly && (started || done.feito + done.pulado > 0) && done.total > 0 && (
             <p className="mv-progress"><progress aria-label="Paradas feitas" max={done.total} value={done.feito} /> {done.feito} de {done.total} {done.total === 1 ? 'parada feita' : 'paradas feitas'}{done.pulado > 0 && `, ${done.pulado} ${done.pulado === 1 ? 'pulada' : 'puladas'}`}</p>
           )}
-          <CostBox label="Ingressos da viagem" cost={p.cost} days={p.days} mode={trip.mode} people={trip.people} />
-          {!readOnly && (
+          <CostBox label="Ingressos da viagem" cost={p.cost} days={p.days} mode={trip.mode} people={trip.people} extra={!readOnly && (
             <label className="mv-field mv-people"><span>Adultos</span>
               <select value={trip.people ?? 1} onChange={e => { const people = Number(e.target.value); apply(t => patchTrip(t, { people }), `Conta de ingressos para ${people} ${people === 1 ? 'adulto' : 'adultos'}.`) }}>
                 {Array.from({ length: Math.max(8, trip.people ?? 1) }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
               </select>
               {(trip.people ?? 1) > 1 && !p.cost.eur && <small>Nenhum ingresso com preço entra na conta: o total não muda com o número de adultos.</small>}
             </label>
-          )}
+          )} />
           <ExportActions trip={trip} plan={p} readOnly={readOnly} say={say} share={share}>
             {!readOnly && (
               <>
@@ -284,9 +283,8 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
               </>
             )}
           </ExportActions>
-          {!readOnly && <p className="fine" id="mv-organise-help">Ao reorganizar, paradas e dias bloqueados, durações e horas marcadas ficam como estão, e o que já foi feito também. O que você muda de dia ou de ordem fica onde pôs.{(trip.src || trip.days.some(d => d.ms)) && ' As bases de dormida e a sequência do roteiro são mantidas.'}{started && !over && ' Os dias que já passaram não mudam.'}</p>}
           {link && <label className="mv-field mv-linkbox"><span>Link da viagem</span><input readOnly value={link} onFocus={e => e.target.select()} /></label>}
-          {!readOnly && <div id="mv-settings" hidden={!settings}>{settings && <Settings trip={trip} apply={apply} />}</div>}
+          {!readOnly && <div id="mv-settings" hidden={!settings}><p className="fine" id="mv-organise-help">Ao reorganizar, paradas e dias bloqueados, durações e horas marcadas ficam como estão, e o que já foi feito também. O que você muda de dia ou de ordem fica onde pôs.{(trip.src || trip.days.some(d => d.ms)) && ' As bases de dormida e a sequência do roteiro são mantidas.'}{started && !over && ' Os dias que já passaram não mudam.'}</p>{settings && <Settings trip={trip} apply={apply} />}</div>}
         </div>
 
         <div className="mv-toast" aria-live="polite" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
@@ -308,7 +306,6 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
           </Notice>
         )}
         <Warns list={p.warns} />
-        <details className="mv-key"><summary>O que significam os estados</summary><Legend /></details>
 
         <nav className="mv-tabs" aria-label="Dias da viagem" ref={tabs}>
           <button type="button" aria-current={day === -1 ? 'true' : undefined} onClick={() => goDay(-1)}>Visão geral</button>
@@ -357,6 +354,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
           </aside>
         </div>
 
+        <details className="mv-key"><summary>O que significam os estados</summary><Legend /></details>
         {trip.out.length > 0 && (
           <section className="mv-out" aria-labelledby="mv-out-title">
             <h2 id="mv-out-title">Ficou de fora</h2>

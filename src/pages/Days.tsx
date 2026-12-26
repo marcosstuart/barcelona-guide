@@ -10,7 +10,7 @@ import { linkFirst } from '../components/Linked'
 import { Notice } from '../components/Notice'
 import { Timeline } from '../components/Timeline'
 import { Block8, Icon } from '../components/ui'
-import { addToTrip, ticketLong } from '../cost'
+import { ticketLong } from '../cost'
 import { access } from '../data/day-trips'
 import { useStory } from '../data/ficha'
 import { itineraries, type Itinerary, type Stop } from '../data/itineraries'
@@ -83,7 +83,7 @@ export default function Days() {
       header={{
         title: d.title, sub: d.theme, photo: photoById(d.photoId),
         crumbs: [{ to: '/roteiros', label: 'Roteiros' }, { to: '/tres-dias', label: 'Barcelona em três dias' }],
-        actions: { id: `tres-dias/${d.day}`, title: `Barcelona em três dias: ${d.title}`, trip: { to: addToTrip(itineraries.flatMap(x => x.stops.filter(s => s.kind === 'principal').map(s => s.placeId)), 3)!, kind: 'itinerario' } },
+        actions: { id: `tres-dias/${d.day}`, title: `Barcelona em três dias: ${d.title}`, trip: { to: '/minha-viagem?roteiro=barcelona-em-tres-dias', kind: 'itinerario' } },
       }}
       tabs={
         <div className="wrap">

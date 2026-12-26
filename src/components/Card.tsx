@@ -29,7 +29,7 @@ export function Card({ to, title, kicker, text, photo, facts, id, row, big }: Ca
         <h3><Link to={to}>{title}</Link></h3>
         {kicker && <p className="card-kicker">{kicker}</p>}
         <p className="card-sum">{text}</p>
-        <p className="card-facts">{[...facts, seen && 'Visitado'].filter(Boolean).join(' · ')}</p>
+        <p className="card-facts">{[...facts, seen && 'Visitado'].filter(Boolean).join('\u00a0· ')}</p>
       </div>
     </li>
   )

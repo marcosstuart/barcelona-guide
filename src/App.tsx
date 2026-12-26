@@ -37,7 +37,7 @@ const nav: { to: string; label: React.ReactNode; icon: IconName; /** no celular 
   { to: '/lugares', label: 'Lugares', icon: 'grid' },
   { to: '/mapa', label: 'Mapa', icon: 'map' },
   { to: '/passeios', label: 'Passeios', icon: 'sun' },
-  { to: '/museus', label: 'Museus', icon: 'museum', wide: true },
+  { to: '/museus', label: 'Museus', icon: 'museum' },
   { to: '/roteiros', label: 'Roteiros', icon: 'days' },
   { to: '/catalunha', label: 'Catalunha', icon: 'peaks' },
   { to: '/comida', label: 'Comida', icon: 'cup' },

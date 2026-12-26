@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useEffect, useRef, useState, type InputHTMLAttributes } from 'react'
 import { Notice } from '../../components/Notice'
 import { StateMark, stateName } from '../../components/StateMark'
@@ -27,7 +28,7 @@ export const Warns = ({ list }: { list: Warn[] }) => list.length ? (
 ) : null
 
 /** Total por adulto, com o que entra na conta e o que ficou de fora. `open`: tudo à vista, para o papel. */
-export function CostBox({ label, cost, days, mode, people, open }: { label: string; cost: Cost; days: PlanDay[]; mode?: Mode; people?: number; open?: boolean }) {
+export function CostBox({ label, cost, days, mode, people, open, extra }: { label: string; cost: Cost; days: PlanDay[]; mode?: Mode; people?: number; open?: boolean; /** Controle que pertence à conta (número de adultos): vai para dentro do detalhe */ extra?: ReactNode }) {
   const c = costDetail(days)
   const body = (
     <dl className="mv-cost-list">
@@ -41,7 +42,7 @@ export function CostBox({ label, cost, days, mode, people, open }: { label: stri
       <p className="mv-head-cost"><strong>{label}:</strong> {costText(cost).replace(/ €/g, '\u00a0€')}.</p>
       {groupText(cost, people) && <p className="mv-sub">{groupText(cost, people).replace(/ €/g, '\u00a0€')}</p>}
       {mode && <p className="mv-sub">{costOutside(mode)}</p>}
-      {(open || c.included.length + c.unknown.length + c.options.length === 0) ? open && body : <details className="mv-more"><summary>Quais ingressos entram nesta conta</summary>{body}</details>}
+      {(open || c.included.length + c.unknown.length + c.options.length === 0) ? <>{open && body}{extra}</> : <details className="mv-more"><summary>Quais ingressos entram nesta conta{extra ? ' e para quantos adultos' : ''}</summary>{body}{extra}</details>}
     </div>
   )
 }

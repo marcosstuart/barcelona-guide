@@ -50,6 +50,8 @@ const groups: Group[] = [
   { id: 'pratos', title: 'Pratos para provar', verb: 'Já provei', items: food },
 ]
 const all = groups.flatMap(g => g.items)
+/** Para o total, um lugar que aparece duas vezes (passeio e destino) conta uma só. */
+const unique = [...new Map(all.map(i => [[...i.keys].sort().join(), i])).values()]
 const parts = [{ id: 'a-seguir', title: 'O que ver a seguir' }, ...groups.map(g => ({ id: g.id, title: g.title }))]
 
 /* Prioridade: os lugares do roteiro de três dias (na numeração do guia, que começa pelos ícones), o resto de Barcelona, passeios, destinos e museus.
@@ -82,7 +84,7 @@ export default function Seen() {
   const [params, setParams] = useSearchParams()
   const onlyLeft = params.get('mostrar') === 'falta'
   const show = (left: boolean) => setParams(left ? { mostrar: 'falta' } : {}, { replace: true })
-  const done = count(all, seen)
+  const done = count(unique, seen)
   // Um lugar que já apareceu como outro item (passeio e destino) não se repete.
   const taken = new Set<string>()
   const next = ranked.filter(i => !isSeen(i, seen) && !i.keys.some(k => taken.has(k)) && i.keys.map(k => taken.add(k))).slice(0, NEXT)
@@ -90,8 +92,8 @@ export default function Seen() {
   return (
     <>
       <PageHeader title="Já vi" sub="Marque o que já conhece e veja o que falta" crumbs={[{ to: '/', label: 'Início' }]}>
-        <p className="seen-total"><strong>{done} de {all.length}</strong> vistos</p>
-        <Bar done={done} total={all.length} label="Progresso total" />
+        <p className="seen-total"><strong>{done} de {unique.length}</strong> vistos</p>
+        <Bar done={done} total={unique.length} label="Progresso total" />
         <p className="fine">As marcações ficam só neste aparelho e valem também para o botão "Visitado" das fichas.</p>
       </PageHeader>
       <Paged parts={parts}>

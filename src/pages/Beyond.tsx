@@ -57,9 +57,8 @@ export default function Beyond() {
         <p className="lead">Vinte destinos, dez festas e tradições e nove roteiros, da Costa Brava aos Pireneus.</p>
         <Shortcuts links={[
           { to: '/catalunha/mapa', icon: 'map', label: 'Mapa', name: 'Mapa da Catalunha' },
-          { to: '/catalunha/rotas', icon: 'peaks', label: 'Roteiros', name: 'Roteiros na Catalunha' },
-          { to: '/roteiros', icon: 'trip', label: '2 a 7 dias', name: 'Todos os roteiros, de 2 a 7 dias' },
-          { to: '/catalunha/calendario', icon: 'days', label: 'Calendário', name: 'Calendário de festas' },
+          { to: '/catalunha/rotas', icon: 'days', label: 'Roteiros', name: 'Roteiros na Catalunha' },
+          { to: '/catalunha/calendario', icon: 'flame', label: 'Calendário', name: 'Calendário de festas' },
         ]} />
       </PageHeader>
       <Paged parts={[{ id: 'lugares', title: 'Os lugares' }, { id: 'categorias', title: 'O que fazer' }]}>
@@ -99,7 +98,7 @@ function Category({ c }: { c: (typeof regionCategories)[number] }) {
         {c.id === 'festas' && festivalsIntro.map(p => <p key={p} className="read">{p}</p>)}
         <Shortcuts links={[
           { to: `/catalunha/mapa?categoria=${c.id}`, icon: 'map', label: 'Ver no mapa' },
-          ...(c.id === 'festas' ? [{ to: '/catalunha/calendario', icon: 'days', label: 'Calendário', name: 'Calendário de festas' }, { to: '/tradicoes', icon: 'flame', label: 'Tradições' }] satisfies Shortcut[] : []),
+          ...(c.id === 'festas' ? [{ to: '/catalunha/calendario', icon: 'calendar', label: 'Calendário', name: 'Calendário de festas' }, { to: '/tradicoes', icon: 'flame', label: 'Tradições' }] satisfies Shortcut[] : []),
         ]} />
       </PageHeader>
       <Paged parts={[{ id: 'lugares', title: 'Os lugares' }, { id: 'categorias', title: 'Outras categorias' }]}>
@@ -161,7 +160,7 @@ export function RegionRoutes() {
     <>
       <PageHeader cover title="Roteiros na Catalunha" sub="De um dia a uma semana" crumbs={[catalonia, { to: '/roteiros', label: 'Roteiros' }]} photo={heroOf('besalu')}>
         <p className="lead">São propostas editoriais, não horários fechados. Confirme os transportes antes de sair.</p>
-        <Shortcuts links={[{ to: '/roteiros', icon: 'trip', label: 'Todos os roteiros' }, { to: '/passeios', icon: 'sun', label: 'Passeios de um dia' }]} />
+        <Shortcuts links={[{ to: '/roteiros', icon: 'days', label: 'Todos os roteiros' }, { to: '/passeios', icon: 'sun', label: 'Passeios de um dia' }]} />
       </PageHeader>
       <Paged parts={[list.length > 0 && { id: 'ideias', title: 'Um ou dois dias' }, long.length > 0 && { id: 'longos', title: 'Até sete dias, hora a hora' }]}>
       <div className="wrap">

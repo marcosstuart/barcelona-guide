@@ -11,7 +11,8 @@ import { TransitSteps } from '../components/TransitSteps'
 import { TransportInfo, TransportList, fareFacts, hasTransport, transitIds } from '../components/Transport'
 import { Blocks } from '../components/ui'
 import { WalkMap, walkTitle } from '../components/WalkMap'
-import { addToTrip, modeOf } from '../cost'
+import { addToTrip, modeOf, plannerIds } from '../cost'
+import { driveTime } from '../roads'
 import { separatePoints } from '../data/access'
 import { attractions } from '../data/attractions'
 import { beyond, type BeyondPlace } from '../data/beyond'
@@ -92,7 +93,7 @@ export default function PlacePage() {
       header={{
         title: place.name,
         photo: heroOf(id),
-        sub: cat ? cat.title : away && [group?.title, away.region, away.km && `cerca de ${away.km} km de Barcelona por estrada`].filter(Boolean).join(' · '),
+        sub: cat ? cat.title : away && [group?.title, away.region, away.km && `cerca de ${away.km} km de Barcelona por estrada${driveTime(plannerIds(id)[0] ?? id) ? ` (cerca de ${driveTime(plannerIds(id)[0] ?? id)} de carro, só a ida)` : ''}`].filter(Boolean).join(' · '),
         crumbs: cat ? [{ to: '/lugares', label: 'Lugares' }, { to: `/lugares?categoria=${cat.id}`, label: cat.short }] : [{ to: '/catalunha', label: 'Catalunha' }, { to: `/catalunha/categoria/${group!.id}`, label: group!.title }],
         actions: { id, title: place.name, trip: trip ? { to: trip, kind: 'lugar' } : undefined },
       }}

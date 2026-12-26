@@ -6,7 +6,7 @@ import { FilterBar, noFavourites, useFilters } from '../components/FilterBar'
 import { PageHeader } from '../components/PageHeader'
 import { Group, Paged } from '../components/Paged'
 import { SeeList } from '../components/SeeList'
-import { Shortcuts } from '../components/Shortcuts'
+import { Intro, Shortcuts } from '../components/Shortcuts'
 import { beyond } from '../data/beyond'
 import { traditionGroups, traditions, traditionsIntro, type Tradition } from '../data/traditions'
 import { photoById, useSaved, useTitle } from '../lib'
@@ -36,8 +36,8 @@ export default function Traditions() {
   return (
     <>
       <PageHeader cover title="Tradições" sub="O que a Catalunha celebra, e onde e quando você pode ver" photo={photoOf('castells')}>
-        {traditionsIntro.map(p => <p key={p} className="read">{p}</p>)}
-        <Shortcuts links={[{ to: '/catalunha/calendario', icon: 'days', label: 'Calendário de festas' }, { to: '/catalunha/categoria/festas', icon: 'flame', label: 'Festas na Catalunha' }]} />
+        <Intro text={traditionsIntro} />
+        <Shortcuts links={[{ to: '/catalunha/calendario', icon: 'flame', label: 'Calendário de festas' }, { to: '/catalunha/categoria/festas', icon: 'peaks', label: 'Festas na Catalunha' }]} />
       </PageHeader>
       <Paged parts={[...groups.filter(g => g.list.length > 0).map(g => ({ id: g.id, title: g.title })), { id: 'festas', title: 'Onde ver tudo junto' }]}>
       <div className="wrap">

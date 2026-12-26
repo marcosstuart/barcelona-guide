@@ -7,6 +7,7 @@
 import raw from '../data/planner.json' with { type: 'json' }
 import paidRaw from '../data/paid-inside.json' with { type: 'json' }
 import type { TransitOption } from '../data/types'
+import { itineraries } from '../data/itineraries.ts'
 import type { Cost, CostDetail, Day, Hours, HoursRule, Mode, NewTrip, PBase, PPlace, PRoute, PaidOption, Pace, Plan, PlanDay, RouteStep, Row, State, Stop, Trip, Warn } from './types'
 
 const D = raw as any
@@ -16,7 +17,15 @@ export const routes: PRoute[] = D.roteiros
 /** Atrações pagas dentro de lugares de acesso livre (src/data/paid-inside.json). */
 const paidInside = paidRaw as unknown as Record<string, { nome: string; principal?: true; lugar?: string; adulto: number | null; porData?: ByDate[]; texto?: string; fonte?: string; horario?: Omit<Hours, 'est'> }[]>
 type ByDate = { de: string; ate?: string; adulto: number }
-const routeMap = new Map(routes.map(r => [r.id, r]))
+/** Os três dias da casa, tal como o guia os montou: as paradas principais de cada dia, na ordem do guia, cada lugar uma vez. */
+export const houseRoute: PRoute = {
+  id: 'barcelona-em-tres-dias', tipo: 'roteiro', nome: 'Barcelona em três dias', carro: 'não',
+  dias: itineraries.map(d => ({ dorme: 'barcelona', paradas: [...new Set(d.stops.filter(s => s.kind === 'principal').map(s => s.placeId))].filter(id => places.some(p => p.id === id)).map((p, n) => ({ p, min: null, hora: '', n })) })),
+}
+/** O que se oferece em "Partir de um roteiro": primeiro os três dias da casa. */
+export const startRoutes: PRoute[] = [houseRoute, ...routes]
+const routeMap = new Map(startRoutes.map(r => [r.id, r]))
+export const routeById = (id: string | undefined) => (id ? routeMap.get(id) : undefined)
 /** Regras de acesso de carro por época, registradas nas fichas. */
 const access: { lugar: string; sempre?: true; traslado?: string; desde: string; ano: number; de: string; ate: string; das: string; as: string; texto: string }[] = D.acessos
 const placeMap = new Map(places.map(p => [p.id, p])), baseMap = new Map(bases.map(b => [b.id, b]))
@@ -601,7 +610,7 @@ export const plan = (trip: Trip): Plan => {
   const days = trip.days.map((_, i) => planDay(trip, i)), warns: Warn[] = []
   const years = new Set(days.map(d => d.date.slice(0, 4)))
   if ([...years].some(y => +y !== D.feriados.ano)) warns.push({ kind: 'feriado', level: 'info', text: `O calendário oficial de feriados do guia só cobre ${D.feriados.ano}. Nas outras datas, o plano só avisa dos feriados habituais; feriados locais e mudanças ficam de fora. Confira por sua conta.` })
-  const route = trip.src ? routes.find(r => r.id === trip.src) : undefined
+  const route = routeById(trip.src)
   if (route?.janela && !days.some(d => (route.janela!.de.length === 10 ? d.date >= route.janela!.de && d.date <= route.janela!.ate : season(d.date.slice(5), route.janela!.de, route.janela!.ate)))) warns.push({ kind: 'sazonal', level: 'atencao', text: `“${route.nome}” depende da data, e a sua viagem cai fora dela. ${route.quando ?? ''}`.trim() })
   else if (route?.epoca?.length && !days.some(d => route.epoca!.includes(seasonOf(d.date)))) warns.push({ kind: 'sazonal', level: 'info', text: `“${route.nome}” foi pensado para outra época. ${route.quando ?? `Melhor em: ${route.epoca.map(x => SEASON_NAME[x]).join(', ')}.`}` })
   if (days.some(d => d.rows.some(r => r.type === 'leg' && r.how === 'transporte' && r.fora)) && lastDate(trip) > plus(consulted, 45)) warns.push({ kind: 'vigencia', level: 'info', text: `As horas e os tempos de ônibus e trem foram consultados em ${br(consulted)}. Confirme com o operador na semana da viagem.` })
@@ -908,7 +917,7 @@ export const createTrip = (o: NewTrip): Trip => {
   return repack(t)
 }
 export const fromRoute = (id: string, o: { date: string; mode?: Mode; pace?: Pace }): Trip => {
-  const r = routes.find(x => x.id === id)
+  const r = routeById(id)
   if (!r) throw new Error('Roteiro não encontrado.')
   const to = r.dias[r.dias.length - 1].dorme
   const t = blank({ name: r.nome, date: o.date, days: r.dias.length, from: 'barcelona', to, mode: o.mode ?? (r.carro === 'sim' ? 'carro' : 'tp'), pace: o.pace ?? 'equilibrado', places: [] })

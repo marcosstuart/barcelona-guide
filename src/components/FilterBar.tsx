@@ -130,7 +130,7 @@ export function useIndex(want: boolean) {
   return { index, failed }
 }
 
-const levels: Option[] = [{ value: '1', label: access[1] }, { value: '2', label: access[2] }]
+const levels: Option[] = [{ value: '1', label: access[1] }, { value: '2', label: access[2] }, { value: '3', label: 'Precisa de carro' }]
 
 /** Filtros guardados no endereço, para o link levar a mesma lista. */
 export function useFilters() {
@@ -155,7 +155,7 @@ export function useFilters() {
     hit: (to: string, ...texts: (string | undefined)[]) => found(q, ...texts) || !!index?.inPage(to, q),
     /** Prático ou só possível sem carro. Endereços antigos usam ?semcarro=1. */
     car: { value: get('acesso') || (on('semcarro') ? '1' : ''), onChange: (v: string) => change(p => { p.delete('semcarro'); v ? p.set('acesso', v) : p.delete('acesso') }), options: levels } satisfies Choice,
-    byCar: (level: Access) => { const v = get('acesso') || (on('semcarro') ? '1' : ''); return !v || String(level) === v },
+    byCar: (level: Access) => { const v = get('acesso') || (on('semcarro') ? '1' : ''); return !v || (v === '3' ? level >= 3 : String(level) === v) },
     pick: (k: string, options: Option[]): Choice => ({ value: get(k), onChange: v => set(k, v), options }),
     flag: (k: string) => ({ on: on(k), toggle: () => set(k, on(k) ? '' : '1') }),
     /** `keep`: o que não é filtro, como a ordem da lista */
