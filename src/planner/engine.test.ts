@@ -93,6 +93,8 @@ const invariants = (tag: string, t: Trip, pl: Plan) => {
       if (o < 0) check('A: visita em dia fechado tem aviso', w.includes('fechado'), `${tag} dia ${i + 1} ${v.place.id} ${d.date}`)
       else check('A: visita antes da abertura tem aviso', mm(v.start) >= o || w.includes('abre-depois') || w.includes('fechado'), `${tag} dia ${i + 1} ${v.place.id} ${v.start} < abre ${o}`)
     }
+    const long = d.warns.filter(w => w.kind === 'conducao' && w.text.startsWith(`Dia ${i + 1}: são ${Math.floor(d.driveMin / 60)} h`) && /dormir no caminho|durma no caminho|Durma no caminho/.test(w.text))
+    check('A: dia com mais de 4h30 ao volante, e só ele, tem o aviso com o dia, as horas e o que fazer', long.length === (d.driveMin > 270 ? 1 : 0), `${tag} dia ${i + 1} ${d.driveMin} min: ${J(long)}`)
     if (legs(d).some(l => l.state === 'desconhecido')) check('A: trecho desconhecido tem aviso no dia', kinds(d).some(k => k === 'trecho-desconhecido' || k === 'acesso'), `${tag} dia ${i + 1}`)
   })
   const ks = stopsOf(t).map(x => x.k)
@@ -361,6 +363,14 @@ group('E11 circuito do norte', () => {
     check('E: circuito dorme fora ≥ 3 noites', away >= 3, tag)
     check('E: circuito sem dia acima de 4h30 ao volante', drive.every(x => x <= 270), tag)
     check('E: circuito cabe em 6 dias', !t.out.length, tag)
+  }
+})
+group('E11b dia longo evitado com outra dormida', () => {
+  for (const o of [
+    { date: '2027-03-06', days: 2, places: ['begur', 'la-molina-masella'] }, { date: '2027-03-06', days: 7, places: ['cadaques', 'la-molina-masella', 'begur'] }, { date: '2027-03-06', days: 3, places: ['vallter', 'girona'] },
+  ]) {
+    const t = e.createTrip({ from: 'barcelona', to: 'barcelona', mode: 'carro', pace: 'equilibrado', ...o }), pl = e.plan(t)
+    check('E: nenhum dia acima de 4h30 e nada de fora', pl.days.every(d => d.driveMin <= 270) && !t.out.length, `${J(o)} → ${J(t.days.map((d, i) => [d.sleep, d.stops.map(s => s.p), pl.days[i].driveMin]))} out=${J(t.out.map(x => x.p))}`)
   }
 })
 group('E12 só Barcelona', () => {

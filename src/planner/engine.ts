@@ -581,7 +581,10 @@ const planDay = (trip: Trip, i: number): PlanDay => {
   if (end >= 1440) warns.push({ kind: 'dia-longo', level: 'atencao', text: `Este dia não é viável: passa da meia-noite e só termina às ${hh(end)} de outro dia. Tire uma parada, encurte visitas ou durma mais perto.` })
   else if (end > 1290 && day.prog && rows.some(r => (r.type === 'act' || (r.type === 'visit' && r.stop.rat)) && mm(r.end) > 1200)) warns.push({ kind: 'dia-longo', level: 'info', text: `O programa deste dia vai até a noite: termina às ${hh(end)}.` })
   else if (end > 1290) warns.push({ kind: 'dia-longo', level: 'atencao', text: `O dia termina às ${hh(end)}. Considere tirar uma parada, encurtar visitas ou dormir mais perto.` })
-  if (drive > 240) warns.push({ kind: 'conducao', level: 'atencao', text: `São ${dur(drive)} ao volante neste dia.` })
+  if (drive > LONG_DRIVE) {
+    const many = day.stops.length > 1, one = trip.days.length === 1
+    warns.push({ kind: 'conducao', level: 'atencao', text: `Dia ${i + 1}: são ${dur(drive)} ao volante, sem contar trânsito nem paradas. É muito para um dia só. ${one ? 'Acrescente um dia para dormir no caminho' : `${many ? 'Divida as paradas em dois dias, durma' : 'Durma'} no caminho`}${many ? ' ou tire uma parada' : day.stops.length ? ' ou troque o lugar por um mais perto' : ''}.` })
+  } else if (drive > 240) warns.push({ kind: 'conducao', level: 'atencao', text: `São ${dur(drive)} ao volante neste dia.` })
   if (rows.length && mm(rows[0].start) < start) warns.push({ kind: 'saida-antecipada', level: 'info', text: `${day.prog ? 'Para seguir as horas do roteiro' : 'Para pegar a partida'}, o plano sai às ${rows[0].start}, antes da hora de saída da viagem (${trip.start}).` })
   const { names: hol, usual } = holidaysOn(date, new Set(day.stops.map(s => placeOf(s.p).mun)))
   if (hol.length) warns.push({ kind: 'feriado', level: 'atencao', text: `${usual ? 'Feriado habitual' : 'Feriado'}: ${hol.join('; ')}.${usual ? ` O guia só traz o calendário oficial de ${D.feriados.ano}: confirme o de ${date.slice(0, 4)}.` : ''} Transportes costumam seguir o horário de domingo e os lugares podem mudar de horário. Isso não quer dizer que fechem: confirme cada um.` })
@@ -616,9 +619,11 @@ const SEASON_NAME: Record<string, string> = { primavera: 'primavera', verao: 've
 const seasonOf = (date: string) => { const md = date.slice(5); return md >= '03-20' && md < '06-21' ? 'primavera' : md >= '06-21' && md < '09-22' ? 'verao' : md >= '09-22' && md < '12-21' ? 'outono' : 'inverno' }
 
 // ───────── pontuação e ordenação ─────────
+/** Limite de um dia ao volante, sem trânsito: 4h30 */
+const LONG_DRIVE = 270
 const PENALTY: Record<string, number> = { 'sem-partida': 500, fechado: 600, 'hora-marcada': 400, 'ultima-volta': 400, 'fecha-cedo': 150, 'abre-depois': 100, 'dia-longo': 200, 'trecho-desconhecido': 120, 'dentro-fechado': 140, 'dentro-horario': 140, 'dentro-fecha': 100, conducao: 60 }
 const score = (trip: Trip, i: number) => { const d = planDay(trip, i); return mm(d.end) + (d.end < d.start ? 1440 : 0) + d.warns.reduce((s, w) => s + (PENALTY[w.kind] ?? 0), 0) + d.rows.reduce((s, r) => s + (r.type === 'leg' ? r.min : 0), 0) }
-const fits = (trip: Trip, i: number) => { const d = planDay(trip, i); return mm(d.end) <= (trip.pace === 'tranquilo' ? 1170 : 1200) && d.driveMin <= 270 && !d.warns.some(w => w.kind === 'ultima-volta' || w.kind === 'dia-longo' || w.kind === 'sem-partida') }
+const fits = (trip: Trip, i: number) => { const d = planDay(trip, i); return mm(d.end) <= (trip.pace === 'tranquilo' ? 1170 : 1200) && d.driveMin <= LONG_DRIVE && !d.warns.some(w => w.kind === 'ultima-volta' || w.kind === 'dia-longo' || w.kind === 'sem-partida') }
 /** Melhor ordem das paradas de um dia. As bloqueadas mantêm a ordem entre si. */
 const orderDay = (trip: Trip, i: number) => {
   const all = trip.days[i].stops
@@ -780,6 +785,17 @@ const repack = (t0: Trip, hoje?: string): Trip => {
     res = insert(res, s, undefined, open)
     const o = res.out.find(x => x.p === s.p)
     if (o) o.why = why
+  }
+  // dia com mais de 4h30 ao volante: experimenta outra dormida, na véspera ou no próprio dia, sem tirar nem adiar paradas
+  if (!tp) {
+    const excess = (t: Trip) => t.days.reduce((n, _, i) => n + Math.max(0, planDay(t, i).driveMin - LONG_DRIVE), 0)
+    const trouble = (t: Trip) => t.days.reduce((n, _, i) => n + planDay(t, i).warns.reduce((m, w) => m + (w.level === 'atencao' && w.kind !== 'conducao' ? PENALTY[w.kind] ?? 0 : 0), 0), 0)
+    for (const i of slots) for (const j of [i - 1, i]) {
+      if (planDay(res, i).driveMin <= LONG_DRIVE || j === last || !slots.includes(j) || !slots.includes(j + 1) || res.days[j].ms) continue
+      const around = [...res.days[j].stops, ...res.days[j + 1].stops], was = excess(res), bad = trouble(res)
+      const tries = bases.filter(b => b.id !== res.days[j].sleep && (b.id === 'barcelona' || around.some(s => car(s.p, baseKey(b.id)) <= 60))).map(b => { const t = clone(res); t.days[j].sleep = b.id; orderDay(t, j); orderDay(t, j + 1); return t }).filter(t => excess(t) < was && trouble(t) <= bad)
+      if (tries.length) res = tries.sort((x, y) => excess(x) - excess(y) || quality(x, open) - quality(y, open))[0]
+    }
   }
   // sem paradas fora, não há por que dormir fora
   slots.forEach(i => { const d = res.days[i]; if (i !== last && !d.ms && d.sleep !== 'barcelona' && !d.stops.length && !res.days[i + 1].stops.length) d.sleep = 'barcelona' })

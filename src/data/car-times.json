@@ -27,7 +27,7 @@
   "portaventura": {"min": 90, "km": 107},
   "montblanc": {"min": 86, "km": 114},
   "vall-de-nuria": {"min": 106, "km": 119, "ate": "Ribes de Freser, onde se deixa o carro e se pega o trem de cremalheira"},
-  "la-molina": {"min": 119, "km": 148},
+  "la-molina": {"min": 123, "km": 149},
   "colonia-guell": {"min": 23, "km": 17},
   "sant-sadurni": {"min": 43, "km": 46},
   "vic": {"min": 65, "km": 70},
