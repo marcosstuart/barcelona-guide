@@ -154,7 +154,7 @@
   .mv-totals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mv-sheet { margin: auto; border-radius: var(--r); height: 80dvh; }
 }
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   /* no computador o aviso fica sobre o mapa, que não tem botões em baixo */
   .mv-toast { left: auto; right: 84px; bottom: 20px; width: min(420px, 40vw); margin: 0; }
   .mv-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; }

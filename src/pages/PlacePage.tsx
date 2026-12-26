@@ -10,6 +10,7 @@ import { TrailList } from '../components/TrailList'
 import { TransitSteps } from '../components/TransitSteps'
 import { TransportInfo, TransportList, fareFacts, hasTransport, transitIds } from '../components/Transport'
 import { Blocks } from '../components/ui'
+import { WalkMap, walkTitle } from '../components/WalkMap'
 import { addToTrip, modeOf } from '../cost'
 import { separatePoints } from '../data/access'
 import { attractions } from '../data/attractions'
@@ -69,7 +70,7 @@ function awayInfo(place: BeyondPlace): Info {
 export default function PlacePage() {
   const { id = '' } = useParams()
   const place = findPlace(id)
-  const { sights, extras = [], trails, photos } = useFichaData(id)
+  const { sights, extras = [], trails, photos, walk } = useFichaData(id)
   useTitle(place?.name)
   if (!place) return <NotFound />
 
@@ -132,11 +133,12 @@ export default function PlacePage() {
           {c?.notes.map(n => <Notice key={n.text}>{n.text} {n.source && <a className="src" href={n.source} target="_blank" rel="noreferrer">Fonte</a>}</Notice>)}
         </>
       )}
+      walk={walk && { title: walkTitle(walk), content: <WalkMap walk={walk} place={shortName(place.name)} url={placeUrl(id)} sights={sights} extras={extras} seeOn={`${inCity ? '/mapa' : '/catalunha/mapa'}?lugar=${id}`} /> }}
       map={{
         label: `Mapa: ${place.name}`,
         fitZoom: inCity ? 15 : 11,
         note: place.areaNote && `${place.areaNote}.`,
-        pins: points ? points.map((p, n) => ({ key: p.name, name: p.name, label: String(n + 1), lat: p.lat, lng: p.lng })) : [{ key: id, name: shortName(place.name), label: String(inCity?.n ?? away!.n), lat: place.lat, lng: place.lng }],
+        pins: points ? points.map((p, n) => ({ key: p.name, name: p.name, label: String(n + 1), lat: p.lat, lng: p.lng })) : [{ key: id, name: shortName(place.name), label: '•', lat: place.lat, lng: place.lng }],
         seeOn: `${inCity ? '/mapa' : '/catalunha/mapa'}?lugar=${id}`,
       }}
       history={<Prose text={place.history} />}

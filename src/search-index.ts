@@ -6,6 +6,7 @@ import { beyondRoutes } from './data/beyond-routes'
 import { dayTrips } from './data/day-trips'
 import { dishes, drinks, experiences, firstTastes, foodCalendar, foodRegions, products, sweets, type FoodItem } from './data/food'
 import { itineraries } from './data/itineraries'
+import { museumTypes, museums } from './data/museums'
 import cityJson from './data/practical/city.json'
 import { areas, tips } from './data/practical-tips'
 import storiesJson from './data/stories.json'
@@ -19,7 +20,7 @@ import { findPlace, placeUrl } from './places'
 import { isFestival, verifiedOf } from './region'
 import { seeId } from './slug'
 
-export const groups = ['Lugares em Barcelona', 'Catalunha', 'Festas', 'O que ver ou fazer', 'Trilhas', 'Passeios', 'Roteiros', 'Comida', 'Tradições', 'Dicas'] as const
+export const groups = ['Lugares em Barcelona', 'Catalunha', 'Festas', 'O que ver ou fazer', 'Trilhas', 'Passeios', 'Roteiros', 'Museus', 'Comida', 'Tradições', 'Dicas'] as const
 export type Doc = { group: (typeof groups)[number]; title: string; sub?: string; to: string; lines: string[] }
 type Ready = Doc & { name: string; body: string }
 
@@ -49,6 +50,7 @@ const docs: Doc[] = [
   ...itineraries.map((d): Doc => ({ group: 'Roteiros', title: d.title, sub: `Barcelona em três dias, dia ${d.day}`, to: `/tres-dias/${d.day}`, lines: [...strings(d), ...story(`dias:${d.day}`)] })),
   ...trips.map((t): Doc => ({ group: 'Roteiros', title: t.title, sub: `Roteiro de ${t.days.length} dias`, to: `/roteiros/${t.id}`, lines: [...strings([t.summary, t.when, t.book, t.care, t.days.map(d => [d.title, d.text, d.move, placeNames(d.stops), (d.spots ?? []).map(s => s.name)])]), ...strings(tripPlans[t.id]), ...story(`roteiro:${t.id}`), t.seasons.map(s => seasons[s]).join(', ')] })),
   ...beyondRoutes.map((r): Doc => ({ group: 'Roteiros', title: r.title, sub: 'Roteiro na Catalunha, sem horários', to: `/catalunha/rotas/${r.n}`, lines: [...strings([r.steps, r.stops.map(s => s.name), r.profile, r.booking, r.transport, placeNames(r.places)]), ...story(`rota:${r.n}`)] })),
+  ...museums.map((m): Doc => ({ group: 'Museus', title: m.name, sub: `Museu · ${museumTypes[m.type]}, ${m.area}`, to: `/museus#${m.id}`, lines: strings([m.text, m.look, m.address, m.free.text]) })),
   ...dishes.map((d): Doc => ({ group: 'Comida', title: d.name, sub: 'Prato', to: `/comida/pratos#${d.id}`, lines: strings([d.facts, d.notes]) })),
   ...items(sweets.items, 'Doce', '/comida/pratos'),
   ...items(products.items, 'Produto', '/comida/despensa'),

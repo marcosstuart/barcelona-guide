@@ -810,7 +810,6 @@
     "why": "Trem direto, frequente e com volta tarde.",
     "pending": [
       "Preço da passagem",
-      "Distância a pé",
       "Horários especiais de festas"
     ],
     "options": [
@@ -915,7 +914,6 @@
     "class": 1,
     "why": "Menos de 1 hora em alta velocidade.",
     "pending": [
-      "Distância a pé",
       "Última partida em dia útil de alta velocidade"
     ],
     "options": [
@@ -1025,8 +1023,7 @@
     "class": 1,
     "why": "Direto, frequente e com volta tarde.",
     "pending": [
-      "Preço",
-      "Distância a pé"
+      "Preço"
     ],
     "options": [
       {

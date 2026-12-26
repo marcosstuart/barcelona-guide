@@ -165,7 +165,7 @@ figure { margin: 0; }
 .credits h2 { font-size: 1.3rem; }
 .credits li { font-size: .9375rem; padding-block: 4px; overflow-wrap: anywhere; }
 
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   :root { --top: 54px; --tabbar: calc(62px + env(safe-area-inset-bottom)); }
   body { padding-bottom: var(--tabbar); }
   .top nav { position: fixed; z-index: 1100; inset: auto 0 0; height: var(--tabbar); padding-bottom: env(safe-area-inset-bottom); gap: 0; background: var(--paper); border-top: 1px solid var(--line); }
@@ -218,7 +218,7 @@ figure { margin: 0; }
 .scope { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
 .scope a { padding: 9px 0; text-align: center; text-decoration: none; font-weight: 550; border-bottom: 3px solid transparent; margin-bottom: -1px; }
 .scope a[aria-current] { border-color: var(--clay); }
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .away { grid-template-columns: minmax(0, 1fr); }
   .scope { margin-bottom: 10px; }
 }
@@ -234,7 +234,7 @@ figure { margin: 0; }
 .cal-none { color: var(--soft); margin: 10px 0 0; }
 .mini-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; font-size: .9375rem; }
 .mini-links a:not(.btn) { padding-block: 10px; }
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .tiles { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
   .tiles a { font-size: 1.15rem; }
   .cal > li { grid-template-columns: minmax(0, 1fr); }
@@ -247,7 +247,7 @@ figure { margin: 0; }
 }
 .welcome { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px clamp(32px, 6vw, 96px); align-items: baseline; padding-top: clamp(40px, 6vw, 84px); }
 .welcome p { margin: 0; font: 400 clamp(1.2rem, 1.7vw, 1.45rem)/1.5 var(--read); }
-@media (max-width: 899px) { .welcome { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1023px) { .welcome { grid-template-columns: minmax(0, 1fr); } }
 
 /* Comida */
 .food-months { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 28px; border-top: 1px solid var(--line); }
@@ -263,7 +263,7 @@ figure { margin: 0; }
 .tiles-3 img { aspect-ratio: 3 / 2; }
 .jump { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 28px 0 8px; }
 .jump a { padding-block: 9px; }
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .food-months { grid-template-columns: 1fr; }
   .first-tastes { columns: 1; }
   .tiles-3 { grid-template-columns: 1fr 1fr; }
@@ -277,14 +277,14 @@ figure { margin: 0; }
 .home-street { font: 500 1.6rem/1.35 var(--display); margin: 10px 0 0; }
 .arrive { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px clamp(28px, 4vw, 64px); margin-block: var(--gap); }
 .arrive-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px clamp(28px, 4vw, 64px); margin-top: 28px; }
-@media (max-width: 899px) { .arrive { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1023px) { .arrive { grid-template-columns: minmax(0, 1fr); } }
 .arrive h2 + p, .arrive h2 + .lead, #h-car + .lead, .arrive-two h3 + p { margin-top: 14px; }
 .brand, .foot-name { display: inline-flex; align-items: center; gap: 10px; }
 .mark { width: 26px; height: 26px; flex: none; }
 .home-map { height: 440px; border-radius: var(--r); overflow: hidden; }
 .home-map .leaflet-marker-icon { cursor: pointer; }
-@media (max-width: 899px) { .home-map { height: 340px; } }
-@media (max-width: 899px) {
+@media (max-width: 1023px) { .home-map { height: 340px; } }
+@media (max-width: 1023px) {
   .top nav a { font-size: .6875rem; }
   .top nav a span { white-space: nowrap; }
   /* Oito itens: na barra inferior fica só "Viagem". */
@@ -294,8 +294,8 @@ figure { margin: 0; }
 /* Largura de cada item conforme o rótulo, para os longos não se tocarem. */
 @media (max-width: 420px) { .top nav a { flex: 1 1 auto; } }
 @media (max-width: 359px) { .top nav a { font-size: .625rem; padding-inline: 0; } }
-/* Entre 900 e 1099 px os oito itens só cabem com menos espaço entre eles. */
-@media (min-width: 900px) and (max-width: 1099px) { .top nav { gap: 18px; } .top nav a .nav-long { display: none; } .top nav a .nav-cap { display: inline-block; text-transform: capitalize; } }
+/* Entre 1024 e 1099 px os oito itens só cabem com menos espaço entre eles. */
+@media (min-width: 1024px) and (max-width: 1099px) { .top nav { gap: 18px; } .top nav a .nav-long { display: none; } .top nav a .nav-cap { display: inline-block; text-transform: capitalize; } }
 
 /* "O que ver" com detalhes: uma coluna, para um item aberto não se partir. */
 .sight-thumb { width: 96px; height: 96px; object-fit: cover; border-radius: var(--r); }
@@ -352,7 +352,7 @@ details[open] > summary .when-open { display: inline; }
 .rail a::before { content: ''; position: absolute; right: 5px; top: 2px; bottom: 2px; width: 3px; border-radius: 2px; background: var(--line-strong); opacity: .55; transition: width .2s, opacity .2s; }
 .rail a.rail-now::before { width: 6px; background: var(--clay); opacity: 1; }
 .rail span { display: none; }
-@media (hover: hover) and (min-width: 900px) {
+@media (hover: hover) and (min-width: 1024px) {
   .rail { width: 28px; }
   .rail a::before { right: 10px; }
   .rail a:hover::before { width: 6px; opacity: 1; }
@@ -586,11 +586,11 @@ details.point[open] { padding-bottom: 20px; }
 .pager a:last-child { justify-content: flex-end; text-align: right; }
 .pager small { display: block; font: 400 .875rem/1.4 var(--text); color: var(--soft); }
 
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .sec h2 { position: sticky; top: calc(var(--top) + 24px); align-self: start; }
 }
 @media (max-width: 1099px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .ficha-index { padding: 0 0 12px; }
   .ficha-index a { padding-inline: 12px; }
   .ficha-index > p { padding-inline: var(--gut); }
@@ -634,7 +634,7 @@ details.point[open] { padding-bottom: 20px; }
 @media (max-width: 599px) { .mv-screen .btn-quiet { min-height: 44px; padding: 8px 12px; gap: 7px; font-size: .9375rem; } }
 
 /* Celular deitado: pouca altura. A capa cabe na tela e o mapa fica ao lado da lista. */
-@media (max-width: 899px) and (max-height: 500px) {
+@media (max-width: 1023px) and (max-height: 500px) {
   :root { --top: 46px; --tabbar: calc(52px + env(safe-area-inset-bottom)); }
   .cover { min-height: 0; }
   .cover h1 { font-size: 11vw; }

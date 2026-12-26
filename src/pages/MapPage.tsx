@@ -29,7 +29,7 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
   const [q, setQ] = useState('')
   const { index } = useIndex(!!q.trim())
   const [recentre, setRecentre] = useState(0)
-  const mobile = useSyncExternalStore(onResize, () => matchMedia('(max-width: 899px) and (min-height: 501px)').matches, () => false)
+  const mobile = useSyncExternalStore(onResize, () => matchMedia('(max-width: 1023px) and (min-height: 501px)').matches, () => false)
   const drag = useRef<{ y: number; moved: boolean } | null>(null)
   const listEl = useRef<HTMLDivElement>(null)
 

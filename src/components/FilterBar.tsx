@@ -16,7 +16,8 @@ export type FilterBarProps = {
   theme?: Choice
   car?: Choice
   fav?: { on: boolean; toggle: () => void }
-  categories?: Choice
+  /** Onde há mais filtros além das categorias: "Todas" só fica marcada sem nenhum deles, e limpa todos */
+  categories?: Choice & { all?: boolean; clear?: () => void }
   count: number
   noun: [one: string, many: string]
   /** Acrescentado à contagem */
@@ -50,7 +51,7 @@ export function FilterBar({ q, onQ, onFocus, duration, season, theme, car, fav, 
         {fav && <button type="button" className="chip" aria-pressed={fav.on} onClick={fav.toggle}><Icon name="heart" />Favoritos</button>}
         {categories && (
           <div className="chips" role="group" aria-label="Categoria">
-            <button type="button" className="chip" aria-pressed={!categories.value} onClick={() => categories.onChange('')}>Todas</button>
+            <button type="button" className="chip" aria-pressed={categories.all ?? !categories.value} onClick={() => (categories.clear ? categories.clear() : categories.onChange(''))}>Todas</button>
             {categories.options.map(o => <button type="button" className="chip" key={o.value} aria-pressed={categories.value === o.value} onClick={() => categories.onChange(categories.value === o.value ? '' : o.value)}>{o.label}</button>)}
           </div>
         )}
@@ -96,7 +97,9 @@ export function useFilters() {
     else if (sent.current === inUrl) sent.current = null
   }, [inUrl])
   const { index } = useIndex(!!q.trim())
-  const set = (k: string, v: string) => setParams(p => { v ? p.set(k, v) : p.delete(k); return p }, { replace: true, preventScrollReset: true })
+  // Parte do endereço de agora, não do último desenho: dois filtros tocados em seguida valem os dois.
+  const change = (f: (p: URLSearchParams) => void) => { const p = new URLSearchParams(window.location.search); f(p); setParams(p, { replace: true, preventScrollReset: true }) }
+  const set = (k: string, v: string) => change(p => { v ? p.set(k, v) : p.delete(k) })
   const on = (k: string) => params.has(k)
   return {
     get, set, on,
@@ -104,11 +107,12 @@ export function useFilters() {
     /** O cartão corresponde à busca: pelos textos dados ou por qualquer texto da página `to`, incluídos os itens dela. */
     hit: (to: string, ...texts: (string | undefined)[]) => found(q, ...texts) || !!index?.inPage(to, q),
     /** Prático ou só possível sem carro. Endereços antigos usam ?semcarro=1. */
-    car: { value: get('acesso') || (on('semcarro') ? '1' : ''), onChange: (v: string) => setParams(p => { p.delete('semcarro'); v ? p.set('acesso', v) : p.delete('acesso'); return p }, { replace: true, preventScrollReset: true }), options: levels } satisfies Choice,
+    car: { value: get('acesso') || (on('semcarro') ? '1' : ''), onChange: (v: string) => change(p => { p.delete('semcarro'); v ? p.set('acesso', v) : p.delete('acesso') }), options: levels } satisfies Choice,
     byCar: (level: Access) => { const v = get('acesso') || (on('semcarro') ? '1' : ''); return !v || String(level) === v },
     pick: (k: string, options: Option[]): Choice => ({ value: get(k), onChange: v => set(k, v), options }),
     flag: (k: string) => ({ on: on(k), toggle: () => set(k, on(k) ? '' : '1') }),
-    clear: () => { sent.current = null; setQ(''); setParams({}, { replace: true, preventScrollReset: true }) },
+    /** `keep`: o que não é filtro, como a ordem da lista */
+    clear: (...keep: unknown[]) => { sent.current = null; setQ(''); change(p => [...p.keys()].forEach(k => { if (!keep.includes(k)) p.delete(k) })) },
   }
 }
 export const options = (o: Record<string, string>): Option[] => Object.entries(o).map(([value, label]) => ({ value, label }))

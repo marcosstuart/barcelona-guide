@@ -82,7 +82,7 @@ function SightItem({ line, sight, photoOf, level }: { line: string; sight: Sight
   const photo = photoOf(sight.photo), n = sight.highlights?.length ?? 0
   const H = `h${level}` as 'h3' | 'h4', Sub = `h${level + 1}` as 'h4' | 'h5'
   return (
-    <Fold id={seeId(sight.name)} photo={photo} line={<Line text={line} name={sight.name} />} more={`Ver ${photo ? 'foto e ' : ''}detalhes${n ? ` e ${n} ${n === 1 ? 'imperdível' : 'imperdíveis'}` : ''}`}>
+    <Fold id={seeId(sight.name)} photo={photo} line={<Line text={line} name={sight.name} />} more={`Ver ${photo ? (n ? 'foto, ' : 'foto e ') : ''}detalhes${n ? ` e ${n} ${n === 1 ? 'imperdível' : 'imperdíveis'}` : ''}`}>
       {photo && <Figure photo={photo} sizes="(min-width: 900px) 56rem, 100vw" />}
       <Text list={sight.text} />
       {!!sight.look?.length && <><H>Repare em</H><ul className="sight-look">{sight.look.map(t => <li key={t}>{t}</li>)}</ul></>}

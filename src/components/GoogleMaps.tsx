@@ -26,7 +26,7 @@ export function DayRoute({ day, of }: { day: MapDay; /** De que dia se trata, pa
 
 /** Endereço público do guia, com barra no fim. */
 export const siteUrl = () => `${location.origin}${import.meta.env.BASE_URL}`
-export const KmlHelp = ({ id }: { id?: string }) => <p className="fine gmaps-help" id={id}>No computador, no <a href="https://www.google.com/mymaps" target="_blank" rel="noopener noreferrer">Google My Maps</a>: Criar um novo mapa → Importar → escolha o arquivo KML. Depois ele aparece no app do Google Maps, em Você → Maps.</p>
+export const KmlHelp = ({ id }: { id?: string }) => <p className="fine gmaps-help" id={id}>Para ter os pontos, com os nomes, no seu Google Maps. Só dá para fazer no computador: baixe o arquivo (KML é o formato de mapas do Google) e, no <a href="https://www.google.com/mymaps" target="_blank" rel="noopener noreferrer">Google My Maps</a>, vá em Criar um novo mapa → Importar → escolha o arquivo. Depois ele aparece no app do Google Maps, em Você → Maps.</p>
 
 /** O roteiro inteiro num arquivo, com a instrução ao lado. */
 export function KmlDownload({ name, days, label = 'Baixar para o Google Maps (KML)' }: { name: string; days: MapDay[]; label?: string }) {

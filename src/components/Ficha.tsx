@@ -37,6 +37,8 @@ export type FichaProps = {
   arrive?: ReactNode
   tips?: ReactNode
   map?: MapBlockProps
+  /** Bairros, cidades, vilas e parques: mapa com todos os pontos, no lugar do mapa de um ponto só */
+  walk?: { title: string; content: ReactNode }
   taste?: ReturnType<typeof tasteAt>
   places?: CardData[]
   routes?: CardData[]
@@ -62,7 +64,7 @@ function Index({ parts }: { parts: Part[] }) {
 const hasPast = (s: Story) => !!(s.history?.length || s.curiosities?.length)
 
 /** Modelo único de ficha. A ordem das seções vive só aqui: o que não tem dado não aparece, e nenhuma seção muda de nome. */
-export function Ficha({ header, tabs, summary, history, story, days, kind = 'roteiro', info, body, trails, gallery, arrive, tips, map, taste, places, routes: allRoutes, sources, prev, next }: FichaProps) {
+export function Ficha({ header, tabs, summary, history, story, days, kind = 'roteiro', info, body, trails, gallery, arrive, tips, map, walk, taste, places, routes: allRoutes, sources, prev, next }: FichaProps) {
   // Um passeio e uma ideia de roteiro podem ter o mesmo nome ("Figueres e Dalí"): fica o primeiro, mais completo.
   const routes = allRoutes?.filter((r, n) => allRoutes.findIndex(x => x.title === r.title) === n)
   const stops = story?.links?.length ? days ? linksByDay(story.links, days) : [{ title: '', links: uniqueLinks(story.links) }] : []
@@ -80,6 +82,7 @@ export function Ficha({ header, tabs, summary, history, story, days, kind = 'rot
     history && { id: 'historia', title: 'História e curiosidades', band: true, content: history },
     { id: 'informacoes', title: 'Informações práticas', whole: <PracticalInfo info={info} /> },
     { id: body.title === 'Programação' ? 'programacao' : 'o-que-ver', title: body.title, count: body.count, content: body.content },
+    walk && { id: 'mapa', title: walk.title, content: walk.content },
     stops.length > 0 && { id: 'paradas', title: `Lugares deste ${kind}`, count: stops.reduce((n, g) => n + g.links.length, 0), content: <PlaceLinks groups={stops} /> },
     trails && { id: 'trilhas', title: 'Trilhas', count: trails.count, content: trails.content },
     gallery?.length && {
@@ -91,7 +94,7 @@ export function Ficha({ header, tabs, summary, history, story, days, kind = 'rot
     },
     arrive && { id: 'como-chegar', title: 'Como chegar', content: arrive },
     tips && { id: 'dicas', title: 'Dicas', content: tips },
-    map && { id: 'mapa', title: 'Mapa', whole: <MapBlock {...map} /> },
+    map && !walk && { id: 'mapa', title: 'Mapa', whole: <MapBlock {...map} /> },
     taste && taste.dishes.length + taste.regions.length > 0 && { id: 'o-que-provar', title: 'O que provar', content: <Taste {...taste} /> },
     places?.length && { id: 'lugares', title: 'Lugares relacionados', count: places.length, content: <Cards items={places} row /> },
     routes?.length && { id: 'roteiros', title: 'Passeios e roteiros relacionados', short: 'Passeios e roteiros', count: routes.length, content: <Cards items={routes} row /> },

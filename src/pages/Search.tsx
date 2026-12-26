@@ -36,7 +36,7 @@ export default function Search() {
           <input ref={field} type="search" enterKeyHint="search" autoComplete="off" placeholder="Lugar, prato, festa, trilha…" value={q} onChange={e => { setMore([]); onQ(e.target.value) }} />
         </label>
       </form>
-      <p className="count" role="status">{failed ? 'A busca não carregou. Verifique a conexão e recarregue a página.' : !q.trim() ? 'Procura em lugares, passeios, roteiros, trilhas, festas, comida e tradições.' : !index ? 'Carregando…' : hits.length ? `${hits.length} ${hits.length === 1 ? 'resultado' : 'resultados'}` : `Nada no guia fala de “${q.trim()}”. Tente uma palavra só, ou outra grafia.`}</p>
+      <p className="count" role="status">{failed ? 'A busca não carregou. Verifique a conexão e recarregue a página.' : !q.trim() ? 'Procura em lugares, passeios, roteiros, trilhas, museus, festas, comida e tradições.' : !index ? 'Carregando…' : hits.length ? `${hits.length} ${hits.length === 1 ? 'resultado' : 'resultados'}` : `Nada no guia fala de “${q.trim()}”. Tente uma palavra só, ou outra grafia.`}</p>
       {(!q.trim() || (index && !hits.length)) && <p className="finder-ideas">{ideas.map(i => <button type="button" className="chip" key={i} onClick={() => onQ(i)}>{i}</button>)}</p>}
       {groups.map(({ g, list }) => (
         <section key={g} aria-labelledby={`b-${g}`}>

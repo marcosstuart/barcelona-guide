@@ -95,6 +95,15 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="wrap away" aria-labelledby="h-museus">
+        <Picture photo={heroOf('placa-espanya-mnac')} sizes="(min-width: 900px) 60vw, 100vw" />
+        <div>
+          <h2 id="h-museus">Museus de Barcelona</h2>
+          <p>De Picasso a Miró, da galera dos estaleiros reais ao museu do Barça: o que ver, quanto custa e quando a entrada é grátis.</p>
+          <Link className="btn" to="/museus">Ver os museus</Link>
+        </div>
+      </section>
+
       <section className="wrap away" aria-labelledby="h-beyond">
         <Picture photo={heroOf('montserrat')} sizes="(min-width: 900px) 60vw, 100vw" />
         <div>

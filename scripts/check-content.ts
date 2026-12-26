@@ -12,9 +12,10 @@ import { dishes, foodRegions } from '../src/data/food.ts'
 import { calendar } from '../src/data/calendar.ts'
 import { beyondRoutes } from '../src/data/beyond-routes.ts'
 import { itineraries } from '../src/data/itineraries.ts'
-import { seeId } from '../src/slug.ts'
+import { nameWords, sameSight, seeId, slug } from '../src/slug.ts'
+import { formatWalk, walkTotal } from '../src/walk-distance.ts'
 import { areas, intro, organiseIntro, tips } from '../src/data/practical-tips.ts'
-import type { Block, Photo, Place, SightFile, Story, Trail } from '../src/data/types.ts'
+import type { Block, Photo, Place, SightFile, Story, Trail, WalkFile } from '../src/data/types.ts'
 
 const root = join(import.meta.dirname, '..')
 const errors: string[] = []
@@ -454,6 +455,92 @@ if (JSON.stringify(routeStops()) !== readFileSync(join(root, 'src/data/route-sto
       if (x.lugar ? !known.has(x.lugar) : false) fail(`${where}: "${x.lugar}" não existe no planejador.`)
       if (!x.lugar) price(where, x)
     }
+  }
+}
+
+// 14. Mapa e percurso a pé das fichas (src/data/walks.json, gerado por scripts/build-walks.ts)
+{
+  const walks = (JSON.parse(readFileSync(join(root, 'src/data/walks.json'), 'utf8')) as WalkFile).fichas
+  const guide = ['city.json', 'transport.json'].map((f) => readFileSync(join(root, 'src/data/practical', f), 'utf8')).join()
+  const km = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => Math.hypot((a.lat - b.lat) * 111.2, (a.lng - b.lng) * 111.2 * Math.cos((a.lat * Math.PI) / 180))
+  for (const [id, w] of Object.entries(walks)) {
+    const city = attractions.find((p) => p.id === id), place = city ?? beyond.find((p) => p.id === id), file = join(root, `src/data/sights/${id}.json`), where = `walks.json, ${id}`
+    if (!place || !existsSync(file)) { fail(`${where}: a ficha não existe.`); continue }
+    const sights = JSON.parse(readFileSync(file, 'utf8')) as SightFile, car = w.modo === 'carro', used = new Set<number>(), extra = new Set<number>(), spots = new Set<string>()
+    const route = w.partes.flatMap((p) => p.pontos), points = [...route, ...(w.fora ?? [])]
+    if (points.length < 4) fail(`${where}: menos de 4 pontos; pelo critério, não leva mapa próprio.`)
+    for (const p of points) {
+      const at = `${where}, "${p.nome}"`, far = w.fora?.includes(p), limit = car ? 60 : far ? 20 : city ? 1.6 : 5.5, spot = `${p.lat},${p.lng}`
+      if (!p.nome?.trim() || (!p.ver?.length && p.extra === undefined)) fail(`${at}: ponto sem nome ou sem item da ficha.`)
+      for (const n of p.ver ?? []) { if (!place.see[n]) fail(`${at}: o item ${n} de "O que ver" não existe.`); used.add(n) }
+      // "Ver detalhes" tem de abrir um item que fala daquele ponto. Quando o título é outro, a página escreve "Ver em “título”".
+      if (p.nome === 'Fossar de les Moreres' && !p.semDetalhes) fail(`${at}: o item "Pequenas praças" tem a foto de outro lugar; use semDetalhes.`)
+      if (!p.semDetalhes) for (const n of p.ver ?? []) {
+        const item = sights.items[n], all = `-${slug([item?.name, ...(item?.text ?? []), ...(item?.highlights ?? []).map((h) => h.name), place.see[n]].join(' '))}-`
+        if (item && !sameSight(p.nome, item.name) && !nameWords(p.nome).some((w) => all.includes(`-${w.slice(0, 5)}`)) && !(p.ver!.length > 1 && slug(p.nome).split('-').some((w) => w.length > 4 && slug(item.name).split('-').includes(w)))) fail(`${at}: "Ver detalhes" abre "${item.name}", que não fala deste ponto (use semDetalhes).`)
+      }
+      if (p.extra !== undefined) { if (!sights.extras?.[p.extra]) fail(`${at}: o ponto acrescentado ${p.extra} não existe.`); extra.add(p.extra) }
+      if (!Number.isFinite(p.lat) || !Number.isFinite(p.lng) || km(p, place) > limit) fail(`${at}: coordenada longe demais da ficha (limite de ${limit} km).`)
+      if (spots.has(spot)) fail(`${at}: ponto repetido.`)
+      spots.add(spot)
+      if (!p.fonte?.nome || !/^https:\/\/(www\.openstreetmap\.org\/(node|way|relation)\/\d+$|\w+\.wikipedia\.org\/wiki\/)/.test(p.fonte.url)) fail(`${at}: coordenada sem fonte.`)
+    }
+    for (const p of w.partes) {
+      const legs = p.pontos.map((x) => x.trecho)
+      if (car ? legs.some(Boolean) : legs[0] || legs.slice(1).some((t) => !t || !(t.m > 0) || !(t.min > 0) || t.linha.length < 2)) fail(`${where}: trechos em falta ou a mais.`)
+      if (!car && (p.m !== legs.reduce((n, t) => n + (t?.m ?? 0), 0) || p.min !== legs.reduce((n, t) => n + (t?.min ?? 0), 0))) fail(`${where}: o total não é a soma dos trechos.`)
+      if (!car) {
+        // O total que a pessoa lê é a soma dos trechos que ela lê, e nenhum trecho é menor que a linha reta.
+        const read = (s: string) => (s.endsWith('km') ? Math.round(Number(s.slice(0, -3).replace(',', '.')) * 1000) : Number(s.slice(0, -2)))
+        const walked = legs.flatMap((t) => t ?? [])
+        if (read(formatWalk(walkTotal(walked))) !== walked.reduce((n, t) => n + read(formatWalk(t.m)), 0)) fail(`${where}: o total mostrado não é a soma dos trechos mostrados.`)
+        p.pontos.forEach((x, n) => { if (n && x.trecho && x.trecho.m < Math.floor(km(p.pontos[n - 1], x) * 1000)) fail(`${where}: o trecho até "${x.nome}" (${x.trecho.m} m) é menor que a linha reta.`) })
+      }
+      for (const s of [p.de, p.ate]) if (s && !guide.includes(s.estacao) && !sights.items.some((x) => x.text.join().includes(s.estacao))) fail(`${where}: a estação "${s.estacao}" não está no guia.`)
+    }
+    // Cada item da ficha está no mapa ou na lista dos que ficaram de fora, com o motivo; nunca nos dois.
+    const out = w.semPonto.map((x) => x.ver)
+    place.see.forEach((_, n) => { if (used.has(n) === out.includes(n)) fail(`${where}: o item ${n} ("${place.see[n].slice(0, 40)}…") ${used.has(n) ? 'está no mapa e também fora dele' : 'não está no mapa nem na lista do que ficou de fora'}.`) })
+    sights.extras?.forEach((e, n) => { if (!extra.has(n)) fail(`${where}: o ponto acrescentado "${e.name}" não está no mapa.`) })
+  }
+}
+
+// Museus de Barcelona (src/data/museums.json e photos-museums.json)
+{
+  const { museums, museumTypes, museumPhotos } = await (async () => {
+    const read = (f: string) => JSON.parse(readFileSync(join(root, `src/data/${f}`), 'utf8'))
+    return { museums: read('museums.json').museums as import('../src/data/museums.ts').Museum[], museumTypes: ['arte', 'historia', 'ciencia', 'mar', 'design', 'musica', 'cultura', 'esporte', 'sabores'], museumPhotos: read('photos-museums.json') as Photo[] }
+  })()
+  if (museums.length < 18 || museums.length > 24) fail(`museums.json: deviam ser de 18 a 24 museus; são ${museums.length}.`)
+  if (new Set(museums.map((m) => m.id)).size !== museums.length) fail('museums.json: id repetido.')
+  const link = (s?: { name?: string; url?: string }) => !!s?.name && /^https:\/\//.test(s.url ?? '')
+  for (const m of museums) {
+    const where = `museums.json, "${m.id}"`
+    if (!m.name || !museumTypes.includes(m.type) || !m.area || !m.address || !m.visit || !m.booking || !m.metro) fail(`${where}: falta um campo obrigatório.`)
+    if (m.text.length < 2 || m.text.length > 3 || m.look.length < 2 || m.look.length > 4) fail(`${where}: 2 a 3 parágrafos e 2 a 4 itens em "look".`)
+    if (!m.price.text || !link(m.price.source) || !m.hours.text || !link(m.hours.source) || !m.free.text) fail(`${where}: preço, horário e gratuidade precisam de texto e fonte.`)
+    if (!m.tip || !['centro', 'raval', 'montjuic', 'eixample', 'leste', 'alta'].includes(m.zone)) fail(`${where}: falta a recomendação ou a zona.`)
+    for (const k of ['price', 'hours', 'free', 'booking'] as const) if (!['confirmado', 'estimado', 'desconhecido'].includes(m.states?.[k])) fail(`${where}: falta o estado de "${k}".`)
+    const said = [...m.text, m.tip, ...m.look, m.price.text, m.hours.text, m.free.text, m.booking, m.note ?? '', m.closed ?? ''].join(' ')
+    if (/fontes? consultad|na consulta|não abriu|não foi possível (abrir|consultar)/i.test(said)) fail(`${where}: texto de bastidor na ficha.`)
+    if (/não precisa reservar/i.test(m.booking) && m.states.booking !== 'confirmado') fail(`${where}: "Não precisa reservar" sem confirmação.`)
+    if (/Dia (Internacional )?dos Museus/.test(m.free.text) && !/por volta de/.test(m.free.text)) fail(`${where}: o Dia Internacional dos Museus muda de data; não fixe o dia.`)
+    if (/65/.test(m.free.text) && !/União Europeia/.test(m.free.text)) fail(`${where}: gratuidade para maiores de 65 sem a condição de residência.`)
+    if (/\d h[ –-]+\d+ h/.test(m.visit)) fail(`${where}: duração fora do padrão ("1–2 h", "60–90 min").`)
+    if (!m.sources.length || !m.sources.every(link) || !/^https:\/\//.test(m.website) || !/^https:\/\/www\.openstreetmap\.org\//.test(m.coordSource)) fail(`${where}: fontes ou site sem endereço válido.`)
+    if (!(m.lat > 41.33 && m.lat < 41.46 && m.lng > 2.08 && m.lng < 2.24)) fail(`${where}: coordenada fora de Barcelona.`)
+    for (const g of m.guide ?? []) if (!places.some((p) => g.to === `/lugar/${p.id}` || g.to === `/catalunha/${p.id}`)) fail(`${where}: ficha inexistente "${g.to}".`)
+  }
+  if (museums.find((m) => m.id === 'born')?.free.firstSunday) fail('museums.json: o El Born é grátis todos os dias; não entra em "Grátis no 1.º domingo".')
+  // O mesmo museu, o mesmo preço: museums.json e paid-inside.json.
+  const inside = JSON.stringify(JSON.parse(readFileSync(join(root, 'src/data/paid-inside.json'), 'utf8')))
+  for (const [id, name] of [['picasso', 'Museu Picasso'], ['miro', 'Fundació Joan Miró']]) {
+    const paid = inside.match(new RegExp(`"nome":"${name}","adulto":(null|[\\d.]+)`))?.[1], said = museums.find((m) => m.id === id)?.price.text.match(/^(\d+) €/)?.[1]
+    if (!paid || paid !== said) fail(`paid-inside.json: "${name}" custa ${paid}, mas museums.json diz ${said}.`)
+  }
+  for (const p of museumPhotos) {
+    if (!museums.some((m) => m.id === p.place) || p.id !== `museum-${p.place}`) fail(`photos-museums.json, "${p.id}": museu inexistente.`)
+    if (!p.author || !p.license || !/^https:\/\//.test(p.source) || !existsSync(join(root, `public/${p.file}.jpg`)) || !existsSync(join(root, `public/${p.file}-400.jpg`))) fail(`photos-museums.json, "${p.id}": crédito incompleto ou arquivo em falta.`)
   }
 }
 

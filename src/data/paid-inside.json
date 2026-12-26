@@ -7,11 +7,11 @@
   "barri-gotic": [
     {"nome": "Catedral de Barcelona", "principal": true, "adulto": 16, "texto": "16 €; reduzido 14 €.", "fonte": "https://catedralbcn.org/en/tourist-visit/visiting-hours/"},
     {"nome": "MUHBA Plaça del Rei", "adulto": 7.3, "texto": "7,30 €, ingresso combinado com outros espaços do museu.", "fonte": "https://www.barcelona.cat/museuhistoria/en/prices"},
-    {"nome": "Museu Frederic Marès", "adulto": 4.4, "texto": "4,40 €; reduzido 2,50 €; grátis no 1.º domingo do mês e aos domingos depois das 15h. O pátio é gratuito.", "fonte": "https://www.barcelona.cat/museufredericmares/ca/visita/horaris-i-preus"}
+    {"nome": "Museu Frederic Marès", "adulto": 4.4, "texto": "4,40 €; reduzido 2,50 €; grátis no 1.º domingo do mês e aos domingos depois das 15h. O pátio é gratuito.", "fonte": "https://www.barcelona.cat/museufredericmares/ca/visita/horaris-i-preus", "horario": {"regras": [{"dias": [2, 3, 4, 5, 6], "abre": "10:00", "fecha": "19:00"}, {"dias": [0], "abre": "11:00", "fecha": "20:00"}], "fechaNosDias": [{"dias": [1], "excetoFeriados": true}], "excecoes": [{"datas": ["01-01", "05-01", "06-24", "12-25"], "fechado": true}, {"datas": ["12-26", "01-06"], "abre": "11:00", "fecha": "14:00"}], "feriadosComoDomingo": true, "fonte": "https://www.barcelona.cat/museufredericmares/ca/visita/horaris-i-preus"}}
   ],
   "el-born": [
     {"nome": "Santa Maria del Mar, visita guiada", "lugar": "santa-maria-del-mar", "adulto": null},
-    {"nome": "Museu Picasso", "adulto": null},
+    {"nome": "Museu Picasso", "adulto": 15, "texto": "15 € na bilheteria; 14 € online; reduzido 7,50 €. Valores anunciados até 31/12/2026.", "fonte": "https://museupicassobcn.cat/en/plan-your-visit/buy-tickets-and-opening-hours"},
     {"nome": "Sítio arqueológico do El Born CCM", "adulto": 4.2, "texto": "Só com visita guiada: 4,20 €; reduzido 2,90 €. O acesso ao edifício é gratuito.", "fonte": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"}
   ],
   "parc-de-la-ciutadella": [
@@ -22,7 +22,7 @@
     {"nome": "Castelo de Montjuïc", "principal": true, "adulto": 12, "texto": "12 €; reduzido 8 €; grátis aos domingos depois das 15h e no 1.º domingo do mês.", "fonte": "https://ajuntament.barcelona.cat/castelldemontjuic/es/la-visita/informacion-practica"},
     {"nome": "Teleférico de Montjuïc", "adulto": 17.1, "texto": "Ida e volta, preço de novembro a fevereiro; no resto do ano, confira.", "fonte": "https://ajuntament.barcelona.cat/castelldemontjuic/es/la-visita/informacion-practica"},
     {"nome": "MNAC", "lugar": "placa-espanya-mnac", "adulto": null},
-    {"nome": "Fundació Joan Miró", "adulto": null},
+    {"nome": "Fundació Joan Miró", "adulto": 18, "texto": "18 €; reduzido 12 €; grátis para menores de 12 anos.", "fonte": "https://www.barcelona.cat/museusbarcelona/en/museum/fundacio-joan-miro-92086000167"},
     {"nome": "Poble Espanyol", "adulto": null}
   ],
   "sitges": [

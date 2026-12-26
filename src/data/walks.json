@@ -1,0 +1,3969 @@
+{
+ "criterio": "Entram as fichas com pelo menos 4 pontos localizáveis e espalhados, em ruas ou caminhos abertos. Ficam de fora edifícios únicos e recintos de uma só visita (Sagrada Família, Casa Batlló, La Pedrera, Palau de la Música, Sant Pau, Santa Maria del Mar, Camp Nou, Arc de Triomf, Tibidabo, PortAventura, Vall de Núria), mirantes com menos de 4 pontos (Bunkers, Mirador de l’Alcalde), estações de esqui, festas e tradições, e as fichas que já têm no mapa os seus dois ou três lugares separados (mosteiros, Vallter e Port del Comte, Cap de Creus e Aiguamolls). Onde os pontos ficam a quilômetros uns dos outros, o mapa é de carro e não traz percurso.",
+ "rotas": {
+  "nome": "routing.openstreetmap.de (OSRM, perfil a pé, dados do OpenStreetMap)",
+  "calculadoEm": "2026-12-26"
+ },
+ "fichas": {
+  "barri-gotic": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Metrô L4",
+      "estacao": "Jaume I"
+     },
+     "ate": {
+      "linha": "Metrô L3",
+      "estacao": "Liceu"
+     },
+     "m": 1086,
+     "min": 15,
+     "pontos": [
+      {
+       "ver": [
+        2
+       ],
+       "nome": "MUHBA — Museu de História de Barcelona",
+       "lat": 41.38392,
+       "lng": 2.17768,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1643199193"
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Plaça del Rei",
+       "lat": 41.38416,
+       "lng": 2.17739,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/18708616"
+       },
+       "trecho": {
+        "m": 94,
+        "min": 1,
+        "linha": [[41.38388,2.17763],[41.38398,2.17748],[41.38397,2.17743],[41.3838,2.17723],[41.38383,2.17717],[41.38391,2.17706],[41.3841,2.1773]]
+       }
+      },
+      {
+       "extra": 0,
+       "nome": "Pátio do Museu Frederic Marès",
+       "lat": 41.38436,
+       "lng": 2.17673,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/454488169"
+       },
+       "nota": "O pátio é grátis; o museu é pago.",
+       "trecho": {
+        "m": 82,
+        "min": 1,
+        "linha": [[41.3841,2.1773],[41.38391,2.17706],[41.38413,2.17677],[41.38417,2.1768],[41.38422,2.17674],[41.38425,2.17678]]
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Catedral de Barcelona",
+       "lat": 41.38393,
+       "lng": 2.17655,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/3298476"
+       },
+       "trecho": {
+        "m": 61,
+        "min": 1,
+        "linha": [[41.38436,2.17673],[41.38425,2.17678],[41.38422,2.17674],[41.38417,2.1768],[41.38411,2.17677],[41.38393,2.17655]]
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Muralhas romanas: as torres da Plaça Nova",
+       "lat": 41.384,
+       "lng": 2.17543,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/209135160"
+       },
+       "nota": "Outro trecho da muralha fica na Plaça de Ramon Berenguer el Gran, perto do metrô Jaume I.",
+       "trecho": {
+        "m": 157,
+        "min": 2,
+        "linha": [[41.38411,2.17677],[41.38442,2.17632],[41.38416,2.17603],[41.38419,2.17598],[41.38393,2.17558],[41.38402,2.17545],[41.384,2.17543]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Pont del Bisbe",
+       "lat": 41.38328,
+       "lng": 2.17644,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/643140494"
+       },
+       "trecho": {
+        "m": 117,
+        "min": 2,
+        "linha": [[41.384,2.17543],[41.38328,2.17644]]
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Templo de Augusto",
+       "lat": 41.38337,
+       "lng": 2.17723,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2456223233"
+       },
+       "trecho": {
+        "m": 131,
+        "min": 2,
+        "linha": [[41.38328,2.17644],[41.38291,2.17701],[41.38299,2.1771],[41.38315,2.1769],[41.38335,2.17716]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Plaça Sant Jaume",
+       "lat": 41.38277,
+       "lng": 2.17685,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/336830730"
+       },
+       "trecho": {
+        "m": 89,
+        "min": 1,
+        "linha": [[41.38335,2.17716],[41.38315,2.1769],[41.38299,2.1771],[41.38277,2.17685]]
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Plaça del Pi",
+       "lat": 41.3824,
+       "lng": 2.17365,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/18708613"
+       },
+       "trecho": {
+        "m": 355,
+        "min": 5,
+        "linha": [[41.38277,2.17685],[41.3823,2.17629],[41.3822,2.17605],[41.38214,2.17578],[41.38188,2.17546],[41.38235,2.17491],[41.38254,2.17474],[41.38229,2.17423],[41.38242,2.17389],[41.3824,2.17365]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 8,
+     "nome": "Ruas medievais",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "el-born": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Metrô L4",
+      "estacao": "Jaume I"
+     },
+     "ate": {
+      "linha": "Metrô L1",
+      "estacao": "Arc de Triomf",
+      "m": 816,
+      "min": 11
+     },
+     "m": 1083,
+     "min": 16,
+     "pontos": [
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Museu Picasso",
+       "lat": 41.3851,
+       "lng": 2.1812,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/188938001"
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Carrer de Montcada",
+       "lat": 41.3849,
+       "lng": 2.18117,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/4745032"
+       },
+       "nota": "O marcador fica no meio da rua.",
+       "trecho": {
+        "m": 31,
+        "min": 1,
+        "linha": [[41.3851,2.1812],[41.38497,2.18106],[41.3849,2.18117],[41.3849,2.18117]]
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Basílica de Santa Maria del Mar",
+       "lat": 41.38378,
+       "lng": 2.18201,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/51260215"
+       },
+       "trecho": {
+        "m": 165,
+        "min": 2,
+        "linha": [[41.3849,2.18117],[41.38447,2.18187],[41.38437,2.18214],[41.38433,2.18215],[41.38387,2.1818]]
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Fossar de les Moreres",
+       "lat": 41.38375,
+       "lng": 2.18233,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/235744929"
+       },
+       "nota": "Praça encostada à basílica, com uma chama em memória dos mortos de 1714.",
+       "semDetalhes": true,
+       "trecho": {
+        "m": 27,
+        "min": 1,
+        "est": true,
+        "linha": [[41.38378,2.18201],[41.38375,2.18233]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Passeig del Born",
+       "lat": 41.38476,
+       "lng": 2.18281,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/22430203"
+       },
+       "trecho": {
+        "m": 125,
+        "min": 2,
+        "linha": [[41.38377,2.18228],[41.38424,2.18258],[41.38438,2.18265],[41.38441,2.18258],[41.38476,2.18282]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "El Born Centre de Cultura i Memòria",
+       "lat": 41.38583,
+       "lng": 2.1838,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/136060835"
+       },
+       "trecho": {
+        "m": 293,
+        "min": 4,
+        "linha": [[41.38476,2.18282],[41.38509,2.18303],[41.3851,2.18316],[41.38481,2.18366],[41.38558,2.18463],[41.38602,2.18405]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Parc de la Ciutadella",
+       "lat": 41.38842,
+       "lng": 2.18625,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/271463"
+       },
+       "nota": "O marcador fica no meio do parque.",
+       "trecho": {
+        "m": 442,
+        "min": 6,
+        "linha": [[41.38602,2.18405],[41.38654,2.18476],[41.38651,2.18481],[41.38654,2.18487],[41.38641,2.18505],[41.38648,2.18514],[41.38653,2.18508],[41.38681,2.18547],[41.38679,2.1855],[41.38681,2.18553],[41.38687,2.18545],[41.3875,2.18628],[41.38766,2.18642],[41.38783,2.18642],[41.38791,2.1866],[41.3879,2.18667],[41.3882,2.18625],[41.38835,2.18635],[41.38845,2.18629]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 6,
+     "nome": "Lojas, bares e restaurantes",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "la-rambla-boqueria": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "m": 1681,
+     "min": 23,
+     "pontos": [
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Font de Canaletes",
+       "lat": 41.38516,
+       "lng": 2.17018,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/430607924"
+       }
+      },
+      {
+       "ver": [0,1],
+       "nome": "Mercat de la Boqueria",
+       "lat": 41.38174,
+       "lng": 2.17155,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/6288735"
+       },
+       "trecho": {
+        "m": 429,
+        "min": 6,
+        "linha": [[41.38514,2.17012],[41.38452,2.17053],[41.3845,2.1705],[41.38446,2.17054],[41.38374,2.17105],[41.38369,2.17105],[41.38362,2.17113],[41.38298,2.17161],[41.38282,2.17124],[41.38266,2.17097],[41.38205,2.17144],[41.382,2.17134]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Mosaico de Joan Miró no Pla de l'Os",
+       "lat": 41.38116,
+       "lng": 2.17327,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/530526739"
+       },
+       "trecho": {
+        "m": 243,
+        "min": 3,
+        "linha": [[41.382,2.17134],[41.38223,2.17183],[41.38167,2.17232],[41.38173,2.17255],[41.38162,2.17266],[41.38167,2.17283],[41.38116,2.17328]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Gran Teatre del Liceu",
+       "lat": 41.38024,
+       "lng": 2.1734,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/10426929"
+       },
+       "trecho": {
+        "m": 103,
+        "min": 1,
+        "linha": [[41.38116,2.17328],[41.38108,2.17334],[41.38103,2.17324],[41.38096,2.17324],[41.3804,2.17373]]
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Coluna de Colombo",
+       "lat": 41.3758,
+       "lng": 2.17777,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/126451774"
+       },
+       "trecho": {
+        "m": 640,
+        "min": 9,
+        "linha": [[41.3804,2.17373],[41.38014,2.17396],[41.38021,2.1741],[41.37906,2.17507],[41.37875,2.17545],[41.37777,2.17606],[41.37707,2.17656],[41.376,2.17742],[41.37586,2.17756],[41.37591,2.17759],[41.37586,2.17766],[41.37575,2.17766]]
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Port Vell, pela Rambla de Mar",
+       "lat": 41.37551,
+       "lng": 2.1801,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/231284639"
+       },
+       "trecho": {
+        "m": 266,
+        "min": 4,
+        "linha": [[41.37575,2.17766],[41.3757,2.17778],[41.37575,2.17789],[41.37534,2.17882],[41.37589,2.17929],[41.37554,2.18012]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 5,
+     "nome": "Artistas de rua",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "passeig-de-gracia": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "ate": {
+      "linha": "Metrô L3 ou L5",
+      "estacao": "Diagonal"
+     },
+     "m": 1328,
+     "min": 18,
+     "pontos": [
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Plaça de Catalunya",
+       "lat": 41.38738,
+       "lng": 2.17078,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/126299773"
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Casa Lleó Morera",
+       "lat": 41.39112,
+       "lng": 2.16524,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/679019157"
+       },
+       "trecho": {
+        "m": 651,
+        "min": 9,
+        "linha": [[41.3874,2.17081],[41.3877,2.17044],[41.38759,2.17028],[41.38776,2.16987],[41.38795,2.16973],[41.38902,2.16839],[41.38905,2.16819],[41.38924,2.16794],[41.38938,2.16781],[41.3895,2.16777],[41.39017,2.16697],[41.39029,2.16677],[41.39114,2.16577],[41.39093,2.16549]]
+       }
+      },
+      {
+       "ver": [3,2],
+       "nome": "Casa Amatller e Illa de la Discòrdia",
+       "lat": 41.39134,
+       "lng": 2.16468,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/9427552"
+       },
+       "trecho": {
+        "m": 53,
+        "min": 1,
+        "est": true,
+        "linha": [[41.39112,2.16524],[41.39134,2.16468]]
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Casa Batlló",
+       "lat": 41.39154,
+       "lng": 2.1647,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/9427554"
+       },
+       "trecho": {
+        "m": 84,
+        "min": 1,
+        "linha": [[41.39134,2.16468],[41.3916,2.16434],[41.39171,2.16448],[41.39154,2.1647]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "La Pedrera",
+       "lat": 41.3954,
+       "lng": 2.16176,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8974896"
+       },
+       "trecho": {
+        "m": 540,
+        "min": 7,
+        "linha": [[41.39171,2.16448],[41.39193,2.16478],[41.39282,2.16367],[41.39319,2.16411],[41.39525,2.16154]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 5,
+     "nome": "Postes de luz e bancos históricos",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 6,
+     "nome": "Fachadas dos edifícios",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "park-guell": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Metrô L3",
+      "estacao": "Lesseps ou Vallcarca"
+     },
+     "ate": {
+      "linha": "Metrô L3",
+      "estacao": "Lesseps ou Vallcarca"
+     },
+     "m": 804,
+     "min": 13,
+     "pontos": [
+      {
+       "ver": [0,1],
+       "nome": "Escadaria principal e El Drac",
+       "lat": 41.41371,
+       "lng": 2.15283,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/295826465"
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Sala Hipóstila",
+       "lat": 41.41395,
+       "lng": 2.15253,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/14718228"
+       },
+       "trecho": {
+        "m": 37,
+        "min": 1,
+        "est": true,
+        "linha": [[41.41371,2.15283],[41.41395,2.15253]]
+       }
+      },
+      {
+       "ver": [3,4],
+       "nome": "Plaça de la Natura e banco de trencadís",
+       "lat": 41.41418,
+       "lng": 2.15256,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/1105836970"
+       },
+       "trecho": {
+        "m": 26,
+        "min": 1,
+        "est": true,
+        "linha": [[41.41395,2.15253],[41.41418,2.15256]]
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Casa-Museu Gaudí",
+       "lat": 41.41442,
+       "lng": 2.15357,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/126856515"
+       },
+       "trecho": {
+        "m": 198,
+        "min": 3,
+        "linha": [[41.41417,2.15255],[41.41423,2.1525],[41.41424,2.15252],[41.41434,2.15241],[41.41439,2.15246],[41.4143,2.15267],[41.41432,2.15282],[41.41461,2.1535],[41.41457,2.15355],[41.4146,2.15367],[41.41455,2.15373],[41.41433,2.1537],[41.4143,2.1536],[41.41436,2.1535]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Viadutos de pedra: o do Meio",
+       "lat": 41.4148,
+       "lng": 2.15345,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/61942853"
+       },
+       "nota": "O marcador fica no meio do caminho.",
+       "trecho": {
+        "m": 43,
+        "min": 1,
+        "est": true,
+        "linha": [[41.41442,2.15357],[41.4148,2.15345]]
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Turó de les Tres Creus, o mirante mais alto",
+       "lat": 41.41241,
+       "lng": 2.15114,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/6286148116"
+       },
+       "trecho": {
+        "m": 500,
+        "min": 7,
+        "linha": [[41.4148,2.15345],[41.41479,2.15336],[41.41486,2.15322],[41.41499,2.15314],[41.41498,2.15308],[41.41493,2.15311],[41.41473,2.15258],[41.41468,2.15251],[41.41455,2.15252],[41.4145,2.15245],[41.41455,2.1522],[41.41449,2.15186],[41.41421,2.15163],[41.41388,2.15112],[41.41376,2.15087],[41.41343,2.15074],[41.41325,2.15082],[41.41303,2.1507],[41.41299,2.15071],[41.41291,2.15085],[41.41278,2.15069],[41.41272,2.15067],[41.41259,2.15083],[41.41248,2.15082],[41.41241,2.15088],[41.41241,2.15102],[41.41247,2.15114]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": []
+  },
+  "parc-de-la-ciutadella": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Metrô L1",
+      "estacao": "Arc de Triomf",
+      "m": 651,
+      "min": 9
+     },
+     "ate": {
+      "linha": "Metrô L4",
+      "estacao": "Ciutadella | Vila Olímpica"
+     },
+     "m": 1262,
+     "min": 18,
+     "pontos": [
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Castell dels Tres Dragons",
+       "lat": 41.38808,
+       "lng": 2.1834,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/33570474"
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Cascata Monumental",
+       "lat": 41.39014,
+       "lng": 2.18653,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/135115868"
+       },
+       "trecho": {
+        "m": 490,
+        "min": 7,
+        "linha": [[41.38792,2.18317],[41.38815,2.18288],[41.38816,2.18275],[41.3882,2.18271],[41.38991,2.185],[41.38977,2.18518],[41.39019,2.18574],[41.39003,2.18597],[41.39007,2.18603],[41.39003,2.18626],[41.39011,2.18635],[41.39011,2.18653]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "O mamute, entre as esculturas do parque",
+       "lat": 41.38905,
+       "lng": 2.18712,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1497569358"
+       },
+       "trecho": {
+        "m": 204,
+        "min": 3,
+        "linha": [[41.39011,2.18653],[41.39009,2.18697],[41.39012,2.18708],[41.39009,2.1871],[41.38985,2.18715],[41.38956,2.18713],[41.38949,2.187],[41.38916,2.18673],[41.38906,2.18681],[41.38906,2.18697],[41.38902,2.18706]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Lago",
+       "lat": 41.38851,
+       "lng": 2.18685,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/169820"
+       },
+       "trecho": {
+        "m": 121,
+        "min": 2,
+        "linha": [[41.38902,2.18706],[41.38906,2.18697],[41.38906,2.18681],[41.38916,2.18673],[41.38906,2.18633],[41.38884,2.18646],[41.3887,2.18665]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Jardim da antiga praça de armas",
+       "lat": 41.38752,
+       "lng": 2.18818,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/1027666429"
+       },
+       "trecho": {
+        "m": 334,
+        "min": 4,
+        "linha": [[41.3887,2.18665],[41.38884,2.18646],[41.38891,2.18642],[41.38877,2.18623],[41.38867,2.1862],[41.38856,2.18623],[41.38837,2.18644],[41.38819,2.18652],[41.38811,2.1866],[41.38806,2.18679],[41.38808,2.18704],[41.38788,2.18702],[41.38786,2.18719],[41.3874,2.18758],[41.38759,2.18798],[41.38751,2.18809],[41.38749,2.18818]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Parlamento da Catalunha",
+       "lat": 41.38811,
+       "lng": 2.18888,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/118402"
+       },
+       "trecho": {
+        "m": 113,
+        "min": 2,
+        "linha": [[41.38752,2.18818],[41.38749,2.18818],[41.38753,2.18825],[41.3877,2.18819],[41.38789,2.18858],[41.38794,2.18853],[41.38811,2.18888]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 6,
+     "nome": "Passeios e piqueniques",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "passeig-de-sant-joan": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Metrô L1",
+      "estacao": "Arc de Triomf",
+      "m": 178,
+      "min": 2
+     },
+     "ate": {
+      "linha": "Metrô L4 ou L5",
+      "estacao": "Verdaguer"
+     },
+     "m": 1984,
+     "min": 26,
+     "pontos": [
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Arc de Triomf, o começo da avenida",
+       "lat": 41.39104,
+       "lng": 2.18064,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/377875377"
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Biblioteca Pública Arús",
+       "lat": 41.39283,
+       "lng": 2.17878,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1962716248"
+       },
+       "trecho": {
+        "m": 261,
+        "min": 3,
+        "linha": [[41.39104,2.18064],[41.39138,2.18022],[41.39145,2.18024],[41.39152,2.18016],[41.39167,2.18017],[41.39279,2.17872]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Plaça de Tetuan",
+       "lat": 41.39493,
+       "lng": 2.17559,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/14080861552"
+       },
+       "trecho": {
+        "m": 444,
+        "min": 6,
+        "linha": [[41.39279,2.17872],[41.39333,2.17799],[41.39305,2.1776],[41.39417,2.17611],[41.39426,2.1759],[41.39428,2.17545],[41.39431,2.17542],[41.3943,2.17535],[41.39482,2.17552],[41.39489,2.1755]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Convento das Salesas",
+       "lat": 41.39846,
+       "lng": 2.1718,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/262600454"
+       },
+       "trecho": {
+        "m": 595,
+        "min": 8,
+        "linha": [[41.39489,2.1755],[41.39482,2.17552],[41.39476,2.17476],[41.39483,2.17478],[41.39483,2.17474],[41.39511,2.1747],[41.39543,2.17447],[41.39753,2.17167],[41.39782,2.17204],[41.39823,2.17149]]
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Monumento a Verdaguer",
+       "lat": 41.39914,
+       "lng": 2.16993,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/642767410"
+       },
+       "trecho": {
+        "m": 179,
+        "min": 2,
+        "linha": [[41.39823,2.17149],[41.399,2.17047],[41.39895,2.1703],[41.39923,2.17012],[41.3992,2.17004]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Palau Macaya",
+       "lat": 41.39993,
+       "lng": 2.16969,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/9342908"
+       },
+       "trecho": {
+        "m": 126,
+        "min": 2,
+        "linha": [[41.3992,2.17004],[41.39925,2.16992],[41.39944,2.16979],[41.39954,2.16967],[41.39958,2.16973],[41.39984,2.16938],[41.39999,2.16963]]
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Font d’Hèrcules",
+       "lat": 41.40182,
+       "lng": 2.16637,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/271470036"
+       },
+       "trecho": {
+        "m": 379,
+        "min": 5,
+        "linha": [[41.39999,2.16963],[41.39984,2.16938],[41.4001,2.16903],[41.40004,2.16896],[41.40006,2.16894],[41.40004,2.16891],[41.40013,2.16879],[41.40008,2.16868],[41.40176,2.16645],[41.40176,2.16636]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 0,
+     "nome": "Caminhar pela avenida",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 1,
+     "nome": "Mesas ao ar livre e cafés",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 5,
+     "nome": "Parar para comer ou beber",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "barceloneta": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Metrô L4",
+      "estacao": "Barceloneta"
+     },
+     "ate": {
+      "linha": "Metrô L4",
+      "estacao": "Ciutadella | Vila Olímpica"
+     },
+     "m": 3897,
+     "min": 51,
+     "pontos": [
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Port Vell, no Moll de la Barceloneta",
+       "lat": 41.37918,
+       "lng": 2.18715,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/359739474"
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Casa de la Barceloneta, no bairro antigo",
+       "lat": 41.37893,
+       "lng": 2.18855,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/8528172917"
+       },
+       "trecho": {
+        "m": 472,
+        "min": 6,
+        "linha": [[41.37918,2.18713],[41.37745,2.18784],[41.37737,2.1878],[41.37745,2.18821],[41.37789,2.18804],[41.37795,2.18836],[41.37813,2.18828],[41.37823,2.18875],[41.37892,2.18849],[41.37895,2.18854]]
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Hotel W (o edifício em forma de vela)",
+       "lat": 41.36879,
+       "lng": 2.19005,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/21282017"
+       },
+       "trecho": {
+        "m": 1231,
+        "min": 16,
+        "linha": [[41.37895,2.18854],[41.37892,2.18849],[41.37823,2.18875],[41.37813,2.18828],[41.37469,2.18951],[41.37446,2.18933],[41.37355,2.18937],[41.37023,2.18883],[41.37023,2.18875],[41.36991,2.18871],[41.36928,2.18915],[41.36918,2.19012]]
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Praia da Barceloneta",
+       "lat": 41.37933,
+       "lng": 2.19297,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/7333373"
+       },
+       "trecho": {
+        "m": 1306,
+        "min": 17,
+        "linha": [[41.36918,2.19012],[41.36928,2.18915],[41.36991,2.18871],[41.37023,2.18875],[41.37023,2.18883],[41.37436,2.18952],[41.37478,2.18994],[41.37571,2.19024],[41.37573,2.19045],[41.37666,2.19086],[41.37942,2.1927]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Calçadão à beira-mar",
+       "lat": 41.3854,
+       "lng": 2.19683,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/887811086"
+       },
+       "nota": "O marcador fica num ponto do calçadão.",
+       "trecho": {
+        "m": 769,
+        "min": 10,
+        "linha": [[41.37942,2.1927],[41.38443,2.19567],[41.3847,2.19593],[41.38536,2.19691],[41.3854,2.19683]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Escultura de Frank Gehry",
+       "lat": 41.38607,
+       "lng": 2.19695,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/1219078280"
+       },
+       "trecho": {
+        "m": 119,
+        "min": 2,
+        "linha": [[41.3854,2.19683],[41.38536,2.19691],[41.38562,2.19729],[41.38583,2.19702],[41.38588,2.19709],[41.38601,2.19691],[41.38607,2.19696]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 3,
+     "nome": "Restaurantes de peixe e frutos do mar",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "gracia": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Metrô L3",
+      "estacao": "Fontana"
+     },
+     "ate": {
+      "linha": "Metrô L3",
+      "estacao": "Fontana"
+     },
+     "m": 1534,
+     "min": 20,
+     "pontos": [
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Mercat de la Llibertat",
+       "lat": 41.39986,
+       "lng": 2.15349,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/132535603"
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Plaça de la Vila de Gràcia",
+       "lat": 41.40022,
+       "lng": 2.15758,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/86681381"
+       },
+       "trecho": {
+        "m": 474,
+        "min": 6,
+        "linha": [[41.39971,2.15326],[41.39904,2.15404],[41.39981,2.15537],[41.39988,2.15553],[41.39987,2.15555],[41.40062,2.15674],[41.40057,2.1568],[41.4006,2.15685],[41.40011,2.1574]]
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Plaça del Sol",
+       "lat": 41.40162,
+       "lng": 2.15671,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/1330931571"
+       },
+       "trecho": {
+        "m": 208,
+        "min": 3,
+        "linha": [[41.40011,2.1574],[41.40029,2.15719],[41.40053,2.15755],[41.40136,2.15667],[41.40148,2.15687]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Plaça de la Virreina",
+       "lat": 41.40495,
+       "lng": 2.15723,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/9984160"
+       },
+       "trecho": {
+        "m": 537,
+        "min": 7,
+        "linha": [[41.40148,2.15687],[41.40162,2.15708],[41.40191,2.15675],[41.40214,2.15711],[41.40285,2.15634],[41.40404,2.15815],[41.40494,2.15721]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Carrer de Verdi",
+       "lat": 41.40591,
+       "lng": 2.15471,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/129725366"
+       },
+       "nota": "O marcador fica no meio da rua.",
+       "trecho": {
+        "m": 315,
+        "min": 4,
+        "linha": [[41.40494,2.15721],[41.40506,2.15708],[41.4045,2.15616],[41.40591,2.15471]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 4,
+     "nome": "Bares e mesas ao ar livre",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 5,
+     "nome": "Festa Major de Gràcia",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "montjuic": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Metrô L1 ou L3",
+      "estacao": "Espanya"
+     },
+     "m": 5203,
+     "min": 70,
+     "pontos": [
+      {
+       "ver": [
+        8
+       ],
+       "nome": "MNAC",
+       "lat": 41.3686,
+       "lng": 2.15346,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/14075577293"
+       }
+      },
+      {
+       "ver": [
+        9
+       ],
+       "nome": "Poble Espanyol",
+       "lat": 41.36854,
+       "lng": 2.14826,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/40547571"
+       },
+       "trecho": {
+        "m": 583,
+        "min": 8,
+        "linha": [[41.3688,2.15322],[41.36892,2.15315],[41.36854,2.15213],[41.36908,2.15173],[41.36875,2.15087],[41.36879,2.15083],[41.36879,2.15074],[41.36899,2.15059],[41.36888,2.15055],[41.36886,2.15045],[41.36882,2.15043],[41.36887,2.15026],[41.3687,2.14979],[41.36861,2.14962],[41.36856,2.14934],[41.36871,2.14927],[41.36868,2.14915],[41.36872,2.14896],[41.36871,2.14873],[41.36873,2.14856],[41.36883,2.1484],[41.36881,2.14826],[41.36875,2.14807],[41.3687,2.14805],[41.36851,2.14809]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Anel Olímpico, na Plaça d’Europa",
+       "lat": 41.36488,
+       "lng": 2.14907,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/207380871"
+       },
+       "trecho": {
+        "m": 1051,
+        "min": 14,
+        "linha": [[41.36851,2.14809],[41.3687,2.14805],[41.36871,2.14791],[41.36875,2.14791],[41.3687,2.14787],[41.36874,2.14771],[41.369,2.14756],[41.36898,2.14749],[41.36915,2.14742],[41.36912,2.14712],[41.36904,2.14689],[41.36912,2.14683],[41.36908,2.14675],[41.36923,2.14665],[41.36923,2.14626],[41.36908,2.14593],[41.36868,2.14554],[41.36767,2.14511],[41.36742,2.14506],[41.36726,2.14512],[41.36705,2.14528],[41.36689,2.14527],[41.36681,2.14511],[41.36669,2.145],[41.36651,2.14498],[41.36633,2.14501],[41.36612,2.14514],[41.36591,2.14544],[41.3657,2.14582],[41.36559,2.14646],[41.36562,2.14713],[41.36537,2.14722],[41.36546,2.148],[41.36545,2.14832],[41.36552,2.14899],[41.36545,2.14899],[41.36533,2.14908],[41.36499,2.1491]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Palau Sant Jordi",
+       "lat": 41.36347,
+       "lng": 2.15257,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/35793637"
+       },
+       "trecho": {
+        "m": 367,
+        "min": 5,
+        "linha": [[41.36499,2.1491],[41.36492,2.14924],[41.36483,2.14927],[41.36483,2.14973],[41.36471,2.1497],[41.36448,2.14953],[41.36439,2.14969],[41.36436,2.14982],[41.3644,2.15002],[41.36435,2.15038],[41.36418,2.15039],[41.36414,2.15044],[41.36409,2.1506],[41.36413,2.15075],[41.36408,2.15081],[41.36423,2.15094],[41.3642,2.15111],[41.36413,2.15108],[41.36409,2.15116],[41.36371,2.15143],[41.36357,2.15165]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Estádio Olímpico Lluís Companys",
+       "lat": 41.36479,
+       "lng": 2.15414,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/4554491957"
+       },
+       "nota": "O marcador fica num dos acessos do estádio.",
+       "trecho": {
+        "m": 463,
+        "min": 6,
+        "linha": [[41.36357,2.15165],[41.36371,2.15143],[41.36409,2.15116],[41.36413,2.15108],[41.3642,2.15111],[41.36423,2.15094],[41.36408,2.15081],[41.36413,2.15075],[41.36423,2.15084],[41.36433,2.15084],[41.36423,2.1531],[41.36446,2.15327],[41.36446,2.15348],[41.3644,2.15361],[41.36449,2.15386],[41.3648,2.15389]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Jardins de Laribal",
+       "lat": 41.36831,
+       "lng": 2.15867,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/216954179"
+       },
+       "trecho": {
+        "m": 675,
+        "min": 9,
+        "linha": [[41.3648,2.15389],[41.36619,2.15401],[41.36617,2.15504],[41.3662,2.15549],[41.36627,2.15595],[41.36651,2.15694],[41.36657,2.15685],[41.36694,2.15736],[41.36694,2.15742],[41.36698,2.15742],[41.36758,2.15821],[41.36773,2.15832],[41.36774,2.15828],[41.36791,2.15832],[41.3681,2.15852],[41.36831,2.15866]]
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Fundação Joan Miró",
+       "lat": 41.36864,
+       "lng": 2.16008,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/3347844"
+       },
+       "trecho": {
+        "m": 297,
+        "min": 4,
+        "linha": [[41.36831,2.15866],[41.36841,2.15866],[41.36856,2.15886],[41.36854,2.15894],[41.36858,2.15897],[41.36853,2.15908],[41.36918,2.16005],[41.36922,2.16026],[41.369,2.16038],[41.36901,2.16042],[41.3687,2.16065],[41.36864,2.16047],[41.36878,2.1603]]
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Teleférico: estação Parc de Montjuïc",
+       "lat": 41.36874,
+       "lng": 2.16347,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/8665832186"
+       },
+       "trecho": {
+        "m": 516,
+        "min": 7,
+        "linha": [[41.36878,2.1603],[41.36864,2.16047],[41.3687,2.16065],[41.36856,2.16074],[41.36872,2.16116],[41.36895,2.16198],[41.36879,2.16203],[41.36884,2.16234],[41.36887,2.16272],[41.36886,2.16348],[41.36882,2.16365],[41.36829,2.16449],[41.36827,2.16446],[41.36849,2.1641],[41.36868,2.16344]]
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Mirador de l'Alcalde",
+       "lat": 41.36668,
+       "lng": 2.16946,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2509826686"
+       },
+       "trecho": {
+        "m": 726,
+        "min": 10,
+        "linha": [[41.36868,2.16344],[41.36849,2.1641],[41.36827,2.16446],[41.36837,2.16457],[41.36804,2.16511],[41.36807,2.16528],[41.36806,2.16537],[41.36814,2.1655],[41.36813,2.1656],[41.36805,2.16575],[41.36794,2.16611],[41.36792,2.16636],[41.36774,2.16637],[41.36772,2.16643],[41.36778,2.16653],[41.3678,2.16667],[41.36766,2.16681],[41.36749,2.16673],[41.36735,2.16683],[41.36733,2.16704],[41.36727,2.16707],[41.36735,2.16741],[41.36758,2.16812],[41.36758,2.16828],[41.36751,2.16846],[41.36719,2.1682],[41.3671,2.16837],[41.36697,2.16876],[41.36681,2.16869],[41.36672,2.16874],[41.36666,2.16942],[41.36669,2.16944]]
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Castelo de Montjuïc",
+       "lat": 41.36338,
+       "lng": 2.16614,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/19658818"
+       },
+       "trecho": {
+        "m": 525,
+        "min": 7,
+        "linha": [[41.36669,2.16944],[41.36666,2.16942],[41.36672,2.16874],[41.36666,2.16869],[41.36653,2.16843],[41.36621,2.16795],[41.36582,2.16775],[41.36583,2.16764],[41.36503,2.16742],[41.36492,2.16744],[41.36477,2.16739],[41.36459,2.16741],[41.36422,2.16728],[41.36422,2.1672],[41.36416,2.16713],[41.36385,2.16715],[41.36365,2.16665],[41.36348,2.1663],[41.36346,2.16632]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": []
+  },
+  "placa-espanya-mnac": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Metrô L1 ou L3",
+      "estacao": "Espanya"
+     },
+     "m": 1559,
+     "min": 21,
+     "pontos": [
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Plaça d'Espanya",
+       "lat": 41.37412,
+       "lng": 2.14882,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/14695586"
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Torres Venezianas",
+       "lat": 41.3741,
+       "lng": 2.14997,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/21193576"
+       },
+       "trecho": {
+        "m": 161,
+        "min": 2,
+        "linha": [[41.37412,2.14882],[41.37409,2.14898],[41.37419,2.14899],[41.37418,2.14929],[41.37422,2.14948],[41.37433,2.14941],[41.37446,2.14971],[41.37416,2.14992],[41.37418,2.14999],[41.37412,2.15003]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Avinguda de la Reina Maria Cristina",
+       "lat": 41.37301,
+       "lng": 2.15084,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/14721229"
+       },
+       "nota": "O marcador fica no meio da avenida.",
+       "trecho": {
+        "m": 148,
+        "min": 2,
+        "linha": [[41.37412,2.15003],[41.37404,2.15009],[41.37407,2.15017],[41.37302,2.15087]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Fonte Mágica",
+       "lat": 41.37116,
+       "lng": 2.15174,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/35816134"
+       },
+       "trecho": {
+        "m": 247,
+        "min": 3,
+        "linha": [[41.37301,2.15084],[41.37302,2.15087],[41.3721,2.1515],[41.37167,2.15175],[41.37161,2.1516],[41.37147,2.1517],[41.37142,2.15157],[41.37116,2.15174]]
+       }
+      },
+      {
+       "ver": [4,5],
+       "nome": "MNAC e o seu terraço",
+       "lat": 41.3686,
+       "lng": 2.15346,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/14075577293"
+       },
+       "trecho": {
+        "m": 420,
+        "min": 6,
+        "linha": [[41.37142,2.15157],[41.37136,2.15143],[41.37124,2.15132],[41.37112,2.15125],[41.37098,2.15128],[41.37088,2.15142],[41.37085,2.15169],[41.37061,2.15185],[41.37029,2.15195],[41.36932,2.15263],[41.36926,2.15248],[41.36906,2.15262],[41.36915,2.15287],[41.36897,2.15301],[41.36903,2.15316],[41.36895,2.15322],[41.36892,2.15315],[41.3688,2.15322]]
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Poble Espanyol",
+       "lat": 41.36854,
+       "lng": 2.14826,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/40547571"
+       },
+       "trecho": {
+        "m": 583,
+        "min": 8,
+        "linha": [[41.3688,2.15322],[41.36892,2.15315],[41.36854,2.15213],[41.36908,2.15173],[41.36875,2.15087],[41.36879,2.15083],[41.36879,2.15074],[41.36899,2.15059],[41.36888,2.15055],[41.36886,2.15045],[41.36882,2.15043],[41.36887,2.15026],[41.3687,2.14979],[41.36861,2.14962],[41.36856,2.14934],[41.36871,2.14927],[41.36868,2.14915],[41.36872,2.14896],[41.36871,2.14873],[41.36873,2.14856],[41.36883,2.1484],[41.36881,2.14826],[41.36875,2.14807],[41.3687,2.14805],[41.36851,2.14809]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": []
+  },
+  "sitges": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Rodalies R2 Sud",
+      "estacao": "Sitges",
+      "m": 234,
+      "min": 3
+     },
+     "ate": {
+      "linha": "Rodalies R2 Sud",
+      "estacao": "Sitges",
+      "m": 1287,
+      "min": 17
+     },
+     "m": 2346,
+     "min": 32,
+     "pontos": [
+      {
+       "ver": [
+        9
+       ],
+       "nome": "Mercado Municipal",
+       "lat": 41.23888,
+       "lng": 1.8087,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/309966076"
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Praia de Sant Sebastià",
+       "lat": 41.23589,
+       "lng": 1.81444,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/10225105"
+       },
+       "trecho": {
+        "m": 851,
+        "min": 11,
+        "linha": [[41.23909,1.80875],[41.239,1.80929],[41.23892,1.80932],[41.23869,1.80926],[41.23871,1.80987],[41.2374,1.81065],[41.23771,1.81107],[41.23776,1.81122],[41.23617,1.81188],[41.23572,1.81274],[41.23566,1.81268],[41.2355,1.81304],[41.23537,1.81315],[41.23535,1.81318],[41.23541,1.81327],[41.23545,1.81328],[41.23564,1.81316],[41.23571,1.81317],[41.23603,1.81362],[41.23618,1.81433]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Museu do Cau Ferrat",
+       "lat": 41.235,
+       "lng": 1.81282,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/366096851"
+       },
+       "trecho": {
+        "m": 214,
+        "min": 3,
+        "linha": [[41.23618,1.81433],[41.23603,1.81362],[41.23568,1.81315],[41.23541,1.81327],[41.23535,1.81318],[41.23537,1.81315],[41.23507,1.81271]]
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Museu de Maricel",
+       "lat": 41.2349,
+       "lng": 1.81246,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/420182174"
+       },
+       "trecho": {
+        "m": 44,
+        "min": 1,
+        "linha": [[41.235,1.81282],[41.23507,1.81271],[41.235,1.81263],[41.23493,1.81244],[41.2349,1.81246]]
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Palau de Maricel",
+       "lat": 41.235,
+       "lng": 1.81215,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/5444887"
+       },
+       "trecho": {
+        "m": 65,
+        "min": 1,
+        "linha": [[41.23493,1.81244],[41.23477,1.81215],[41.23493,1.81199],[41.23502,1.81204]]
+       }
+      },
+      {
+       "ver": [
+        8
+       ],
+       "nome": "Fundació Stämpfli",
+       "lat": 41.23528,
+       "lng": 1.81191,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3779165120"
+       },
+       "trecho": {
+        "m": 48,
+        "min": 1,
+        "linha": [[41.235,1.81215],[41.23502,1.81204],[41.23517,1.81207],[41.23523,1.81201],[41.23522,1.81191],[41.23528,1.81191]]
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Igreja de Sant Bartomeu i Santa Tecla",
+       "lat": 41.23465,
+       "lng": 1.81162,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/231810613"
+       },
+       "trecho": {
+        "m": 120,
+        "min": 2,
+        "linha": [[41.23522,1.81191],[41.23523,1.81201],[41.23517,1.81207],[41.23499,1.81203],[41.23496,1.81198],[41.23478,1.81213],[41.23468,1.81183],[41.2346,1.81186],[41.23455,1.81166]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Plaça del Baluard e mirantes",
+       "lat": 41.23461,
+       "lng": 1.81131,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/366096901"
+       },
+       "trecho": {
+        "m": 64,
+        "min": 1,
+        "linha": [[41.23455,1.81166],[41.23451,1.8115],[41.23463,1.81146],[41.23462,1.81141],[41.23467,1.81139],[41.23468,1.81143],[41.23475,1.81139],[41.2347,1.81135],[41.23463,1.81138]]
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Praia da Fragata",
+       "lat": 41.23424,
+       "lng": 1.80983,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/10225083"
+       },
+       "trecho": {
+        "m": 184,
+        "min": 2,
+        "linha": [[41.23463,1.81138],[41.23451,1.81143],[41.23426,1.81102],[41.23428,1.81099],[41.23437,1.81106],[41.23438,1.81102],[41.23429,1.81092],[41.23464,1.81035],[41.23474,1.81002]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Passeig Marítim",
+       "lat": 41.23303,
+       "lng": 1.80196,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/214687794"
+       },
+       "nota": "O marcador fica num ponto do passeio, que tem 2,5 km.",
+       "trecho": {
+        "m": 756,
+        "min": 10,
+        "linha": [[41.23474,1.81002],[41.23481,1.80966],[41.23481,1.80929],[41.23478,1.80889],[41.23474,1.80853],[41.23447,1.80707],[41.23435,1.80656],[41.23414,1.80598],[41.23389,1.80535],[41.23381,1.80525],[41.23338,1.80423],[41.23365,1.80406],[41.23306,1.80236],[41.23316,1.8023],[41.23303,1.80196]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 2,
+     "nome": "Ruas do centro antigo",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 10,
+     "nome": "Cozinha local",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 11,
+     "nome": "Festas e festivais",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "montserrat": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Trem de cremalheira",
+      "estacao": "Montserrat"
+     },
+     "ate": {
+      "linha": "Trem de cremalheira",
+      "estacao": "Montserrat"
+     },
+     "m": 708,
+     "min": 10,
+     "pontos": [
+      {
+       "ver": [
+        10
+       ],
+       "nome": "Estação da cremalheira",
+       "lat": 41.59244,
+       "lng": 1.83667,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5420212742"
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Funicular de Sant Joan: estação de baixo",
+       "lat": 41.59197,
+       "lng": 1.83634,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/367715785"
+       },
+       "trecho": {
+        "m": 59,
+        "min": 1,
+        "est": true,
+        "linha": [[41.59244,1.83667],[41.59197,1.83634]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Museu de Montserrat",
+       "lat": 41.59292,
+       "lng": 1.83618,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/1043758936"
+       },
+       "trecho": {
+        "m": 315,
+        "min": 4,
+        "linha": [[41.59197,1.83634],[41.59206,1.83659],[41.59211,1.83663],[41.59205,1.83575],[41.59206,1.83563],[41.5922,1.83537],[41.59227,1.83538],[41.59296,1.8364],[41.59308,1.83642],[41.59312,1.83636],[41.59311,1.8363],[41.59296,1.83611]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Mosteiro beneditino",
+       "lat": 41.59301,
+       "lng": 1.83674,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7114090488"
+       },
+       "trecho": {
+        "m": 48,
+        "min": 1,
+        "est": true,
+        "linha": [[41.59292,1.83618],[41.59301,1.83674]]
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Basílica e La Moreneta",
+       "lat": 41.59339,
+       "lng": 1.83801,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/77162089"
+       },
+       "trecho": {
+        "m": 117,
+        "min": 2,
+        "linha": [[41.5928,1.83683],[41.59303,1.83774],[41.59318,1.83815]]
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Funicular de la Santa Cova: estação de cima",
+       "lat": 41.59231,
+       "lng": 1.83685,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/373377538"
+       },
+       "trecho": {
+        "m": 169,
+        "min": 2,
+        "linha": [[41.59318,1.83815],[41.59303,1.83774],[41.59283,1.83693],[41.59273,1.837],[41.59268,1.83695],[41.59252,1.83705],[41.59246,1.83688],[41.59242,1.8369]]
+       }
+      }
+     ]
+    }
+   ],
+   "fora": [
+    {
+     "ver": [
+      4
+     ],
+     "nome": "Santa Cova",
+     "lat": 41.58812,
+     "lng": 1.84437,
+     "fonte": {
+      "nome": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/182464453"
+     },
+     "nota": "A pé pelo caminho da Santa Cova; a volta é em subida."
+    },
+    {
+     "ver": [
+      8
+     ],
+     "nome": "Creu de Sant Miquel, mirante de uma trilha curta",
+     "lat": 41.58884,
+     "lng": 1.84231,
+     "fonte": {
+      "nome": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/node/4160825152"
+     }
+    },
+    {
+     "ver": [
+      7
+     ],
+     "nome": "Cume de Sant Jeroni",
+     "lat": 41.60537,
+     "lng": 1.8115,
+     "fonte": {
+      "nome": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/node/3451961521"
+     },
+     "nota": "É uma trilha de montanha: veja a seção Trilhas."
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 9,
+     "nome": "Escolania de Montserrat",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 11,
+     "nome": "Agulhas de conglomerado",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 3,
+     "nome": "Plaça de Santa Maria",
+     "motivo": "sem-coordenada"
+    }
+   ]
+  },
+  "girona": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "AVE, AVANT ou Rodalies R11",
+      "estacao": "Girona",
+      "m": 959,
+      "min": 13
+     },
+     "ate": {
+      "linha": "AVE, AVANT ou Rodalies R11",
+      "estacao": "Girona",
+      "m": 1061,
+      "min": 14
+     },
+     "m": 3694,
+     "min": 49,
+     "pontos": [
+      {
+       "ver": [
+        12
+       ],
+       "nome": "Parque de la Devesa",
+       "lat": 41.98583,
+       "lng": 2.8143,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/469216156"
+       },
+       "nota": "O marcador fica no meio do parque."
+      },
+      {
+       "ver": [
+        10
+       ],
+       "nome": "Plaça de la Independència",
+       "lat": 41.98587,
+       "lng": 2.82355,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8158364"
+       },
+       "trecho": {
+        "m": 959,
+        "min": 13,
+        "linha": [[41.98596,2.81482],[41.98514,2.81521],[41.98553,2.81676],[41.98511,2.81703],[41.98514,2.81723],[41.98506,2.81741],[41.98495,2.81748],[41.98483,2.81746],[41.98514,2.81882],[41.98511,2.81885],[41.98513,2.81895],[41.98534,2.81976],[41.98528,2.81994],[41.98527,2.82022],[41.98545,2.8204],[41.98552,2.82065],[41.9856,2.82069],[41.98567,2.82085],[41.98597,2.8221],[41.98605,2.82206],[41.98607,2.82219],[41.98611,2.82224],[41.98592,2.82253],[41.98611,2.82325],[41.98603,2.82328],[41.98607,2.82357],[41.98599,2.82358],[41.98598,2.82363],[41.98589,2.82366]]
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Basílica de Sant Feliu",
+       "lat": 41.98797,
+       "lng": 2.82486,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/1009233"
+       },
+       "trecho": {
+        "m": 440,
+        "min": 6,
+        "linha": [[41.98589,2.82366],[41.98598,2.82363],[41.98599,2.82358],[41.98609,2.82357],[41.98612,2.82368],[41.9862,2.82366],[41.98624,2.8238],[41.98657,2.82367],[41.98674,2.8243],[41.98675,2.82451],[41.98683,2.82446],[41.98703,2.82448],[41.98761,2.82461],[41.98763,2.82462],[41.98763,2.82494],[41.98769,2.82505],[41.9877,2.8252],[41.98831,2.8253],[41.98834,2.82514],[41.98803,2.82491]]
+       }
+      },
+      {
+       "ver": [
+        8
+       ],
+       "nome": "Sant Pere de Galligants",
+       "lat": 41.98873,
+       "lng": 2.82661,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/63912713"
+       },
+       "trecho": {
+        "m": 222,
+        "min": 3,
+        "linha": [[41.98803,2.82491],[41.98834,2.82514],[41.98831,2.8253],[41.98856,2.82536],[41.98889,2.82552],[41.98894,2.82576],[41.98886,2.82628],[41.98893,2.82643],[41.98886,2.82667]]
+       }
+      },
+      {
+       "ver": [
+        9
+       ],
+       "nome": "Banys Àrabs",
+       "lat": 41.98806,
+       "lng": 2.8257,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/1012911"
+       },
+       "trecho": {
+        "m": 142,
+        "min": 2,
+        "linha": [[41.98886,2.82667],[41.98893,2.82643],[41.98886,2.82628],[41.98874,2.82622],[41.98863,2.82624],[41.98831,2.82605],[41.98831,2.82602],[41.98825,2.82601],[41.98816,2.82588],[41.98803,2.82582]]
+       }
+      },
+      {
+       "ver": [0,1],
+       "nome": "Catedral, escadaria e nave gótica",
+       "lat": 41.98751,
+       "lng": 2.82627,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/1012115"
+       },
+       "trecho": {
+        "m": 158,
+        "min": 2,
+        "linha": [[41.98803,2.82582],[41.98785,2.8257],[41.9877,2.8252],[41.98743,2.82519],[41.98748,2.82576],[41.98751,2.82591]]
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Passeio pelas muralhas",
+       "lat": 41.98597,
+       "lng": 2.82852,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/62745635"
+       },
+       "nota": "O marcador fica num ponto do passeio sobre a muralha.",
+       "trecho": {
+        "m": 542,
+        "min": 7,
+        "linha": [[41.98751,2.82591],[41.98748,2.82576],[41.98743,2.82519],[41.98733,2.82519],[41.98733,2.82578],[41.98709,2.82581],[41.9871,2.82656],[41.98716,2.82684],[41.98733,2.82696],[41.9872,2.82731],[41.98739,2.82751],[41.98712,2.82798],[41.98689,2.8283],[41.98687,2.82849],[41.98678,2.82849],[41.98677,2.82839],[41.98671,2.82839],[41.98671,2.82848],[41.98662,2.82849],[41.98659,2.82839],[41.98597,2.82852]]
+       }
+      },
+      {
+       "ver": [
+        11
+       ],
+       "nome": "Pujada de Sant Domènec",
+       "lat": 41.98482,
+       "lng": 2.82587,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/61947329"
+       },
+       "trecho": {
+        "m": 587,
+        "min": 8,
+        "linha": [[41.98597,2.82852],[41.98492,2.82876],[41.98424,2.82817],[41.98416,2.82781],[41.98497,2.82774],[41.98505,2.82777],[41.98541,2.8275],[41.98569,2.82736],[41.9853,2.82661],[41.98525,2.82637],[41.98494,2.82623],[41.98482,2.82587]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Museu de História dos Judeus",
+       "lat": 41.98601,
+       "lng": 2.82544,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/1012015"
+       },
+       "trecho": {
+        "m": 156,
+        "min": 2,
+        "linha": [[41.98482,2.82587],[41.98478,2.82577],[41.98481,2.8257],[41.98541,2.82531],[41.98599,2.82522]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Call Jueu",
+       "lat": 41.98628,
+       "lng": 2.82568,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/795784240"
+       },
+       "trecho": {
+        "m": 74,
+        "min": 1,
+        "linha": [[41.98599,2.82522],[41.9863,2.8252],[41.98626,2.82568]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Casas do rio Onyar: a Casa Masó",
+       "lat": 41.98605,
+       "lng": 2.82474,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/4847796705"
+       },
+       "trecho": {
+        "m": 82,
+        "min": 1,
+        "est": true,
+        "linha": [[41.98628,2.82568],[41.98605,2.82474]]
+       }
+      },
+      {
+       "ver": [
+        10
+       ],
+       "nome": "Rambla de la Llibertat",
+       "lat": 41.98405,
+       "lng": 2.82419,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/61943647"
+       },
+       "nota": "O marcador fica no meio da rua.",
+       "trecho": {
+        "m": 248,
+        "min": 3,
+        "linha": [[41.98607,2.82482],[41.98568,2.82497],[41.98533,2.82497],[41.98531,2.82478],[41.98405,2.8242]]
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Pont de les Peixateries Velles",
+       "lat": 41.98455,
+       "lng": 2.8239,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/574250166"
+       },
+       "trecho": {
+        "m": 84,
+        "min": 1,
+        "linha": [[41.98405,2.8242],[41.98442,2.82436],[41.98455,2.8239]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 13,
+     "nome": "Cenários de filmes e séries",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 14,
+     "nome": "Temps de Flors",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "figueres": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Rodalies R11",
+      "estacao": "Figueres",
+      "m": 392,
+      "min": 5
+     },
+     "m": 2413,
+     "min": 33,
+     "pontos": [
+      {
+       "ver": [
+        9
+       ],
+       "nome": "Mercado da Plaça del Gra",
+       "lat": 42.26628,
+       "lng": 2.96562,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/340690778"
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Casa natal de Salvador Dalí",
+       "lat": 42.26697,
+       "lng": 2.96322,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5268222212"
+       },
+       "trecho": {
+        "m": 323,
+        "min": 4,
+        "linha": [[42.2663,2.96585],[42.26646,2.96582],[42.26651,2.96573],[42.26636,2.9647],[42.2664,2.96468],[42.26639,2.96461],[42.26715,2.96422],[42.26708,2.96396],[42.26726,2.96383],[42.26702,2.96318]]
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Museu de l'Empordà",
+       "lat": 42.26678,
+       "lng": 2.96195,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/276061623"
+       },
+       "trecho": {
+        "m": 116,
+        "min": 2,
+        "linha": [[42.26702,2.96318],[42.26673,2.96251],[42.26664,2.96215],[42.26681,2.96204]]
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "La Rambla",
+       "lat": 42.26643,
+       "lng": 2.96185,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/276188468"
+       },
+       "trecho": {
+        "m": 66,
+        "min": 1,
+        "linha": [[42.26681,2.96204],[42.26664,2.96215],[42.26656,2.9618],[42.26643,2.96185]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Museu del Joguet de Catalunya",
+       "lat": 42.26668,
+       "lng": 2.96057,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/272860157"
+       },
+       "trecho": {
+        "m": 121,
+        "min": 2,
+        "linha": [[42.26643,2.96185],[42.26656,2.9618],[42.26655,2.96171],[42.26658,2.96167],[42.26655,2.96135],[42.26655,2.96105],[42.26659,2.96088],[42.26658,2.96058]]
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Igreja de Sant Pere",
+       "lat": 42.26786,
+       "lng": 2.9602,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/233182179"
+       },
+       "trecho": {
+        "m": 190,
+        "min": 3,
+        "linha": [[42.26658,2.96058],[42.26659,2.96088],[42.26737,2.96013],[42.26743,2.96039],[42.26771,2.96017]]
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Teatro-Museu Dalí",
+       "lat": 42.26802,
+       "lng": 2.95965,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/3632680"
+       },
+       "trecho": {
+        "m": 81,
+        "min": 1,
+        "linha": [[42.26771,2.96017],[42.26761,2.96],[42.26765,2.95994],[42.26762,2.9599],[42.26778,2.95975],[42.26777,2.9597],[42.26793,2.95958],[42.26795,2.95962]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Torre Galatea",
+       "lat": 42.26815,
+       "lng": 2.9591,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/660930084"
+       },
+       "trecho": {
+        "m": 138,
+        "min": 2,
+        "linha": [[42.26795,2.95962],[42.26792,2.95964],[42.26798,2.95978],[42.26801,2.95976],[42.26803,2.95981],[42.26821,2.95968],[42.26828,2.95985],[42.26837,2.95979],[42.26819,2.95908]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Castelo de Sant Ferran",
+       "lat": 42.27399,
+       "lng": 2.94613,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/232798308"
+       },
+       "trecho": {
+        "m": 1378,
+        "min": 18,
+        "linha": [[42.26819,2.95908],[42.26811,2.95891],[42.26823,2.95882],[42.26904,2.95731],[42.26908,2.95735],[42.27226,2.95142],[42.27277,2.95081],[42.2728,2.95057],[42.27274,2.95029],[42.27262,2.95007],[42.27242,2.9499],[42.27201,2.94911],[42.27328,2.94716],[42.27409,2.94631]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 8,
+     "nome": "Casas modernistas e neoclássicas",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 10,
+     "nome": "Rota Dalí: Figueres, Portlligat e Púbol",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "tarragona": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Regionais R14, R15, R16 ou R17",
+      "estacao": "Tarragona",
+      "m": 516,
+      "min": 7
+     },
+     "ate": {
+      "linha": "Regionais R14, R15, R16 ou R17",
+      "estacao": "Tarragona",
+      "m": 1089,
+      "min": 15
+     },
+     "m": 2933,
+     "min": 39,
+     "pontos": [
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Balcó del Mediterrani",
+       "lat": 41.11368,
+       "lng": 1.2565,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1512085710"
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Anfiteatro romano",
+       "lat": 41.11444,
+       "lng": 1.25881,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/77502859"
+       },
+       "trecho": {
+        "m": 369,
+        "min": 5,
+        "linha": [[41.11373,1.25645],[41.11384,1.25659],[41.11388,1.25667],[41.11385,1.25669],[41.11389,1.25678],[41.11391,1.25676],[41.11415,1.25727],[41.11411,1.25739],[41.11424,1.25744],[41.11421,1.25752],[41.11432,1.25755],[41.11439,1.25774],[41.11427,1.25789],[41.11451,1.2579],[41.11472,1.258],[41.11483,1.25813],[41.115,1.25848],[41.11504,1.259],[41.11468,1.2593]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Circo romano",
+       "lat": 41.11608,
+       "lng": 1.25707,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/106474110"
+       },
+       "trecho": {
+        "m": 381,
+        "min": 5,
+        "linha": [[41.11468,1.2593],[41.11504,1.259],[41.115,1.25848],[41.11546,1.25814],[41.11541,1.25802],[41.1155,1.25796],[41.11547,1.25786],[41.11558,1.2578],[41.11557,1.25766],[41.11562,1.2576],[41.11563,1.25739],[41.11552,1.25727],[41.11551,1.25711],[41.11574,1.25661],[41.11577,1.25663],[41.11583,1.25693],[41.11578,1.25703],[41.11602,1.25721]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Museu Nacional Arqueològic de Tarragona (MNAT)",
+       "lat": 41.11684,
+       "lng": 1.2581,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/78239198"
+       },
+       "nota": "O marcador fica na Plaça del Rei, onde está a sede do museu.",
+       "trecho": {
+        "m": 294,
+        "min": 4,
+        "linha": [[41.11602,1.25721],[41.11578,1.25703],[41.11583,1.25693],[41.11577,1.25663],[41.11574,1.25661],[41.11582,1.25648],[41.11615,1.25675],[41.11632,1.25696],[41.11657,1.25761],[41.11644,1.25779],[41.11683,1.25815],[41.11685,1.25811]]
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Catedral de Tarragona e claustro",
+       "lat": 41.11935,
+       "lng": 1.25807,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/20270010"
+       },
+       "trecho": {
+        "m": 390,
+        "min": 5,
+        "linha": [[41.11685,1.25811],[41.11695,1.25789],[41.11729,1.25823],[41.1179,1.2571],[41.1185,1.25759],[41.11879,1.257],[41.11903,1.2573],[41.11922,1.25745],[41.11927,1.25744]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Muralhas romanas e Passeig Arqueològic",
+       "lat": 41.11855,
+       "lng": 1.25489,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/11759007070"
+       },
+       "trecho": {
+        "m": 311,
+        "min": 4,
+        "linha": [[41.11927,1.25744],[41.11922,1.25745],[41.11903,1.2573],[41.11879,1.257],[41.11888,1.25674],[41.11885,1.2567],[41.11919,1.25601],[41.1187,1.2553],[41.11845,1.25505],[41.11842,1.25497],[41.11845,1.25493],[41.11851,1.25483],[41.11855,1.25489]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Fórum Provincial, na Plaça del Pallol",
+       "lat": 41.11833,
+       "lng": 1.255,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/14068977107"
+       },
+       "trecho": {
+        "m": 38,
+        "min": 1,
+        "linha": [[41.11855,1.25489],[41.11851,1.25483],[41.11842,1.25497],[41.11837,1.25492],[41.11832,1.255]]
+       }
+      },
+      {
+       "ver": [
+        8
+       ],
+       "nome": "Plaça de la Font, na Part Alta",
+       "lat": 41.11708,
+       "lng": 1.25506,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/86851112"
+       },
+       "trecho": {
+        "m": 217,
+        "min": 3,
+        "linha": [[41.11832,1.255],[41.11836,1.25494],[41.11806,1.25458],[41.11795,1.25482],[41.11762,1.25446],[41.11756,1.2546],[41.11746,1.25454],[41.11731,1.25451],[41.11707,1.25506]]
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Rambla Nova",
+       "lat": 41.11545,
+       "lng": 1.25288,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/704192576"
+       },
+       "nota": "O marcador fica no meio da rua.",
+       "trecho": {
+        "m": 315,
+        "min": 4,
+        "linha": [[41.11707,1.25506],[41.11721,1.25474],[41.11529,1.25323],[41.11545,1.25288]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Fórum da Colônia",
+       "lat": 41.11455,
+       "lng": 1.24862,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/17304045"
+       },
+       "trecho": {
+        "m": 618,
+        "min": 8,
+        "linha": [[41.11545,1.25288],[41.11643,1.25086],[41.11628,1.25073],[41.11639,1.25049],[41.11578,1.25001],[41.11574,1.2501],[41.11565,1.25012],[41.1156,1.25009],[41.11558,1.24997],[41.1153,1.24975],[41.11526,1.24967],[41.11541,1.24935],[41.11475,1.24811],[41.11469,1.24821],[41.11472,1.24823],[41.1147,1.24832],[41.11472,1.24838],[41.11461,1.24866]]
+       }
+      }
+     ]
+    }
+   ],
+   "fora": [
+    {
+     "ver": [
+      9
+     ],
+     "nome": "Necrópole Paleocristã",
+     "lat": 41.11576,
+     "lng": 1.2389,
+     "fonte": {
+      "nome": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/node/2380227828"
+     }
+    },
+    {
+     "ver": [
+      11
+     ],
+     "nome": "Platja del Miracle",
+     "lat": 41.11225,
+     "lng": 1.25633,
+     "fonte": {
+      "nome": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/2172792"
+     }
+    },
+    {
+     "ver": [
+      11
+     ],
+     "nome": "Platja de l’Arrabassada",
+     "lat": 41.11919,
+     "lng": 1.27553,
+     "fonte": {
+      "nome": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/7331172"
+     }
+    },
+    {
+     "ver": [
+      10
+     ],
+     "nome": "Pont del Diable (aqueduto de les Ferreres)",
+     "lat": 41.14594,
+     "lng": 1.24391,
+     "fonte": {
+      "nome": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/87292930"
+     },
+     "nota": "Nos arredores: não dá para emendar a pé."
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 12,
+     "nome": "Tarraco Viva",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "tossa-de-mar": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Moventis Sarfa, linha 2",
+      "estacao": "Tossa de Mar (Estació)"
+     },
+     "m": 2118,
+     "min": 30,
+     "pontos": [
+      {
+       "ver": [
+        9
+       ],
+       "nome": "Igreja de Sant Vicenç, no centro histórico",
+       "lat": 41.71794,
+       "lng": 2.93084,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/174170780"
+       }
+      },
+      {
+       "ver": [
+        9
+       ],
+       "nome": "Sa Roqueta",
+       "lat": 41.71691,
+       "lng": 2.93161,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/80911196"
+       },
+       "nota": "O marcador fica no meio da rua.",
+       "trecho": {
+        "m": 208,
+        "min": 3,
+        "linha": [[41.71812,2.93083],[41.71813,2.93112],[41.71792,2.93118],[41.71751,2.93084],[41.71714,2.93154],[41.71702,2.93143],[41.71691,2.93161]]
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Platja d'es Codolar",
+       "lat": 41.71587,
+       "lng": 2.93254,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8283422"
+       },
+       "trecho": {
+        "m": 152,
+        "min": 2,
+        "linha": [[41.71691,2.93161],[41.71675,2.93189],[41.71667,2.93193],[41.71635,2.93223],[41.71625,2.93239],[41.71625,2.93248],[41.71601,2.93229],[41.7159,2.93235]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Torre do Codolar",
+       "lat": 41.71621,
+       "lng": 2.93261,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/412839266"
+       },
+       "trecho": {
+        "m": 60,
+        "min": 1,
+        "linha": [[41.7159,2.93235],[41.71601,2.93229],[41.71608,2.93233],[41.71629,2.93254],[41.7162,2.93255]]
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Museu Municipal e vestígios arqueológicos",
+       "lat": 41.71627,
+       "lng": 2.93271,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/387032822"
+       },
+       "trecho": {
+        "m": 26,
+        "min": 1,
+        "linha": [[41.7162,2.93255],[41.71617,2.93256],[41.71616,2.93269],[41.71624,2.93277]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Far de Tossa",
+       "lat": 41.71573,
+       "lng": 2.934,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/80909784"
+       },
+       "trecho": {
+        "m": 200,
+        "min": 3,
+        "linha": [[41.71624,2.93277],[41.71619,2.93277],[41.71618,2.93289],[41.71643,2.93327],[41.71638,2.93337],[41.71635,2.93334],[41.71636,2.93342],[41.71634,2.93346],[41.71629,2.93346],[41.71632,2.9335],[41.7163,2.93358],[41.71613,2.93363],[41.71616,2.93382],[41.71613,2.93382],[41.71607,2.93399],[41.71596,2.93407],[41.71584,2.93392],[41.71578,2.93396]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Torre d’en Joanàs",
+       "lat": 41.71722,
+       "lng": 2.93395,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/412839261"
+       },
+       "trecho": {
+        "m": 248,
+        "min": 3,
+        "linha": [[41.71578,2.93396],[41.71584,2.93392],[41.71596,2.93407],[41.71607,2.93399],[41.71613,2.93382],[41.71638,2.9338],[41.71645,2.93387],[41.71652,2.93406],[41.71661,2.93394],[41.71671,2.93391],[41.71681,2.93411],[41.71693,2.9342],[41.71706,2.93443],[41.71717,2.93437],[41.71719,2.93396]]
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Vila Vella: Torre de les Hores, na entrada das muralhas",
+       "lat": 41.71694,
+       "lng": 2.93259,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3903763422"
+       },
+       "trecho": {
+        "m": 120,
+        "min": 2,
+        "linha": [[41.71719,2.93396],[41.71711,2.93381],[41.71708,2.93365],[41.71706,2.93337],[41.7171,2.9331],[41.71693,2.93262]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Platja Gran",
+       "lat": 41.7187,
+       "lng": 2.93326,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8283428"
+       },
+       "trecho": {
+        "m": 426,
+        "min": 6,
+        "linha": [[41.71693,2.93262],[41.71674,2.93259],[41.71677,2.93271],[41.71648,2.93282],[41.71629,2.9328],[41.71616,2.93269],[41.71616,2.93262],[41.71617,2.93256],[41.71655,2.93246],[41.71686,2.93248],[41.71698,2.93245],[41.71735,2.93286],[41.7177,2.93256],[41.71781,2.93254],[41.71845,2.93256],[41.71877,2.93262]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Platja Mar Menuda",
+       "lat": 41.72211,
+       "lng": 2.9384,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8283679"
+       },
+       "trecho": {
+        "m": 678,
+        "min": 9,
+        "linha": [[41.71877,2.93262],[41.71913,2.93269],[41.71917,2.93294],[41.71922,2.93308],[41.71931,2.93317],[41.72015,2.93349],[41.72016,2.93359],[41.72024,2.93363],[41.7204,2.93385],[41.72042,2.93405],[41.72063,2.93448],[41.72064,2.93502],[41.72069,2.93516],[41.72105,2.93554],[41.72116,2.93585],[41.72134,2.93622],[41.72194,2.93714],[41.72213,2.93731],[41.7223,2.93771],[41.72242,2.93831]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 6,
+     "nome": "Caminhadas costeiras e Camí de Ronda",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 8,
+     "nome": "Passeios de barco pela costa",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "cadaques": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "Moventis Sarfa, linha 3",
+      "estacao": "Cadaqués (Estació autobusos)"
+     },
+     "m": 1939,
+     "min": 25,
+     "pontos": [
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Casino l’Amistat, no passeio marítimo",
+       "lat": 42.28873,
+       "lng": 3.27751,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/263532056"
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Platja Gran",
+       "lat": 42.2885,
+       "lng": 3.27817,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8308295"
+       },
+       "trecho": {
+        "m": 80,
+        "min": 1,
+        "linha": [[42.28878,3.27745],[42.28903,3.27781],[42.28874,3.27796],[42.28872,3.27793]]
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Centro histórico e igreja de Santa Maria",
+       "lat": 42.28818,
+       "lng": 3.27563,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/128606866"
+       },
+       "trecho": {
+        "m": 222,
+        "min": 3,
+        "linha": [[42.28872,3.27793],[42.28842,3.27739],[42.28844,3.27737],[42.28826,3.27715],[42.28834,3.2768],[42.2884,3.27622],[42.28817,3.27597],[42.28828,3.27572]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Port Alguer",
+       "lat": 42.28723,
+       "lng": 3.27616,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8308296"
+       },
+       "trecho": {
+        "m": 176,
+        "min": 2,
+        "linha": [[42.28828,3.27572],[42.288,3.27643],[42.28788,3.27628],[42.28771,3.27644],[42.28768,3.27635],[42.28749,3.27624],[42.2874,3.27604],[42.28726,3.27596]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Casa-Museu Salvador Dalí em Portlligat",
+       "lat": 42.29327,
+       "lng": 3.28601,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/915674609"
+       },
+       "trecho": {
+        "m": 1350,
+        "min": 18,
+        "linha": [[42.28726,3.27596],[42.2874,3.27604],[42.28749,3.27624],[42.28768,3.27635],[42.28771,3.27644],[42.28788,3.27628],[42.288,3.27643],[42.28795,3.27654],[42.28804,3.27672],[42.28833,3.2768],[42.28826,3.27715],[42.28878,3.27802],[42.28897,3.27877],[42.28901,3.27917],[42.28899,3.2796],[42.2887,3.28034],[42.28878,3.28074],[42.28875,3.28093],[42.28888,3.28121],[42.28938,3.2818],[42.28989,3.28213],[42.29044,3.28235],[42.29098,3.28308],[42.29144,3.28322],[42.29173,3.28317],[42.2918,3.28351],[42.29212,3.28395],[42.29267,3.2843],[42.2928,3.28458],[42.29319,3.28469],[42.29357,3.28504],[42.29378,3.28528],[42.29375,3.28539],[42.29346,3.28607],[42.29328,3.28605]]
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Praia de Portlligat",
+       "lat": 42.29394,
+       "lng": 3.28672,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8308605"
+       },
+       "trecho": {
+        "m": 111,
+        "min": 1,
+        "linha": [[42.29328,3.28605],[42.29338,3.28603],[42.29346,3.28607],[42.29371,3.28602],[42.29378,3.28612],[42.29384,3.28632],[42.29404,3.2866]]
+       }
+      }
+     ]
+    }
+   ],
+   "fora": [
+    {
+     "ver": [5,4],
+     "nome": "Far de Cap de Creus e mirantes",
+     "lat": 42.31891,
+     "lng": 3.31592,
+     "fonte": {
+      "nome": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/node/365040912"
+     },
+     "nota": "Longe da vila: veja a ficha do Cap de Creus para o acesso."
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 7,
+     "nome": "Passeios de barco, caiaque e atividades náuticas",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 8,
+     "nome": "Gastronomia local de peixes e frutos do mar",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 9,
+     "nome": "Percursos a pé costeiros",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "besalu": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "TEISA Barcelona–Olot",
+      "estacao": "Besalú"
+     },
+     "m": 837,
+     "min": 12,
+     "pontos": [
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Pont Vell, a ponte medieval fortificada",
+       "lat": 42.19912,
+       "lng": 2.70195,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/457496475"
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Portal de entrada e torres da ponte",
+       "lat": 42.19929,
+       "lng": 2.70161,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/9228644938"
+       },
+       "trecho": {
+        "m": 34,
+        "min": 1,
+        "linha": [[42.19912,2.70195],[42.19931,2.70162]]
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Mikvé, o banho ritual judaico",
+       "lat": 42.19908,
+       "lng": 2.70042,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/11544197069"
+       },
+       "trecho": {
+        "m": 148,
+        "min": 2,
+        "linha": [[42.19931,2.70162],[42.19935,2.70153],[42.19928,2.70041],[42.19913,2.70015],[42.19902,2.70031]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Plaça dels Jueus, no antigo bairro judaico",
+       "lat": 42.19894,
+       "lng": 2.70024,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/355533599"
+       },
+       "trecho": {
+        "m": 25,
+        "min": 1,
+        "linha": [[42.19908,2.70042],[42.19902,2.70031],[42.19895,2.70023],[42.19894,2.70024]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Plaça de la Llibertat, a praça principal",
+       "lat": 42.19884,
+       "lng": 2.69951,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/184549883"
+       },
+       "trecho": {
+        "m": 79,
+        "min": 1,
+        "linha": [[42.19895,2.70023],[42.19895,2.70015],[42.19902,2.69999],[42.19895,2.6999],[42.19899,2.6997],[42.19897,2.69957],[42.19884,2.69953]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Igreja de Sant Pere",
+       "lat": 42.19821,
+       "lng": 2.69896,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/184549896"
+       },
+       "trecho": {
+        "m": 98,
+        "min": 1,
+        "linha": [[42.19884,2.69951],[42.19884,2.69953],[42.19876,2.6995],[42.19872,2.69936],[42.19867,2.69933],[42.19837,2.69887],[42.19821,2.69896]]
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Igreja de Sant Vicenç",
+       "lat": 42.19963,
+       "lng": 2.69842,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/252054495"
+       },
+       "trecho": {
+        "m": 200,
+        "min": 3,
+        "linha": [[42.19837,2.69887],[42.19867,2.69933],[42.19893,2.69945],[42.19894,2.6994],[42.19898,2.69942],[42.19908,2.69923],[42.19936,2.69896],[42.19961,2.69867],[42.19954,2.69855]]
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Santa Maria, no morro do castelo",
+       "lat": 42.20002,
+       "lng": 2.69978,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/355533583"
+       },
+       "trecho": {
+        "m": 253,
+        "min": 3,
+        "linha": [[42.19954,2.69855],[42.19961,2.69867],[42.19996,2.69836],[42.20035,2.69814],[42.20046,2.6991],[42.20041,2.69917],[42.2003,2.69986]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 8,
+     "nome": "Passeios junto ao rio Fluvià",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 9,
+     "nome": "Lojas de artesanato e produtos locais",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "montblanc": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "de": {
+      "linha": "R13 ou R14, com ônibus de substituição",
+      "estacao": "Montblanc"
+     },
+     "m": 1492,
+     "min": 20,
+     "pontos": [
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Portal de Sant Francesc",
+       "lat": 41.37488,
+       "lng": 1.16279,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/1496770328"
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Portal de Sant Jordi",
+       "lat": 41.37513,
+       "lng": 1.16093,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/210938319"
+       },
+       "trecho": {
+        "m": 173,
+        "min": 2,
+        "linha": [[41.37488,1.16278],[41.37491,1.16277],[41.37494,1.16202],[41.37494,1.16122],[41.37517,1.16099],[41.37514,1.16092]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Plaça Major",
+       "lat": 41.37657,
+       "lng": 1.1615,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/554670450"
+       },
+       "trecho": {
+        "m": 208,
+        "min": 3,
+        "linha": [[41.37514,1.16092],[41.37546,1.16175],[41.37589,1.16172],[41.37586,1.1616],[41.37613,1.16151],[41.37647,1.16151]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Museu Comarcal de la Conca de Barberà",
+       "lat": 41.37714,
+       "lng": 1.16184,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/363581662"
+       },
+       "trecho": {
+        "m": 113,
+        "min": 2,
+        "linha": [[41.37647,1.16151],[41.37648,1.16175],[41.37716,1.16156],[41.37721,1.16173]]
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Igreja de Santa Maria la Major",
+       "lat": 41.37735,
+       "lng": 1.16151,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/210938151"
+       },
+       "trecho": {
+        "m": 69,
+        "min": 1,
+        "linha": [[41.37721,1.16173],[41.37734,1.16179],[41.37756,1.16172],[41.37757,1.16156],[41.37755,1.16152],[41.37747,1.16153]]
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Carrer dels Jueus, no antigo bairro judeu",
+       "lat": 41.37669,
+       "lng": 1.16293,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/352253297"
+       },
+       "trecho": {
+        "m": 251,
+        "min": 3,
+        "linha": [[41.37747,1.16153],[41.37755,1.16152],[41.37756,1.16172],[41.37762,1.16171],[41.37768,1.16214],[41.37768,1.1625],[41.37706,1.16251],[41.37669,1.16256],[41.37664,1.1626],[41.37664,1.16267],[41.37669,1.16293]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Portal de Bové",
+       "lat": 41.37658,
+       "lng": 1.16388,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/210938298"
+       },
+       "trecho": {
+        "m": 123,
+        "min": 2,
+        "linha": [[41.37669,1.16293],[41.37671,1.16305],[41.37694,1.16347],[41.37653,1.16367],[41.37659,1.16387]]
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Torre dels Cinc Cantons, na muralha",
+       "lat": 41.379,
+       "lng": 1.16261,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/210938318"
+       },
+       "trecho": {
+        "m": 322,
+        "min": 4,
+        "linha": [[41.37659,1.16387],[41.37653,1.16367],[41.37694,1.16347],[41.37698,1.16362],[41.37724,1.16337],[41.37796,1.16283],[41.37895,1.16257]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Portal de Sant Antoni",
+       "lat": 41.37893,
+       "lng": 1.16184,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/274840990"
+       },
+       "trecho": {
+        "m": 70,
+        "min": 1,
+        "linha": [[41.379,1.16261],[41.37895,1.16257],[41.3789,1.16185],[41.37893,1.16184],[41.37893,1.16184]]
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Ponte medieval e margens do Francolí",
+       "lat": 41.38034,
+       "lng": 1.16133,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/300648001"
+       },
+       "trecho": {
+        "m": 163,
+        "min": 2,
+        "linha": [[41.37893,1.16184],[41.37935,1.16163],[41.38034,1.16133]]
+       }
+      }
+     ]
+    }
+   ],
+   "fora": [
+    {
+     "ver": [
+      8
+     ],
+     "nome": "Mosteiro de Poblet",
+     "lat": 41.3811,
+     "lng": 1.08246,
+     "fonte": {
+      "nome": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/174179237"
+     },
+     "nota": "Só de carro ou de ônibus."
+    },
+    {
+     "ver": [
+      9
+     ],
+     "nome": "Mosteiro de Santes Creus",
+     "lat": 41.34627,
+     "lng": 1.36432,
+     "fonte": {
+      "nome": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/3628735"
+     },
+     "nota": "Só de carro ou de ônibus."
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 7,
+     "nome": "Setmana Medieval de Sant Jordi",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "rupit": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "m": 1193,
+     "min": 15,
+     "pontos": [
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Ponte suspensa de Rupit",
+       "lat": 42.02479,
+       "lng": 2.46502,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/419163102"
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Plaça Major e igreja de Sant Miquel",
+       "lat": 42.02383,
+       "lng": 2.46517,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/419162090"
+       },
+       "trecho": {
+        "m": 128,
+        "min": 2,
+        "linha": [[42.02479,2.46502],[42.02451,2.4652],[42.02436,2.46511],[42.02437,2.46499],[42.02406,2.46496],[42.02404,2.46506],[42.02385,2.46501]]
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Carrer del Fossar",
+       "lat": 42.02416,
+       "lng": 2.4657,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/144454148"
+       },
+       "nota": "O marcador fica no meio da rua.",
+       "trecho": {
+        "m": 78,
+        "min": 1,
+        "linha": [[42.02385,2.46501],[42.02404,2.46506],[42.02403,2.46525],[42.02409,2.46539],[42.02416,2.4657]]
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Restos do castelo, vistos de baixo",
+       "lat": 42.0245,
+       "lng": 2.46639,
+       "fonte": {
+        "nome": "Wikipédia",
+        "url": "https://ca.wikipedia.org/wiki/Castell_de_Rupit"
+       },
+       "trecho": {
+        "m": 92,
+        "min": 1,
+        "linha": [[42.02416,2.4657],[42.02426,2.46618],[42.02427,2.4665],[42.02443,2.46667]]
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Santa Magdalena, o mirante sobre a vila",
+       "lat": 42.02247,
+       "lng": 2.46627,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/378354107"
+       },
+       "trecho": {
+        "m": 895,
+        "min": 11,
+        "linha": [[42.02443,2.46667],[42.02427,2.4665],[42.02426,2.46618],[42.02409,2.46539],[42.02403,2.46525],[42.02404,2.46506],[42.02363,2.46493],[42.02352,2.46508],[42.02325,2.46484],[42.02312,2.46483],[42.02302,2.4649],[42.02252,2.46481],[42.0224,2.46468],[42.02221,2.46455],[42.02235,2.46395],[42.02258,2.46343],[42.02261,2.46312],[42.02268,2.46294],[42.02267,2.46289],[42.02262,2.46293],[42.02243,2.46323],[42.02228,2.46331],[42.0218,2.46399],[42.02164,2.46445],[42.02162,2.46476],[42.02161,2.46508],[42.02186,2.4657],[42.02195,2.4658],[42.02219,2.46592],[42.02241,2.46614],[42.02251,2.4662]]
+       }
+      }
+     ]
+    }
+   ],
+   "fora": [
+    {
+     "ver": [
+      4
+     ],
+     "nome": "Mirador do Salt de Sallent",
+     "lat": 42.01485,
+     "lng": 2.47523,
+     "fonte": {
+      "nome": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/node/4411355572"
+     },
+     "nota": "É uma caminhada de 3 km: veja a seção Trilhas."
+    },
+    {
+     "ver": [
+      7
+     ],
+     "nome": "Pruit: igreja de Sant Andreu",
+     "lat": 42.04238,
+     "lng": 2.45563,
+     "fonte": {
+      "nome": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/817515669"
+     }
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 6,
+     "nome": "Trilhas rurais e percursos circulares",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "peratallada-pals": {
+   "modo": "a-pe",
+   "partes": [
+    {
+     "titulo": "Peratallada",
+     "m": 226,
+     "min": 3,
+     "pontos": [
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Plaça de les Voltes",
+       "lat": 41.97709,
+       "lng": 3.09064,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/846204647"
+       }
+      },
+      {
+       "ver": [2,3],
+       "nome": "Castelo e Torre de l’Homenatge",
+       "lat": 41.9776,
+       "lng": 3.08972,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/15987811"
+       },
+       "trecho": {
+        "m": 171,
+        "min": 2,
+        "linha": [[41.97709,3.09065],[41.97722,3.09067],[41.97725,3.0905],[41.97769,3.09055],[41.9777,3.09017],[41.97778,3.09016],[41.9778,3.08996],[41.97774,3.0898],[41.97773,3.08962],[41.97769,3.08966]]
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Torre de les Hores de Peratallada, na muralha",
+       "lat": 41.97788,
+       "lng": 3.0893,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/11597678169"
+       },
+       "trecho": {
+        "m": 55,
+        "min": 1,
+        "linha": [[41.97769,3.08966],[41.97778,3.08957],[41.97772,3.08929],[41.97787,3.08925]]
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Pals",
+     "m": 415,
+     "min": 6,
+     "pontos": [
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Plaça Major, na entrada do recinto",
+       "lat": 41.97122,
+       "lng": 3.14503,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/65244059"
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Torre de les Hores",
+       "lat": 41.97177,
+       "lng": 3.14443,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/176495977"
+       },
+       "trecho": {
+        "m": 139,
+        "min": 2,
+        "linha": [[41.97122,3.14503],[41.97115,3.14497],[41.9712,3.14488],[41.97117,3.14485],[41.9713,3.14455],[41.97148,3.14433],[41.97153,3.14419],[41.9717,3.14426],[41.97167,3.14438],[41.97171,3.1444],[41.97172,3.14447],[41.97177,3.14449]]
+       }
+      },
+      {
+       "ver": [
+        8
+       ],
+       "nome": "Igreja de Sant Pere",
+       "lat": 41.97178,
+       "lng": 3.14384,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/176495974"
+       },
+       "trecho": {
+        "m": 72,
+        "min": 1,
+        "linha": [[41.97177,3.14449],[41.97174,3.14449],[41.97171,3.1444],[41.97167,3.14438],[41.9717,3.14426],[41.97176,3.14425],[41.97176,3.144],[41.97173,3.14397],[41.97176,3.14395],[41.97173,3.14387]]
+       }
+      },
+      {
+       "ver": [
+        10
+       ],
+       "nome": "Torre d’en Ramonet, na muralha",
+       "lat": 41.97174,
+       "lng": 3.14328,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3682550869"
+       },
+       "trecho": {
+        "m": 70,
+        "min": 1,
+        "linha": [[41.97173,3.14387],[41.97169,3.14375],[41.97182,3.14369],[41.9718,3.14364],[41.97185,3.14358],[41.97182,3.14356],[41.97173,3.1433]]
+       }
+      },
+      {
+       "ver": [
+        9
+       ],
+       "nome": "Mirador Josep Pla",
+       "lat": 41.97257,
+       "lng": 3.14381,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/4425403424"
+       },
+       "trecho": {
+        "m": 134,
+        "min": 2,
+        "linha": [[41.97173,3.1433],[41.97182,3.14356],[41.97205,3.14377],[41.97212,3.14373],[41.97218,3.14395],[41.9723,3.14395],[41.97256,3.14381]]
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 0,
+     "nome": "Ruas de pedra e passagens estreitas",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 5,
+     "nome": "Lojas de artesanato e pequenas praças",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 11,
+     "nome": "Arrozais e paisagem agrícola",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "begur": {
+   "modo": "carro",
+   "partes": [
+    {
+     "pontos": [
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Begur: o Casino, no centro histórico",
+       "lat": 41.95463,
+       "lng": 3.20925,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/353431880"
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Castelo de Begur e mirantes",
+       "lat": 41.95643,
+       "lng": 3.20851,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/353204929"
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Sa Riera",
+       "lat": 41.97301,
+       "lng": 3.21089,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8266233"
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Sa Tuna",
+       "lat": 41.95952,
+       "lng": 3.2324,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8266648"
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Aiguablava",
+       "lat": 41.93407,
+       "lng": 3.21609,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8269151"
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Tamariu",
+       "lat": 41.91758,
+       "lng": 3.20738,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8269142"
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Far de Sant Sebastià e mirante",
+       "lat": 41.89605,
+       "lng": 3.20246,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/174963085"
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Llafranc",
+       "lat": 41.89351,
+       "lng": 3.19361,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8278415"
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Port Bo",
+       "lat": 41.88795,
+       "lng": 3.18513,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5596188993"
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Calella de Palafrugell",
+       "lat": 41.88972,
+       "lng": 3.18059,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/523413188"
+       }
+      },
+      {
+       "ver": [
+        10
+       ],
+       "nome": "Peratallada",
+       "lat": 41.97781,
+       "lng": 3.08988,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/4972363882"
+       }
+      },
+      {
+       "ver": [
+        10
+       ],
+       "nome": "Pals",
+       "lat": 41.97099,
+       "lng": 3.14604,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/340871"
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 8,
+     "nome": "Camí de Ronda entre localidades",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 9,
+     "nome": "Passeios de barco, caiaque e snorkeling",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "garrotxa": {
+   "modo": "carro",
+   "partes": [
+    {
+     "pontos": [
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Olot",
+       "lat": 42.18222,
+       "lng": 2.48902,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/348970"
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Vulcão Montsacopa",
+       "lat": 42.18793,
+       "lng": 2.48865,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1241591289"
+       }
+      },
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Fageda d'en Jordà",
+       "lat": 42.15059,
+       "lng": 2.5109,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/14017902847"
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Vulcão Croscat",
+       "lat": 42.154,
+       "lng": 2.53605,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1249956537"
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Vulcão de Santa Margarida: a ermida na cratera",
+       "lat": 42.1415,
+       "lng": 2.54176,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/239796450"
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Santa Pau",
+       "lat": 42.14426,
+       "lng": 2.57138,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/278695155"
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Castellfollit de la Roca",
+       "lat": 42.21933,
+       "lng": 2.55125,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/347512"
+       }
+      }
+     ]
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 4,
+     "nome": "Trilhas entre vulcões e florestas",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 8,
+     "nome": "Bicicleta e atividades guiadas",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 9,
+     "nome": "Passeio de balão sobre os vulcões",
+     "motivo": "sem-lugar"
+    }
+   ]
+  },
+  "costa-brava": {
+   "modo": "carro",
+   "partes": [
+    {
+     "pontos": [
+      {
+       "ver": [
+        0
+       ],
+       "nome": "Tossa de Mar e a Vila Vella",
+       "lat": 41.71694,
+       "lng": 2.93259,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3903763422"
+       }
+      },
+      {
+       "ver": [
+        8
+       ],
+       "nome": "Palamós: Museu da Pesca",
+       "lat": 41.84505,
+       "lng": 3.12676,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/495571761"
+       }
+      },
+      {
+       "ver": [
+        4
+       ],
+       "nome": "Calella de Palafrugell",
+       "lat": 41.88972,
+       "lng": 3.18059,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/523413188"
+       }
+      },
+      {
+       "ver": [
+        5
+       ],
+       "nome": "Llafranc",
+       "lat": 41.89351,
+       "lng": 3.19361,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8278415"
+       }
+      },
+      {
+       "ver": [
+        6
+       ],
+       "nome": "Tamariu",
+       "lat": 41.91758,
+       "lng": 3.20738,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8269142"
+       }
+      },
+      {
+       "ver": [
+        3
+       ],
+       "nome": "Begur",
+       "lat": 41.95419,
+       "lng": 3.20883,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/343837"
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Pals",
+       "lat": 41.97099,
+       "lng": 3.14604,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/340871"
+       }
+      },
+      {
+       "ver": [
+        7
+       ],
+       "nome": "Peratallada",
+       "lat": 41.97781,
+       "lng": 3.08988,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/4972363882"
+       }
+      },
+      {
+       "ver": [
+        9
+       ],
+       "nome": "Ruínas de Empúries, em L’Escala",
+       "lat": 42.13316,
+       "lng": 3.11822,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/8303181"
+       }
+      },
+      {
+       "ver": [
+        1
+       ],
+       "nome": "Cadaqués",
+       "lat": 42.28935,
+       "lng": 3.27522,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/relation/344128"
+       }
+      },
+      {
+       "ver": [
+        2
+       ],
+       "nome": "Farol do Cap de Creus",
+       "lat": 42.31891,
+       "lng": 3.31592,
+       "fonte": {
+        "nome": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/365040912"
+       }
+      }
+     ]
+    }
+   ],
+   "fora": [
+    {
+     "ver": [
+      10
+     ],
+     "nome": "Ilhas Medes",
+     "lat": 42.04742,
+     "lng": 3.22219,
+     "fonte": {
+      "nome": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/4232917"
+     },
+     "nota": "Só de barco, a partir de l’Estartit."
+    }
+   ],
+   "semPonto": [
+    {
+     "ver": 11,
+     "nome": "Camí de Ronda: trechos para escolher",
+     "motivo": "sem-lugar"
+    },
+    {
+     "ver": 12,
+     "nome": "Caiaque, snorkel, mergulho, vela e barco",
+     "motivo": "sem-lugar"
+    }
+   ]
+  }
+ }
+}

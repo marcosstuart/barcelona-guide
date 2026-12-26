@@ -56,6 +56,9 @@ export const useSaved = () =>
 export const formatDistance = (m: number) =>
   m < 1000 ? `${Math.max(50, Math.round(m / 50) * 50)} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`
 
+/** Percursos a pé: metros arredondados a 10. O total soma os trechos já arredondados, para bater com a lista. */
+export { formatWalk, walkTotal } from './walk-distance'
+
 export const words = (q: string) => normalise(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 /** Um texto já normalizado tem todas as palavras da busca; o plural também acha o singular. */
 export const hasAll = (text: string, q: string) => words(q).every(w => text.includes(w) || (w.length > 4 && w.endsWith('s') && text.includes(w.slice(0, -1))))

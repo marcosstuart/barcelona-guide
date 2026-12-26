@@ -28,6 +28,7 @@ export function useScroll(page: string) {
   const type = useNavigationType()
   const at = useRef<Record<string, State>>({})
   const first = useRef(true)
+  const last = useRef('')
   const restoring = useRef(false)
 
   useEffect(() => {
@@ -41,6 +42,10 @@ export function useScroll(page: string) {
   useEffect(() => {
     const entry = first.current
     first.current = false
+    // Mexer num filtro troca o endereço e tira a âncora: a página é a mesma e fica onde está.
+    const same = last.current === page
+    last.current = page
+    if (!entry && same && !hash && type === 'REPLACE') return
     const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
     const back = entry ? nav?.type === 'reload' || nav?.type === 'back_forward' : type === 'POP'
     const old = back ? at.current[page + key] : undefined

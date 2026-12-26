@@ -1,0 +1,21 @@
+/* Mapa e percurso a pé das fichas (WalkMap.tsx). O resto vem de .mb-* e .gmaps, em styles.css. */
+.wk-part + .wk-part { margin-top: 40px; }
+.wk-part > h3 { margin-bottom: 6px; }
+.wk-sum { margin: 0 0 4px; }
+.wk-ends { margin: 0 0 14px; color: var(--soft); }
+.wk-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; min-height: 48px; margin: 0; padding: 4px 12px; background: var(--sand); border-radius: 0 0 var(--r) var(--r); font-size: .9375rem; }
+.wk-pick a { display: inline-flex; align-items: center; min-height: 40px; }
+.wk .mb-map { border-end-start-radius: 0; border-end-end-radius: 0; }
+.wk-list .mb-links { flex-wrap: wrap; gap: 0 18px; }
+.wk-list .mb-links a { display: inline-flex; align-items: center; min-height: 40px; padding-block: 0; }
+.wk-list button { padding-block: 6px; }
+.wk .block8 { flex: none; }
+.wk-part .wk-h { margin: 26px 0 0; font-size: 1.0625rem; }
+/* Volta à vista do percurso inteiro, depois de tocar num ponto ou aproximar. */
+.wk-pick > button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--clay-dark); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+/* O toque continua com 40 px; só o desenho é menor. */
+.map-spread .pin { width: 28px; height: 28px; margin: 6px; font-size: 13px; }
+@media print {
+  .wk-pick, .wk .gmaps, .wk .mb-links, .wk .actions { display: none; }
+  .wk-list li { break-inside: avoid; }
+}

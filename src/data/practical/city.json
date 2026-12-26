@@ -247,7 +247,7 @@
     "visit": "2–3 h com museu; 45 min só pela vista",
     "notes": [
       {
-        "text": "Em dezembro de 2026 o mirante dos terraços estava temporariamente fechado para obras, sem data de reabertura.",
+        "text": "Em dezembro de 2026 o mirante dos terraços estava em obras, sem data para terminar. O site do museu ora o dá como fechado, ora como aberto em parte: pergunte antes de contar com a vista.",
         "source": "https://www.museunacional.cat/en/opening-hours-and-prices"
       }
     ],
@@ -345,7 +345,7 @@
       "source": "https://www.fcbarcelona.com/en/tickets/camp-nou-experience"
     },
     "hours": {
-      "text": "19 out.–19 mar.: 10h–18h (20 mar.–18 out.: 9h30–19h); fecha em 25 dez. e 1 jan.; última entrada 45 minutos antes.",
+      "text": "19 out.–19 mar.: 10h–18h, segundo o clube (o portal de museus da Prefeitura indica que aos domingos fecha às 15h: confirme se for a um domingo). 20 mar.–18 out.: 9h30–19h. Fecha em 25 dez. e 1 jan.; última entrada 45 minutos antes.",
       "source": "https://www.fcbarcelona.com/en/tickets/camp-nou-experience/practical-information"
     },
     "metro": {
@@ -417,7 +417,7 @@
       "source": "https://catedralbcn.org/en/tourist-visit/visiting-hours/"
     },
     "hours": {
-      "text": "Catedral (turismo): dias úteis 9h30–18h30, sáb. 9h30–17h15, dom. e feriados religiosos 14h–17h. MUHBA Plaça del Rei: ter.–sáb. 10h–19h, dom. 10h–20h; fecha às segundas, 1/1, 1/5, 24/6 e 25/12.",
+      "text": "Catedral (turismo): dias úteis 9h30–18h30, sáb. 9h30–17h15, dom. e feriados religiosos 14h–17h. MUHBA Plaça del Rei: ter.–sáb. 10h–19h, dom. 10h–20h; em 26/12 e 6/1 só até as 14h; fecha às segundas, 1/1, 1/5, 24/6 e 25/12.",
       "source": "https://catedralbcn.org/en/tourist-visit/visiting-hours/"
     },
     "metro": {
@@ -429,12 +429,7 @@
       "source": "https://catedralbcn.org/en/tourist-visit/visiting-hours/"
     },
     "visit": "2–3 h",
-    "notes": [
-      {
-        "text": "Horários do MUHBA; em 26/12 e 6/1 os espaços abertos fecham às 14h.",
-        "source": "https://www.barcelona.cat/museuhistoria/en/opening-hours"
-      }
-    ],
+    "notes": [],
     "website": null,
     "pending": [
       "Horário da Catedral em cada dia de festa religiosa"
@@ -517,6 +512,14 @@
       {
         "line": "Metrô L4",
         "to": "Jaume I ou Barceloneta",
+        "source": {
+          "line": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born",
+          "to": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"
+        }
+      },
+      {
+        "line": "Metrô L1",
+        "to": "Arc de Triomf",
         "source": {
           "line": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born",
           "to": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"

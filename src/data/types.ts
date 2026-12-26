@@ -59,6 +59,32 @@ export type Sight = {
 export type ExtraSight = Omit<Sight, 'see'> & { line: string }
 export type SightFile = { place: string; items: Sight[]; extras?: ExtraSight[] }
 
+/** Mapa e percurso a pé de uma ficha (src/data/walks.json, gerado por scripts/build-walks.ts). */
+export type WalkStation = { linha: string; estacao: string; /** A pé, da estação ao começo ou do fim à estação; fora do total do percurso */ m?: number; min?: number }
+export type WalkPoint = {
+  /** Índices dos itens de "O que ver" que ficam neste ponto */
+  ver?: number[]
+  /** Índice em `extras` do arquivo da ficha */
+  extra?: number
+  nome: string
+  lat: number
+  lng: number
+  fonte: { nome: string; url: string }
+  nota?: string
+  /** O item da ficha trata sobretudo de outro lugar: não se abre daqui */
+  semDetalhes?: true
+  /** Desde o ponto anterior. `est`: linha reta, porque não há traçado a pé */
+  trecho?: { m: number; min: number; est?: true; linha: [number, number][] }
+}
+export type Walk = {
+  modo: 'a-pe' | 'carro'
+  /** Uma ficha pode juntar duas vilas: um percurso em cada */
+  partes: { titulo?: string; de?: WalkStation; ate?: WalkStation; m?: number; min?: number; pontos: WalkPoint[] }[]
+  fora?: WalkPoint[]
+  semPonto: { ver: number; nome: string; motivo: 'sem-lugar' | 'sem-coordenada' }[]
+}
+export type WalkFile = { criterio: string; rotas: { nome: string; calculadoEm: string }; fichas: Record<string, Walk> }
+
 /** Trilha concreta de uma ficha (src/data/trails.json). Campo sem fonte fica null: nunca se estima. */
 export type Trail = {
   id: string

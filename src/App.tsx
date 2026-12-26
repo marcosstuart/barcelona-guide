@@ -25,15 +25,17 @@ const traditionsPage = () => import('./pages/Traditions')
 const Traditions = lazy(traditionsPage), TraditionPage = page(traditionsPage, 'TraditionPage')
 const Credits = lazy(() => import('./pages/Credits')), Tips = lazy(() => import('./pages/Tips'))
 const Search = lazy(() => import('./pages/Search'))
+const Museums = lazy(() => import('./pages/Museums'))
 const NotFound = page(() => import('./pages/NotFound'), 'NotFound')
 const MapPage = lazy(() => import('./pages/MapPage'))
 const MyTrips = lazy(() => import('./pages/MyTrips'))
 const MyTrip = lazy(() => import('./pages/MyTrip'))
 
-const nav: { to: string; label: React.ReactNode; icon: IconName }[] = [
+const nav: { to: string; label: React.ReactNode; icon: IconName; /** no celular vai no cabeçalho, para a barra de baixo não apertar */ wide?: true }[] = [
   { to: '/lugares', label: 'Lugares', icon: 'grid' },
   { to: '/mapa', label: 'Mapa', icon: 'map' },
   { to: '/passeios', label: 'Passeios', icon: 'sun' },
+  { to: '/museus', label: 'Museus', icon: 'museum', wide: true },
   { to: '/roteiros', label: 'Roteiros', icon: 'days' },
   { to: '/catalunha', label: 'Catalunha', icon: 'peaks' },
   { to: '/comida', label: 'Comida', icon: 'cup' },
@@ -42,10 +44,10 @@ const nav: { to: string; label: React.ReactNode; icon: IconName }[] = [
 ]
 
 /** Marca: um quarteirão do Eixample com as quatro barras da bandeira catalã. */
-const Mark = () => (
+const Mark = ({ id }: { /** a marca aparece duas vezes na página: cada recorte com o seu id */ id: string }) => (
   <svg className="mark" viewBox="0 0 32 32" aria-hidden="true">
-    <clipPath id="mark-clip"><path d="M9 0h14l9 9v14l-9 9H9l-9-9V9z" /></clipPath>
-    <g clipPath="url(#mark-clip)"><path fill="#f6c443" d="M0 0h32v32H0z" /><path stroke="#c8321e" strokeWidth="3.556" d="M0 5.333h32M0 12.444h32M0 19.556h32M0 26.667h32" /></g>
+    <clipPath id={id}><path d="M9 0h14l9 9v14l-9 9H9l-9-9V9z" /></clipPath>
+    <g clipPath={`url(#${id})`}><path fill="#f6c443" d="M0 0h32v32H0z" /><path stroke="#c8321e" strokeWidth="3.556" d="M0 5.333h32M0 12.444h32M0 19.556h32M0 26.667h32" /></g>
   </svg>
 )
 
@@ -64,12 +66,13 @@ export default function App() {
     <div className={isMap ? 'shell shell-map' : 'shell'}>
       <a className="skip" href="#conteudo" onClick={e => { e.preventDefault(); document.getElementById('conteudo')?.focus() }}>Pular para o conteúdo</a>
       <header className="top">
-        <Link to="/" className="brand"><Mark /><Name /></Link>
+        <Link to="/" className="brand"><Mark id="mark-top" /><Name /></Link>
         <nav aria-label="Principal">
           {nav.map(n => (
-            <Link key={n.to} to={n.to} className={n.to === section ? 'active' : undefined} aria-current={n.to === section ? (pathname.replace(/\/+$/, '') === n.to ? 'page' : 'true') : undefined}><Icon name={n.icon} /><span>{n.label}</span></Link>
+            <Link key={n.to} to={n.to} className={[n.wide && 'nav-wide', n.to === section && 'active'].filter(Boolean).join(' ') || undefined} aria-current={n.to === section ? (pathname.replace(/\/+$/, '') === n.to ? 'page' : 'true') : undefined}><Icon name={n.icon} /><span>{n.label}</span></Link>
           ))}
         </nav>
+        <Link to="/museus" className="find top-museus" aria-current={section === '/museus' ? 'page' : undefined}><Icon name="museum" /><span>Museus</span></Link>
         <Link to="/buscar" className="find" aria-current={pathname.startsWith('/buscar') ? 'page' : undefined}><Icon name="search" /><span>Buscar</span></Link>
       </header>
       <main id="conteudo" tabIndex={-1}>
@@ -88,6 +91,7 @@ export default function App() {
               <Route path="/roteiros/:id" element={<TripPage />} />
               <Route path="/minha-viagem" element={<MyTrips />} />
               <Route path="/minha-viagem/viagem" element={<MyTrip />} />
+              <Route path="/museus" element={<Museums />} />
               <Route path="/comida" element={<Food />} />
               <Route path="/comida/pratos" element={<Dishes />} />
               <Route path="/comida/regioes" element={<FoodRegions />} />
@@ -112,9 +116,9 @@ export default function App() {
       {!isMap && !pathname.startsWith('/minha-viagem') && <BackToTop path={pathname} />}
       {!isMap && (
         <footer className="foot">
-          <p className="foot-name"><Mark /><Name /></p>
+          <p className="foot-name"><Mark id="mark-foot" /><Name /></p>
           <p>Um guia para os amigos que ficam aqui em casa.</p>
-          <p className="foot-links"><Link to="/chegar">Do aeroporto a casa</Link><Link to="/dicas">Dicas práticas</Link><Link to="/creditos">Créditos</Link></p>
+          <p className="foot-links"><Link to="/chegar">Do aeroporto a casa</Link><Link to="/museus">Museus</Link><Link to="/dicas">Dicas práticas</Link><Link to="/creditos">Créditos</Link></p>
           <p className="fine">Preços indicativos. Confirme sempre valores e horários nos sites oficiais.</p>
         </footer>
       )}

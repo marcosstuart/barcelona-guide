@@ -20,6 +20,8 @@ export type MapBlockProps = {
   fitZoom?: number
   labelZoom?: number
   focusZoom?: number
+  /** Muitos pontos juntos: agrupa-os até se aproximar */
+  cluster?: 'page'
   /** Depois do mapa: o arquivo para o Google Maps */
   extra?: ReactNode
   /** Ponto pedido por outra parte da página; o objeto muda a cada pedido */
@@ -29,13 +31,16 @@ export type MapBlockProps = {
 /** Mapa único das fichas: mapa, legenda, lista numerada com Google e Apple Maps, "Ver no mapa". */
 export function MapBlock({ label, pins, lines, legend, note, seeOn, extra, ask, ...zoom }: MapBlockProps) {
   const [picked, setPicked] = useState<string | null>(null)
+  const [whole, setWhole] = useState(0)
   const box = useRef<HTMLDivElement>(null)
   // Numa lista longa, o mapa pode ter ficado fora da tela.
   const show = (key: string) => { setPicked(key); box.current?.scrollIntoView({ block: 'nearest' }) }
+  const all = () => { setPicked(null); setWhole(n => n + 1) }
   useEffect(() => { if (ask) setPicked(ask.key) }, [ask])
   return (
     <Section id="mapa" title="Mapa">
-      <div className="mb-map" ref={box}><LazyMap label={label} pins={pins} lines={lines} selected={picked} onSelect={setPicked} {...zoom} /></div>
+      <div className="mb-map" ref={box}><LazyMap label={label} pins={pins} lines={lines} selected={picked} onSelect={setPicked} recentre={whole} {...zoom} /></div>
+      {pins.length > 1 && <p className="mb-all"><button type="button" onClick={all}>Ver todos no mapa</button></p>}
       {!!legend?.length && <p className="legend">{legend.map(l => <span key={l.text} className={`lg-${l.kind}`}>{l.text}</span>)}</p>}
       {note && <p className="fine mb-note">{note}</p>}
       <ol className="mb-list">

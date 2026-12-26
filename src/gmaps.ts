@@ -20,13 +20,17 @@ export type MapStop = MapPoint & {
 }
 export type MapDay = {
   title: string
+  /** Nome da pasta e dos marcadores no arquivo, quando não é um dia (duas vilas numa ficha) */
+  label?: string
   /** Na ordem do plano; as que não têm coordenada são ignoradas */
   stops: (Omit<MapStop, 'lat' | 'lng'> & { lat?: number; lng?: number })[]
   /** Onde o dia começa e acaba, só como zona. Sem isto: a primeira e a última parada. */
   from?: MapPoint
   to?: MapPoint
-  /** Como se fazem os trechos longos */
-  by: 'driving' | 'transit'
+  /** Como se fazem os trechos longos; `walking`: o dia inteiro a pé */
+  by: 'driving' | 'transit' | 'walking'
+  /** Traçado real do percurso. Sem isto, o arquivo leva um traço reto entre as paradas. */
+  line?: [lat: number, lng: number][]
 }
 export type MapLink = { href: string; mode: 'driving' | 'walking' | 'transit'; from?: string; to: string; stops: number }
 
@@ -71,6 +75,7 @@ export function dayLinks(d: MapDay): MapLink[] {
 
   const rail = new Set(route.flatMap(s => (s.station ? [`${s.lat},${s.lng}`] : []))), key = (p: MapPoint) => `${p.lat},${p.lng}`
   const modeOf = (a: MapPoint, b: MapPoint): MapLink['mode'] => {
+    if (d.by === 'walking') return 'walking'
     if (rail.has(key(a)) || rail.has(key(b))) return 'transit'
     if (inTown(a) && inTown(b)) return route.length === 1 && air(a, b) > 2 ? 'transit' : 'walking'
     return d.by === 'transit' && air(a, b) < 1.5 ? 'walking' : d.by
@@ -89,11 +94,12 @@ export function dayLinks(d: MapDay): MapLink[] {
 export function dayNote(d: MapDay, links = dayLinks(d)): string {
   const all = mapStops(d), route = all.filter(s => !s.extra), many = (l: MapLink) => (l.href.match(/%7C/g)?.length ?? -1) + 1
   return [
-    links.some(l => l.mode === 'walking') && route.some((s, i) => i && inTown(s) && inTown(route[i - 1]) && air(route[i - 1], s) > 2) && 'A rota abre a pé, porque o Google não aceita várias paradas no transporte público. Nos trechos longos, use metrô ou ônibus.',
+    d.by !== 'walking' && links.some(l => l.mode === 'walking') && route.some((s, i) => i && inTown(s) && inTown(route[i - 1]) && air(route[i - 1], s) > 2) && 'A rota abre a pé, porque o Google não aceita várias paradas no transporte público. Nos trechos longos, use metrô ou ônibus.',
     links.length > 1 && links.some(l => l.mode === 'transit') && route.length > 0 && 'No transporte público, o Google só aceita um trecho por link.',
     route.length > 0 && route.length < all.length && 'Opcionais e alternativas ficam fora da rota; estão no arquivo KML.',
     !route.length && all.length > 1 && 'Escolha um: cada link é uma ida diferente.',
-    links.some(l => many(l) > PHONE_WAYPOINTS) && `No celular, abra no app do Google Maps: o navegador do celular só aceita ${PHONE_WAYPOINTS} paradas intermediárias.`,
+    links.length > 1 && route.length > 0 && links.every(l => l.mode === links[0].mode && l.mode !== 'transit') && 'São paradas demais para um link só: abra a Parte 1 e, quando ela acabar, a seguinte.',
+    links.some(l => many(l) > PHONE_WAYPOINTS) && `No celular, use o app do Google Maps. Sem o app, o navegador aceita no máximo ${PHONE_WAYPOINTS} paradas entre o começo e o fim, e as outras podem não aparecer.`,
   ].filter(Boolean).join(' ')
 }
 
@@ -129,16 +135,16 @@ export function kml(name: string, days: MapDay[], site: string): string {
   const folders = used.map(({ d, i, stops }) => {
     const line = stops.filter(s => !s.extra), at = (s: MapPoint) => `${s.lng},${s.lat},0`
     // O My Maps pode juntar as pastas numa camada só: o dia vai também no nome de cada marcador.
-    const day = days.length > 1 ? `Dia ${i + 1} · ` : ''
+    const day = d.label ? `${d.label} · ` : days.length > 1 ? `Dia ${i + 1} · ` : ''
     return [
-      '<Folder>', tag('name', days.length > 1 ? `Dia ${i + 1}: ${d.title}` : d.title),
+      '<Folder>', tag('name', !d.label && days.length > 1 ? `Dia ${i + 1}: ${d.title}` : d.title),
       ...stops.map((s, n) => [
         '<Placemark>', tag('name', `${day}${n + 1}. ${s.name.split(' — ')[0]}${s.extra ? ` (${s.extra})` : ''}`),
         tag('description', [s.time && `Horário do plano: ${s.time}`, s.stay && `Duração: ${s.stay}`, s.url && `No guia: ${root}${s.url.replace(/^\//, '')}`].filter(Boolean).join('\n')),
         `<styleUrl>#dia-${i + 1}</styleUrl><Point><coordinates>${at(s)}</coordinates></Point></Placemark>`,
       ].join('')),
       ...(line.length > 1 ? [
-        `<Placemark>${tag('name', `${day}Ordem das paradas`)}${tag('description', 'Traço reto, só para mostrar a ordem: não segue ruas nem estradas.')}<styleUrl>#dia-${i + 1}</styleUrl><LineString><tessellate>1</tessellate><coordinates>${line.map(at).join(' ')}</coordinates></LineString></Placemark>`,
+        `<Placemark>${tag('name', `${day}${d.line ? 'Percurso a pé' : 'Ordem das paradas'}`)}${tag('description', d.line ? 'Traçado calculado sobre o OpenStreetMap.' : 'Traço reto, só para mostrar a ordem: não segue ruas nem estradas.')}<styleUrl>#dia-${i + 1}</styleUrl><LineString><tessellate>1</tessellate><coordinates>${(d.line?.map(([lat, lng]) => ({ name: '', lat, lng })) ?? line).map(at).join(' ')}</coordinates></LineString></Placemark>`,
       ] : []),
       '</Folder>',
     ].join('\n')

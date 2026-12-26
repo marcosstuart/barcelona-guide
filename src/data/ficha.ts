@@ -1,10 +1,10 @@
 import { use } from 'react'
 import loadFicha from 'virtual:fichas'
 import loadStory from 'virtual:historias'
-import type { ExtraSight, Photo, Sight, Story, Trail } from './types'
+import type { ExtraSight, Photo, Sight, Story, Trail, Walk } from './types'
 
 /** Detalhes de "O que ver", trilhas e fotos de uma ficha. Vêm num arquivo próprio, pedido só ao abrir a página. */
-export type FichaData = { sights: Sight[]; extras?: ExtraSight[]; trails: Trail[]; photos: Photo[] }
+export type FichaData = { sights: Sight[]; extras?: ExtraSight[]; trails: Trail[]; photos: Photo[]; walk?: Walk }
 const empty: FichaData = { sights: [], trails: [], photos: [] }
 
 /** Um arquivo por chave, pedido uma vez. */

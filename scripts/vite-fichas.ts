@@ -1,15 +1,15 @@
 /**
- * Junta, por ficha, os detalhes de "O que ver" (src/data/sights/<ficha>.json), as trilhas e só as fotos que usam.
+ * Junta, por ficha, os detalhes de "O que ver" (src/data/sights/<ficha>.json), o percurso a pé (walks.json), as trilhas e só as fotos que usam.
  * Cada ficha vira um arquivo próprio, carregado quando se abre a página: `virtual:fichas` dá as funções de carga
  * O mesmo com `virtual:historias`, para os textos de stories.json. `virtual:trilhas` traz todas as trilhas, para os passeios e roteiros.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Plugin } from 'vite'
-import type { Photo, SightFile, Story, Trail } from '../src/data/types'
+import type { Photo, SightFile, Story, Trail, WalkFile } from '../src/data/types'
 
 const data = join(import.meta.dirname, '../src/data')
-const dir = join(data, 'sights'), photoFile = join(data, 'photos-sights.json'), trailFile = join(data, 'trails.json'), storyFile = join(data, 'stories.json')
+const dir = join(data, 'sights'), photoFile = join(data, 'photos-sights.json'), trailFile = join(data, 'trails.json'), storyFile = join(data, 'stories.json'), walkFile = join(data, 'walks.json')
 const json = <T>(file: string) => JSON.parse(readFileSync(file, 'utf8')) as T
 const pick = (ids: (string | null | undefined)[]) => { const want = new Set(ids); return json<Photo[]>(photoFile).filter(p => want.has(p.id)) }
 const code = (value: unknown) => `export default JSON.parse(${JSON.stringify(JSON.stringify(value))})`
@@ -33,16 +33,16 @@ export function fichas(): Plugin {
       if (name.startsWith('ficha/')) {
         const place = name.slice(6), file = join(dir, `${place}.json`)
         const data = existsSync(file) ? json<SightFile>(file) : undefined, sights = data?.items ?? [], extras = data?.extras ?? [], here = trails.filter(t => t.place === place)
-        return code({ sights, extras, trails: here, photos: pick([...extras.map(e => e.photo), ...sights.flatMap(s => [s.photo, ...(s.highlights ?? []).map(h => h.photo)]), ...here.map(t => t.photo)]) })
+        return code({ sights, extras, walk: json<WalkFile>(walkFile).fichas[place], trails: here, photos: pick([...extras.map(e => e.photo), ...sights.flatMap(s => [s.photo, ...(s.highlights ?? []).map(h => h.photo)]), ...here.map(t => t.photo)]) })
       }
     },
     configureServer(server) {
       const refresh = (file: string) => {
-        if (file !== photoFile && file !== trailFile && file !== storyFile && !file.startsWith(dir)) return
+        if (file !== photoFile && file !== trailFile && file !== storyFile && file !== walkFile && !file.startsWith(dir)) return
         for (const m of server.moduleGraph.idToModuleMap.values()) if (m.id?.startsWith(PRE)) server.moduleGraph.invalidateModule(m)
         server.ws.send({ type: 'full-reload' })
       }
-      server.watcher.add([dir, photoFile, trailFile, storyFile])
+      server.watcher.add([dir, photoFile, trailFile, storyFile, walkFile])
       for (const e of ['change', 'add', 'unlink'] as const) server.watcher.on(e, refresh)
     },
   }

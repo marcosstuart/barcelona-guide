@@ -1,4 +1,5 @@
 /** Testes dos links e do arquivo KML do Google Maps. Executar: node src/gmaps.test.ts */
+import type { WalkFile } from './data/types.ts'
 import { readFileSync } from 'node:fs'
 import { registerHooks } from 'node:module'
 import type { MapDay } from './gmaps.ts'
@@ -176,6 +177,20 @@ for (const mode of ['carro', 'tp'] as const) {
   check('dia só de texto: sem link', !g.dayLinks({ ...day, stops: [{ name: 'Almoço' }] }).length)
   check('XML: controles e metades de emoji saem', g.xml('a\u0000\ud83d<&>"\'😀') === 'a&lt;&amp;&gt;&quot;&apos;😀')
   check('nome do arquivo', g.kmlName('Girona e as vilas de pedra') === 'girona-e-as-vilas-de-pedra.kml' && g.kmlName('旅行') === 'roteiro.kml')
+}
+
+// percursos a pé das fichas (walks.json): tudo a pé também fora de Barcelona, em partes quando não cabe num link
+{
+  const { fichas } = JSON.parse((await import('node:fs')).readFileSync(new URL('./data/walks.json', import.meta.url), 'utf8')) as WalkFile
+  for (const [id, w] of Object.entries(fichas)) for (const p of w.partes) {
+    const day: MapDay = { title: id, by: w.modo === 'carro' ? 'driving' : 'walking', stops: p.pontos.map(x => ({ name: x.nome, lat: x.lat, lng: x.lng })), line: w.modo === 'carro' ? undefined : p.pontos.flatMap(x => x.trecho?.linha ?? []) }
+    const parts = g.dayLinks(day), n = p.pontos.length
+    check(`percurso ${id}: modo e número de partes`, parts.every(l => l.mode === day.by) && parts.length === Math.ceil((n - 1) / 10) && parts[0].from === p.pontos[0].nome && parts.at(-1)!.to === p.pontos.at(-1)!.nome, String(parts.length))
+    check(`percurso ${id}: no máximo ${g.MAX_WAYPOINTS} paradas intermediárias`, parts.every(l => (l.href.match(/%7C/g)?.length ?? -1) + 1 <= g.MAX_WAYPOINTS))
+    check(`percurso ${id}: a nota não fala de transporte público`, !/transporte público|Opcionais/.test(g.dayNote(day)), g.dayNote(day))
+    check(`percurso ${id}: a nota explica as partes e o celular sem o app`, (parts.length < 2 || /Parte 1/.test(g.dayNote(day))) && (n - 2 <= 3 || /Sem o app/.test(g.dayNote(day))), g.dayNote(day))
+    check(`percurso ${id}: arquivo com um marcador por ponto e um traçado`, (g.kml(id, [day], SITE).match(/<Point>/g) ?? []).length === n && (g.kml(id, [day], SITE).match(/<LineString>/g) ?? []).length === 1)
+  }
 }
 
 console.log(`${links} links; no máximo ${most} paradas intermediárias e ${longest} caracteres`)

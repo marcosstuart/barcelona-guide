@@ -6,16 +6,16 @@
 .foot-name small { font-size: .55em; }
 .find { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; justify-content: center; font-weight: 500; text-decoration: none; }
 .find[aria-current] { color: var(--clay); }
-@media (min-width: 900px) { .top nav { margin-left: auto; } }
+@media (min-width: 1024px) { .top nav { margin-left: auto; } }
 .top .find { margin-left: 32px; }
-@media (max-width: 899px) { .top .find { margin-left: auto; } .brand-name { font-size: 1.2rem; } }
-@media (min-width: 900px) and (max-width: 1239px) { .top .find { margin-left: 16px; } .top .find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .top nav { gap: 18px; } .brand-name { font-size: 1.1rem; } }
-@media (min-width: 900px) and (max-width: 1099px) { .top nav { gap: 13px; } .top nav a { font-size: .9375rem; } .top { padding-inline: 24px; } }
+@media (max-width: 1023px) { .top .find { margin-left: auto; } .brand-name { font-size: 1.2rem; } }
+@media (min-width: 1024px) and (max-width: 1239px) { .top .find { margin-left: 16px; } .top .find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .top nav { gap: 18px; } .brand-name { font-size: 1.1rem; } }
+@media (min-width: 1024px) and (max-width: 1099px) { .top nav { gap: 13px; } .top nav a { font-size: .9375rem; } .top { padding-inline: 24px; } }
 
 @media (max-width: 359px) { .top .find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 /* Índice no celular: tudo à vista, em duas colunas. */
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .ficha-index { padding: 0 var(--gut) 12px; }
   .ficha-index > p { padding-inline: 0; }
   .ficha-index ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; padding: 0; overflow: visible; border-top: 1px solid var(--line); }
@@ -28,7 +28,7 @@
 
 /* Voltar ao índice: no canto, encostado à barra de baixo (celular) ou na margem (telas largas). */
 .to-top { right: 0; bottom: var(--tabbar); width: 44px; height: 44px; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; box-shadow: none; }
-@media (min-width: 900px) { .to-top { right: 4px; bottom: 16px; width: 40px; border: 1px solid var(--line-strong); border-radius: var(--r); } }
+@media (min-width: 1024px) { .to-top { right: 4px; bottom: 16px; width: 40px; border: 1px solid var(--line-strong); border-radius: var(--r); } }
 
 /* Mapa a carregar */
 .map-wait { display: grid; place-items: center; width: 100%; height: 100%; margin: 0; background: #e9e1d2; color: var(--soft); }
@@ -40,3 +40,40 @@
 .dated { display: block; margin-top: 2px; font-size: .9375rem; }
 .car-days li { padding-block: 2px; }
 @media print { .find { display: none; } }
+
+/* Museus: no menu de cima em telas largas; no celular, junto da busca, porque a barra de baixo já está cheia. */
+.top .find.top-museus { display: none; }
+@media (max-width: 1023px) {
+  .top nav a.nav-wide { display: none; }
+  .top .find.top-museus { display: flex; margin-left: auto; }
+  .top .find.top-museus ~ .find { margin-left: 4px; }
+}
+/* Em telas estreitas fica só o ícone (o nome continua para leitor de tela). */
+@media (max-width: 519px) {
+  .top .find.top-museus { min-width: 44px; min-height: 44px; justify-content: center; }
+  .top .find.top-museus span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* Página dos museus: a linha de tipo e bairro sob o nome, e os filtros extras. */
+.see-list summary .fine { display: block; }
+.chips.museum-extra { width: auto; flex-wrap: wrap; overflow: visible; margin: 0 0 20px; padding-inline: 0; }
+/* Com "Museus" o menu de cima ganhou um item: cada nome numa linha só e menos espaço entre eles. */
+@media (min-width: 1024px) { .top nav a { white-space: nowrap; } .top nav { margin-left: auto; padding-left: 20px; } }
+@media (min-width: 1024px) and (max-width: 1439px) { .top nav { gap: 18px; } .top .find { margin-left: 18px; } .brand-name { font-size: 1.1rem; } }
+@media (min-width: 1024px) and (max-width: 1099px) { .top nav { gap: 11px; padding-left: 12px; font-size: .875rem; } .top .find { margin-left: 8px; } }
+/* Barra de baixo: nenhum item com menos de 40 px, por mais curto que seja o nome. */
+@media (max-width: 1023px) { .top nav a { min-width: 40px; } }
+
+/* Museus: quadro "Quando é grátis" com alvos confortáveis para o dedo. */
+.free-names { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.free-names a { display: inline-flex; align-items: center; min-height: 40px; }
+.info dd > ul.free-names { list-style: none; padding: 0; }
+.info dd > ul.free-names li { padding: 0; }
+.museum-order { margin-top: 4px; }
+.museum-tip .mv-st { margin-left: 6px; }
+.museum-zone + .museum-zone { margin-top: 36px; }
+.museum-zone > .fine { margin: 0 0 8px; }
+
+/* Voltar à vista inteira do mapa. */
+.mb-all { margin: 4px 0 0; }
+.mb-all button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--clay-dark); font-size: .9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
