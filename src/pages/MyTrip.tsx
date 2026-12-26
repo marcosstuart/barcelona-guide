@@ -1,12 +1,9 @@
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { KmlHelp } from '../components/GoogleMaps'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Icon } from '../components/ui'
-import { hasStops } from '../gmaps'
 import { useTitle } from '../lib'
-import { mapDays } from '../planner/export'
 import { costText, fewerDays, forget, isoDate, lastDate, mark, organise, patchTrip, plan, progress, putOff, restore, today } from '../planner/engine'
 import { decodeTrip, saveTrip, shareUrl, tripUrl, useTrip } from '../planner/store'
 import type { Plan, Trip } from '../planner/types'
@@ -274,10 +271,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
               {(trip.people ?? 1) > 1 && !p.cost.eur && <small>Nenhum ingresso com preço entra na conta: o total não muda com o número de adultos.</small>}
             </label>
           )}
-          <div className="mv-actions">
-            <button type="button" className="btn btn-quiet" onClick={share}><Icon name="share" />Compartilhar</button>
-            <button type="button" className="btn btn-quiet" onClick={() => window.print()}><Icon name="print" />Imprimir ou PDF</button>
-            <ExportActions trip={trip} plan={p} readOnly={readOnly} say={say} />
+          <ExportActions trip={trip} plan={p} readOnly={readOnly} say={say} share={share}>
             {!readOnly && (
               <>
                 <button type="button" className="btn btn-quiet" aria-expanded={settings} aria-controls="mv-settings" onClick={() => setSettings(!settings)}><Icon name="sliders" />Ajustes</button>
@@ -289,8 +283,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
                 <button type="button" className="btn btn-quiet" disabled={!history.length} onClick={undo}><Icon name="undo" />Desfazer</button>
               </>
             )}
-          </div>
-          {hasStops(mapDays(trip, p)) && <KmlHelp id="mv-kml" />}
+          </ExportActions>
           {!readOnly && <p className="fine" id="mv-organise-help">Ao reorganizar, paradas e dias bloqueados, durações e horas marcadas ficam como estão, e o que já foi feito também. O que você muda de dia ou de ordem fica onde pôs.{(trip.src || trip.days.some(d => d.ms)) && ' As bases de dormida e a sequência do roteiro são mantidas.'}{started && !over && ' Os dias que já passaram não mudam.'}</p>}
           {link && <label className="mv-field mv-linkbox"><span>Link da viagem</span><input readOnly value={link} onFocus={e => e.target.select()} /></label>}
           {!readOnly && <div id="mv-settings" hidden={!settings}>{settings && <Settings trip={trip} apply={apply} />}</div>}

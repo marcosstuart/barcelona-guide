@@ -2,6 +2,7 @@ import { placeCard } from '../cards'
 import { Cards } from '../components/Card'
 import { FilterBar, noFavourites, useFilters } from '../components/FilterBar'
 import { PageHeader } from '../components/PageHeader'
+import { Group, Paged } from '../components/Paged'
 import { attractions } from '../data/attractions'
 import { beyond } from '../data/beyond'
 import { categories, themes } from '../data/categories'
@@ -21,20 +22,21 @@ export default function Explore() {
   const awayFav = favs.on && !cat && !theme ? beyond.filter(b => fav.includes(b.id) && f.hit(`/catalunha/${b.id}`, ...placeText(b))) : []
   const visited = attractions.filter(a => seen.includes(a.id)).length
 
+  const groups = categories.map(c => ({ ...c, items: list.filter(a => a.category === c.id) })).filter(g => g.items.length > 0)
+
   return (
     <>
       <PageHeader cover title="Lugares" sub="22 lugares em Barcelona" photo={heroOf('park-guell')}>
         <p className="lead">Uma pequena colônia romana, uma capital medieval, uma cidade modernista. Escolha por onde começar.</p>
       </PageHeader>
+      <Paged parts={[...groups.map(g => ({ id: g.id, title: g.short })), awayFav.length > 0 && { id: 'catalunha', title: 'Catalunha' }]}>
       <div className="wrap">
         <FilterBar q={f.q} onQ={f.onQ} theme={f.pick('tema', themes.map(t => ({ value: t.id, label: t.title })))} fav={favs} categories={f.pick('categoria', categories.map(c => ({ value: c.id, label: c.short })))}
           count={list.length + awayFav.length} noun={['lugar', 'lugares']} note={visited > 0 ? `${visited} já ${visited === 1 ? 'visitado' : 'visitados'}` : undefined} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
-        {categories.map(c => {
-          const items = list.filter(a => a.category === c.id)
-          return items.length > 0 && <section key={c.id} className="grp" aria-labelledby={`c-${c.id}`}><h2 id={`c-${c.id}`}>{c.title}</h2><Cards items={items.map(a => placeCard(a))} /></section>
-        })}
-        {awayFav.length > 0 && <section className="grp" aria-labelledby="c-catalunha"><h2 id="c-catalunha">Catalunha</h2><Cards items={awayFav.map(b => placeCard(b))} /></section>}
+        {groups.map(g => <Group key={g.id} id={g.id} title={g.title}><Cards items={g.items.map(a => placeCard(a))} /></Group>)}
+        {awayFav.length > 0 && <Group id="catalunha" title="Catalunha"><Cards items={awayFav.map(b => placeCard(b))} /></Group>}
       </div>
+      </Paged>
     </>
   )
 }

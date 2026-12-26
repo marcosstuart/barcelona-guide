@@ -8,6 +8,18 @@
 .mv-actions, .mv-day-actions, .mv-edit-actions, .mv-track { display: flex; flex-wrap: wrap; gap: 8px; }
 .mv-actions { margin: 16px 0 8px; }
 .mv-linkbox { margin-bottom: 12px; }
+/* "Enviar ou baixar": uma lista de opções em vez de uma fileira de botões */
+.mv-send { max-width: 760px; margin: 12px 0 16px; padding: 4px 16px 12px; border: 1px solid var(--line-strong); border-radius: var(--r); }
+.mv-send li button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; }
+.mv-send li button:hover strong { color: var(--clay-dark); }
+.mv-send li .icon { flex: none; color: var(--clay); }
+.mv-send li strong { display: block; font-weight: 600; }
+.mv-send li small { display: block; color: var(--soft); line-height: 1.35; }
+.mv-send .gmaps-help { margin: 12px 0 0; }
+.mv-send .notice { margin-top: 12px; overflow-wrap: anywhere; }
+/* imprimir pela página só é confiável no computador */
+.mv-send-print { display: none; }
+@media (hover: hover) and (pointer: fine) { .mv-send-print { display: list-item; } }
 .mv-settings { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 14px 18px; background: var(--sand); border-radius: var(--r); padding: 18px; margin-top: 12px; }
 
 .mv-field { display: grid; gap: 4px; min-width: 0; font-size: .875rem; color: var(--soft); }
@@ -151,6 +163,7 @@
 .mv-pick { display: inline-flex; align-items: center; gap: 4px; flex: none; font-size: .875rem; }
 
 @media (min-width: 700px) {
+  .mv-send ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
   .mv-totals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mv-sheet { margin: auto; border-radius: var(--r); height: 80dvh; }
 }

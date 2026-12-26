@@ -4,6 +4,7 @@ import { BackToTop } from './components/BackToTop'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { Icon, type IconName } from './components/Icon'
 import './components/shell.css'
+import './components/layout.css'
 import { useOpenForPrint, useScroll } from './scroll'
 
 // Cada seção carrega só quando é aberta: a página inicial não traz os textos do guia inteiro.
@@ -27,6 +28,7 @@ const Credits = lazy(() => import('./pages/Credits')), Tips = lazy(() => import(
 const Search = lazy(() => import('./pages/Search'))
 const Museums = lazy(() => import('./pages/Museums'))
 const NotFound = page(() => import('./pages/NotFound'), 'NotFound')
+const Seen = lazy(() => import('./pages/Seen'))
 const MapPage = lazy(() => import('./pages/MapPage'))
 const MyTrips = lazy(() => import('./pages/MyTrips'))
 const MyTrip = lazy(() => import('./pages/MyTrip'))
@@ -92,6 +94,7 @@ export default function App() {
               <Route path="/minha-viagem" element={<MyTrips />} />
               <Route path="/minha-viagem/viagem" element={<MyTrip />} />
               <Route path="/museus" element={<Museums />} />
+              <Route path="/ja-vi" element={<Seen />} />
               <Route path="/comida" element={<Food />} />
               <Route path="/comida/pratos" element={<Dishes />} />
               <Route path="/comida/regioes" element={<FoodRegions />} />
@@ -118,7 +121,7 @@ export default function App() {
         <footer className="foot">
           <p className="foot-name"><Mark id="mark-foot" /><Name /></p>
           <p>Um guia para os amigos que ficam aqui em casa.</p>
-          <p className="foot-links"><Link to="/chegar">Do aeroporto a casa</Link><Link to="/museus">Museus</Link><Link to="/dicas">Dicas práticas</Link><Link to="/creditos">Créditos</Link></p>
+          <p className="foot-links"><Link to="/chegar">Do aeroporto a casa</Link><Link to="/museus">Museus</Link><Link to="/ja-vi">Já vi</Link><Link to="/dicas">Dicas práticas</Link><Link to="/creditos">Créditos</Link></p>
           <p className="fine">Preços indicativos. Confirme sempre valores e horários nos sites oficiais.</p>
         </footer>
       )}

@@ -8,9 +8,11 @@ import type { Line } from '../components/MapView'
 import { linkFirst } from '../components/Linked'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
+import { Group, MainList, Paged } from '../components/Paged'
+import { Shortcuts, type Shortcut } from '../components/Shortcuts'
 import { Timeline } from '../components/Timeline'
 import { TransportList, hasTransport, transitIds } from '../components/Transport'
-import { Block8, Icon, Picture } from '../components/ui'
+import { Block8, Picture } from '../components/ui'
 import { addToTrip } from '../cost'
 import { entryCost } from '../entry-cost'
 import { accessOf } from '../data/access'
@@ -53,19 +55,17 @@ export default function Beyond() {
     <>
       <PageHeader cover title="Catalunha" sub="Além de Barcelona" photo={heroOf('tossa-de-mar')}>
         <p className="lead">Vinte destinos, dez festas e tradições e nove roteiros, da Costa Brava aos Pireneus.</p>
-        <p className="actions">
-          <Link className="btn btn-quiet" to="/catalunha/mapa"><Icon name="map" />Mapa da Catalunha</Link>
-          <Link className="btn btn-quiet" to="/catalunha/rotas">Roteiros na Catalunha</Link>
-          <Link className="btn btn-quiet" to="/roteiros">Todos os roteiros, de 2 a 7 dias</Link>
-          <Link className="btn btn-quiet" to="/catalunha/calendario"><Icon name="days" />Calendário de festas</Link>
-        </p>
+        <Shortcuts links={[
+          { to: '/catalunha/mapa', icon: 'map', label: 'Mapa', name: 'Mapa da Catalunha' },
+          { to: '/catalunha/rotas', icon: 'peaks', label: 'Roteiros', name: 'Roteiros na Catalunha' },
+          { to: '/roteiros', icon: 'trip', label: '2 a 7 dias', name: 'Todos os roteiros, de 2 a 7 dias' },
+          { to: '/catalunha/calendario', icon: 'days', label: 'Calendário', name: 'Calendário de festas' },
+        ]} />
       </PageHeader>
+      <Paged parts={[{ id: 'lugares', title: 'Os lugares' }, { id: 'categorias', title: 'O que fazer' }]}>
       <div className="wrap">
-        {bar}
-        <h2 className="sr">Lista de lugares</h2>
-        <Cards items={list.map(b => placeCard(b))} />
-        <section className="grp" aria-labelledby="h-cat">
-          <h2 id="h-cat">O que você está a fim de fazer?</h2>
+        <MainList id="lugares" title="Lista de lugares" bar={bar}><Cards items={list.map(b => placeCard(b))} /></MainList>
+        <Group id="categorias" title="O que você está a fim de fazer?">
           <ul className="tiles">
             {regionCategories.map(c => (
               <li key={c.id}>
@@ -76,8 +76,9 @@ export default function Beyond() {
               </li>
             ))}
           </ul>
-        </section>
+        </Group>
       </div>
+      </Paged>
     </>
   )
 }
@@ -96,21 +97,20 @@ function Category({ c }: { c: (typeof regionCategories)[number] }) {
     <>
       <PageHeader cover title={c.title} crumbs={[catalonia]} photo={heroOf(c.cover)}>
         {c.id === 'festas' && festivalsIntro.map(p => <p key={p} className="read">{p}</p>)}
-        <p className="actions">
-          <Link className="btn btn-quiet" to={`/catalunha/mapa?categoria=${c.id}`}><Icon name="map" />Ver no mapa</Link>
-          {c.id === 'festas' && <Link className="btn btn-quiet" to="/catalunha/calendario"><Icon name="days" />Calendário de festas</Link>}
-          {c.id === 'festas' && <Link className="btn btn-quiet" to="/tradicoes">Tradições</Link>}
-        </p>
+        <Shortcuts links={[
+          { to: `/catalunha/mapa?categoria=${c.id}`, icon: 'map', label: 'Ver no mapa' },
+          ...(c.id === 'festas' ? [{ to: '/catalunha/calendario', icon: 'days', label: 'Calendário', name: 'Calendário de festas' }, { to: '/tradicoes', icon: 'flame', label: 'Tradições' }] satisfies Shortcut[] : []),
+        ]} />
       </PageHeader>
+      <Paged parts={[{ id: 'lugares', title: 'Os lugares' }, { id: 'categorias', title: 'Outras categorias' }]}>
       <div className="wrap">
-        {bar}
-        <h2 className="sr">Lista de lugares</h2>
-        <Cards items={list.map(b => placeCard(b))} />
-        <nav className="grp others" aria-label="Outras categorias">
+        <MainList id="lugares" title="Lista de lugares" bar={bar}><Cards items={list.map(b => placeCard(b))} /></MainList>
+        <nav id="categorias" tabIndex={-1} className="grp others" aria-label="Outras categorias">
           <h2>Outras categorias</h2>
           <p>{regionCategories.filter(x => x.id !== c.id).map(x => <Link key={x.id} to={`/catalunha/categoria/${x.id}`}>{x.title}</Link>)}</p>
         </nav>
       </div>
+      </Paged>
     </>
   )
 }
@@ -122,13 +122,14 @@ export function Calendar() {
       <PageHeader cover title="Calendário de festas" sub="O ano em festas" crumbs={[catalonia]} photo={heroOf('sant-jordi')}>
         <p className="lead">Datas habituais, de janeiro a dezembro. Algumas mudam todos os anos: confirme a programação oficial da edição atual antes de marcar viagem.</p>
       </PageHeader>
+      <Paged parts={calendar.map(m => ({ id: m.month.toLowerCase(), title: m.month }))}>
       <div className="wrap">
         <nav className="months" aria-label="Meses">{calendar.map(m => m.entries.length
           ? <a key={m.month} href={`#${m.month.toLowerCase()}`}>{m.month.slice(0, 3)}</a>
           : <span key={m.month}>{m.month.slice(0, 3)}</span>)}</nav>
         <ol className="cal">
           {calendar.map(m => (
-            <li key={m.month} id={m.month.toLowerCase()}>
+            <li key={m.month} id={m.month.toLowerCase()} tabIndex={-1}>
               <h2>{m.month}</h2>
               {m.entries.length ? (
                 <ul className="rows rows-1">{m.entries.map(e => {
@@ -141,6 +142,7 @@ export function Calendar() {
         </ol>
         <Notice title="Em qualquer época do ano"><Link to="/catalunha/tradicoes">castells, gegants, capgrossos e correfocs</Link> aparecem em muitas destas festas. Cada uma tem ficha própria em <Link to="/tradicoes">Tradições</Link>.</Notice>
       </div>
+      </Paged>
     </>
   )
 }
@@ -159,13 +161,15 @@ export function RegionRoutes() {
     <>
       <PageHeader cover title="Roteiros na Catalunha" sub="De um dia a uma semana" crumbs={[catalonia, { to: '/roteiros', label: 'Roteiros' }]} photo={heroOf('besalu')}>
         <p className="lead">São propostas editoriais, não horários fechados. Confirme os transportes antes de sair.</p>
-        <p className="actions"><Link className="btn" to="/roteiros">Ver todos os roteiros</Link><Link className="btn btn-quiet" to="/passeios">Passeios de um dia</Link></p>
+        <Shortcuts links={[{ to: '/roteiros', icon: 'trip', label: 'Todos os roteiros' }, { to: '/passeios', icon: 'sun', label: 'Passeios de um dia' }]} />
       </PageHeader>
+      <Paged parts={[list.length > 0 && { id: 'ideias', title: 'Um ou dois dias' }, long.length > 0 && { id: 'longos', title: 'Até sete dias, hora a hora' }]}>
       <div className="wrap">
         <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('duracao', [{ value: '1-dia', label: '1 dia' }, ...lengths.map(l => ({ value: l.id, label: l.title }))])} car={f.car} fav={favs} count={list.length + long.length} noun={['roteiro', 'roteiros']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
-        {list.length > 0 && <section className="grp" aria-labelledby="h-ideias"><h2 id="h-ideias">Ideias de um ou dois dias, sem horários</h2><Cards items={list.map(routeCard)} /></section>}
-        {long.length > 0 && <section className="grp" aria-labelledby="h-longos"><h2 id="h-longos">De um fim de semana a sete dias, hora a hora</h2><Cards items={long.map(tripCard)} /></section>}
+        {list.length > 0 && <Group id="ideias" title="Ideias de um ou dois dias, sem horários"><Cards items={list.map(routeCard)} /></Group>}
+        {long.length > 0 && <Group id="longos" title="De um fim de semana a sete dias, hora a hora"><Cards items={long.map(tripCard)} /></Group>}
       </div>
+      </Paged>
     </>
   )
 }

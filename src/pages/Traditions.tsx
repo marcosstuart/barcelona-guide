@@ -1,11 +1,12 @@
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { placeCard, shortName } from '../cards'
 import { Cards, type CardData } from '../components/Card'
 import { Ficha, Prose, around } from '../components/Ficha'
 import { FilterBar, noFavourites, useFilters } from '../components/FilterBar'
 import { PageHeader } from '../components/PageHeader'
+import { Group, Paged } from '../components/Paged'
 import { SeeList } from '../components/SeeList'
-import { Icon } from '../components/ui'
+import { Shortcuts } from '../components/Shortcuts'
 import { beyond } from '../data/beyond'
 import { traditionGroups, traditions, traditionsIntro, type Tradition } from '../data/traditions'
 import { photoById, useSaved, useTitle } from '../lib'
@@ -36,26 +37,23 @@ export default function Traditions() {
     <>
       <PageHeader cover title="Tradições" sub="O que a Catalunha celebra, e onde e quando você pode ver" photo={photoOf('castells')}>
         {traditionsIntro.map(p => <p key={p} className="read">{p}</p>)}
-        <p className="actions">
-          <Link className="btn btn-quiet" to="/catalunha/calendario"><Icon name="days" />Calendário de festas</Link>
-          <Link className="btn btn-quiet" to="/catalunha/categoria/festas">Festas e tradições na Catalunha</Link>
-        </p>
+        <Shortcuts links={[{ to: '/catalunha/calendario', icon: 'days', label: 'Calendário de festas' }, { to: '/catalunha/categoria/festas', icon: 'flame', label: 'Festas na Catalunha' }]} />
       </PageHeader>
+      <Paged parts={[...groups.filter(g => g.list.length > 0).map(g => ({ id: g.id, title: g.title })), { id: 'festas', title: 'Onde ver tudo junto' }]}>
       <div className="wrap">
         <FilterBar q={f.q} onQ={f.onQ} fav={favs} categories={f.pick('grupo', traditionGroups.map(g => ({ value: g.id, label: g.title })))} count={count} noun={['tradição', 'tradições']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
         {groups.map(g => g.list.length > 0 && (
-          <section key={g.id} className="grp" aria-labelledby={`h-${g.id}`}>
-            <h2 id={`h-${g.id}`}>{g.title}</h2>
+          <Group key={g.id} id={g.id} title={g.title}>
             <p>{g.lead}</p>
             <Cards items={g.list.map(card)} />
-          </section>
+          </Group>
         ))}
-        <section className="grp" aria-labelledby="h-festas">
-          <h2 id="h-festas">Onde ver tudo junto</h2>
+        <Group id="festas" title="Onde ver tudo junto">
           <p>As festas com ficha própria no guia. Em várias delas dá para ver castells, gegants ou correfocs; em outras, o centro é outro (livros e rosas, fogueiras, presépios).</p>
           <Cards items={festivals.map(p => placeCard(p))} row />
-        </section>
+        </Group>
       </div>
+      </Paged>
     </>
   )
 }

@@ -158,15 +158,18 @@ export function kml(name: string, days: MapDay[], site: string): string {
 export const kmlName = (name: string) => `${slug(name).slice(0, 60).replace(/-+$/, '') || 'roteiro'}.kml`
 export const hasStops = (days: MapDay[]) => days.some(d => mapStops(d).length > 0)
 
-/** Entrega um arquivo de texto ao navegador. */
-export function saveFile(name: string, type: string, text: string) {
-  const href = URL.createObjectURL(new Blob([text], { type: `${type};charset=utf-8` }))
+/** Um arquivo de texto em UTF-8, para baixar ou compartilhar. */
+export const textFile = (name: string, type: string, text: string) => new File([text], name, { type: `${type};charset=utf-8` })
+/** Entrega um arquivo ao navegador. */
+export function saveBlob(file: File) {
+  const href = URL.createObjectURL(file)
   const a = document.createElement('a')
   a.href = href
-  a.download = name
+  a.download = file.name
   document.body.append(a)
   a.click()
   a.remove()
   setTimeout(() => URL.revokeObjectURL(href), 60_000)
 }
-export const downloadKml = (name: string, days: MapDay[], site: string) => saveFile(kmlName(name), 'application/vnd.google-earth.kml+xml', kml(name, days, site))
+export const kmlFile = (name: string, days: MapDay[], site: string) => textFile(kmlName(name), 'application/vnd.google-earth.kml+xml', kml(name, days, site))
+export const downloadKml = (name: string, days: MapDay[], site: string) => saveBlob(kmlFile(name, days, site))

@@ -1,8 +1,8 @@
 [
   {
-    "id": "tradicao-castells",
+    "id": "tradicao-castells-2",
     "place": "tradicao",
-    "role": "hero",
+    "role": "gallery",
     "file": "images/traditions/castells",
     "width": 1600,
     "height": 1071,
@@ -15,9 +15,9 @@
     "source": "https://commons.wikimedia.org/wiki/File:Concurs_de_Tarragona_2022_(52401752678).jpg"
   },
   {
-    "id": "tradicao-castells-2",
+    "id": "tradicao-castells",
     "place": "tradicao",
-    "role": "gallery",
+    "role": "hero",
     "file": "images/traditions/castells-2",
     "width": 1600,
     "height": 1200,

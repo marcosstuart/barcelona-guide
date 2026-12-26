@@ -6,6 +6,7 @@ import { FilterBar, noFavourites, options, useFilters } from '../components/Filt
 import { DayRoute, KmlDownload } from '../components/GoogleMaps'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
+import { Group, MainList, Paged } from '../components/Paged'
 import { Plan } from '../components/Plan'
 import { checkedNote, type InfoFact } from '../components/PracticalInfo'
 import { CarInfo, TransportList, fareFacts, hasTransport } from '../components/Transport'
@@ -35,25 +36,25 @@ export default function DayTrips() {
       <PageHeader cover title="Passeios" sub="Ir e voltar no mesmo dia" photo={heroOf('sitges')}>
         <p className="lead">Você sai de manhã e volta para dormir em casa. Cada passeio traz uma programação com horários sugeridos, transporte, almoço e o que fazer se chover.</p>
       </PageHeader>
+      <Paged parts={[{ id: 'passeios', title: 'Os passeios' }, { id: 'noite', title: 'Melhor com uma noite fora' }, { id: 'niveis', title: 'Sem carro?' }]}>
       <div className="wrap">
-        <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} fav={favs} count={list.length} noun={['passeio', 'passeios']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
-        <h2 className="sr">Lista de passeios</h2>
-        <Cards items={list.map(outingCard)} />
+        <MainList id="passeios" title="Lista de passeios" bar={<FilterBar q={f.q} onQ={f.onQ} duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} fav={favs} count={list.length} noun={['passeio', 'passeios']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />}>
+          <Cards items={list.map(outingCard)} />
+        </MainList>
 
-        <section className="grp" aria-labelledby="h-noite">
-          <h2 id="h-noite">Melhor com uma noite fora</h2>
+        <Group id="noite" title="Melhor com uma noite fora">
           <p>Dá para ir e voltar no mesmo dia, mas não compensa. Estes lugares pedem um dos roteiros mais longos.</p>
           <dl className="facts-dl">{overnight.map(o => (
             <div key={o.name}><dt><Link to={placeUrl(o.place)}>{o.name}</Link></dt>
               <dd>{o.why} {o.trips.map((id, i) => { const t = trips.find(x => x.id === id)!; return <span key={id}>{i ? ' ou ' : 'Roteiro: '}<Link to={`/roteiros/${id}`}>{t.title}</Link></span> })}.</dd></div>
           ))}</dl>
-        </section>
-        <section className="grp" aria-labelledby="h-niveis">
-          <h2 id="h-niveis">Sem carro?</h2>
+        </Group>
+        <Group id="niveis" title="Sem carro?">
           <p>Em todo o guia usamos os mesmos quatro níveis:</p>
           <ol className="levels">{([1, 2, 3, 4] as Access[]).map(n => <li key={n}>{access[n]}</li>)}</ol>
-        </section>
+        </Group>
       </div>
+      </Paged>
     </>
   )
 }

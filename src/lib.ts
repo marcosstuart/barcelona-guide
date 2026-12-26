@@ -50,6 +50,13 @@ export function toggleSaved(kind: keyof Saved, id: string) {
   try { localStorage.setItem(KEY, JSON.stringify(saved)) } catch { /* modo privado: fica só em memória */ }
   emit()
 }
+/** Marca ou desmarca de uma vez várias chaves de "visitado" (a mesma lista do botão "Visitado" das fichas). */
+export function setSeen(ids: string[], on: boolean) {
+  const rest = saved.seen.filter(x => !ids.includes(x))
+  saved = { ...saved, seen: on ? [...rest, ...ids] : rest }
+  try { localStorage.setItem(KEY, JSON.stringify(saved)) } catch { /* modo privado: fica só em memória */ }
+  emit()
+}
 export const useSaved = () =>
   useSyncExternalStore(cb => { listeners.add(cb); return () => listeners.delete(cb) }, () => saved, () => none)
 

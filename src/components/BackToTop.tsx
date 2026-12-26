@@ -23,7 +23,8 @@ export function BackToTop({ path }: { path: string }) {
   }, [path])
   if (!on) return null
   const go = () => {
-    const index = document.getElementById('indice')
+    const shown = document.getElementById('indice')
+    const index = shown?.offsetParent ? shown : null // no computador a barra da esquerda faz de índice, e este fica oculto
     if (index) index.scrollIntoView()
     else scrollTo(0, 0)
     ;(index ?? document.getElementById('conteudo'))?.focus({ preventScroll: true })

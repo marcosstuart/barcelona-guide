@@ -1,9 +1,11 @@
-/** Botões de exportar do cabeçalho da viagem: e-mail, texto, calendário e Google Maps. */
-import { useState } from 'react'
+/** “Enviar ou baixar”, no cabeçalho da viagem: link, e-mail com anexos, PDF, calendário, Google Maps e texto. */
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { KmlHelp, siteUrl } from '../components/GoogleMaps'
+import { Notice } from '../components/Notice'
 import { Icon } from '../components/ui'
-import { downloadKml, hasStops } from '../gmaps'
-import { downloadIcs, mailDraft, mapDays, tripText } from './export'
+import { hasStops, kmlFile, saveBlob } from '../gmaps'
+import { icsFile, mailBody, mailDraft, mapDays, tripText } from './export'
+import { tripPdf } from './pdf'
 import { shareUrl } from './store'
 import type { Plan, Trip } from './types'
 
@@ -22,30 +24,100 @@ export async function copyText(text: string): Promise<boolean> {
   try { return document.execCommand('copy') } catch { return false } finally { box.remove(); focused?.focus() }
 }
 
-const OPENING = 'Abrindo o seu app de e-mail… Se nada abrir, use “Copiar texto”.'
+type Pack = { url: string; pdf: File; kml?: File; ics?: File }
+type Job = { trip: Trip; files: Promise<Pack>; /** Preenchido quando os arquivos estão prontos */ done?: Pack }
 
-export default function ExportActions({ trip, plan, readOnly, say }: { trip: Trip; plan: Plan; readOnly: boolean; /** Mostra o resultado no aviso da página */ say: (text: string) => void }) {
+/* O iPadOS se apresenta como Mac, mas tem tela de toque. */
+const isIos = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+const canSend = (files: File[]) => { try { return !!navigator.canShare?.({ files }) } catch { return false } }
+const wait = (ms: number) => new Promise(done => setTimeout(done, ms))
+
+/** Dentro de outros apps, o iPhone não deixa baixar nem enviar; e a viagem salva aqui não existe no Safari, por isso é preciso levar o link. */
+const INSIDE_APP = { title: 'Abra no Safari.', bad: true as const, text: 'Este navegador não deixa salvar nem enviar arquivos. Copie o link da viagem em “Compartilhar o link”, abra-o no Safari e tente de novo por lá.' }
+const FAILED = { title: 'Não foi possível criar os arquivos.', bad: true as const, text: 'Confira a internet e tente de novo.' }
+
+export default function ExportActions({ trip, plan, readOnly, say, share, children }: {
+  trip: Trip; plan: Plan; readOnly: boolean; /** Mostra o resultado no aviso da página */ say: (text: string) => void; share: () => void
+  /** Os outros botões da fileira */
+  children?: ReactNode
+}) {
+  const [open, setOpen] = useState(false)
   const [manual, setManual] = useState('')
-  const email = async () => {
-    try {
-      const url = shareUrl(trip)
-      // Nos celulares os apps de e-mail aceitam o corpo inteiro; no computador alguns programas cortam links longos
-      const whole = (maps: boolean) => `mailto:?subject=${encodeURIComponent(trip.name)}&body=${encodeURIComponent(tripText(trip, plan, url, maps).replace(/\n/g, '\r\n'))}`
-      const full = whole(true).length < 15000 ? whole(true) : whole(false)
-      if (window.matchMedia?.('(pointer: coarse)').matches && full.length < 15000) { window.location.href = full; say(OPENING); return }
-      const draft = mailDraft(trip, plan, url)
-      let note = OPENING
-      if (draft.level !== 'completa') {
-        note += ' Para caber no e-mail, a programação vai resumida.'
-        note += await copyText(tripText(trip, plan, url)) ? ' A versão completa foi copiada: cole no corpo se quiser.' : ' Para a versão completa, use “Copiar texto”.'
-      }
-      window.location.href = draft.href
-      say(note)
-    } catch (e) {
+  const [busy, setBusy] = useState(false)
+  const running = useRef(false), noteBox = useRef<HTMLDivElement>(null)
+  /** Instrução que precisa ficar à vista, com o link do e-mail quando houver */
+  const [note, setNote] = useState<{ title: string; text: string; bad?: true; mail?: string } | null>(null)
+  const toggle = useRef<HTMLButtonElement>(null), job = useRef<Job>(undefined)
+  const days = mapDays(trip, plan), hasMap = hasStops(days)
+
+  const make = async (): Promise<Pack> => {
+    const url = shareUrl(trip), ics = calendarFile(url)
+    return { url, pdf: await tripPdf(trip, plan, url), kml: hasMap ? kmlFile(trip.name, days, siteUrl()) : undefined, ics: (await ics.text()).includes('BEGIN:VEVENT') ? ics : undefined }
+  }
+  const calendarFile = (url: string) => icsFile(readOnly ? { ...trip, id: hash(url) } : trip, plan, url)
+  const prepare = (): Job => {
+    if (job.current?.trip === trip) return job.current
+    const mine: Job = { trip, files: make() }
+    job.current = mine
+    mine.files.then(files => { mine.done = files }, e => { console.warn(e); if (job.current === mine) job.current = undefined })
+    return mine
+  }
+  // O iPhone só abre a folha de compartilhamento logo após o toque: os arquivos têm de estar prontos antes dele.
+  useEffect(() => {
+    setNote(null)
+    setManual('')
+    if (!open) return
+    const timer = setTimeout(prepare, 200)
+    return () => clearTimeout(timer)
+  }, [open, trip])
+
+  useEffect(() => { if (note || busy) noteBox.current?.scrollIntoView({ block: 'nearest' }) }, [note, busy])
+
+  /** 'depois': os arquivos ficaram prontos tarde demais para este toque; 'nao': o navegador recusa. */
+  const send = async (data: ShareData, ready: boolean): Promise<'ok' | 'depois' | 'nao'> => {
+    try { await navigator.share(data); return 'ok' } catch (e) {
+      const name = (e as Error).name
+      if (name === 'AbortError') return 'ok'
       console.warn(e)
-      say('Não foi possível preparar o e-mail.')
+      return name === 'NotAllowedError' && !ready ? 'depois' : 'nao'
     }
   }
+  const run = async (task: (files: Pack, ready: boolean) => Promise<void>) => {
+    if (running.current) return
+    running.current = true
+    setNote(null)
+    const mine = prepare(), ready = !!mine.done
+    setBusy(!ready)
+    try {
+      const files = mine.done ?? await mine.files
+      setBusy(false)
+      await task(files, ready)
+    } catch (e) { console.warn(e); setNote(FAILED) } finally { running.current = false; setBusy(false) }
+  }
+
+  const email = () => run(async ({ url, pdf, kml, ics }, ready) => {
+    const files = [pdf, kml, ics].filter(f => !!f), attached = { kml: !!kml, ics: !!ics }
+    if (canSend(files)) {
+      const sent = await send({ title: trip.name, text: mailBody(trip, plan, url, attached), files }, ready)
+      if (sent === 'ok') return
+      if (sent === 'depois') return setNote({ title: 'Os arquivos estão prontos.', text: 'Toque de novo em “Enviar por e-mail”.' })
+    }
+    if (isIos()) return setNote(INSIDE_APP)
+    const draft = mailDraft(trip, plan, url, attached)
+    // um de cada vez: downloads seguidos demais se cancelam em alguns navegadores
+    for (const f of files) { saveBlob(f); await wait(400) }
+    setNote({ title: 'Falta anexar os arquivos.', text: `${files.length === 1 ? 'O arquivo foi baixado' : `Os ${files.length} arquivos foram baixados`} (${files.map(f => f.name).join(', ')}). Este navegador não os põe no e-mail sozinho: anexe-os à mensagem antes de enviar.${draft.level === 'horas' ? '' : ' O texto do e-mail vai resumido; a programação completa está no PDF.'}`, mail: draft.href })
+    window.location.href = draft.href
+  })
+  const savePdf = () => run(async ({ pdf }, ready) => {
+    if (isIos()) {
+      const sent = canSend([pdf]) ? await send({ files: [pdf] }, ready) : 'nao'
+      if (sent !== 'ok') setNote(sent === 'depois' ? { title: 'O PDF está pronto.', text: 'Toque de novo em “Baixar PDF”.' } : INSIDE_APP)
+      return
+    }
+    saveBlob(pdf)
+    say('PDF baixado. Se mudar a viagem, baixe de novo.')
+  })
   const copy = async () => {
     try {
       const text = tripText(trip, plan, shareUrl(trip))
@@ -58,31 +130,51 @@ export default function ExportActions({ trip, plan, readOnly, say }: { trip: Tri
   }
   const calendar = () => {
     try {
-      const url = shareUrl(trip)
-      downloadIcs(readOnly ? { ...trip, id: hash(url) } : trip, plan, url)
+      saveBlob(calendarFile(shareUrl(trip)))
       say('Abra o arquivo para adicionar ao calendário. Se mudar a viagem, exporte de novo.')
     } catch (e) {
       console.warn(e)
       say('Não foi possível criar o arquivo de calendário.')
     }
   }
-  const days = mapDays(trip, plan)
   const maps = () => {
     try {
-      downloadKml(trip.name, days, siteUrl())
+      saveBlob(kmlFile(trip.name, days, siteUrl()))
       say('Arquivo KML baixado. Se mudar a viagem, baixe de novo.')
     } catch (e) {
       console.warn(e)
       say('Não foi possível criar o arquivo para o Google Maps.')
     }
   }
+  const option = (icon: Parameters<typeof Icon>[0]['name'], label: string, help: string, act: () => void, extra: { className?: string; 'aria-describedby'?: string } = {}) => (
+    <li className={extra.className}>
+      <button type="button" onClick={act} aria-describedby={extra['aria-describedby']}><Icon name={icon} /><span><strong>{label}</strong> <small>{help}</small></span></button>
+    </li>
+  )
   return (
     <>
-      <button type="button" className="btn btn-quiet" onClick={email}><Icon name="mail" />Enviar por e-mail</button>
-      <button type="button" className="btn btn-quiet" onClick={copy}>Copiar texto</button>
-      <button type="button" className="btn btn-quiet" onClick={calendar}><Icon name="calendar" />Adicionar ao calendário</button>
-      {hasStops(days) && <button type="button" className="btn btn-quiet" aria-describedby="mv-kml" onClick={maps}><Icon name="down" />Baixar para o Google Maps (KML)</button>}
-      {manual && <label className="mv-field mv-linkbox mv-manual"><span>Programação em texto</span><textarea readOnly rows={8} value={manual} onFocus={e => e.target.select()} /></label>}
+      <div className="mv-actions">
+        <button ref={toggle} type="button" className="btn" aria-expanded={open} aria-controls="mv-send" onClick={() => setOpen(!open)}><Icon name="share" />Enviar ou baixar</button>
+        {children}
+      </div>
+      <div id="mv-send" className="mv-send" role="group" aria-label="Enviar ou baixar a viagem" hidden={!open}
+        onKeyDown={e => { if (e.key === 'Escape') { setOpen(false); toggle.current?.focus() } }}>
+        <ul>
+          {option('share', 'Compartilhar o link', 'Quem abrir vê a viagem e pode salvar uma cópia', share)}
+          {option('mail', 'Enviar por e-mail', hasMap ? 'Com o PDF, o mapa e o calendário' : 'Com o PDF da viagem', email)}
+          {option('down', 'Baixar PDF', 'A programação completa, para ler ou imprimir', savePdf)}
+          {option('calendar', 'Adicionar ao calendário', 'Um evento por parada (arquivo ICS)', calendar)}
+          {hasMap && option('map', 'Baixar para o Google Maps', 'Todas as paradas num mapa (arquivo KML)', maps, { 'aria-describedby': 'mv-kml' })}
+          {option('days', 'Copiar texto', 'Para colar numa mensagem ou nota', copy)}
+          {option('print', 'Imprimir', 'Direto na impressora', () => window.print(), { className: 'mv-send-print' })}
+        </ul>
+        <div role="status" ref={noteBox}>
+          {busy && <p className="mv-sub">Preparando os arquivos…</p>}
+          {note && <Notice kind={note.bad ? 'atencao' : 'dica'} title={note.title}>{note.text}{note.mail && <> Se o e-mail não abriu, <a href={note.mail}>abra-o por aqui</a>.</>}</Notice>}
+        </div>
+        {manual && <label className="mv-field mv-linkbox mv-manual"><span>Programação em texto</span><textarea readOnly rows={8} value={manual} onFocus={e => e.target.select()} /></label>}
+        {hasMap && <KmlHelp id="mv-kml" />}
+      </div>
     </>
   )
 }

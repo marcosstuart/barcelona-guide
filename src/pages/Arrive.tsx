@@ -2,6 +2,7 @@ import { useState } from 'react'
 import LazyMap from '../components/LazyMap'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
+import { Paged } from '../components/Paged'
 import { TransitSteps } from '../components/TransitSteps'
 import { Icon } from '../components/ui'
 import { busStop, home } from '../data/home'
@@ -19,8 +20,9 @@ export default function Arrive() {
       <PageHeader title="Do aeroporto a casa" crumbs={[{ to: '/', label: 'Início' }]}>
         <p className="lead">Há duas formas simples: o ônibus, que para a cinco minutos a pé, ou um carro até a porta.</p>
       </PageHeader>
+      <Paged parts={[{ id: 'endereco', title: 'O endereço' }, { id: 'onibus', title: 'De ônibus' }, { id: 'taxi', title: 'De táxi ou Uber' }]}>
       <div className="wrap">
-        <section className="home-address" aria-labelledby="h-morada">
+        <section id="endereco" tabIndex={-1} className="home-address" aria-labelledby="h-morada">
           <h2 id="h-morada">O endereço</h2>
           <p className="home-street">Carrer de la Diputació, 218<br />Piso 2<br />08011 Barcelona</p>
           <p className="actions">
@@ -33,7 +35,7 @@ export default function Arrive() {
         <Notice title="Qual escolher?">Uma pessoa com pouca bagagem: ônibus. Três ou quatro pessoas, muitas malas ou chegada tarde: táxi, que por pessoa sai por um preço parecido.</Notice>
       </div>
 
-      <section className="wrap arrive" aria-labelledby="h-bus">
+      <section id="onibus" tabIndex={-1} className="wrap arrive" aria-labelledby="h-bus">
         <div>
           <h2 id="h-bus">1. De ônibus</h2>
           <p>O <strong>Aerobús</strong> liga os dois terminais ao centro, 24 horas por dia, todos os dias do ano. A viagem demora 30 a 35 minutos. <Src href="https://aerobusbarcelona.es/en/faqs/" /></p>
@@ -62,7 +64,7 @@ export default function Arrive() {
         </div>
       </section>
 
-      <section className="wrap" aria-labelledby="h-car">
+      <section id="taxi" tabIndex={-1} className="wrap" aria-labelledby="h-car">
         <h2 id="h-car">2. De táxi ou Uber</h2>
         <p className="lead">Cerca de 20 a 30 minutos, conforme o trânsito. Mostre o endereço ao motorista: «Diputació, dos-cents divuit, tocant a Aribau».</p>
         <div className="arrive-two">
@@ -87,6 +89,7 @@ export default function Arrive() {
         </div>
       </section>
       <div className="wrap"><p className="fine">Consultado em dezembro de 2026. As tarifas de táxi são as de 2026 e podem mudar em janeiro. Confirme antes de viajar.</p></div>
+      </Paged>
     </>
   )
 }

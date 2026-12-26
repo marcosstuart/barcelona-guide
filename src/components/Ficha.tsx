@@ -8,7 +8,7 @@ import { PageHeader, type PageHeaderProps } from './PageHeader'
 import { PracticalInfo, type Info } from './PracticalInfo'
 import { linksByDay, uniqueLinks } from '../links'
 import { PlaceLinks } from './Linked'
-import { Rail } from './Rail'
+import { Paged } from './Paged'
 import { Section } from './Section'
 import { Sources } from './SeeList'
 import { Taste } from './Taste'
@@ -104,14 +104,15 @@ export function Ficha({ header, tabs, summary, history, story, days, kind = 'rot
     <article className="ficha">
       <PageHeader {...header} />
       {tabs}
+      <Paged parts={[{ id: 'resumo', title: 'Resumo' }, ...parts.map(p => ({ id: p.id, title: p.short ?? p.title }))]}>
       <Section id="resumo" title="Resumo">{summary.map((p, n) => <p key={p} className={n ? undefined : 'lead'}>{p}</p>)}</Section>
       <Index parts={parts} />
-      <Rail parts={parts} />
       {parts.map(s => <SectionOf key={s.id} part={s} />)}
       <nav className="wrap pager" aria-label="Anterior e próximo">
         <Link to={prev.to}><Icon name="back" /><span><small>Anterior</small>{prev.name}</span></Link>
         <Link to={next.to}><span><small>Próximo</small>{next.name}</span><Icon name="arrow" /></Link>
       </nav>
+      </Paged>
     </article>
   )
 }

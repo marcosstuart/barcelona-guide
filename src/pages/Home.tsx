@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { cityCard, dayCard } from '../city-cards'
 import { Cards } from '../components/Card'
 import LazyMap from '../components/LazyMap'
+import { Paged } from '../components/Paged'
 import { Credit, Icon, Picture } from '../components/ui'
 import { attractions } from '../data/attractions'
 import { itineraries } from '../data/itineraries'
@@ -16,6 +17,12 @@ const pins = attractions.map(a => ({ key: a.id, name: a.name, label: String(a.n)
 /* "Continuar a sua viagem" é do planejador e só faz sentido no aparelho de quem lê: vem à parte, depois da página. */
 const [trip] = Object.values(import.meta.glob<Record<string, ComponentType>>('../planner/**/ActiveTripBanner.tsx'))
 const ActiveTrip = trip && lazy(async () => { const m = await trip(); return { default: m.ActiveTripBanner ?? m.default } })
+
+/** As seções da página, para a barra lateral. */
+const parts = [
+  { id: 'ola', title: 'Oi, a casa é sua' }, { id: 'dias', title: 'Em três dias' }, { id: 'viagem', title: 'Minha viagem' }, { id: 'icones', title: 'Para começar a sonhar' }, { id: 'no-mapa', title: 'No mapa' },
+  { id: 'passeios', title: 'Passeios' }, { id: 'museus', title: 'Museus' }, { id: 'catalunha', title: 'Catalunha' }, { id: 'comida', title: 'Comida' }, { id: 'tradicoes', title: 'Tradições' }, { id: 'dicas', title: 'Dicas práticas' },
+]
 
 export default function Home() {
   useTitle('')
@@ -40,7 +47,8 @@ export default function Home() {
       </section>
       {cover && <div className="wrap cover-credit"><Credit photo={cover} /></div>}
 
-      <section className="wrap welcome" aria-labelledby="h-ola">
+      <Paged parts={parts}>
+      <section id="ola" tabIndex={-1} className="wrap welcome" aria-labelledby="h-ola">
         <h2 id="h-ola">Oi, a casa é sua</h2>
         <p>Este guia é para os amigos que vêm ficar aqui em casa. Tem o que vale a pena ver em Barcelona, três dias já organizados e ideias para sair da cidade. Use o que quiser, na ordem que quiser, e me pergunte o resto no café da manhã.</p>
         <p className="actions"><Link className="btn" to="/chegar">Do aeroporto a casa</Link></p>
@@ -57,25 +65,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap" aria-labelledby="h-dias">
+      <section id="dias" tabIndex={-1} className="wrap" aria-labelledby="h-dias">
         <h2 id="h-dias">Barcelona em três dias</h2>
         <Cards items={itineraries.map(dayCard)} big />
         <p className="actions"><Link className="btn" to="/roteiros">Mais roteiros, de um fim de semana a sete dias</Link></p>
       </section>
 
-      <section className="wrap home-sec tips-teaser" aria-labelledby="h-viagem">
+      <section id="viagem" tabIndex={-1} className="wrap home-sec tips-teaser" aria-labelledby="h-viagem">
         <h2 id="h-viagem">Minha viagem</h2>
         <p>Escolha os lugares ou parta de um roteiro pronto, ajuste dia a dia e compartilhe por link. Fica guardado só neste aparelho.</p>
-        <p className="actions"><Link className="btn" to="/minha-viagem">Montar a minha viagem</Link></p>
+        <p className="actions"><Link className="btn" to="/minha-viagem">Montar a minha viagem</Link>
+          <Link className="btn btn-quiet" to="/ja-vi"><Icon name="check" />Já vi: o que falta ver</Link></p>
       </section>
 
-      <section className="wrap home-sec" aria-labelledby="h-icones">
+      <section id="icones" tabIndex={-1} className="wrap home-sec" aria-labelledby="h-icones">
         <h2 id="h-icones">Para começar a sonhar</h2>
         <Cards items={iconic.map(id => cityCard(attractions.find(a => a.id === id)!))} big />
         <p className="actions"><Link className="btn btn-quiet" to="/lugares">Ver todos os lugares</Link></p>
       </section>
 
-      <section className="sea">
+      <section id="no-mapa" tabIndex={-1} className="sea">
         <div className="wrap sea-in">
           <div>
             <h2>A cidade em um mapa</h2>
@@ -86,7 +95,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap away" aria-labelledby="h-passeios">
+      <section id="passeios" tabIndex={-1} className="wrap away" aria-labelledby="h-passeios">
         <Picture photo={heroOf('girona')} sizes="(min-width: 900px) 60vw, 100vw" />
         <div>
           <h2 id="h-passeios">Passeios</h2>
@@ -95,7 +104,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap away" aria-labelledby="h-museus">
+      <section id="museus" tabIndex={-1} className="wrap away" aria-labelledby="h-museus">
         <Picture photo={heroOf('placa-espanya-mnac')} sizes="(min-width: 900px) 60vw, 100vw" />
         <div>
           <h2 id="h-museus">Museus de Barcelona</h2>
@@ -104,7 +113,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap away" aria-labelledby="h-beyond">
+      <section id="catalunha" tabIndex={-1} className="wrap away" aria-labelledby="h-beyond">
         <Picture photo={heroOf('montserrat')} sizes="(min-width: 900px) 60vw, 100vw" />
         <div>
           <h2 id="h-beyond">Catalunha</h2>
@@ -113,7 +122,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap away" aria-labelledby="h-comida">
+      <section id="comida" tabIndex={-1} className="wrap away" aria-labelledby="h-comida">
         <Picture photo={photoById('comida-suquet')} sizes="(min-width: 900px) 60vw, 100vw" />
         <div>
           <h2 id="h-comida">Comida</h2>
@@ -122,7 +131,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap away" aria-labelledby="h-trad">
+      <section id="tradicoes" tabIndex={-1} className="wrap away" aria-labelledby="h-trad">
         <Picture photo={photoById('tradicao-castells')} sizes="(min-width: 900px) 60vw, 100vw" />
         <div>
           <h2 id="h-trad">Tradições</h2>
@@ -131,11 +140,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap tips-teaser">
+      <section id="dicas" tabIndex={-1} className="wrap tips-teaser">
         <h2>Dicas práticas</h2>
         <p>Antes de sair de casa: o que reservar com antecedência, como circular, o que provar e que cuidados ter.</p>
         <p className="actions"><Link className="btn btn-quiet" to="/dicas">Dicas práticas</Link></p>
       </section>
+      </Paged>
     </>
   )
 }

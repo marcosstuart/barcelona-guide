@@ -75,6 +75,7 @@ const pages: Page[] = [
   page('minha-viagem', 'Minha viagem', 'Monte a sua viagem com os lugares do guia, guarde no seu aparelho e compartilhe por link.'),
   { ...page('minha-viagem/viagem', 'Sua viagem', 'Uma viagem montada com os lugares do guia, dia a dia.'), hidden: true },
   page('museus', 'Museus de Barcelona', 'Os museus de Barcelona: o que ver, preços, horários, dias de entrada gratuita e mapa.'),
+  page('ja-vi', 'Já vi', 'Tudo o que o guia tem para ver e provar, para marcar no aparelho e saber o que falta.'),
   page('comida', 'Comida', 'O que comer, beber e provar na Catalunha, por época e por região.'),
   page('comida/pratos', 'Pratos e doces', 'Do pa amb tomàquet aos calçots, mais os doces tradicionais: o que é, onde provar e quando.'),
   page('comida/regioes', 'Especialidades por região', 'O que provar na Costa Brava, em Girona, Tarragona, no Delta do Ebro, em Lleida e nos Pireneus.'),
@@ -112,7 +113,7 @@ const manifest = JSON.parse(readFileSync(manifestFile, 'utf8')) as Record<string
 const base = /<script type="module"[^>]* src="(.*?)assets\//.exec(shell)?.[1] ?? '/'
 const sources: [RegExp, string][] = [
   [/^$/, 'Home'], [/^lugares$/, 'Explore'], [/^(catalunha\/)?mapa$/, 'MapPage'], [/^tres-dias/, 'Days'], [/^lugar\//, 'PlacePage'], [/^chegar$/, 'Arrive'], [/^passeios/, 'DayTrips'], [/^roteiros/, 'Trips'],
-  [/^minha-viagem$/, 'MyTrips'], [/^minha-viagem\//, 'MyTrip'], [/^comida/, 'Food'], [/^museus$/, 'Museums'], [/^tradicoes/, 'Traditions'], [/^dicas$/, 'Tips'], [/^buscar$/, 'Search'], [/^creditos$/, 'Credits'], [/^catalunha($|\/(categoria|rotas|calendario))/, 'Beyond'], [/^catalunha\//, 'PlacePage'],
+  [/^minha-viagem$/, 'MyTrips'], [/^minha-viagem\//, 'MyTrip'], [/^comida/, 'Food'], [/^museus$/, 'Museums'], [/^ja-vi$/, 'Seen'], [/^tradicoes/, 'Traditions'], [/^dicas$/, 'Tips'], [/^buscar$/, 'Search'], [/^creditos$/, 'Credits'], [/^catalunha($|\/(categoria|rotas|calendario))/, 'Beyond'], [/^catalunha\//, 'PlacePage'],
 ]
 function links(route: string) {
   const js = new Set<string>(), css = new Set<string>()

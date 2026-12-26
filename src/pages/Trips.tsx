@@ -10,6 +10,7 @@ import { googleMaps, type MapBlockProps } from '../components/MapBlock'
 import type { Line } from '../components/MapView'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
+import { Group, Paged } from '../components/Paged'
 import { checkedNote } from '../components/PracticalInfo'
 import { OpenAll } from '../components/SeeList'
 import { Plan } from '../components/Plan'
@@ -46,27 +47,26 @@ export default function Trips() {
   const classic = (!kind || kind === 'cidade' || kind === 'cultura') && (!size || size === '3-dias') && (!favs.on || [1, 2, 3].some(n => fav.includes(`tres-dias/${n}`))) && f.byCar(1) && itineraries.some(d => f.hit(`/tres-dias/${d.day}`, three.title, three.text))
   // As ideias da Catalunha não têm época nem número de dias fixo: saem da lista quando se filtra por um deles.
   const ideas = size || when || (kind && kind !== 'regional') ? [] : beyondRoutes.filter(r => f.byCar(routeLevel(r)) && (!favs.on || fav.includes(`rota/${r.n}`)) && f.hit(`/catalunha/rotas/${r.n}`, r.title, ...r.steps, ...r.places.map(p => findPlace(p)?.name)))
+  const groups = lengths.map(l => ({ ...l, items: [...(l.id === '3-dias' && classic ? [three] : []), ...list.filter(t => lengthOf(t).id === l.id).map(tripCard)] })).filter(g => g.items.length > 0)
   return (
     <>
       <PageHeader cover title="Roteiros" sub="De um fim de semana a sete dias" photo={heroOf('cadaques')}>
         <p className="lead">De um fim de semana a uma semana inteira. A base é aqui em casa, em Barcelona; quando compensa dormir fora, dizemos em que zona.</p>
       </PageHeader>
+      <Paged parts={[...groups.map(g => ({ id: g.id, title: g.title })), ideas.length > 0 && { id: 'ideias', title: 'Sem horários' }]}>
       <div className="wrap">
         <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('dias', lengths.map(l => ({ value: l.id, label: l.title })))} season={f.pick('epoca', options(seasons))} theme={f.pick('tema', options(kinds))} car={f.car} fav={favs}
           count={list.length + (classic ? 1 : 0) + ideas.length} noun={['roteiro', 'roteiros']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
-        {lengths.map(l => {
-          const group = [...(l.id === '3-dias' && classic ? [three] : []), ...list.filter(t => lengthOf(t).id === l.id).map(tripCard)]
-          return group.length > 0 && <section key={l.id} className="grp" aria-labelledby={`h-${l.id}`}><h2 id={`h-${l.id}`}>{l.title}</h2><Cards items={group} /></section>
-        })}
+        {groups.map(g => <Group key={g.id} id={g.id} title={g.title}><Cards items={g.items} /></Group>)}
         {ideas.length > 0 && (
-          <section className="grp" aria-labelledby="h-ideias">
-            <h2 id="h-ideias">Pela Catalunha, sem horários</h2>
+          <Group id="ideias" title="Pela Catalunha, sem horários">
             <p>A ordem das paradas e o mapa, para você fazer no seu ritmo.</p>
             <Cards items={ideas.map(routeCard)} />
-          </section>
+          </Group>
         )}
         <div className="grp"><Notice title="Só tem um dia?">Veja os <Link to="/passeios">passeios</Link>, com programação hora a hora.</Notice></div>
       </div>
+      </Paged>
     </>
   )
 }

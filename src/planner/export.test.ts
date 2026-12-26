@@ -1,5 +1,6 @@
-/** Testes da exportação (e-mail e calendário). Executar: node src/planner/export.test.ts */
+/** Testes da exportação (texto, e-mail, calendário, mapa e PDF). Executar: node src/planner/export.test.ts */
 import { registerHooks } from 'node:module'
+import { inflateSync } from 'node:zlib'
 import type { Mode, Trip } from './types'
 
 /* store.ts e engine.ts importam sem extensão (resolvido pelo Vite); o Node precisa dela. */
@@ -7,6 +8,8 @@ registerHooks({ resolve: (spec, ctx, next) => (/^\.\/(engine|store)$/.test(spec)
 const e = await import('./engine.ts')
 const x = await import('./export.ts')
 const s = await import('./store.ts')
+const pdf = await import('./pdf.ts')
+const g = await import('../gmaps.ts')
 
 let total = 0, failed = 0
 const check = (name: string, cond: unknown, detail = '') => { total++; if (!cond) { failed++; console.log(`FALHOU ${name} ${detail}`) } }
@@ -130,6 +133,57 @@ checkAll('viagem vazia', e.createTrip({ date: '2027-05-01', days: 2, from: 'barc
   checkAll('viagem longa', t)
 }
 
+// ───── texto e corpo do e-mail ─────
+{
+  check('horas do guia', x.clock('Aberto 09:30–18:00, das 05:20-23:00, às 13:00') === 'Aberto 9h30–18h, das 5h20–23h, às 13h')
+  const t = e.fromRoute('uma-semana-sem-carro', { date: '2027-05-11', mode: 'tp' }), p = e.plan(t), url = fullUrl(t), text = x.tripText(t, p, url)
+  check('texto: abre com título, datas e resumo', text.startsWith(`${t.name}\n11 a 17 de maio de 2027\n7 dias · `), text.slice(0, 120))
+  check('texto: nenhuma hora com dois pontos', !/\b\d{1,2}:\d\d\b/.test(text.replace(/https:\S+/g, '')))
+  check('texto: colunas alinhadas', text.split(/\nDIA /).slice(1).every(d => d.split(/\n\n\n/)[0].trimEnd().split('\n\n').slice(1).every(b => b.split('\n').every(l => /^(\d{1,2}h(\d\d)? {1,5}| {7})\S/.test(l) && /\S/.test(l[7])))))
+  check('texto: nunca mais de duas linhas em branco', !/\n{4}/.test(text))
+  const body = x.mailBody(t, p, url)
+  check('e-mail: um bloco por dia, link e anexos', (body.match(/^DIA \d/gm) ?? []).length === 7 && body.includes(url) && ['PDF', 'KML', 'ICS'].every(f => new RegExp(`^${f}: `, 'm').test(body)))
+  check('e-mail: só cita o que vai anexado', !/KML|ICS/.test(x.mailBody(t, p, url, { kml: false, ics: false })))
+  const range = (date: string, days: number) => x.tripHead(e.createTrip({ date, days, from: 'barcelona', to: 'barcelona', mode: 'tp', pace: 'rapido', places: [] })).dates
+  check('datas', range('2027-05-01', 1) === '1 de maio de 2027' && range('2027-04-30', 2) === '30 de abril a 1 de maio de 2027' && range('2027-12-31', 2) === '31 de dezembro de 2027 a 1 de janeiro de 2028', range('2027-04-30', 2))
+  const files = [x.icsFile(t, p, url), g.kmlFile(t.name, x.mapDays(t, p), 'https://exemplo.org/')]
+  check('arquivos: nome, tipo e conteúdo', files[0].name === 'uma-semana-sem-carro.ics' && files[0].type.startsWith('text/calendar') && files[1].name === 'uma-semana-sem-carro.kml' && (await files[0].text()).startsWith('BEGIN:VCALENDAR') && (await files[1].text()).includes('Sagrada Família'))
+}
+
+// ───── PDF ─────
+/** O texto de cada folha, lido do próprio arquivo. */
+async function pages(file: File) {
+  const raw = Buffer.from(await file.arrayBuffer()), src = raw.toString('latin1'), out: string[] = []
+  for (const m of src.matchAll(/\/Length (\d+)[^>]*>>\s*stream\r?\n/g)) {
+    const from = m.index + m[0].length, ops = inflateSync(raw.subarray(from, from + +m[1])).toString('latin1')
+    out.push([...ops.matchAll(/\(((?:\\.|[^\\)])*)\) Tj/g)].map(t => new TextDecoder('windows-1252').decode(Buffer.from(t[1].replace(/\\(.)/g, '$1'), 'latin1'))).join('\n'))
+  }
+  return { src, count: (src.match(/\/Type \/Page\b(?!s)/g) ?? []).length, text: out }
+}
+{
+  check('pdf: troca o que a fonte não tem', pdf.winAnsi('A → B ≈ 3, col·legi, «çãõ» 4 € 😀ő') === 'A › B cerca de  3, col·legi, «çãõ» 4 € o', pdf.winAnsi('A → B ≈ 3, col·legi, «çãõ» 4 € 😀ő'))
+  const flat = (v: string) => pdf.winAnsi(x.clock(v)).replace(/\s+/g, '')
+  const trips = [
+    e.fromRoute('uma-semana-sem-carro', { date: '2027-05-11', mode: 'tp' }), e.fromRoute('costa-brava-inteira', { date: '2027-07-12', mode: 'carro' }), outsideTrip,
+    e.createTrip({ name: `Família & amigos (${'x'.repeat(60)}) 😀`, date: '2027-03-27', days: 12, from: 'barcelona', to: 'girona', mode: 'carro', pace: 'rapido', places: e.places.slice(0, 45).map(p => p.id) }),
+    e.createTrip({ date: '2027-05-01', days: 2, from: 'barcelona', to: 'girona', mode: 'tp', pace: 'rapido', places: [] }),
+  ]
+  for (const t of trips) {
+    const p = e.plan(t), url = fullUrl(t), file = await pdf.tripPdf(t, p, url), doc = await pages(file), all = flat(doc.text.join('')), tag = `pdf ${t.name.slice(0, 20)}`
+    check(`${tag}: é um PDF com nome`, doc.src.startsWith('%PDF-') && file.type === 'application/pdf' && file.name.endsWith('.pdf'))
+    check(`${tag}: uma folha de texto por página, numeradas`, doc.text.length === doc.count && doc.text.every((v, i) => v.includes(`Página ${i + 1} de ${doc.count}`)), `${doc.text.length} ${doc.count}`)
+    check(`${tag}: mais de uma página quando é longa`, t.days.length < 5 || doc.count > 1, String(doc.count))
+    check(`${tag}: todos os dias`, p.days.every(d => all.includes(flat(`DIA ${d.i + 1}${d.label[0].toUpperCase()}${d.label.slice(1)}`))))
+    const visits = p.days.flatMap(d => x.liveVisits(d))
+    check(`${tag}: todas as paradas, com ingresso`, visits.every(r => all.includes(flat(r.place.nome)) && (r.fora || all.includes(flat(`Ingresso: ${r.cost.text}`)))))
+    // hora, nome e ingresso da mesma parada ficam na mesma folha
+    check(`${tag}: nenhuma parada cortada`, visits.every(r => doc.text.some(v => { const q = flat(v), i = q.indexOf(flat(`${r.start}–${r.end} ${r.place.nome}`)); return i >= 0 && (r.fora || q.indexOf(flat(`Ingresso: ${r.cost.text}`), i) > i) })))
+    check(`${tag}: link da viagem`, doc.src.includes(url))
+    check(`${tag}: sem undefined, NaN ou hora com dois pontos`, !/undefined|NaN|\[object/.test(all) && !/\b\d{1,2}:\d\d\b/.test(doc.text.join('\n')))
+    console.log(`${tag}: ${doc.count} páginas, ${Math.round(file.size / 1024)} KB`)
+  }
+}
+
 // ───── armazenamento ─────
 {
   const KEY = 'barcelona-guide-viagens', box = new Map<string, string>()
@@ -164,7 +218,7 @@ checkAll('viagem vazia', e.createTrip({ date: '2027-05-01', days: 2, from: 'barc
   const t = e.patchTrip(e.mark(e.mark(t0, first.k, 'feito'), second.k, 'pulado'), { people: 3 }), p = e.plan(t), text = x.tripText(t, p, fullUrl(t))
   check('texto: marca o que foi feito', new RegExp(`${e.placeOf(first.p).nome.replace(/[()]/g, '\\$&')}, .*\\(feito\\)`).test(text))
   check('texto: a pulada não tem hora', text.includes(`(pulada) ${e.placeOf(second.p).nome}`))
-  check('texto: lugar livre com atração paga não é "grátis"', !/Gòtic\).*grátis/.test(text) && /entrada livre, com atrações pagas dentro/.test(text))
+  check('texto: lugar livre com atração paga não é "grátis"', !/Gòtic\), .*\n.*grátis/.test(text) && /entrada livre, com atrações pagas dentro/.test(text))
   check('texto: total para o grupo', /Para 3 adultos: a partir de \d/.test(text) && /por adulto/.test(text))
   check('texto: transporte público fala de passagens', /Fora da conta: passagens/.test(text))
   const car = e.fromRoute('costa-brava-inteira', { date: '2027-07-12', mode: 'carro' }), cp = e.plan(car), ct = x.tripText(car, cp, fullUrl(car))
@@ -172,7 +226,7 @@ checkAll('viagem vazia', e.createTrip({ date: '2027-05-01', days: 2, from: 'barc
   for (const tr of [t0, car, e.createTrip({ date: '2027-05-11', days: 4, from: 'barcelona', to: 'barcelona', mode: 'tp', pace: 'equilibrado', places: ['barri-gotic', 'el-born', 'gracia', 'montserrat', 'sitges', 'montjuic'] })]) {
     const pl = e.plan(tr), days = x.tripText(tr, pl, fullUrl(tr)).split(/\nDIA /).slice(1)
     check('texto: almoço em todos os dias que o têm', pl.days.every((d, i) => d.rows.filter(r => r.type === 'lunch').length === 0 || /almoço|lanche|piquenique/i.test(days[i])))
-    check('texto: atividades do roteiro entram', pl.days.every((d, i) => d.rows.every(r => r.type !== 'act' || days[i].includes(r.text))))
+    check('texto: atividades do roteiro entram', pl.days.every((d, i) => d.rows.every(r => r.type !== 'act' || days[i].includes(x.clock(x.actLine(r.text, r.min))))))
   }
   // cartão do roteiro e viagem copiada: a mesma conta
   const tickets = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/route-tickets.json', import.meta.url), 'utf8')) as Record<string, string[]>

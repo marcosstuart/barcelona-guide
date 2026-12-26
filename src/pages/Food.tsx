@@ -1,10 +1,12 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Cards } from '../components/Card'
 import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
 import { Hits } from '../components/Hits'
 import { Notice } from '../components/Notice'
 import { Actions, PageHeader } from '../components/PageHeader'
+import { Group, MainList, Paged } from '../components/Paged'
+import { Shortcuts } from '../components/Shortcuts'
 import { Items, dishCard, foodPhotoOf as photoOf } from '../components/Taste'
 import { Credit, Picture } from '../components/ui'
 import { dishes, drinks, experiences, firstTastes, foodCalendar, foodIntro, foodRegions, products, sweets, type FoodEntry, type FoodItem } from '../data/food'
@@ -24,7 +26,7 @@ function Entry({ e }: { e: FoodEntry }) {
     return { name: m[1] ?? '', text: m[2] }
   })
   return (
-    <article id={e.id} className={`dish ${photo ? '' : 'dish-plain'}`}>
+    <article id={e.id} tabIndex={-1} className={`dish ${photo ? '' : 'dish-plain'}`}>
       {photo && <figure><Picture photo={photo} sizes="(min-width: 900px) 38vw, 100vw" /><figcaption><Credit photo={photo} /></figcaption></figure>}
       <div>
         <h3>{e.name}</h3>
@@ -54,12 +56,8 @@ function useFood(bySeason = false) {
   return { keep, keepItems, bar, others }
 }
 
-const Group = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
-  <section className="grp" aria-labelledby={`h-${id}`}><h2 id={`h-${id}`}>{title}</h2>{children}</section>
-)
-
 /** O que mais fala da busca nesta seção, fora da lista filtrada. */
-const Also = ({ list }: { list: Hit[] }) => list.length > 0 && <section className="grp" aria-labelledby="h-tambem"><h2 id="h-tambem">Também em Comida</h2><Hits list={list} /></section>
+const Also = ({ list }: { list: Hit[] }) => list.length > 0 && <Group id="tambem" title="Também em Comida"><Hits list={list} /></Group>
 
 export default function Food() {
   useTitle('Comida')
@@ -72,16 +70,15 @@ export default function Food() {
     <>
       <PageHeader cover title="Comida" sub="O que comer, beber e provar na Catalunha" photo={photoById('comida-calcots') ?? photoOf('pa-amb-tomaquet')}>
         {foodIntro.map(p => <p key={p} className="read">{p}</p>)}
-        <p className="actions">
-          <Link className="btn btn-quiet" to="/comida/pratos">Pratos e doces</Link>
-          <Link className="btn btn-quiet" to="/comida/despensa">Produtos e bebidas</Link>
-          <Link className="btn btn-quiet" to="/comida/regioes">Especialidades por região</Link>
-        </p>
+        <Shortcuts links={[
+          { to: '/comida/pratos', icon: 'cup', label: 'Pratos e doces' },
+          { to: '/comida/despensa', icon: 'grid', label: 'Produtos e bebidas' },
+          { to: '/comida/regioes', icon: 'pin', label: 'Por região', name: 'Especialidades por região' },
+        ]} />
       </PageHeader>
+      <Paged parts={[{ id: 'pratos', title: 'Os pratos' }, also.length > 0 && { id: 'tambem', title: 'Também em Comida' }, { id: 'regioes', title: 'Por região' }, { id: 'calendario', title: 'Calendário' }, { id: 'primeira', title: 'Primeira visita' }, { id: 'experiencias', title: 'Experiências' }]}>
       <div className="wrap">
-        {bar(list.length + also.length, also.length ? ['resultado', 'resultados'] : ['prato', 'pratos'])}
-        <h2 className="sr">Lista de pratos</h2>
-        <Cards items={list.map(dishCard)} />
+        <MainList id="pratos" title="Lista de pratos" bar={bar(list.length + also.length, also.length ? ['resultado', 'resultados'] : ['prato', 'pratos'])}><Cards items={list.map(dishCard)} /></MainList>
         <Also list={also} />
 
         <Group id="regioes" title="Cada região, a sua mesa">
@@ -106,28 +103,29 @@ export default function Food() {
           <p className="actions"><Link className="btn btn-quiet" to="/roteiros?tema=comida">Roteiros à mesa</Link></p>
         </Group>
       </div>
+      </Paged>
     </>
   )
 }
 
 export function Dishes() {
   useTitle('Pratos e doces')
-  const groups = [['barcelona', 'Pratos e experiências gastronômicas de Barcelona'], ['epoca', 'Pratos sazonais e tradições gastronômicas']] as const
+  const groups = [['barcelona', 'Pratos e experiências gastronômicas de Barcelona', 'De Barcelona'], ['epoca', 'Pratos sazonais e tradições gastronômicas', 'De época']] as const
   const { keep, keepItems, bar } = useFood(true)
   const { search } = useLocation()
   const list = keep(dishes), sweet = keepItems(sweets.items)
+  const shown = groups.map(([id, title, short]) => ({ id, title, short, items: list.filter(d => d.group === id) })).filter(g => g.items.length > 0)
   return (
     <>
       <PageHeader cover title="Pratos e doces" crumbs={[food]} photo={photoOf('crema-catalana')} />
+      <Paged parts={[...shown.map(g => ({ id: `g-${g.id}`, title: g.short })), sweet.length > 0 && { id: 'g-doces', title: 'Doces e sobremesas' }]}>
       <div className="wrap">
         {bar(list.length + sweet.length, ['prato ou doce', 'pratos e doces'])}
         {list.length > 0 && <nav className="jump" aria-label="Pratos nesta página">{list.map(d => <Link key={d.id} to={{ search, hash: d.id }}>{d.name.split(' — ')[0]}</Link>)}</nav>}
-        {groups.map(([g, title]) => {
-          const items = list.filter(d => d.group === g)
-          return items.length > 0 && <Group key={g} id={g} title={title}>{items.map(d => <Entry key={d.id} e={d} />)}</Group>
-        })}
-        {sweet.length > 0 && <Group id="doces" title="Doces e sobremesas tradicionais">{sweets.intro.map(p => <p key={p}>{p}</p>)}<Items items={sweet} anchors /></Group>}
+        {shown.map(g => <Group key={g.id} id={`g-${g.id}`} title={g.title}>{g.items.map(d => <Entry key={d.id} e={d} />)}</Group>)}
+        {sweet.length > 0 && <Group id="g-doces" title="Doces e sobremesas tradicionais">{sweets.intro.map(p => <p key={p}>{p}</p>)}<Items items={sweet} anchors /></Group>}
       </div>
+      </Paged>
     </>
   )
 }
@@ -140,11 +138,13 @@ export function FoodRegions() {
   return (
     <>
       <PageHeader cover title="Especialidades por região" crumbs={[food]} photo={photoOf('costa-brava-e-emporda')} />
+      <Paged parts={list.map(r => ({ id: r.id, title: r.name }))}>
       <div className="wrap">
         {bar(list.length, ['região', 'regiões'])}
-        {list.length > 0 && <nav className="jump" aria-label="Regiões nesta página">{list.map(d => <Link key={d.id} to={{ search, hash: d.id }}>{d.name}</Link>)}</nav>}
+        {list.length > 0 && <nav className="jump jump-parts" aria-label="Regiões nesta página">{list.map(d => <Link key={d.id} to={{ search, hash: d.id }}>{d.name}</Link>)}</nav>}
         <div className="grp"><h2 className="sr">As regiões</h2>{list.map(r => <Entry key={r.id} e={r} />)}</div>
       </div>
+      </Paged>
     </>
   )
 }
@@ -156,11 +156,13 @@ export function Pantry() {
   return (
     <>
       <PageHeader cover title="Produtos e bebidas" crumbs={[food]} photo={photoOf('ratafia')} />
+      <Paged parts={[goods.length > 0 && { id: 'g-produtos', title: 'Produtos locais' }, list.length > 0 && { id: 'g-bebidas', title: 'Bebidas típicas' }]}>
       <div className="wrap">
         {bar(goods.length + list.length, ['produto ou bebida', 'produtos e bebidas'])}
-        {goods.length > 0 && <Group id="produtos" title="Produtos locais que vale a pena conhecer">{products.intro.map(p => <p key={p}>{p}</p>)}<Items items={goods} anchors /></Group>}
-        {list.length > 0 && <Group id="bebidas" title="Bebidas típicas">{list.map(d => <Entry key={d.id} e={d} />)}</Group>}
+        {goods.length > 0 && <Group id="g-produtos" title="Produtos locais que vale a pena conhecer">{products.intro.map(p => <p key={p}>{p}</p>)}<Items items={goods} anchors /></Group>}
+        {list.length > 0 && <Group id="g-bebidas" title="Bebidas típicas">{list.map(d => <Entry key={d.id} e={d} />)}</Group>}
       </div>
+      </Paged>
     </>
   )
 }

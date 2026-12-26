@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { FilterBar, options, useFilters } from '../components/FilterBar'
 import { MapBlock, googleMaps } from '../components/MapBlock'
 import { PageHeader } from '../components/PageHeader'
-import { Rail } from '../components/Rail'
+import { Paged } from '../components/Paged'
 import { Section } from '../components/Section'
 import { Figure, Fold, FoldList, Sources } from '../components/SeeList'
 import { QuietMark, StateLegend, StateMark } from '../components/StateMark'
@@ -81,7 +81,6 @@ export default function Museums() {
   const toMap = (key: string) => { setAsk({ key }); navigate({ search, hash: 'mapa' }) }
   // Limpar tira os filtros e a busca, mas mantém a ordem escolhida.
   const clear = () => f.clear('bairro')
-  const types = { ...f.pick('tipo', options(museumTypes)), all: !type && !sunday.on && !kids.on && !f.q, clear }
   const items = (some: Museum[], level?: 4) => <FoldList count={some.length}>{some.map(m => <Item key={m.id} m={m} n={n(m)} level={level} onMap={() => toMap(m.id)} />)}</FoldList>
   const parts = [{ id: 'gratis', title: 'Quando é grátis' }, { id: 'museus', title: 'Os museus', count: museums.length }, ...(list.length ? [{ id: 'mapa', title: 'Mapa' }] : []), { id: 'monumentos', title: 'Gaudí e monumentos' }]
   return (
@@ -89,23 +88,17 @@ export default function Museums() {
       <PageHeader cover title="Museus de Barcelona" sub="Arte, história, ciência, mar, design, música e programas com crianças" crumbs={[{ to: '/', label: 'Início' }]} photo={heroOf('placa-espanya-mnac')}>
         <p className="read">Uma seleção de {museums.length} museus e centros de exposição, do Picasso ao museu do Barça. Toque em um nome para ver o que há lá dentro, quanto custa e quando abre. Preços e horários foram consultados em {consulted}, em pleno inverno: no verão alguns horários mudam.</p>
       </PageHeader>
+      <Paged parts={parts}>
       <nav id="indice" className="wrap ficha-index" aria-label="Nesta página" tabIndex={-1}>
         <p aria-hidden="true">Nesta página</p>
         <ul>{parts.map(({ id, title, count }) => <li key={id}><Link to={{ search, hash: id }}>{title}{!!count && ` (${count})`}</Link></li>)}</ul>
       </nav>
-      <Rail parts={parts} />
       <Free />
       <Section id="museus" title="Os museus">
-        <FilterBar q={f.q} onQ={f.onQ} categories={types} count={list.length} noun={['museu', 'museus']} clear={clear} />
-        <div className="chips museum-extra" role="group" aria-label="Outros filtros">
-          <button type="button" className="chip" aria-pressed={sunday.on} onClick={sunday.toggle}>Grátis no 1.º domingo</button>
-          <button type="button" className="chip" aria-pressed={kids.on} onClick={kids.toggle}>Bom com crianças (sugestão)</button>
-          {!types.all && list.length > 0 && <button type="button" className="chip" onClick={clear}><Icon name="close" />Limpar filtros</button>}
-        </div>
-        <div className="chips museum-extra museum-order" role="group" aria-label="Ordem da lista">
-          <button type="button" className="chip" aria-pressed={!byZone.on} onClick={() => byZone.on && byZone.toggle()}>Por tema</button>
-          <button type="button" className="chip" aria-pressed={byZone.on} onClick={() => !byZone.on && byZone.toggle()}>Por bairro</button>
-        </div>
+        <FilterBar q={f.q} onQ={f.onQ} categories={f.pick('tipo', options(museumTypes))}
+          toggles={[{ label: 'Grátis no 1.º domingo', ...sunday }, { label: 'Bom com crianças (sugestão)', ...kids }]}
+          order={{ value: byZone.on ? 'bairro' : 'tema', onChange: v => { if ((v === 'bairro') !== byZone.on) byZone.toggle() }, options: [{ value: 'tema', label: 'Por tema' }, { value: 'bairro', label: 'Por bairro' }] }}
+          count={list.length} noun={['museu', 'museus']} clear={clear} />
         {byZone.on ? museumZones.map(z => ({ z, some: list.filter(m => m.zone === z.id) })).filter(g => g.some.length > 0).map(({ z, some }) => (
           <section key={z.id} className="museum-zone"><h3>{z.title}</h3><p className="fine">{z.note} <QuietMark state="recomendacao" /></p>{items(some, 4)}</section>
         )) : list.length > 0 && items(list)}
@@ -118,6 +111,7 @@ export default function Museums() {
       <Section id="monumentos" title="Gaudí e monumentos">
         <p>Casas de Gaudí e grandes monumentos também têm exposições, mas já contam com ficha própria no guia e por isso não entram nesta lista: <Link to="/lugar/sagrada-familia">Sagrada Família</Link>, <Link to="/lugar/casa-batllo">Casa Batlló</Link>, <Link to="/lugar/la-pedrera">La Pedrera</Link>, <Link to="/lugar/park-guell">Park Güell</Link>, <Link to="/lugar/palau-de-la-musica">Palau de la Música</Link> e <Link to="/lugar/santa-maria-del-mar">Santa Maria del Mar</Link>.</p>
       </Section>
+      </Paged>
     </article>
   )
 }
