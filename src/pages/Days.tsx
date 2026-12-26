@@ -93,7 +93,7 @@ export default function Days() {
       }
       summary={[d.description]} story={story}
       info={{
-        custo: [{ text: ticketLong([...dayVisits(d), ...d.stops.filter(s => s.visit === 'exterior').map(s => ({ id: s.placeId, out: true }))]), state: 'estimado' }],
+        custo: [{ text: ticketLong([...dayVisits(d), ...d.stops.filter(s => s.visit === 'exterior').map(s => ({ id: s.placeId, out: true }))], d.stops.some(s => s.fora) ? 'entrando onde o roteiro propõe' : undefined), state: 'estimado' }],
         duracao: [{ text: `${d.duration}.`, state: 'recomendacao' }, { label: 'A pé, entre as paradas', text: `cerca de ${formatDistance(walked)}.`, state: 'estimado' }],
         quando: [{ text: 'Todo o ano.', state: 'recomendacao' }],
         carro: [{ text: `${access[1]}.`, state: 'recomendacao' }],

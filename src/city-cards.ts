@@ -18,7 +18,7 @@ export const cityCard = (a: Attraction, note?: string): CardData => ({
 
 export const dayVisits = (d: Itinerary): Visit[] => {
   const inside = d.stops.filter(s => s.visit !== 'exterior' && s.kind === 'principal')
-  return inside.map(s => ({ id: s.placeId, both: s.visit === 'ambos' }))
+  return inside.map(s => ({ id: s.placeId, both: s.visit === 'ambos', ...(s.fora ? { out: true } : {}) }))
 }
 export const dayCard = (d: Itinerary): CardData => ({
   to: `/tres-dias/${d.day}`, title: d.title, kicker: `Barcelona em três dias, dia ${d.day}`, text: d.theme, photo: photoById(d.photoId), id: `tres-dias/${d.day}`,

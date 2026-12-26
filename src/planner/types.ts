@@ -124,11 +124,11 @@ export type PRoute = {
   id: string; tipo: 'roteiro' | 'passeio'; nome: string; carro: string
   /** Estações do ano para que foi pensado; "quando ir" do roteiro; janela da festa ou temporada de que depende ("MM-DD" ou "AAAA-MM-DD") */
   epoca?: string[]; /** Hora de sair de casa, se o passeio a disser */ saida?: string; quando?: string; janela?: { de: string; ate: string }
-  dias: { dorme: string; escolha?: boolean; sugestoes?: string[]; paradas: { p: string; min: number | null; hora: string; n: number; fora?: true; /** A programação visita a atração principal paga deste lugar livre: entra na conta */ entra?: true }[]; passos?: RouteStep[] }[]
+  dias: { dorme: string; escolha?: boolean; sugestoes?: string[]; /** Conselho publicado para o dia */ conselho?: string; paradas: { p: string; min: number | null; hora: string; n: number; fora?: true; /** O roteiro propõe almoçar aqui: o texto da pausa */ almoco?: string; /** A programação visita a atração principal paga deste lugar livre: entra na conta */ entra?: true }[]; passos?: RouteStep[] }[]
 }
 
 export type Warn = {
-  /** dentro-fechado | dentro-horario | dentro-info | dentro-fecha | acesso | obras | referencia | fechado | fecha-cedo | abre-depois | horario-desconhecido | reserva | hora-marcada | feriado | feriado-local | transporte | ultima-volta | sem-partida | saida-antecipada | trecho-desconhecido | dia-longo | conducao | vigencia | sazonal | sem-duracao | vazio */
+  /** dentro-fechado | dentro-horario | dentro-info | dentro-fecha | acesso | obras | referencia | fechado | fecha-cedo | abre-depois | horario-desconhecido | horario-tarde | reserva | hora-marcada | feriado | feriado-local | transporte | ultima-volta | sem-partida | saida-antecipada | trecho-desconhecido (há transporte, sem tempo) | sem-ligacao (nenhum transporte público conhecido) | dia-longo | dia-cheio (acaba entre 20h e 21h30) | conducao | vigencia | sazonal | sem-duracao | vazio */
   kind: string
   level: 'atencao' | 'info'
   text: string

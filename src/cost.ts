@@ -63,8 +63,8 @@ export function ticketShort(visits: (string | Visit)[]) {
   }
   return `A partir de ${eur(max)} € em ingressos${unknown ? ', fora os sem preço' : ''}`
 }
-/** Versão por extenso, para o bloco prático. Onde a entrada é livre mas o principal é pago, começa pela atração principal, não por "Grátis". */
-export function ticketLong(visits: (string | Visit)[]) {
+/** Versão por extenso, para o bloco prático. `inside`: o que quer dizer o valor maior. Onde a entrada é livre mas o principal é pago, começa pela atração principal, não por "Grátis". */
+export function ticketLong(visits: (string | Visit)[], inside = 'entrando em tudo') {
   const { min, max, unknown, options: all, counted } = tickets(visits)
   const main = max ? [] : all.filter(o => o.principal), options = all.filter(o => !main.includes(o))
   const day = (x: string) => `${+x.slice(3)}/${+x.slice(0, 2)}`
@@ -75,7 +75,7 @@ export function ticketLong(visits: (string | Visit)[]) {
   ].filter(Boolean).join(' ')
   const head = !max ? (main.length ? `${main.map(o => `${o.nome}: a partir de ${eur(o.eur!)} €`).join('; ')}, por adulto. ${unknown ? 'Passear é livre.' : visits.length > 1 ? 'Os lugares têm entrada livre.' : 'O lugar em si tem entrada livre.'}` : unknown ? 'Ingressos pagos.' : options.length ? 'Entrada livre.' : 'Grátis.')
     : min === max ? `A partir de ${eur(max)} € em ingressos, por adulto.`
-    : min ? `A partir de ${eur(max)} € em ingressos, por adulto, entrando em tudo; ${eur(min)} € vendo por fora o que der.`
-    : `A partir de ${eur(max)} € em ingressos, por adulto, entrando em tudo; grátis vendo tudo por fora.`
+    : min ? `A partir de ${eur(max)} € em ingressos, por adulto, ${inside}; ${eur(min)} € vendo por fora o que der.`
+    : `A partir de ${eur(max)} € em ingressos, por adulto, ${inside}; grátis vendo tudo por fora.`
   return [head, tail].filter(Boolean).join(' ')
 }

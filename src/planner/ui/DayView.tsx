@@ -4,7 +4,7 @@ import { DayRoute } from '../../components/GoogleMaps'
 import { Notice } from '../../components/Notice'
 import { TransitSteps } from '../../components/TransitSteps'
 import { Block8, Icon } from '../../components/ui'
-import { addDay, addStop, autoMinutes, bases, dropAct, fixes, isTime, mark, moveStop, optionPrice, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
+import { addDay, addStop, autoMinutes, bases, dayAdvice, dropAct, fixes, isTime, mark, moveStop, optionPrice, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
 import { mapDay } from '../export'
 import { QuietMark } from '../../components/StateMark'
 import type { PlanDay, State, Trip } from '../types'
@@ -29,7 +29,7 @@ export function Leg({ row }: { row: LegRow }) {
     <li className="mv-row mv-leg">
       <div className="mv-time">{row.start}</div>
       <div className="mv-body">
-        <p className="mv-line"><strong>{howName[row.how] ?? 'Deslocamento'}, {dur(row.min)}</strong> <Mark state={row.state} /></p>
+        <p className="mv-line"><strong>{row.how === 'desconhecido' ? 'Trecho sem ligação conhecida' : `${howName[row.how] ?? 'Deslocamento'}, ${dur(row.min)}`}</strong> <Mark state={row.state} /></p>
         <p className="mv-sub">{row.from} → {row.to}</p>
         {legExtra(row) && <p className="mv-sub">{legExtra(row)}</p>}
         {row.nota && <p className="mv-sub">No roteiro: {row.nota}</p>}
@@ -65,7 +65,7 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
     apply(t => patchStop(t, k, { fora: out, min: undefined }), `${place.nome}: ${out ? 'só por fora' : 'entrar'}.${stop.min ? ' A duração escolhida à mão foi retirada.' : ''}`)
   }
   const option = (out: boolean) => {
-    const c = ticket(place.id, out, day.date), m = out === fora ? row.min : autoMinutes(stop, trip.pace, out)
+    const c = ticket(place.id, out, day.date), m = out === fora ? row.min : autoMinutes(stop, trip.pace, out, trip)
     return (
       <button type="button" aria-pressed={out === fora} onClick={() => see(out)}>
         <strong>{out ? 'Só por fora' : 'Entrar'}</strong>
@@ -267,7 +267,7 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
   }
   const atStops = day.warns.filter(w => w.stop && w.level === 'atencao' && visits.some(v => v.stop.k === w.stop))
   const elsewhere = day.warns.filter(w => !w.stop || !visits.some(v => v.stop.k === w.stop))
-  const useful = usefulBases(trip)
+  const useful = usefulBases(trip), advice = dayAdvice(trip, i)
   let n = 0
   return (
     <section className="mv-day" aria-labelledby="mv-day-title">
@@ -291,6 +291,7 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
           <div><dt>Horário</dt><dd>{visits.length || legMin ? `${day.start}–${day.end}` : '—'}</dd></div>
         </dl>
         <CostBox label="Ingressos do dia" cost={day.cost} days={[day]} people={trip.people} />
+        {advice && <Notice kind="dica" title="Conselho do roteiro">{advice}</Notice>}
         <Warns list={elsewhere} />
         {trouble.list.length > 0 && (
           <section className="mv-fixes" aria-labelledby="mv-fixes-title">

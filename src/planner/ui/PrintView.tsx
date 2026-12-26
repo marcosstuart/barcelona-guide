@@ -1,4 +1,4 @@
-import { costText, optionPrice } from '../engine'
+import { costText, dayAdvice, optionPrice } from '../engine'
 import { dayLinks, linkText, modeName } from '../../gmaps'
 import { lunchLine, mapDay } from '../export'
 import type { Plan, Trip } from '../types'
@@ -19,6 +19,7 @@ export default function PrintView({ trip, plan, summary, end }: { trip: Trip; pl
           <p>Saída de {inText(d.from)}. {d.i === plan.days.length - 1 ? 'Destino final' : 'Pernoite'}: {baseLabel(d.to)}.</p>
           <p><strong>Ingressos do dia:</strong> {costText(d.cost)}.</p>
           {links.length > 0 && <p><strong>Abrir no Google Maps:</strong> {links.map((l, i) => <span key={l.href}>{i > 0 && '; '}<a href={l.href}>{links.length > 1 ? linkText(l, i, route) : `rota do dia, ${modeName[l.mode]}`}</a></span>)}.</p>}
+          {dayAdvice(trip, d.i) && <p><strong>Conselho do roteiro:</strong> {dayAdvice(trip, d.i)}</p>}
           <Warns list={d.warns.filter(w => !w.stop)} />
           {!trip.days[d.i]?.stops.length && <p>Dia sem paradas.</p>}
           <ol>
@@ -26,7 +27,7 @@ export default function PrintView({ trip, plan, summary, end }: { trip: Trip; pl
               <li key={i}>
                 <span className="mv-print-time">{r.start}–{r.end}</span>
                 <div>
-                  {r.type === 'leg' && <><p>{howName[r.how]}, {dur(r.min)}: {r.from} → {r.to} <StateMark state={r.state} /></p>{legExtra(r) && <p>{legExtra(r)}</p>}{r.detail && <p>{r.detail}</p>}{r.nota && <p>No roteiro: {r.nota}</p>}</>}
+                  {r.type === 'leg' && <><p>{r.how === 'desconhecido' ? 'Trecho sem ligação conhecida' : `${howName[r.how]}, ${dur(r.min)}`}: {r.from} → {r.to} <StateMark state={r.state} /></p>{legExtra(r) && <p>{legExtra(r)}</p>}{r.detail && <p>{r.detail}</p>}{r.nota && <p>No roteiro: {r.nota}</p>}</>}
                   {r.type === 'visit' && (
                     <>
                       <p><strong>{r.place.nome}</strong>{r.status !== 'pulado' && `, ${dur(r.min)}`} <StateMark state={r.state} />{r.fora && ' · só por fora'}{r.fixed && ' · hora marcada'}{r.status && ` · ${r.status}`}</p>

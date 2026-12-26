@@ -224,7 +224,9 @@ function NewTripForm() {
       const names = new Set(trips.map(t => t.name))
       if (names.has(trip.name)) { let n = 2; while (names.has(`${trip.name} (${n})`)) n++; trip.name = `${trip.name} (${n})` }
       saveTrip(trip)
-      navigate(tripUrl(trip.id), { state: { aviso: leftOut(trip, trip.out.map(o => o.p)) } })
+      // roteiro sem horas publicadas: a ordem já nasce ajustada à abertura dos lugares nestas datas
+      const asPublished = start !== 'roteiro' || !route || trip.days.every((d, i) => d.stops.map(s => s.p).join() === route.dias[i].paradas.map(p => p.p).join())
+      navigate(tripUrl(trip.id), { state: { aviso: [asPublished ? '' : 'A ordem do roteiro foi ajustada aos horários de abertura nas suas datas.', leftOut(trip, trip.out.map(o => o.p))].filter(Boolean).join(' ') } })
     } catch {
       setError('Não deu para montar a viagem. Confira as escolhas e tente de novo.')
     }

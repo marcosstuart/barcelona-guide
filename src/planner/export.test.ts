@@ -232,6 +232,12 @@ async function pages(file: File) {
   const tickets = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/route-tickets.json', import.meta.url), 'utf8')) as Record<string, string[]>
   const paid = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/paid-inside.json', import.meta.url), 'utf8')), mainPrice = (id: string) => paid[id].find((x: any) => x.principal).adulto as number
   const page = await import('../cost.ts')
+  {
+    // os três dias da casa: os cartões e a página contam o que a viagem copiada visita, com a Pedrera, Sant Pau e Santa Maria del Mar por fora
+    const { itineraries } = await import('../data/itineraries.ts'), v = itineraries.flatMap(d => d.stops.filter(s => s.visit !== 'exterior' && s.kind === 'principal').map(s => ({ id: s.placeId, both: s.visit === 'ambos', ...(s.fora ? { out: true } : {}) })))
+    const cost = e.plan(e.fromRoute('barcelona-em-tres-dias', { date: '2027-05-11' })).cost
+    check('custo: três dias, cartão e viagem com o mesmo número', page.tickets(v).max === cost.eur, `${page.tickets(v).max} × ${cost.eur}`)
+  }
   for (const r of e.routes) {
     // o texto do cartão e o da página, com o mesmo número da viagem copiada (data de preço-base)
     const cost = e.plan(e.fromRoute(r.id, { date: '2027-05-11' })).cost, v = page.routeVisits(r.id), num = (t: string) => (/a partir de|Ingressos?:? \d/i.test(t) || /\d €/.test(t) ? +(t.match(/(\d+(?:,\d+)?) €/)?.[1] ?? '0').replace(',', '.') : 0)
