@@ -1,0 +1,126 @@
+{
+  "place": "camp-nou",
+  "items": [
+    {
+      "see": 0,
+      "name": "Museu do FC Barcelona",
+      "photo": "sight-camp-nou-museu",
+      "text": [
+        "O museu abriu em 24 de setembro de 1984, durante a presidência de Josep Lluís Núñez, e foi remodelado em 2010. É um dos museus mais visitados de Barcelona: nos bons anos, passou de um milhão de pessoas.",
+        "Ele conta a vida do clube desde 1899, quando um grupo liderado pelo suíço Joan Gamper o fundou, com fotos, documentos, camisas, chuteiras e bolas. O acervo também reúne obras de artistas como Dalí, Miró e Tàpies ligadas ao Barça.",
+        "Com a reforma do estádio, a montagem vem mudando, e guias de visita descrevem hoje um percurso de salas imersivas. Confira no site do clube o que está aberto na data da sua viagem."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em inglês: FC Barcelona Museum",
+          "url": "https://en.wikipedia.org/wiki/FC_Barcelona_Museum"
+        },
+        {
+          "name": "FC Barcelona (oficial): visita ao Camp Nou",
+          "url": "https://www.fcbarcelona.com/en/tickets/camp-nou-experience"
+        },
+        {
+          "name": "Barcelona Tourism (guia independente): visita durante a obra",
+          "url": "https://www.barcelonatourism.org/2026/09/17/camp-nou-tour/"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Sala de troféus",
+      "photo": "sight-camp-nou-trofeus",
+      "text": [
+        "É a parte que costuma prender até quem não torce: vitrines compridas com as taças conquistadas pelo clube, algumas originais, outras réplicas. No centro das atenções ficam as taças da Liga dos Campeões, reconhecíveis pelas alças enormes, as “orelhas”.",
+        "A primeira delas veio em 1992, em Wembley, contra a Sampdoria, com um gol de falta de Ronald Koeman. Em 2009, o time de Guardiola fez algo inédito: ganhou os seis títulos que disputou em um mesmo ciclo, o chamado sextete."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em inglês: FC Barcelona Museum",
+          "url": "https://en.wikipedia.org/wiki/FC_Barcelona_Museum"
+        },
+        {
+          "name": "Wikipédia em inglês: History of FC Barcelona",
+          "url": "https://en.wikipedia.org/wiki/History_of_FC_Barcelona"
+        },
+        {
+          "name": "Barcelona Tourism (guia independente): visita durante a obra",
+          "url": "https://www.barcelonatourism.org/2026/09/17/camp-nou-tour/"
+        }
+      ],
+      "look": [
+        "As chuteiras de Koeman usadas na final de 1992, que fazem parte do acervo.",
+        "A bola de couro da Copa das Cidades com Feiras de 1958."
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Grandes jogadores",
+      "photo": "sight-camp-nou-jogadores",
+      "text": [
+        "Uma linha de craques ajuda a entender o clube. László Kubala chegou em 1950 e é visto por muitos como um dos maiores da história do Barça. Johan Cruyff veio do Ajax em 1973 e, como técnico a partir de 1988, montou o “Dream Team”, tetracampeão espanhol de 1991 a 1994.",
+        "Ronaldinho, contratado em 2003, devolveu a alegria ao time e foi eleito o melhor do mundo. Xavi e Iniesta, formados em casa, comandaram o meio-campo nos anos de ouro, e foi de Iniesta o gol nos acréscimos contra o Chelsea, em 2009.",
+        "E há Messi, figura central da era Guardiola e das temporadas seguintes, com um espaço próprio no museu onde brilham as Bolas de Ouro."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em inglês: History of FC Barcelona",
+          "url": "https://en.wikipedia.org/wiki/History_of_FC_Barcelona"
+        },
+        {
+          "name": "Barça Museum: guia de visita (Barcelona Tourism)",
+          "url": "https://www.barcelonatourism.org/2026/09/17/camp-nou-tour/"
+        }
+      ],
+      "look": [
+        "A camisa 10 de Diego Maradona, que também passou pelo clube."
+      ]
+    },
+    {
+      "see": 3,
+      "name": "O estádio em obras",
+      "photo": "sight-camp-nou-estadio",
+      "text": [
+        "O Camp Nou foi inaugurado em 24 de setembro de 1957, com projeto de Francesc Mitjans e Josep Soteras. Já recebeu jogos da Copa do Mundo de 1982, finais da Liga dos Campeões em 1989 e 1999 e a final do futebol olímpico de 1992.",
+        "A grande reforma começou em junho de 2023. O time passou a jogar fora e voltou em 22 de novembro de 2025, com o estádio ainda incompleto. A meta é chegar a cerca de 105 mil lugares, com cobertura nova.",
+        "Durante a obra, não conte com gramado, túnel nem vestiários na visita comum. O que se oferece é um mirante da construção e a vista panorâmica do estádio; algumas modalidades mais completas, como a de dia de jogo, incluem outras áreas."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em inglês: Camp Nou",
+          "url": "https://en.wikipedia.org/wiki/Camp_Nou"
+        },
+        {
+          "name": "FC Barcelona (oficial): visita ao Camp Nou",
+          "url": "https://www.fcbarcelona.com/en/tickets/camp-nou-experience"
+        },
+        {
+          "name": "Barcelona Tourism (guia independente): visita durante a obra",
+          "url": "https://www.barcelonatourism.org/2026/09/17/camp-nou-tour/"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Experiência audiovisual",
+      "photo": "sight-camp-nou-audiovisual",
+      "text": [
+        "Boa parte da história do clube é contada em telas. A remodelação de 2010 trouxe ao museu telas interativas e conteúdo audiovisual, e a visita atual é descrita como imersiva, terminando num cinema em 360 graus que coloca você no meio do estádio.",
+        "Alguns pacotes ainda incluem uma experiência de realidade virtual, a Barça Virtual Dream. Como o que entra em cada ingresso muda durante a obra, compare as modalidades no site oficial antes de comprar."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em inglês: FC Barcelona Museum",
+          "url": "https://en.wikipedia.org/wiki/FC_Barcelona_Museum"
+        },
+        {
+          "name": "FC Barcelona (oficial): visita ao Camp Nou",
+          "url": "https://www.fcbarcelona.com/en/tickets/camp-nou-experience"
+        },
+        {
+          "name": "Barcelona Tourism (guia independente): visita durante a obra",
+          "url": "https://www.barcelonatourism.org/2026/09/17/camp-nou-tour/"
+        }
+      ]
+    }
+  ]
+}

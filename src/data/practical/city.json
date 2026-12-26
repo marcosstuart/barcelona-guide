@@ -18,6 +18,16 @@
     "website": null,
     "pending": [
       "regras de reserva"
+    ],
+    "stops": [
+      {
+        "line": "Metrô L2 ou L5",
+        "to": "Sagrada Família",
+        "source": {
+          "line": "https://sagradafamilia.org/en/schedules-how-to-get",
+          "to": "https://sagradafamilia.org/en/schedules-how-to-get"
+        }
+      }
     ]
   },
   "park-guell": {
@@ -48,6 +58,18 @@
     "pending": [
       "Horários por época do ano.",
       "Bus Güell saindo de Alfons X: mencionado em resultados de pesquisa, mas não na página 'how to get there'."
+    ],
+    "stops": [
+      {
+        "line": "Metrô L3",
+        "to": "Lesseps ou Vallcarca",
+        "source": {
+          "line": "https://parkguell.barcelona/en/planning-your-visit/how-to-get-there",
+          "to": "https://parkguell.barcelona/en/planning-your-visit/how-to-get-there",
+          "lastLeg": "https://parkguell.barcelona/en/planning-your-visit/how-to-get-there"
+        },
+        "lastLeg": "Cerca de 20 min a pé"
+      }
     ]
   },
   "casa-batllo": {
@@ -75,7 +97,17 @@
       }
     ],
     "website": null,
-    "pending": []
+    "pending": [],
+    "stops": [
+      {
+        "line": "Metrô L3 ou L4",
+        "to": "Passeig de Gràcia",
+        "source": {
+          "line": "https://www.casabatllo.es/en/visit/",
+          "to": "https://www.casabatllo.es/en/visit/"
+        }
+      }
+    ]
   },
   "la-pedrera": {
     "price": {
@@ -97,6 +129,16 @@
     "pending": [
       "preços e horário na página oficial, que não foi possível abrir (os valores vêm de resultados de pesquisa)",
       "possível fechamento em janeiro"
+    ],
+    "stops": [
+      {
+        "line": "Metrô L3 ou L5",
+        "to": "Diagonal",
+        "source": {
+          "line": "https://www.lapedrera.com/en/news/guide-visit-casa-mila/",
+          "to": "https://www.lapedrera.com/en/news/guide-visit-casa-mila/"
+        }
+      }
     ]
   },
   "palau-de-la-musica": {
@@ -121,6 +163,16 @@
     "website": null,
     "pending": [
       "Horários específicos de Natal/Ano Novo."
+    ],
+    "stops": [
+      {
+        "line": "Metrô L1 ou L4",
+        "to": "Urquinaona",
+        "source": {
+          "line": "https://www.palaumusica.cat/en/practical-information_1642451",
+          "to": "https://www.palaumusica.cat/en/practical-information_1642451"
+        }
+      }
     ]
   },
   "montjuic": {
@@ -146,6 +198,25 @@
     "pending": [
       "Parada anual de manutenção do teleférico em 2027.",
       "Estado do funicular de Montjuïc."
+    ],
+    "stops": [
+      {
+        "line": "Metrô L2 ou L3 + funicular",
+        "to": "Paral·lel",
+        "source": {
+          "line": "https://www.telefericdemontjuic.cat/en",
+          "to": "https://www.telefericdemontjuic.cat/en",
+          "lastLeg": "https://www.telefericdemontjuic.cat/en"
+        },
+        "lastLeg": "Funicular até o teleférico"
+      },
+      {
+        "line": "Ônibus 150, saindo da Plaça d’Espanya",
+        "to": null,
+        "source": {
+          "line": "https://www.telefericdemontjuic.cat/en"
+        }
+      }
     ]
   },
   "placa-espanya-mnac": {
@@ -170,6 +241,16 @@
     "website": null,
     "pending": [
       "Estado do mirante do terraço (a página é contraditória)."
+    ],
+    "stops": [
+      {
+        "line": "Metrô L1 ou L3 (e FGC)",
+        "to": "Espanya",
+        "source": {
+          "line": "https://www.museunacional.cat/en/getting-here",
+          "to": "https://www.museunacional.cat/en/getting-here"
+        }
+      }
     ]
   },
   "tibidabo": {
@@ -193,6 +274,22 @@
       "Horário de fechamento diário.",
       "Conexão FGC/metrô até a Plaça Kennedy.",
       "Ônibus 196 em substituição do Tramvia Blau (fechado)."
+    ],
+    "stops": [
+      {
+        "line": "Ônibus de traslado T2C (com ingresso), saindo da Plaça Kennedy",
+        "to": null,
+        "source": {
+          "line": "https://tibidabo.cat/en/plan-the-visit/rates"
+        }
+      },
+      {
+        "line": "Ônibus de traslado T2B (com ingresso), junto ao metrô Vall d’Hebron",
+        "to": null,
+        "source": {
+          "line": "https://tibidabo.cat/en/plan-the-visit/rates"
+        }
+      }
     ]
   },
   "sant-pau": {
@@ -220,7 +317,17 @@
       }
     ],
     "website": null,
-    "pending": []
+    "pending": [],
+    "stops": [
+      {
+        "line": "Metrô L4",
+        "to": "Sant Pau | Dos de Maig",
+        "source": {
+          "line": "https://santpaubarcelona.org/en/prepara-la-teva-visita/",
+          "to": "https://santpaubarcelona.org/en/prepara-la-teva-visita/"
+        }
+      }
+    ]
   },
   "camp-nou": {
     "price": {
@@ -252,6 +359,24 @@
       "Acesso ao interior do estádio na experiência de 69 €: confirmar.",
       "Horário do museu ao domingo.",
       "Horário de domingo: pode ser reduzido; confira na compra."
+    ],
+    "stops": [
+      {
+        "line": "Metrô L3",
+        "to": "Palau Reial ou Les Corts",
+        "source": {
+          "line": "https://www.fcbarcelona.com/en/club/facilities/spotify-camp-nou/getting-to-camp-nou",
+          "to": "https://www.fcbarcelona.com/en/club/facilities/spotify-camp-nou/getting-to-camp-nou"
+        }
+      },
+      {
+        "line": "Metrô L5",
+        "to": "Collblanc ou Badal",
+        "source": {
+          "line": "https://www.fcbarcelona.com/en/club/facilities/spotify-camp-nou/getting-to-camp-nou",
+          "to": "https://www.fcbarcelona.com/en/club/facilities/spotify-camp-nou/getting-to-camp-nou"
+        }
+      }
     ]
   },
   "santa-maria-del-mar": {
@@ -296,6 +421,26 @@
     "website": null,
     "pending": [
       "Alterações da Catedral em dias de festa religiosa."
+    ],
+    "stops": [
+      {
+        "line": "Metrô L4",
+        "to": "Jaume I",
+        "source": {
+          "line": "https://www.barcelonaturisme.com/wv3/en/page/3185/cathedral.html",
+          "to": "https://www.barcelonaturisme.com/wv3/en/page/3185/cathedral.html"
+        }
+      },
+      {
+        "line": "Metrô L3",
+        "to": "Liceu",
+        "source": {
+          "line": "https://www.barcelonaturisme.com/wv3/en/page/3185/cathedral.html",
+          "to": "https://www.barcelonaturisme.com/wv3/en/page/3185/cathedral.html",
+          "lastLeg": "https://www.barcelonaturisme.com/wv3/en/page/3185/cathedral.html"
+        },
+        "lastLeg": "Para a Catedral"
+      }
     ]
   },
   "passeig-de-gracia": {
@@ -318,6 +463,16 @@
     "pending": [
       "Preço normal da Casa Amatller (a página oficial só mostra preços de Natal)",
       "Casa Lleó Morera: não encontrada informação sobre visitas ao público"
+    ],
+    "stops": [
+      {
+        "line": "Metrô L2, L3 ou L4",
+        "to": "Passeig de Gràcia",
+        "source": {
+          "line": "https://www.tmb.cat/en/-/avis-que-visitar-turisme-barcelona-bus-i-metro",
+          "to": "https://www.tmb.cat/en/-/avis-que-visitar-turisme-barcelona-bus-i-metro"
+        }
+      }
     ]
   },
   "el-born": {
@@ -366,7 +521,19 @@
       }
     ],
     "website": "https://www.boqueria.barcelona",
-    "pending": []
+    "pending": [],
+    "stops": [
+      {
+        "line": "Metrô L3",
+        "to": "Liceu",
+        "source": {
+          "line": "https://www.tmb.cat/en/barcelona/metro/-/lineametro/estacion/325",
+          "to": "https://www.tmb.cat/en/barcelona/metro/-/lineametro/estacion/325",
+          "lastLeg": "https://www.tmb.cat/en/barcelona/metro/-/lineametro/estacion/325"
+        },
+        "lastLeg": "Saída La Rambla / Mercat de la Boqueria"
+      }
+    ]
   },
   "parc-de-la-ciutadella": {
     "price": null,
@@ -384,6 +551,24 @@
     "website": "https://www.barcelona.cat/en/what-to-do-in-bcn/parks-and-gardens/parc-de-la-ciutadella-92086011921",
     "pending": [
       "Preço do aluguel de barcos"
+    ],
+    "stops": [
+      {
+        "line": "Metrô L4",
+        "to": "Ciutadella | Vila Olímpica",
+        "source": {
+          "line": "https://barcelonaurbana.com/ca/blog/parc-de-la-ciutadella-horaris-gossos-i-zoo",
+          "to": "https://barcelonaurbana.com/ca/blog/parc-de-la-ciutadella-horaris-gossos-i-zoo"
+        }
+      },
+      {
+        "line": "Metrô L1",
+        "to": "Arc de Triomf",
+        "source": {
+          "line": "https://barcelonaurbana.com/ca/blog/parc-de-la-ciutadella-horaris-gossos-i-zoo",
+          "to": "https://barcelonaurbana.com/ca/blog/parc-de-la-ciutadella-horaris-gossos-i-zoo"
+        }
+      }
     ]
   },
   "arc-de-triomf": {
@@ -397,7 +582,17 @@
     "visit": "15 a 30 min",
     "notes": [],
     "website": "https://www.barcelonaturisme.com/wv3/en/page/1211/arc-de-triomf.html",
-    "pending": []
+    "pending": [],
+    "stops": [
+      {
+        "line": "Metrô L1",
+        "to": "Arc de Triomf",
+        "source": {
+          "line": "https://www.barcelonaturisme.com/wv3/en/page/1211/arc-de-triomf.html",
+          "to": "https://www.barcelonaturisme.com/wv3/en/page/1211/arc-de-triomf.html"
+        }
+      }
+    ]
   },
   "passeig-de-sant-joan": {
     "price": null,
@@ -412,6 +607,24 @@
     "website": "https://www.barcelona.cat/ca/coneixbcn/pics/el-passeig-de-sant-joan-99400387388",
     "pending": [
       "Verdaguer (L4/L5) como acesso ao trecho central"
+    ],
+    "stops": [
+      {
+        "line": "Metrô L1",
+        "to": "Arc de Triomf",
+        "source": {
+          "line": "https://ajuntament.barcelona.cat/premsa/2025/07/18/recomanacions-de-mobilitat-per-a-la-manifestacio-de-lorgull-lgbtqia-a-la-qual-participa-activament-tmb/",
+          "to": "https://ajuntament.barcelona.cat/premsa/2025/07/18/recomanacions-de-mobilitat-per-a-la-manifestacio-de-lorgull-lgbtqia-a-la-qual-participa-activament-tmb/"
+        }
+      },
+      {
+        "line": "Metrô L2",
+        "to": "Tetuan",
+        "source": {
+          "line": "https://ajuntament.barcelona.cat/premsa/2025/07/18/recomanacions-de-mobilitat-per-a-la-manifestacio-de-lorgull-lgbtqia-a-la-qual-participa-activament-tmb/",
+          "to": "https://ajuntament.barcelona.cat/premsa/2025/07/18/recomanacions-de-mobilitat-per-a-la-manifestacio-de-lorgull-lgbtqia-a-la-qual-participa-activament-tmb/"
+        }
+      }
     ]
   },
   "barceloneta": {
@@ -427,6 +640,16 @@
     "website": null,
     "pending": [
       "Linhas de ônibus"
+    ],
+    "stops": [
+      {
+        "line": "Metrô L4",
+        "to": "Barceloneta",
+        "source": {
+          "line": "https://www.tmb.cat/en/-/avis-que-visitar-turisme-barcelona-bus-i-metro",
+          "to": "https://www.tmb.cat/en/-/avis-que-visitar-turisme-barcelona-bus-i-metro"
+        }
+      }
     ]
   },
   "gracia": {
@@ -440,7 +663,24 @@
     "visit": "2 h",
     "notes": [],
     "website": "https://barcelonaturisme.com/wv3/en/page/455/squares-in-gracia.html",
-    "pending": []
+    "pending": [],
+    "stops": [
+      {
+        "line": "Metrô L3",
+        "to": "Fontana",
+        "source": {
+          "line": "https://barcelonaturisme.com/wv3/en/page/455/squares-in-gracia.html",
+          "to": "https://barcelonaturisme.com/wv3/en/page/455/squares-in-gracia.html"
+        }
+      },
+      {
+        "line": "Ônibus 22, 24, 39, 114, 116 ou V17",
+        "to": null,
+        "source": {
+          "line": "https://barcelonaturisme.com/wv3/en/page/455/squares-in-gracia.html"
+        }
+      }
+    ]
   },
   "bunkers-del-carmel": {
     "price": {
@@ -467,7 +707,16 @@
       }
     ],
     "website": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira",
-    "pending": []
+    "pending": [],
+    "stops": [
+      {
+        "line": "Ônibus 22",
+        "to": null,
+        "source": {
+          "line": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira"
+        }
+      }
+    ]
   },
   "mirador-de-lalcalde": {
     "price": null,
@@ -486,6 +735,18 @@
     "pending": [
       "Ponto de ônibus mais próximo (linha 150 segue até o castelo)",
       "Estado atual do teleférico"
+    ],
+    "stops": [
+      {
+        "line": "Metrô L2 ou L3 + Funicular de Montjuïc",
+        "to": "Paral·lel (embarque no funicular)",
+        "source": {
+          "line": "https://www.barcelona.cat/en/what-to-do-in-bcn/montjuic-park/how-get-and-around-park",
+          "to": "https://www.barcelona.cat/en/what-to-do-in-bcn/montjuic-park/how-get-and-around-park",
+          "lastLeg": "https://www.barcelona.cat/en/what-to-do-in-bcn/montjuic-park/how-get-and-around-park"
+        },
+        "lastLeg": "Pegue o funicular e siga a pé"
+      }
     ]
   }
 }

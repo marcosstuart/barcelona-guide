@@ -2,15 +2,17 @@ import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Icon } from '../components/ui'
 import { useTitle } from '../lib'
-import { lastDate, organise, patchTrip, plan, restore, today } from '../planner/engine'
+import { costText, lastDate, organise, patchTrip, plan, restore, today } from '../planner/engine'
 import { decodeTrip, saveTrip, shareUrl, tripUrl, useTrip } from '../planner/store'
 import type { Plan, Trip } from '../planner/types'
 import DayView, { stopDomId } from '../planner/ui/DayView'
+import ExportActions from '../planner/ExportActions'
 import PrintView from '../planner/ui/PrintView'
 import Settings from '../planner/ui/Settings'
 import TripMap, { dayColours } from '../planner/ui/TripMap'
 import { Legend, Warns, countStops, dur, longDate, placeName, shortDate, visitsOf, type Apply } from '../planner/ui/common'
 import '../planner/trip.css'
+import '../planner/mode.css'
 
 function Problem({ title, children }: { title: string; children: ReactNode }) {
   useTitle(title)
@@ -167,7 +169,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
   const planDay = day >= 0 ? p.days[day] : undefined
 
   return (
-    <div className="mv">
+    <div className="mv mve">
       <div className="mv-screen wrap page">
         {readOnly && (
           <div className="mv-shared">
@@ -193,9 +195,11 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
           {readOnly ? <h1>{trip.name}</h1> : <Name trip={trip} apply={apply} />}
           <p className="mv-dates">{longDate(trip.date)}{end !== trip.date && ` a ${longDate(end)}`}</p>
           <p className="mv-sub">{summary}</p>
+          <p className="mv-head-cost"><strong>Custo da viagem:</strong> {costText(p.cost)} <small>(só ingressos; sem transporte nem comida)</small></p>
           <div className="mv-actions">
             <button type="button" className="chip" onClick={share}><Icon name="share" />Compartilhar</button>
             <button type="button" className="chip" onClick={() => window.print()}><Icon name="print" />Imprimir ou PDF</button>
+            <ExportActions trip={trip} plan={p} readOnly={readOnly} onOpen={() => setStatus('')} />
             {!readOnly && (
               <>
                 <button type="button" className="chip" aria-expanded={settings} aria-controls="mv-settings" onClick={() => setSettings(!settings)}><Icon name="sliders" />Ajustes</button>
@@ -233,6 +237,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
               <DayView key={day} day={planDay} trip={trip} apply={apply} readOnly={readOnly} live={!!td} goDay={goDay} refocus={id => { focusId.current = id }} />
             ) : (
               <section id="mv-day-title" tabIndex={-1} aria-label="Visão geral">
+                <p className="mv-head-cost"><strong>Total por adulto (só ingressos):</strong> {costText(p.cost)}</p>
                 <ol className="mv-overview">
                   {p.days.map(d => {
                     const v = visitsOf(d)
@@ -243,7 +248,8 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
                           <span>
                             <strong>{d.label}</strong>
                             <small>{v.length ? `${d.start}–${d.end} · ${v.length} ${v.length === 1 ? 'parada' : 'paradas'}` : 'Sem paradas'} · {d.warns.length} {d.warns.length === 1 ? 'aviso' : 'avisos'}</small>
-                            {v.length > 0 && <small>{v.map(x => x.place.nome).join(', ')}</small>}
+                            {v.length > 0 && <small>{v.map(x => x.place.nome + (x.fora ? ' (só por fora)' : '')).join(', ')}</small>}
+                            {v.length > 0 && <small className="mv-day-cost">Ingressos: {costText(d.cost)}</small>}
                           </span>
                         </button>
                       </li>

@@ -12,7 +12,7 @@ import { calendar } from '../src/data/calendar.ts'
 import { beyondRoutes } from '../src/data/beyond-routes.ts'
 import { itineraries } from '../src/data/itineraries.ts'
 import { areas, intro, organiseIntro, tips } from '../src/data/practical-tips.ts'
-import type { Block, Photo, Place, SightFile } from '../src/data/types.ts'
+import type { Block, Photo, Place, SightFile, Trail } from '../src/data/types.ts'
 
 const root = join(import.meta.dirname, '..')
 const errors: string[] = []
@@ -274,6 +274,14 @@ itineraries.forEach((it, i) => {
   for (const id of Object.keys(tripPlans)) if (!seen.has(id)) fail(`Programa sem roteiro: "${id}".`)
   const transport = JSON.parse(readFileSync(join(root, 'src/data/practical/transport.json'), 'utf8'))
   const cityInfo = JSON.parse(readFileSync(join(root, 'src/data/practical/city.json'), 'utf8'))
+  // Transporte público: de onde sai, linha e onde descer (null = não confirmada), cada um com fonte
+  for (const [file, data, key] of [['transport.json', transport, 'options'], ['city.json', cityInfo, 'stops']] as const)
+    for (const [id, v] of Object.entries<any>(data))
+      for (const o of v[key] ?? []) {
+        if (!o.line || o.to === undefined || (key === 'options' && !o.from)) fail(`${file}, "${id}": opção de transporte sem saída, linha ou descida.`)
+        for (const f of key === 'options' ? ['from', 'line', 'via', 'to', 'lastLeg', 'back'] : ['line', 'to', 'lastLeg'])
+          if (o[f] && !/^https?:/.test(o.source?.[f] ?? '')) fail(`${file}, "${id}": "${f}" sem fonte.`)
+      }
   for (const t of dayTrips) {
     if (t.place && !all.has(t.place)) fail(`Passeio "${t.id}": lugar desconhecido.`)
     if (!access[t.access] || t.plan.steps.length < 4 || !t.book || !t.rain || !t.kids) fail(`Passeio "${t.id}": incompleto.`)
@@ -347,11 +355,28 @@ itineraries.forEach((it, i) => {
       if (!Number.isInteger(s.see) || s.see < 0 || s.see >= place.see.length) fail(`${where}: índice see inválido (${s.see}).`)
       if (used.has(s.see)) fail(`${where}: índice see repetido (${s.see}).`)
       used.add(s.see)
+      for (const h of s.highlights ?? []) { if (!h.name || !h.text?.length) fail(`${where}: imperdível sem nome ou sem texto.`); if (h.photo && !photos.some((p) => p.id === h.photo && p.role === 'sight' && p.place === file.place)) fail(`${where}: a fotografia "${h.photo}" do imperdível "${h.name}" não existe em photos-sights.json.`) }
       if (s.photo && !photos.some((p) => p.id === s.photo && p.role === 'sight' && p.place === file.place)) fail(`${where}: a fotografia "${s.photo}" não existe em photos-sights.json.`)
       if (!Array.isArray(s.text) || !Array.isArray(s.sources)) { fail(`${where}: text e sources têm de ser listas.`); continue }
       if (s.text.length && !s.sources.length) fail(`${where}: há texto sem fontes.`)
       if (s.sources.some((x) => !x.name || !/^https?:\/\//.test(x.url))) fail(`${where}: fonte sem nome ou sem endereço.`)
     }
+  }
+}
+
+// 10. Trilhas (src/data/trails.json)
+{
+  const list = JSON.parse(readFileSync(join(root, 'src/data/trails.json'), 'utf8')) as Trail[]
+  const seen = new Set<string>()
+  for (const t of list) {
+    const where = `trails.json, "${t.id}"`
+    if (seen.has(t.id)) fail(`${where}: id repetido.`)
+    seen.add(t.id)
+    if (!places.some((p) => p.id === t.place)) fail(`${where}: ficha inexistente "${t.place}".`)
+    if (t.photo && !photos.some((p) => p.id === t.photo)) fail(`${where}: a fotografia "${t.photo}" não existe.`)
+    if (!t.sources?.length || t.sources.some((s) => !s.name || !/^https?:\/\//.test(s.url))) fail(`${where}: precisa de ao menos uma fonte com nome e endereço.`)
+    if (!/^https?:\/\//.test(t.infoUrl ?? '')) fail(`${where}: falta infoUrl.`)
+    if (!t.nome || !t.de || !t.ate || !t.resumo) fail(`${where}: nome, de, ate e resumo são obrigatórios.`)
   }
 }
 

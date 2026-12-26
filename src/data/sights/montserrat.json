@@ -1,0 +1,474 @@
+{
+  "place": "montserrat",
+  "items": [
+    {
+      "see": 0,
+      "name": "Basílica e La Moreneta",
+      "photo": "sight-montserrat-moreneta",
+      "text": [
+        "A basílica é uma igreja de nave única, levantada no século XVI com estrutura ainda gótica e decoração renascentista. Os incêndios e saques do século XIX destruíram o interior, e o que você vê de pinturas, arcos e esculturas vem em boa parte da restauração posterior, que encheu paredes e abóbada de ornamentos.",
+        "A Moreneta é uma escultura românica do século XII, em madeira, com cerca de 95 centímetros. A Virgem, sentada com o Menino no colo, segura uma esfera que simboliza o universo, e o Menino segura uma pinha, sinal de fertilidade. Todo o conjunto é dourado, menos os rostos e as mãos, escuros. A explicação mais aceita é a fumaça das velas acesas durante séculos.",
+        "Ela fica no cambril, uma sala no alto, atrás do altar-mor, à qual se chega por uma escadaria decorada com esculturas e mosaicos. Essa cabeceira da igreja foi projetada por Francisco de Paula del Villar, com a colaboração do jovem Gaudí. Em 1881, o papa Leão XIII declarou a Virgem de Montserrat padroeira da Catalunha."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Mare de Déu de Montserrat",
+          "url": "https://ca.wikipedia.org/wiki/Mare_de_D%C3%A9u_de_Montserrat"
+        },
+        {
+          "name": "Wikipédia em catalão: Monestir de Montserrat",
+          "url": "https://ca.wikipedia.org/wiki/Monestir_de_Montserrat"
+        }
+      ],
+      "look": [
+        "A fachada da basílica, com Cristo e os doze apóstolos.",
+        "A lâmpada com o crucifixo de marfim sobre o altar-mor, obra florentina do Renascimento.",
+        "O portal românico, o que restou da igreja antiga, à direita no átrio."
+      ],
+      "highlights": [
+        {
+          "name": "Fachada e átrio",
+          "text": [
+            "Antes da igreja há um átrio: você passa pelos arcos da fachada de Francesc Folguera, feita com pedra da própria montanha, e chega ao pátio onde está a fachada da basílica, com Jesus e os doze apóstolos na parte alta.",
+            "Três relevos de Joan Rebull, na fachada nova, representam São Bento, o dogma da Assunção e São Jorge."
+          ],
+          "photo": "sight-montserrat-atrio"
+        },
+        {
+          "name": "Nave e presbitério",
+          "text": [
+            "A igreja tem uma só nave, do século XVI. O fogo de 1808 destruiu a decoração, e a que você vê é uma recriação dos séculos XIX e XX, de ar neobizantino com toques modernistas.",
+            "Repare nos trabalhos em madeira de Josep Llimona nas colunas, nas pinturas de Alexandre de Riquer ao redor do cambril e no crucifixo de marfim sobre o altar-mor, peça renascentista florentina que um estudo recente atribui ao jovem Michelangelo."
+          ],
+          "photo": "sight-montserrat-nave"
+        },
+        {
+          "name": "A Moreneta no cambril",
+          "text": [
+            "A imagem fica num trono alto, atrás do altar, e você a vê de perto subindo pela escadaria lateral, decorada com mosaicos e esculturas. Repare na esfera que ela segura na mão direita, símbolo do universo.",
+            "Pode haver fila, então deixe folga no seu roteiro."
+          ],
+          "photo": "sight-montserrat-cambril"
+        },
+        {
+          "name": "Capela do Santíssimo, de Subirachs",
+          "text": [
+            "Entre as capelas laterais, com obras de vários escultores catalães, a do Santíssimo é a que mais contrasta com o resto. Josep Maria Subirachs, o autor da fachada da Paixão da Sagrada Família, a desenhou em 1977.",
+            "É um espaço escuro e despojado, pensado para o silêncio, o oposto do dourado da nave."
+          ],
+          "photo": "sight-montserrat-santissim"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Mosteiro beneditino",
+      "photo": "sight-montserrat-mosteiro",
+      "text": [
+        "O mosteiro nasceu no começo do século XI, quando o abade Oliba, do mosteiro de Ripoll, fundou uma comunidade onde havia uma ermida dedicada a Santa Maria. Em 1082 passou a ter abade próprio e, em 1409, virou abadia. A independência definitiva de Ripoll veio em 1431.",
+        "O século XIX foi duro: as tropas napoleônicas incendiaram o lugar, e em 1835 o mosteiro foi fechado, saqueado e queimado. A vida monástica voltou em 1844, e a partir de 1858 o conjunto precisou ser praticamente refeito. Durante o franquismo, a abadia se tornou um ponto de resistência e de defesa da cultura catalã.",
+        "Hoje o conjunto se divide, em linhas gerais, entre a basílica com as dependências dos monges e os edifícios que recebem peregrinos e visitantes. Os beneditinos continuam vivendo ali, junto com os meninos do coro, e guardam uma das grandes bibliotecas do país."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Monestir de Montserrat",
+          "url": "https://ca.wikipedia.org/wiki/Monestir_de_Montserrat"
+        }
+      ],
+      "look": [
+        "Os prédios de pedra encaixados entre as agulhas de rocha."
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Museu de Montserrat",
+      "photo": "sight-montserrat-museu",
+      "text": [
+        "O museu ocupa o espaço sob as praças que antecedem o mosteiro, numa construção de Josep Puig i Cadafalch feita entre 1928 e 1933 e adaptada como museu em 1982. A coleção começou em 1911 como um Museu Bíblico, com peças que o monge Bonaventura Ubach trouxe de viagens pelo Oriente Próximo.",
+        "O acervo surpreende para um mosteiro na montanha. Há arqueologia da Mesopotâmia e do Egito, ourivesaria litúrgica, ícones bizantinos e eslavos e pinturas de El Greco, Caravaggio e Tiepolo.",
+        "A parte moderna reúne pintura catalã dos séculos XIX e XX (Fortuny, Rusiñol, Casas, Nonell, Mir), Picasso e Dalí, além de impressionistas franceses como Monet, Degas, Sisley e Pissarro. Uma seção mostra como a Virgem de Montserrat foi representada ao longo do tempo."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Museu de Montserrat",
+          "url": "https://ca.wikipedia.org/wiki/Museu_de_Montserrat"
+        },
+        {
+          "name": "Wikipédia em inglês: Museum of Montserrat",
+          "url": "https://en.wikipedia.org/wiki/Museum_of_Montserrat"
+        },
+        {
+          "name": "DailyArt Magazine: o museu em 10 pinturas (inglês)",
+          "url": "https://www.dailyartmagazine.com/montserrat-museum-in-10-paintings/"
+        }
+      ],
+      "look": [
+        "O São Jerônimo penitente, de Caravaggio.",
+        "O sarcófago egípcio do século XIII a.C., a peça mais antiga."
+      ],
+      "highlights": [
+        {
+          "name": "São Jerônimo penitente, de Caravaggio",
+          "text": [
+            "É a obra mais célebre do museu. O santo, velho e meio despido, medita diante de uma caveira, envolto num manto vermelho; a luz forte contra o fundo escuro é a marca de Caravaggio.",
+            "O quadro, de cerca de 1605, chegou nas compras de pintura antiga que o abade Marcet fez em Roma e Nápoles entre 1911 e 1920."
+          ],
+          "photo": "sight-montserrat-caravaggio"
+        },
+        {
+          "name": "Madalena penitente, atribuída a El Greco",
+          "text": [
+            "Pintada por volta de 1576 a 1580, mostra Maria Madalena com os olhos voltados para o céu, um livro e uma caveira. As cores frias e o céu agitado são típicos do pintor grego que fez carreira na Espanha."
+          ],
+          "photo": "sight-montserrat-greco"
+        },
+        {
+          "name": "Madeleine, de Ramon Casas",
+          "text": [
+            "Uma moça de blusa vermelha, sozinha na mesa de um café de Montmartre, olha de lado com um charuto na mão. É uma das imagens mais conhecidas do período parisiense de Casas, um dos líderes do modernismo catalão.",
+            "A sala da pintura catalã tem também Rusiñol, Nonell e Mir, além do Picasso jovem, em boa parte vindos do legado do colecionador Josep Sala i Ardiz, de 1982."
+          ],
+          "photo": "sight-montserrat-madeleine"
+        },
+        {
+          "name": "Os impressionistas: Monet em Étretat",
+          "text": [
+            "Monet pintou a falésia da Porte d'Aval, na Normandia, em janeiro de 1883, com o mar revolto. É a melhor porta de entrada para o pequeno conjunto francês do museu, que inclui ainda Sisley, Degas e Pissarro."
+          ],
+          "photo": "sight-montserrat-monet"
+        },
+        {
+          "name": "Antiguidades do Egito e do Oriente",
+          "text": [
+            "O museu começou como um Museu Bíblico, com o que o monge Bonaventura Ubach trouxe de viagens pelo Sinai, Jerusalém, Bagdá, Beirute e Cairo. Há peças da Mesopotâmia, do Egito, da Grécia e de Chipre.",
+            "As que mais chamam atenção são egípcias: um sarcófago, a peça mais antiga do acervo, e uma múmia feminina com faixas pintadas."
+          ],
+          "photo": "sight-montserrat-mumia"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Plaça de Santa Maria",
+      "photo": "sight-montserrat-placa",
+      "text": [
+        "É a praça principal do santuário e a porta de entrada do mosteiro. O desenho é de Puig i Cadafalch, que organizou as várias praças do conjunto para vencer o terreno íngreme da montanha.",
+        "A grande fachada ao fundo é mais recente, projeto de Francesc Folguera feito com pedra da própria montanha. Ela repete no alto os três arcos que, embaixo, levam ao átrio da basílica, e tem ao lado uma torre quadrada conhecida como torre do Abade.",
+        "Na mesma praça sobrevivem duas alas do antigo claustro gótico, com dois andares de galerias. É um bom lugar para perceber, lado a lado, as várias épocas do santuário."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Monestir de Montserrat",
+          "url": "https://ca.wikipedia.org/wiki/Monestir_de_Montserrat"
+        },
+        {
+          "name": "Patrimônio Cultural da Diputació de Barcelona: São Jorge (PDF, catalão)",
+          "url": "https://patrimonicultural.diba.cat/print/pdf/node/53159"
+        }
+      ],
+      "look": [
+        "Os três relevos do escultor Rebull na fachada: São Bento, a proclamação do dogma da Assunção e São Jorge.",
+        "Os capitéis com cenas e brasões no claustro gótico."
+      ],
+      "highlights": [
+        {
+          "name": "Claustro gótico",
+          "text": [
+            "Do lado da praça restam duas alas do antigo claustro gótico, com dois andares de arcos. Os capitéis trazem temas profanos, coisa curiosa num mosteiro."
+          ],
+          "photo": "sight-montserrat-claustro-gotic"
+        },
+        {
+          "name": "São Jorge, de Subirachs",
+          "text": [
+            "Num nicho junto à praça está o São Jorge, padroeiro da Catalunha, esculpido por Josep Maria Subirachs num bloco de travertino, de armadura, com espada e escudo. Foi instalado em 1986.",
+            "Aproxime-se: a obra brinca com o contraste entre o côncavo e o convexo, dentro de um nicho em arco, e as formas geométricas lembram o estilo do autor na Sagrada Família."
+          ],
+          "photo": "sight-montserrat-sant-jordi"
+        },
+        {
+          "name": "Fachada nova e torre do Abade",
+          "text": [
+            "A fachada ao fundo da praça, de Francesc Folguera, repete no alto os três arcos que levam ao átrio. Ao lado sobe a torre quadrada do Abade. É o fundo clássico das fotos do santuário."
+          ],
+          "photo": "sight-montserrat-fachada"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Santa Cova",
+      "photo": "sight-montserrat-santa-cova",
+      "text": [
+        "Segundo a lenda, em 880 alguns pastorinhos viram uma luz na montanha e a imagem da Virgem foi encontrada numa gruta. Quando tentaram levá-la para Manresa, ela ficou pesada demais, o que foi entendido como sinal de que deveria ficar em Montserrat. A Santa Cova marca esse lugar.",
+        "A capela atual, construída na virada do século XVII para o XVIII e encaixada na encosta sobre a gruta, sofreu graves danos na Guerra Napoleônica e foi restaurada no século XIX. A imagem exposta ali é uma reprodução: a original está na basílica.",
+        "O caminho desde o mosteiro é parte do passeio. Ele foi talhado na rocha entre 1691 e 1704 e ganhou, entre 1896 e 1916, o Rosário Monumental, uma série de conjuntos escultóricos dedicados aos quinze mistérios. A gruta fica cerca de 115 metros abaixo do mosteiro, então a volta a pé é em subida."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Santa Cova de Montserrat",
+          "url": "https://ca.wikipedia.org/wiki/Santa_Cova_de_Montserrat"
+        },
+        {
+          "name": "Wikipédia em catalão: Montserrat",
+          "url": "https://ca.wikipedia.org/wiki/Montserrat"
+        }
+      ],
+      "look": [
+        "A capela que parece suspensa na encosta.",
+        "As esculturas do Rosário ao longo do caminho."
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Funicular de Sant Joan e mirantes",
+      "photo": "sight-montserrat-sant-joan",
+      "text": [
+        "O primeiro funicular de Sant Joan foi inaugurado em 1918 para levar os visitantes à parte alta do maciço. A linha foi refeita em 1926 e totalmente reformada em 1997, quando ganhou carros com teto panorâmico: olhe para trás na subida e veja o mosteiro encolher.",
+        "Em cima, no Pla de les Taràntules, a estação abriga a Aula de Natura, um espaço sobre a história, o clima, a fauna e a flora da montanha. Dali saem os caminhos sinalizados para a capela e as ruínas das ermidas de Sant Joan e para o cume de Sant Jeroni.",
+        "Mesmo quem não quer fazer trilha longa ganha muito subindo: a vista se abre sobre as agulhas de rocha e o vale do Llobregat."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Funicular de Sant Joan",
+          "url": "https://ca.wikipedia.org/wiki/Funicular_de_Sant_Joan"
+        },
+        {
+          "name": "Parque Natural de Montserrat: itinerário das ermidas",
+          "url": "https://muntanyamontserrat.gencat.cat/ca/el_parc/senderisme/itineraris_montserrat/ermites_montserrat/"
+        }
+      ],
+      "look": [
+        "As antigas ermidas encaixadas numa fenda da rocha."
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Funicular de la Santa Cova",
+      "photo": "sight-montserrat-funicular-cova",
+      "text": [
+        "Inaugurado em 1929, este funicular curto liga o mosteiro ao começo do caminho da Santa Cova, poupando o trecho mais inclinado da descida e, principalmente, da volta. Depois dele ainda se caminha até a capela.",
+        "Ele já passou por apertos: em julho de 2000, chuvas fortes danificaram a linha e alagaram a estação de baixo, e o serviço voltou em 2001 com carros novos, panorâmicos. Entre 2018 e 2020 parou de novo para a renovação da via, por isso vale conferir se está funcionando antes de contar com ele."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Funicular de la Santa Cova",
+          "url": "https://ca.wikipedia.org/wiki/Funicular_de_la_Santa_Cova"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Trilha até Sant Jeroni",
+      "photo": "sight-montserrat-sant-jeroni",
+      "text": [
+        "Sant Jeroni é o ponto mais alto de Montserrat, com cerca de 1.236 metros. O itinerário oficial se chama \"Del Monestir al cim de Sant Jeroni\": é um percurso circular de 7 km, de cerca de 2h30 e dificuldade média. Você sobe do mosteiro pelo funicular de Sant Joan e começa a andar no Pla de les Taràntules.",
+        "Saindo da estação, pegue o caminho da direita e siga as placas de Sant Jeroni. No percurso aparecem as Gorres, quatro agulhas de rocha (a mais alta, a Gorra Frígia, tem uma cruz), o mirante da Serra de les Paparres, um trecho de bosque com uma pontezinha sobre o córrego de Santa Maria, uma subida calçada e a capela de Sant Jeroni. A última parte leva ao cume, onde uma mesa de orientação identifica a paisagem, que em dias claros vai dos Pireneus até Maiorca.",
+        "Para voltar, você pode refazer o caminho até o funicular ou descer pelo caminho antigo de Sant Jeroni, em direção ao Pla dels Ocells e ao mosteiro. O parque alerta para risco de queda de pedras: fique na trilha sinalizada, leve água, confira a previsão e desista se houver neblina, chuva ou calor forte. Emergências: 112."
+      ],
+      "sources": [
+        {
+          "name": "Parque Natural de Montserrat: do mosteiro ao cume de Sant Jeroni",
+          "url": "https://muntanyamontserrat.gencat.cat/ca/el_parc/senderisme/itineraris_montserrat/monestir_cim_sant_jeroni/"
+        },
+        {
+          "name": "Wikipédia em catalão: Sant Jeroni",
+          "url": "https://ca.wikipedia.org/wiki/Sant_Jeroni_(Montserrat)"
+        }
+      ],
+      "look": [
+        "A agulha Gorra Frígia, com a cruz no topo.",
+        "O mirante Mossèn Cinto, no meio da subida final."
+      ],
+      "highlights": [
+        {
+          "name": "Gorra Frígia e os Gorros",
+          "text": [
+            "Logo no começo da trilha aparecem quatro grandes agulhas, chamadas de Gorres. A mais alta, a Gorra Frígia, tem uma cruz no topo e lembra o barrete que lhe dá nome. É um bom lugar para reparar nos seixos do conglomerado."
+          ],
+          "photo": "sight-montserrat-gorra-frigia"
+        },
+        {
+          "name": "Capela de Sant Jeroni e subida final",
+          "text": [
+            "Depois do bosque e de um trecho calçado, cerca de 15 minutos além da pontezinha do córrego de Santa Maria, está a capela de Sant Jeroni. Dali o cume fica a poucos minutos, por degraus com corrimão, passando pelo mirante de Mossèn Cinto."
+          ],
+          "photo": "sight-montserrat-sj-capela"
+        },
+        {
+          "name": "Cume e mesa de orientação",
+          "text": [
+            "No ponto mais alto, a 1.236 metros, uma rosa dos ventos aponta o que se vê em volta. O lugar entrou para a história da ciência: no fim do século XVIII serviu de ponto de triangulação nas medições do meridiano que ajudaram a definir o metro."
+          ],
+          "photo": "sight-montserrat-sj-cim"
+        }
+      ]
+    },
+    {
+      "see": 8,
+      "name": "Trilhas curtas",
+      "photo": "sight-montserrat-trilhas",
+      "text": [
+        "A opção mais fácil é o Camí dels Degotalls: sai do mosteiro, segue a estrada em direção a Monistrol e, depois do prédio do self-service, continua pelo caminho da esquerda, paralelo à estrada, até a parede de onde a água pinga. São 1,6 km e cerca de 25 minutos na ida, voltando pelo mesmo lugar, com dificuldade baixa. Há azinheiras, buxos, azulejos marianos e homenagens a figuras como Jacint Verdaguer e Joan Maragall.",
+        "Com mais fôlego, o Itinerário das Ermidas (7 km, cerca de 2 horas, dificuldade baixa, mas com um trecho bem íngreme) começa em frente às celas Abat Oliba, passa perto do funicular de Sant Joan, da cruz e da capela de Sant Miquel e sobe ao Pla de les Taràntules e às antigas ermidas. Na volta, dá para descer de funicular.",
+        "Para quem quer chegar subindo a pé, existe a Drecera dels Tres Quarts, de Monistrol à Plaça de la Creu, no mosteiro: 3,7 km, cerca de 1h35 e dificuldade moderada, com subidas fortes e um longo trecho sem sombra."
+      ],
+      "sources": [
+        {
+          "name": "Parque Natural de Montserrat: Camí dels Degotalls",
+          "url": "https://muntanyamontserrat.gencat.cat/ca/el_parc/senderisme/itineraris_montserrat/cami_degotalls/"
+        },
+        {
+          "name": "Parque Natural de Montserrat: itinerário das ermidas",
+          "url": "https://muntanyamontserrat.gencat.cat/ca/el_parc/senderisme/itineraris_montserrat/ermites_montserrat/"
+        },
+        {
+          "name": "Patronat de Montserrat: Drecera dels Tres Quarts (inglês)",
+          "url": "https://www.gencat.cat/patronatmontserrat/QR/Tresquarts/tresquarts_ang.html"
+        },
+        {
+          "name": "Wikipédia em catalão: Rosário Monumental",
+          "url": "https://ca.wikipedia.org/wiki/Rosari_Monumental_de_Montserrat"
+        },
+        {
+          "name": "Patrimônio Cultural da Diputació de Barcelona: Cruz de Sant Miquel (PDF, catalão)",
+          "url": "https://patrimonicultural.diba.cat/print/pdf/node/74707"
+        }
+      ],
+      "look": [
+        "O mirante da Creu de Sant Miquel, um desvio sinalizado no itinerário das ermidas."
+      ],
+      "highlights": [
+        {
+          "name": "Camí dels Degotalls (ida e volta de cerca de 3 km)",
+          "text": [
+            "Sai do mosteiro e termina no recanto onde a água pinga do paredão. A ficha oficial marca 1,6 km, cerca de 25 minutos por sentido, dificuldade baixa.",
+            "Pelo caminho há monumentos a catalães como o poeta Jacint Verdaguer, Joan Maragall e Pompeu Fabra, e uma longa série de azulejos dedicados a diferentes invocações da Virgem."
+          ],
+          "photo": "sight-montserrat-degotalls-verdaguer"
+        },
+        {
+          "name": "Cruz de Sant Miquel (mirante)",
+          "text": [
+            "É o passeio curto de melhor recompensa: um caminho pavimentado sai do mosteiro, na direção da capela de Sant Miquel, até uma cruz de ferro num pequeno terraço, a cerca de 770 metros de altitude.",
+            "De lá se vê o mosteiro de frente e, em dia limpo, a paisagem dos Pireneus ao delta do Llobregat. É o começo do itinerário oficial das Ermidas."
+          ],
+          "photo": "sight-montserrat-creu-sant-miquel"
+        },
+        {
+          "name": "Ermidas de Sant Joan (7 km, cerca de 2 horas)",
+          "text": [
+            "Saindo das celas Abat Oliba, o itinerário passa pela Cruz e pela capela de Sant Miquel, sobe ao Pla de les Taràntules e segue pelo Camí de Sant Joan até a capela e as ruínas das ermidas de Sant Joan e Sant Onofre, encaixadas numa fenda da rocha.",
+            "Uma escada restaurada, a escada de Jacó, leva à ermida de Santa Magdalena. A dificuldade é baixa, com um trecho bem íngreme, e a volta pode ser pelo funicular de Sant Joan."
+          ],
+          "photo": "sight-montserrat-ermida-sant-joan"
+        },
+        {
+          "name": "Caminho da Santa Cova e Rosário Monumental (cerca de 45 minutos)",
+          "text": [
+            "Parte da Plaça de la Creu e desce até a gruta onde, segundo a tradição, a imagem da Virgem foi encontrada em 880. O caminho foi talhado na rocha entre 1691 e 1704.",
+            "Ao longo dele estão quinze monumentos dos mistérios do Rosário, erguidos entre 1896 e 1916, com participação de Gaudí, Puig i Cadafalch e do escultor Josep Llimona. A volta é em subida; o funicular da Santa Cova encurta o trecho."
+          ],
+          "photo": "sight-montserrat-rosari"
+        }
+      ]
+    },
+    {
+      "see": 9,
+      "name": "Escolania de Montserrat",
+      "photo": "sight-montserrat-escolania",
+      "text": [
+        "A Escolania é o coro de meninos do mosteiro, com documentos que a citam desde a Idade Média, e costuma ser apontada como uma das escolas de música mais antigas da Europa ainda em atividade. São mais de cinquenta garotos, de 9 a 14 anos, que moram e estudam em Montserrat, cada um aprendendo piano, um segundo instrumento e, sobretudo, canto coral.",
+        "O coro participa das celebrações na basílica. Os momentos mais conhecidos são o canto da Salve e do Virolai, o hino à Virgem de Montserrat, e o ofício das vésperas. Os dias de apresentação seguem o calendário escolar e litúrgico, então confirme antes de ir.",
+        "Dali saíram músicos como os compositores Joan Cererols, Antoni Soler e Ferran Sors."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Escolania de Montserrat",
+          "url": "https://ca.wikipedia.org/wiki/Escolania_de_Montserrat"
+        }
+      ]
+    },
+    {
+      "see": 10,
+      "name": "Cremalheira ou teleférico",
+      "photo": "sight-montserrat-cremalheira",
+      "text": [
+        "Os dois ligam o santuário à linha de trem dos FGC que vem de Barcelona, e cada um entrega uma experiência. O teleférico (Aeri) foi inaugurado em 1930, com tecnologia da empresa alemã Bleichert, e conserva boa parte do maquinário original. São 1.350 metros de cabo, 544 metros de desnível e uns cinco minutos pendurado sobre o rio Llobregat e a encosta.",
+        "O trem de cremalheira é mais antigo: estreou em 1892, foi fechado em 1957, depois de anos de dificuldades e de um acidente grave, e reinaugurado em 2003 com trens novos. Faz 5,28 km entre Monistrol e o mosteiro, vence mais de 500 metros de desnível e usa uma terceira via dentada nas rampas de até 15%.",
+        "Em resumo: o teleférico é mais rápido e vertiginoso; a cremalheira é mais tranquila e boa para quem não gosta de altura. O teleférico para com vento forte ou tempestade."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Aeri de Montserrat",
+          "url": "https://ca.wikipedia.org/wiki/Aeri_de_Montserrat"
+        },
+        {
+          "name": "Wikipédia em catalão: Cremallera de Montserrat",
+          "url": "https://ca.wikipedia.org/wiki/Cremallera_de_Montserrat"
+        }
+      ]
+    },
+    {
+      "see": 11,
+      "name": "Agulhas de conglomerado",
+      "photo": "sight-montserrat-geologia",
+      "text": [
+        "O nome Montserrat quer dizer \"monte serrado\", e basta olhar o perfil da montanha para entender. A rocha é um conglomerado: seixos de vários tamanhos presos por um cimento natural muito resistente, com um tom rosado, intercalado por camadas de arenito e argila avermelhada.",
+        "Esse material foi depositado há dezenas de milhões de anos, no Eoceno, por rios que formavam leques e deltas na antiga bacia do Ebro. Depois, os movimentos da crosta elevaram e fraturaram o bloco, e a erosão trabalhou as rachaduras, deixando agulhas, paredões e domos arredondados. Por dentro, a água também dissolveu a rocha e abriu mais de uma centena de cavernas e poços explorados.",
+        "Os moradores e escaladores batizaram as formas pela aparência: há o Cavall Bernat, os Frares Encantats (frades encantados), a Pera e o Dàtil."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Montserrat",
+          "url": "https://ca.wikipedia.org/wiki/Montserrat"
+        },
+        {
+          "name": "Wikipédia em espanhol: Montserrat (montaña)",
+          "url": "https://es.wikipedia.org/wiki/Montserrat_(monta%C3%B1a)"
+        },
+        {
+          "name": "Wikipédia em catalão: Coves del Salnitre",
+          "url": "https://ca.wikipedia.org/wiki/Coves_del_Salnitre"
+        },
+        {
+          "name": "Wikipédia em catalão: La Mòmia",
+          "url": "https://ca.wikipedia.org/wiki/La_M%C3%B2mia_(Montserrat)"
+        },
+        {
+          "name": "Patrimônio Cultural da Diputació de Barcelona: Cavall Bernat (PDF, catalão)",
+          "url": "https://patrimonicultural.diba.cat/print/pdf/node/74352"
+        }
+      ],
+      "look": [
+        "Os seixos incrustados na rocha quando você passar junto a um paredão."
+      ],
+      "highlights": [
+        {
+          "name": "Cavall Bernat",
+          "text": [
+            "É a agulha mais famosa de Montserrat, um dedo de pedra na zona chamada Tàbor. A primeira subida, em 27 de outubro de 1935, por Josep Boix, Josep Costa e Carles Balaguer, marcou a história da escalada na montanha.",
+            "Desde meados do século XIX se exploram as alturas do maciço, que hoje é a grande escola de escalada da Catalunha, com centenas de vias. Para quem não escala, o programa é admirar de longe."
+          ],
+          "photo": "sight-montserrat-cavall-bernat"
+        },
+        {
+          "name": "A Múmia e o Elefante",
+          "text": [
+            "Na região chamada Tebaida, uma agulha tem a forma de um sarcófago egípcio em pé, a Múmia, ao lado de outra que lembra um elefante. O Pla de la Trinitat é um bom ponto para reconhecer o perfil.",
+            "Chega-se à área a partir do mosteiro, por caminho sinalizado até o refúgio de Sant Benet. Só se sobe às agulhas escalando."
+          ],
+          "photo": "sight-montserrat-mumia-elefant"
+        },
+        {
+          "name": "Cavernas do Salitre (Collbató)",
+          "text": [
+            "A montanha também impressiona por dentro. As Coves del Salnitre, em Collbató, na vertente sul, têm o maior conjunto de salas da Catalunha, e diz-se que suas formas onduladas inspiraram Gaudí.",
+            "O percurso visitável tem 549 metros, com 20 metros de desnível e temperatura de 14 °C: leve um agasalho. Fica fora do santuário, então trate como um passeio à parte."
+          ],
+          "photo": "sight-montserrat-salnitre"
+        }
+      ]
+    }
+  ]
+}

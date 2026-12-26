@@ -10,7 +10,7 @@ import { kinds, lengthOf, lengths, nightsOf, seasons, trips, zones, type KindId,
 import { tasteAt } from '../food'
 import { findPlace, heroOf, photoById, placeUrl, useTitle } from '../lib'
 import { verifiedOf } from '../region'
-import { Plan, roadText } from './DayTrips'
+import { Plan, Transit, roadText, transitIds } from './DayTrips'
 import { NotFound } from './Extras'
 import { Taste } from './Food'
 
@@ -163,7 +163,7 @@ export function TripPage() {
         <section className="wrap verified">
           <h2>Como chegar</h2>
           <p className="fine">Transporte público a partir de Barcelona, consultado em fontes oficiais em dezembro de 2026. Confirme os horários antes de ir.</p>
-          <dl>{away.map(s => { const f = verifiedOf(s)!.transport!; return <div key={s}><dt><Link to={placeUrl(s)}>{findPlace(s)!.name.split(' — ')[0]}</Link></dt><dd>{f.text} <a href={f.source} target="_blank" rel="noreferrer">Fonte</a></dd></div> })}</dl>
+          <dl>{away.map(s => { const f = verifiedOf(s)!.transport!; return <div key={s}><dt><Link to={placeUrl(s)}>{findPlace(s)!.name.split(' — ')[0]}</Link></dt><dd>{f.text} <a href={f.source} target="_blank" rel="noreferrer">Fonte</a><Transit ids={transitIds(s)} /></dd></div> })}</dl>
         </section>
       )}
 

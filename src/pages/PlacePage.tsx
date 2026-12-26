@@ -12,16 +12,19 @@ import { itineraries } from '../data/itineraries'
 import { sightsOf } from '../data/sights'
 import { findPlace, galleryOf, heroOf, placeUrl, useTitle } from '../lib'
 import { carLabel, categoryOf, isFestival, verifiedOf, type Fact } from '../region'
+import { TransitSteps } from '../components/TransitSteps'
+import type { TransitOption } from '../data/types'
 import { TransportInfo } from './DayTrips'
 import { TasteHere } from './Food'
 import { SeeList } from '../components/SeeList'
+import { TrailList } from '../components/TrailList'
 import { tripsWith } from './Trips'
 import { VerifiedInfo } from './Beyond'
 import { NotFound } from './Extras'
 
 const MapView = lazy(() => import('../components/MapView'))
 
-type City = { price: Fact; hours: Fact; metro: Fact; booking: Fact; visit: string; notes: { text: string; source: string | null }[]; pending: string[] }
+type City = { price: Fact; hours: Fact; metro: Fact; booking: Fact; stops?: TransitOption[]; visit: string; notes: { text: string; source: string | null }[]; pending: string[] }
 const city = cityJson as unknown as Record<string, City>
 
 /** Dados práticos verificados, ao lado do texto original, que fica como está. */
@@ -35,7 +38,7 @@ function CityInfo({ id }: { id: string }) {
       <p className="fine">Consultado em dezembro de 2026. Pode mudar: confirme antes de ir.</p>
       <dl>
         <div><dt>Tempo de visita</dt><dd>{c.visit} (sugestão do guia)</dd></div>
-        {rows.map(([label, f]) => <div key={label}><dt>{label}</dt><dd>{f!.text} <a href={f!.source} target="_blank" rel="noreferrer">Fonte</a></dd></div>)}
+        {rows.map(([label, f]) => <div key={label}><dt>{label}</dt><dd>{f === c.metro && c.stops ? <TransitSteps options={c.stops} /> : <>{f!.text} <a href={f!.source} target="_blank" rel="noreferrer">Fonte</a></>}</dd></div>)}
         {c.notes.map(n => <div key={n.text}><dt>Nota</dt><dd>{n.text} {n.source && <a href={n.source} target="_blank" rel="noreferrer">Fonte</a>}</dd></div>)}
       </dl>
       {c.pending.length > 0 && <p className="pending"><strong>Por confirmar:</strong> {c.pending.map(p => p[0].toLowerCase() + p.slice(1).replace(/\.$/, '')).join('; ')}.</p>}
@@ -121,6 +124,8 @@ export default function PlacePage() {
           ? away.seeGroups.map(g => <section key={g.title} className="see-group"><h3>{g.title}</h3><SeeList items={g.items} see={place.see} sights={sights} /></section>)
           : <SeeList items={place.see} see={place.see} sights={sights} />}
       </section>
+
+      <TrailList place={id} />
 
       {gallery.length > 0 && (
         <section className={`wrap gallery gallery-${Math.min(gallery.length, 5)}`} aria-label="Fotografias">

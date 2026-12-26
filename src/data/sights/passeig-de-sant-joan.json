@@ -1,0 +1,155 @@
+{
+  "place": "passeig-de-sant-joan",
+  "items": [
+    {
+      "see": 0,
+      "name": "Caminhar pela avenida",
+      "photo": "sight-passeig-de-sant-joan-caminhada",
+      "text": [
+        "Com 50 metros de largura, o Passeig de Sant Joan é uma das vias principais do plano de Cerdà para o Eixample, da mesma categoria da Gran Via. O nome vem de um passeio mais antigo, aberto no fim do século XVIII junto à fortaleza da Ciutadella, que desapareceu com a urbanização da área.",
+        "O que você vê hoje no trecho entre a Plaça de Tetuan e a Plaça de Mossèn Jacint Verdaguer é fruto de uma reforma dos anos 2010, projetada pelo escritório de Lola Domènech. As calçadas passaram de 12,5 para 17 metros: uma faixa de 6 metros ficou livre para quem caminha e o restante, sob a copa das árvores, ganhou bancos, áreas de brincar e terraços.",
+        "Os plátanos centenários foram mantidos, com novas fileiras de árvores e arbustos ao redor, e a ciclovia foi separada das pistas dos carros."
+      ],
+      "look": [
+        "Os plátanos antigos e as fileiras de árvores plantadas depois.",
+        "O piso permeável das áreas de estar."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Passeig de Sant Joan",
+          "url": "https://ca.wikipedia.org/wiki/Passeig_de_Sant_Joan_(Barcelona)"
+        },
+        {
+          "name": "Wikipédia em inglês: Passeig de Sant Joan",
+          "url": "https://en.wikipedia.org/wiki/Passeig_de_Sant_Joan,_Barcelona"
+        },
+        {
+          "name": "Metalocus: reforma do Passeig de Sant Joan",
+          "url": "https://www.metalocus.es/en/news/redevelopment-passeig-de-sant-joan-phase-2"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Mesas ao ar livre e cafés",
+      "photo": "sight-passeig-de-sant-joan-mesas",
+      "text": [
+        "A reforma do passeio reservou parte das áreas de estar sob as árvores para os terraços dos bares. Além dessas, há mesas nas calçadas junto aos prédios e nas esquinas chanfradas típicas do Eixample.",
+        "Um bom exemplo é o Bar Oller, no número 146, aberto em 1928 por Pep Oller num desses chanfros e reconhecível pelo toldo verde-escuro. A prefeitura o homenageou com uma placa pelo seu enraizamento na cidade.",
+        "Bem em frente fica a Font d'Hèrcules, considerada a fonte ornamental mais antiga de Barcelona: foi instalada em 1797 em outro passeio e transferida para cá em 1928."
+      ],
+      "look": [
+        "A estátua de Hércules apoiado na clava, no alto da fonte, e o medalhão com os reis Carlos IV e Maria Luísa."
+      ],
+      "sources": [
+        {
+          "name": "VilaWeb: Bar Oller",
+          "url": "https://www.vilaweb.cat/noticies/cita-bar-oller/"
+        },
+        {
+          "name": "Wikipédia em catalão: Font d'Hèrcules",
+          "url": "https://ca.wikipedia.org/wiki/Font_d%27H%C3%A8rcules_(Barcelona)"
+        },
+        {
+          "name": "Metalocus: reforma do Passeig de Sant Joan",
+          "url": "https://www.metalocus.es/en/news/redevelopment-passeig-de-sant-joan-phase-2"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Edifícios e fachadas do Eixample",
+      "photo": "sight-passeig-de-sant-joan-palau-macaya",
+      "text": [
+        "No número 108 está o edifício mais notável da avenida: o Palau Macaya, que Josep Puig i Cadafalch projetou para o industrial Romà Macaya e concluiu em 1901, pouco depois da Casa Amatller. A fachada plana, entre duas torres, repete a lógica de aberturas daquela casa do Passeig de Gràcia.",
+        "A escultura é de Eusebi Arnau, os esgrafiados são de Joan Paradís e os ferros forjados de Manuel Ballarín. O prédio pertence à fundação \"la Caixa\" desde 1947 e hoje funciona como centro dedicado às ciências humanas e sociais.",
+        "Se quiser seguir olhando, a avenida tem outras construções de destaque, como a Biblioteca Pública Arús e o convento das Salesas, com igreja de Joan Martorell, erguida entre 1882 e 1885."
+      ],
+      "look": [
+        "O pequeno ciclista esculpido num capitel à esquerda da entrada principal: seria uma brincadeira com Puig i Cadafalch, que ia de bicicleta de uma obra à outra.",
+        "Os esgrafiados que cobrem a parede branca."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Palau Macaya",
+          "url": "https://ca.wikipedia.org/wiki/Palau_Macaya"
+        },
+        {
+          "name": "Wikipédia em catalão: Passeig de Sant Joan",
+          "url": "https://ca.wikipedia.org/wiki/Passeig_de_Sant_Joan_(Barcelona)"
+        },
+        {
+          "name": "Wikipédia em inglês: Passeig de Sant Joan",
+          "url": "https://en.wikipedia.org/wiki/Passeig_de_Sant_Joan,_Barcelona"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Praças e jardins",
+      "photo": "sight-passeig-de-sant-joan-placa-de-tetuan",
+      "text": [
+        "A Plaça de Tetuan, no cruzamento com a Gran Via, é a pausa verde do percurso. O nome, dado por volta de 1863, lembra a batalha de Tetuan, no Marrocos, em 1860, da qual participaram voluntários catalães. Associações de moradores já pediram várias vezes a mudança, por entender que ele exalta a ocupação colonial.",
+        "No centro está o monumento ao Doutor Robert, médico, político catalanista e prefeito de Barcelona em 1899. Feito pelo escultor Josep Llimona, com colaboração inicial do arquiteto Domènech i Montaner, foi inaugurado em 1910 na Plaça de la Universitat.",
+        "Depois da Guerra Civil o franquismo o desmontou e guardou num depósito. Ele só voltou a ser erguido, já aqui, em 1985. Perto dele fica a Font de la Sardana, de Frederic Marès."
+      ],
+      "look": [
+        "A base de blocos de pedra de formas orgânicas, que lembra Gaudí e funciona como fonte.",
+        "No grupo de bronze da frente, a figura de Verdaguer segurando a bandeira catalã."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Plaça de Tetuan",
+          "url": "https://ca.wikipedia.org/wiki/Pla%C3%A7a_de_Tetuan"
+        },
+        {
+          "name": "Wikipédia em catalão: Monument al Doctor Robert",
+          "url": "https://ca.wikipedia.org/wiki/Monument_al_Doctor_Robert"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Do Arc de Triomf a Gràcia",
+      "photo": "sight-passeig-de-sant-joan-percurso",
+      "text": [
+        "O passeio completo começa no Arc de Triomf, onde a avenida se encontra com o Passeig de Lluís Companys, e termina na Travessera de Gràcia, já na parte baixa do bairro de Gràcia. É um trajeto urbano, em linha reta, que você pode fazer nos dois sentidos.",
+        "No caminho você passa pela Plaça de Tetuan, pelo Palau Macaya e pela Plaça de Mossèn Jacint Verdaguer, onde a avenida cruza a Diagonal. Ali uma coluna de cerca de 20 metros sustenta a estátua do poeta catalão, num projeto de Josep Maria Pericas inaugurado em 1924. Mais acima, na esquina da Carrer de Còrsega, aparece a Font d'Hèrcules.",
+        "Para voltar, há metrô nas duas pontas e no meio: estações Arc de Triomf, Tetuan e Verdaguer."
+      ],
+      "look": [
+        "Os relevos na base da coluna de Verdaguer, com cenas do poema L'Atlàntida."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em inglês: Passeig de Sant Joan",
+          "url": "https://en.wikipedia.org/wiki/Passeig_de_Sant_Joan,_Barcelona"
+        },
+        {
+          "name": "Wikipédia em catalão: Monument a Mossèn Jacint Verdaguer",
+          "url": "https://ca.wikipedia.org/wiki/Monument_a_Moss%C3%A8n_Jacint_Verdaguer_(Barcelona)"
+        },
+        {
+          "name": "Wikipédia em catalão: Plaça de Tetuan",
+          "url": "https://ca.wikipedia.org/wiki/Pla%C3%A7a_de_Tetuan"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Parar para comer ou beber",
+      "photo": "sight-passeig-de-sant-joan-bar-oller",
+      "text": [
+        "Se quiser uma parada com cara de bairro, o Bar Oller, no número 146, funciona como cervejaria, bar e café desde 1928. É conhecido sobretudo pela vermuteria, muito procurada nos fins de semana, com vermute de Reus.",
+        "A cozinha é de tapas tradicionais: tortilha de batata, batatas bravas, croquetes caseiros, boquerones, empanadas e a bomba, o bolinho típico da Barceloneta, além de sanduíches.",
+        "Por dentro, mesas de mármore, cadeiras de madeira, um balcão dos anos 1970 e um grande espelho antigo. O bar já serviu de cenário para séries e filmes."
+      ],
+      "sources": [
+        {
+          "name": "VilaWeb: Bar Oller",
+          "url": "https://www.vilaweb.cat/noticies/cita-bar-oller/"
+        }
+      ]
+    }
+  ]
+}

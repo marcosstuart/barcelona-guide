@@ -17,6 +17,8 @@ export type Stop = {
   lock?: boolean
   /** Duração que o roteiro de origem dava a esta parada */
   rmin?: number
+  /** Ver só por fora (vale para lugares com modo "ambos") */
+  fora?: boolean
 }
 export type Day = {
   /** Onde se dorme no fim do dia: id de base ("barcelona", "girona", "begur"…). No último dia é o destino final. */
@@ -48,7 +50,7 @@ export type Trip = {
   walk?: boolean
   days: Day[]
   /** O que ficou de fora e por quê */
-  out: { p: string; why: string; min?: number; at?: string }[]
+  out: { p: string; why: string; min?: number; at?: string; fora?: boolean }[]
   /** Acompanhamento: chave da parada → estado */
   done: Record<string, 'feito' | 'pulado'>
   /** Roteiro publicado de onde partiu, se houver */
@@ -73,7 +75,14 @@ export type PPlace = {
   acesso: number | null
   pernoite: boolean | null
   combina: string[]
+  /** ambos: dá para entrar ou só ver por fora; so-entrar: só faz sentido entrando; livre: sem ingresso */
+  modo: 'ambos' | 'so-entrar' | 'livre'
+  fora: { min: number; nota: string } | null
+  /** Preço de adulto mais baixo citado no guia; adulto null = o guia não tem número */
+  preco: { adulto: number | null; gratis: boolean; texto: string | null; fonte: string | null; est: 'confirmado' | 'desconhecido' }
 }
+/** Ingressos por pessoa: soma dos preços conhecidos e quantos ingressos pagos não têm preço no guia */
+export type Cost = { eur: number; unknown: number }
 export type PBase = { id: string; nome: string; lat: number; lng: number }
 export type PRoute = { id: string; tipo: 'roteiro' | 'passeio'; nome: string; carro: string; dias: { dorme: string; escolha?: boolean; sugestoes?: string[]; paradas: { p: string; min: number | null; hora: string }[] }[] }
 
@@ -86,8 +95,8 @@ export type Warn = {
   stop?: string
 }
 export type Row =
-  | { type: 'leg'; start: string; end: string; min: number; how: 'a-pe' | 'carro' | 'transporte' | 'desconhecido'; state: State; from: string; to: string; text: string; detail?: string; km?: number; alt?: string }
-  | { type: 'visit'; start: string; end: string; min: number; state: State; why: string; stop: Stop; place: PPlace; open: { state: State; text: string }; booking?: string; fixed?: boolean; status?: 'feito' | 'pulado' }
+  | { type: 'leg'; start: string; end: string; min: number; how: 'a-pe' | 'carro' | 'transporte' | 'desconhecido'; state: State; from: string; to: string; text: string; detail?: string; km?: number; alt?: string; opcoes?: import('../data/types').TransitOption[] }
+  | { type: 'visit'; start: string; end: string; min: number; state: State; why: string; stop: Stop; place: PPlace; open: { state: State; text: string }; booking?: string; fixed?: boolean; status?: 'feito' | 'pulado'; fora?: boolean; cost: { eur: number | null; state: State; text: string } }
   | { type: 'lunch'; start: string; end: string; min: number; state: 'recomendacao'; text: string }
   | { type: 'free'; start: string; end: string; min: number; text: string }
 export type PlanDay = {
@@ -107,6 +116,7 @@ export type PlanDay = {
   visitMin: number
   freeMin: number
   holidays: string[]
+  cost: Cost
 }
 export type Plan = {
   days: PlanDay[]
@@ -115,5 +125,6 @@ export type Plan = {
   /** Quantos dados usados são desconhecidos (horários, trechos, durações) */
   unknown: number
   estimated: number
+  cost: Cost
 }
-export type NewTrip = { name?: string; date: string; days: number; from: string; to: string; mode: Mode; pace: Pace; places: string[]; start?: string; lunch?: boolean }
+export type NewTrip = { name?: string; date: string; days: number; from: string; to: string; mode: Mode; pace: Pace; places: string[]; start?: string; lunch?: boolean; fora?: string[] }

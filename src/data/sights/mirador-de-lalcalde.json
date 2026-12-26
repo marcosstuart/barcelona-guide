@@ -1,0 +1,107 @@
+{
+  "place": "mirador-de-lalcalde",
+  "items": [
+    {
+      "see": 0,
+      "name": "Porto e Mediterrâneo",
+      "photo": "sight-mirador-de-lalcalde-porto",
+      "text": [
+        "Logo no primeiro nível, junto à entrada de baixo, o jardim se abre para o porto de Barcelona, com a cidade de um lado e o mar até o horizonte. É um ângulo bem diferente dos mirantes do alto da cidade: aqui você olha o porto quase de cima, com o movimento dos navios, guindastes e cais.",
+        "O mirante fica na encosta de Montjuïc, perto do castelo, e faz parte do Passeig dels Cims, um projeto paisagístico para organizar as cotas altas da montanha, de Miramar em diante."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Mirador de l'Alcalde",
+          "url": "https://ca.wikipedia.org/wiki/Mirador_de_l%27Alcalde"
+        },
+        {
+          "name": "Ajuntament de Barcelona: Jardins del Mirador de l'Alcalde",
+          "url": "https://barcelona.cat/en/que-pots-fer-a-bcn/parcs-i-jardins/jardins-del-mirador-de-l-alcalde-1338142144"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Terraços ajardinados",
+      "photo": "sight-mirador-de-lalcalde-terracos",
+      "text": [
+        "A encosta é muito íngreme, e a solução foi dividir o jardim em patamares ligados por escadas de pedra. Há também canteiros em rampa suave, que permitem percorrer o conjunto sem precisar vencer nenhum degrau.",
+        "As obras começaram em 1962, depois que Franco cedeu o castelo de Montjuïc à cidade, e avançaram em etapas até a inauguração, em 1969, na gestão do prefeito Porcioles. O mirante foi restaurado e reaberto em 2009, mantendo o desenho original.",
+        "Na vegetação, procure o grande pinheiral, os gramados e as várias palmeiras, entre elas o palmito europeu, de porte baixo, e as palmeiras das Canárias."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Mirador de l'Alcalde",
+          "url": "https://ca.wikipedia.org/wiki/Mirador_de_l%27Alcalde"
+        },
+        {
+          "name": "Ajuntament de Barcelona: Jardins del Mirador de l'Alcalde",
+          "url": "https://barcelona.cat/en/que-pots-fer-a-bcn/parcs-i-jardins/jardins-del-mirador-de-l-alcalde-1338142144"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Fontes e elementos decorativos",
+      "photo": "sight-mirador-de-lalcalde-fontes",
+      "text": [
+        "A fonte central foi encomendada a Carles Buïgas, o mesmo criador da Fonte Mágica, aos pés do MNAC. A água sai de um lago no terceiro nível, desce em pequenas plataformas que formam uma cascata e termina num segundo lago, também com repuxos.",
+        "Olhe para o chão. O piso é uma obra de arte de 420 metros quadrados desenhada por Joan Josep Tharrats e protegida como patrimônio da cidade. Ele foi montado com seixos, paralelepípedos, tijolos, fundos de garrafa, pedaços de concreto e até peças de ferro de máquinas desmontadas, como correntes, engrenagens e parafusos.",
+        "No nível de cima está a escultura Homenatge a Barcelona, de Josep Maria Subirachs, inaugurada em 1969."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Mirador de l'Alcalde",
+          "url": "https://ca.wikipedia.org/wiki/Mirador_de_l%27Alcalde"
+        },
+        {
+          "name": "Ajuntament de Barcelona: Jardins del Mirador de l'Alcalde",
+          "url": "https://barcelona.cat/en/que-pots-fer-a-bcn/parcs-i-jardins/jardins-del-mirador-de-l-alcalde-1338142144"
+        }
+      ],
+      "look": [
+        "Tampas de serviços urbanos reaproveitadas no meio do mosaico.",
+        "Os círculos formados por fundos de garrafa.",
+        "O monumento à sardana, a dança tradicional catalã, diante da entrada de baixo."
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Perspectivas da cidade",
+      "photo": "sight-mirador-de-lalcalde-perspectivas",
+      "text": [
+        "Cada patamar mostra um recorte diferente. Embaixo, a vista é aberta para o porto e a cidade; no meio, a paisagem aparece emoldurada por lagos e palmeiras; no alto, o percurso termina numa pracinha mais recolhida.",
+        "Uma forma de ver o jardim do ar é o teleférico de Montjuïc, que tem uma estação intermediária chamada Mirador, ao lado da entrada inferior. Das cabines você percebe o desenho dos terraços e do pavimento, que de perto não se nota inteiro."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Mirador de l'Alcalde",
+          "url": "https://ca.wikipedia.org/wiki/Mirador_de_l%27Alcalde"
+        },
+        {
+          "name": "Ajuntament de Barcelona: Jardins del Mirador de l'Alcalde",
+          "url": "https://barcelona.cat/en/que-pots-fer-a-bcn/parcs-i-jardins/jardins-del-mirador-de-l-alcalde-1338142144"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Castelo de Montjuïc e jardins vizinhos",
+      "photo": "sight-mirador-de-lalcalde-castelo",
+      "text": [
+        "O castelo está a poucos passos, no topo da montanha. A fortificação nasceu em 1640, durante a revolta catalã, e a construção atual foi feita na segunda metade do século XVIII, pelo engenheiro militar Juan Martín Cermeño. Ali o presidente da Generalitat Lluís Companys foi fuzilado em 1940, e desde 2007 o lugar pertence à prefeitura.",
+        "Para montar o passeio, você pode chegar de teleférico, visitar o castelo e descer pelos jardins. Abaixo do mirante, a grande esplanada no alto dos Jardins de Joan Brossa é a continuação natural da caminhada."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em inglês: Montjuïc Castle",
+          "url": "https://en.wikipedia.org/wiki/Montju%C3%AFc_Castle"
+        },
+        {
+          "name": "Wikipédia em catalão: Mirador de l'Alcalde",
+          "url": "https://ca.wikipedia.org/wiki/Mirador_de_l%27Alcalde"
+        }
+      ]
+    }
+  ]
+}

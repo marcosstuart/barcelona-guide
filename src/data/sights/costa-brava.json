@@ -1,0 +1,694 @@
+{
+ "place": "costa-brava",
+ "items": [
+  {
+   "see": 0,
+   "name": "Tossa de Mar e a Vila Vella",
+   "photo": "sight-costa-brava-tossa",
+   "text": [
+    "A Vila Vella é o bairro amuralhado de Tossa, no alto de um promontório sobre o mar, e o único exemplo de vila medieval fortificada que continua de pé no litoral catalão. Foi declarada monumento histórico-artístico em 1931.",
+    "Vale a visita porque você percorre muralhas, torres, ruelas e mirantes no mesmo passeio. O recinto tem cerca de 300 metros de perímetro: conte de uma a duas horas para subir sem pressa até o farol, com mais tempo se entrar no museu.",
+    "A muralha foi erguida entre os séculos XII e XIV como defesa contra a pirataria, em granito local. Antes da vila medieval houve ali um povoado ibérico."
+   ],
+   "look": [
+    "As sete torres redondas, três delas maiores e coroadas de mísulas",
+    "A porta principal, com arco duplo, ao lado da torre do Relógio",
+    "As seteiras na altura do caminho de ronda interno"
+   ],
+   "sources": [
+    {
+     "name": "Viquipèdia, Vila Vella de Tossa de Mar",
+     "url": "https://ca.wikipedia.org/wiki/Vila_Vella_de_Tossa_de_Mar"
+    },
+    {
+     "name": "Viquipèdia, Museu Municipal de Tossa de Mar",
+     "url": "https://ca.wikipedia.org/wiki/Museu_Municipal_de_Tossa_de_Mar"
+    }
+   ],
+   "highlights": [
+    {
+     "name": "Muralhas e torres",
+     "text": [
+      "As três torres grandes têm nome: a do Codolar (ou de Homenagem), a oeste; a das Horas (ou do Relógio), junto à entrada; e a d'en Joanàs, quase sobre o mar. Entre elas há quatro torres menores.",
+      "Quase todo o perímetro original sobrevive. Nas partes mais altas do promontório os penhascos faziam o papel da muralha."
+     ],
+     "photo": "sight-costa-brava-muralha"
+    },
+    {
+     "name": "Portal de entrada",
+     "text": [
+      "A entrada principal fica a oeste, protegida pela torre do Relógio: uma porta de arco duplo, com grade levadiça, que dá para um pequeno largo. A passagem a leste, junto à torre d'en Joanàs, foi aberta artificialmente."
+     ],
+     "photo": "sight-costa-brava-portal"
+    },
+    {
+     "name": "Igreja velha de Sant Vicenç",
+     "text": [
+      "Dentro do recinto ficam os restos da antiga igreja paroquial gótica, dedicada a São Vicente. São ruínas a céu aberto, rápidas de ver no caminho para o alto."
+     ],
+     "photo": "sight-costa-brava-igreja"
+    },
+    {
+     "name": "Farol",
+     "text": [
+      "No ponto mais alto, onde ficava o castelo original (do qual quase nada resta), está hoje o farol. É o fim natural da subida e um bom lugar para olhar a costa."
+     ],
+     "photo": "sight-costa-brava-farol"
+    },
+    {
+     "name": "Museu Municipal",
+     "text": [
+      "Instalado no antigo Palau del Batlle, casa dos representantes dos abades de Ripoll, encostada à muralha. Abriu em 1935 e é citado como um dos primeiros museus de arte contemporânea da Espanha.",
+      "Procure O violinista celeste, de Marc Chagall, que lembra a época em que Tossa atraía artistas europeus, e as peças da vila romana dels Ametllers, com o mosaico de Vitalis."
+     ],
+     "photo": "sight-costa-brava-museu"
+    }
+   ]
+  },
+  {
+   "see": 1,
+   "name": "Cadaqués e o universo de Dalí",
+   "photo": "sight-costa-brava-cadaques",
+   "text": [
+    "Cadaqués é uma vila branca numa baía cercada de montanhas, que ficou isolada por terra do resto do Empordà até o fim do século XIX. Essa distância explica boa parte do seu caráter.",
+    "O centro antigo sobe uma colina rochosa, com ruas estreitas, íngremes e calçadas de pedra, até a igreja de Santa Maria. Salvador Dalí passava os verões ali quando jovem e, ao voltar de Nova York em 1948, instalou-se em Portlligat; Marcel Duchamp também veraneou na vila.",
+    "Reserve pelo menos meio dia para o centro e para a caminhada até Portlligat. Use calçado que não escorregue na pedra."
+   ],
+   "look": [
+    "As calçadas de ardósia do centro antigo",
+    "O portal caiado que sobrou da antiga muralha",
+    "A fachada branca e o campanário da igreja no alto"
+   ],
+   "sources": [
+    {
+     "name": "Wikipedia, Cadaqués",
+     "url": "https://es.wikipedia.org/wiki/Cadaqu%C3%A9s"
+    }
+   ],
+   "highlights": [
+    {
+     "name": "Centro antigo",
+     "text": [
+      "O núcleo histórico ocupa a colina e se estende até a enseada do Llané Gran. A graça está em andar sem roteiro pelas ladeiras e pracinhas, até chegar ao mar."
+     ],
+     "photo": "sight-costa-brava-cadaques-ruas"
+    },
+    {
+     "name": "Igreja de Santa Maria",
+     "text": [
+      "Construída no século XVII no ponto mais alto do centro, em estilo gótico, com fachada branca e campanário de base quadrada e remate octogonal.",
+      "Entre para ver o retábulo barroco, a principal obra do interior."
+     ],
+     "photo": "sight-costa-brava-cadaques-igreja"
+    },
+    {
+     "name": "Portlligat e a casa de Dalí",
+     "text": [
+      "Portlligat é a enseada ao norte da vila. Ali Dalí e Gala compraram barracas de pescadores e as transformaram numa casa labiríntica, hoje Casa-Museu Salvador Dalí, aberta ao público em 1997.",
+      "Se quiser visitar o interior, reserve o ingresso com antecedência."
+     ],
+     "photo": "sight-costa-brava-portlligat"
+    }
+   ]
+  },
+  {
+   "see": 2,
+   "name": "Cap de Creus e os percursos costeiros",
+   "photo": "sight-costa-brava-creus",
+   "text": [
+    "Cap de Creus é o extremo leste da Península Ibérica, onde os Pireneus mergulham no mar. A paisagem é nua e rochosa, esculpida pela água, pelo sal e pela tramontana, que pode passar de 150 km/h.",
+    "A ponta é uma reserva natural integral: você só pode andar pelos itinerários sinalizados. As rotas são curtas, mas o terreno é áspero, com penhascos e passagens estreitas. Leve água e calçado firme.",
+    "Os únicos lugares indicados para banho são as enseadas Culip, Gentils e Jugadora. Conte de meio dia a um dia, conforme os percursos, e evite dias de vento forte."
+   ],
+   "look": [
+    "As formas curiosas da pegmatita saltando do xisto escuro",
+    "Os buracos (alvéolos) abertos na rocha pelo vento e pelo sal"
+   ],
+   "sources": [
+    {
+     "name": "Parc Natural de Cap de Creus, itinerários 15 e 17",
+     "url": "https://empordaturisme.com/wp-content/uploads/2021/07/Itineraris-15-17-Cap-de-Creus-CAT1.pdf"
+    }
+   ],
+   "highlights": [
+    {
+     "name": "Farol de Cap de Creus",
+     "text": [
+      "Construído em meados do século XIX sobre os restos de uma torre de vigia, continua em funcionamento. Junto a ele há o Espai Cap de Creus, centro de informação com um pequeno museu."
+     ],
+     "photo": "sight-costa-brava-creus-farol"
+    },
+    {
+     "name": "Itinerário da Punta de Cap de Creus (15)",
+     "text": [
+      "Sai da área do farol e percorre a ponta. O trecho principal tem 2.400 m, cerca de 2 horas, dificuldade alta. A variante até a Cova de s'Infern tem 1.300 m, cerca de 1 hora, dificuldade média; a cova foi aberta pelo mar e pelo vento."
+     ],
+     "photo": "sight-costa-brava-creus-punta"
+    },
+    {
+     "name": "Paratge de Tudela e Cala Culip (17)",
+     "text": [
+      "O caminho de Tudela até a cala Culip tem 2.000 m, cerca de 1 hora, dificuldade média; os desvios somam uns 30 minutos. O lugar foi um Club Méditerranée, demolido e restaurado como natureza até 2010.",
+      "No mirante do pla de Tudela, dois grandes cubos de ferro emolduram a paisagem. De Culip, outro trecho de 2.000 m (45 minutos, média) segue até a cala Gentils."
+     ],
+     "photo": "sight-costa-brava-creus-tudela"
+    },
+    {
+     "name": "Roca Cavallera",
+     "text": [
+      "Talvez a rocha mais conhecida do cabo: é a que inspirou Dalí em O grande masturbador, de 1929. Fica no setor de Tudela, voltada para a cala Culleró."
+     ],
+     "photo": "sight-costa-brava-creus-rocha"
+    },
+    {
+     "name": "Caminho antigo de Cadaqués ao farol",
+     "text": [
+      "Liga a vila ao farol: 8 km, cerca de 2 horas num sentido, dificuldade média segundo o parque. Combine a volta de outra forma ou conte com o dobro do tempo."
+     ],
+     "photo": "sight-costa-brava-creus-cami"
+    }
+   ]
+  },
+  {
+   "see": 3,
+   "name": "Begur e as enseadas",
+   "photo": "sight-costa-brava-begur",
+   "text": [
+    "Begur é uma vila no alto de um morro, coroada pelas ruínas de um castelo, com várias enseadas espalhadas pelo litoral do município. Vale pela combinação de centro histórico e praias pequenas entre pinheiros e rochas.",
+    "Quatro torres de defesa dos séculos XVI e XVII, erguidas contra os piratas, sobrevivem no centro. Há também as casas dos indianos, moradores que emigraram sobretudo para Cuba, enriqueceram e voltaram.",
+    "Para ver a vila e duas enseadas, conte um dia inteiro. As praias ficam separadas, então planeje o transporte entre elas."
+   ],
+   "look": [
+    "As torres de defesa no meio das casas",
+    "As casas dos indianos",
+    "A vista a partir do castelo"
+   ],
+   "sources": [
+    {
+     "name": "Viquipèdia, Begur",
+     "url": "https://ca.wikipedia.org/wiki/Begur"
+    },
+    {
+     "name": "Visit Begur, praias",
+     "url": "https://visitbegur.cat/en/discover/beaches/"
+    }
+   ],
+   "highlights": [
+    {
+     "name": "Castelo de Begur",
+     "text": [
+      "O lugar já era um povoado ibérico no século VI a.C. O castelo foi destruído em 1467, reconstruído e demolido de novo em 1810. Hoje são ruínas, e o interesse principal é a vista."
+     ],
+     "photo": "sight-costa-brava-begur-castelo"
+    },
+    {
+     "name": "Aiguablava",
+     "text": [
+      "Enseada de água rasa e transparente, com areia clara e fina e um pequeno porto. O Parador de Aiguablava marca a paisagem sobre a baía."
+     ],
+     "photo": "sight-costa-brava-aiguablava"
+    },
+    {
+     "name": "Sa Tuna",
+     "text": [
+      "Enseada abrigada, com antigo bairro de pescadores: ainda há casas e rampas de barcos usadas do século XVIII ao XX. O acesso é por uma estrada sinuosa."
+     ],
+     "photo": "sight-costa-brava-sa-tuna"
+    },
+    {
+     "name": "Sa Riera",
+     "text": [
+      "A maior e mais frequentada praia de Begur, e a mais próxima da vila. Fica entre a Cala de l'Illa Roja, ao norte, e a Platja del Racó."
+     ],
+     "photo": "sight-costa-brava-sa-riera"
+    },
+    {
+     "name": "Aiguafreda",
+     "text": [
+      "Pequena enseada arborizada, com um embarcadouro. O camí de ronda a liga a Sa Tuna, num passeio curto e bonito."
+     ],
+     "photo": "sight-costa-brava-aiguafreda"
+    }
+   ]
+  },
+  {
+   "see": 4,
+   "name": "Calella de Palafrugell: Port Bo e Canadell",
+   "photo": "sight-costa-brava-calella",
+   "text": [
+    "Calella é um antigo porto de pescadores de casas brancas, onde pequenas praias se sucedem entre rochas, separadas por poucos passos.",
+    "O camí de ronda passa pela frente de todas elas. O trecho urbano tem 1.350 m, cerca de 35 minutos, com algumas escadas; com banho e parada para comer, dá facilmente meio dia."
+   ],
+   "look": [
+    "As arcadas (les Voltes) do Port Bo",
+    "Os barcos puxados na areia",
+    "A torre de vigia de 1597 na ponta dos Tres Pins"
+   ],
+   "sources": [
+    {
+     "name": "Palafrugell, Cales i camins de ronda (folheto oficial)",
+     "url": "https://www.eitb.eus/multimedia/documentos/2016/10/03/2046190/Cales-i-camins-cat-cast-2014.pdf"
+    }
+   ],
+   "highlights": [
+    {
+     "name": "Port Bo e les Voltes",
+     "text": [
+      "A praia dos barcos é a imagem clássica de Calella, com as arcadas brancas diante da areia. Ali acontece, no primeiro sábado de julho, a cantata de habaneras.",
+      "Logo atrás fica Sa Perola, antigo local de pescadores que abriga o posto de turismo e um centro de interpretação."
+     ],
+     "photo": "sight-costa-brava-port-bo"
+    },
+    {
+     "name": "Platja del Canadell",
+     "text": [
+      "Praia de cerca de 100 metros, de areia grossa, com um passeio à beira-mar e acesso por escadas. É um bom lugar para o banho."
+     ],
+     "photo": "sight-costa-brava-canadell"
+    },
+    {
+     "name": "Port Pelegrí",
+     "text": [
+      "Praia de cerca de 75 metros, encaixada entre rochas, com antigas portas de armazéns de barcos junto à areia. Há centro de mergulho."
+     ],
+     "photo": "sight-costa-brava-pelegri"
+    },
+    {
+     "name": "Platja del Golfet",
+     "text": [
+      "Enseada de 75 metros ao sul da vila, cercada de pinheiros, com uma rocha pontiaguda chamada Agulla del Golfet. Só se chega a pé, pelo camí de ronda."
+     ],
+     "photo": "sight-costa-brava-golfet"
+    }
+   ]
+  },
+  {
+   "see": 5,
+   "name": "Llafranc e o Far de Sant Sebastià",
+   "photo": "sight-costa-brava-llafranc",
+   "text": [
+    "Llafranc é uma baía em meia-lua, com praia de areia fina de cerca de 350 metros, um porto esportivo e o monte de Sant Sebastià fechando um dos lados.",
+    "De Calella, a partir dos Tres Pins, o caminho até o alto de Sant Sebastià tem 2.450 m, cerca de 40 minutos, seguindo as marcas brancas e vermelhas do GR-92. Do porto para cima há um trecho forte de escadas e depois estrada. Também dá para subir de carro."
+   ],
+   "look": [
+    "A vista de Llafranc e Calella do mirante diante do farol",
+    "A linha do horizonte, que parece curva vista dali"
+   ],
+   "sources": [
+    {
+     "name": "Palafrugell, Cales i camins de ronda (folheto oficial)",
+     "url": "https://www.eitb.eus/multimedia/documentos/2016/10/03/2046190/Cales-i-camins-cat-cast-2014.pdf"
+    }
+   ],
+   "highlights": [
+    {
+     "name": "Praia e porto de Llafranc",
+     "text": [
+      "A praia é a mais extensa deste trecho, com passeio sombreado por pinheiros e todo tipo de serviço. Ao lado, o porto esportivo é o ponto de partida das escadas para o farol."
+     ],
+     "photo": "sight-costa-brava-llafranc-porto"
+    },
+    {
+     "name": "Farol de Sant Sebastià",
+     "text": [
+      "Farol do século XIX no alto do monte, com mirante que domina a baía. É o objetivo da caminhada."
+     ],
+     "photo": "sight-costa-brava-far"
+    },
+    {
+     "name": "Conjunto de Sant Sebastià de la Guarda",
+     "text": [
+      "No mesmo alto há um sítio ibérico do século VI a.C., uma torre de vigia do século XV e uma ermida do século XVIII. Reserve meia hora para circular entre eles."
+     ],
+     "photo": "sight-costa-brava-sant-sebastia"
+    }
+   ]
+  },
+  {
+   "see": 6,
+   "name": "Tamariu e a sua enseada",
+   "photo": "sight-costa-brava-tamariu",
+   "text": [
+    "Tamariu é a menor e mais sossegada das três praias de Palafrugell: uma enseada de cerca de 160 metros, de areia grossa, com uma fileira de casas brancas e encostas de pinheiros.",
+    "Vale para um meio dia de banho, snorkel e almoço à beira-mar. Há centro de mergulho e aluguel de barcos e caiaques."
+   ],
+   "look": [
+    "A água transparente junto às rochas das pontas",
+    "A fileira de casas brancas de frente para a praia"
+   ],
+   "sources": [
+    {
+     "name": "Palafrugell, Cales i camins de ronda (folheto oficial)",
+     "url": "https://www.eitb.eus/multimedia/documentos/2016/10/03/2046190/Cales-i-camins-cat-cast-2014.pdf"
+    }
+   ],
+   "highlights": [
+    {
+     "name": "Aigua Dolça",
+     "text": [
+      "Pequena enseada de pedras ao lado da praia principal, alcançada a pé, com rochas alaranjadas e água muito clara."
+     ],
+     "photo": "sight-costa-brava-aigua-dolca"
+    },
+    {
+     "name": "Cala Pedrosa",
+     "text": [
+      "Enseada de seixos, sem serviços, ao sul de Tamariu, com duas barracas de pescadores. Chega-se a pé."
+     ],
+     "photo": "sight-costa-brava-pedrosa"
+    },
+    {
+     "name": "Aigua Xelida",
+     "text": [
+      "Ao norte, um recanto de ilhotas e rochas entre pinheiros. O camí de ronda é interrompido por urbanizações: é preciso dar a volta pelas ruas e descer escadas."
+     ],
+     "photo": "sight-costa-brava-aigua-xelida"
+    }
+   ]
+  },
+  {
+   "see": 7,
+   "name": "Pals e Peratallada",
+   "photo": "sight-costa-brava-pals",
+   "text": [
+    "São duas vilas medievais de pedra no interior do Baix Empordà, próximas uma da outra, que mostram um lado da Costa Brava sem praia.",
+    "Pals tem um centro gótico de ruas calçadas, arcos e quatro torres quadradas do século XIV; é cercada por arrozais cultivados pelo menos desde o século XIV. Peratallada é conhecida pelo fosso escavado na rocha.",
+    "Conte de uma hora e meia a duas em cada uma."
+   ],
+   "look": [
+    "As janelas góticas com balcões de pedra em Pals",
+    "A pedra cortada do fosso de Peratallada, que deu nome à vila"
+   ],
+   "sources": [
+    {
+     "name": "Viquipèdia, Pals",
+     "url": "https://ca.wikipedia.org/wiki/Pals"
+    },
+    {
+     "name": "Viquipèdia, Peratallada",
+     "url": "https://ca.wikipedia.org/wiki/Peratallada"
+    }
+   ],
+   "highlights": [
+    {
+     "name": "Torre de les Hores (Pals)",
+     "text": [
+      "Torre redonda românica, construída entre os séculos XI e XIII. É o que resta do antigo castelo, danificado na guerra civil contra João II."
+     ],
+     "photo": "sight-costa-brava-pals-torre"
+    },
+    {
+     "name": "Igreja de Sant Pere (Pals)",
+     "text": [
+      "Reconstruída depois da guerra civil com pedras do próprio castelo, com autorização do rei."
+     ],
+     "photo": "sight-costa-brava-pals-igreja"
+    },
+    {
+     "name": "Mirante Josep Pla (Pals)",
+     "text": [
+      "Mirante sobre a planície do Empordà, com as ilhas Medes ao longe em dias claros."
+     ],
+     "photo": "sight-costa-brava-pals-mirador"
+    },
+    {
+     "name": "Castelo de Peratallada",
+     "text": [
+      "Núcleo fortificado sobre uma base de rocha, com a torre de Homenagem e um palácio. Aparece em documentos desde 1065."
+     ],
+     "photo": "sight-costa-brava-peratallada-castelo"
+    },
+    {
+     "name": "Fosso e muralhas de Peratallada",
+     "text": [
+      "Um grande fosso escavado na rocha rodeia a vila. As muralhas do bairro do castelo são dos séculos XII e XIII; fora do portal norte fica a igreja românica de Sant Esteve."
+     ],
+     "photo": "sight-costa-brava-peratallada-fosso"
+    }
+   ]
+  },
+  {
+   "see": 8,
+   "name": "Palamós: porto, Museu da Pesca e praias",
+   "photo": "sight-costa-brava-palamos",
+   "text": [
+    "Palamós é uma cidade com porto pesqueiro em atividade, o que a diferencia das vilas voltadas só para o veraneio.",
+    "O Museu da Pesca, no cais, explica a relação das pessoas com o mar, da biodiversidade do Mediterrâneo ao trabalho dos pescadores. Ao norte da cidade, o camí de ronda leva a enseadas e à praia de Castell.",
+    "Reserve cerca de uma hora e meia para o museu e meio dia para a caminhada e a praia."
+   ],
+   "look": [
+    "O movimento dos barcos no porto",
+    "As barracas coloridas de S'Alguer"
+   ],
+   "sources": [
+    {
+     "name": "Patrimoni.gencat, Museu de la Pesca",
+     "url": "https://patrimoni.gencat.cat/en/node/11009"
+    },
+    {
+     "name": "Patrimoni.gencat, povoado ibérico de Castell",
+     "url": "https://patrimoni.gencat.cat/en/node/11419"
+    }
+   ],
+   "highlights": [
+    {
+     "name": "Museu da Pesca",
+     "text": [
+      "Fica junto ao porto e apresenta a vida pesqueira, com um ambiente marinho recriado e um barco. A visita se estende às embarcações, tratadas como parte flutuante do museu, e há o Espai del Peix, com oficinas de cozinha de pescado."
+     ],
+     "photo": "sight-costa-brava-museu-pesca"
+    },
+    {
+     "name": "Platja de Castell",
+     "text": [
+      "Uma das últimas praias sem urbanização da região, com pinheiros ao redor. Chega-se a pé pelo caminho que une Palamós a Calella de Palafrugell, percurso de cerca de 12 km."
+     ],
+     "photo": "sight-costa-brava-castell"
+    },
+    {
+     "name": "Povoado ibérico de Castell",
+     "text": [
+      "No promontório sobre a praia ficam os restos de um povoado ibérico ocupado do século VI a.C. à época romana. É um desvio curto a partir da areia."
+     ],
+     "photo": "sight-costa-brava-poblat"
+    },
+    {
+     "name": "Cala S'Alguer",
+     "text": [
+      "Pequena enseada com uma fileira de barracas de pescadores de portas coloridas, perto de Castell, no mesmo caminho costeiro."
+     ],
+     "photo": "sight-costa-brava-alguer"
+    }
+   ]
+  },
+  {
+   "see": 9,
+   "name": "L'Escala e as ruínas de Empúries",
+   "photo": "sight-costa-brava-empuries",
+   "text": [
+    "Empúries é o sítio onde se veem, lado a lado e diante do mar, uma cidade grega e uma cidade romana. Gregos da Fócida chegaram por volta de 575 a.C.; os romanos desembarcaram em 218 a.C., e sob Augusto as duas partes viraram um só município.",
+    "As escavações sistemáticas começaram em 1908, e menos de um quarto da área foi escavado. Conte de duas a três horas, com chapéu e água, porque quase tudo é a céu aberto."
+   ],
+   "look": [
+    "A passagem das ruas gregas para o traçado romano",
+    "Os mosaicos no chão das casas romanas",
+    "O mar ao lado das ruínas"
+   ],
+   "sources": [
+    {
+     "name": "Viquipèdia, Empúries",
+     "url": "https://ca.wikipedia.org/wiki/Emp%C3%BAries"
+    }
+   ],
+   "highlights": [
+    {
+     "name": "Neápolis, a cidade grega",
+     "text": [
+      "Tinha muralhas, uma ágora central, uma stoa e uma porta com duas torres quadradas. O setor dos santuários, ligado a Asclépio, incluía cisternas e um local onde os doentes passavam a noite à espera de cura."
+     ],
+     "photo": "sight-costa-brava-neapolis"
+    },
+    {
+     "name": "Cidade romana",
+     "text": [
+      "Visitam-se o fórum, as termas, algumas casas (domus) e o anfiteatro, que ficava fora das muralhas, assim como a palestra."
+     ],
+     "photo": "sight-costa-brava-romana"
+    },
+    {
+     "name": "Museu e a estátua de Asclépio",
+     "text": [
+      "O museu monográfico, no antigo convento de Santa Maria de Gràcia, abriu em 1917 e faz parte do Museu de Arqueologia da Catalunha. Entre os achados famosos estão a estátua de Asclépio, encontrada em 1909, e o mosaico do Sacrifício de Ifigênia."
+     ],
+     "photo": "sight-costa-brava-asclepi"
+    },
+    {
+     "name": "Sant Martí d'Empúries",
+     "text": [
+      "A vila vizinha ocupa o lugar do primeiro assentamento grego, a Palaiápolis, então uma ilhota hoje ligada à terra. É um bom lugar para fechar a visita."
+     ],
+     "photo": "sight-costa-brava-sant-marti"
+    }
+   ]
+  },
+  {
+   "see": 10,
+   "name": "Ilhas Medes",
+   "photo": "sight-costa-brava-medes",
+   "text": [
+    "As Medes são um pequeno arquipélago a cerca de 1 km de l'Estartit, com duas ilhas principais e várias ilhotas, somando 21,5 hectares. Integram o Parque Natural do Montgrí, das Ilhas Medes e do Baixo Ter.",
+    "A proteção começou em 1983 e foi reforçada por uma lei de 1990, o que faz do lugar uma referência para observar vida marinha. Você vai de barco, a partir de l'Estartit, para ver o fundo ou mergulhar. Conte meio dia."
+   ],
+   "look": [
+    "O perfil da Meda Gran com o farol",
+    "A água clara junto às paredes de rocha"
+   ],
+   "sources": [
+    {
+     "name": "Viquipèdia, Illes Medes",
+     "url": "https://ca.wikipedia.org/wiki/Illes_Medes"
+    }
+   ],
+   "highlights": [
+    {
+     "name": "Meda Gran e Meda Petita",
+     "text": [
+      "A Meda Gran é a maior e tem um farol sem moradores; a Meda Xica fica ao lado. Há zona restrita com regras próprias, então siga as indicações do operador e não conte com desembarque."
+     ],
+     "photo": "sight-costa-brava-meda-gran"
+    },
+    {
+     "name": "Passeio de barco com fundo de vidro",
+     "text": [
+      "Empresas de l'Estartit fazem saídas em barcos com fundo transparente. É o jeito de ver peixes sem se molhar, bom para crianças."
+     ],
+     "photo": "sight-costa-brava-barco"
+    },
+    {
+     "name": "Mergulho e snorkel",
+     "text": [
+      "Há itinerários de mergulho conduzidos por centros de l'Estartit. Nos fundos de areia crescem pradarias de posidônia, e nas grutas vive o coral vermelho, hoje em declínio e proibido de coletar."
+     ],
+     "photo": "sight-costa-brava-mergulho"
+    }
+   ]
+  },
+  {
+   "see": 11,
+   "name": "Camí de Ronda: trechos para escolher",
+   "photo": "sight-costa-brava-cami",
+   "text": [
+    "Os camins de ronda são trilhas estreitas junto ao mar, feitas para andar a pé, com sobe e desce constante. Em muitos trechos eles coincidem com o GR-92, marcado em branco e vermelho.",
+    "Escolha pelo seu preparo: há passeios planos de meia hora e trechos de montanha. Não saia com temporal de leste (llevant), use calçado firme e leve água. As medidas de Palafrugell vêm de um folheto municipal e podem ter mudado: confirme no posto de turismo."
+   ],
+   "look": [
+    "As marcas brancas e vermelhas do GR-92",
+    "Escadas e túneis escavados na rocha"
+   ],
+   "sources": [
+    {
+     "name": "Palafrugell, Cales i camins de ronda (folheto oficial)",
+     "url": "https://www.eitb.eus/multimedia/documentos/2016/10/03/2046190/Cales-i-camins-cat-cast-2014.pdf"
+    },
+    {
+     "name": "Senditur, Camí de Ronda de S'Agaró",
+     "url": "https://www.senditur.com/es/ruta/cami-de-ronda-de-sagaro/"
+    },
+    {
+     "name": "Escapada amb Nens, S'Agaró",
+     "url": "https://www.escapadaambnens.com/activitat/1068/el-cami-de-ronda-de-sagaro-des-de-la-platja-de-sant-pol-a-cala-sa-conca/"
+    }
+   ],
+   "highlights": [
+    {
+     "name": "S'Agaró: Platja de Sant Pol a Sa Conca",
+     "text": [
+      "De 2 a 2,6 km conforme a fonte, num caminho largo e quase plano, indicado para famílias. É a melhor opção para quem quer a paisagem sem esforço."
+     ],
+     "photo": "sight-costa-brava-sagaro"
+    },
+    {
+     "name": "Calella: Sant Roc à Platja del Golfet",
+     "text": [
+      "Da praia dels Canyers ao Golfet: 1.407 m, cerca de 30 minutos, com desníveis fortes vencidos por escadas e túneis. Curto e muito bonito."
+     ],
+     "photo": "sight-costa-brava-cami-golfet"
+    },
+    {
+     "name": "Calella: Sant Roc aos Tres Pins",
+     "text": [
+      "1.350 m, cerca de 35 minutos, fácil, com algumas escadas, passando pelo Port Bo e pelo Canadell."
+     ],
+     "photo": "sight-costa-brava-cami-calella"
+    },
+    {
+     "name": "Tres Pins ao Far de Sant Sebastià",
+     "text": [
+      "2.450 m, cerca de 40 minutos, passando pela baía de Llafranc; a subida final tem muitas escadas e um trecho de estrada."
+     ],
+     "photo": "sight-costa-brava-cami-far"
+    },
+    {
+     "name": "Sant Sebastià a Cala Pedrosa e Aigua Xelida",
+     "text": [
+      "Até a Cala Pedrosa são 2.137 m (45 minutos) pelo interior do GR-92, para quem está habituado à montanha, com penhascos sem proteção no começo. Dali a Aigua Xelida são 3.970 m, cerca de 2 horas, passando por Tamariu."
+     ],
+     "photo": "sight-costa-brava-cami-pedrosa"
+    }
+   ]
+  },
+  {
+   "see": 12,
+   "name": "Caiaque, snorkel, mergulho, vela e barco",
+   "photo": "sight-costa-brava-caiac",
+   "text": [
+    "Boa parte das grutas e enseadas da Costa Brava só se alcança pela água. Os lugares abaixo têm centros de mergulho, aluguel ou excursões.",
+    "Para um passeio guiado conte de duas a três horas. Confira a previsão de vento antes de reservar, sobretudo no norte, onde sopra a tramontana."
+   ],
+   "look": [
+    "A cor da água sobre fundo de rocha",
+    "Grutas e arcos vistos do nível do mar"
+   ],
+   "sources": [
+    {
+     "name": "Palafrugell, Cales i camins de ronda (folheto oficial)",
+     "url": "https://www.eitb.eus/multimedia/documentos/2016/10/03/2046190/Cales-i-camins-cat-cast-2014.pdf"
+    },
+    {
+     "name": "Viquipèdia, Illes Medes",
+     "url": "https://ca.wikipedia.org/wiki/Illes_Medes"
+    }
+   ],
+   "highlights": [
+    {
+     "name": "Caiaque em Tamariu e Aigua Xelida",
+     "text": [
+      "Ao norte de Tamariu ficam o Rec dels Arbres e as Coves d'en Gispert, muito recomendadas e visitadas de caiaque ou barco a motor em excursões."
+     ],
+     "photo": "sight-costa-brava-gispert"
+    },
+    {
+     "name": "Mergulho em Llafranc e Calella",
+     "text": [
+      "Diante da Punta del Pinell estão os Ullastres, montanhas submersas entre os melhores pontos de imersão da área. Ao largo de Calella ficam as ilhas Formigues, cenário de uma batalha naval em 1285."
+     ],
+     "photo": "sight-costa-brava-formigues"
+    },
+    {
+     "name": "Barco em l'Estartit",
+     "text": [
+      "É a base para as ilhas Medes, com barcos de fundo de vidro e centros de mergulho."
+     ],
+     "photo": "sight-costa-brava-barco"
+    },
+    {
+     "name": "Vela em Calella e Llafranc",
+     "text": [
+      "Calella tem clube de vela com escola no Port d'en Calau, e o porto de Llafranc também tem escola de vela."
+     ],
+     "photo": "sight-costa-brava-vela"
+    }
+   ]
+  }
+ ]
+}

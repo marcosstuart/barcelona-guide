@@ -1,0 +1,468 @@
+{
+  "place": "cap-de-creus-aiguamolls",
+  "items": [
+    {
+      "see": 0,
+      "name": "Farol do Cap de Creus",
+      "photo": "sight-cap-de-creus-aiguamolls-far",
+      "text": [
+        "O farol fica no ponto mais oriental da Península Ibérica, sobre um promontório a uns 87 metros acima do mar, no município de Cadaqués. Entrou em funcionamento em 1853, construído sobre os alicerces de uma antiga torre, e é um dos mais antigos da Catalunha.",
+        "O edifício abriga o ponto de informação do parque nessa área. Na alta temporada o acesso de carro costuma ser substituído por um ônibus de traslado; fora dela se chega dirigindo, com poucas vagas. Reserve pelo menos 1 hora para o farol e a volta em torno da ponta."
+      ],
+      "highlights": [
+        {
+          "name": "A volta pela ponta (itinerário 15)",
+          "text": [
+            "Circuito curto e fácil que começa no ponto de informação: 2,1 quilômetros, 100 metros de desnível, cerca de 45 minutos. Passa pela Cova de s'Infern, por ses Estenedors e pelo canto de sa Claveguera, de frente para o ilhote de s'Encalladora.",
+            "O terreno é muito pedregoso e a sinalização pede atenção, porque ao lado há área de proteção integral onde só se pode andar pelos caminhos marcados."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-punta"
+        },
+        {
+          "name": "Cova de s'Infern",
+          "text": [
+            "Gruta aberta pelo mar e pelo vento. Acredita-se que o nome venha do tom avermelhado que ganha com os primeiros raios de sol da manhã."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-infern"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Folheto oficial do itinerário 15 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/15.PNCC-PUNTA-CAP-CREUS-cat.pdf"
+        },
+        {
+          "name": "Wikipédia em catalão: Cap de Creus",
+          "url": "https://ca.wikipedia.org/wiki/Cap_de_Creus"
+        },
+        {
+          "name": "Port de Barcelona: os faróis (PDF)",
+          "url": "https://www.portdebarcelona.cat/ca/media/2871/download"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Trilhas costeiras e formações rochosas",
+      "photo": "sight-cap-de-creus-aiguamolls-trilhes",
+      "text": [
+        "O Cap de Creus é o lugar onde os Pireneus afundam no Mediterrâneo: uma península de rocha nua, recortada em enseadas, onde a tramontana, o vento frio do norte, e o mar esculpiram formas estranhas.",
+        "O parque tem uma ampla rede de trilhas numeradas, da voltinha de 45 minutos à travessia de um dia. Leve água, chapéu e calçado firme: quase não há sombra e o vento pode ser muito forte. Nas reservas integrais é obrigatório ficar no caminho sinalizado."
+      ],
+      "highlights": [
+        {
+          "name": "Paratge de Tudela (itinerário 17)",
+          "text": [
+            "A trilha mais divertida para ver as rochas com forma de bicho: circular, 4 quilômetros, 110 metros, cerca de 1h30, fácil e familiar. Sai do Coll de ses Portes, onde para o ônibus de traslado, desce por pista pavimentada até o mirante do Pla de Tudela e a enseada de Culip.",
+            "A volta pelo Rec de Francalós é íngreme, estreita e pedregosa; se preferir, volte pelo mesmo caminho da ida."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-tudela"
+        },
+        {
+          "name": "Cap Norfeu (itinerário 16)",
+          "text": [
+            "Outra ponta, entre Roses e Cadaqués, em reserva integral: circular, 4,6 quilômetros, 180 metros, 1h45, fácil. Começa no Coll de Norfeu, a 3 quilômetros de pista de cala Montjoi, sobe à torre de vigia do século XVI e segue até mirantes sobre alguns dos penhascos mais altos do parque."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-norfeu"
+        },
+        {
+          "name": "Do Port de la Selva a Sant Pere de Rodes (itinerário 23)",
+          "text": [
+            "Sai da praia do Port de la Selva, passa pela Selva de Mar entre muros de pedra seca e sobe até o grande mosteiro românico, com a melhor vista para o Cap de Creus. São 10,9 quilômetros ida e volta, 590 metros de desnível, 4h15, dificuldade exigente, sinalização do GR 92."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-sant-pere"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parque Natural do Cap de Creus: itinerários a pé",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+        },
+        {
+          "name": "Folheto oficial do itinerário 17 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/17.PNCC-TUDELA-cat.pdf"
+        },
+        {
+          "name": "Folheto oficial do itinerário 16 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/16.PNCC-CAP-NORFEU-cat.pdf"
+        },
+        {
+          "name": "Folheto oficial do itinerário 23 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/23.PNCC-PORT-SELVA-ST-PERE-RODES-cat.pdf"
+        },
+        {
+          "name": "Wikipédia em catalão: Cap de Creus",
+          "url": "https://ca.wikipedia.org/wiki/Cap_de_Creus"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Enseadas e mirantes",
+      "photo": "sight-cap-de-creus-aiguamolls-cales",
+      "text": [
+        "A costa é um sobe e desce de penhascos, ilhotes e pequenas enseadas de água transparente, muitas só acessíveis de barco ou a pé. Não espere praias grandes de areia: o normal é pedra e cascalho.",
+        "Escolha pelo vento. Com tramontana forte, o lado exposto fica muito desagradável."
+      ],
+      "highlights": [
+        {
+          "name": "Cala Culip",
+          "text": [
+            "É o fim do passeio de Tudela: uma entrada de mar abrigada entre as rochas, no lado norte do cabo."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-culip"
+        },
+        {
+          "name": "Cala Jugadora",
+          "text": [
+            "Pertinho do farol, aparece no fim do caminho de ronda que vem de Cadaqués, logo antes da subida final."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-jugadora"
+        },
+        {
+          "name": "Mirante do Pla de Tudela",
+          "text": [
+            "De onde se vê o conjunto de Tudela e a rocha em forma de águia contra o horizonte do mar."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-mirador-tudela"
+        },
+        {
+          "name": "Mirante de Norfeu",
+          "text": [
+            "Na ponta do Cap Norfeu, mostra a costa escarpada do Cap de Creus; no caminho há outro mirante para a baía de Roses, o Montgrí e as ilhas Medes."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-mirador-norfeu"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Folheto oficial do itinerário 17 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/17.PNCC-TUDELA-cat.pdf"
+        },
+        {
+          "name": "Folheto oficial do itinerário 19 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/19.PNCC-CADAQUES-CAP-CREUS-cat.pdf"
+        },
+        {
+          "name": "Folheto oficial do itinerário 16 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/16.PNCC-CAP-NORFEU-cat.pdf"
+        },
+        {
+          "name": "Wikipédia em catalão: Cap de Creus",
+          "url": "https://ca.wikipedia.org/wiki/Cap_de_Creus"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Percursos a partir de Cadaqués e Portlligat",
+      "photo": "sight-cap-de-creus-aiguamolls-cadaques",
+      "text": [
+        "Dá para ir a pé da vila branca de Cadaqués até o farol, passando por Portlligat, onde Salvador Dalí morou de 1930 até 1982. São travessias, ou seja, você precisa resolver a volta, de ônibus ou de carona combinada.",
+        "Na direção contrária, o parque também tem caminhos de Cadaqués para Roses e para o Port de la Selva, todos longos."
+      ],
+      "highlights": [
+        {
+          "name": "Cadaqués ao farol pela costa (itinerário 19)",
+          "text": [
+            "9,2 quilômetros, 235 metros de subida e 165 de descida, cerca de 3h15, moderada. Sai da entrada de Cadaqués, passa pela praia Gran, por es Calders e Portlligat, sobe a riera e segue o caminho antigo, com trechos empedrados, até a cala Jugadora e o farol. Marcas amarelas."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-portlligat"
+        },
+        {
+          "name": "Cadaqués ao farol pelo interior (itinerário 24)",
+          "text": [
+            "11,2 quilômetros, 340 metros de subida e 270 de descida, cerca de 4 horas, moderada. Serve para fazer a ida pela costa e a volta por dentro."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Roses a Cadaqués (itinerário 18)",
+          "text": [
+            "A grande travessia do sul: 20,4 quilômetros, cerca de 700 metros de subida, 8 horas, muito exigente. Para quem está treinado e com o dia inteiro."
+          ],
+          "photo": null
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parque Natural do Cap de Creus: itinerários a pé",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+        },
+        {
+          "name": "Folheto oficial do itinerário 19 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/19.PNCC-CADAQUES-CAP-CREUS-cat.pdf"
+        },
+        {
+          "name": "Wikipédia em catalão: Cap de Creus",
+          "url": "https://ca.wikipedia.org/wiki/Cap_de_Creus"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Geologia e plantas moldadas pelo vento",
+      "photo": "sight-cap-de-creus-aiguamolls-geologia",
+      "text": [
+        "As rochas do Cap de Creus têm mais de 450 milhões de anos, xistos escuros atravessados por veios claros de pegmatita. A erosão do sal e do vento abre buracos e desenha figuras, a paisagem que alimentou a imaginação de Dalí.",
+        "A vegetação é de arbustos baixos, adaptada à tramontana e marcada por incêndios. Há plantas que só existem ali, como o sèseli do Cap de Creus. Não arranque plantas nem leve pedras."
+      ],
+      "highlights": [
+        {
+          "name": "Es Camell, o camelo",
+          "text": [
+            "O maior filão de pegmatita do cabo, que a erosão transformou num camelo descansando e olhando o mar. Está no itinerário 17."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-camell"
+        },
+        {
+          "name": "S'Àguila, a águia",
+          "text": [
+            "Outra pegmatita esculpida, o símbolo de Tudela, vista a partir do mirante e do caminho."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-aguila"
+        },
+        {
+          "name": "A ilha de Culleró e Dalí",
+          "text": [
+            "Diante da cala Culleró há uma rocha que aparentemente inspirou a figura central de O Grande Masturbador, quadro de 1929 que está no museu Reina Sofía, em Madri."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-cullero"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Folheto oficial do itinerário 17 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/17.PNCC-TUDELA-cat.pdf"
+        },
+        {
+          "name": "Wikipédia em catalão: Cap de Creus",
+          "url": "https://ca.wikipedia.org/wiki/Cap_de_Creus"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Trilhas e observatórios de aves",
+      "photo": "sight-cap-de-creus-aiguamolls-observatori",
+      "text": [
+        "Os Aiguamolls são o contrário do Cap de Creus: planos, verdes e cheios de água, na baía de Roses, entre os rios Muga e Fluvià. O parque tem 30 pontos de observação, dos quais 14 são esconderijos de madeira de onde se vê sem ser visto.",
+        "Comece pelo Cortalet, o centro de informação, na estrada de Sant Pere Pescador, ao sul de Castelló d'Empúries. Leve binóculo e reserve meio dia."
+      ],
+      "highlights": [
+        {
+          "name": "Do Cortalet ao Mas Matà (itinerário 1)",
+          "text": [
+            "A trilha essencial: ida e volta, 4,5 quilômetros no total, praticamente plana, cerca de 1h15, adaptada a cadeira de rodas. Passa pelos aguaits Quim Franch e de les Gantes, pelo observatório de les Daines e pelos esconderijos sobre as lagoas. Bicicletas não entram."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-cortalet"
+        },
+        {
+          "name": "Do Mas Matà à praia de Can Comas (itinerário 2)",
+          "text": [
+            "Circular, 6 quilômetros, plana, cerca de 1h30. Percorre as lagoas do Matà e a margem sul da lagoa da Massona até a praia, com vários esconderijos. O da Massona fecha de abril ao fim do verão para não perturbar os animais."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-platja"
+        },
+        {
+          "name": "Observatório Senillosa",
+          "text": [
+            "Uma das antigas torres usadas para secar arroz virou mirante, a 22 metros de altura, com vista para as lagoas, os Pireneus, a baía de Roses e o Montgrí."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-senillosa"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parque Natural dels Aiguamolls: itinerários",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguamolls-emporda/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+        },
+        {
+          "name": "Parque Natural dels Aiguamolls: equipamentos e observatórios",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguamolls-emporda/gaudeix-del-parc/equipaments-i-itineraris/equipaments/"
+        },
+        {
+          "name": "Folheto oficial do itinerário 1 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguamolls-emporda/gaudeix_del_parc/equipaments-i-itineraris/itineraris/a-peu/01.PNAE-DES-DEL-CORTALET-AL-MAS-MATA-cat.pdf"
+        },
+        {
+          "name": "Folheto oficial do itinerário 2 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguamolls-emporda/gaudeix_del_parc/equipaments-i-itineraris/itineraris/a-peu/02.PNAE-DEL-MAS-MATA-A-LA-PLATJA-CAN-COMAS-cat.pdf"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Lagoas, prados úmidos e canais",
+      "photo": "sight-cap-de-creus-aiguamolls-llacunes",
+      "text": [
+        "Boa parte dessa planície foi drenada para a agricultura, e o que sobrou é um mosaico. As llaunes são lagoas de água salobra logo atrás da praia; as closes são pastos úmidos cercados por valas e fileiras de árvores, onde pastam vacas e cavalos.",
+        "O parque tem cerca de 4.700 hectares, dos quais uns 820 em reserva integral, onde a proteção é máxima."
+      ],
+      "highlights": [
+        {
+          "name": "Lagoa da Massona",
+          "text": [
+            "A principal lagoa do setor do Matà, boa para ver aves no verão, quando boa parte do parque está seca."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-massona"
+        },
+        {
+          "name": "Estany de Vilaüt (itinerário 6)",
+          "text": [
+            "Passeio circular de 2,8 quilômetros e 1 hora, muito fácil, entre closes, sobreiros e blocos de granito, saindo da estrada GIV-6103 a partir de Castelló d'Empúries. Ali fica o primeiro esconderijo de observação construído na Catalunha, em 1983."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-vilaut"
+        },
+        {
+          "name": "Rio Fluvià (itinerário 10)",
+          "text": [
+            "6,3 quilômetros no total, planos, cerca de 1h30, muito fácil. Sai do posto de turismo de Sant Pere Pescador, segue a margem direita até o mar, passando pela ilha de Caramany, reserva onde a lontra é protegida, anda um trecho pela praia e volta. Há partes que alagam: pergunte antes no centro de informação. Cachorros não podem completar o percurso."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-fluvia"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Aiguamolls de l'Empordà",
+          "url": "https://ca.wikipedia.org/wiki/Parc_Natural_dels_Aiguamolls_de_l'Empord%C3%A0"
+        },
+        {
+          "name": "Parque Natural dels Aiguamolls: itinerários",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguamolls-emporda/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+        },
+        {
+          "name": "Folheto oficial do itinerário 6 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguamolls-emporda/gaudeix_del_parc/equipaments-i-itineraris/itineraris/a-peu/06.PNAE-ESTANY-DE-VILAUT-cat.pdf"
+        },
+        {
+          "name": "Folheto oficial do itinerário 10 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguamolls-emporda/gaudeix_del_parc/equipaments-i-itineraris/itineraris/a-peu/10.PNAE-ITINERARI-NATURAL-DEL-FLUVIA-cat.pdf"
+        },
+        {
+          "name": "Parque Natural dels Aiguamolls: equipamentos e observatórios",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguamolls-emporda/gaudeix-del-parc/equipaments-i-itineraris/equipaments/"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Aves migratórias e aquáticas",
+      "photo": "sight-cap-de-creus-aiguamolls-ocells",
+      "text": [
+        "É a principal razão para vir. Já foram registradas 329 espécies de aves no parque, das quais 82 se reproduzem ali com regularidade.",
+        "Os melhores períodos são as migrações, de fevereiro a junho e de julho a outubro, em especial da segunda quinzena de abril ao começo de maio e em dias de tramontana. No inverno chegam muitos patos, corvos-marinhos e garças do norte da Europa."
+      ],
+      "highlights": [
+        {
+          "name": "Cegonha-branca",
+          "text": [
+            "Era rara como reprodutora; um projeto começado em 1987 formou uma população de dezenas de casais, fácil de ver com seus ninhos grandes."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-cigonya"
+        },
+        {
+          "name": "Caimão, a polla blava",
+          "text": [
+            "Ave azul-arroxeada de bico vermelho que havia desaparecido da região e foi reintroduzida com aves soltas em 1989 e 1991."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-caimao"
+        },
+        {
+          "name": "Flamingos e outros visitantes",
+          "text": [
+            "Nas passagens aparecem flamingos, ibis-pretos, garças-caranguejeiras e a águia-pesqueira. Não há garantia: depende da época e do nível de água."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-flamenc"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Aiguamolls de l'Empordà",
+          "url": "https://ca.wikipedia.org/wiki/Parc_Natural_dels_Aiguamolls_de_l'Empord%C3%A0"
+        }
+      ]
+    },
+    {
+      "see": 8,
+      "name": "Centros de informação e itinerários interpretativos",
+      "photo": "sight-cap-de-creus-aiguamolls-cortalet-centre",
+      "text": [
+        "Vale começar por um centro de informação: ali você pega mapas, sabe o que está aberto, o que está alagado e se há aviso de vento ou de risco de incêndio, que no verão pode fechar acessos.",
+        "Os dois parques têm equipes e pontos de informação próprios e pedem tipos de passeio diferentes, então planeje um dia para cada."
+      ],
+      "highlights": [
+        {
+          "name": "El Cortalet (Aiguamolls)",
+          "text": [
+            "Antiga casa rural de criação de gado transformada em sede, centro de interpretação e aula de natureza. É de onde partem os principais itinerários e tem estacionamento, área de piquenique e banheiros adaptados. Fica na estrada de Sant Pere Pescador, km 4,2."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-cortalet"
+        },
+        {
+          "name": "Ponto do Cap de Creus, no farol",
+          "text": [
+            "Fica no próprio edifício do farol, ao lado do estacionamento, com painéis explicativos."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-far-info"
+        },
+        {
+          "name": "Sede do parque em Vilajuïga",
+          "text": [
+            "O centro de informação principal do Cap de Creus, no Passeig Catalunya, bom para quem chega de Figueres antes de subir à costa."
+          ],
+          "photo": null
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parque Natural dels Aiguamolls: equipamentos e observatórios",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguamolls-emporda/gaudeix-del-parc/equipaments-i-itineraris/equipaments/"
+        },
+        {
+          "name": "Parque Natural do Cap de Creus: centros e pontos de informação",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/gaudeix-del-parc/equipaments-i-itineraris/equipaments/"
+        }
+      ]
+    },
+    {
+      "see": 9,
+      "name": "Fotografia de natureza",
+      "photo": "sight-cap-de-creus-aiguamolls-foto",
+      "text": [
+        "São dois cenários opostos: no Cap de Creus, rocha, mar e luz dura, bonita no começo e no fim do dia; nos Aiguamolls, água parada, silêncio e aves, com o Pireneu ao fundo.",
+        "Com a fauna, a regra é distância: use zoom, fique nos esconderijos sem barulho, não saia das trilhas para chegar mais perto e respeite as áreas fechadas na época de ninhos. Cachorros só na coleira e, nos Aiguamolls, o parque desaconselha levá-los."
+      ],
+      "highlights": [
+        {
+          "name": "Rochas e mar em Tudela",
+          "text": [
+            "Os veios claros e as formas de animais rendem as imagens mais características do cabo."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-foto-roques"
+        },
+        {
+          "name": "Aves a partir dos aguaits",
+          "text": [
+            "Os esconderijos deixam fotografar de perto sem assustar. O de Quim Franch, sobre a lagoa do Cortalet, é adaptado e fica ao lado do centro de informação."
+          ],
+          "photo": "sight-cap-de-creus-aiguamolls-aguait"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Folheto oficial do itinerário 1 (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguamolls-emporda/gaudeix_del_parc/equipaments-i-itineraris/itineraris/a-peu/01.PNAE-DES-DEL-CORTALET-AL-MAS-MATA-cat.pdf"
+        },
+        {
+          "name": "Parque Natural dels Aiguamolls: equipamentos e observatórios",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguamolls-emporda/gaudeix-del-parc/equipaments-i-itineraris/equipaments/"
+        },
+        {
+          "name": "Parque Natural do Cap de Creus: itinerários a pé",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+        }
+      ]
+    }
+  ]
+}

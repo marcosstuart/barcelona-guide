@@ -1,0 +1,159 @@
+{
+  "place": "parc-de-la-ciutadella",
+  "items": [
+    {
+      "see": 0,
+      "name": "Cascata Monumental",
+      "photo": "sight-parc-de-la-ciutadella-cascata",
+      "text": [
+        "A cascata foi construída entre 1875 e 1888, com projeto geral de Josep Fontserè. O jovem Antoni Gaudí, que trabalhava como ajudante, cuidou do projeto hidráulico.",
+        "O desenho lembra um arco do triunfo com dois pavilhões e escadarias dos lados, e a água cai num lago em dois níveis. Uma das inspirações citadas é a Fontana di Trevi, de Roma.",
+        "Vários dos melhores escultores da época participaram. No alto está a Quadriga da Aurora, de Rossend Nobas; há também o Nascimento de Vênus, de Venanci Vallmitjana, e quatro grifos que soltam água pela boca."
+      ],
+      "look": [
+        "A quadriga dourada no topo.",
+        "Os grifos na parte de baixo.",
+        "As escadarias laterais, que levam a um mirante no meio do monumento."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Parc de la Ciutadella",
+          "url": "https://ca.wikipedia.org/wiki/Parc_de_la_Ciutadella"
+        },
+        {
+          "name": "Wikipédia em inglês: Parc de la Ciutadella",
+          "url": "https://en.wikipedia.org/wiki/Parc_de_la_Ciutadella"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Lago",
+      "photo": "sight-parc-de-la-ciutadella-lago",
+      "text": [
+        "O lago é um dos pontos mais movimentados do parque. Tem várias ilhotas, muitas plantas exóticas e animais aquáticos, e dá para passear nele em barcos a remo.",
+        "Os jardins em volta foram remodelados no começo dos anos 1960, quando foi demolido um cassino que existia entre o lago e a cascata."
+      ],
+      "look": [
+        "Os ciprestes-dos-pântanos, que estão no catálogo de árvores de interesse local da cidade.",
+        "As aves: a colônia de garças-reais do parque é considerada a mais importante da Catalunha."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Parc de la Ciutadella",
+          "url": "https://ca.wikipedia.org/wiki/Parc_de_la_Ciutadella"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Jardins",
+      "photo": "sight-parc-de-la-ciutadella-jardins",
+      "text": [
+        "O parque nasceu onde estava a fortaleza militar construída depois de 1714. Cedido à cidade em 1869, ganhou o projeto de Josep Fontserè, que defendia que os jardins são para as cidades o que os pulmões são para o corpo.",
+        "São mais de cem espécies, muitas plantadas no século XIX: tílias, magnólias, álamos, plátanos, palmeiras e um ginkgo, entre outras.",
+        "Na antiga praça de armas, diante do Parlamento, o paisagista francês Jean-Claude Forestier desenhou um jardim geométrico com um lago oval, onde está a escultura Desconsol, de Josep Llimona."
+      ],
+      "look": [
+        "O Jardim Romântico, ao lado da cascata.",
+        "A cópia de Desconsol no lago oval; o original está no Museu Nacional de Arte da Catalunha."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Parc de la Ciutadella",
+          "url": "https://ca.wikipedia.org/wiki/Parc_de_la_Ciutadella"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Parlamento da Catalunha",
+      "photo": "sight-parc-de-la-ciutadella-parlamento",
+      "text": [
+        "O edifício era o arsenal da Cidadela, erguida no século XVIII. Quando a fortaleza foi derrubada, só ele, a capela e o palácio do governador ficaram de pé.",
+        "Depois da Exposição de 1888, o arquiteto Pere Falqués o adaptou para servir de residência à família real, que acabou não aceitando. Virou museu, em 1932 passou a sediar o Parlamento da Catalunha, voltou a ser quartel e museu depois da Guerra Civil e, em 1980, o Parlamento voltou.",
+        "A fachada mistura pedra de Montjuïc e tijolo vermelho, com uma galeria de arcos no térreo e decoração em esgrafito. Como é sede de um parlamento, o acesso ao entorno pode ser fechado em momentos de tensão política."
+      ],
+      "look": [
+        "O nome Parlament de Catalunya no corpo central.",
+        "Os bustos de artistas catalães nas alas laterais."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Palau del Parlament de Catalunya",
+          "url": "https://ca.wikipedia.org/wiki/Palau_del_Parlament_de_Catalunya"
+        },
+        {
+          "name": "Wikipédia em inglês: Parc de la Ciutadella",
+          "url": "https://en.wikipedia.org/wiki/Parc_de_la_Ciutadella"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Castell dels Tres Dragons",
+      "photo": "sight-parc-de-la-ciutadella-tres-dragons",
+      "text": [
+        "Lluís Domènech i Montaner projetou este castelo de tijolos para ser o café-restaurante da Exposição Universal de 1888. A obra atrasou tanto que o prédio só abriu perto do fim do evento. O apelido vem de uma comédia de Serafí Pitarra.",
+        "É considerado uma das primeiras obras do Modernismo catalão: deixa o tijolo e o ferro à vista, como nas fábricas da época, e combina isso com ameias, torres todas diferentes entre si e escudos de cerâmica.",
+        "Depois serviu como oficina de artesãos, escola de música e museu de ciências naturais, e hoje é sede científica do Museu de Ciências Naturais. A reabilitação da fachada foi anunciada em 2024, então você pode encontrar andaimes."
+      ],
+      "look": [
+        "Os escudos de cerâmica branca e azul junto às ameias, com figuras ligadas a bebidas.",
+        "As quatro torres, nenhuma igual à outra."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Castell dels Tres Dragons",
+          "url": "https://ca.wikipedia.org/wiki/Castell_dels_Tres_Dragons"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Esculturas e monumentos",
+      "photo": "sight-parc-de-la-ciutadella-mamute",
+      "text": [
+        "O parque funciona como um museu ao ar livre. Há o monumento equestre ao general Prim, que cedeu a fortaleza à cidade, o monumento a Aribau no Jardim Romântico e vários bustos de escritores.",
+        "A escultura mais querida é o mamute em tamanho natural. A ideia era criar uma série de animais pré-históricos para divulgar as ciências naturais, impulsionada pelo geólogo Norbert Font i Sagué, mas a morte dele interrompeu o plano e só o mamute foi feito, no começo do século XX."
+      ],
+      "look": [
+        "O mamute, perto do lago.",
+        "As duas portas monumentais de Fontserè, nos passeios de Pujades e de Picasso, com esculturas do Comércio, da Indústria, da Marinha e da Agricultura."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Parc de la Ciutadella",
+          "url": "https://ca.wikipedia.org/wiki/Parc_de_la_Ciutadella"
+        },
+        {
+          "name": "Betevé: o mamute da Ciutadella",
+          "url": "https://beteve.cat/va-passar-aqui/el-mamut-de-la-ciutadella/"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Passeios e piqueniques",
+      "photo": "sight-parc-de-la-ciutadella-piqueniques",
+      "text": [
+        "Durante décadas este foi o único parque de Barcelona, e até hoje é onde os moradores vão para deitar na grama, caminhar, fazer piquenique e encontrar amigos.",
+        "Além dos gramados e das alamedas, o parque tem área de piquenique, parque infantil, espaço para cães, mesas de pingue-pongue, bar, banheiros e uma ludoteca. Também recebe festas da cidade, como a da Mercè.",
+        "Leve uma canga ou toalha, recolha o lixo e cuide dos seus pertences enquanto descansa."
+      ],
+      "look": [
+        "O coreto octogonal diante da cascata, com um banco de cerâmica quebrada."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Parc de la Ciutadella",
+          "url": "https://ca.wikipedia.org/wiki/Parc_de_la_Ciutadella"
+        },
+        {
+          "name": "Wikipédia em inglês: Parc de la Ciutadella",
+          "url": "https://en.wikipedia.org/wiki/Parc_de_la_Ciutadella"
+        }
+      ]
+    }
+  ]
+}

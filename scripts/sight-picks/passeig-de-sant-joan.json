@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "caminhada",
+    "title": "Paseo san juan barcelona.jpg",
+    "alt": "Calçada larga do Passeig de Sant Joan, com bancos, canteiros e plátanos sem folhas",
+    "caption": "Bancos e plátanos no passeio"
+  },
+  {
+    "slug": "mesas",
+    "title": "00 Bar Oller (Passeig de Sant Joan) 01.JPG",
+    "alt": "Mesas na calçada sob o toldo verde do Bar Oller, numa esquina chanfrada",
+    "caption": "Terraço do Bar Oller, na esquina da Carrer de Còrsega"
+  },
+  {
+    "slug": "palau-macaya",
+    "title": "Palau Macaya (1).jpg",
+    "alt": "Fachada branca do Palau Macaya, com duas torres, sacada esculpida e janelas góticas",
+    "caption": "Palau Macaya, no número 108"
+  },
+  {
+    "slug": "placa-de-tetuan",
+    "title": "Arbrat de la plaça Tetuan.JPG",
+    "alt": "Plaça de Tetuan com palmeiras, árvores, bancos e o monumento ao Doutor Robert ao fundo",
+    "caption": "Plaça de Tetuan e o monumento ao Doutor Robert"
+  },
+  {
+    "slug": "percurso",
+    "title": "Passeig de Sant Joan - 20240201 125536.jpg",
+    "alt": "Eixo do Passeig de Sant Joan visto de um cruzamento, com ciclovia central e árvores dos dois lados",
+    "caption": "O eixo arborizado da avenida"
+  },
+  {
+    "slug": "bar-oller",
+    "title": "Interior del Bar Oller (Passeig de Sant Joan).JPG",
+    "alt": "Balcão do Bar Oller com azulejos verdes e prateleiras cheias de garrafas",
+    "caption": "O balcão do Bar Oller"
+  }
+]

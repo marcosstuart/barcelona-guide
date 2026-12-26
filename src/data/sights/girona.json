@@ -1,0 +1,350 @@
+{
+  "place": "girona",
+  "items": [
+    {
+      "see": 0,
+      "name": "Catedral e escadaria",
+      "photo": "sight-girona-catedral",
+      "text": [
+        "A catedral ocupa o ponto alto da cidade antiga, onde ficava um templo da Gerunda romana. Uma igreja românica foi consagrada ali em 1038, e dela restam o claustro, do século XII, e a chamada torre de Carlos Magno, que hoje serve de contraforte ao corpo gótico.",
+        "A obra gótica começou em 1312 pela cabeceira e se arrastou por séculos. A fachada que você vê é bem mais tardia: barroca, iniciada por volta de 1680 e continuada a partir de 1730 segundo projeto de Pere Costa, com esculturas colocadas só na década de 1960.",
+        "A escadaria de 90 degraus, do século XVII, dá ao conjunto o ar de cenário. Suba devagar e olhe para trás no alto. Dentro, o museu guarda o Tapete da Criação, bordado românico dos séculos XI ou XII, e um manuscrito do século X conhecido como Beato de Girona."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Catedral de Girona",
+          "url": "https://ca.wikipedia.org/wiki/Catedral_de_Girona"
+        },
+        {
+          "name": "Gran Enciclopèdia Catalana: Catedral de Girona",
+          "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/catedral-de-girona"
+        },
+        {
+          "name": "Wikipédia em inglês: Girona Cathedral",
+          "url": "https://en.wikipedia.org/wiki/Girona_Cathedral"
+        }
+      ],
+      "look": [
+        "Os capitéis do claustro, com cenas bíblicas, bichos e folhagens.",
+        "O Tapete da Criação, a grande peça do tesouro."
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Nave gótica",
+      "photo": "sight-girona-nave",
+      "text": [
+        "Com 22,98 metros de largura, a nave da catedral de Girona é a mais larga do gótico. Considerando todos os estilos, só perde para a da basílica de São Pedro, no Vaticano.",
+        "Isso quase não aconteceu. A cabeceira foi feita para três naves, e depois os mestres propuseram uma só, muito mais ousada. Houve reuniões de especialistas em 1386 e 1416 para discutir se a abóbada se sustentaria. Venceu a nave única, executada a partir de 1417 pelo mestre Antoni Canet.",
+        "Ao entrar, repare em como o espaço se abre sem colunas no meio e termina na cabeceira, onde três arcos ainda revelam o plano original."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Catedral de Girona",
+          "url": "https://ca.wikipedia.org/wiki/Catedral_de_Girona"
+        },
+        {
+          "name": "Wikipédia em inglês: Girona Cathedral",
+          "url": "https://en.wikipedia.org/wiki/Girona_Cathedral"
+        }
+      ],
+      "look": [
+        "A passagem da nave única para as três naves da cabeceira.",
+        "Os vitrais e as rosáceas no alto."
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Call Jueu",
+      "photo": "sight-girona-call",
+      "text": [
+        "Call é o nome catalão para o bairro judaico. A presença de judeus em Girona é documentada desde o ano 888, e no século XII a comunidade se concentrou em torno do carrer de la Força, o antigo eixo romano. Chegou a reunir cerca de 800 pessoas.",
+        "Foi um centro intelectual de primeira grandeza. Aqui trabalhou Mossé ben Nahman, o Nahmânides, conhecido em catalão como Bonastruc ça Porta, médico e comentarista da Bíblia, e daqui saíram os primeiros cabalistas da Península Ibérica.",
+        "A história terminou em 1492, com a expulsão dos judeus. O traçado medieval se conservou em boa parte: ruelas, escadas e pátios que você percorre sem pressa, um dos conjuntos desse tipo mais bem preservados da Europa."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Call de Girona",
+          "url": "https://ca.wikipedia.org/wiki/Call_de_Girona"
+        }
+      ],
+      "look": [
+        "Os pátios internos, visíveis em alguns portões abertos."
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Museu de História dos Judeus",
+      "photo": "sight-girona-museu-jueus",
+      "text": [
+        "O museu funciona no centro Bonastruc ça Porta, no meio do Call, num casarão que ocupa o lugar da última sinagoga do bairro e suas dependências. Depois de 1492 o imóvel passou por mãos particulares até a recuperação, nos anos 1980 e 1990.",
+        "As salas explicam o cotidiano, a religião e as festas judaicas e depois a vida econômica e científica das comunidades da Catalunha, com nomes como Nahmânides e o astrônomo Jacob ben David Bonjorn.",
+        "Entre as peças mais fortes estão as lápides com inscrições em hebraico vindas do cemitério judaico de Montjuïc, em Girona, e o micvê, o banho ritual da antiga sinagoga, recuperado em obras entre 2012 e 2015."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Museu d'Història dels Jueus",
+          "url": "https://ca.wikipedia.org/wiki/Museu_d%27Hist%C3%B2ria_dels_Jueus_(Girona)"
+        }
+      ],
+      "look": [
+        "As lápides hebraicas.",
+        "O banho ritual (micvê)."
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Passeio pelas muralhas",
+      "photo": "sight-girona-muralhas",
+      "text": [
+        "Girona nasceu murada: os romanos cercaram a nova Gerunda no século I a.C., num recinto quase triangular. A muralha foi reforçada no século III, ganhou torres redondas na época carolíngia, quando a cidade era fronteira com o mundo árabe, e foi ampliada no século XIV, no reinado de Pedro, o Cerimonioso.",
+        "Ela atravessou muitos cercos, incluindo os da guerra contra as tropas de Napoleão. No século XIX, trechos que atrapalhavam a expansão da cidade foram derrubados, e os que sobraram viraram passeio.",
+        "Há acessos perto da catedral e dos Jardins dels Alemanys e na região da Plaça de Catalunya, e você pode fazer o trajeto em qualquer sentido. Não encontramos uma extensão oficial publicada, então reserve um tempo folgado. Há escadas, e a Torre Gironella, no ponto mais alto, rende uma das melhores vistas."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Muralles de Girona",
+          "url": "https://ca.wikipedia.org/wiki/Muralles_de_Girona"
+        },
+        {
+          "name": "Komoot: trecho das muralhas de Girona (inglês)",
+          "url": "https://blog.komoot.de/highlight/7369458"
+        }
+      ],
+      "look": [
+        "As torres redondas carolíngias ao lado das bases quadradas mais antigas.",
+        "A vista dos telhados, da catedral e de Sant Feliu."
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Casas do rio Onyar",
+      "photo": "sight-girona-onyar",
+      "text": [
+        "As fachadas coloridas que descem até a água são o retrato mais conhecido de Girona. As casas se apoiaram sobre a muralha medieval e foram crescendo em altura, com balanços e galerias sobre o rio, sobretudo a partir do século XIX. Por isso nenhuma é igual à outra.",
+        "O conjunto estava bastante degradado quando passou por recuperação a partir de 1982. A paleta de cores que você vê hoje foi criada naquela época pelos artistas Enric Ansesa e Jaume Faixó.",
+        "Entre elas está a Casa Masó, onde nasceu o arquiteto Rafael Masó, figura central do Noucentisme em Girona. É fácil reconhecê-la pela fachada branca para o rio."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Cases de l'Onyar",
+          "url": "https://ca.wikipedia.org/wiki/Cases_de_l%27Onyar"
+        }
+      ],
+      "look": [
+        "A fachada branca da Casa Masó.",
+        "As vistas a partir das pontes de Pedra e das Peixateries Velles."
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Pont de les Peixateries Velles",
+      "photo": "sight-girona-eiffel",
+      "text": [
+        "Esta passarela de ferro vermelho foi construída em 1877 pela empresa de Gustave Eiffel, anos antes da torre de Paris. A companhia venceu uma concorrência em que disputou com duas firmas de Barcelona.",
+        "Ela vence o rio Onyar num único vão de cerca de 41 metros, com pouco mais de 2,5 metros de largura. O piso original sofreu com um asfalto colocado em 1959, que prejudicou a estrutura; em 1979 ele foi trocado por madeira e o ferro foi reforçado.",
+        "Atravesse devagar: a treliça funciona como moldura para as casas do rio e a catedral."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Pont de les Peixateries Velles",
+          "url": "https://ca.wikipedia.org/wiki/Pont_de_les_Peixateries_Velles"
+        }
+      ],
+      "look": [
+        "Os rebites e o desenho cruzado da treliça."
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Basílica de Sant Feliu",
+      "photo": "sight-girona-sant-feliu",
+      "text": [
+        "Dedicada a São Félix, um mártir ligado à cidade, Sant Feliu foi a principal igreja de Girona antes da catedral. O edifício atual foi sendo erguido do século XII ao XVII, com base românica, nave gótica e fachada barroca.",
+        "A surpresa está na cabeceira: oito sarcófagos romanos e dos primeiros cristãos, dos séculos III e IV, encaixados nas paredes do presbitério. Um mostra o rapto de Proserpina e outro uma caça ao leão. A igreja também guarda o sepulcro gótico de São Narciso, padroeiro de Girona.",
+        "A torre, que com a catedral desenha o perfil da cidade, termina de repente. A ponta foi perdida por um raio, num episódio que costuma ser datado de 1581, e nunca foi refeita. Em 2011, Bento XVI deu à igreja o título de basílica."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em inglês: Church of St. Felix, Girona",
+          "url": "https://en.wikipedia.org/wiki/Church_of_St._Felix,_Girona"
+        },
+        {
+          "name": "Spain.info: Basílica de São Félix",
+          "url": "https://www.spain.info/pt_BR/lugares-interesse/basilica-san-felix/"
+        },
+        {
+          "name": "Prefeitura de Girona: estudo de Pere Freixas sobre Sant Feliu",
+          "url": "https://cdn.girona.cat/sgdap/sgdapdocs/ConfAMGi_2021_Freixas.pdf"
+        }
+      ],
+      "look": [
+        "Os sarcófagos nas paredes junto ao altar.",
+        "O campanário sem a ponta."
+      ]
+    },
+    {
+      "see": 8,
+      "name": "Sant Pere de Galligants",
+      "photo": "sight-girona-galligants",
+      "text": [
+        "Este antigo mosteiro beneditino é um dos melhores exemplos do românico em Girona. A igreja é de meados do século XII, com três naves e uma cabeceira curiosamente assimétrica, e a torre octogonal chegou a ser fortificada, pois o conjunto fazia parte da defesa da cidade.",
+        "O claustro, encostado ao sul da igreja, foi construído na segunda metade do século XII, com arcos apoiados em pares de colunas. Vale olhar capitel por capitel: há cenas bíblicas, animais e folhagens.",
+        "Desde 1857 o lugar abriga a sede de Girona do Museu de Arqueologia da Catalunha, então a visita junta arquitetura e coleção."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Sant Pere de Galligants",
+          "url": "https://ca.wikipedia.org/wiki/Sant_Pere_de_Galligants"
+        }
+      ],
+      "look": [
+        "A rosácea da fachada, com quase 3,5 metros de diâmetro.",
+        "Os capitéis do claustro."
+      ]
+    },
+    {
+      "see": 9,
+      "name": "Banys Àrabs",
+      "photo": "sight-girona-banys",
+      "text": [
+        "Apesar do nome, este não é um banho do período muçulmano. É um prédio românico do fim do século XII, citado em 1194, que copiou o modelo dos banhos do norte da África e seguiu a velha sequência das termas romanas.",
+        "Os banhos foram derrubados no cerco de 1285 e reconstruídos a partir de 1294. Pararam de funcionar por volta do século XVI, viraram parte de um convento de freiras capuchinhas em 1618 e começaram a ser restaurados em 1929, com a participação do arquiteto Rafael Masó.",
+        "O ponto alto é a primeira sala, onde se deixava a roupa: uma piscina octogonal com oito colunas finas que sustentam uma claraboia. Depois vêm as salas fria, morna e quente, com o sistema de aquecimento sob o piso."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Banys àrabs de Girona",
+          "url": "https://ca.wikipedia.org/wiki/Banys_%C3%A0rabs_de_Girona"
+        }
+      ],
+      "look": [
+        "Os capitéis das oito colunas.",
+        "O hipocausto, espaço sob o piso por onde circulava o calor."
+      ]
+    },
+    {
+      "see": 10,
+      "name": "Rambla e Plaça de la Independència",
+      "photo": "sight-girona-independencia",
+      "text": [
+        "A Rambla de la Llibertat, na margem antiga do rio, é uma rua de comércio que há séculos serve de mercado. Ande sob as arcadas baixas e irregulares de um dos lados. O nome atual vem de uma árvore da liberdade plantada em 1869.",
+        "Do outro lado do Onyar, a Plaça de la Independència foi desenhada pelo arquiteto Martí Sureda no lugar do antigo convento de Sant Agustí. É um conjunto neoclássico regular, com arcadas em volta, cheio de cafés e restaurantes.",
+        "No centro, o monumento homenageia os defensores de Girona nos cercos da guerra contra Napoleão, de 1808 e 1809, e explica o nome da praça."
+      ],
+      "sources": [
+        {
+          "name": "Time Out: Rambla de la Llibertat",
+          "url": "https://www.timeout.com/girona/things-to-do/la-rambla-de-la-llibertat"
+        },
+        {
+          "name": "Wikipédia em catalão: Muralles de Girona (cercos da cidade)",
+          "url": "https://ca.wikipedia.org/wiki/Muralles_de_Girona"
+        },
+        {
+          "name": "Catalunya Film Commission: Plaça de la Independència",
+          "url": "https://www.bcncatfilmcommission.com/en/location/independ%C3%A8ncia-square"
+        }
+      ],
+      "look": [
+        "O monumento aos defensores, no centro da praça.",
+        "As arcadas da Rambla."
+      ]
+    },
+    {
+      "see": 11,
+      "name": "Pujada de Sant Domènec e Barri Vell",
+      "photo": "sight-girona-sant-domenec",
+      "text": [
+        "Este é um dos cantos mais fotogênicos do Barri Vell. A subida leva a um encontro de escadarias: de um lado o Palau dels Agullana, casarão barroco sobre um arco; no alto, a fachada de Sant Martí Sacosta, com sua escadaria própria.",
+        "Mais acima fica o antigo convento de Sant Domènec, fundado em 1253, que desde o ano 2000 faz parte da Universidade de Girona.",
+        "O melhor jeito de conhecer a região é sem roteiro rígido, subindo e descendo entre o carrer de la Força, a catedral e a muralha."
+      ],
+      "sources": [
+        {
+          "name": "Time Out: convento de Sant Domènec",
+          "url": "https://www.timeout.com/girona/things-to-do/convent-de-sant-domenec"
+        },
+        {
+          "name": "Wikimedia Commons: Escalinata de Sant Martí",
+          "url": "https://commons.wikimedia.org/wiki/Category:Escalinata_de_Sant_Mart%C3%AD"
+        }
+      ],
+      "look": [
+        "O arco sob o Palau dels Agullana.",
+        "A escadaria e a fachada de Sant Martí."
+      ]
+    },
+    {
+      "see": 12,
+      "name": "Parque de la Devesa",
+      "photo": "sight-girona-devesa",
+      "text": [
+        "É o maior parque urbano da Catalunha, com cerca de 40 hectares, a oeste do centro histórico, onde se encontram os rios Ter, Güell e Onyar. São mais de 2.500 árvores, quase todas plátanos, plantados por volta de 1850 em alamedas que formam um bosque geométrico.",
+        "Antes era um terreno arenoso e sujeito a enchentes, usado para pasto e lenha. É daí que vem o nome: devesa é uma área de vegetação destinada ao gado. A crença de que os plátanos foram plantados pelos franceses não é verdadeira.",
+        "Tombada como jardim histórico desde 1943, a Devesa é o lugar para descansar do sobe e desce do centro antigo."
+      ],
+      "sources": [
+        {
+          "name": "Patrimoni Cultural da Generalitat: parque da Devesa",
+          "url": "https://patrimoni.gencat.cat/en/collection/la-devesa-park"
+        },
+        {
+          "name": "Prefeitura de Girona: itinerário sobre a Devesa",
+          "url": "https://web.girona.cat/documents/d/guest/itinerari-accio-climatica-12"
+        }
+      ],
+      "look": [
+        "A altura dos troncos, que crescem muito retos por estarem próximos."
+      ]
+    },
+    {
+      "see": 13,
+      "name": "Cenários de filmes e séries",
+      "photo": "sight-girona-filmagens",
+      "text": [
+        "A série mais associada a Girona é Game of Thrones: em 2015, por pouco mais de duas semanas, o centro antigo virou parte dos Sete Reinos para a sexta temporada, com barris, carroças e bancas de mercado nas ruas.",
+        "A escadaria da catedral representou o Grande Septo, e a área dos Banhos Árabes virou Braavos. Também foram usados Sant Pere de Galligants, a Plaça dels Jurats, o carrer de Ferran el Catòlic, o Call, o alto de Sant Domènec e o Portal de Sobreportes.",
+        "A graça é reconhecer as cenas enquanto você passeia, mas lembre que cada um desses lugares tem uma história bem mais longa que a da série. As duas torres do portal, por exemplo, guardam uma das antigas entradas da cidade romana."
+      ],
+      "sources": [
+        {
+          "name": "Patrimoni Cultural da Generalitat: gravações em Girona",
+          "url": "https://patrimoni.gencat.cat/en/node/1955"
+        },
+        {
+          "name": "Wikipédia em inglês: Girona Cathedral",
+          "url": "https://en.wikipedia.org/wiki/Girona_Cathedral"
+        },
+        {
+          "name": "Wikipédia em catalão: Muralles de Girona",
+          "url": "https://ca.wikipedia.org/wiki/Muralles_de_Girona"
+        }
+      ],
+      "look": [
+        "A escadaria da catedral.",
+        "Os arredores dos Banhos Árabes e de Sant Pere."
+      ]
+    },
+    {
+      "see": 14,
+      "name": "Temps de Flors",
+      "photo": "sight-girona-temps-de-flors",
+      "text": [
+        "Uma vez por ano, normalmente em maio, Girona se enche de instalações de flores. A exposição tem mais de 70 anos e cresceu até ocupar mais de uma centena de espaços, entre ruas, praças, monumentos e pátios.",
+        "A escadaria da catedral é o centro das atenções, com um desenho novo a cada edição. Muitos pátios e edifícios que você normalmente só veria por fora abrem as portas.",
+        "É bonito e muito concorrido. Se sua viagem coincidir com as datas, reserve hospedagem e trens com antecedência, chegue cedo e conte com filas nos pontos mais famosos."
+      ],
+      "sources": [
+        {
+          "name": "Prefeitura de Girona: revista Temps de Flors 2026",
+          "url": "https://tempsdeflors.girona.cat/docs/revista_tempsdeflors_2026.pdf"
+        },
+        {
+          "name": "3CatInfo: Temps de Flors 2026",
+          "url": "https://www.3cat.cat/3catinfo/temps-de-flors-2026-a-girona-5-novetats-que-no-et-pots-perdre/noticia/3407052/"
+        }
+      ]
+    }
+  ]
+}

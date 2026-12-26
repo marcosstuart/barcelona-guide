@@ -52,5 +52,45 @@ export type Sight = {
   text: string[]
   look?: string[]
   sources: { name: string; url: string }[]
+  /** Imperdíveis dentro do item (brinquedos, salas, trilhas, obras), cada um com texto e foto próprios */
+  highlights?: { name: string; text: string[]; photo?: string | null }[]
 }
 export type SightFile = { place: string; items: Sight[] }
+
+/** Trilha concreta de uma ficha (src/data/trails.json). Campo sem fonte fica null: nunca se estima. */
+export type Trail = {
+  id: string
+  /** id da ficha */
+  place: string
+  nome: string
+  tipo: 'linear' | 'circular' | 'ida-e-volta'
+  de: string
+  ate: string
+  distanciaKm: number | null
+  duracao: string | null
+  desnivelM: number | null
+  dificuldade: 'fácil' | 'moderada' | 'exigente' | null
+  sinalizacao: string | null
+  resumo: string
+  quando: string | null
+  comoChegar: string | null
+  /** id em photos-sights.json */
+  photo: string | null
+  sources: { name: string; url: string }[]
+  infoUrl: string
+}
+
+/** Uma forma de ir de transporte público: de onde sai, que linha, onde descer. `to: null` = parada de descida não confirmada. */
+export type TransitOption = {
+  /** Estação ou parada de saída; vazio no transporte urbano, que sai de onde a pessoa estiver */
+  from?: string
+  line: string
+  /** Onde descer e o que pegar nas baldeações */
+  via?: string
+  to: string | null
+  /** Da descida até o lugar */
+  lastLeg?: string
+  /** De onde sai a volta */
+  back?: string
+  source: { from?: string; line: string; via?: string; to?: string; lastLeg?: string; back?: string }
+}

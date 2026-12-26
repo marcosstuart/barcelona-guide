@@ -1,6 +1,6 @@
 /** Minha viagem: viagens guardadas só neste dispositivo, e o código de partilha por link. */
 import { useSyncExternalStore } from 'react'
-import { places, bases } from './engine'
+import { places, bases } from './engine.ts'
 import type { Trip } from './types'
 
 const KEY = 'barcelona-guide-viagens'
@@ -61,6 +61,7 @@ export function clean(v: any): Trip | null {
         ...(typeof s.at === 'string' && HHMM.test(s.at) ? { at: s.at } : {}),
         ...(s.lock ? { lock: true } : {}),
         ...(Number.isFinite(s.rmin) && s.rmin > 0 ? { rmin: Math.round(s.rmin) } : {}),
+        ...(s.fora === true ? { fora: true } : {}),
       }
     }),
   }))
@@ -79,7 +80,7 @@ export function clean(v: any): Trip | null {
     lunch: v.lunch !== false,
     ...(v.walk ? { walk: true } : {}),
     days,
-    out: (Array.isArray(v.out) ? v.out : []).filter((o: any) => o && okPlace(o.p)).slice(0, 60).map((o: any) => ({ p: o.p, why: String(o.why ?? '').slice(0, 200), ...(Number.isFinite(o.min) && o.min >= 5 && o.min <= 1440 ? { min: Math.round(o.min) } : {}), ...(typeof o.at === 'string' && HHMM.test(o.at) ? { at: o.at } : {}) })),
+    out: (Array.isArray(v.out) ? v.out : []).filter((o: any) => o && okPlace(o.p)).slice(0, 60).map((o: any) => ({ p: o.p, why: String(o.why ?? '').slice(0, 200), ...(Number.isFinite(o.min) && o.min >= 5 && o.min <= 1440 ? { min: Math.round(o.min) } : {}), ...(typeof o.at === 'string' && HHMM.test(o.at) ? { at: o.at } : {}), ...(o.fora === true ? { fora: true } : {}) })),
     done,
     ...(typeof v.src === 'string' ? { src: v.src.slice(0, 60) } : {}),
     edited: Number.isFinite(v.edited) ? v.edited : Date.now(),

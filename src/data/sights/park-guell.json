@@ -1,0 +1,212 @@
+{
+  "place": "park-guell",
+  "items": [
+    {
+      "see": 0,
+      "name": "Escadaria principal",
+      "photo": "sight-park-guell-escadaria",
+      "text": [
+        "A entrada principal fica na Carrer d'Olot, entre dois pavilhões de portaria com telhados cobertos de cacos de cerâmica. Um deles servia de portaria, com sala de espera e cabine telefônica; o outro hoje faz parte do museu de história da cidade. Dali você já vê a escadaria e, acima dela, as colunas da Sala Hipóstila.",
+        "A escadaria é dupla e sobe ladeada por muros com ameias. A água de uma fonte escorre pelos três lances, alimentada originalmente por uma cisterna sob a sala de cima. No caminho aparecem formas fantásticas, o emblema da Catalunha e o famoso dragão.",
+        "Embaixo dos terraços laterais há duas grutas. A da direita servia de abrigo de espera e se apoia numa coluna central cônica."
+      ],
+      "look": [
+        "Os medalhões com o nome do parque no muro de entrada.",
+        "Os portões de ferro em forma de folha de palmeira, que não eram do projeto: vieram da Casa Vicens, outra obra de Gaudí.",
+        "O banco em forma de teatro grego no último lance, abrigado sob as colunas."
+      ],
+      "sources": [
+        {
+          "name": "Park Güell (oficial): entrada e pavilhões",
+          "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/entrance-pavilions"
+        },
+        {
+          "name": "Park Güell (oficial): escadaria do dragão",
+          "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/dragon-stairway"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "El Drac",
+      "photo": "sight-park-guell-drac",
+      "text": [
+        "No meio da escadaria está o morador mais fotografado do parque. Chamam de Drac, o dragão, mas também de salamandra, e o corpo inteiro é coberto de trencadís, o mosaico feito com cacos de cerâmica.",
+        "Ele não é só enfeite: pela boca sai o excesso de água da cisterna que fica sob a praça. A chuva que cai lá em cima é recolhida por um canal escondido e guardada nesse reservatório.",
+        "A figura virou o emblema do parque e é associada ao elemento fogo na alquimia. Foi restaurada em 2007. Como fica na escada, o espaço em volta é disputado: tenha paciência para a foto."
+      ],
+      "look": [
+        "As manchas de cor do mosaico vistas de perto: cada pedaço foi cortado para acompanhar as curvas do bicho."
+      ],
+      "sources": [
+        {
+          "name": "Park Güell (oficial): escadaria do dragão",
+          "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/dragon-stairway"
+        },
+        {
+          "name": "Park Güell (oficial): Sala Hipóstila",
+          "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/hypostyle-room"
+        },
+        {
+          "name": "Wikipédia em inglês: Park Güell",
+          "url": "https://en.wikipedia.org/wiki/Park_G%C3%BCell"
+        },
+        {
+          "name": "Wikipédia em catalão: Park Güell",
+          "url": "https://ca.wikipedia.org/wiki/Park_G%C3%BCell"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Sala Hipóstila",
+      "photo": "sight-park-guell-sala-hipostila",
+      "text": [
+        "Imaginada como o mercado do condomínio, a sala tem 86 colunas estriadas, inspiradas na ordem dórica. As de dentro são verticais; as da borda se inclinam e acompanham uma linha ondulada, o que foge bastante da regra clássica.",
+        "A parte de baixo é revestida de cacos brancos, e o teto é feito de pequenas cúpulas de tijolo cobertas de mosaico. Nele há 14 medalhões coloridos de Josep Maria Jujol, ajudante de Gaudí, nos pontos onde faltam colunas: o projeto previa 100. Jujol usou até porcelana, pedaço de boneca e vidro colorido.",
+        "A sala também faz parte do sistema de água: ela sustenta a praça de cima, e a chuva escoa dali para a cisterna subterrânea."
+      ],
+      "look": [
+        "Os medalhões no teto: olhe para cima.",
+        "As cabeças de leão na beirada de fora, que funcionam como gárgulas.",
+        "Os vãos onde faltam colunas, que formam uma espécie de três naves, como numa igreja."
+      ],
+      "sources": [
+        {
+          "name": "Park Güell (oficial): Sala Hipóstila",
+          "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/hypostyle-room"
+        },
+        {
+          "name": "Wikipédia em catalão: Park Güell",
+          "url": "https://ca.wikipedia.org/wiki/Park_G%C3%BCell"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Plaça de la Natura",
+      "photo": "sight-park-guell-placa-natura",
+      "text": [
+        "A grande esplanada no centro do parque se chamava originalmente Teatro Grego: a ideia era montar ali espetáculos ao ar livre, que o público poderia ver também dos terraços em volta.",
+        "Parece um platô natural, mas é artificial. Uma parte foi escavada na rocha, e a outra está apoiada sobre as colunas da Sala Hipóstila. Do lado da montanha, um muro de contenção termina em grandes capitéis em forma de palmeira.",
+        "Do lado oposto fica o banco ondulado, que faz as vezes de guarda-corpo, com a cidade aberta à frente."
+      ],
+      "look": [
+        "Os capitéis em forma de palmeira no muro do fundo."
+      ],
+      "sources": [
+        {
+          "name": "Park Güell (oficial): Plaça de la Natura",
+          "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/greek-theatre"
+        },
+        {
+          "name": "Park Güell (oficial): Sala Hipóstila",
+          "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/hypostyle-room"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Banco de trencadís",
+      "photo": "sight-park-guell-banco",
+      "text": [
+        "O banco que contorna a praça serpenteia por cerca de 150 metros. Foi desenhado por Josep Maria Jujol, discípulo e colaborador de Gaudí, e coberto com cacos de cerâmica e vidro.",
+        "O desenho é pensado para o corpo e para a conversa: as curvas formam pequenos recantos onde um grupo se senta quase de frente, em vez de todo mundo enfileirado.",
+        "Vale andar de uma ponta à outra, porque as combinações de cor e desenho vão mudando. Ao mesmo tempo ele é o parapeito da praça, então de vários trechos você tem vista."
+      ],
+      "look": [
+        "Os fragmentos com desenhos e pedaços de louça misturados aos cacos lisos.",
+        "O contorno visto de um dos extremos, que lembra o corpo de uma serpente."
+      ],
+      "sources": [
+        {
+          "name": "Park Güell (oficial): Plaça de la Natura",
+          "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/greek-theatre"
+        },
+        {
+          "name": "Wikipédia em catalão: Park Güell",
+          "url": "https://ca.wikipedia.org/wiki/Park_G%C3%BCell"
+        },
+        {
+          "name": "Wikipédia em inglês: Park Güell",
+          "url": "https://en.wikipedia.org/wiki/Park_G%C3%BCell"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Viadutos de pedra",
+      "photo": "sight-park-guell-viadutos",
+      "text": [
+        "Gaudí planejou três viadutos, com cerca de 5 metros de largura, para levar as carruagens da entrada até o Turó de les Tres Creus, o ponto mais alto. São o de Baixo, o do Meio e o de Cima (Pont de Baix, Pont del Mig e Pont de Dalt).",
+        "Em vez de cortar o morro, eles acompanham o relevo. Usam a pedra bruta tirada do próprio terreno, em colunas inclinadas e abóbadas que lembram troncos, palmeiras, estalactites e grutas. Cada viaduto resolve o equilíbrio de um jeito.",
+        "Por baixo formam galerias com sombra; por cima, são caminhos arrematados por canteiros plantados. É a parte do parque em que arquitetura e montanha mais se confundem."
+      ],
+      "look": [
+        "Passe por baixo e por cima do mesmo viaduto: parecem duas construções diferentes.",
+        "A inclinação das colunas."
+      ],
+      "sources": [
+        {
+          "name": "Park Güell (oficial): caminhos e viadutos",
+          "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/roadways-paths-viaducts"
+        },
+        {
+          "name": "Wikipédia em catalão: Park Güell",
+          "url": "https://ca.wikipedia.org/wiki/Park_G%C3%BCell"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Casa-Museu Gaudí",
+      "photo": "sight-park-guell-casa-museu",
+      "text": [
+        "Esta casa foi erguida como modelo do tipo de moradia que Eusebi Güell queria vender no loteamento. A iniciativa partiu do empreiteiro das obras do parque, Josep Pardo i Casanovas, e o projeto é de Francesc Berenguer i Mestres, amigo e colaborador de Gaudí.",
+        "Em 1906 o pai de Gaudí adquiriu a casa, e o arquiteto se mudou para lá com a família. Ficou até 1925, um ano antes de morrer, já no fim vivendo para a obra da Sagrada Família.",
+        "A associação Amics de Gaudí comprou o imóvel e o abriu como casa-museu em 1963. Atenção: a entrada é separada da visita ao parque, então confira antes se você quer incluí-la."
+      ],
+      "look": [
+        "A torre com telhado pontiagudo, visível do parque."
+      ],
+      "sources": [
+        {
+          "name": "Park Güell (oficial): Casa-Museu Gaudí",
+          "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/gaudi-museum-house"
+        },
+        {
+          "name": "Wikipédia em catalão: Park Güell",
+          "url": "https://ca.wikipedia.org/wiki/Park_G%C3%BCell"
+        },
+        {
+          "name": "Wikipédia em inglês: Park Güell",
+          "url": "https://en.wikipedia.org/wiki/Park_G%C3%BCell"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Mirantes",
+      "photo": "sight-park-guell-mirantes",
+      "text": [
+        "O parque fica numa colina, e há vistas de vários pontos. A mais à mão é a da própria Plaça de la Natura, olhando por cima do banco para os pavilhões da entrada e a cidade.",
+        "Para ir mais alto, suba até o Turó de les Tres Creus, a 182 metros acima do nível do mar, o ponto mais elevado do parque. Lá há três cruzes de pedra num monumento que lembra um calvário; o lugar tinha sido pensado originalmente para uma capela.",
+        "De cima dá para avistar a Sagrada Família, a Torre Glòries, Montjuïc e o Mediterrâneo. É subida com escadas, então vá com calçado firme."
+      ],
+      "sources": [
+        {
+          "name": "Park Güell (oficial): caminhos e viadutos",
+          "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/roadways-paths-viaducts"
+        },
+        {
+          "name": "Wikipédia em inglês: Park Güell",
+          "url": "https://en.wikipedia.org/wiki/Park_G%C3%BCell"
+        },
+        {
+          "name": "Park Güell (oficial): Plaça de la Natura",
+          "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/greek-theatre"
+        }
+      ]
+    }
+  ]
+}

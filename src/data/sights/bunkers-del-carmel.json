@@ -1,0 +1,134 @@
+{
+  "place": "bunkers-del-carmel",
+  "items": [
+    {
+      "see": 0,
+      "name": "Vista panorâmica",
+      "photo": "sight-bunkers-del-carmel-panorama",
+      "text": [
+        "O Turó de la Rovira tem cerca de 262 metros de altitude e oferece uma vista de 360 graus sobre a planície de Barcelona. De um lado você tem a cidade inteira descendo até o mar; do outro, os morros vizinhos, o bairro do Carmel e a serra de Collserola.",
+        "Antes de virar mirante, o morro foi povoado ibérico abandonado, área de plantio de alfarrobeiras, amendoeiras e vinhas, lugar de casas de veraneio e pedreira. O nome popular, búnkeres, vem dos restos militares no topo.",
+        "Para chegar, o museu responsável indica o ônibus 22, e o trecho final é uma subida a pé. O espaço não é acessível para pessoas com mobilidade reduzida."
+      ],
+      "look": [
+        "Os outros morros que formam a sequência com este, como o do Carmel."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Turó de la Rovira",
+          "url": "https://ca.wikipedia.org/wiki/Tur%C3%B3_de_la_Rovira"
+        },
+        {
+          "name": "MUHBA (Museu d'História de Barcelona): Turó de la Rovira",
+          "url": "https://barcelona.cat/museuhistoria/en/heritages/els-espais-del-museu/turo-de-la-rovira"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Sagrada Família",
+      "photo": "sight-bunkers-del-carmel-sagrada-familia",
+      "text": [
+        "Daqui a Sagrada Família é o ponto de referência mais fácil: procure o grupo de torres que sobe muito acima dos quarteirões, na direção do mar. Ver a basílica de longe ajuda a entender o tamanho dela em relação à cidade.",
+        "A obra começou em 1882 e Antoni Gaudí dedicou a ela grande parte da vida. A torre central, de Jesus Cristo, com 172,5 metros, teve a última peça colocada em fevereiro de 2026 e foi inaugurada em junho do mesmo ano.",
+        "Muitas fotos antigas, como a que ilustra este item, ainda mostram guindastes e a silhueta sem a torre central."
+      ],
+      "look": [
+        "A torre central, a mais alta, com a cruz no topo."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em inglês: Sagrada Família",
+          "url": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
+        },
+        {
+          "name": "MUHBA (Museu d'História de Barcelona): Turó de la Rovira",
+          "url": "https://barcelona.cat/museuhistoria/en/heritages/els-espais-del-museu/turo-de-la-rovira"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Eixample",
+      "photo": "sight-bunkers-del-carmel-eixample",
+      "text": [
+        "É daqui que o desenho de Ildefons Cerdà faz sentido. O plano de expansão da cidade, aprovado em 1859 e iniciado em 1860, cobriu o terreno além das muralhas com uma grade de ruas que aparece, lá de cima, como riscos paralelos até o mar.",
+        "Os quarteirões são quadrados de cerca de 113 metros de lado, com os cantos cortados em chanfros de 45 graus para melhorar a visibilidade no trânsito. A rua padrão tinha 20 metros de largura, metade para a pista e metade para as calçadas.",
+        "Algumas avenidas fogem da regra, como o Passeig de Gràcia, com 60 metros, e a Gran Via, com 50."
+      ],
+      "look": [
+        "As poucas linhas diagonais que cortam a grade."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Pla Cerdà",
+          "url": "https://ca.wikipedia.org/wiki/Pla_Cerd%C3%A0"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Porto e Mediterrâneo",
+      "photo": "sight-bunkers-del-carmel-mar",
+      "text": [
+        "Olhe para a linha do mar e procure o morro de Montjuïc: é uma elevação isolada bem junto à água, com o castelo no alto. O porto comercial fica atrás e ao lado dele.",
+        "Seguindo a costa na direção das duas torres altas e gêmeas da Vila Olímpica, você tem a frente marítima renovada para os Jogos de 1992, onde antes havia muita indústria e instalações portuárias.",
+        "A vista mostra por que o porto e a defesa antiaérea importavam tanto: quem estava aqui em cima enxergava o que vinha pelo mar."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em inglês: Port Vell",
+          "url": "https://en.wikipedia.org/wiki/Port_Vell"
+        },
+        {
+          "name": "MUHBA (Museu d'História de Barcelona): Turó de la Rovira",
+          "url": "https://barcelona.cat/museuhistoria/en/heritages/els-espais-del-museu/turo-de-la-rovira"
+        },
+        {
+          "name": "Wikipédia em catalão: Turó de la Rovira",
+          "url": "https://ca.wikipedia.org/wiki/Tur%C3%B3_de_la_Rovira"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Estruturas militares",
+      "photo": "sight-bunkers-del-carmel-baterias",
+      "text": [
+        "Barcelona começou a ser bombardeada pelo ar em fevereiro de 1937, e as autoridades republicanas instalaram neste topo uma bateria antiaérea, construída em 1938, com quatro canhões Vickers de 105 mm.",
+        "Depois da guerra, a área virou moradia. O bairro de barracas conhecido como Los Cañones reaproveitou postos de comando e dormitórios militares e só foi desmontado em 1990, quando o barraquismo foi erradicado no distrito.",
+        "O conjunto foi recuperado e aberto em 2011 como espaço do Museu de História de Barcelona, com o Pavilhão dos Oficiais, o Pavilhão da Tropa, o posto de comando, painéis no local e a exposição sobre a cidade bombardeada e a cidade informal do pós-guerra. Em 2012, a intervenção dividiu o primeiro lugar do Prêmio Europeu do Espaço Público Urbano."
+      ],
+      "look": [
+        "As bases circulares onde ficavam os canhões.",
+        "Restos de pisos e paredes das antigas casas."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Turó de la Rovira",
+          "url": "https://ca.wikipedia.org/wiki/Tur%C3%B3_de_la_Rovira"
+        },
+        {
+          "name": "MUHBA (Museu d'História de Barcelona): Turó de la Rovira",
+          "url": "https://barcelona.cat/museuhistoria/en/heritages/els-espais-del-museu/turo-de-la-rovira"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Pôr do sol",
+      "photo": "sight-bunkers-del-carmel-por-do-sol",
+      "text": [
+        "O fim do dia é o momento mais procurado: o sol baixa do lado de Collserola e as luzes da cidade vão se acendendo até o mar. Vale ficar uns minutos depois que o sol some para ver essa troca.",
+        "A fama tem consequência: o lugar lota, e o acesso ao topo está sujeito a horários e restrições da prefeitura. Confira as regras atuais antes de subir, para não chegar com o recinto fechando.",
+        "Lembre que há bairros residenciais em volta. Leve um agasalho, leve seu lixo embora e evite barulho na descida."
+      ],
+      "sources": [
+        {
+          "name": "MUHBA (Museu d'História de Barcelona): Turó de la Rovira",
+          "url": "https://barcelona.cat/museuhistoria/en/heritages/els-espais-del-museu/turo-de-la-rovira"
+        }
+      ]
+    }
+  ]
+}

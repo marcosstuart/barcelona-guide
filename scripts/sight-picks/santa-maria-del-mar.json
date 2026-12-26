@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "interior",
+    "title": "Santa Maria del Mar, Barcelona 09.jpg",
+    "alt": "Naves altas e colunas octogonais de Santa Maria del Mar, vistas em direção ao presbitério",
+    "caption": "A nave em direção ao presbitério"
+  },
+  {
+    "slug": "vitrais",
+    "title": "Santa María del Mar 2997.jpg",
+    "alt": "Três vitrais coloridos sob arcos ogivais",
+    "caption": "Vitrais das naves laterais"
+  },
+  {
+    "slug": "altar",
+    "title": "Main altar - Santa Maria del Mar - Catalonia 2014.JPG",
+    "alt": "Altar-mor com a imagem da Virgem entre as colunas do presbitério",
+    "caption": "O altar-mor atual"
+  },
+  {
+    "slug": "fachada",
+    "title": "Main facade - Basílica de Santa Maria del Mar - Barcelona 2014.jpg",
+    "alt": "Fachada gótica com rosácea, portal e duas torres octogonais",
+    "caption": "Fachada principal"
+  },
+  {
+    "slug": "praca",
+    "title": "Plaça de Santa Maria - panoramio.jpg",
+    "alt": "Mesas ao ar livre e casas antigas na Plaça de Santa Maria",
+    "caption": "A praça diante da basílica"
+  },
+  {
+    "slug": "terracos",
+    "title": "Santa Maria del Mar roof.JPG",
+    "alt": "Telhado de tijolos da basílica com Barcelona ao fundo",
+    "caption": "Os telhados de Santa Maria del Mar"
+  }
+]

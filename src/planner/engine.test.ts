@@ -1,5 +1,6 @@
 /** Testes do motor de "Minha viagem". Executar: node src/planner/engine.test.ts */
 import * as e from './engine.ts'
+import { decodeTrip, encodeTrip } from './store.ts'
 import raw from '../data/planner.json' with { type: 'json' }
 import type { Mode, NewTrip, Pace, Plan, PlanDay, Row, Trip } from './types'
 
@@ -420,6 +421,61 @@ group('F', () => {
   check('F: days 0 → 1', e.createTrip({ ...o, days: 0 }).days.length === 1)
   check('F: days 99 → 21', e.createTrip({ ...o, days: 99 }).days.length === 21)
   try { const n = e.createTrip({ ...o, days: NaN }); if (!n.days.length) note('days: NaN gera viagem sem dias', '') } catch (x) { note('createTrip({days: NaN}) lança exceção (withDays não filtra NaN)', String(x).slice(0, 120)) }
+})
+
+// ───── entrar ou só por fora, e custo ─────
+group('G: por fora e custo', () => {
+  const ids = ['passeig-de-gracia', 'casa-batllo', 'la-pedrera']
+  const base = { date: '2027-03-10', days: 1, from: 'barcelona', to: 'barcelona', mode: 'tp' as Mode, pace: 'equilibrado' as Pace, places: ids }
+  const inside = e.createTrip(base), outside = e.createTrip({ ...base, fora: ids })
+  const a = e.plan(inside).days[0], b = e.plan(outside).days[0]
+  check('G: por fora muito mais curto', a.visitMin - b.visitMin >= 120 && b.visitMin <= a.visitMin / 2, [a.visitMin, b.visitMin])
+  check('G: fora só em "ambos"', J(stopsOf(outside).filter(s => s.fora).map(s => s.p).sort()) === J(['casa-batllo', 'la-pedrera']))
+  check('G: duração de fora = foraMin em qualquer ritmo', PACES.every(pace => visits(e.plan({ ...outside, pace }).days[0]).filter(r => r.fora).every(r => r.min === r.place.fora!.min && r.state === 'recomendacao')))
+  check('G: custo entrando', a.cost.eur === 58 && a.cost.unknown === 0, a.cost)
+  check('G: custo por fora', b.cost.eur === 0 && b.cost.unknown === 0, b.cost)
+  const k = stopsOf(outside).find(s => s.p === 'casa-batllo')!.k
+  check('G: min manual vence', visits(e.plan(e.patchStop(outside, k, { min: 45 })).days[0]).find(r => r.stop.k === k)!.min === 45)
+  check('G: patchStop volta a entrar', !stopsOf(e.patchStop(outside, k, { fora: false })).find(s => s.k === k)!.fora)
+
+  // dia em que o Sant Pau / Palau estariam fechados ou fora de horário
+  const late = manual([['sagrada-familia']], { start: '23:00' })
+  const lateK = late.days[0].stops[0].k
+  const lateOut = e.patchStop(e.patchStop(late, lateK, { fora: true }), lateK, { at: '08:00' })
+  check('G: entrando tarde avisa fechado', kinds(e.plan(late).days[0]).includes('fechado'))
+  const lp = e.plan(lateOut).days[0]
+  check('G: por fora sem fechado, reserva nem hora marcada', !kinds(lp).some(x => ['fechado', 'fecha-cedo', 'abre-depois', 'reserva', 'hora-marcada', 'horario-desconhecido'].includes(x)) && !visits(lp)[0].fixed, kinds(lp))
+  let closedFound = 0
+  for (const p of e.places.filter(p => p.modo === 'ambos')) for (let n = 0; n < 366; n++) {
+    const t = manual([[p.id]], { date: plusDays('2027-01-01', n) })
+    if (!kinds(e.plan(t).days[0]).includes('fechado')) continue
+    closedFound++
+    check('G: fechado não vale por fora', !kinds(e.plan(e.patchStop(t, t.days[0].stops[0].k, { fora: true })).days[0]).includes('fechado'), p.id)
+  }
+  console.log(`G: ${closedFound} casos de dia fechado conferidos por fora`)
+
+  const mix = manual([['casa-batllo', 'poblet'], ['sagrada-familia']])
+  const m = e.plan(mix)
+  check('G: desconhecido não vira zero', m.days[0].cost.eur === 29 && m.days[0].cost.unknown === 1 && visits(m.days[0]).find(r => r.place.id === 'poblet')!.cost.eur === null, m.days[0].cost)
+  check('G: total da viagem', m.cost.eur === 55 && m.cost.unknown === 1, m.cost)
+  check('G: texto do total', e.costText(m.cost) === 'pelo menos 55 € por pessoa, mais 1 ingresso sem preço no guia', e.costText(m.cost))
+  check('G: só desconhecido não diz zero', !e.costText({ eur: 0, unknown: 2 }).includes('0 €'))
+  check('G: pulado não conta', e.plan(e.mark(mix, mix.days[0].stops[0].k, 'pulado')).days[0].cost.eur === 0)
+
+  check('G: organise preserva fora', stopsOf(e.organise(outside)).filter(s => s.fora).length === 2)
+  const big = e.createTrip({ ...base, days: 3, places: ['sagrada-familia', 'park-guell', 'casa-batllo', 'la-pedrera'], fora: ['casa-batllo', 'la-pedrera'] })
+  check('G: organise preserva fora (3 dias)', stopsOf(e.organise(big)).filter(s => s.fora).length === 2)
+  const back = decodeTrip(encodeTrip(outside))!
+  check('G: link preserva fora', stopsOf(back).filter(s => s.fora).length === 2, back)
+  const removed = e.removeDay(e.addDay(outside, 0), 0)
+  check('G: ficou de fora guarda fora', removed.out.filter(o => o.fora).length === 2 && decodeTrip(encodeTrip(removed))!.out.filter(o => o.fora).length === 2)
+  check('G: restore preserva fora', stopsOf(e.restore(removed, 'casa-batllo')).find(s => s.p === 'casa-batllo')?.fora === true)
+
+  const pg = manual([['park-guell', 'gracia']])
+  const pgOut: Trip = { ...pg, days: [{ ...pg.days[0], stops: pg.days[0].stops.map(s => ({ ...s, fora: true })) }] }
+  const x = visits(e.plan(pg).days[0]), y = visits(e.plan(pgOut).days[0])
+  check('G: so-entrar e livre ignoram fora', J(x.map(r => [r.min, r.cost.eur, r.open.text])) === J(y.map(r => [r.min, r.cost.eur, r.open.text])) && !y.some(r => r.fora))
+  check('G: roteiro entra por padrão', e.routes.every(r => stopsOf(e.fromRoute(r.id, { date: '2027-03-10' })).every(s => !s.fora)))
 })
 
 // ───── tempos ─────

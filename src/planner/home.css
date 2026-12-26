@@ -2,7 +2,7 @@
 .mv-section { margin-top: 56px; scroll-margin-top: 20px; }
 .mv-section > h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
 .mv-status { margin: 6px 0; min-height: 1.4em; }
-.mv-empty { max-width: 34em; border-top: 1px solid var(--line); padding-top: 20px; }
+.mvh-empty { max-width: 34em; border-top: 1px solid var(--line); padding-top: 20px; }
 
 .mv-trips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 0 32px; }
 .mv-trip { border-top: 1px solid var(--line); padding-block: 20px; overflow-wrap: anywhere; }
@@ -10,14 +10,14 @@
 .mv-trip p { margin: 0 0 8px; }
 .mv-facts { display: flex; flex-wrap: wrap; gap: 2px 18px; color: var(--soft); font-size: .9375rem; }
 .mv-now { border-top: 3px solid var(--clay); }
-.mv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.mv-actions p { flex-basis: 100%; }
+.mvh-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.mvh-actions p { flex-basis: 100%; }
 
 .mv-new { max-width: 860px; }
-.mv-step { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 20px; }
-.mv-field, .mv-places fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.mv-field { margin-top: 20px; }
-.mv-field legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.mvh-step { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 20px; }
+.mvh-field, .mv-places fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.mvh-field { margin-top: 20px; }
+.mvh-field legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 .mv-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px; }
 .mv-option, .mv-item { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; }
 .mv-option { align-items: flex-start; padding: 12px 14px; border: 1px solid #b5a68c; border-radius: var(--r); }
@@ -47,5 +47,5 @@
 
 .mv-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 32px; }
 .mv-submit p { margin: 0; }
-.mv-error { flex-basis: 100%; color: var(--clay-dark); font-weight: 600; }
-.mv-error:empty { position: absolute; }
+.mvh-error { flex-basis: 100%; color: var(--clay-dark); font-weight: 600; }
+.mvh-error:empty { position: absolute; }

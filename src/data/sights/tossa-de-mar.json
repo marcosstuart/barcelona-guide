@@ -1,0 +1,387 @@
+{
+  "place": "tossa-de-mar",
+  "items": [
+    {
+      "see": 0,
+      "name": "Vila Vella e muralhas medievais",
+      "photo": "sight-tossa-de-mar-vila-vella",
+      "text": [
+        "A Vila Vella é o bairro murado sobre o cabo de Tossa e o principal motivo para vir até aqui. É apontada como o único povoado medieval fortificado que continua de pé no litoral catalão, e foi declarada monumento nacional em 1931.",
+        "A origem está numa carta de povoamento de 1187, dada pelo abade do mosteiro de Ripoll, que previa um recinto fortificado no monte. A muralha tem cerca de 300 metros de perímetro e conserva sete torres redondas, com acréscimos e reparos de várias épocas, sobretudo depois da destruição por tropas francesas em 1285.",
+        "Dentro, as ruas são estreitas, tortas e seguem a inclinação do morro, com casas em boa parte dos séculos XV e XVI. Entre ruelas, muralha, ruínas e farol, reserve de duas a três horas sem pressa e use calçado firme, porque há subida e pedra irregular."
+      ],
+      "look": [
+        "O portão duplo em arco ao lado da Torre das Horas, a entrada verdadeira, com grade de correr.",
+        "As ameias retangulares com seteiras no alto da muralha."
+      ],
+      "highlights": [
+        {
+          "name": "Torre das Horas e o portão de entrada",
+          "photo": "sight-tossa-de-mar-torre-hores",
+          "text": [
+            "É a torre do meio da muralha, ao lado da entrada da vila. O nome vem de ter abrigado o único relógio público do lugar.",
+            "O acesso original é um portão duplo de arcos redondos protegido por ela, com grade levadiça. A abertura junto à Torre d'en Joanàs é artificial e bem mais recente."
+          ]
+        },
+        {
+          "name": "Plaça d'Armes",
+          "photo": "sight-tossa-de-mar-placa-armes",
+          "text": [
+            "Logo depois do primeiro portão você chega à pracinha que servia de pátio de armas. Uma escada encostada na muralha leva ao caminho de ronda no alto, e um segundo portão fortificado dá acesso ao povoado."
+          ]
+        },
+        {
+          "name": "Caminho sobre a muralha",
+          "photo": "sight-tossa-de-mar-adarve",
+          "text": [
+            "A muralha tem uma passarela pelo lado de dentro, o antigo caminho dos vigias. Dali você entende o desenho da defesa e vê de um lado os telhados e, do outro, a praia e a cidade nova."
+          ]
+        },
+        {
+          "name": "Ruínas da antiga igreja de Sant Vicenç",
+          "photo": "sight-tossa-de-mar-igreja-velha",
+          "text": [
+            "No alto do morro está a primeira paróquia, uma construção gótica do século XV erguida sobre uma igreja românica anterior. Só a abside e a sacristia ainda têm cobertura.",
+            "A paróquia atual, também dedicada a Sant Vicenç, fica na vila nova, fora das muralhas."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Enciclopèdia.cat: Castell i Vila Vella",
+          "url": "https://www.enciclopedia.cat/catalunya-romanica/castell-i-vila-vella-tossa-de-mar"
+        },
+        {
+          "name": "Femturisme: um passeio por Tossa de Mar",
+          "url": "https://femturisme.cat/ca/rutes/una-passejada-per-tossa-de-mar"
+        },
+        {
+          "name": "Wikipédia em catalão: Tossa de Mar",
+          "url": "https://ca.wikipedia.org/wiki/Tossa_de_Mar"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Torres defensivas e mirantes sobre a baía",
+      "photo": "sight-tossa-de-mar-mirante-baia",
+      "text": [
+        "Subir pela Vila Vella é ir colecionando vistas: a curva da Platja Gran, os telhados da vila, a enseada do Codolar e a costa recortada dos dois lados do cabo.",
+        "Três torres se destacam das outras por serem mais altas e terem coroamento saliente: Joanàs, das Horas e do Codolar. Provavelmente tinham três pisos com abóbadas de pedra, alcançados pelo alto da muralha.",
+        "Os mirantes fazem parte do mesmo passeio pela vila murada. Conte mais ou menos uma hora se quiser ir parando nos principais."
+      ],
+      "highlights": [
+        {
+          "name": "Torre d'en Joanàs",
+          "photo": "sight-tossa-de-mar-torre-joanas",
+          "text": [
+            "Fica na ponta leste da muralha, plantada sobre as rochas acima do mar. É a torre que aparece na maioria das imagens de Tossa e domina a baía."
+          ]
+        },
+        {
+          "name": "Torre do Codolar (de l'Homenatge)",
+          "photo": "sight-tossa-de-mar-torre-codolar",
+          "text": [
+            "É a torre do lado oeste, ao lado do antigo palácio do governador, hoje museu. Ela vigia a prainha do Codolar, lá embaixo."
+          ]
+        },
+        {
+          "name": "Mirante da estátua de Ava Gardner",
+          "photo": "sight-tossa-de-mar-ava-gardner",
+          "text": [
+            "Num terraço dentro da Vila Vella está a estátua de bronze em tamanho natural da atriz, obra de Ció Abellí instalada em 1998.",
+            "A homenagem lembra as filmagens de Pandora and the Flying Dutchman em Tossa, em 1950. Vale parar também pela vista sobre a vila nova."
+          ]
+        },
+        {
+          "name": "Mirador sobre a baía no passeio da Vila Vella",
+          "photo": "sight-tossa-de-mar-mirante-passeio",
+          "text": [
+            "No passeio que acompanha a base da muralha há um mirante sobre a baía, bom para uma parada antes ou depois da subida. Dali você vê a praia inteira e os barcos ancorados."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Enciclopèdia.cat: Castell i Vila Vella",
+          "url": "https://www.enciclopedia.cat/catalunya-romanica/castell-i-vila-vella-tossa-de-mar"
+        },
+        {
+          "name": "Femturisme: um passeio por Tossa de Mar",
+          "url": "https://femturisme.cat/ca/rutes/una-passejada-per-tossa-de-mar"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Far de Tossa",
+      "photo": "sight-tossa-de-mar-far",
+      "text": [
+        "O farol ocupa o ponto mais alto do cabo, dentro do recinto murado, a cerca de 60 metros sobre o mar. No mesmo lugar havia um castelo, depois transformado em moinho de vento e demolido em 1917 para a obra.",
+        "Ele começou a funcionar em agosto de 1917, para cobrir um trecho escuro da costa entre os faróis de Calella e Palamós. A lente veio da Inglaterra, da firma Chance Brothers. A luz passou de gasolina a acetileno e depois a eletricidade, e desde 1999 opera sozinha, sem faroleiro morando ali.",
+        "As salas sem uso técnico abrigam, desde 2003, um centro de interpretação sobre os faróis do Mediterrâneo. Para subir, ver o entorno e visitar a exposição, reserve cerca de uma hora e confirme antes se o centro está aberto."
+      ],
+      "look": [
+        "O prédio quadrado em estilo neoclássico, com a torre central e a lanterna.",
+        "A vista para a baía e para a costa ao sair da sala."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Far de Tossa",
+          "url": "https://ca.wikipedia.org/wiki/Far_de_Tossa"
+        },
+        {
+          "name": "Femturisme: um passeio por Tossa de Mar",
+          "url": "https://femturisme.cat/ca/rutes/una-passejada-per-tossa-de-mar"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Platja Gran",
+      "photo": "sight-tossa-de-mar-platja-gran",
+      "text": [
+        "É a praia principal, em frente ao centro, com a vista mais famosa de Tossa: a areia dourada e grossa terminando aos pés do cabo murado, que a fecha de um lado.",
+        "Tem cerca de 385 metros de comprimento por 50 de largura, segundo o portal oficial de turismo da Espanha, com duchas, banheiros e aluguel de guarda-sóis e de equipamentos náuticos na temporada. Por ser urbana, fica muito cheia no verão.",
+        "Serve tanto para um banho rápido entre a visita à Vila Vella e o almoço quanto para meio dia de praia. Os barcos de passeio costeiro costumam sair daqui."
+      ],
+      "look": [
+        "Os barcos puxados para a areia, lembrança da vila de pescadores.",
+        "A Torre d'en Joanàs sobre as rochas, no fim da praia."
+      ],
+      "sources": [
+        {
+          "name": "Spain.info: Platja Gran",
+          "url": "https://www.spain.info/es/playa/platja-gran-tossa/"
+        },
+        {
+          "name": "Passeios de barco com fundo de vidro em Tossa (guia de terceiros)",
+          "url": "https://app.advcollective.com/local-experts/explore-costa-brava-from-a-glass-bottom-boat-in-tossa-de-mar"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Platja d'es Codolar",
+      "photo": "sight-tossa-de-mar-codolar",
+      "text": [
+        "Do outro lado do cabo, encaixada entre a muralha e os rochedos, fica uma enseada pequena, bem mais estreita que a Platja Gran e com cara de porto de pescadores.",
+        "A areia é pouca, há muita rocha e a água costuma ser clara, o que anima quem leva máscara de mergulho. A torre do Codolar, logo acima, leva o nome da praia.",
+        "Vale descer para um mergulho ou só olhar do alto, do caminho da Vila Vella. No verão o espaço acaba cedo."
+      ],
+      "look": [
+        "Os barquinhos sobre a areia.",
+        "A vista da torre e da muralha olhando para cima."
+      ],
+      "sources": [
+        {
+          "name": "Femturisme: um passeio por Tossa de Mar",
+          "url": "https://femturisme.cat/ca/rutes/una-passejada-per-tossa-de-mar"
+        },
+        {
+          "name": "Wikipédia em catalão: Tossa de Mar",
+          "url": "https://ca.wikipedia.org/wiki/Tossa_de_Mar"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Platja Mar Menuda",
+      "photo": "sight-tossa-de-mar-mar-menuda",
+      "text": [
+        "Fica no extremo norte da baía, a uma caminhada curta do centro, e se reconhece pelos rochedos avermelhados, um deles com um pinheiro no topo.",
+        "Numa das pontas, as rochas formam uma piscininha rasa e calma que os moradores chamam de sa banyera de ses dones (a banheira das mulheres), boa para crianças. No restante, a água fica funda a poucos metros da beira.",
+        "Tem cerca de 160 metros, areia grossa, chuveiros e banheiros, e é um dos pontos preferidos para mergulho e snorkel. Conte de uma hora a meio dia."
+      ],
+      "look": [
+        "A banheira natural entre as rochas.",
+        "Os mergulhadores saindo da areia."
+      ],
+      "sources": [
+        {
+          "name": "Spain.info: praia Mar Menuda",
+          "url": "https://www.spain.info/pt_BR/praia/mar-menuda/"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Caminhadas costeiras e Camí de Ronda",
+      "photo": "sight-tossa-de-mar-cami-ronda",
+      "text": [
+        "O Camí de Ronda é a trilha que acompanha o litoral, ligando praias e enseadas. Saindo de Tossa para o norte, ela passa por uma sequência de calas entre pinheiros e falésias, parte do percurso do GR 92, a grande trilha do Mediterrâneo.",
+        "A opção mais prática é a rota circular pela Cala Pola: 7,7 km, cerca de 2h30, 290 metros de subida acumulada, classificada como fácil. Ela vai por dentro, pela pista florestal junto à riera de Tossa e pelo maciço de Ardenya-Cadiretes, e volta pela costa, chegando pela praia da Mar Menuda.",
+        "Não há trechos técnicos, mas há uma subida curta e forte no litoral e uma descida em que se pode escorregar. Leve água, chapéu e calçado com sola aderente. Outros sites dão distâncias diferentes conforme o traçado, então siga a sinalização."
+      ],
+      "highlights": [
+        {
+          "name": "Rota circular pela Cala Pola",
+          "photo": "sight-tossa-de-mar-cala-pola",
+          "text": [
+            "Nome: Ruta circular per la Cala La Pola. Sai de Tossa e volta a Tossa, com 7,7 km, cerca de 2h30 e 290 metros de desnível, fácil.",
+            "O ponto alto é a Cala Pola, uma baía de areia cercada de pinheiral, boa para descansar e nadar antes da volta."
+          ]
+        },
+        {
+          "name": "Cala Giverola",
+          "photo": "sight-tossa-de-mar-cala-giverola",
+          "text": [
+            "Mais ao norte, é uma enseada ampla de areia entre encostas verdes, com construções turísticas ao redor. Você pode combinar caminhada em um sentido e barco no outro, se a linha estiver operando."
+          ]
+        },
+        {
+          "name": "Mirante sobre as pontas da baía",
+          "photo": "sight-tossa-de-mar-ponta-mar",
+          "text": [
+            "Se você não quer uma trilha longa, o passeio pelas rochas e pelos pontos altos junto à baía já dá uma amostra do litoral recortado. Leva menos de uma hora, ida e volta."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Femturisme: rota circular pela Cala Pola",
+          "url": "https://femturisme.cat/ca/rutes/ruta-circular-per-la-cala-la-pola-a-tossa-de-mar"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Museu Municipal e vestígios arqueológicos",
+      "photo": "sight-tossa-de-mar-museu",
+      "text": [
+        "O museu fica dentro da Vila Vella, no palácio do batlle (o representante do senhor local), o edifício mais nobre do recinto, com janelas góticas. Abriu em 1º de setembro de 1935.",
+        "São duas histórias num lugar só. Uma é a arqueológica, do Paleolítico ao começo da Idade Média, com destaque para os achados da vila romana. A outra é a dos artistas europeus que passavam temporadas em Tossa nos anos 1930, a ponto de o crítico Rafael Benet chamá-la de Babel das artes.",
+        "Reserve cerca de uma hora. Atenção: o portal oficial de museus da Catalunha informava, no fim de 2026, que ele estava fechado para obras. Confirme antes de contar com a visita."
+      ],
+      "highlights": [
+        {
+          "name": "Mosaico de Vitalis",
+          "photo": "sight-tossa-de-mar-mosaico",
+          "text": [
+            "É a grande peça arqueológica: o mosaico do vestíbulo da vila romana, com uma figura de frente sob três arcos, normalmente identificada como o proprietário, Vitalis.",
+            "A inscrição diz SALVO VITALE FELIX TURISSA, algo como: se Vitalis vai bem, Turissa é feliz. Turissa é o nome antigo que deu em Tossa. Outra frase assina a oficina do mosaísta, um tal Felix."
+          ]
+        },
+        {
+          "name": "Escultura romana de mármore",
+          "photo": "sight-tossa-de-mar-escultura-romana",
+          "text": [
+            "Entre os achados ligados à vila romana há escultura em mármore de Carrara, sinal do padrão de vida de quem morava ali."
+          ]
+        },
+        {
+          "name": "Os pintores dos anos 1930 e Chagall",
+          "photo": "sight-tossa-de-mar-chagall-documentos",
+          "text": [
+            "Marc Chagall, André Masson, Jean Metzinger, Georges Kars e Olga Sacharoff estão entre os artistas que se instalaram em Tossa. Vários dos que chegaram no começo da década eram alemães, muitos de origem judaica, escapando do clima de perseguição.",
+            "A obra mais citada da coleção é O violinista celeste, pintado por Chagall em 1934."
+          ]
+        },
+        {
+          "name": "Vila romana dos Ametllers",
+          "photo": null,
+          "text": [
+            "O sítio fica fora das muralhas, na cidade, ao pé do morro de Sant Magí. Começou a ser escavado em 1914 pelo médico Ignasi Melé.",
+            "A vila existiu do fim do século I a.C. até o fim do século IV ou começo do V, com área residencial, termas, mosaicos e setor agrícola ligado sobretudo ao vinho. Peça de 20 a 30 minutos."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Museus da Catalunha (oficial): Museu Municipal de Tossa",
+          "url": "https://visitmuseum.gencat.cat/en/museum/museu-municipal-de-tossa-de-mar"
+        },
+        {
+          "name": "Femturisme: um passeio por Tossa de Mar",
+          "url": "https://femturisme.cat/ca/rutes/una-passejada-per-tossa-de-mar"
+        },
+        {
+          "name": "Enciclopèdia.cat: Vil·la dels Ametllers",
+          "url": "https://www.enciclopedia.cat/del-roma-al-romanic/villa-dels-ametllers-tossa-de-mar"
+        }
+      ]
+    },
+    {
+      "see": 8,
+      "name": "Passeios de barco pela costa",
+      "photo": "sight-tossa-de-mar-barco",
+      "text": [
+        "Do mar você vê o que não aparece da estrada: paredões, grutas, ilhotas e enseadas difíceis de alcançar a pé, além do perfil completo da Vila Vella.",
+        "Há barcos com fundo de vidro que saem da Platja Gran pela costa norte, com passagem por grutas e opção de circuito ou de trecho só até Cala Giverola, onde dá para ficar e voltar no barco seguinte.",
+        "A saída depende de mar calmo e claro e é mais frequente na temporada. Conte de uma hora a meio dia, conforme o tempo que ficar na praia de destino."
+      ],
+      "highlights": [
+        {
+          "name": "Cala Giverola de barco",
+          "photo": "sight-tossa-de-mar-giverola-mar",
+          "text": [
+            "É a parada clássica do passeio: você desce na areia, nada e pega o barco de volta mais tarde. Confira com a operadora o horário do último retorno antes de desembarcar."
+          ]
+        },
+        {
+          "name": "Enseada da Cala Pola",
+          "photo": "sight-tossa-de-mar-pola-barco",
+          "text": [
+            "No caminho para o norte, a Cala Pola mostra bem a Costa Brava de água funda junto à rocha. Quem vai de caiaque ou barco próprio costuma parar aqui."
+          ]
+        },
+        {
+          "name": "O cabo de Tossa visto do mar",
+          "photo": "sight-tossa-de-mar-cabo-mar",
+          "text": [
+            "Na saída e na volta, o barco dá o melhor ângulo do cabo: o farol no alto, a muralha descendo pela encosta e a torre sobre as pedras."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Passeios de barco com fundo de vidro em Tossa (guia de terceiros)",
+          "url": "https://app.advcollective.com/local-experts/explore-costa-brava-from-a-glass-bottom-boat-in-tossa-de-mar"
+        }
+      ]
+    },
+    {
+      "see": 9,
+      "name": "Ruas comerciais e casas do centro histórico",
+      "photo": "sight-tossa-de-mar-centro",
+      "text": [
+        "Fora das muralhas, a vila cresceu a partir do século XVI em ruas estreitas que descem até a praia. É onde estão as lojas, os bares e boa parte das casas antigas.",
+        "O trecho mais gostoso para andar sem rumo é o bairro de Sa Roqueta, colado à Vila Vella, antigo reduto de pescadores e um dos primeiros núcleos fora da muralha.",
+        "Uma a duas horas bastam, e o passeio combina bem com o fim da tarde, depois da praia."
+      ],
+      "highlights": [
+        {
+          "name": "Sa Roqueta",
+          "photo": "sight-tossa-de-mar-sa-roqueta",
+          "text": [
+            "O bairro dos pescadores guarda Can Ganga (ou Can Leandro), uma casa rural fortificada do século XVI, com portal redondo, janelas góticas e um balcão defensivo contra piratas."
+          ]
+        },
+        {
+          "name": "Igreja paroquial de Sant Vicenç",
+          "photo": "sight-tossa-de-mar-igreja-nova",
+          "text": [
+            "Neoclássica, construída na segunda metade do século XVIII para substituir a igreja do alto do morro. Os altares barrocos originais se perderam na Guerra Civil."
+          ]
+        },
+        {
+          "name": "Capela de la Verge dels Socors",
+          "photo": null,
+          "text": [
+            "Capelinha do século XVI na carrer dels Socors. A tradição conta que o marinheiro Antoni Caixa a mandou construir em agradecimento por ter sobrevivido a um naufrágio; a aparência atual vem de uma reforma do século XVIII."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Femturisme: um passeio por Tossa de Mar",
+          "url": "https://femturisme.cat/ca/rutes/una-passejada-per-tossa-de-mar"
+        },
+        {
+          "name": "Wikipédia em catalão: Tossa de Mar",
+          "url": "https://ca.wikipedia.org/wiki/Tossa_de_Mar"
+        }
+      ]
+    }
+  ]
+}

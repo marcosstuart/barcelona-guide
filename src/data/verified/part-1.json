@@ -265,7 +265,7 @@
   },
   "peratallada-pals": {
     "transport": {
-      "text": "Sem conexão direta confirmada: trem até Flaçà e ônibus Moventis. A linha 22 liga La Bisbal, Peratallada, Pals, Begur e Palafrugell.",
+      "text": "Pals tem ônibus direto (Moventis Sarfa, linha 1) desde a Estació del Nord. Para Peratallada não há ida e volta no mesmo dia. A linha 22 liga La Bisbal, Peratallada, Pals, Begur e Palafrugell.",
       "source": "https://www.moventis.es/sites/moventis/files/line/files/22_la_bisbal-pals-palafrugell_tot_any.pdf"
     },
     "needsCar": "recomendado",

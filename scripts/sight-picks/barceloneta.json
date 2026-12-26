@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "praia",
+    "title": "Promenade and beach, Platja de la Barceloneta, Barcelona, 2015.jpg",
+    "alt": "Faixa de areia da praia da Barceloneta ao lado do calçadão com palmeiras, com o Hotel W ao fundo",
+    "caption": "A praia vista junto ao calçadão"
+  },
+  {
+    "slug": "calcadao",
+    "title": "Barcelona beach boardwalk.jpg",
+    "alt": "Calçadão largo com fileiras de palmeiras ao lado do mar, com gente caminhando e torres ao fundo",
+    "caption": "O passeio marítimo no fim da tarde"
+  },
+  {
+    "slug": "ruas",
+    "title": "Carrer a la Barceloneta.JPG",
+    "alt": "Rua estreita e reta da Barceloneta, com prédios de fachadas alaranjadas e sacadas",
+    "caption": "Uma das ruas estreitas do bairro"
+  },
+  {
+    "slug": "restaurantes",
+    "title": "011 Can Solé, c. Sant Carles 4 - c. Mar 51-53 (Barcelona).jpg",
+    "alt": "Fachada de esquina do restaurante Can Solé, amarela, com esgrafiados e sacadas de ferro",
+    "caption": "Can Solé, restaurante desde 1903"
+  },
+  {
+    "slug": "port-vell",
+    "title": "015 Port Vell, al fons la Barceloneta.JPG",
+    "alt": "Veleiros ancorados no Port Vell, com os prédios da Barceloneta ao fundo",
+    "caption": "Port Vell, com a Barceloneta ao fundo"
+  },
+  {
+    "slug": "peix",
+    "title": "Barcelona - El Peix.jpg",
+    "alt": "Grande peixe dourado de estrutura metálica diante de duas torres altas e céu azul",
+    "caption": "O Peix, diante do Hotel Arts e da Torre Mapfre"
+  },
+  {
+    "slug": "hotel-w",
+    "title": "Barcelona - Hotel W Barcelona (01).jpg",
+    "alt": "Torre de vidro em forma de vela do W Barcelona contra o céu azul",
+    "caption": "O edifício-vela na ponta da praia"
+  }
+]

@@ -1,0 +1,566 @@
+{
+  "place": "mosteiros",
+  "items": [
+    {
+      "see": 0,
+      "name": "Igreja e claustro de Poblet",
+      "photo": "sight-mosteiros-poblet-claustro",
+      "text": [
+        "Poblet foi fundado em 1150 e continua habitado por monges cistercienses. A igreja e o claustro são o coração da visita: tudo na vida do mosteiro girava entre um e outro, e os dois ficam lado a lado.",
+        "A igreja já estava pronta no essencial no fim do século XII, ainda com concepção românica: três naves, abóbada apontada e quase nenhuma decoração. O claustro começou no mesmo século, pela ala encostada na igreja, e foi concluído ao longo do século XIII.",
+        "Reserve de 30 a 45 minutos só para estes dois espaços. Vale entrar na igreja por volta do meio do dia, quando a luz é mais forte."
+      ],
+      "look": [
+        "Os capitéis do claustro, só com folhas e desenhos geométricos, como pedia a regra da ordem.",
+        "O banco corrido junto à parede da igreja, onde os monges ainda fazem a leitura antes da última oração do dia."
+      ],
+      "highlights": [
+        {
+          "name": "Claustro maior e templete do lavabo",
+          "photo": "sight-mosteiros-poblet-lavabo",
+          "text": [
+            "É o pátio que liga a igreja, a sala capitular, o refeitório e a cozinha. Em frente ao refeitório há um pequeno templete com uma fonte, usado para as abluções dos monges; com o jardim em volta, a água e as plantas evocavam o paraíso."
+          ]
+        },
+        {
+          "name": "Igreja maior",
+          "photo": "sight-mosteiros-poblet-igreja",
+          "text": [
+            "Voltada para o leste, como as igrejas antigas, ela impressiona pela luz, pela cabeceira com sete capelas e pela sobriedade. O papa João XXIII lhe deu o título de basílica menor em 1963."
+          ]
+        },
+        {
+          "name": "Retábulo maior de Damià Forment",
+          "photo": "sight-mosteiros-poblet-retabulo",
+          "text": [
+            "No altar principal há um grande conjunto renascentista de alabastro branco, obra do escultor Damià Forment. O patrimônio catalão o destaca como uma das peças que você deve procurar na igreja."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Mosteiro de Poblet: igreja maior",
+          "url": "https://www.poblet.cat/ca/el-monument/esglesia-major/"
+        },
+        {
+          "name": "Mosteiro de Poblet: claustro maior",
+          "url": "https://www.poblet.cat/ca/el-monument/claustre-major/"
+        },
+        {
+          "name": "Patrimoni Cultural da Generalitat: Mosteiro de Poblet",
+          "url": "https://patrimoni.gencat.cat/en/collection/royal-monastery-santa-maria-de-poblet"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Dependências monásticas de Poblet",
+      "photo": "sight-mosteiros-poblet-dormitorio",
+      "text": [
+        "São as salas onde os monges se reuniam, comiam, dormiam e trabalhavam, distribuídas em volta do claustro. Ver essas peças é o que faz você entender o mosteiro como uma casa e não só como um monumento.",
+        "Quase tudo ficou pronto entre o século XII e o XIII. A visita é feita com um aplicativo do próprio mosteiro, então leve fones. Conte pelo menos 30 minutos para esta parte."
+      ],
+      "highlights": [
+        {
+          "name": "Sala capitular",
+          "photo": "sight-mosteiros-poblet-capitulo",
+          "text": [
+            "Depois da igreja, era o espaço mais importante: nela a comunidade lia a Regra de São Bento e realizava os atos principais, e ali eram enterrados os abades. Construída no século XIII, combina abóbadas góticas com portada e janelas de gosto ainda românico, e é tida como uma das mais belas da ordem."
+          ]
+        },
+        {
+          "name": "Dormitório dos monges",
+          "photo": "sight-mosteiros-poblet-dormitorio",
+          "text": [
+            "Do século XIII, é o primeiro espaço medieval da Catalunha a trocar a abóbada de pedra por um telhado de madeira e telhas apoiado em arcos transversais: são dezenove. Os monges dormiam todos juntos, vestidos, com uma luz acesa, e desciam direto para a igreja."
+          ]
+        },
+        {
+          "name": "Refeitório dos monges",
+          "photo": "sight-mosteiros-poblet-refeitorio",
+          "text": [
+            "Sala do século XII com abóbada levemente apontada e doze grandes janelas. Os monges se sentavam em duas fileiras, como na igreja, e comiam em silêncio ouvindo uma leitura."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Mosteiro de Poblet: sala capitular",
+          "url": "https://www.poblet.cat/ca/el-monument/sala-capitular/"
+        },
+        {
+          "name": "Mosteiro de Poblet: dormitório",
+          "url": "https://www.poblet.cat/ca/el-monument/dormitori-dels-monjos/"
+        },
+        {
+          "name": "Mosteiro de Poblet: refeitório",
+          "url": "https://www.poblet.cat/ca/el-monument/el-refetor-dels-monjos/"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Panteão real de Poblet",
+      "photo": "sight-mosteiros-poblet-panteao",
+      "text": [
+        "Em 1340, o rei Pere el Cerimoniós decidiu fazer de Poblet o panteão oficial da dinastia da Coroa de Aragão. Os túmulos ficam no cruzeiro da igreja, junto ao altar principal, suspensos sobre dois grandes arcos rebaixados, de modo que você passa por baixo deles.",
+        "De um lado estão, entre outros, Jaume I, o Conquistador, o próprio Pere el Cerimoniós com suas três rainhas e Ferran d'Antequera; do outro, Alfons el Cast, Joan I e Joan II. As figuras deitadas foram esculpidas em alabastro por artistas como Aloi e Jaume Cascalls.",
+        "O que você vê é também uma reconstrução. Depois de 1835, com o mosteiro abandonado, os túmulos foram violados em busca de joias e os restos acabaram guardados fora dali. Eles só voltaram em 1952, com os sepulcros restaurados por Frederic Marès, e a maioria das ossadas não pode ser identificada com segurança."
+      ],
+      "look": [
+        "Leões aos pés dos reis, símbolo de força, e cães aos pés das rainhas, símbolo de fidelidade."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Reial Monestir de Santa Maria de Poblet",
+          "url": "https://ca.wikipedia.org/wiki/Reial_Monestir_de_Santa_Maria_de_Poblet"
+        },
+        {
+          "name": "Patrimoni Cultural da Generalitat: Mosteiro de Poblet",
+          "url": "https://patrimoni.gencat.cat/en/collection/royal-monastery-santa-maria-de-poblet"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Arquitetura cisterciense e organização do mosteiro",
+      "photo": "sight-mosteiros-poblet-porta-real",
+      "text": [
+        "A ordem de Cister queria edifícios sóbrios, úteis e organizados segundo a rotina dos monges: igreja, claustro e, em volta dele, cada sala com sua função. Poblet mostra esse plano completo, com o que veio depois somado por fora: cimbório, muralhas, palácios.",
+        "A cara de fortaleza é obra de Pere el Cerimoniós, no século XIV. A muralha tem cerca de 608 metros de perímetro, 11 de altura e 2 de espessura, com 13 torres. Dar uma volta por fora antes de entrar ajuda a entender o tamanho do conjunto; conte uns 20 a 30 minutos."
+      ],
+      "highlights": [
+        {
+          "name": "Porta Real",
+          "photo": "sight-mosteiros-poblet-porta-real",
+          "text": [
+            "Ladeada por duas torres octogonais, era a única entrada do recinto fortificado. É o ponto da visita que mais resume a união entre mosteiro e monarquia."
+          ]
+        },
+        {
+          "name": "Muralhas e torres",
+          "photo": "sight-mosteiros-poblet-muralha",
+          "text": [
+            "As torres tinham nomes que contam a vida interna: torre das armas, do azeite, do prior, da enfermaria. O traçado, quase quadrado, acompanha de perto os edifícios monásticos."
+          ]
+        },
+        {
+          "name": "Capela de Sant Jordi",
+          "photo": "sight-mosteiros-poblet-sant-jordi",
+          "text": [
+            "Pequena capela gótica que o rei Alfons el Magnànim mandou construir a partir de Nápoles, como oferta pessoal. Ao lado fica a Porta Daurada, do fim do século XV, onde a comunidade recebia os visitantes ilustres."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Mosteiro de Poblet: torres e muralha",
+          "url": "https://www.poblet.cat/ca/el-monument/torres-i-muralla/"
+        },
+        {
+          "name": "Mosteiro de Poblet: história do monumento",
+          "url": "https://www.poblet.cat/ca/el-monument/historia/"
+        },
+        {
+          "name": "Mosteiro de Poblet: capela de Sant Jordi",
+          "url": "https://www.poblet.cat/ca/el-monument/capella-de-sant-jordi/"
+        },
+        {
+          "name": "Mosteiro de Poblet: palácio do abade",
+          "url": "https://www.poblet.cat/ca/el-monument/palau-abat/"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Igreja e claustro de Santes Creus",
+      "photo": "sight-mosteiros-sc-claustro",
+      "text": [
+        "Santes Creus foi fundado em 1160, à beira do rio Gaià, e é o único dos mosteiros da Rota do Cister sem vida monástica hoje. A igreja, começada em 1174 e consagrada em 1211, tem planta em cruz latina, três naves e pouca escultura, no espírito austero da ordem.",
+        "O claustro principal é o contrário: começado em 1313 com apoio do rei Jaume II e da rainha Blanca d'Anjou, e concluído em 1341 sob a direção do escultor Reinard des Fonoll, é gótico e cheio de figuras. É considerado o primeiro claustro gótico da Coroa de Aragão.",
+        "Reserve perto de uma hora: metade para a igreja e metade para percorrer as quatro galerias do claustro olhando os capitéis."
+      ],
+      "look": [
+        "Na galeria sul, o elefante, o macaco, os grifos e o homem verde, uma cara de cuja boca saem ramos.",
+        "Na galeria leste, o canteiro com as ferramentas na mão, que alguns historiadores veem como autorretrato de Fonoll."
+      ],
+      "highlights": [
+        {
+          "name": "Capitéis do claustro gótico",
+          "photo": "sight-mosteiros-sc-claustro",
+          "text": [
+            "Há animais, sereias, harpias, cenas bíblicas, brasões e monstros. Procure, na coluna do canto entre as galerias sul e oeste, a história do Gênesis, da criação de Adão e Eva à expulsão do paraíso."
+          ]
+        },
+        {
+          "name": "O lavabo",
+          "photo": "sight-mosteiros-sc-lavabo",
+          "text": [
+            "Templete hexagonal dos séculos XII e XIII, no estilo cisterciense mais puro, com capitéis só de folhas. Os monges lavavam as mãos na fonte circular antes das refeições."
+          ]
+        },
+        {
+          "name": "Portada e interior da igreja",
+          "photo": "sight-mosteiros-sc-fachada",
+          "text": [
+            "A entrada principal é românica, e as ameias lá em cima foram acrescentadas quando o mosteiro foi fortificado, por volta de 1376. Dentro, olhe a rosácea da cabeceira, de cerca de 1193, com vitrais que estão entre os mais antigos conservados da ordem."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Guia de visita oficial de Santes Creus (Patrimoni Cultural, em inglês)",
+          "url": "https://patrimoni.gencat.cat/en/monuments/content/download/2303/file/Guide%20of%20visit%20English"
+        },
+        {
+          "name": "Patrimoni Cultural da Generalitat: Mosteiro de Santes Creus",
+          "url": "https://patrimoni.gencat.cat/en/collection/royal-monastery-santes-creus"
+        },
+        {
+          "name": "Wikipédia em catalão: Monestir de Santes Creus",
+          "url": "https://ca.wikipedia.org/wiki/Monestir_de_Santes_Creus"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Túmulos reais de Santes Creus",
+      "photo": "sight-mosteiros-sc-tumba-pere",
+      "text": [
+        "Antes de Poblet virar panteão, Santes Creus já guardava reis. De cada lado do cruzeiro da igreja há um grande túmulo sob um baldaquino gótico: um de Pere el Gran, morto em 1285, e o outro de Jaume II e Blanca d'Anjou.",
+        "A restauração de 2010 permitiu estudar os sepulcros e revelou que os restos de Pere el Gran e de Blanca d'Anjou tinham chegado intactos, algo único entre os reis e rainhas da Coroa de Aragão. A nobreza catalã também quis ficar por perto, em sarcófagos no claustro."
+      ],
+      "highlights": [
+        {
+          "name": "Túmulo de Pere el Gran",
+          "photo": "sight-mosteiros-sc-tumba-pere",
+          "text": [
+            "O rei repousa numa grande urna de pórfiro que alguns historiadores datam da época do imperador Constantino. É um sepulcro real que nunca foi violado. Ao lado está a lápide simples do almirante Roger de Llúria."
+          ]
+        },
+        {
+          "name": "Túmulo de Jaume II e Blanca d'Anjou",
+          "photo": null,
+          "text": [
+            "Encomendado em 1312, segue o modelo do túmulo vizinho e acrescenta as figuras do rei e da rainha deitadas sobre o telhado do baldaquino, inspiradas no panteão francês de Saint-Denis."
+          ]
+        },
+        {
+          "name": "Ossários da nobreza no claustro",
+          "photo": "sight-mosteiros-sc-ossarios",
+          "text": [
+            "Nos nichos das galerias estão famílias como os Cervelló, os Montcada e os Queralt, várias ligadas à conquista de Maiorca. Na galeria norte fica o sarcófago de Guillema de Montcada, personagem de uma lenda de guerreira invicta."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Guia de visita oficial de Santes Creus (Patrimoni Cultural, em inglês)",
+          "url": "https://patrimoni.gencat.cat/en/monuments/content/download/2303/file/Guide%20of%20visit%20English"
+        },
+        {
+          "name": "Patrimoni Cultural da Generalitat: Mosteiro de Santes Creus",
+          "url": "https://patrimoni.gencat.cat/en/collection/royal-monastery-santes-creus"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Sala capitular e espaços monásticos de Santes Creus",
+      "photo": "sight-mosteiros-sc-capitulo",
+      "text": [
+        "A partir do claustro você entra nas salas da rotina monástica e, do lado sul, na residência que os reis mandaram fazer dentro do mosteiro. É o melhor lugar para comparar a vida austera dos monges com o gosto da corte.",
+        "Alguns espaços, como a antiga enfermaria, não são visitáveis, e o antigo scriptorium, com duas grandes colunas, abre para o audiovisual sobre o mundo de Cister. Conte de 40 minutos a uma hora."
+      ],
+      "highlights": [
+        {
+          "name": "Sala capitular",
+          "photo": "sight-mosteiros-sc-capitulo",
+          "text": [
+            "Todos os dias os monges se sentavam nos bancos de pedra para ouvir um capítulo da Regra. As nervuras da abóbada saem de quatro colunas centrais como folhas de uma palmeira."
+          ]
+        },
+        {
+          "name": "Dormitório",
+          "photo": "sight-mosteiros-sc-dormitorio",
+          "text": [
+            "Sobre a sala capitular, uma nave de 46 metros por 11, construída entre 1191 e 1225, com onze arcos sustentando o telhado e nenhuma coluna no meio. Uma escada levava direto à igreja."
+          ]
+        },
+        {
+          "name": "Palácio Real",
+          "photo": "sight-mosteiros-sc-palacio",
+          "text": [
+            "Começado por iniciativa de Pere el Gran e concluído em 1310, é um exemplo do gótico civil catalão: pátio aberto, escadaria, galeria de colunas finas e teto de madeira pintado. Repare na coluna de pórfiro e nos animais esculpidos na balaustrada."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Guia de visita oficial de Santes Creus (Patrimoni Cultural, em inglês)",
+          "url": "https://patrimoni.gencat.cat/en/monuments/content/download/2303/file/Guide%20of%20visit%20English"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "A paisagem agrícola do Alt Camp",
+      "photo": "sight-mosteiros-sc-paisagem",
+      "text": [
+        "Os cistercienses precisavam de água e de terra para viver do próprio trabalho. O lugar de Santes Creus foi doado à comunidade em 1160 justamente por isso, depois de duas tentativas frustradas em outros pontos: havia o rio Gaià e terras suficientes para sustentar o mosteiro.",
+        "A partir dali os monges ampliaram seus domínios dos dois lados do rio e também em comarcas distantes, explorando granjas e hortas. A água ainda era canalizada para regar, mover moinhos e abastecer a cozinha e os lavatórios.",
+        "Antes ou depois da visita, afaste-se um pouco para ver o conjunto no meio das plantações e das colinas. Dez ou quinze minutos bastam."
+      ],
+      "look": [
+        "O contraste entre os campos em volta e o perfil fortificado do mosteiro."
+      ],
+      "sources": [
+        {
+          "name": "Guia de visita oficial de Santes Creus (Patrimoni Cultural, em inglês)",
+          "url": "https://patrimoni.gencat.cat/en/monuments/content/download/2303/file/Guide%20of%20visit%20English"
+        },
+        {
+          "name": "Wikipédia em catalão: Monestir de Santes Creus",
+          "url": "https://ca.wikipedia.org/wiki/Monestir_de_Santes_Creus"
+        }
+      ]
+    },
+    {
+      "see": 8,
+      "name": "Igreja românica de Sant Pere de Rodes",
+      "photo": "sight-mosteiros-spr-igreja",
+      "text": [
+        "A igreja foi construída entre os séculos X e XI para receber peregrinos atraídos pelas relíquias, e é a grande razão para subir até aqui: pela originalidade, é uma peça excepcional do românico catalão.",
+        "A nave central tem abóbada de berço a 16 metros de altura, apoiada num sistema de pilares com dois andares de colunas. Os capitéis coríntios e os arcos com entrelaçados parecem lembrar de propósito a arquitetura romana.",
+        "Reserve cerca de 30 minutos, incluindo o deambulatório e a cripta."
+      ],
+      "look": [
+        "Os degraus e passagens que compensam o terreno em declive: de um lado a rocha foi rebaixada, do outro houve aterro de até quatro metros."
+      ],
+      "highlights": [
+        {
+          "name": "Nave e capitéis",
+          "photo": "sight-mosteiros-spr-capiteis",
+          "text": [
+            "Olhe primeiro o conjunto das colunas sobrepostas e depois aproxime-se dos capitéis, com folhas de acanto, volutas, animais e desenhos geométricos."
+          ]
+        },
+        {
+          "name": "Cripta e deambulatório",
+          "photo": null,
+          "text": [
+            "O deambulatório é o corredor em volta do presbitério por onde os peregrinos veneravam as relíquias guardadas embaixo. A cripta conserva, na parede oeste, um pilar que talvez seja o único resto da igreja anterior. Os nichos funerários dos acessos podem ter guardado Tasi, o grande protetor do mosteiro no século X, e seu filho Hildesind, o primeiro abade."
+          ]
+        },
+        {
+          "name": "A portada do Mestre de Cabestany",
+          "photo": "sight-mosteiros-spr-cabestany",
+          "text": [
+            "Na entrada da galilé havia, em meados do século XII, uma portada de mármore com cenas da vida de Cristo, obra da oficina do Mestre de Cabestany. Foi saqueada no começo do século XIX: no local restam pequenos fragmentos e cópias, e peças originais estão no Museu Frederic Marès, em Barcelona."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Guia de visita oficial de Sant Pere de Rodes (Patrimoni Cultural, em inglês)",
+          "url": "https://patrimoni.gencat.cat/en/monuments/content/download/514/file/Guide%20visit%20english"
+        },
+        {
+          "name": "Patrimoni Cultural: conjunto monumental de Sant Pere de Rodes",
+          "url": "https://patrimoni.gencat.cat/en/monuments/monuments/sant-pere-de-rodes-monumental-complex"
+        },
+        {
+          "name": "Wikipédia em catalão: Monestir de Sant Pere de Rodes",
+          "url": "https://ca.wikipedia.org/wiki/Monestir_de_Sant_Pere_de_Rodes"
+        }
+      ]
+    },
+    {
+      "see": 9,
+      "name": "Claustro e dependências de Sant Pere de Rodes",
+      "photo": "sight-mosteiros-spr-claustro",
+      "text": [
+        "O mosteiro foi montado em degraus na encosta, e as dependências se organizam em volta do claustro e da igreja. Abandonado pelos monges em 1798, o conjunto se arruinou e foi saqueado; o que você percorre hoje resulta de restaurações do século XX, sobretudo das obras entre 1989 e 1999.",
+        "São vários níveis e muitas escadas. Para ver claustros, torres e salas com calma, conte perto de uma hora. A sala capitular, a despensa e a sacristia não são visitáveis."
+      ],
+      "highlights": [
+        {
+          "name": "Os dois claustros",
+          "photo": "sight-mosteiros-spr-claustro",
+          "text": [
+            "Há um claustro sobre outro. O inferior, do século XI, foi enterrado para dar lugar ao novo e só reapareceu nas escavações de 1989, com restos de pintura mural, como um leão e um Calvário. O superior, do século XII, foi quase todo refeito, e a parte de 1997 usa materiais que se distinguem dos antigos de propósito."
+          ]
+        },
+        {
+          "name": "Campanário do século XII",
+          "photo": "sight-mosteiros-spr-campanario",
+          "text": [
+            "Com 27 metros e planta quadrada, tem três andares; o último mostra a decoração de arquinhos de estilo lombardo, típica dos campanários catalães daquela época."
+          ]
+        },
+        {
+          "name": "Refeitório",
+          "photo": null,
+          "text": [
+            "Fica no lado sul do claustro, com abóbada apontada. O tamanho indica que a comunidade quase nunca passou de vinte monges. No fim da galeria está o lavabo e, ao lado, uma parede com pedras em espinha de peixe, técnica dos séculos X e XI."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Guia de visita oficial de Sant Pere de Rodes (Patrimoni Cultural, em inglês)",
+          "url": "https://patrimoni.gencat.cat/en/monuments/content/download/514/file/Guide%20visit%20english"
+        },
+        {
+          "name": "Patrimoni Cultural: conjunto monumental de Sant Pere de Rodes",
+          "url": "https://patrimoni.gencat.cat/en/monuments/monuments/sant-pere-de-rodes-monumental-complex"
+        }
+      ]
+    },
+    {
+      "see": 10,
+      "name": "Estruturas defensivas e ruínas em volta",
+      "photo": "sight-mosteiros-spr-torre",
+      "text": [
+        "Sant Pere de Rodes não era um retiro isolado, mas um senhorio feudal. O patrimônio catalão resume o conjunto em três peças: o mosteiro, de quem rezava; a vila de Santa Creu, de quem produzia; e o castelo de Verdera, de quem combatia.",
+        "Os muros com ameias e a torre de defesa você vê na própria visita. Vila e castelo ficam fora, ligados por caminhos curtos; some de 15 minutos a mais de uma hora, conforme o que escolher."
+      ],
+      "highlights": [
+        {
+          "name": "Torre de defesa",
+          "photo": "sight-mosteiros-spr-torre",
+          "text": [
+            "Também com 27 metros, não tinha porta no térreo: entrava-se pelo primeiro andar. No alto restam os apoios de uma galeria de madeira de onde se vigiava e se defendia o mosteiro."
+          ]
+        },
+        {
+          "name": "Vila de Santa Creu de Rodes",
+          "photo": "sight-mosteiros-spr-santa-helena",
+          "text": [
+            "Povoado de comerciantes e artesãos que chegou a ter cerca de 250 habitantes e tinha mercado aos domingos desde o século XIII. Foi abandonado em meados do século XVI. Restam bases de casas, ruas, dois portões da muralha e a igreja de Santa Helena, com partes do século IX. O caminho sai do estacionamento no início do acesso a pé, leva 15 minutos ida e volta e é fácil."
+          ]
+        },
+        {
+          "name": "Castelo de Sant Salvador de Verdera",
+          "photo": "sight-mosteiros-spr-castelo",
+          "text": [
+            "Acima do mosteiro, documentado desde o século IX, teve a maior parte do que se vê reconstruída em 1283. Restam muralhas, a base de uma torre, uma cisterna e uma latrina medieval junto ao penhasco."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Patrimoni Cultural: conjunto monumental de Sant Pere de Rodes",
+          "url": "https://patrimoni.gencat.cat/en/monuments/monuments/sant-pere-de-rodes-monumental-complex"
+        },
+        {
+          "name": "Guia de visita oficial de Sant Pere de Rodes (Patrimoni Cultural, em inglês)",
+          "url": "https://patrimoni.gencat.cat/en/monuments/content/download/514/file/Guide%20visit%20english"
+        },
+        {
+          "name": "Patrimoni Cultural: itinerários em volta do mosteiro (PDF em catalão)",
+          "url": "https://patrimoni.gencat.cat/fr/monuments/content/download/513/file/Itineraris%20al%20voltant"
+        }
+      ]
+    },
+    {
+      "see": 11,
+      "name": "Mirantes sobre o Port de la Selva e o Cap de Creus",
+      "photo": "sight-mosteiros-spr-mirante",
+      "text": [
+        "A posição do mosteiro, num degrau da serra de Verdera, dá vista para todo o trecho de costa ao norte do cabo de Creus, com as baías do Port de la Selva e de Llançà. Já se vê muito dos terraços do próprio conjunto.",
+        "Quem quer mais tem duas opções: um passeio plano até o Coll del Bosc ou a subida ao castelo, de onde a vista é de 360 graus. Venha em dia claro e conte com vento."
+      ],
+      "highlights": [
+        {
+          "name": "Terraço da sobreclaustra",
+          "photo": "sight-mosteiros-spr-vista-mar",
+          "text": [
+            "Dentro da visita, na parte construída sobre o claustro, do lado oposto à torre de defesa, há um ponto de observação sobre o litoral ao norte do cabo, o castelo e as antigas hortas."
+          ]
+        },
+        {
+          "name": "Coll del Bosc",
+          "photo": null,
+          "text": [
+            "Um caminho plano sai do mosteiro para leste e em cerca de 15 minutos chega a um pequeno estacionamento. Dali você domina a Selva de Mar, o vale de Sant Romà e o litoral norte do cabo de Creus. Dificuldade baixa."
+          ]
+        },
+        {
+          "name": "Alto do castelo de Verdera",
+          "photo": "sight-mosteiros-spr-baia-roses",
+          "text": [
+            "Do topo se veem a baía de Roses, a planície do Empordà, os Pireneus, Llançà, o Port de la Selva, a Selva de Mar e até a ponta do cabo de Creus."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Patrimoni Cultural: conjunto monumental de Sant Pere de Rodes",
+          "url": "https://patrimoni.gencat.cat/en/monuments/monuments/sant-pere-de-rodes-monumental-complex"
+        },
+        {
+          "name": "Wikipédia em catalão: Monestir de Sant Pere de Rodes",
+          "url": "https://ca.wikipedia.org/wiki/Monestir_de_Sant_Pere_de_Rodes"
+        },
+        {
+          "name": "Prefeitura do Port de la Selva: trilha até o castelo de Verdera",
+          "url": "https://www.elportdelaselva.cat/en/tourism/what-to-do/hiking-trails/hiking-trail-from-the-monastery-of-sant-pere-de-rodes-to-verdera-castle/"
+        },
+        {
+          "name": "Patrimoni Cultural: itinerários em volta do mosteiro (PDF em catalão)",
+          "url": "https://patrimoni.gencat.cat/fr/monuments/content/download/513/file/Itineraris%20al%20voltant"
+        }
+      ]
+    },
+    {
+      "see": 12,
+      "name": "Trilhas na serra de Verdera",
+      "photo": "sight-mosteiros-spr-trilha-castelo",
+      "text": [
+        "O mosteiro está dentro do Parque Natural do Cap de Creus, e há um ponto de informação do parque no antigo palácio do abade. O folheto oficial do monumento propõe caminhos curtos que saem da porta; ele informa duração e dificuldade, mas não distância nem desnível.",
+        "A encosta é seca, pedregosa e exposta. Use calçado que segure bem o pé, leve água, não saia das trilhas e não faça fogo."
+      ],
+      "highlights": [
+        {
+          "name": "Subida ao castelo de Sant Salvador",
+          "photo": "sight-mosteiros-spr-trilha-castelo",
+          "text": [
+            "A imperdível. Sai das escadas na praça de acesso ao mosteiro, pegando o caminho da direita, e sobe por uma trilha sinuosa em cerca de 25 minutos até as ruínas, a cerca de 630 metros de altitude. Ida e volta: 60 minutos; dificuldade média a alta, com o último trecho mais íngreme. No alto há precipícios, então atenção com crianças."
+          ]
+        },
+        {
+          "name": "Font dels Monjos e vale de Santa Creu",
+          "photo": "sight-mosteiros-spr-fonte",
+          "text": [
+            "A fonte fica logo abaixo do mosteiro, a 2 minutos, numa pracinha sob plátanos centenários, com água gelada o ano todo. Em frente sai uma trilha que desce em cerca de uma hora até o vale de Santa Creu; a volta, subindo, toma perto de duas horas."
+          ]
+        },
+        {
+          "name": "Caminho até a Selva de Mar",
+          "photo": null,
+          "text": [
+            "Parte da esplanada do Coll del Bosc e chega ao povoado de la Selva de Mar. São cerca de uma hora de descida e uma hora e meia de subida, então planeje a volta."
+          ]
+        },
+        {
+          "name": "Camí de ronda em volta do mosteiro",
+          "photo": null,
+          "text": [
+            "Percurso fácil de 30 minutos a uma hora que mostra por fora o hospital de peregrinos, os terraços de vinha, as hortas, o sistema de água e os enormes contrafortes. O folheto pede cuidado no trecho entre a sequeira (o canal de água) e os contrafortes."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Patrimoni Cultural: itinerários em volta do mosteiro (PDF em catalão)",
+          "url": "https://patrimoni.gencat.cat/fr/monuments/content/download/513/file/Itineraris%20al%20voltant"
+        },
+        {
+          "name": "Prefeitura do Port de la Selva: trilha até o castelo de Verdera",
+          "url": "https://www.elportdelaselva.cat/en/tourism/what-to-do/hiking-trails/hiking-trail-from-the-monastery-of-sant-pere-de-rodes-to-verdera-castle/"
+        }
+      ]
+    }
+  ]
+}

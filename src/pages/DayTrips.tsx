@@ -1,5 +1,7 @@
 import { Suspense, lazy } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { TransitSteps } from '../components/TransitSteps'
+import type { TransitOption } from '../data/types'
 import type { Line, Pin } from '../components/MapView'
 import { Block8, Credit, Icon, Picture, ShareButton } from '../components/ui'
 import { access, dayTrips, overnight, type Access, type DayTrip } from '../data/day-trips'
@@ -7,6 +9,8 @@ import transportJson from '../data/practical/transport.json'
 import linesJson from '../data/trips-lines.json'
 import type { DayPlan } from '../data/trip-plans'
 import { seasons, trips, type SeasonId } from '../data/trips'
+import { TrailLinks } from '../components/TrailList'
+import { trailsInStep } from '../data/trails'
 import { tasteAt } from '../food'
 import { findPlace, heroOf, photoById, placeUrl, useTitle } from '../lib'
 import { verifiedOf } from '../region'
@@ -19,22 +23,30 @@ const roads = linesJson as unknown as Record<string, { m: number; min: number; l
 /** validity: período em que o horário vale, como a fonte o dá. timetable: data do horário publicado. validUntil: fim da validade.
  *  unclearDate: data guardada sem se saber se é a do horário ou a da consulta; não é data de verificação. */
 type Info = string | { text: string; source?: string; validity?: string; timetable?: string; validUntil?: string; unclearDate?: string }
-type Transport = { mode?: Info; from?: Info; duration?: Info; changes?: Info; frequency?: Info; lastReturn?: Info; price?: Info; local?: Info; parking?: Info; visit?: Info; pending?: string[] }
+type Transport = { mode?: Info; from?: Info; duration?: Info; changes?: Info; frequency?: Info; lastReturn?: Info; price?: Info; local?: Info; parking?: Info; visit?: Info; pending?: string[]; options?: TransitOption[] }
 const transport = transportJson as unknown as Record<string, Transport>
 const rows: [keyof Transport, string][] = [['mode', 'Transporte'], ['from', 'Partida'], ['duration', 'Duração'], ['changes', 'Baldeações'], ['frequency', 'Frequência'], ['lastReturn', 'Última volta'], ['price', 'Passagem'], ['local', 'No local'], ['parking', 'Estacionamento'], ['visit', 'Entradas e horários']]
 
 export const roadTime = (min: number) => { const r = Math.round(min / 5) * 5, h = Math.floor(r / 60), m = r % 60; return [h && `${h} h`, m && `${m} min`].filter(Boolean).join(' ') }
 export const roadText = (key: string) => { const r = roads[key]; return r && `cerca de ${Math.round(r.m / 1000)} km e ${roadTime(r.min)} ao volante, sem trânsito nem paradas` }
 
+/** Só as instruções de saída, linha e descida de um ou mais destinos. */
+export const Transit = ({ ids }: { ids: string[] }) => <>{ids.map(id => <TransitSteps key={id} options={transport[id]?.options} />)}</>
+/** Chaves de transport.json para as fichas cujo id não é o mesmo. */
+export const transitIds = (id: string) => ({
+  'la-molina-masella': ['la-molina'], 'vallter-port-del-comte': ['vallter', 'port-del-comte'], 'cap-de-creus-aiguamolls': ['cap-de-creus', 'aiguamolls'], mosteiros: ['poblet', 'santes-creus'], 'peratallada-pals': ['peratallada', 'pals'],
+  'costa-brava': ['tossa-de-mar', 'palamos', 'begur', 'l-escala'], 'la-patum': ['berga'], 'santa-tecla': ['tarragona'], 'carnaval-sitges': ['sitges'],
+} as Record<string, string[]>)[id] ?? [id]
 /** Factos de transporte com fonte; o que falta aparece como "por confirmar". */
 export function TransportInfo({ id }: { id: string }) {
   const t = transport[id]
   if (!t) return null
   return (
     <>
+      <TransitSteps options={t.options} />
       <dl>{rows.map(([k, label]) => {
         const f = t[k] as Info | undefined
-        if (!f) return null
+        if (!f || (k === 'from' && t.options?.length)) return null
         const o = typeof f === 'string' ? { text: f, source: undefined, validity: undefined } : f
         return <div key={k}><dt>{label}</dt><dd>{o.text[0].toUpperCase() + o.text.slice(1)}{o.validity && ` (${o.validity})`} {o.source && <a href={o.source} target="_blank" rel="noreferrer">Fonte</a>}</dd></div>
       })}</dl>
@@ -51,7 +63,7 @@ export function Plan({ plan, from = 'De casa.', to = 'De volta a casa.' }: { pla
       <p className="plan-pace">{pace[plan.pace]}</p>
       <ol className="plan">
         <li className="plan-edge"><span className="plan-at">Partida</span><p>{from}</p></li>
-        {plan.steps.map(s => <li key={s.at + s.what}><span className="plan-at">{s.at}</span><p>{s.what}{s.stay && <span className="plan-stay">{s.stay}</span>}</p></li>)}
+        {plan.steps.map(s => <li key={s.at + s.what}><span className="plan-at">{s.at}</span><p>{s.what}{s.stay && <span className="plan-stay">{s.stay}</span>}</p><TrailLinks ids={trailsInStep(s.what)} /></li>)}
         <li className="plan-edge"><span className="plan-at">Fim do dia</span><p>{to}</p></li>
       </ol>
       {plan.alt && <p className="trip-meta"><strong>Se for preciso mudar:</strong> {plan.alt}</p>}

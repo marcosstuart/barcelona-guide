@@ -1,4 +1,5 @@
 import { Suspense, lazy, useState } from 'react'
+import { TransitSteps } from '../components/TransitSteps'
 import { Icon } from '../components/ui'
 import { busStop, home } from '../data/home'
 import { useTitle } from '../lib'
@@ -33,6 +34,10 @@ export default function Arrive() {
         <div>
           <h2 id="h-bus">1. De ônibus</h2>
           <p>O <strong>Aerobús</strong> liga os dois terminais ao centro, 24 horas por dia, todos os dias do ano. A viagem demora 30 a 35 minutos. <Src href="https://aerobusbarcelona.es/en/faqs/" /></p>
+          <TransitSteps options={[{
+            from: 'Aeroporto, saída do desembarque (T1 ou T2)', line: 'Aerobús A1 (do T1) ou A2 (do T2)', to: 'Plaça Universitat', lastLeg: 'Cerca de 300 m a pé, 5 min', back: 'Plaça Catalunya ou Carrer Sepúlveda (não é em Plaça Universitat)',
+            source: { line: 'https://aerobusbarcelona.es/en/faqs/' },
+          }]} />
           <ol className="steps">
             <li>Veja em que terminal você vai desembarcar. No <strong>T1</strong>, pegue a linha <strong>A1</strong>. No <strong>T2</strong>, a linha <strong>A2</strong>. Siga as placas «Aerobús» na saída do desembarque.</li>
             <li>Compre a passagem na internet, na máquina do ponto ou no próprio ônibus, com cartão ou dinheiro.</li>

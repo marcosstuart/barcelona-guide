@@ -37,6 +37,14 @@ function SightItem({ line, sight }: { line: string; sight: Sight }) {
           {photo && <figure><SightPhoto photo={photo} size="full" /><figcaption>{photo.caption}. <Credit photo={photo} /></figcaption></figure>}
           {sight.text.map(p => <p key={p}>{p}</p>)}
           {!!sight.look?.length && <><h4>Repare em</h4><ul className="sight-look">{sight.look.map(t => <li key={t}>{t}</li>)}</ul></>}
+          {!!sight.highlights?.length && <><h4>Imperdíveis</h4><ul className="sight-highlights">{sight.highlights.map(h => {
+            const hp = h.photo ? photoById(h.photo) : undefined
+            return <li key={h.name}>
+              {hp && <figure><SightPhoto photo={hp} size="full" /><figcaption>{hp.caption}. <Credit photo={hp} /></figcaption></figure>}
+              <h5>{h.name}</h5>
+              {h.text.map(p => <p key={p}>{p}</p>)}
+            </li>
+          })}</ul></>}
           {sight.sources.length > 0 && <p className="sight-sources">{sight.sources.length > 1 ? 'Fontes' : 'Fonte'}: {sight.sources.map((s, n) => <span key={s.url}>{n > 0 && '; '}<a href={s.url} target="_blank" rel="noreferrer">{s.name}</a></span>)}</p>}
         </div>
       </details>

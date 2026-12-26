@@ -1,0 +1,141 @@
+{
+  "place": "tibidabo",
+  "items": [
+    {
+      "see": 0,
+      "name": "Templo do Sagrado Coração",
+      "photo": "sight-tibidabo-templo",
+      "text": [
+        "No fim do século XIX corria o boato de que o alto do Tibidabo ganharia um templo protestante e um hotel-cassino. Um grupo de católicos comprou o terreno e, em 1886, o entregou a Dom Bosco, que visitava Barcelona. Naquele ano surgiu uma pequena ermida neogótica, e a primeira pedra do templo atual foi colocada em 1902.",
+        "O projeto é de Enric Sagnier, concluído por seu filho Josep Maria. São duas igrejas empilhadas. Embaixo fica a cripta, erguida de 1903 a 1911, com aparência de fortaleza em pedra de Montjuïc e interior forrado de alabastro e mosaicos. Duas escadarias levam à igreja superior, neogótica, que só foi consagrada em 1961 e recebeu o título de basílica menor.",
+        "Repare no nome da montanha escondido lá dentro: os vitrais das quatro torres trazem a expressão latina “tibi dabo”, algo como “eu te darei”."
+      ],
+      "look": [
+        "O portal da cripta, com esculturas de Nossa Senhora das Mercês, São Jorge e Santiago.",
+        "O mosaico do grande arco da fachada, refeito em 1955 depois que o original foi destruído em 1936.",
+        "Os doze apóstolos esculpidos por Josep Miret nas torres."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Temple Expiatori del Sagrat Cor",
+          "url": "https://ca.wikipedia.org/wiki/Temple_Expiatori_del_Sagrat_Cor"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "O Cristo no topo",
+      "photo": "sight-tibidabo-cristo",
+      "text": [
+        "A figura de braços abertos que você enxerga de quase toda a cidade representa o Sagrado Coração de Jesus. Ela foi colocada sobre a cúpula central em 1961, no momento em que o templo foi consagrado, e encerrou uma obra iniciada quase sessenta anos antes.",
+        "A estátua atual é obra de Josep Miret, feita em 1950. Ela substitui uma primeira versão, de Frederic Marès, instalada em 1935 e destruída no ano seguinte, durante a Guerra Civil Espanhola.",
+        "A posição dela faz parte da ideia do edifício: o percurso sobe da cripta para a igreja e termina na imagem, no ponto mais alto, como uma ascensão espiritual."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Temple Expiatori del Sagrat Cor",
+          "url": "https://ca.wikipedia.org/wiki/Temple_Expiatori_del_Sagrat_Cor"
+        },
+        {
+          "name": "Wikipédia em inglês: Temple Expiatori del Sagrat Cor",
+          "url": "https://en.wikipedia.org/wiki/Temple_Expiatori_del_Sagrat_Cor"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Parque de diversões",
+      "photo": "sight-tibidabo-parque",
+      "text": [
+        "O farmacêutico Salvador Andreu quis transformar a montanha em destino de passeio: em 1901 foram inaugurados o bonde e o funicular, e por volta de 1905 começaram a funcionar as primeiras diversões, como espelhos, lunetas, autômatos e balanços. É um dos parques mais antigos da Europa e, desde o ano 2000, pertence à prefeitura de Barcelona.",
+        "O parque se organiza em níveis pela encosta: você entra pelo alto e vai descendo. A parte de cima, chamada Área Panorâmica, tem acesso livre, e ali as atrações podem ser pagas separadamente.",
+        "Vale reservar um tempo para o Museu dos Autômatos, no nível 5. A coleção acompanha o parque desde os primeiros anos, e a peça mais antiga, o palhaço que toca bandolim, é de 1880. Walt Disney tentou comprar o conjunto em 1957 e ouviu um não."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Parc d'Atraccions Tibidabo",
+          "url": "https://ca.wikipedia.org/wiki/Parc_d%27Atraccions_Tibidabo"
+        },
+        {
+          "name": "Wikipédia em inglês: Tibidabo Amusement Park",
+          "url": "https://en.wikipedia.org/wiki/Tibidabo_Amusement_Park"
+        },
+        {
+          "name": "Parque de atrações do Tibidabo (oficial): atrações históricas",
+          "url": "https://tibidabo.cat/en/node/1197"
+        },
+        {
+          "name": "Tibidabo (oficial): área panorâmica",
+          "url": "https://tibidabo.cat/en/panoramic-area"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Mirantes",
+      "photo": "sight-tibidabo-mirantes",
+      "text": [
+        "O Tibidabo é o ponto mais alto da serra de Collserola, e é dessa altura que vem a graça do lugar: a cidade inteira aparece como um mapa, com o mar ao fundo, e do outro lado você vê as colinas cobertas de mata do parque natural.",
+        "A Área Panorâmica do parque fica a cerca de 500 metros acima do mar e tem entrada livre. Se o dia estiver limpo, procure a Sagrada Família no meio da malha do Eixample, a colina de Montjuïc junto ao porto e as duas torres da Vila Olímpica na praia."
+      ],
+      "look": [
+        "A grade regular do Eixample, muito clara vista daqui.",
+        "A torre de Collserola e a serra, olhando para o lado oposto ao mar."
+      ],
+      "sources": [
+        {
+          "name": "Tibidabo (oficial): área panorâmica",
+          "url": "https://tibidabo.cat/en/panoramic-area"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Roda-gigante e atrações históricas",
+      "photo": "sight-tibidabo-aviao",
+      "text": [
+        "O símbolo do parque é o Avió, um avião vermelho suspenso por um braço que gira sobre a encosta, movido pela própria hélice. Anunciado em 1928, reproduz o primeiro aparelho que fez a rota de Barcelona a Madri e ainda guarda peças originais. Foi desmontado em 2017, pela primeira vez em 88 anos de operação, para ser restaurado.",
+        "A Talaia, de 1921, é um mirante mecânico: uma estrutura metálica de 50 metros ergue duas cestas até 551 metros acima do mar. Na época, chegou-se a acreditar que alguns minutos lá em cima faziam bem a crianças com coqueluche.",
+        "A roda-gigante atual, a Giradabo, é recente: chegou em 2014, no lugar de uma anterior, e tem uma cabine adaptada para cadeira de rodas. Já o carrossel de hoje foi instalado em 1989, com pinturas de cenas de Barcelona e dos autômatos do museu."
+      ],
+      "sources": [
+        {
+          "name": "Parque de atrações do Tibidabo (oficial): atrações históricas",
+          "url": "https://tibidabo.cat/en/node/1197"
+        },
+        {
+          "name": "Tibidabo (oficial): área panorâmica",
+          "url": "https://tibidabo.cat/en/panoramic-area"
+        },
+        {
+          "name": "Wikipédia em inglês: Tibidabo Amusement Park",
+          "url": "https://en.wikipedia.org/wiki/Tibidabo_Amusement_Park"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Torre de Collserola",
+      "photo": "sight-tibidabo-torre",
+      "text": [
+        "A agulha branca e cinza na colina vizinha é a torre de telecomunicações criada para os Jogos Olímpicos de 1992. O projeto é do britânico Norman Foster, vencedor de um concurso de ideias, e a torre chega a 288 metros de altura.",
+        "A estrutura é curiosa: um fuste fino de concreto, com apenas 4,5 metros de diâmetro, sustenta um bloco de treze andares de equipamentos, e tudo é estabilizado por cabos de aço presos ao chão, como num mastro de navio.",
+        "Ela tem um mirante aberto ao público, a cerca de dez minutos a pé do parque de diversões. Como a abertura varia conforme a época, confira no site do Tibidabo antes de ir."
+      ],
+      "sources": [
+        {
+          "name": "Tibidabo (oficial): Torre de Collserola",
+          "url": "https://tibidabo.cat/en/more-products/collserola-tower"
+        },
+        {
+          "name": "Wikipédia em inglês: Torre de Collserola",
+          "url": "https://en.wikipedia.org/wiki/Torre_de_Collserola"
+        },
+        {
+          "name": "Wikipédia em catalão: Torre de Collserola",
+          "url": "https://ca.wikipedia.org/wiki/Torre_de_Collserola"
+        }
+      ]
+    }
+  ]
+}

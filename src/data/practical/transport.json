@@ -31,7 +31,21 @@
     "price": {
       "text": "14,35 € a ida (consulta para 28/12/2026).",
       "source": "https://compras.moventis.es/online/"
-    }
+    },
+    "options": [
+      {
+        "from": "Estació del Nord",
+        "line": "Moventis Sarfa, linha 2 (direto)",
+        "to": "Tossa de Mar (Estació)",
+        "back": "Estação de ônibus de Tossa",
+        "source": {
+          "from": "https://www.moventis.es/sites/moventis/files/line/files/2_tossa_lloret_barcelona_122026_0.pdf",
+          "line": "https://www.moventis.es/sites/moventis/files/line/files/2_tossa_lloret_barcelona_122026_0.pdf",
+          "to": "https://www.moventis.es/sites/moventis/files/line/files/2_tossa_lloret_barcelona_122026_0.pdf",
+          "back": "https://www.moventis.es/sites/moventis/files/line/files/2_tossa_lloret_barcelona_122026_0.pdf"
+        }
+      }
+    ]
   },
   "cadaques": {
     "mode": "ônibus Moventis Sarfa, linha 3 (ou carro)",
@@ -60,6 +74,34 @@
     "pending": [
       "preço do ônibus",
       "estacionamento em Cadaqués"
+    ],
+    "options": [
+      {
+        "from": "Estació del Nord",
+        "line": "Moventis Sarfa, linha 3 (direto; de 1/10 a 31/5, ida e volta no dia só em sábados, domingos e feriados)",
+        "to": "Cadaqués (Estació autobusos)",
+        "back": "Estação de ônibus de Cadaqués",
+        "source": {
+          "from": "https://www.moventis.es/sites/moventis/files/line/files/3_bcn_costa_brava_nord_092026-062027_0.pdf",
+          "line": "https://www.moventis.es/sites/moventis/files/line/files/3_bcn_costa_brava_nord_092026-062027_0.pdf",
+          "to": "https://www.moventis.es/sites/moventis/files/line/files/3_bcn_costa_brava_nord_092026-062027_0.pdf",
+          "back": "https://www.moventis.es/sites/moventis/files/line/files/3_bcn_costa_brava_nord_092026-062027_0.pdf"
+        }
+      },
+      {
+        "from": "Barcelona-Sants ou Passeig de Gràcia",
+        "line": "Trem R11 + Moventis Sarfa, linha 12",
+        "via": "Desça em Figueres e passe para o ônibus na estação de ônibus, perto da de trem",
+        "to": "Cadaqués (estació)",
+        "back": "Estação de Cadaqués, linha 12 até Figueres; depois R11",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf",
+          "line": "https://www.moventis.es/sites/moventis/files/line/files/12_figueres-costa_brava_nord_092026.pdf",
+          "to": "https://www.moventis.es/sites/moventis/files/line/files/12_figueres-costa_brava_nord_092026.pdf",
+          "back": "https://www.moventis.es/sites/moventis/files/line/files/12_figueres-costa_brava_nord_092026.pdf",
+          "via": "https://www.moventis.es/sites/moventis/files/line/files/12_figueres-costa_brava_nord_092026.pdf"
+        }
+      }
     ]
   },
   "cap-de-creus": {
@@ -77,6 +119,24 @@
       "datas do ônibus de traslado 2027",
       "tempo de direção",
       "estacionamento"
+    ],
+    "options": [
+      {
+        "from": "Estació del Nord",
+        "line": "Moventis Sarfa, linha 3 + ônibus de traslado ao farol (só em datas com restrição de carros)",
+        "via": "Desça em Cadaqués (Estació autobusos); o traslado sai do estacionamento Corral d'en Morell",
+        "to": "Estacionamento do farol de Cap de Creus",
+        "lastLeg": "Sem o traslado, a pé pelo caminho antigo do farol (GR-11)",
+        "back": "Traslado no estacionamento do farol até Cadaqués; depois a linha 3",
+        "source": {
+          "from": "https://www.moventis.es/sites/moventis/files/line/files/3_bcn_costa_brava_nord_092026-062027_0.pdf",
+          "line": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/com-accedir-hi/CAT-FAQS_RegulacioRNICapdeCreus.pdf",
+          "to": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/com-accedir-hi/CAT-FAQS_RegulacioRNICapdeCreus.pdf",
+          "back": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/com-accedir-hi/CAT-FAQS_RegulacioRNICapdeCreus.pdf",
+          "via": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/com-accedir-hi/CAT-FAQS_RegulacioRNICapdeCreus.pdf",
+          "lastLeg": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/com-accedir-hi/CAT-FAQS_RegulacioRNICapdeCreus.pdf"
+        }
+      }
     ]
   },
   "aiguamolls": {
@@ -94,6 +154,38 @@
       "tempo de viagem",
       "preço e regras do estacionamento",
       "horários do ônibus Figueres–Castelló d'Empúries"
+    ],
+    "options": [
+      {
+        "from": "Estació del Nord",
+        "line": "Moventis Sarfa, linha 3 (no inverno, ida e volta no dia só em sábados, domingos e feriados)",
+        "to": "Castelló d'Empúries",
+        "lastLeg": "Cerca de 5 km a pé ou de bicicleta até o centro El Cortalet",
+        "back": "Parada de Castelló d'Empúries",
+        "source": {
+          "from": "https://www.moventis.es/sites/moventis/files/line/files/3_bcn_costa_brava_nord_092026-062027_0.pdf",
+          "line": "https://www.moventis.es/sites/moventis/files/line/files/3_bcn_costa_brava_nord_092026-062027_0.pdf",
+          "to": "https://www.moventis.es/sites/moventis/files/line/files/3_bcn_costa_brava_nord_092026-062027_0.pdf",
+          "back": "https://www.moventis.es/sites/moventis/files/line/files/3_bcn_costa_brava_nord_092026-062027_0.pdf",
+          "lastLeg": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguamolls-emporda/gaudeix-del-parc/com-accedir-hi/"
+        }
+      },
+      {
+        "from": "Barcelona-Sants ou Passeig de Gràcia",
+        "line": "Trem R11 + Moventis Sarfa, linha 12",
+        "via": "Desça em Figueres e passe para o ônibus na estação de ônibus",
+        "to": "Castelló d'Empúries",
+        "lastLeg": "Cerca de 5 km a pé ou de bicicleta até o centro El Cortalet",
+        "back": "Castelló d'Empúries, linha 12 até Figueres; depois R11",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf",
+          "line": "https://www.moventis.es/sites/moventis/files/line/files/12_figueres-costa_brava_nord_092026.pdf",
+          "to": "https://www.moventis.es/sites/moventis/files/line/files/12_figueres-costa_brava_nord_092026.pdf",
+          "back": "https://www.moventis.es/sites/moventis/files/line/files/12_figueres-costa_brava_nord_092026.pdf",
+          "via": "https://www.moventis.es/sites/moventis/files/line/files/12_figueres-costa_brava_nord_092026.pdf",
+          "lastLeg": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguamolls-emporda/gaudeix-del-parc/com-accedir-hi/"
+        }
+      }
     ]
   },
   "begur": {
@@ -119,6 +211,20 @@
     "pending": [
       "preço da passagem",
       "estacionamento"
+    ],
+    "options": [
+      {
+        "from": "Estació del Nord",
+        "line": "Moventis Sarfa, linha 1 (direto)",
+        "to": "Begur",
+        "back": "Parada de Begur",
+        "source": {
+          "from": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf",
+          "line": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf",
+          "to": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf",
+          "back": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf"
+        }
+      }
     ]
   },
   "peratallada": {
@@ -130,6 +236,22 @@
     "why": "Há ônibus direto até Pals, mas juntar Peratallada no mesmo dia pede carro.",
     "pending": [
       "estacionamento"
+    ],
+    "options": [
+      {
+        "from": "Barcelona-Sants ou Passeig de Gràcia",
+        "line": "Trem R11 + Moventis Sarfa, linha 8B (só dias úteis; exige pernoite)",
+        "via": "Desça em Flaçà e passe para a linha 8B",
+        "to": "Peratallada",
+        "back": "Parada de Peratallada, linha 8B até Flaçà; depois R11",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf",
+          "line": "https://www.moventis.es/sites/moventis/files/line/files/8_palafrugell-begur_tot_any_2.pdf",
+          "to": "https://www.moventis.es/sites/moventis/files/line/files/8_palafrugell-begur_tot_any_2.pdf",
+          "back": "https://www.moventis.es/sites/moventis/files/line/files/8_palafrugell-begur_tot_any_2.pdf",
+          "via": "https://www.moventis.es/sites/moventis/files/line/files/8_palafrugell-begur_tot_any_2.pdf"
+        }
+      }
     ]
   },
   "pals": {
@@ -139,7 +261,7 @@
       "text": "Ônibus: cerca de 2h45 (08h30–11h15).",
       "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf"
     },
-    "changes": "De transporte público: trem até Flaçà e ônibus Moventis. A linha 22 (Moventis Sarfa) liga La Bisbal, Peratallada, Pals e Begur só em dias úteis, com uma viagem por sentido: não serve para ida e volta no dia.",
+    "changes": "Sem baldeação no ônibus da linha 1. A linha 22 (Moventis Sarfa), entre os vilarejos, só roda em dias úteis, com uma viagem por sentido.",
     "frequency": {
       "text": "Todos os dias, idas de Barcelona às 08h30, 12h45 e 20h30. A partir de 02/01/2027 o planejador do operador mostra 08h30 e 15h45 (horário ainda sem PDF publicado).",
       "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf"
@@ -159,6 +281,20 @@
     "pending": [
       "preço",
       "estacionamento"
+    ],
+    "options": [
+      {
+        "from": "Estació del Nord",
+        "line": "Moventis Sarfa, linha 1 (direto)",
+        "to": "Pals (não é a parada Pals Càmping Mas Patoxas)",
+        "back": "Parada Pals",
+        "source": {
+          "from": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf",
+          "line": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf",
+          "to": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf",
+          "back": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf"
+        }
+      }
     ]
   },
   "palamos": {
@@ -185,6 +321,20 @@
       "preço da passagem",
       "estacionamento",
       "Museu da Pesca: horário e preço"
+    ],
+    "options": [
+      {
+        "from": "Estació del Nord",
+        "line": "Moventis Sarfa, linha 1 (direto)",
+        "to": "Palamós (estació d'autobusos)",
+        "back": "Estação de ônibus de Palamós",
+        "source": {
+          "from": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf",
+          "line": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf",
+          "to": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf",
+          "back": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf"
+        }
+      }
     ]
   },
   "l-escala": {
@@ -211,6 +361,20 @@
       "preço da passagem",
       "estacionamento",
       "Empúries: horário e preço"
+    ],
+    "options": [
+      {
+        "from": "Estació del Nord",
+        "line": "Moventis Sarfa, linha 1 (direto)",
+        "to": "L'Escala (Pl. de les Escoles)",
+        "back": "Pl. de les Escoles, em L'Escala",
+        "source": {
+          "from": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf",
+          "line": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf",
+          "to": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf",
+          "back": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf"
+        }
+      }
     ]
   },
   "besalu": {
@@ -241,6 +405,20 @@
       "preço do trecho Barcelona–Besalú",
       "estacionamento",
       "preço do mikvé e visitas guiadas"
+    ],
+    "options": [
+      {
+        "from": "Carrer Tarragona ou Gran Via",
+        "line": "TEISA Barcelona–Olot (por Banyoles)",
+        "to": "Besalú",
+        "back": "Parada Besalú",
+        "source": {
+          "from": "https://www.teisa-bus.com/pdf/pdf_linies80.pdf",
+          "line": "https://www.teisa-bus.com/pdf/pdf_linies80.pdf",
+          "to": "https://www.teisa-bus.com/pdf/pdf_linies80.pdf",
+          "back": "https://www.teisa-bus.com/pdf/pdf_linies80.pdf"
+        }
+      }
     ]
   },
   "garrotxa": {
@@ -257,6 +435,22 @@
       "ônibus Olot–Santa Pau",
       "tempo de viagem",
       "se a tabela de estacionamento se mantém em 2027"
+    ],
+    "options": [
+      {
+        "from": "Carrer Tarragona ou Gran Via",
+        "line": "TEISA Barcelona–Olot + ônibus Olot–Santa Pau",
+        "via": "Desça em Olot (Estació d'autobusos) e passe para o ônibus rumo a Santa Pau",
+        "to": "La Fageda d'en Jordà (bosque) ou Santa Margarida (vulcão)",
+        "back": "Mesma parada até a estação de ônibus de Olot; depois TEISA",
+        "source": {
+          "from": "https://www.teisa-bus.com/pdf/pdf_linies80.pdf",
+          "line": "https://www.teisa-bus.com/pdf/pdf_banners_superior32.pdf",
+          "to": "https://www.teisa-bus.com/pdf/pdf_banners_superior32.pdf",
+          "back": "https://www.teisa-bus.com/pdf/pdf_banners_superior32.pdf",
+          "via": "https://www.teisa-bus.com/pdf/pdf_banners_superior32.pdf"
+        }
+      }
     ]
   },
   "rupit": {
@@ -271,6 +465,21 @@
       "duração",
       "preço",
       "estacionamento"
+    ],
+    "options": [
+      {
+        "from": "Av. Meridiana, 294 (metrô Sagrera); alguns horários também na Estació del Nord e em Gran Via – Roger de Llúria",
+        "line": "Sagalés e12 + linha 462, 463 ou 464 Vic–Rupit",
+        "via": "Desça na estação de ônibus de Vic e passe para a linha de Rupit",
+        "to": null,
+        "back": "Ônibus de Rupit até a estação de Vic; depois e12",
+        "source": {
+          "from": "https://www.sagales.com/uploads/imagenes/586651d7ee236303f049b12732ba2c8fe9645abe.pdf",
+          "line": "https://www.sagales.com/linia/464",
+          "back": "https://www.rupitpruit.cat/turisme/com-arribar-hi/",
+          "via": "https://www.sagales.com/linia/464"
+        }
+      }
     ]
   },
   "vallter": {
@@ -288,6 +497,22 @@
       "tempo de direção",
       "estacionamento",
       "preço do forfait"
+    ],
+    "options": [
+      {
+        "from": "Gran Via (Roger de Llúria) ou la Sagrera",
+        "line": "TEISA Barcelona–Camprodon + ônibus de esqui (só na temporada de neve)",
+        "via": "Desça na estação de ônibus de Camprodon (c. de la Vila)",
+        "to": "Vallter 2000, parada Estació d’Esquí",
+        "back": "Parada Estació d’Esquí até Camprodon; depois TEISA",
+        "source": {
+          "from": "https://www.teisa-bus.com/pdf/pdf_linies22.pdf",
+          "line": "https://www.teisa-bus.com/pdf/pdf_linies22.pdf",
+          "to": "https://www.teisa-bus.com/pdf/pdf2_linies64.pdf",
+          "back": "https://www.teisa-bus.com/pdf/pdf2_linies64.pdf",
+          "via": "https://www.teisa-bus.com/pdf/pdf2_linies64.pdf"
+        }
+      }
     ]
   },
   "port-del-comte": {
@@ -304,6 +529,22 @@
       "tempo de direção",
       "estacionamento",
       "datas e horários da estação"
+    ],
+    "options": [
+      {
+        "from": "Estació del Nord (também Passeig de Gràcia, 36)",
+        "line": "ALSA L1446 Barcelona–Manresa–Solsona",
+        "to": "Solsona (estação de ônibus)",
+        "lastLeg": "Táxi até a estação de esqui; não há ônibus regular confirmado",
+        "back": "Estação de ônibus de Solsona",
+        "source": {
+          "from": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02144&project=001&network=cat&suplement=6&language=ca_ES",
+          "line": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02144&project=001&network=cat&suplement=6&language=ca_ES",
+          "to": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02144&project=001&network=cat&suplement=6&language=ca_ES",
+          "back": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02144&project=001&network=cat&suplement=6&language=ca_ES",
+          "lastLeg": "https://turismesolsones.com/en/guia-practica/com-arribar/"
+        }
+      }
     ]
   },
   "poblet": {
@@ -325,6 +566,36 @@
     "pending": [
       "Táxi ou ônibus local",
       "Duração total"
+    ],
+    "options": [
+      {
+        "from": "Barcelona-Sants, Passeig de Gràcia ou Estação de França",
+        "line": "R13/R14 + ônibus de substituição + ônibus Plana/Monbus",
+        "via": "Troque em La Plana-Picamoixons; desça em L'Espluga de Francolí, em frente ao posto de turismo (não é na estação)",
+        "to": "Monestir de Poblet",
+        "back": "Monestir de Poblet, ônibus até L'Espluga; depois ônibus de substituição e trem",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf",
+          "line": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf",
+          "to": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/07_21_PlanaLleida/Punts-de-parada-R13-R14-1.pdf",
+          "back": "https://esplugaturisme.cat/wp-content/uploads/2026/09/Horaris-autobus-ACTUALITZAT-22-SETEMBRE-2026.pdf",
+          "via": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/07_21_PlanaLleida/Punts-de-parada-R13-R14-1.pdf"
+        }
+      },
+      {
+        "from": "Barcelona-Sants",
+        "line": "Trem até Tarragona + ônibus Plana/Monbus Tarragona–Lleida",
+        "via": "Desça em Tarragona e passe para o ônibus",
+        "to": "Monestir de Poblet",
+        "back": "Monestir de Poblet, ônibus até Tarragona",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf",
+          "line": "https://esplugaturisme.cat/wp-content/uploads/2026/09/Horaris-autobus-ACTUALITZAT-22-SETEMBRE-2026.pdf",
+          "to": "https://esplugaturisme.cat/wp-content/uploads/2026/09/Horaris-autobus-ACTUALITZAT-22-SETEMBRE-2026.pdf",
+          "back": "https://esplugaturisme.cat/wp-content/uploads/2026/09/Horaris-autobus-ACTUALITZAT-22-SETEMBRE-2026.pdf",
+          "via": "https://esplugaturisme.cat/wp-content/uploads/2026/09/Horaris-autobus-ACTUALITZAT-22-SETEMBRE-2026.pdf"
+        }
+      }
     ]
   },
   "santes-creus": {
@@ -341,6 +612,22 @@
       "horários do ônibus Valls–Santes Creus",
       "duração",
       "estacionamento"
+    ],
+    "options": [
+      {
+        "from": "Barcelona-Sants, Passeig de Gràcia ou Estação de França",
+        "line": "Rodalies R13 + ônibus La Plana Valls–El Pont d'Armentera (só dias úteis)",
+        "via": "Desça do trem em Valls e passe para o ônibus na estação de ônibus",
+        "to": "Santes Creus (parada de ônibus)",
+        "back": "Parada Santes Creus, ônibus até Valls (só dias úteis)",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf",
+          "line": "https://aiguamurcia.altanet.org/serveis/transports-publics",
+          "to": "https://aiguamurcia.altanet.org/serveis/transports-publics",
+          "back": "https://aiguamurcia.altanet.org/serveis/transports-publics",
+          "via": "https://aiguamurcia.altanet.org/serveis/transports-publics"
+        }
+      }
     ]
   },
   "sant-pere-de-rodes": {
@@ -354,7 +641,8 @@
     "why": "Mosteiro na serra, sem transporte público verificado.",
     "pending": [
       "tempo de direção",
-      "estacionamento e acesso a pé"
+      "estacionamento e acesso a pé",
+      "Transporte público até o mosteiro: parada de descida não confirmada"
     ]
   },
   "cardona": {
@@ -373,7 +661,21 @@
       "Estacionamento",
       "Horário da Muntanya de Sal"
     ],
-    "changes": "Direto só em algumas partidas; nas outras, baldeação em Manresa."
+    "changes": "Direto só em algumas partidas; nas outras, baldeação em Manresa.",
+    "options": [
+      {
+        "from": "Estació del Nord (também Passeig de Gràcia, 36)",
+        "line": "ALSA L1446 Barcelona–Manresa–Solsona (em vários horários, troca em Manresa)",
+        "to": "Cardona (não é la Coromina, que vem antes)",
+        "back": "Parada Cardona, sentido Manresa/Barcelona",
+        "source": {
+          "from": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02144&project=001&network=cat&suplement=6&language=ca_ES",
+          "line": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02144&project=001&network=cat&suplement=6&language=ca_ES",
+          "to": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02144&project=001&network=cat&suplement=6&language=ca_ES",
+          "back": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02144&project=001&network=cat&suplement=6&language=ca_ES"
+        }
+      }
+    ]
   },
   "delta-de-lebre": {
     "mode": "carro (ou Hife / trem até L'Aldea)",
@@ -385,6 +687,22 @@
       "horários e preços Hife (hife.es)",
       "duração",
       "conexão L'Aldea–Deltebre e Sant Carles de la Ràpita"
+    ],
+    "options": [
+      {
+        "from": "Barcelona-Sants, Passeig de Gràcia ou Estação de França",
+        "line": "Trem R16 + ônibus HIFE L1602",
+        "via": "Desça em L'Aldea - Amposta e pegue o L1602 na parada da estação",
+        "to": "Ajuntament (Av. Robert Graupera, 161), em Deltebre",
+        "back": "Deltebre, parada Ajuntament (Av. Robert Graupera, 123), até L'Aldea; depois R16",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R16.pdf",
+          "line": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02160&project=001&network=cat&suplement=2&language=ca_ES",
+          "to": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02160&project=001&network=cat&suplement=2&language=ca_ES",
+          "back": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02160&project=001&network=cat&suplement=2&language=ca_ES",
+          "via": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02160&project=001&network=cat&suplement=2&language=ca_ES"
+        }
+      }
     ]
   },
   "valls": {
@@ -400,6 +718,32 @@
       "horários e duração 2027",
       "preço",
       "estacionamento no dia da festa"
+    ],
+    "options": [
+      {
+        "from": "Barcelona-Sants, Passeig de Gràcia ou Estação de França",
+        "line": "Rodalies R13",
+        "to": "Valls",
+        "back": "Estação de Valls, R13 sentido Barcelona",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf",
+          "line": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf",
+          "to": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf",
+          "back": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf"
+        }
+      },
+      {
+        "from": "Barcelona Sants ou Maria Cristina",
+        "line": "Ônibus Monbus Barcelona–Valls",
+        "to": "Valls E.A. (estação de ônibus)",
+        "back": "Valls E.A., ônibus Monbus",
+        "source": {
+          "from": "https://catalunya.monbus.es/wp-content/uploads/2026/07/H_Valls-Barcelona_2026-07-14.pdf",
+          "line": "https://catalunya.monbus.es/wp-content/uploads/2026/07/H_Valls-Barcelona_2026-07-14.pdf",
+          "to": "https://catalunya.monbus.es/wp-content/uploads/2026/07/H_Valls-Barcelona_2026-07-14.pdf",
+          "back": "https://catalunya.monbus.es/wp-content/uploads/2026/07/H_Valls-Barcelona_2026-07-14.pdf"
+        }
+      }
     ]
   },
   "berga": {
@@ -421,6 +765,20 @@
       "horários 2027",
       "preço",
       "estacionamento e transporte especial na Patum"
+    ],
+    "options": [
+      {
+        "from": "Estació del Nord",
+        "line": "Ônibus Barcelona–Berga–Puigcerdà (BCN1 ou BCN2)",
+        "to": "Berga",
+        "back": "Parada Berga",
+        "source": {
+          "from": "https://mobilitat.bergueda.cat/linia/bcn1-puigcerda-berga-barcelona",
+          "line": "https://mobilitat.bergueda.cat/linia/bcn1-puigcerda-berga-barcelona",
+          "to": "https://mobilitat.bergueda.cat/parada/berga",
+          "back": "https://mobilitat.bergueda.cat/parada/berga"
+        }
+      }
     ]
   },
   "sitges": {
@@ -446,6 +804,20 @@
       "Preço da passagem",
       "Distância a pé",
       "Horários especiais de festas"
+    ],
+    "options": [
+      {
+        "from": "Barcelona-Sants, Passeig de Gràcia ou Estação de França",
+        "line": "Rodalies R2 Sud",
+        "to": "Sitges",
+        "back": "Estação de Sitges, R2 Sud sentido Barcelona",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R2.pdf",
+          "line": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R2.pdf",
+          "to": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R2.pdf",
+          "back": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R2.pdf"
+        }
+      }
     ]
   },
   "montserrat": {
@@ -475,6 +847,40 @@
     "pending": [
       "Preço do FGC isolado",
       "Último R5 em dias úteis"
+    ],
+    "options": [
+      {
+        "from": "Plaça Espanya (FGC)",
+        "line": "FGC R5 (sentido Manresa) + trem de cremalheira",
+        "via": "Desça em Monistrol de Montserrat e passe para a cremalheira",
+        "to": "Montserrat (estação final da cremalheira)",
+        "lastLeg": "A cremalheira deixa junto ao santuário",
+        "back": "Cremalheira em Montserrat até Monistrol; lá, FGC R5",
+        "source": {
+          "from": "https://www.cremallerademontserrat.cat/downloads/webmapamontserrat.pdf",
+          "line": "https://www.fgc.cat/wp-content/uploads/2026/01/R5_Manresa_LA.pdf",
+          "to": "https://www.cremallerademontserrat.cat/downloads/webmapamontserrat.pdf",
+          "back": "https://www.fgc.cat/wp-content/uploads/2026/01/R5_Manresa_LA.pdf",
+          "via": "https://www.cremallerademontserrat.cat/downloads/webmapamontserrat.pdf",
+          "lastLeg": "https://www.cremallerademontserrat.cat/downloads/webmapamontserrat.pdf"
+        }
+      },
+      {
+        "from": "Plaça Espanya (FGC)",
+        "line": "FGC R5 (sentido Manresa) + teleférico Aeri de Montserrat",
+        "via": "Desça em Aeri de Montserrat: o teleférico fica a poucos passos",
+        "to": "Estação de cima do teleférico (Aeri)",
+        "lastLeg": "Subida de cerca de 5 min até o mosteiro",
+        "back": "Teleférico até a estação de baixo; FGC R5 na parada Aeri de Montserrat",
+        "source": {
+          "from": "https://aeridemontserrat.com/ca/viatjar-des-de-barcelona-a-montserrat",
+          "line": "https://www.fgc.cat/wp-content/uploads/2026/01/R5_Manresa_LA.pdf",
+          "to": "https://aeridemontserrat.com/ca/viatjar-des-de-barcelona-a-montserrat",
+          "back": "https://www.fgc.cat/wp-content/uploads/2026/01/R5_Manresa_LA.pdf",
+          "via": "https://aeridemontserrat.com/ca/viatjar-des-de-barcelona-a-montserrat",
+          "lastLeg": "https://aeridemontserrat.com/ca/viatjar-des-de-barcelona-a-montserrat"
+        }
+      }
     ]
   },
   "girona": {
@@ -503,6 +909,32 @@
     "pending": [
       "Distância a pé",
       "Última partida em dia útil de alta velocidade"
+    ],
+    "options": [
+      {
+        "from": "Barcelona-Sants",
+        "line": "Alta velocidade AVE ou AVANT",
+        "to": "Girona",
+        "back": "Estação de Girona",
+        "source": {
+          "from": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=79300&ID=s&SF=5",
+          "line": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=79300&ID=s&SF=5",
+          "to": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=79300&ID=s&SF=5",
+          "back": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=79300&D=BARCE&ID=s&SF=5"
+        }
+      },
+      {
+        "from": "Barcelona-Sants ou Passeig de Gràcia",
+        "line": "Rodalies R11",
+        "to": "Girona",
+        "back": "Estação de Girona, R11 sentido Barcelona",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf",
+          "line": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf",
+          "to": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf",
+          "back": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf"
+        }
+      }
     ]
   },
   "figueres": {
@@ -531,6 +963,34 @@
     "pending": [
       "Preço do regional",
       "Distância a pé ao Teatro-Museu"
+    ],
+    "options": [
+      {
+        "from": "Barcelona-Sants",
+        "line": "Alta velocidade AVE ou AVANT",
+        "to": "Figueres-Vilafant",
+        "lastLeg": "Ônibus de conexão até o centro",
+        "back": "Estação Figueres-Vilafant",
+        "source": {
+          "from": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=04307&ID=s&SF=5",
+          "line": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=04307&ID=s&SF=5",
+          "to": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=04307&ID=s&SF=5",
+          "back": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=04307&D=BARCE&ID=s&SF=5",
+          "lastLeg": "https://www.salvador-dali.org/en/visit/faqs/"
+        }
+      },
+      {
+        "from": "Barcelona-Sants ou Passeig de Gràcia",
+        "line": "Rodalies R11",
+        "to": "Figueres",
+        "back": "Estação de Figueres, R11 sentido Barcelona",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf",
+          "line": "https://www.salvador-dali.org/en/visit/faqs/",
+          "to": "https://www.salvador-dali.org/en/visit/faqs/",
+          "back": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf"
+        }
+      }
     ]
   },
   "tarragona": {
@@ -555,6 +1015,20 @@
     "pending": [
       "Preço",
       "Distância a pé"
+    ],
+    "options": [
+      {
+        "from": "Barcelona-Sants, Passeig de Gràcia ou Estação de França",
+        "line": "Regionais R14, R15, R16 ou R17",
+        "to": "Tarragona",
+        "back": "Estação de Tarragona",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf",
+          "line": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf",
+          "to": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf",
+          "back": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf"
+        }
+      }
     ]
   },
   "portaventura": {
@@ -584,6 +1058,38 @@
       "Distância estação–entrada",
       "Horário de fechamento do parque na data",
       "Horário R17 após 6 jan. 2027"
+    ],
+    "options": [
+      {
+        "from": "Barcelona-Sants, Passeig de Gràcia ou Estação de França",
+        "line": "Rodalies R17 (direto, poucos horários)",
+        "to": "Salou - Port Aventura",
+        "lastLeg": "Cerca de 10 min a pé até o parque",
+        "back": "Estação Salou - Port Aventura",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf",
+          "line": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf",
+          "to": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf",
+          "back": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf",
+          "lastLeg": "https://www.renfe.com/es/es/cercanias/rodalies-catalunya/ofertas-mas-populares/billete-combinado-portaventura"
+        }
+      },
+      {
+        "from": "Barcelona-Sants, Passeig de Gràcia ou Estação de França",
+        "line": "Regional até Tarragona + Rodalies RT2",
+        "via": "Desça em Tarragona e passe para o RT2",
+        "to": "Salou - Port Aventura",
+        "lastLeg": "Cerca de 10 min a pé até o parque",
+        "back": "Estação Salou - Port Aventura, RT2 até Tarragona",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf",
+          "line": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf",
+          "to": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf",
+          "back": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf",
+          "via": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf",
+          "lastLeg": "https://www.renfe.com/es/es/cercanias/rodalies-catalunya/ofertas-mas-populares/billete-combinado-portaventura"
+        }
+      }
     ]
   },
   "montblanc": {
@@ -609,6 +1115,36 @@
       "Preço",
       "Data de restabelecimento da via",
       "Distância a pé da estação ao centro"
+    ],
+    "options": [
+      {
+        "from": "Barcelona-Sants, Passeig de Gràcia ou Estação de França",
+        "line": "R13/R14 + ônibus de substituição",
+        "via": "Desça em La Plana-Picamoixons e passe para o ônibus de substituição",
+        "to": "Montblanc (estacionamento da estação de trem)",
+        "back": "Estacionamento da estação de Montblanc, ônibus até La Plana-Picamoixons",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf",
+          "line": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf",
+          "to": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/07_21_PlanaLleida/Punts-de-parada-R13-R14-1.pdf",
+          "back": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/07_21_PlanaLleida/Punts-de-parada-R13-R14-1.pdf",
+          "via": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/07_21_PlanaLleida/Punts-de-parada-R13-R14-1.pdf"
+        }
+      },
+      {
+        "from": "Barcelona-Sants",
+        "line": "Trem até Tarragona + ônibus Plana/Monbus Tarragona–Lleida",
+        "via": "Desça em Tarragona e passe para o ônibus",
+        "to": "Montblanc",
+        "back": "Montblanc, ônibus Plana/Monbus até Tarragona",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf",
+          "line": "https://esplugaturisme.cat/wp-content/uploads/2026/09/Horaris-autobus-ACTUALITZAT-22-SETEMBRE-2026.pdf",
+          "to": "https://esplugaturisme.cat/wp-content/uploads/2026/09/Horaris-autobus-ACTUALITZAT-22-SETEMBRE-2026.pdf",
+          "back": "https://esplugaturisme.cat/wp-content/uploads/2026/09/Horaris-autobus-ACTUALITZAT-22-SETEMBRE-2026.pdf",
+          "via": "https://esplugaturisme.cat/wp-content/uploads/2026/09/Horaris-autobus-ACTUALITZAT-22-SETEMBRE-2026.pdf"
+        }
+      }
     ]
   },
   "vall-de-nuria": {
@@ -638,7 +1174,23 @@
     "duration": {
       "text": "Cerca de 2h20 a 2h30 até Ribes, mais 40 min de cremalheira.",
       "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf"
-    }
+    },
+    "options": [
+      {
+        "from": "Estação de ônibus Fabra i Puig",
+        "line": "Ônibus de substituição + trem R3 + cremalheira de Núria",
+        "via": "Desça do ônibus em Vic; do trem, em Ribes de Freser (Ribes-Enllaç)",
+        "to": "Núria (estação da cremalheira)",
+        "back": "Cremalheira em Núria até Ribes-Enllaç; R3 até Vic e ônibus",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3-Horaris-bus-directe-Vic.pdf",
+          "line": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3_BUS-I-TREN_A-partir-14_12_2026.pdf",
+          "to": "https://turistren.cat/wp-content/uploads/2026/11/VdN_Cremallera-Flyer-Tarifes-i-Horaris-HIVERN-26-27_sense-marques-de-tall.pdf",
+          "back": "https://turistren.cat/wp-content/uploads/2026/11/VdN_Cremallera-Flyer-Tarifes-i-Horaris-HIVERN-26-27_sense-marques-de-tall.pdf",
+          "via": "https://turistren.cat/wp-content/uploads/2026/11/VdN_Cremallera-Flyer-Tarifes-i-Horaris-HIVERN-26-27_sense-marques-de-tall.pdf"
+        }
+      }
+    ]
   },
   "la-molina": {
     "mode": "Ônibus de substituição até Vic + trem R3 + ônibus local até as pistas",
@@ -668,7 +1220,25 @@
     "price": {
       "text": "Ônibus da estação até as pistas: 5 € a ida; grátis com Skitren ou forfait de temporada. Último retorno das pistas às 18h30.",
       "source": "https://pirineu365.cat/es/lamolina/estacion/informacion-practica/"
-    }
+    },
+    "options": [
+      {
+        "from": "Estação de ônibus Fabra i Puig",
+        "line": "Ônibus de substituição + trem R3 + ônibus local",
+        "via": "Desça do ônibus em Vic; do trem, na estação La Molina",
+        "to": "Pista Llarga",
+        "lastLeg": "Ônibus local pago à parte (grátis com Skitren)",
+        "back": "Pista Llarga até a estação La Molina; R3 até Vic e ônibus",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3-Horaris-bus-directe-Vic.pdf",
+          "line": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3_BUS-I-TREN_A-partir-14_12_2026.pdf",
+          "to": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf",
+          "back": "https://pirineu365.cat/es/lamolina/estacion/informacion-practica/",
+          "via": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf",
+          "lastLeg": "https://pirineu365.cat/es/lamolina/estacion/informacion-practica/"
+        }
+      }
+    ]
   },
   "colonia-guell": {
     "mode": "Trem FGC S3, S4, S8 ou S9",
@@ -692,6 +1262,22 @@
       "Último trem de volta",
       "Distância a pé",
       "Frequência exata"
+    ],
+    "options": [
+      {
+        "from": "Plaça Espanya (FGC)",
+        "line": "FGC S3, S4, S8 ou S9",
+        "to": "Colònia Güell",
+        "lastLeg": "Poucos minutos a pé até a cripta",
+        "back": "Estação Colònia Güell (FGC), sentido Plaça Espanya",
+        "source": {
+          "from": "https://gaudicoloniaguell.org/en/info-practica-2/",
+          "line": "https://gaudicoloniaguell.org/en/info-practica-2/",
+          "to": "https://gaudicoloniaguell.org/en/info-practica-2/",
+          "back": "https://www.fgc.cat/wp-content/uploads/2026/01/R5_Manresa_LA.pdf",
+          "lastLeg": "https://www.fgc.cat/en/gaudi/"
+        }
+      }
     ]
   },
   "sant-sadurni": {
@@ -716,6 +1302,22 @@
     "pending": [
       "Preço",
       "Distância às caves"
+    ],
+    "options": [
+      {
+        "from": "Plaça de Catalunya ou Barcelona-Sants",
+        "line": "Rodalies R4 (sentido Sant Vicenç de Calders)",
+        "to": "Sant Sadurní d'Anoia",
+        "lastLeg": "As caves Freixenet ficam em frente à estação; para outras vinícolas, confirme o caminho",
+        "back": "Estação Sant Sadurní d'Anoia, R4 sentido Barcelona/Manresa",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R4.pdf",
+          "line": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R4.pdf",
+          "to": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R4.pdf",
+          "back": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R4.pdf",
+          "lastLeg": "https://freixenet.com/us/visit/freixetren"
+        }
+      }
     ]
   },
   "vic": {
@@ -740,7 +1342,33 @@
     "duration": {
       "text": "1h05 no ônibus da R3; cerca de 1 h na e12.",
       "source": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3-Horaris-bus-directe-Vic.pdf"
-    }
+    },
+    "options": [
+      {
+        "from": "Estação de ônibus Fabra i Puig",
+        "line": "Ônibus direto de substituição da R3",
+        "to": "Vic (ponto final; local exato não informado)",
+        "back": "De Vic até Fabra i Puig",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3-Horaris-bus-directe-Vic.pdf",
+          "line": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3-Horaris-bus-directe-Vic.pdf",
+          "to": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3-Horaris-bus-directe-Vic.pdf",
+          "back": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3-Horaris-bus-directe-Vic.pdf"
+        }
+      },
+      {
+        "from": "Av. Meridiana, 294 (metrô Sagrera); alguns horários também na Estació del Nord e em Gran Via – Roger de Llúria",
+        "line": "Sagalés e12",
+        "to": "Vic (Estació d'autobusos)",
+        "back": "Estação de ônibus de Vic",
+        "source": {
+          "from": "https://www.sagales.com/uploads/imagenes/586651d7ee236303f049b12732ba2c8fe9645abe.pdf",
+          "line": "https://www.sagales.com/uploads/imagenes/586651d7ee236303f049b12732ba2c8fe9645abe.pdf",
+          "to": "https://www.sagales.com/uploads/imagenes/586651d7ee236303f049b12732ba2c8fe9645abe.pdf",
+          "back": "https://www.sagales.com/uploads/imagenes/586651d7ee236303f049b12732ba2c8fe9645abe.pdf"
+        }
+      }
+    ]
   },
   "ripoll": {
     "mode": "R3: ônibus até La Garriga + trem",
@@ -762,6 +1390,34 @@
       "Duração total",
       "Distância a pé",
       "Dias do ônibus das 21h00"
+    ],
+    "options": [
+      {
+        "from": "Fabra i Puig",
+        "line": "Ônibus de substituição + trem R3",
+        "via": "Desça do ônibus em La Garriga e passe para o trem",
+        "to": "Ripoll (estação de trem)",
+        "back": "Estação de Ripoll, R3 até La Garriga; depois ônibus",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3_BUS-I-TREN_A-partir-14_12_2026.pdf",
+          "line": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3_BUS-I-TREN_A-partir-14_12_2026.pdf",
+          "to": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf",
+          "back": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3_BUS-I-TREN_A-partir-14_12_2026.pdf",
+          "via": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R3.pdf"
+        }
+      },
+      {
+        "from": "Gran Via (Roger de Llúria) ou la Sagrera",
+        "line": "TEISA Barcelona–Camprodon (direto)",
+        "to": "Ripoll (parada de ônibus)",
+        "back": "Parada Ripoll",
+        "source": {
+          "from": "https://www.teisa-bus.com/pdf/pdf_linies22.pdf",
+          "line": "https://www.teisa-bus.com/pdf/pdf_linies22.pdf",
+          "to": "https://www.teisa-bus.com/pdf/pdf_linies22.pdf",
+          "back": "https://www.teisa-bus.com/pdf/pdf_linies22.pdf"
+        }
+      }
     ]
   }
 }

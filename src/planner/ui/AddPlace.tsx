@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../../components/ui'
 import { normalise } from '../../lib'
-import { places } from '../engine'
+import { places, ticket } from '../engine'
 import type { Trip } from '../types'
 
 /** Nomes legíveis dos tipos guardados nos dados. */
@@ -42,7 +42,7 @@ export default function AddPlace({ trip, day, onPick, onClose }: { trip: Trip; d
                   {list.map(p => (
                     <li key={p.id}>
                       <button type="button" disabled={where.has(p.id)} onClick={() => { close(); onPick(p.id) }}>
-                        <span><strong>{p.nome}</strong><small>{tipoOf(p.tipo)}</small></span>
+                        <span><strong>{p.nome}</strong><small>{tipoOf(p.tipo)}</small><small>{ticket(p.id).text}{p.modo === 'ambos' ? ' · dá para ver só por fora' : ''}</small></span>
                         <span className="mv-pick">{where.has(p.id) ? <><Icon name="check" />dia {where.get(p.id)}</> : <Icon name="plus" />}</span>
                       </button>
                     </li>

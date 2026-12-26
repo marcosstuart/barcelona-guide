@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "panorama",
+    "title": "Blick über Barcelona (22212486602).jpg",
+    "alt": "Barcelona vista do Turó de la Rovira, do casario em primeiro plano até o mar no horizonte",
+    "caption": "Do morro até o Mediterrâneo"
+  },
+  {
+    "slug": "sagrada-familia",
+    "title": "020 La Sagrada Família des del turó de la Rovira.JPG",
+    "alt": "A Sagrada Família se destacando no meio do casario do Eixample, com o mar ao fundo",
+    "caption": "A basílica vista do mirante (foto anterior à conclusão da torre central)"
+  },
+  {
+    "slug": "eixample",
+    "title": "019 L'Eixample des del turó de la Rovira.jpg",
+    "alt": "Grade regular de ruas e quarteirões do Eixample vista do alto, com o mar ao fundo",
+    "caption": "As ruas retas do Eixample descendo até o mar"
+  },
+  {
+    "slug": "mar",
+    "title": "027 Gràcia, l'Eixample i Montjuïc des del turó de la Rovira.jpg",
+    "alt": "Barcelona vista do alto, com o morro de Montjuïc e o mar ao fundo",
+    "caption": "Montjuïc, com o porto atrás, e o mar"
+  },
+  {
+    "slug": "baterias",
+    "title": "Restes museïtzades dels antiaeris del turó de la Rovira P1500867.jpg",
+    "alt": "Plataforma de concreto e muros da antiga bateria antiaérea, com painel explicativo e visitantes",
+    "caption": "Restos da bateria antiaérea, com painéis explicativos"
+  },
+  {
+    "slug": "por-do-sol",
+    "title": "Vistes a Barcelona des del Turó de la Rovira.JPG",
+    "alt": "Grupo de pessoas sentadas no mirante ao anoitecer, com as luzes da cidade acesas",
+    "caption": "A cidade acendendo depois do pôr do sol"
+  }
+]

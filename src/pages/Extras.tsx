@@ -30,7 +30,7 @@ export function Tips() {
 
 export function Credits() {
   useTitle('Créditos')
-  const order = ['home', ...attractions.map(a => a.id), ...beyond.map(b => b.id), 'comida', 'tradicao', 'passeio']
+  const order = ['home', ...attractions.map(a => a.id), ...beyond.map(b => b.id), 'comida', 'tradicao', 'passeio', 'trails']
   return (
     <div className="wrap page credits">
       <h1>Créditos</h1>
@@ -40,7 +40,7 @@ export function Credits() {
         const list = photos.filter(p => p.place === id)
         return list.length > 0 && (
           <section key={id}>
-            <h2>{id === 'home' ? 'Capa' : id === 'comida' ? 'Comida' : id === 'tradicao' ? 'Tradições' : id === 'passeio' ? 'Passeios de um dia' : findPlace(id)?.name}</h2>
+            <h2>{id === 'home' ? 'Capa' : id === 'comida' ? 'Comida' : id === 'tradicao' ? 'Tradições' : id === 'passeio' ? 'Passeios de um dia' : id === 'trails' ? 'Trilhas' : findPlace(id)?.name}</h2>
             <ul>{list.map(p => (
               <li key={p.id}><a href={p.source} target="_blank" rel="noreferrer">{p.title}</a>, de {p.author}. {p.licenseUrl ? <a href={p.licenseUrl} target="_blank" rel="noreferrer">{p.license}</a> : p.license}</li>
             ))}</ul>

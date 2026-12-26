@@ -131,15 +131,57 @@
       "see": 6,
       "name": "Lojas, bares e restaurantes",
       "photo": "sight-el-born-lojas-bares",
-      "text": [],
-      "sources": []
+      "text": [
+        "Comerciar é a vocação antiga daqui. Entre os séculos XIII e XV, a Ribera era o centro econômico de Barcelona, com o mar chegando bem mais perto do que hoje, e muitas ruas ainda têm o nome dos ofícios: Argenteria (prateiros), Flassaders (fabricantes de cobertores), Sombrerers (chapeleiros), Agullers (fabricantes de agulhas).",
+        "Hoje o que você encontra são sobretudo pequenas lojas independentes: moda, joias, objetos de decoração, ateliês, galerias e lojas de comida gourmet. Para garimpar, caminhe pelas ruas do Rec, dels Flassaders, de l'Argenteria e de la Princesa.",
+        "Para comer e beber, os bares se concentram no Passeig del Born, na Carrer de Montcada e nas ruelas em volta de Santa Maria del Mar. Entre os endereços citados com frequência estão o El Xampanyet, o Bar del Pla e o Cal Pep."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Barri de la Ribera",
+          "url": "https://ca.wikipedia.org/wiki/La_Ribera_(Barcelona)"
+        },
+        {
+          "name": "Barcelona.com: El Born",
+          "url": "https://www.barcelona.com/neighborhoods/el-born"
+        },
+        {
+          "name": "Meet Barcelona: El Born e la Ribera",
+          "url": "https://www.meet.barcelona/en/visit-and-love-it/points-interest-city/el-born-i-la-ribera-99400387270"
+        }
+      ],
+      "look": [
+        "As placas com nomes de antigos ofícios.",
+        "As vitrines dos ateliês nas ruas laterais, mais calmas que o passeio principal."
+      ]
     },
     {
       "see": 7,
       "name": "Pequenas praças",
       "photo": "sight-el-born-pequenas-pracas",
-      "text": [],
-      "sources": []
+      "text": [
+        "Depois das ruas estreitas, as pracinhas do Born funcionam como respiro. A mais fácil de achar é a Plaça de Santa Maria, diante da basílica, com mesas do lado de fora e uma boa vista da fachada gótica.",
+        "Encostado à igreja fica o Fossar de les Moreres, antigo cemitério onde foram enterrados defensores da cidade em 1714. Hoje é uma praça com amoreiras e uma chama em memória deles: um lugar para parar um instante, mais que para fazer festa.",
+        "Na outra ponta do Passeig del Born está a Plaça Comercial, aberta diante da grande estrutura de ferro do antigo mercado."
+      ],
+      "sources": [
+        {
+          "name": "Barcelona.com: El Born",
+          "url": "https://www.barcelona.com/neighborhoods/el-born"
+        },
+        {
+          "name": "Wikipédia em catalão: Fossar de les Moreres",
+          "url": "https://ca.wikipedia.org/wiki/Fossar_de_les_Moreres"
+        },
+        {
+          "name": "Meet Barcelona: El Born e la Ribera",
+          "url": "https://www.meet.barcelona/en/visit-and-love-it/points-interest-city/el-born-i-la-ribera-99400387270"
+        }
+      ],
+      "look": [
+        "A inscrição no banco de granito do Fossar.",
+        "O contraste entre a sombra das ruelas e a luz das praças."
+      ]
     }
   ]
 }

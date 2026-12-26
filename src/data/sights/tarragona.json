@@ -1,0 +1,508 @@
+{
+  "place": "tarragona",
+  "items": [
+    {
+      "see": 0,
+      "name": "Anfiteatro romano",
+      "photo": "sight-tarragona-anfiteatro",
+      "text": [
+        "É a imagem-símbolo de Tarragona: uma arena de pedra encostada ao mar, onde a antiga Tarraco assistia a combates de gladiadores e lutas com animais. Foi construído na segunda metade do século I, fora das muralhas, junto à Via Augusta e perto de uma das portas da cidade. A planta é elíptica, com cerca de 130 por 102 metros.",
+        "Os construtores aproveitaram a encosta: parte da arquibancada foi talhada na própria rocha e o resto se apoia em arcos e abóbadas. Muros separavam o público em três faixas, conforme a posição social, com os melhores lugares junto à arena.",
+        "O lugar continuou tendo história depois de Roma. Em 259, o bispo Frutuoso e os diáconos Augúrio e Eulógio foram executados aqui. No século VI ergueu-se na arena uma basílica em memória deles, substituída no século XII pela igreja românica de Santa Maria del Miracle. Reserve de 45 minutos a 1 hora e veja primeiro de cima, antes de descer."
+      ],
+      "look": [
+        "O contorno em cruz das ruínas da igreja, no meio da arena.",
+        "A fossa subterrânea que corta o centro.",
+        "A inscrição monumental no muro do pódio, ligada a uma reforma do século III."
+      ],
+      "highlights": [
+        {
+          "name": "A fossa e a deusa Nêmesis",
+          "text": [
+            "Sob a arena há uma fossa e dependências subterrâneas, que provavelmente serviam para prender as feras dos espetáculos. Procure ali a pintura mural dedicada a Nêmesis, divindade a quem os combatentes pediam proteção, do século III."
+          ],
+          "photo": "sight-tarragona-nemesis"
+        },
+        {
+          "name": "A igreja de Santa Maria del Miracle",
+          "text": [
+            "As paredes baixas que você vê dentro da arena são o que resta de dois templos cristãos sobrepostos: a basílica visigótica do século VI e, por cima, a igreja românica do século XII. É um raro lugar em que três épocas aparecem no mesmo chão."
+          ],
+          "photo": "sight-tarragona-miracle"
+        },
+        {
+          "name": "A arquibancada talhada na rocha",
+          "text": [
+            "Em um dos lados, os degraus não foram montados com blocos: foram cortados diretamente no morro. De perto, dá para seguir as camadas da pedra atravessando os assentos."
+          ],
+          "photo": "sight-tarragona-rocha"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Amfiteatre de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Amfiteatre_de_Tarragona"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Circo romano e Pretório",
+      "photo": "sight-tarragona-circo",
+      "text": [
+        "O circo era o estádio das corridas de carros puxados por cavalos. Foi erguido no governo de Domiciano (81 a 96), media cerca de 325 metros de comprimento e, o que é incomum, ficava dentro da cidade, logo abaixo do grande fórum da província. As estimativas de público variam de 20 mil a 30 mil pessoas. Funcionou até o século V.",
+        "A cidade cresceu por cima dele: a Plaça de la Font ocupa a antiga arena e muitas casas se apoiam nos restos da arquibancada. Por isso a visita é uma descida a túneis e abóbadas sob o casco antigo, seguida de uma subida à torre do Pretório.",
+        "O circuito fica entre a Rambla Vella e a Plaça del Rei e pede cerca de 1 hora."
+      ],
+      "highlights": [
+        {
+          "name": "As Voltes de Sant Hermenegild",
+          "text": [
+            "No canto da cabeceira do circo, a abóbada de Sant Hermenegild tem uns 50 metros e sustentava as arquibancadas. No fim dela ficava a Porta Triumphalis, por onde o desfile de abertura entrava direto na arena."
+          ],
+          "photo": "sight-tarragona-voltes"
+        },
+        {
+          "name": "A Volta Longa",
+          "text": [
+            "Um corredor de cerca de 94 metros que passa por baixo da rua de l'Enrajolat, encostado ao enorme muro que segurava o terraço do fórum. Servia de passagem de serviço para as arquibancadas."
+          ],
+          "photo": "sight-tarragona-volta-longa"
+        },
+        {
+          "name": "A torre do Pretório",
+          "text": [
+            "Era uma torre de escadas que ligava a parte baixa da cidade à praça do fórum, através do circo. No século XII virou palácio dos monarcas da Coroa de Aragão e mais tarde foi prisão. Do terraço, a vista abrange a cidade inteira.",
+            "Dentro dela está o sarcófago de Hipólito, peça de mármore do século III com o mito de Hipólito e Fedra, recuperada do mar e considerada o melhor sarcófago de tema pagão achado em Tarragona."
+          ],
+          "photo": "sight-tarragona-pretorio"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tarragona Turisme: Pretório e circo romano",
+          "url": "https://tarragonaturisme.cat/en/monument/praetorium-and-roman-circus-mht"
+        },
+        {
+          "name": "Wikipédia em catalão: Circ romà de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Circ_rom%C3%A0_de_Tarragona"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Muralhas romanas e Passeig Arqueològic",
+      "photo": "sight-tarragona-muralhas",
+      "text": [
+        "São uma das primeiras grandes obras romanas na Península Ibérica: começaram no fim do século III a.C., quando Tarraco era base militar na guerra contra Cartago. Poucas décadas depois foram ampliadas, chegando a cerca de 6 metros de espessura e 12 de altura. Dos cerca de 4 quilômetros originais, sobrevive perto de 1.",
+        "Repare no sistema: embaixo, blocos gigantescos de pedra quase bruta; em cima, fileiras de blocos bem talhados. Romanos, medievais e engenheiros do século XVIII foram remendando o conjunto.",
+        "O Passeig Arqueològic, inaugurado em 1932, é o jardim que corre entre a muralha romana e a contramuralha erguida pelos britânicos durante a Guerra de Sucessão. É o melhor modo de ver o paredão de perto, em uns 45 minutos."
+      ],
+      "highlights": [
+        {
+          "name": "A torre de Minerva",
+          "text": [
+            "No ponto mais alto da cidade, é uma torre quase quadrada, de uns 11 metros de lado. Nela apareceu, em 1932, um relevo da deusa Minerva, armada de lança e escudo, do qual resta pouco mais que a metade de baixo. No interior foi encontrada uma dedicatória à deusa considerada a inscrição latina mais antiga da Hispânia.",
+            "Nos grandes blocos da base há também pequenas cabeças esculpidas, que você só acha procurando com calma."
+          ],
+          "photo": "sight-tarragona-minerva"
+        },
+        {
+          "name": "A torre de l'Arquebisbe",
+          "text": [
+            "É o elemento medieval mais importante das muralhas: sobre a base de uma torre romana, bem visível, ergueu-se um segundo corpo com ameias e uma grande janela em arco."
+          ],
+          "photo": "sight-tarragona-arquebisbe"
+        },
+        {
+          "name": "A torre do Cabiscol e as pequenas portas",
+          "text": [
+            "Na base megalítica se abrem as portelles, passagens estreitas que só deixavam entrar uma pessoa a pé, pensadas para uso militar. A torre do Cabiscol é uma boa amostra dessa primeira fase da muralha."
+          ],
+          "photo": "sight-tarragona-cabiscol"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Muralhas romanas de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Muralles_romanes_de_Tarragona"
+        },
+        {
+          "name": "Museu d'Història de Tarragona: monumentos",
+          "url": "https://www.tarragona.cat/patrimoni/museu-historia/monuments"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Fórum Provincial e Fórum da Colônia",
+      "photo": "sight-tarragona-forum",
+      "text": [
+        "Tarraco tinha dois fóruns, e vale entender a diferença. O da Colônia era a praça da cidade, para os assuntos locais, na parte baixa. O Provincial era a sede do governo e do culto ao imperador de toda a Hispânia Citerior, no alto do morro.",
+        "O Provincial começou a ser construído por volta de 73, sob Vespasiano, em terraços: no topo, o recinto de culto; abaixo, uma praça de cerca de 175 por 318 metros, descrita como a maior erguida pelo Império Romano. Hoje ele está espalhado em pedaços pela Part Alta, dentro de porões, praças e paredes, e a graça é caçá-los.",
+        "O da Colônia, de cerca de 30 a.C., tem um recinto próprio, renovado há pouco, onde se veem restos da basílica judicial e de ruas."
+      ],
+      "highlights": [
+        {
+          "name": "A basílica do Fórum da Colônia",
+          "text": [
+            "As colunas reerguidas pertencem à basílica, um edifício de três naves onde funcionava o tribunal. Em volta ficavam a praça e o templo dedicado a Júpiter, Juno e Minerva."
+          ],
+          "photo": "sight-tarragona-forum-colonia"
+        },
+        {
+          "name": "As ruas e casas do Fórum da Colônia",
+          "text": [
+            "Ao lado da basílica aparecem o calçamento de uma rua romana, restos de casas e cisternas. É onde dá para imaginar a cidade do dia a dia, e não só a dos monumentos."
+          ],
+          "photo": "sight-tarragona-decumanus"
+        },
+        {
+          "name": "A Plaça del Pallol",
+          "text": [
+            "Um dos melhores pedaços do Fórum Provincial escondidos na Part Alta: a abóbada e os pilares fazem parte dos edifícios que fechavam o lado oeste da grande praça administrativa. Outros trechos aparecem na antiga Audiência, na Plaça del Fòrum e no Pretório."
+          ],
+          "photo": "sight-tarragona-pallol"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em inglês: Fórum provincial de Tarraco",
+          "url": "https://en.wikipedia.org/wiki/Provincial_forum_of_Tarraco"
+        },
+        {
+          "name": "Museu d'Història de Tarragona: monumentos",
+          "url": "https://www.tarragona.cat/patrimoni/museu-historia/monuments"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Catedral de Tarragona e claustro",
+      "photo": "sight-tarragona-catedral",
+      "text": [
+        "Fica no ponto mais alto da cidade, onde antes havia o recinto do templo romano ao imperador Augusto. É dedicada a Santa Tecla, padroeira de Tarragona. A obra começou em estilo românico no século XII e terminou no XIV, já em pleno gótico: a cabeceira e várias portas são românicas; a porta principal, a grande rosácea de 11 metros e boa parte das capelas são góticas.",
+        "A visita junta igreja, claustro e Museu Diocesano, que ocupa salas em volta do claustro. Reserve pelo menos 1h30 e comece por fora, olhando a fachada que ficou incompleta."
+      ],
+      "look": [
+        "O Juízo Final esculpido sobre a porta principal.",
+        "O portal de mármore entre a igreja e o claustro, com o Cristo em Majestade.",
+        "O campanário octogonal, de cerca de 70 metros."
+      ],
+      "highlights": [
+        {
+          "name": "O retábulo de Santa Tecla",
+          "text": [
+            "Obra de Pere Joan, feita entre 1426 e 1434 para o altar-mor, é um dos grandes exemplos da escultura gótica catalã. Na faixa de baixo, em alabastro, seis cenas contam a vida e o martírio de Santa Tecla: ela ouvindo São Paulo, o fogo que não a queima, as feras que se amansam, o poço das serpentes."
+          ],
+          "photo": "sight-tarragona-retabulo"
+        },
+        {
+          "name": "O claustro e a procissão dos ratos",
+          "text": [
+            "O claustro tem cerca de 47 por 46 metros, jardim central e uma coleção de capitéis esculpidos por volta de 1200. O mais famoso mostra uma fábula: um gato se finge de morto, os ratos organizam um enterro festivo e, no meio do cortejo, ele \"ressuscita\" e ataca."
+          ],
+          "photo": "sight-tarragona-ratos"
+        },
+        {
+          "name": "A porta principal",
+          "text": [
+            "Encomendada em 1277 ao mestre Bartomeu e completada no século XIV por Jaume Cascalls e sua oficina, segue o modelo das grandes catedrais francesas, com apóstolos e profetas nas laterais e o Juízo Final no tímpano."
+          ],
+          "photo": "sight-tarragona-portal"
+        },
+        {
+          "name": "Capela de Santa Maria dos Alfaiates",
+          "text": [
+            "É a capela gótica mais rica da catedral, cuidada pela confraria dos alfaiates, daí o apelido. Tem retábulo de pedra pintada de 1368, vitrais de 1359 e uma abóbada em estrela."
+          ],
+          "photo": "sight-tarragona-alfaiates"
+        },
+        {
+          "name": "O Museu Diocesano e suas tapeçarias",
+          "text": [
+            "A catedral guarda 54 tapeçarias, dos séculos XV ao XVIII. A mais célebre é a da Boa Vida, também chamada das Potestades, tecida entre 1460 e 1480, com mais de 10 metros de largura. O museu mostra ainda pintura gótica, ourivesaria e peças romanas, visigóticas, árabes e hebraicas."
+          ],
+          "photo": "sight-tarragona-tapecaria"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Catedral de Tarragona",
+          "url": "https://ca.wikipedia.org/wiki/Catedral_de_Tarragona"
+        },
+        {
+          "name": "Tarragona Turisme: claustro",
+          "url": "https://tarragonaturisme.cat/en/route-point/cloister"
+        },
+        {
+          "name": "Catedral de Tarragona: a procissão dos ratos",
+          "url": "https://catedraldetarragona.com/en/part-cimacio-rat-procession/"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Museu Nacional Arqueològic de Tarragona (MNAT)",
+      "photo": "sight-tarragona-mnat",
+      "text": [
+        "É o museu que explica tudo o que você vê nas ruínas. A sede da Plaça del Rei reabriu em 4 de dezembro de 2026, depois de mais de oito anos fechada, com uma exposição totalmente nova de cerca de 1.050 peças.",
+        "O percurso é cronológico, do porão ao segundo andar: começa com a chegada dos navios romanos e o acampamento militar e termina na queda do Império. No caminho há uma casa romana recriada cômodo por cômodo, uma sala sobre o teatro e até um trecho de muralha no subsolo.",
+        "Peça de 2 horas e, se puder, visite antes das ruínas."
+      ],
+      "highlights": [
+        {
+          "name": "Mosaico da Medusa",
+          "text": [
+            "A peça mais conhecida do museu. Antes era exibida em pé, numa parede; na nova montagem voltou à posição original, no chão."
+          ],
+          "photo": "sight-tarragona-medusa"
+        },
+        {
+          "name": "Mosaico dos Peixes",
+          "text": [
+            "Um catálogo da vida no Mediterrâneo feito de pedrinhas: peixes de várias espécies, crustáceos, cefalópodes e mamíferos marinhos. Há um recurso interativo para olhar os detalhes."
+          ],
+          "photo": "sight-tarragona-peixes"
+        },
+        {
+          "name": "O Teto das Estações",
+          "text": [
+            "Um teto pintado do século II, da vila romana dels Munts, em Altafulla. São 15 metros quadrados remontados a partir de cerca de 3 mil fragmentos, com as quatro estações e duas mênades. É a grande novidade da reabertura."
+          ],
+          "photo": "sight-tarragona-teto"
+        },
+        {
+          "name": "As estátuas do teatro romano",
+          "text": [
+            "Figuras com couraça, que representam o poder militar, e figuras de toga, o poder civil, decoravam o palco do teatro de Tarraco. Agora aparecem montadas como um romano as veria ao entrar."
+          ],
+          "photo": "sight-tarragona-estatuas"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Ara: o novo MNAT (em inglês)",
+          "url": "https://en.ara.cat/culture/from-the-price-of-eggs-to-the-walls-the-new-mnat-makes-roman-tarraco-understandable_1_5932423.html"
+        },
+        {
+          "name": "Catalan News: reabertura do museu",
+          "url": "https://www.catalannews.com/culture/item/archaeological-museum-of-tarraco-reopens-after-eight-years-of-renovations"
+        },
+        {
+          "name": "Ara: tesouros da Tarragona romana (em inglês)",
+          "url": "https://en.ara.cat/special-content/discover-the-great-treasures-of-roman-tarragona_1_5938167.html"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Balcó del Mediterrani",
+      "photo": "sight-tarragona-balco",
+      "text": [
+        "No fim da Rambla Nova, a cidade termina de repente num penhasco de uns 23 metros, protegido por uma grade de ferro. Dali você vê o mar, o porto, a ferrovia, a praia do Miracle e o anfiteatro.",
+        "Os moradores dizem que vão \"tocar ferro\" quando passeiam até ali, e vale repetir o gesto na grade. Em frente fica a estátua do almirante Roger de Llúria. São 10 a 15 minutos, melhores com a luz da manhã ou do fim da tarde."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Balcó del Mediterrani",
+          "url": "https://ca.wikipedia.org/wiki/Balc%C3%B3_del_Mediterrani"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Rambla Nova",
+      "photo": "sight-tarragona-rambla",
+      "text": [
+        "É o grande passeio da cidade moderna, com terraços, lojas e prédios dos séculos XIX e XX. Começou a ser aberta em 1854, onde antes havia uma muralha que separava a cidade alta do bairro do porto, e o desenho se inspirou nas Ramblas de Barcelona: calçadão arborizado no meio e ruas nas laterais.",
+        "O nome é emprestado: aqui não passava nenhum córrego. Percorrer o trecho principal até o Balcó leva uns 20 minutos, sem contar as paradas diante dos monumentos."
+      ],
+      "highlights": [
+        {
+          "name": "Monumento aos castellers",
+          "text": [
+            "Obra de Francesc Anglès que representa em tamanho real uma torre humana, com seus integrantes apoiados uns nos outros. É a homenagem à tradição que é uma das marcas de Tarragona."
+          ],
+          "photo": "sight-tarragona-castellers"
+        },
+        {
+          "name": "Monumento aos Heróis de 1811",
+          "text": [
+            "Do escultor tarraconense Julio Antonio, lembra os mortos no cerco da cidade pelas tropas de Napoleão."
+          ],
+          "photo": "sight-tarragona-herois"
+        },
+        {
+          "name": "Estátua de Roger de Llúria",
+          "text": [
+            "No extremo do Balcó, homenageia o almirante que comandou a frota da Coroa de Aragão na Idade Média."
+          ],
+          "photo": "sight-tarragona-lluria"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em espanhol: Rambla Nova",
+          "url": "https://es.wikipedia.org/wiki/Rambla_Nova"
+        }
+      ]
+    },
+    {
+      "see": 8,
+      "name": "Part Alta, o núcleo histórico",
+      "photo": "sight-tarragona-part-alta",
+      "text": [
+        "É o topo do morro, cercado pelas muralhas: foi o fórum provincial romano e depois a cidade medieval. Até hoje as ruas seguem em parte o desenho da grande praça antiga, e pedras romanas aparecem em fachadas e porões.",
+        "Durante boa parte da Idade Média, era aqui que a maioria da população vivia. Hoje é o bairro dos bares e o palco das festas populares. Deixe de 1 a 2 horas para andar sem rumo, fora o tempo da catedral e dos monumentos."
+      ],
+      "highlights": [
+        {
+          "name": "Carrer Merceria e seus arcos",
+          "text": [
+            "A rua porticada junto à catedral, com arcos sob os quais se fazia o comércio. É um dos cantos mais fotogênicos do bairro."
+          ],
+          "photo": "sight-tarragona-merceria"
+        },
+        {
+          "name": "Plaça de la Font",
+          "text": [
+            "A praça comprida da prefeitura, cheia de terraços, ocupa exatamente a arena do antigo circo. O formato alongado entrega a origem."
+          ],
+          "photo": "sight-tarragona-placa-font"
+        },
+        {
+          "name": "Carrer Major",
+          "text": [
+            "A rua principal do casco antigo, que leva até a escadaria da catedral, alinhada com a escada romana que ligava os dois terraços do fórum."
+          ],
+          "photo": "sight-tarragona-carrer-major"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Part Alta",
+          "url": "https://ca.wikipedia.org/wiki/Part_Alta"
+        }
+      ]
+    },
+    {
+      "see": 9,
+      "name": "Necrópole Paleocristã",
+      "photo": "sight-tarragona-necropole",
+      "text": [
+        "Perto do rio Francolí, fora da cidade antiga, está um dos cemitérios mais importantes do fim do mundo romano no Ocidente. Foi descoberto em 1923, quando se cavavam as fundações de uma fábrica de tabaco, e usado do século III ao V, com prolongamento na época visigótica.",
+        "São cerca de 2 mil tumbas, de tipos muito diferentes: ânforas, caixas de telhas, sarcófagos esculpidos, criptas. O recinto tem a área escavada a céu aberto, protegida por uma cobertura, um museu, criptas e um jardim com sarcófagos. Meia hora a 1 hora bastam."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Museu Nacional Arqueològic de Tarragona (necrópole)",
+          "url": "https://ca.wikipedia.org/wiki/Museu_Nacional_Arqueol%C3%B2gic_de_Tarragona"
+        }
+      ]
+    },
+    {
+      "see": 10,
+      "name": "Pont del Diable (aqueduto de les Ferreres)",
+      "photo": "sight-tarragona-pont-diable",
+      "text": [
+        "É um trecho do aqueduto que levava água até Tarraco, atravessando um barranco nos arredores da cidade. Provavelmente do século I, da época de Augusto, mede 217 metros de comprimento e chega a 27 de altura, com 11 arcos embaixo e 25 em cima.",
+        "Os blocos foram assentados a seco, sem argamassa, e tirados de uma pedreira vizinha. A canaleta no topo era revestida de um reboco impermeável. O aqueduto funcionou até a Idade Média e é o maior e mais bem conservado da Catalunha.",
+        "Ele fica dentro de um parque arborizado, fora do centro: conte o deslocamento e cerca de 1 hora no local."
+      ],
+      "look": [
+        "O canal por onde passava a água, no alto da ponte.",
+        "As saliências nos blocos, sinal do trabalho de montagem."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Aqüeducte de les Ferreres",
+          "url": "https://ca.wikipedia.org/wiki/Aq%C3%BCeducte_de_les_Ferreres"
+        }
+      ]
+    },
+    {
+      "see": 11,
+      "name": "Praias: Miracle, Arrabassada e Tamarit",
+      "photo": "sight-tarragona-praias",
+      "text": [
+        "Tarragona tem praia a poucos minutos das ruínas e outras mais tranquilas subindo a costa em direção a Tamarit. Escolha pela distância: a do centro para um mergulho entre visitas, as demais para passar a tarde."
+      ],
+      "highlights": [
+        {
+          "name": "Platja del Miracle",
+          "text": [
+            "A praia mais central, logo abaixo do anfiteatro e do Balcó: cerca de 1.100 metros de areia fina e dourada, com entrada suave na água e serviços de salvamento na temporada. Dá para ir a pé do centro."
+          ],
+          "photo": "sight-tarragona-miracle-praia"
+        },
+        {
+          "name": "Platja de l'Arrabassada",
+          "text": [
+            "Do outro lado da Punta del Miracle, é a praia urbana para onde vai quem quer mais espaço sem sair da cidade."
+          ],
+          "photo": "sight-tarragona-arrabassada"
+        },
+        {
+          "name": "Castelo e praia de Tamarit",
+          "text": [
+            "Sobre um promontório, o castelo e a pequena vila murada se debruçam sobre o mar, entre a praia de Tamarit e a cala Jovera. O conjunto mistura românico, gótico e renascimento e foi restaurado a partir de 1916. O castelo é privado, usado para eventos, então o programa é a vista e a praia."
+          ],
+          "photo": "sight-tarragona-tamarit"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Platja del Miracle",
+          "url": "https://ca.wikipedia.org/wiki/Platja_del_Miracle"
+        },
+        {
+          "name": "Wikipédia em catalão: Castell de Tamarit",
+          "url": "https://ca.wikipedia.org/wiki/Castell_de_Tamarit"
+        }
+      ]
+    },
+    {
+      "see": 12,
+      "name": "Tarraco Viva",
+      "photo": "sight-tarragona-viva",
+      "text": [
+        "É o festival que devolve os romanos às ruínas: em maio, por cerca de duas semanas, grupos de reconstituição histórica de vários países ocupam monumentos, praças e jardins para mostrar como se lutava, se cozinhava, se vestia e se pensava na Antiguidade. Começou no fim dos anos 1990, no embalo da candidatura de Tarraco a Patrimônio Mundial, e é organizado pelo Museu d'Història de Tarragona.",
+        "O tom é de divulgação séria, não de parque temático. Se a sua viagem cair nas datas, consulte o programa da edição e reserve cedo o que tiver vagas limitadas."
+      ],
+      "highlights": [
+        {
+          "name": "Gladiadores no anfiteatro",
+          "text": [
+            "O ato mais disputado, em geral no fim de semana principal. Em 2026 foi o espetáculo Dies in Arena, da companhia italiana Ars Dimicandi, que explicou a relação entre a justiça romana, o público e os combates."
+          ],
+          "photo": "sight-tarragona-gladiadores"
+        },
+        {
+          "name": "Acampamento no Camp de Mart",
+          "text": [
+            "Junto às muralhas, os grupos montam demonstrações de táticas militares, com legionários equipados, além de oficinas para crianças, como criar um mosaico ou fazer uma lamparina de cerâmica."
+          ],
+          "photo": "sight-tarragona-legiao"
+        },
+        {
+          "name": "Conversas e encerramento",
+          "text": [
+            "Há debates sobre temas como astronomia e gastronomia antigas, uma taberna de livros e um espetáculo final. Vale para quem quer ir além da encenação."
+          ],
+          "photo": "sight-tarragona-conversas"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em espanhol: Tarraco Viva",
+          "url": "https://es.wikipedia.org/wiki/Tarraco_Viva"
+        },
+        {
+          "name": "Diari de Tarragona: o que ver no Tarraco Viva",
+          "url": "https://www.diaridetarragona.com/tarragona/260911/cinco-motivos-perderse-tarraco-viva-semana.html"
+        }
+      ]
+    }
+  ]
+}

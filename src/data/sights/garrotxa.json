@@ -1,0 +1,461 @@
+{
+  "place": "garrotxa",
+  "items": [
+    {
+      "see": 0,
+      "name": "Fageda d'en Jordà",
+      "photo": "sight-garrotxa-fageda",
+      "text": [
+        "É um bosque de faias que cresce onde não se esperaria: em terreno quase plano, a apenas uns 550 metros de altitude, sobre um derrame de lava do vulcão Croscat. A lava deixou o chão todo ondulado, e por isso o terreno nunca serviu para a agricultura, o que ajudou a preservar o bosque.",
+        "Hoje a Fageda é uma das reservas naturais do parque. O poeta Joan Maragall dedicou a ela um poema que os catalães conhecem bem. O acesso mais prático é pelo estacionamento de Can Serra, onde há centro de informação, na estrada de Olot a Santa Pau.",
+        "Reserve de 1 a 2 horas. O bosque muda muito com as estações: penumbra fechada no verão, tons de vermelho e dourado no outono, troncos cinzentos sobre um tapete de folhas no inverno e flores na primavera."
+      ],
+      "highlights": [
+        {
+          "name": "Itinerário 2: o passeio pela Fageda",
+          "text": [
+            "É a trilha curta: circular, 2,6 quilômetros, 40 metros de subida, cerca de 1 hora, muito fácil. Sai do estacionamento de Can Serra, atravessa a estrada, desce uma escada para dentro do bosque, contorna um grande montículo de lava e volta pelo mesmo caminho."
+          ],
+          "photo": "sight-garrotxa-fageda-trilha"
+        },
+        {
+          "name": "Os tossols",
+          "text": [
+            "São os montículos que dão ao bosque seu relevo estranho, alguns com mais de 20 metros. Quando a lava quente chegou a uma área alagada, a água virou vapor, empurrou a crosta já meio endurecida e a estourou em bolhas, hoje cobertas de blocos de basalto."
+          ],
+          "photo": "sight-garrotxa-tossol"
+        },
+        {
+          "name": "Monólito de Maragall",
+          "text": [
+            "Logo antes de descer a escada, à direita, há um marco em homenagem a Joan Maragall com o poema inspirado neste lugar."
+          ],
+          "photo": null
+        }
+      ],
+      "look": [
+        "Os blocos de basalto escuro que aparecem entre as raízes."
+      ],
+      "sources": [
+        {
+          "name": "Parque Natural da Garrotxa: itinerário 2, Fageda d'en Jordà",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num2/index.html"
+        },
+        {
+          "name": "Parque Natural da Garrotxa: itinerário 1, Fageda, Santa Margarida e Croscat",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num1/index.html"
+        },
+        {
+          "name": "Wikipédia em catalão: Fageda d'en Jordà",
+          "url": "https://ca.wikipedia.org/wiki/Fageda_d'en_Jord%C3%A0"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Vulcão Croscat",
+      "photo": "sight-garrotxa-croscat",
+      "text": [
+        "É o maior cone vulcânico da Península Ibérica, com 160 metros de altura, e por muito tempo foi considerado o mais jovem da região. A cratera, em forma de ferradura, não se vê dos caminhos. O que impressiona é o corte no flanco: a encosta foi explorada como pedreira de cascalho vulcânico dos anos 1960 ao começo dos 1990 e ficou aberta como um bolo fatiado.",
+        "Hoje essa ferida é um espaço museológico ao ar livre, onde dá para ver o vulcão por dentro. Os grupos organizados precisam reservar e entrar com guia credenciado pelo parque."
+      ],
+      "highlights": [
+        {
+          "name": "Grederes del Croscat (itinerário 15)",
+          "text": [
+            "O caminho que leva ao corte: circular, 3,1 quilômetros, 55 metros de subida, cerca de 1 hora, muito fácil. Começa na área de Santa Margarida, atravessa a estrada de Olot a Santa Pau e segue os sinais até a base da parede.",
+            "O corte passa de 100 metros de altura e 500 de comprimento. O material original é preto e cinza; os tons avermelhados e alaranjados vêm da oxidação."
+          ],
+          "photo": "sight-garrotxa-gredera"
+        },
+        {
+          "name": "Centro de informação de Can Passavent",
+          "text": [
+            "Fica na entrada das grederes e é onde você pega o material sobre o vulcão e o parque antes de ver o corte."
+          ],
+          "photo": null
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parque Natural da Garrotxa: itinerário 15, Grederes do Croscat",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num15/index.html"
+        },
+        {
+          "name": "Parque Natural da Garrotxa: itinerário 1, Fageda, Santa Margarida e Croscat",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num1/index.html"
+        },
+        {
+          "name": "Wikipédia em catalão: Volcà del Croscat",
+          "url": "https://ca.wikipedia.org/wiki/Volc%C3%A0_del_Croscat"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Vulcão de Santa Margarida",
+      "photo": "sight-garrotxa-santa-margarida",
+      "text": [
+        "É o vulcão da foto famosa: um cone coberto de bosque com uma cratera redonda, transformada em prado, e uma ermida bem no meio. A cratera tem perto de 350 metros de diâmetro e 79 de profundidade e nasceu de uma erupção explosiva, quando o magma encontrou água subterrânea, há cerca de 11 mil anos.",
+        "Só se chega a pé, por uma subida dentro do bosque. O acesso mais curto é pela área de Santa Margarida, com estacionamento, na estrada de Olot a Santa Pau. Calcule de 1h30 a 2 horas para ir, descer até a ermida e voltar."
+      ],
+      "highlights": [
+        {
+          "name": "A ermida dentro da cratera",
+          "text": [
+            "Santa Margarida de Sacot, de origem românica, é quem dá nome ao vulcão. Ficar no fundo, cercado pela borda de árvores, é o que faz você entender o tamanho da cratera."
+          ],
+          "photo": "sight-garrotxa-ermida-santa-margarida"
+        },
+        {
+          "name": "A descida ao fundo",
+          "text": [
+            "Do alto da borda, descer até o centro acrescenta cerca de 0,7 quilômetro e 20 minutos ao itinerário 1 do parque."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Sant Miquel de Sacot",
+          "text": [
+            "Pequena igreja românica do século XI no caminho do itinerário 1, entre a Fageda e o vulcão."
+          ],
+          "photo": "sight-garrotxa-sant-miquel"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parque Natural da Garrotxa: itinerário 1, Fageda, Santa Margarida e Croscat",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num1/index.html"
+        },
+        {
+          "name": "Wikipédia em catalão: Volcà de Santa Margarida",
+          "url": "https://ca.wikipedia.org/wiki/Volc%C3%A0_de_Santa_Margarida"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Vulcão Montsacopa, em Olot",
+      "photo": "sight-garrotxa-montsacopa",
+      "text": [
+        "É o vulcão de dentro da cidade, o passeio que os moradores de Olot fazem a pé. Ergue-se 94 metros sobre a planície e tem no topo uma cratera de 120 metros de diâmetro e 12 de profundidade, em forma de taça, que dá nome a ele.",
+        "A subida parte das ruas de Olot e leva menos de uma hora ida e volta em ritmo tranquilo. Lá de cima se vê a cidade encaixada entre os outros vulcões. As encostas, sem bosque, foram ocupadas por hortas, cultivos e antigas pedreiras de cascalho, com o qual boa parte de Olot foi construída."
+      ],
+      "highlights": [
+        {
+          "name": "Ermida de Sant Francesc",
+          "text": [
+            "Construída no século XVII ao lado da cratera, é tão marcante que o vulcão também é chamado de Sant Francesc."
+          ],
+          "photo": "sight-garrotxa-sant-francesc"
+        },
+        {
+          "name": "As torres de defesa",
+          "text": [
+            "Durante a ocupação francesa, em 1812, a ermida foi fortificada e ergueram-se duas torres que continuam de pé."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Itinerário 17: Montsacopa e Montolivet",
+          "text": [
+            "Se quiser mais que o mirante, este circuito semiurbano tem 9,1 quilômetros, 235 metros de subida, cerca de 3h45 e dificuldade moderada. Veja no site do parque se há trecho fechado."
+          ],
+          "photo": null
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parque Natural da Garrotxa: itinerário 17, Montsacopa",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num17/index.html"
+        },
+        {
+          "name": "Parque Natural da Garrotxa: todos os itinerários a pé",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/index.html"
+        },
+        {
+          "name": "Wikipédia em espanhol: Volcán Montsacopa",
+          "url": "https://es.wikipedia.org/wiki/Volc%C3%A1n_Montsacopa"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Trilhas entre vulcões e florestas",
+      "photo": "sight-garrotxa-trilhas",
+      "text": [
+        "O parque tem cerca de 40 cones vulcânicos e uma rede de mais de 20 itinerários numerados e sinalizados, com folheto em PDF e trilha GPS no site oficial. Vão de passeios planos de uma hora a jornadas de mais de 6 horas.",
+        "Se é a sua primeira vez e você só tem um dia, faça o itinerário 1. Fique nos caminhos sinalizados: há áreas protegidas e muita terra particular."
+      ],
+      "highlights": [
+        {
+          "name": "Itinerário 1: Fageda, Santa Margarida e Croscat",
+          "text": [
+            "O clássico: circular, 10,9 quilômetros, 290 metros de subida, dificuldade moderada. A tabela do parque estima 3h15; contando paradas e a descida à cratera, pense em mais de 4 horas. Começa e termina em Can Serra, ou na área de Santa Margarida.",
+            "Leve água: há uma única fonte no percurso. Bicicletas e cavalos não são permitidos."
+          ],
+          "photo": "sight-garrotxa-it1"
+        },
+        {
+          "name": "Itinerário 16: as Três Colades",
+          "text": [
+            "Circular de 5,7 quilômetros, 135 metros, 2h15, fácil. Sai da praça Major de Sant Joan les Fonts e mostra paredões de basalto de três derrames de lava, no Molí Fondo, no Boscarró e nos penhascos de Fontfreda. Depois de chuva forte o trecho a partir de Fontfreda pode ficar intransitável."
+          ],
+          "photo": "sight-garrotxa-tres-colades"
+        },
+        {
+          "name": "Itinerário 8: Parc de Pedra Tosca",
+          "text": [
+            "Circular de 4,6 quilômetros, 30 metros, 1h30, muito fácil. Percorre um labirinto de muros de basalto que camponeses pobres levantaram no século XIX ao arrancar as pedras da lava para plantar. Começa no apeadeiro de Codella, na via verde."
+          ],
+          "photo": "sight-garrotxa-pedra-tosca"
+        },
+        {
+          "name": "Itinerário 4: por antigos caminhos de monges",
+          "text": [
+            "Para quem quer montanha: 14,7 quilômetros, 640 metros, 6h15, exigente. Sai do posto de turismo de Santa Pau e percorre a crista de Sant Julià, com vista para as ruínas do mosteiro de Sant Julià del Mont e para os vulcões."
+          ],
+          "photo": "sight-garrotxa-sant-julia"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parque Natural da Garrotxa: todos os itinerários a pé",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/index.html"
+        },
+        {
+          "name": "Parque Natural da Garrotxa: itinerário 1, Fageda, Santa Margarida e Croscat",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num1/index.html"
+        },
+        {
+          "name": "Parque Natural da Garrotxa: itinerário 16, Três Colades",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num16/index.html"
+        },
+        {
+          "name": "Folheto do itinerário 8, Parc de Pedra Tosca (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/garrotxa/gaudeix-parc/equipaments-itineraris/itineraris/a-peu/08.PNZVG-PEDRA-TOSCA-cat.pdf"
+        },
+        {
+          "name": "Folheto do itinerário 4, caminhos de monges (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/garrotxa/gaudeix-parc/equipaments-itineraris/itineraris/a-peu/04.PNZVG-MONJOS-cat.pdf"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Olot e o seu patrimônio",
+      "photo": "sight-garrotxa-olot",
+      "text": [
+        "Olot é a capital da Garrotxa e um caso raro: uma cidade dentro de um parque natural, com vulcões encostados nas ruas. Foi reconstruída depois dos terremotos do século XV, enriqueceu com tecidos e imagens religiosas entre os séculos XVIII e XIX e virou um centro de pintura de paisagem, a chamada Escola de Olot.",
+        "Meio dia dá para um museu, o centro e a subida ao Montsacopa."
+      ],
+      "highlights": [
+        {
+          "name": "Espai Cràter",
+          "text": [
+            "O centro de interpretação do vulcanismo, instalado dentro do vulcão do Puig del Roser. A exposição é interativa, com audiovisuais, experiências imersivas, realidade aumentada e videomapping, e há visitas guiadas também ao Montsacopa. É a melhor introdução antes de ir para as trilhas."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Museu de la Garrotxa",
+          "text": [
+            "Museu de arte no antigo Hospício. Conta a Escola de Olot, com os irmãos Vayreda e Josep Berga, passa pelo modernismo do escultor Miquel Blay e tem como grande atração o quadro La Càrrega, de Ramon Casas, além dos cartazes da marca de cigarros París."
+          ],
+          "photo": "sight-garrotxa-museu-garrotxa"
+        },
+        {
+          "name": "Museu dels Sants",
+          "text": [
+            "Funciona no prédio do primeiro ateliê de imagens religiosas da cidade, aberto em 1880. Você vê como os santos são moldados, retocados e pintados, com o ateliê ainda em atividade, e peças de festa como gigantes, além de figuras de presépio."
+          ],
+          "photo": "sight-garrotxa-museu-sants"
+        },
+        {
+          "name": "Fachadas modernistas",
+          "text": [
+            "No passeio de Miquel Blay, a Casa Solà-Morales tem fachada redesenhada por Lluís Domènech i Montaner em 1913, com duas cariátides do escultor Eusebi Arnau. No centro há ainda as casas Gaietà Vila e Gassiot."
+          ],
+          "photo": "sight-garrotxa-sola-morales"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Olot",
+          "url": "https://ca.wikipedia.org/wiki/Olot"
+        },
+        {
+          "name": "Espai Cràter",
+          "url": "https://espaicrater.com/"
+        },
+        {
+          "name": "Patrimônio da Catalunha: Garrotxa entre vulcões",
+          "url": "https://patrimoni.gencat.cat/en/node/22550"
+        },
+        {
+          "name": "Wikipédia em catalão: Museu de la Garrotxa",
+          "url": "https://ca.wikipedia.org/wiki/Museu_de_la_Garrotxa"
+        },
+        {
+          "name": "Wikipédia em catalão: Museu dels Sants",
+          "url": "https://ca.wikipedia.org/wiki/Museu_dels_Sants"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Santa Pau",
+      "photo": "sight-garrotxa-santa-pau",
+      "text": [
+        "Vila medieval numa colina no meio do parque, a 9 quilômetros de Olot. Foi a sede de uma das baronias mais poderosas da região, e o casario de pedra, em boa parte da primeira metade do século XIV, continua fechado dentro da muralha, com ruelas estreitas e irregulares.",
+        "Uma ou duas horas bastam para o passeio, que combina bem com a Fageda ou Santa Margarida. A especialidade local são os fesols, um feijão branco miúdo com denominação de origem, celebrado numa feira em janeiro, logo depois de Sant Antoni."
+      ],
+      "highlights": [
+        {
+          "name": "Plaça Major ou Firal dels Bous",
+          "text": [
+            "A praça triangular com arcadas onde se faziam mercados e feiras, o centro da vila. Desde 1297 Santa Pau tinha o privilégio de um mercado protegido."
+          ],
+          "photo": "sight-garrotxa-sp-placa"
+        },
+        {
+          "name": "Castelo",
+          "text": [
+            "No ponto mais alto, começou a ser construído no século XIII e depois ganhou o aspecto de um grande casarão senhorial."
+          ],
+          "photo": "sight-garrotxa-sp-castelo"
+        },
+        {
+          "name": "Igreja de Santa Maria",
+          "text": [
+            "A matriz gótica domina a praça. Assumiu esse papel depois que os terremotos de 1427 e 1428 danificaram a antiga igreja românica de Santa Maria dels Arcs, fora da vila."
+          ],
+          "photo": "sight-garrotxa-sp-igreja"
+        },
+        {
+          "name": "Portal del Mar",
+          "text": [
+            "É de onde se tem a melhor vista dos vales em volta; em dias limpos se chega a ver o golfo de Roses."
+          ],
+          "photo": "sight-garrotxa-sp-portal"
+        }
+      ],
+      "look": [
+        "Portas e janelas dos séculos XIV e XV e lintéis com datas gravadas."
+      ],
+      "sources": [
+        {
+          "name": "Patrimônio da Catalunha: vila medieval de Santa Pau",
+          "url": "https://patrimoni.gencat.cat/en/node/11465"
+        },
+        {
+          "name": "Wikipédia em catalão: Santa Pau",
+          "url": "https://ca.wikipedia.org/wiki/Santa_Pau"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Castellfollit de la Roca",
+      "photo": "sight-garrotxa-castellfollit",
+      "text": [
+        "Um povoado enfileirado na beira de um paredão de basalto de quase um quilômetro de comprimento, com mais de 50 metros de altura. São dois derrames de lava empilhados, de cerca de 217 mil e 192 mil anos, que os rios Fluvià e Toronell foram recortando.",
+        "A visita é curta, de uma a duas horas. A foto clássica do paredão com as casas é tirada de baixo, do lado do rio, e não de dentro da vila."
+      ],
+      "highlights": [
+        {
+          "name": "Itinerário 13: os penhascos",
+          "text": [
+            "Circular, 2,8 quilômetros, 95 metros, 1h15, fácil. Começa perto do cruzamento com a estrada de Oix, desce ao Fluvià entre hortas, cruza uma passarela e sobe pelo caminho antigo de pedra até a vila. É a melhor forma de ver o paredão de baixo e de cima."
+          ],
+          "photo": "sight-garrotxa-cf-cinglera"
+        },
+        {
+          "name": "Praça Josep Pla, o mirante",
+          "text": [
+            "Na ponta do povoado, com piso e mobiliário de basalto e vista para o vale do Fluvià."
+          ],
+          "photo": "sight-garrotxa-cf-mirador"
+        },
+        {
+          "name": "Antiga igreja de Sant Salvador",
+          "text": [
+            "Na beira do penhasco, foi incendiada na Guerra Civil, restaurada e hoje é usada como sala cultural."
+          ],
+          "photo": "sight-garrotxa-cf-igreja"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parque Natural da Garrotxa: itinerário 13, Cingleres de Castellfollit de la Roca",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num13/index.html"
+        },
+        {
+          "name": "Wikipédia em catalão: Castellfollit de la Roca",
+          "url": "https://ca.wikipedia.org/wiki/Castellfollit_de_la_Roca"
+        }
+      ]
+    },
+    {
+      "see": 8,
+      "name": "Bicicleta e atividades guiadas",
+      "photo": "sight-garrotxa-bici",
+      "text": [
+        "A antiga linha de trem entre Olot e Girona virou a Via Verda do Carrilet, um caminho de terra compactada para pedalar ou caminhar, sem precisar ser atleta.",
+        "Para aprender sobre os vulcões com alguém explicando, procure as visitas guiadas do parque, do Espai Cràter e das empresas locais."
+      ],
+      "highlights": [
+        {
+          "name": "Via Verda do Carrilet",
+          "text": [
+            "São cerca de 54 quilômetros de Olot até Girona. Saindo de Olot, a 440 metros, o saldo é de descida até os 70 metros de Girona, com uma subida intermediária até o Coll d'en Bas, a 600 metros. Se não quiser o percurso todo, o trecho inicial passa pelo Parc de Pedra Tosca e por Les Preses."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Visitas guiadas ao Montsacopa",
+          "text": [
+            "O Espai Cràter organiza visitas guiadas à exposição e ao vulcão Montsacopa, além de oficinas para famílias."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Charretes e trenzinho turístico",
+          "text": [
+            "Perto da Fageda saem passeios de charrete, na área de Can Serra, e um trenzinho turístico, na área de Santa Margarida, onde também se alugam mountain bikes. Ajudam quem não pode ou não quer caminhar muito."
+          ],
+          "photo": null
+        }
+      ],
+      "sources": [
+        {
+          "name": "Vías Verdes: Carrilet Olot-Girona",
+          "url": "https://viasverdes.com/En/itineraries/carrilet-olot-girona/descripcion-de-la-ruta.asp"
+        },
+        {
+          "name": "Parque Natural da Garrotxa: itinerário 1, serviços nas áreas de Can Serra e Santa Margarida",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num1/index.html"
+        },
+        {
+          "name": "Patrimônio da Catalunha: Garrotxa entre vulcões",
+          "url": "https://patrimoni.gencat.cat/en/node/22550"
+        }
+      ]
+    },
+    {
+      "see": 9,
+      "name": "Passeio de balão sobre os vulcões",
+      "photo": "sight-garrotxa-balao",
+      "text": [
+        "A Garrotxa é um dos lugares mais conhecidos da Catalunha para voar de balão. Do alto, os cones cobertos de bosque, que do chão parecem morros comuns, aparecem como vulcões, com os Pireneus ao fundo.",
+        "A Vol de Coloms, que voa ali desde 1992, decola de instalações próprias ao pé do vulcão Croscat, com cestos com porta, pensados também para pessoas com mobilidade reduzida. Voa-se o ano todo, sempre dependendo do tempo, e a saída é cedo, quando o ar está mais estável. Reserve com antecedência e guarde uma manhã inteira."
+      ],
+      "sources": [
+        {
+          "name": "Vol de Coloms: voos de balão na Garrotxa",
+          "url": "https://voldecoloms.cat/"
+        }
+      ]
+    }
+  ]
+}

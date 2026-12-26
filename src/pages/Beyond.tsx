@@ -9,6 +9,7 @@ import legsJson from '../data/beyond-routes-lines.json'
 import { calendar } from '../data/calendar'
 import { findPlace, formatDistance, heroOf, matches, useTitle } from '../lib'
 import { carLabel, categoryOf, inCategory, isFestival, verifiedOf } from '../region'
+import { Transit, transitIds } from './DayTrips'
 import { NotFound } from './Extras'
 
 const MapView = lazy(() => import('../components/MapView'))
@@ -269,7 +270,7 @@ export function VerifiedInfo({ id }: { id: string }) {
       <h2>Para planejar</h2>
       {rows.length > 0 && <p className="fine">Consultado em fontes oficiais em dezembro de 2026. Pode mudar: confirme antes de ir.</p>}
       <dl>{rows.map(([label, f]) => (
-        <div key={label}><dt>{label}</dt><dd>{f!.text} <a href={f!.source} target="_blank" rel="noreferrer">Fonte</a></dd></div>
+        <div key={label}><dt>{label}</dt><dd>{f!.text} <a href={f!.source} target="_blank" rel="noreferrer">Fonte</a>{f === v.transport && <Transit ids={transitIds(id)} />}</dd></div>
       ))}</dl>
       {v.pending.length > 0 && <p className="pending"><strong>Por confirmar:</strong> <Rich text={v.pending.join('; ').replace(/\((https?:[^)]+)\)/g, '([ver fonte]($1))')} />.</p>}
     </section>

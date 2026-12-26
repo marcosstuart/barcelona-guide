@@ -612,3 +612,9 @@ section[aria-labelledby='h-first'] { margin-top: var(--gap); }
   .sight-thumb { width: 76px; height: 76px; }
   .sight-nophoto { height: 76px; }
 }
+
+/* Imperdíveis dentro de um item de "O que ver" */
+.sight-highlights { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.sight-highlights li { border-top: 1px solid var(--line, #ddd6c8); padding-top: 1rem; }
+.sight-highlights h5 { font: inherit; font-weight: 700; margin: .5rem 0 .25rem; }
+.sight-highlights figure { margin: 0 0 .5rem; }

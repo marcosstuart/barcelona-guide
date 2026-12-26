@@ -1,0 +1,149 @@
+{
+  "place": "placa-espanya-mnac",
+  "items": [
+    {
+      "see": 0,
+      "name": "Plaça d'Espanya",
+      "photo": "sight-placa-espanya-mnac-praca",
+      "text": [
+        "É a grande rotatória onde se encontram a Gran Via, o Paral·lel e a avenida que sobe para Montjuïc. O conjunto monumental foi desenhado por Josep Puig i Cadafalch e Guillem Busquets para a Exposição Internacional de 1929, com uma colunata inspirada na da praça de São Pedro, no Vaticano.",
+        "A fonte do centro é de Josep Maria Jujol, colaborador de Gaudí. Chamada originalmente de Fonte dos Três Mares, ela faz referência aos mares que cercam a Península Ibérica: três grupos em mármore representam os rios Ebro, Tejo e Guadalquivir, e figuras de bronze dos irmãos Oslé lembram a navegação, a saúde pública e a abundância.",
+        "De um lado está a antiga praça de touros das Arenas, hoje centro comercial. Do alto dela, você entende o eixo inteiro: fonte, torres, avenida e museu."
+      ],
+      "look": [
+        "Os três grupos de mármore ao redor da fonte central."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Plaça d'Espanya",
+          "url": "https://ca.wikipedia.org/wiki/Pla%C3%A7a_d%27Espanya_(Barcelona)"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Torres Venezianas",
+      "photo": "sight-placa-espanya-mnac-torres",
+      "text": [
+        "As duas torres idênticas marcavam a porta de entrada da Exposição de 1929. O arquiteto Ramon Reventós venceu o concurso aberto pela cidade em 1927 e se inspirou no campanário de São Marcos, em Veneza.",
+        "Cada uma tem 47 metros, sobre uma base quadrada de pouco mais de 7 metros de lado, e se divide em quatro partes: base de pedra, corpo de tijolo, galeria com colunas coríntias de pedra artificial e telhado piramidal de cobre. Elas não são abertas à visita.",
+        "Na época, uma guardava os comandos do espetáculo da Fonte Mágica e a outra tinha sirenes para emergências. Foram restauradas nos anos 1980 e novamente em 2013 e 2014."
+      ],
+      "look": [
+        "A galeria de colunas no alto, por onde antes se subia para olhar a cidade."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Torres venecianes",
+          "url": "https://ca.wikipedia.org/wiki/Torres_venecianes"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Fonte Mágica",
+      "photo": "sight-placa-espanya-mnac-fonte-magica",
+      "text": [
+        "A fonte é obra do engenheiro Carles Buïgas, feita para a Exposição de 1929. Ele apresentou centenas de plantas ao comitê, houve quem achasse o projeto uma loucura, e a construção levou menos de um ano, com mais de 3 mil operários.",
+        "São três lagos concêntricos em degraus, numa planta elíptica de cerca de 65 por 59 metros. As bombas podem lançar até 2.925 litros de água por segundo, e a cor vem de 120 focos com prismas de vidro colorido que giram.",
+        "A música foi acrescentada nos anos 1980, e a fonte passou por uma restauração completa nos anos 1990. Como o espetáculo pode ser suspenso, confira a situação no dia antes de contar com ele."
+      ],
+      "look": [
+        "As mudanças de cor e de desenho dos jatos.",
+        "Os holofotes atrás do Palau Nacional, quando estão acesos."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Font Màgica de Montjuïc",
+          "url": "https://ca.wikipedia.org/wiki/Font_m%C3%A0gica_de_Montju%C3%AFc"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Avinguda de la Reina Maria Cristina",
+      "photo": "sight-placa-espanya-mnac-avenida",
+      "text": [
+        "É a avenida cerimonial da Exposição de 1929, desenhada por Puig i Cadafalch e Busquets para ligar a Plaça d'Espanya ao Palau Nacional. Começa entre as Torres Venezianas, passa pelos pavilhões da Fira de Barcelona e termina ao pé de Montjuïc.",
+        "Ela já se chamou Avinguda d'Amèrica e, durante a Segunda República, Pi i Margall. O nome atual, em homenagem à rainha regente Maria Cristina, veio em 1939.",
+        "Na época da exposição, era iluminada por colunas de vidro com luzes coloridas. Hoje, cascatas e fontes laterais acompanham a subida, e a avenida é ponto de grandes eventos da cidade, como a festa da Mercè e a largada da maratona."
+      ],
+      "look": [
+        "As quatro colunas jônicas diante do museu, símbolo das quatro barras da bandeira catalã."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Avinguda de la Reina Maria Cristina",
+          "url": "https://ca.wikipedia.org/wiki/Avinguda_de_la_Reina_Maria_Cristina"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "MNAC",
+      "photo": "sight-placa-espanya-mnac-mnac",
+      "text": [
+        "Se você tiver de escolher uma parte do museu, comece pelas salas de românico. Ali estão absides inteiras de pequenas igrejas dos Pireneus, remontadas em estruturas que reproduzem sua forma. A mais famosa é a de Sant Climent de Taüll, do começo do século XII, com o Cristo em majestade.",
+        "As pinturas saíram das igrejas num momento em que colecionadores e negociantes, a partir de 1918, começaram a arrancar afrescos das paredes, e parte deles foi levada para o exterior. Trazer o que restava para Barcelona foi uma forma de protegê-lo.",
+        "O acervo segue pela arte catalã do gótico até os séculos mais recentes, dentro do Palau Nacional, sede do museu desde 1934. Reserve pelo menos algumas horas: o prédio é enorme."
+      ],
+      "look": [
+        "O olhar e o livro aberto do Cristo de Taüll.",
+        "A sala oval, coberta por uma abóbada, no centro do palácio."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Museu Nacional d'Art de Catalunya",
+          "url": "https://ca.wikipedia.org/wiki/Museu_Nacional_d%27Art_de_Catalunya"
+        },
+        {
+          "name": "Wikimedia Commons: afrescos de Sant Climent de Taüll",
+          "url": "https://commons.wikimedia.org/wiki/File:(Barcelona)_Frescos_of_Sant_Climent_de_Ta%C3%BCll.jpg"
+        },
+        {
+          "name": "Wikipédia em catalão: Palau Nacional de Montjuïc",
+          "url": "https://ca.wikipedia.org/wiki/Palau_Nacional_de_Montju%C3%AFc"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Terraço do MNAC",
+      "photo": "sight-placa-espanya-mnac-terraco",
+      "text": [
+        "O museu tem dois terraços-mirante nos telhados do Palau Nacional, reabertos em agosto de 2023. Uma passarela a cerca de 20 metros de altura leva de um ao outro, passando entre torres e cúpulas.",
+        "A vista é de 360 graus: você identifica a Sagrada Família, a Torre Glòries, os prédios da Vila Olímpica e as instalações do Anel Olímpico. De frente, o eixo da avenida com as torres e a serra de Collserola ao fundo. O segundo mirante fica sobre os jardins do Palauet Albéniz.",
+        "Atenção: segundo o próprio museu, quem tem mobilidade reduzida não consegue fazer o percurso completo."
+      ],
+      "look": [
+        "Os grandes holofotes instalados no segundo mirante."
+      ],
+      "sources": [
+        {
+          "name": "MNAC: reabertura dos terraços-mirante",
+          "url": "https://www.museunacional.cat/en/node/156715"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Poble Espanyol",
+      "photo": "sight-placa-espanya-mnac-poble-espanyol",
+      "text": [
+        "É uma vila cenográfica em tamanho real, montada para a Exposição de 1929 para mostrar a arquitetura de várias regiões da Espanha. O nome previsto era Iberona, mas a ditadura de Primo de Rivera preferiu Pueblo Español.",
+        "A entrada imita a porta de São Vicente da muralha de Ávila. Dali você chega à praça principal, com arcadas nos quatro lados, e depois a um emaranhado de ruas e pracinhas, até o mosteiro de inspiração românica na parte mais alta.",
+        "Além das oficinas de artesãos e dos restaurantes, o recinto abriga o Museu Fran Daurel, uma coleção privada de arte contemporânea com obras de Picasso, Dalí, Miró e Tàpies, entre outros, e um jardim de esculturas."
+      ],
+      "look": [
+        "A réplica da Carrer Cuna, de Arcos de la Frontera, no bairro andaluz.",
+        "A torre mudéjar inspirada na de Utebo."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Poble Espanyol de Barcelona",
+          "url": "https://ca.wikipedia.org/wiki/Poble_Espanyol_de_Barcelona"
+        }
+      ]
+    }
+  ]
+}

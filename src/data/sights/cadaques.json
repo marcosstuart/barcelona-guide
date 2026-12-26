@@ -1,0 +1,512 @@
+{
+  "place": "cadaques",
+  "items": [
+    {
+      "see": 0,
+      "name": "Centro histórico e igreja de Santa Maria",
+      "photo": "sight-cadaques-centro-historico",
+      "text": [
+        "O centro é um emaranhado de casas brancas, portas e janelas azuis e ruelas que sobem do mar até a igreja. Era um recinto murado de origem medieval, e o calçamento antigo, de lascas de pedra escura, ainda está lá: chama-se rastell.",
+        "A igreja de Santa Maria fica no ponto mais alto. A anterior foi queimada por piratas em 1543; a atual, em grande parte de gótico tardio, foi erguida entre os séculos XVI e XVII e consagrada em 1642.",
+        "Passear e entrar na igreja pede de uma a duas horas. O piso é irregular e íngreme, então venha de tênis ou sandália de sola firme."
+      ],
+      "look": [
+        "O desenho do rastell no chão das ruas.",
+        "A vista sobre os telhados e a baía do largo da igreja."
+      ],
+      "highlights": [
+        {
+          "name": "Retábulo barroco da Mare de Déu de l'Esperança",
+          "photo": "sight-cadaques-retaule",
+          "text": [
+            "É a grande surpresa da igreja: por fora ela é branca e simples, por dentro um paredão de talha dourada com 23 metros de altura, dedicado a Nossa Senhora da Esperança.",
+            "O desenho é de Jacint Moretó, e a escultura, de Pau Costa e Joan Torras, mestres do barroco catalão. Olhe de baixo para cima, painel por painel."
+          ]
+        },
+        {
+          "name": "Carrer des Call",
+          "photo": "sight-cadaques-carrer-call",
+          "text": [
+            "Uma das ruas mais bonitas do centro, com arco, vasos e buganvílias sobre o calçamento de pedra. Boa para se perder sem mapa a caminho da igreja."
+          ]
+        },
+        {
+          "name": "Casa Serinyana, a Casa Blaua",
+          "photo": "sight-cadaques-casa-blaua",
+          "text": [
+            "Casarão modernista do começo do século XX, projeto de Salvador Sellés i Baró, com cerâmica vidrada azul-clara, balaustradas e ferro forjado.",
+            "Foi feito para os Serinyana, família de pilotos, armadores e comerciantes. É particular: aprecie a fachada."
+          ]
+        },
+        {
+          "name": "Torre des Baluard e la Rectoria",
+          "photo": null,
+          "text": [
+            "Na ponta rochosa do centro sobra uma torre semicilíndrica do antigo castelo, hoje integrada ao prédio da prefeitura.",
+            "Perto dali, de frente para a platja des Portal, a Rectoria foi a casa do governador do castelo e tem a data de 1556 na fachada."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Turismo de Cadaqués (oficial): folheto Cadaqués, Portlligat, Cap de Creus",
+          "url": "https://www.visitcadaques.org/img/documents/Cadaques_CAT_CAST_ITA_Octubre_2023.pdf"
+        },
+        {
+          "name": "Visit Costa Brava: igreja de Santa Maria",
+          "url": "https://www.visitacostabrava.com/en/what-to-visit/retreats/santa-maria-de-cadaques"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Passeio marítimo e baía",
+      "photo": "sight-cadaques-baia",
+      "text": [
+        "A baía de Cadaqués é o salão da vila: um calçadão que contorna a água, barquinhos puxados para o cascalho e as casas brancas refletidas. A montanha do Pení, atrás, explica por que o lugar ficou tanto tempo isolado.",
+        "Vá do centro na direção de es Poal e es Pianc para um lado e de Port Alguer para o outro. Sem pressa, são cerca de uma a duas horas, e a luz do fim de tarde é o melhor momento."
+      ],
+      "highlights": [
+        {
+          "name": "Port Alguer (Port Doguer)",
+          "photo": "sight-cadaques-port-alguer",
+          "text": [
+            "A prainha de pescadores logo abaixo da igreja é o enquadramento clássico de Cadaqués: barcos, cascalho, casas brancas e o campanário no alto."
+          ]
+        },
+        {
+          "name": "Casino l'Amistat",
+          "photo": "sight-cadaques-casino",
+          "text": [
+            "O ponto de encontro da vila. O casarão neoclássico do século XIX é desde 1896 a sede da sociedade recreativa L'Amistat.",
+            "Em frente, na Platja Gran, ficam também barcos de passeio pela costa."
+          ]
+        },
+        {
+          "name": "Vista do alto sobre a baía",
+          "photo": "sight-cadaques-baia-alto",
+          "text": [
+            "Depois de andar pela orla, suba até o largo da igreja e veja o mesmo caminho por cima dos telhados."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Turismo de Cadaqués (oficial): folheto Cadaqués, Portlligat, Cap de Creus",
+          "url": "https://www.visitcadaques.org/img/documents/Cadaques_CAT_CAST_ITA_Octubre_2023.pdf"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Pequenas praias e enseadas",
+      "photo": "sight-cadaques-praia",
+      "text": [
+        "As praias de Cadaqués são pequenas, de cascalho e pedra, não de areia fina. O prêmio é a água transparente e o cenário. Sapatilha de água ajuda muito.",
+        "Há várias dentro da própria vila e nos arredores a pé. No verão, chegue cedo; fora dele, são boas para sentar e olhar o mar."
+      ],
+      "highlights": [
+        {
+          "name": "Platja Gran e es Portal",
+          "photo": "sight-cadaques-platja-gran",
+          "text": [
+            "Ficam bem no centro, coladas uma à outra e perto de Port Alguer. São as mais práticas para um banho entre um passeio e outro."
+          ]
+        },
+        {
+          "name": "Es Llaner (gran e petit)",
+          "photo": "sight-cadaques-llaner",
+          "text": [
+            "Seguindo a orla para o sul, a cerca de um quilômetro ou pouco mais do centro, o conjunto do Llaner é mais tranquilo e tem vista de volta para a vila.",
+            "De frente para o Llaner Petit repare na Casa Costa, modernista, com torre-mirante."
+          ]
+        },
+        {
+          "name": "Sa Conca",
+          "photo": null,
+          "text": [
+            "Enseada um pouco adiante do Llaner, no caminho do farol de Cala Nans. Encaixa bem como parada de banho na caminhada."
+          ]
+        },
+        {
+          "name": "Es Sortell",
+          "photo": "sight-cadaques-sortell",
+          "text": [
+            "Perto do Llaner, a pontinha de es Sortell tem rochas esculpidas e água rasa, um bom aperitivo das formas que você verá no Cap de Creus."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Turismo de Cadaqués (oficial): folheto Cadaqués, Portlligat, Cap de Creus",
+          "url": "https://www.visitcadaques.org/img/documents/Cadaques_CAT_CAST_ITA_Octubre_2023.pdf"
+        },
+        {
+          "name": "Visorando: caminhada até o Far de Cala Nans",
+          "url": "https://visorando.com/en/walk-cadaques-el-far-de-cala-nans/"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Casa-Museu Salvador Dalí em Portlligat",
+      "photo": "sight-cadaques-casa-dali",
+      "text": [
+        "Foi a única casa fixa de Dalí. Ele se instalou em 1930 numa cabana de pescador e passou 40 anos comprando e juntando outras, até virar um labirinto de salas, corredores, degraus e becos sem saída. Ali viveu e trabalhou com Gala até a morte dela, em 1982.",
+        "A visita não é um museu de quadros: é a casa como o casal a montou, com bichos empalhados, flores secas, janelas de formatos diferentes enquadrando a baía, o ateliê, o pátio e a piscina.",
+        "Entra-se em grupos pequenos, só com reserva antecipada; não há acesso para cadeira de rodas. Conte cerca de uma hora na visita, mais o tempo de chegar. A caminhada do centro de Cadaqués é curta, de cerca de 1 a 1,5 km."
+      ],
+      "look": [
+        "Os ovos gigantes no telhado.",
+        "Como cada janela recorta um pedaço da baía."
+      ],
+      "highlights": [
+        {
+          "name": "O urso do vestíbulo",
+          "photo": "sight-cadaques-urso",
+          "text": [
+            "A visita começa na sala do urso: um urso empalhado, presente do mecenas inglês Edward James, coberto de colares, que segura uma luminária e já serviu de porta-guarda-chuvas e porta-cartas."
+          ]
+        },
+        {
+          "name": "A biblioteca",
+          "photo": "sight-cadaques-biblioteca",
+          "text": [
+            "Sala de estar com lareira e estantes, onde cisnes empalhados vigiam do alto. É um bom retrato do gosto do casal, entre o doméstico e o teatral."
+          ]
+        },
+        {
+          "name": "O ateliê",
+          "photo": "sight-cadaques-atelie",
+          "text": [
+            "O coração da casa: cavaletes, pincéis, solventes e material de trabalho, com janelas grandes para a luz da baía.",
+            "Ao lado fica a sala de modelos, com ferramentas e instrumentos óticos."
+          ]
+        },
+        {
+          "name": "A sala oval de Gala",
+          "photo": null,
+          "text": [
+            "Construída em 1961, é o espaço particular de Gala, de formato ovalado, com um sofá circular e uma acústica que faz a voz ressoar. Chega-se a ela depois do vestiário forrado de fotos e recortes."
+          ]
+        },
+        {
+          "name": "Pátio e piscina",
+          "photo": "sight-cadaques-piscina",
+          "text": [
+            "Era o centro da vida social do casal. A piscina, dos anos 1960 e começo dos 1970, tem desenho fálico, um templete ao fundo, sofá em forma de lábios, fontes em forma de cisne e cartazes e bonecos de propaganda de pneus."
+          ]
+        },
+        {
+          "name": "Olival e Cristo dos escombros",
+          "photo": "sight-cadaques-cristo",
+          "text": [
+            "No olival está uma figura enorme de Cristo feita com restos trazidos por uma tempestade na praia. As áreas externas podem ser visitadas separadamente; confira a opção na reserva."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Fundació Dalí (oficial): história da casa de Portlligat",
+          "url": "https://salvador-dali.org/museus/casa-salvador-dali-portlligat/en_historia"
+        },
+        {
+          "name": "Fundació Dalí (oficial): a visita",
+          "url": "https://www.salvador-dali.org/en/?p=7288"
+        },
+        {
+          "name": "Wikipédia em inglês: Salvador Dalí House Museum",
+          "url": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD_House_Museum"
+        },
+        {
+          "name": "Patrimoni.gencat: casa de Dalí em Portlligat",
+          "url": "https://patrimoni.gencat.cat/en/collection/salvador-dalis-house-portlligat"
+        },
+        {
+          "name": "Turismo de Cadaqués (oficial): folheto Cadaqués, Portlligat, Cap de Creus",
+          "url": "https://www.visitcadaques.org/img/documents/Cadaques_CAT_CAST_ITA_Octubre_2023.pdf"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Paisagem e trilhas do Parque Natural de Cap de Creus",
+      "photo": "sight-cadaques-parque",
+      "text": [
+        "É o ponto mais a leste da Península Ibérica, onde os Pireneus afundam no mar. O parque natural, criado em 1998, protege rochas com cerca de 300 milhões de anos de história, esculpidas por água, sal e pela tramontana, o vento norte que passa dos 150 km/h.",
+        "A vegetação é baixa e a sombra quase não existe. Na reserva integral da ponta é obrigatório andar só pelas trilhas sinalizadas, não se pode fazer fogo nem acampar, e o banho é indicado apenas nas calas Culip, Gentils e Jugadora.",
+        "Reserve meio dia no mínimo, com água, chapéu e calçado fechado. Se ventar forte, evite a beira das falésias."
+      ],
+      "highlights": [
+        {
+          "name": "Camí de Tudela até Cala Culip",
+          "photo": "sight-cadaques-gran-masturbador",
+          "text": [
+            "Itinerário 17 do parque: 2 km, cerca de 1 hora, dificuldade média; com os caminhos secundários, some uns 30 minutos. Começa no Paratge de Tudela, na estrada do farol, e desce até a cala.",
+            "No caminho está a Roca Cavallera, a mais famosa do parque, que inspirou o quadro O grande masturbador, de Dalí (1929). A área foi um Club Med, demolido entre 2007 e 2010 para devolver a paisagem."
+          ]
+        },
+        {
+          "name": "Águia e camelo de pedra",
+          "photo": "sight-cadaques-aguia",
+          "text": [
+            "Os moradores batizaram as rochas pelas figuras que enxergam: a águia, o camelo, o coelho, a lebre. Os caminhos secundários ligam mirantes como es Camell, Pla de Tudela, Gran Sala e Pauperris.",
+            "A brincadeira de achar os bichos é o que fez dessa paisagem um repertório para Dalí."
+          ]
+        },
+        {
+          "name": "Itinerário da Cova de s'Infern",
+          "photo": "sight-cadaques-cova-infern",
+          "text": [
+            "Parte do itinerário 15, junto ao farol: 1,3 km, cerca de 1 hora, dificuldade média. É uma gruta aberta pela erosão, cujo nome talvez venha da cor avermelhada que ganha com os primeiros raios de sol.",
+            "O terreno é pontiagudo, com falésias e passagens estreitas."
+          ]
+        },
+        {
+          "name": "Volta da ponta do Cap de Creus",
+          "photo": "sight-cadaques-punta",
+          "text": [
+            "A volta mais exigente do itinerário 15: 2,4 km, cerca de 2 horas, dificuldade alta. Olha para a illa de s'Encalladora, com 600 metros, a maior ilhota da Catalunha."
+          ]
+        },
+        {
+          "name": "Cala Jugadora",
+          "photo": "sight-cadaques-jugadora",
+          "text": [
+            "Pertinho do farol, é uma das três calas onde o parque indica o banho, chegando pelos caminhos sinalizados. Não há estrutura: leve tudo e traga o lixo de volta."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parc Natural de Cap de Creus: folheto oficial dos itinerários 15 e 17",
+          "url": "https://empordaturisme.com/wp-content/uploads/2021/07/Itineraris-15-17-Cap-de-Creus-CAT1.pdf"
+        },
+        {
+          "name": "Parcs Naturals de Catalunya: Cap de Creus",
+          "url": "https://parcsnaturals.gencat.cat/ca/cap-creus/"
+        },
+        {
+          "name": "Turismo de Cadaqués (oficial): folheto Cadaqués, Portlligat, Cap de Creus",
+          "url": "https://www.visitcadaques.org/img/documents/Cadaques_CAT_CAST_ITA_Octubre_2023.pdf"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Far de Cap de Creus e mirantes",
+      "photo": "sight-cadaques-far-creus",
+      "text": [
+        "O farol foi construído em meados do século XIX sobre a base de uma antiga torre de vigia, que alertava Cadaqués contra piratas, e continua funcionando.",
+        "Junto a ele fica o Espai Cap de Creus, centro de informação e pequeno museu sobre o ambiente do parque, aberto conforme a temporada.",
+        "De Cadaqués são cerca de 8 km por uma única estrada estreita, com estacionamento perto do farol; na alta temporada pode haver restrições de acesso. A pé pelo caminho antigo são cerca de 8 km e 2 horas só de ida. No local, reserve pelo menos uma hora."
+      ],
+      "look": [
+        "As lâminas dobradas de rocha escura e os veios claros de pegmatita.",
+        "Aves marinhas como o corvo-marinho nos rochedos."
+      ],
+      "highlights": [
+        {
+          "name": "Primeiro sol no extremo leste",
+          "photo": "sight-cadaques-espai",
+          "text": [
+            "Por ser o extremo oriental da península, o farol reúne gente no começo do ano no Aplec del Sol Ixent, para ver o primeiro nascer do sol."
+          ]
+        },
+        {
+          "name": "Caminho antigo de Cadaqués ao farol",
+          "photo": "sight-cadaques-cami-far",
+          "text": [
+            "Nome: Camí antic del Far. Liga Cadaqués ao farol em cerca de 8 km e 2 horas, dificuldade média, com acesso a algumas calas. Combine a volta de carro antes de sair, ou calcule o dobro."
+          ]
+        },
+        {
+          "name": "Mirante sobre a illa Massa d'Or",
+          "photo": "sight-cadaques-massa-or",
+          "text": [
+            "Ao largo aparece a illa Massa d'Or, também chamada sa Rata pelo perfil, feita de xisto e pegmatita. O nome pode vir do brilho da mica nas rochas ao nascer do sol."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parc Natural de Cap de Creus: folheto oficial dos itinerários 15 e 17",
+          "url": "https://empordaturisme.com/wp-content/uploads/2021/07/Itineraris-15-17-Cap-de-Creus-CAT1.pdf"
+        },
+        {
+          "name": "Turismo de Cadaqués (oficial): folheto Cadaqués, Portlligat, Cap de Creus",
+          "url": "https://www.visitcadaques.org/img/documents/Cadaques_CAT_CAST_ITA_Octubre_2023.pdf"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Portlligat e a paisagem que inspirou Dalí",
+      "photo": "sight-cadaques-portlligat",
+      "text": [
+        "Portlligat é uma enseada fechada, quase um lago, logo ao norte de Cadaqués: água parada, barcos no cascalho, oliveiras em terraços e uma ilha que tapa o horizonte. Foi essa paisagem que Dalí pintou repetidas vezes.",
+        "Vale o passeio mesmo sem entrar na casa-museu. A pé desde o centro são cerca de 1 a 1,5 km; somando a praia e uma volta, reserve uma hora."
+      ],
+      "highlights": [
+        {
+          "name": "Praia e barcos de Portlligat",
+          "photo": "sight-cadaques-barcos-portlligat",
+          "text": [
+            "Bem diante da casa, a praia de pescadores ainda tem barcos, redes e apetrechos. É o ponto de partida de passeios e caiaques."
+          ]
+        },
+        {
+          "name": "Os ovos da casa vistos de fora",
+          "photo": "sight-cadaques-ovo",
+          "text": [
+            "Os ovos brancos são a assinatura da casa, e alguns se veem de fora. O ovo é um dos motivos que se repetem por toda a construção."
+          ]
+        },
+        {
+          "name": "Oliveiras e muros de pedra seca",
+          "photo": "sight-cadaques-oliveira",
+          "text": [
+            "Os terraços em volta são sustentados por muros de pedra seca, encaixada sem argamassa, técnica tradicional de Cadaqués para plantar oliveiras e vinhas na encosta."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Fundació Dalí (oficial): história da casa de Portlligat",
+          "url": "https://salvador-dali.org/museus/casa-salvador-dali-portlligat/en_historia"
+        },
+        {
+          "name": "Patrimoni.gencat: casa de Dalí em Portlligat",
+          "url": "https://patrimoni.gencat.cat/en/collection/salvador-dalis-house-portlligat"
+        },
+        {
+          "name": "Turismo de Cadaqués (oficial): folheto Cadaqués, Portlligat, Cap de Creus",
+          "url": "https://www.visitcadaques.org/img/documents/Cadaques_CAT_CAST_ITA_Octubre_2023.pdf"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Passeios de barco, caiaque e atividades náuticas",
+      "photo": "sight-cadaques-barco",
+      "text": [
+        "Do mar, o Cap de Creus mostra enseadas sem acesso por terra e as formas das rochas de outro ângulo. Há barcos de passeio, aluguel de barcos, caiaque, vela e vários centros de mergulho, concentrados em Cadaqués e Portlligat.",
+        "Um passeio curto pede uma a duas horas; mergulho ou caiaque, meio dia. A tramontana cancela saídas, então deixe folga na programação e reserve no verão."
+      ],
+      "highlights": [
+        {
+          "name": "Cruzeiro pela costa do Cap de Creus",
+          "photo": "sight-cadaques-baia-barcos",
+          "text": [
+            "Saídas da Platja Gran, diante do Casino, e de Portlligat levam ao longo da costa do parque. Pergunte o trajeto antes: alguns vão até o farol, outros param em calas para banho."
+          ]
+        },
+        {
+          "name": "Barca Gala, o barco ligado a Dalí",
+          "photo": null,
+          "text": [
+            "O turismo de Cadaqués lista a barca Gala, de Dalí, entre as empresas de atividades, com saída da praia de Portlligat."
+          ]
+        },
+        {
+          "name": "Caiaque e mergulho",
+          "photo": "sight-cadaques-mar-mergulho",
+          "text": [
+            "O caiaque permite entrar em cantos rasos da costa a partir de Portlligat. O mergulho é forte na região: o parque cita meros e coral vermelho entre as riquezas do fundo."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Turismo de Cadaqués (oficial): folheto Cadaqués, Portlligat, Cap de Creus",
+          "url": "https://www.visitcadaques.org/img/documents/Cadaques_CAT_CAST_ITA_Octubre_2023.pdf"
+        }
+      ]
+    },
+    {
+      "see": 8,
+      "name": "Gastronomia local de peixes e frutos do mar",
+      "photo": "sight-cadaques-suquet",
+      "text": [
+        "A cozinha de Cadaqués é de pescador: peixe e marisco do dia, arroz e ensopados. O isolamento da vila ajudou a manter receitas e até um sotaque próprio do catalão, chamado parla salada.",
+        "Reserve um almoço sem pressa, de uma hora e meia. Pergunte o que veio do mar naquele dia."
+      ],
+      "highlights": [
+        {
+          "name": "Suquet e arroz marinheiro",
+          "photo": null,
+          "text": [
+            "O suquet é o ensopado de peixe com batata e tomate que os pescadores faziam com o que tinham a bordo. Na carta local aparecem também arroz de marisco e escórpora (um peixe de rocha) com molho."
+          ]
+        },
+        {
+          "name": "Anchovas de Cadaqués",
+          "photo": "sight-cadaques-anxoves",
+          "text": [
+            "Curadas em sal, são o produto salgado mais conhecido da vila. A antiga fábrica de anchovas é um dos edifícios históricos que você pode ver pelo caminho."
+          ]
+        },
+        {
+          "name": "Taps de Cadaqués",
+          "photo": "sight-cadaques-pastisseria",
+          "text": [
+            "O doce típico é um bolinho fofo em formato de rolha (tap, em catalão), feito na vila desde o século XVIII. Procure nas confeitarias do centro e leve para a viagem."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Turismo de Cadaqués (oficial): folheto Cadaqués, Portlligat, Cap de Creus",
+          "url": "https://www.visitcadaques.org/img/documents/Cadaques_CAT_CAST_ITA_Octubre_2023.pdf"
+        }
+      ]
+    },
+    {
+      "see": 9,
+      "name": "Percursos a pé costeiros",
+      "photo": "sight-cadaques-percursos",
+      "text": [
+        "Além do Cap de Creus, há boas caminhadas saindo do próprio centro, entre a orla, olivais, muros de pedra seca e o mar. A GR 92, a grande trilha do Mediterrâneo, passa pela vila.",
+        "Há pouca sombra. Evite as horas de sol forte e os dias de tramontana, e siga a sinalização."
+      ],
+      "highlights": [
+        {
+          "name": "Até o Far de Cala Nans",
+          "photo": "sight-cadaques-cala-nans",
+          "text": [
+            "A melhor caminhada curta: do centro (posto de turismo) pela orla, passando por Llaner e Sa Conca, até o farolzinho do século XIX na boca da baía. Cerca de 3,5 km e 50 minutos de ida; volte pelo mesmo caminho.",
+            "Lá de cima você vê Cadaqués de um lado e o mar aberto do outro."
+          ]
+        },
+        {
+          "name": "Até Portlligat",
+          "photo": "sight-cadaques-a-portlligat",
+          "text": [
+            "Passeio fácil de 1 a 1,5 km entre a vila e a enseada de Dalí, bom para quem tem visita marcada na casa-museu."
+          ]
+        },
+        {
+          "name": "Camí antic até o Cap de Creus",
+          "photo": null,
+          "text": [
+            "Para um dia de caminhada: cerca de 8 km e 2 horas de ida até o farol, dificuldade média. Folheto e mapa no site do parque e no posto de turismo."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Visorando: caminhada até o Far de Cala Nans",
+          "url": "https://visorando.com/en/walk-cadaques-el-far-de-cala-nans/"
+        },
+        {
+          "name": "Parc Natural de Cap de Creus: folheto oficial dos itinerários 15 e 17",
+          "url": "https://empordaturisme.com/wp-content/uploads/2021/07/Itineraris-15-17-Cap-de-Creus-CAT1.pdf"
+        },
+        {
+          "name": "Turismo de Cadaqués (oficial): folheto Cadaqués, Portlligat, Cap de Creus",
+          "url": "https://www.visitcadaques.org/img/documents/Cadaques_CAT_CAST_ITA_Octubre_2023.pdf"
+        }
+      ]
+    }
+  ]
+}

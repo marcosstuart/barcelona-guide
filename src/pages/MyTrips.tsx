@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type Dispatch, type FormEvent, type ReactNode, type SetStateAction } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Icon, Picture } from '../components/ui'
 import { heroOf, normalise, useTitle } from '../lib'
-import { bases, createTrip, fromRoute, lastDate, places, routes } from '../planner/engine'
+import { bases, createTrip, fromRoute, lastDate, places, routes, ticket } from '../planner/engine'
 import { deleteTrip, duplicateTrip, saveTrip, tripUrl, useTrips } from '../planner/store'
 import type { Mode, Pace, PPlace, Trip } from '../planner/types'
 import '../planner/home.css'
+import '../planner/mode.css'
 
 type Start = 'livre' | 'roteiro' | 'branco'
 
@@ -16,6 +17,7 @@ const iso = (d: Date) => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.ge
 const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d) }
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 const baseName = (id: string, nome: string) => (id === 'barcelona' ? 'Barcelona (casa)' : nome)
+const insideAndOut = places.filter(p => p.modo === 'ambos').map(p => p.id)
 const modeOfRoute = (carro: string): Mode => (carro === 'sim' || carro === 'recomendado' ? 'carro' : 'tp')
 
 const part = (d: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('pt-BR', { ...o, timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`))
@@ -64,7 +66,7 @@ function Saved() {
       <h2 id="h-viagens" ref={heading} tabIndex={-1}>Suas viagens</h2>
       <p className="fine mv-status" aria-live="polite">{msg}</p>
       {!trips.length ? (
-        <p className="mv-empty">Você ainda não tem nenhuma viagem. <a href="#nova-viagem">Comece a primeira aqui embaixo</a> ou parta de um dos <Link to="/roteiros">roteiros</Link>.</p>
+        <p className="mvh-empty">Você ainda não tem nenhuma viagem. <a href="#nova-viagem">Comece a primeira aqui embaixo</a> ou parta de um dos <Link to="/roteiros">roteiros</Link>.</p>
       ) : (
         <ul className="mv-trips">
           {trips.map(t => <SavedTrip key={t.id} t={t} today={today} asking={asking === t.id} ask={v => setAsking(v ? t.id : null)} duplicate={() => duplicate(t)} remove={() => remove(t)} />)}
@@ -90,13 +92,13 @@ function SavedTrip({ t, today, asking, ask, duplicate, remove }: { t: Trip; toda
       {now && <p><Link className="btn" to={tripUrl(t.id)}>Em viagem: abrir o dia de hoje</Link></p>}
       {asking ? (
         // As chaves impedem que o botão “Apagar” vire “Sim, apagar”: um clique duplo apagaria a viagem.
-        <div key="confirmar" className="mv-actions" role="group" aria-label={`Apagar ${t.name}`}>
+        <div key="confirmar" className="mvh-actions" role="group" aria-label={`Apagar ${t.name}`}>
           <p>Apagar “{t.name}”? Não dá para desfazer.</p>
           <button type="button" className="btn" onClick={remove}>Sim, apagar</button>
           <button type="button" className="btn btn-quiet" autoFocus onClick={cancel}>Cancelar</button>
         </div>
       ) : (
-        <div key="acoes" className="mv-actions">
+        <div key="acoes" className="mvh-actions">
           <button type="button" className="save-btn" onClick={duplicate} aria-label={`Duplicar ${t.name}`}>Duplicar</button>
           <button type="button" className="save-btn" ref={trigger} onClick={() => ask(true)} aria-label={`Apagar ${t.name}`}>Apagar</button>
         </div>
@@ -108,7 +110,7 @@ function SavedTrip({ t, today, asking, ask, duplicate, remove }: { t: Trip; toda
 /** Grupo de opções exclusivas, com os botões de rádio do navegador. */
 function Choice<T extends string>({ name, legend, options, value, onChange }: { name: string; legend: string; options: [T, string, string?][]; value: T; onChange: (v: T) => void }) {
   return (
-    <fieldset className="mv-field">
+    <fieldset className="mvh-field">
       <legend>{legend}</legend>
       <div className="mv-options">
         {options.map(([v, label, hint]) => (
@@ -122,7 +124,7 @@ function Choice<T extends string>({ name, legend, options, value, onChange }: { 
   )
 }
 
-const Step = ({ title, children }: { title: string; children: ReactNode }) => <li className="mv-step"><h3>{title}</h3>{children}</li>
+const Step = ({ title, children }: { title: string; children: ReactNode }) => <li className="mvh-step"><h3>{title}</h3>{children}</li>
 
 const Search = ({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) => (
   <label className="search mv-search">
@@ -146,6 +148,7 @@ function NewTripForm() {
   const [mode, setMode] = useState<Mode>(initial ? modeOfRoute(initial.carro) : 'tp')
   const [pace, setPace] = useState<Pace>('equilibrado')
   const [picked, setPicked] = useState<string[]>([])
+  const [outside, setOutside] = useState<string[]>([])
   const [error, setError] = useState('')
   const top = useRef<HTMLElement>(null)
   const route = routes.find(r => r.id === routeId)
@@ -176,7 +179,7 @@ function NewTripForm() {
     try {
       const trip = start === 'roteiro'
         ? fromRoute(routeId, { date, mode, pace })
-        : createTrip({ date, days, from, to, mode, pace, places: start === 'livre' ? picked : [] })
+        : createTrip({ date, days, from, to, mode, pace, places: start === 'livre' ? picked : [], fora: outside })
       saveTrip(trip)
       navigate(tripUrl(trip.id))
     } catch {
@@ -223,12 +226,12 @@ function NewTripForm() {
 
           {start === 'livre' && (
             <Step title="4. Lugares">
-              <PlacePicker picked={picked} mode={mode} toggle={id => { setPicked(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id])); setError('') }} clear={() => setPicked([])} />
+              <PlacePicker picked={picked} mode={mode} outside={outside} setOutside={setOutside} toggle={id => { setPicked(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id])); setError('') }} clear={() => setPicked([])} />
             </Step>
           )}
         </ol>
         <div className="mv-submit">
-          <p className="mv-error" role="alert">{error}</p>
+          <p className="mvh-error" role="alert">{error}</p>
           <button type="submit" className="btn">Montar viagem</button>
           {start === 'livre' && <p className="mv-total" aria-live="polite">{plural(picked.length, 'lugar escolhido', 'lugares escolhidos')}</p>}
         </div>
@@ -249,7 +252,7 @@ function RoutePicker({ value, onChange }: { value: string; onChange: (id: string
     if (el && item) el.scrollTop += item.getBoundingClientRect().top - el.getBoundingClientRect().top - 8
   }, [value])
   return (
-    <fieldset className="mv-field">
+    <fieldset className="mvh-field">
       <legend>Roteiro ou passeio</legend>
       <Search label="Buscar pelo nome" value={q} onChange={setQ} />
       <p className="fine mv-status" aria-live="polite">{chosen ? `Escolhido: ${chosen.nome}` : plural(list.length, 'opção', 'opções')}</p>
@@ -268,13 +271,18 @@ function RoutePicker({ value, onChange }: { value: string; onChange: (id: string
   )
 }
 
-function PlacePicker({ picked, mode, toggle, clear }: { picked: string[]; mode: Mode; toggle: (id: string) => void; clear: () => void }) {
+function PlacePicker({ picked, mode, outside, setOutside, toggle, clear }: { picked: string[]; mode: Mode; outside: string[]; setOutside: Dispatch<SetStateAction<string[]>>; toggle: (id: string) => void; clear: () => void }) {
+  const see = (id: string, out: boolean) => setOutside(v => (out ? [...new Set([...v, id])] : v.filter(x => x !== id)))
   const [q, setQ] = useState('')
   const term = normalise(q.trim())
   const list = places.filter(p => normalise(`${p.nome} ${p.mun ?? ''}`).includes(term))
   const groups: [string, PPlace[]][] = [['Em Barcelona', list.filter(p => p.bcn)], ['Pela Catalunha', list.filter(p => !p.bcn)]]
   return (
     <>
+      <label className="mv-allout">
+        <input type="checkbox" checked={insideAndOut.every(id => outside.includes(id))} onChange={e => setOutside(e.target.checked ? insideAndOut : [])} />
+        <span>Ver edifícios só por fora (mais rápido e sem ingresso)</span>
+      </label>
       <Search label="Buscar um lugar" value={q} onChange={setQ} />
       <div className="mv-picked">
         <p aria-live="polite">{plural(picked.length, 'escolhido', 'escolhidos')}</p>
@@ -292,8 +300,14 @@ function PlacePicker({ picked, mode, toggle, clear }: { picked: string[]; mode: 
                     <label className="mv-item">
                       <input type="checkbox" checked={picked.includes(p.id)} onChange={() => toggle(p.id)} />
                       {photo ? <span className="mv-thumb" aria-hidden="true"><Picture photo={photo} sizes="56px" /></span> : <span className="mv-thumb" aria-hidden="true" />}
-                      <span><strong>{p.nome.split(' — ')[0]}</strong>{mode === 'tp' && p.acesso !== null && p.acesso >= 3 && <small className="mv-car">Pede carro</small>}</span>
+                      <span><strong>{p.nome.split(' — ')[0]}</strong><small>{p.modo === 'ambos' && outside.includes(p.id) ? 'grátis (só por fora)' : ticket(p.id).text}</small>{mode === 'tp' && p.acesso !== null && p.acesso >= 3 && <small className="mv-car">Pede carro</small>}</span>
                     </label>
+                    {p.modo === 'ambos' && picked.includes(p.id) && (
+                      <div className="mv-mode mv-mode-pick" role="group" aria-label={`Como ver ${p.nome}`}>
+                        <button type="button" aria-pressed={!outside.includes(p.id)} onClick={() => see(p.id, false)}><strong>Entrar</strong></button>
+                        <button type="button" aria-pressed={outside.includes(p.id)} onClick={() => see(p.id, true)}><strong>Só por fora</strong></button>
+                      </div>
+                    )}
                   </li>
                 )
               })}

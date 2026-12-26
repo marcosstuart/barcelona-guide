@@ -1,0 +1,144 @@
+{
+  "place": "gracia",
+  "items": [
+    {
+      "see": 0,
+      "name": "Plaça del Sol",
+      "photo": "sight-gracia-placa-del-sol",
+      "text": [
+        "A Plaça del Sol nasceu no século XIX, quando Gràcia ainda era uma vila separada de Barcelona, e conserva em volta um casario dessa época, com alguns edifícios modernistas.",
+        "A praça como você a vê passou por uma remodelação nos anos 1980, com projeto dos arquitetos Jaume Bach e Gabriel Mora. Dessa fase é o relógio de sol em bronze do escultor Joaquim Camps, nascido em Gràcia, conhecido como o Astrolábio.",
+        "É um dos pontos de encontro do bairro, com bares e mesas em volta, e costuma ter programação na Festa Major, em agosto."
+      ],
+      "look": [
+        "O anel de bronze do relógio de sol, no meio da praça.",
+        "O prédio estreito e alto, de fachada esverdeada, numa das pontas."
+      ],
+      "sources": [
+        {
+          "name": "Arquivo municipal de Barcelona: relógio de sol da Plaça del Sol",
+          "url": "https://bcnroc.ajuntament.barcelona.cat/jspui/handle/11703/115451"
+        },
+        {
+          "name": "Actar: guia de arquitetura moderna de Barcelona",
+          "url": "https://issuu.com/actar/docs/bcn_modern_arch_guide/48"
+        },
+        {
+          "name": "Time Out: Plaça del Sol",
+          "url": "https://www.timeout.es/barcelona/es/lugares-de-interes/placa-del-sol"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Plaça de la Vila de Gràcia",
+      "photo": "sight-gracia-placa-de-la-vila",
+      "text": [
+        "É o centro cívico do bairro: ali está a antiga prefeitura de Gràcia, hoje sede do distrito. No meio se ergue a torre do relógio, projetada por Antoni Rovira i Trias e construída em 1864, com planta octogonal, quatro mostradores e uma fonte dupla na base. Era duas vezes mais alta que qualquer outra construção da vila.",
+        "Em abril de 1870, Gràcia se revoltou contra o recrutamento militar obrigatório. Moradores, em sua maioria mulheres, invadiram a prefeitura, jogaram os papéis do alistamento pela sacada e os queimaram na praça. O sino da torre tocou sem parar chamando à resistência e virou símbolo do levante.",
+        "O exército passou a mirar a torre, que ficou danificada pelos disparos e só foi restaurada em 1882."
+      ],
+      "look": [
+        "O sino no alto da torre, apelidado de la Marieta.",
+        "A fonte na base, do lado sudeste."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Plaça de la Vila de Gràcia",
+          "url": "https://ca.wikipedia.org/wiki/Pla%C3%A7a_de_la_Vila_de_Gr%C3%A0cia"
+        },
+        {
+          "name": "Wikipédia em catalão: Vila de Gràcia",
+          "url": "https://ca.wikipedia.org/wiki/Vila_de_Gr%C3%A0cia"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Plaça de la Virreina",
+      "photo": "sight-gracia-placa-de-la-virreina",
+      "text": [
+        "O nome lembra o palácio da Virreina, casa de veraneio do vice-rei Manuel d'Amat, que ficava aqui. Depois da morte dele, quem administrou a propriedade foi a viúva, Maria Francesca de Fivaller.",
+        "A praça foi urbanizada em 1878, com projeto de Josep Artigas, enquanto se erguia a igreja de Sant Joan, concluída em 1884. Por causa dela, muita gente a chama de praça de Sant Joan.",
+        "No centro há uma fonte com a figura bíblica de Rute, a respigadora, em bronze, obra de Josep Maria Camps inaugurada em 1949. Durante a Guerra Civil, os vizinhos se protegiam dos bombardeios num abrigo antiaéreo ao lado da praça."
+      ],
+      "look": [
+        "A estátua de Rute no alto da fonte.",
+        "A fachada da igreja, que fecha um dos lados."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Plaça de la Virreina",
+          "url": "https://ca.wikipedia.org/wiki/Pla%C3%A7a_de_la_Virreina"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Ruas comerciais",
+      "photo": "sight-gracia-carrer-de-verdi",
+      "text": [
+        "Gràcia tem poucas redes internacionais e muitas lojas pequenas e independentes. A melhor rua para começar é a Carrer de Verdi, uma das mais movimentadas do bairro junto com a Carrer d'Astúries, com galerias de arte, lojas de design, bares e restaurantes.",
+        "A rua já se chamou do Progresso, da Indústria e Ampla, por ser a mais larga da antiga vila. Ganhou o nome do compositor italiano em 1907. No número 32 fica o cinema Verdi, conhecido por exibir filmes no idioma original.",
+        "Perto dali, o Mercat de la Llibertat, inaugurado em 1893, é outra boa parada: tem estrutura de ferro, paredes de tijolo e um projeto que se acredita ser de Francesc Berenguer, colaborador de Gaudí."
+      ],
+      "look": [
+        "No mercado, o escudo de Gràcia com três lírios nos frontões."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Carrer de Verdi",
+          "url": "https://ca.wikipedia.org/wiki/Carrer_de_Verdi"
+        },
+        {
+          "name": "Wikipédia em catalão: Mercat de la Llibertat",
+          "url": "https://ca.wikipedia.org/wiki/Mercat_de_la_Llibertat"
+        },
+        {
+          "name": "Wikipédia em inglês: Gràcia",
+          "url": "https://en.wikipedia.org/wiki/Gr%C3%A0cia"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Bares e mesas ao ar livre",
+      "photo": "sight-gracia-bares",
+      "text": [
+        "Boa parte da vida de Gràcia acontece nas praças. As mesas se espalham pela Plaça de la Vila, pela Plaça del Sol e pela Virreina, e há muitos bares pequenos nas ruas entre elas, com tapas e especialidades catalãs.",
+        "De dia o bairro é animado, e à noite as ruas estreitas ficam mais calmas, apesar dos bares que fecham tarde. Alguns têm música ao vivo nos fins de semana.",
+        "Um bom jeito de aproveitar é não marcar nada: escolha uma praça, sente e depois caminhe até a próxima."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em inglês: Gràcia",
+          "url": "https://en.wikipedia.org/wiki/Gr%C3%A0cia"
+        },
+        {
+          "name": "Wikipédia em catalão: Vila de Gràcia",
+          "url": "https://ca.wikipedia.org/wiki/Vila_de_Gr%C3%A0cia"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Festa Major de Gràcia",
+      "photo": "sight-gracia-festa-major",
+      "text": [
+        "É a principal festa do bairro e dura cerca de uma semana a partir de 15 de agosto. A primeira referência documentada é de 1817, num encontro em honra de Nossa Senhora de Agosto, e ao longo do século XIX a comemoração ficou mais cívica que religiosa.",
+        "O grande espetáculo são as ruas decoradas. Os vizinhos preparam durante o ano inteiro cenários que cobrem as ruas, sacadas e praças, com temas que vão da sátira da atualidade a mundos fantásticos e episódios da história local. Há concurso com júri e prêmios; o primeiro, para lojas, é de 1877.",
+        "A festa foi declarada de interesse nacional pela Generalitat em 1997 e atrai multidões: em 2022, a estimativa foi de cerca de 3 milhões de visitas. Conte com ruas muito cheias, principalmente à noite."
+      ],
+      "look": [
+        "Os detalhes feitos com materiais reaproveitados.",
+        "Os castellers e os bonecos gigantes, que costumam se apresentar na Plaça de la Vila."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Festa Major de Gràcia",
+          "url": "https://ca.wikipedia.org/wiki/Festa_Major_de_Gr%C3%A0cia"
+        }
+      ]
+    }
+  ]
+}

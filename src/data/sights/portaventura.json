@@ -1,0 +1,403 @@
+{
+  "place": "portaventura",
+  "items": [
+    {
+      "see": 0,
+      "name": "PortAventura Park e as áreas temáticas",
+      "photo": "sight-portaventura-park",
+      "text": [
+        "É o parque principal do complexo, aberto em 1995 entre Salou e Vila-seca. O passeio é uma volta por \"mundos\": você entra pelo Mediterrâneo e segue para Polynesia, China, México e Far West, com a SésamoAventura para os pequenos. Um trenzinho liga algumas das áreas.",
+        "Só este parque já pede o dia inteiro. Comece pelas atrações mais disputadas, do lado oposto ao que a maioria segue, e deixe shows e passeios calmos para as horas de fila."
+      ],
+      "highlights": [
+        {
+          "name": "Mediterrània",
+          "text": [
+            "A entrada: um porto de vilarejo mediterrâneo, com casas coloridas, lago, restaurantes e lojas. É de onde saem barcos e trem, onde fica a montanha-russa Furius Baco e onde acontecem desfiles."
+          ],
+          "photo": "sight-portaventura-mediterrania"
+        },
+        {
+          "name": "Polynesia",
+          "text": [
+            "Área de vegetação densa, cascatas e danças do Pacífico, a mais tranquila. O destaque é o Tutuki Splash, barco que despenca ao redor de um vulcão e molha bastante (1,20 m com adulto). Vale para famílias."
+          ],
+          "photo": "sight-portaventura-polynesia"
+        },
+        {
+          "name": "China",
+          "text": [
+            "A maior área, com um caminho em forma de Grande Muralha. Reúne as duas gigantes, Shambhala e Dragon Khan, além de atrações familiares como o Angkor, batalha de água em barcos."
+          ],
+          "photo": "sight-portaventura-china"
+        },
+        {
+          "name": "México",
+          "text": [
+            "Templos e praças inspirados no México antigo. Tem o Hurakan Condor, queda livre de 100 metros (a partir de 1,40 m), o trem de mina El Diablo (1,10 m com adulto) e o Templo del Fuego, percurso cheio de efeitos com fogo."
+          ],
+          "photo": "sight-portaventura-mexico"
+        },
+        {
+          "name": "Far West",
+          "text": [
+            "Uma cidade do Velho Oeste, com saloon e muita água: as corredeiras do Grand Canyon Rapids e os troncos do Silver River Flume para refrescar, a Stampida e a Uncharted para adrenalina."
+          ],
+          "photo": "sight-portaventura-far-west"
+        }
+      ],
+      "sources": [
+        {
+          "name": "PortAventura: atrações e requisitos",
+          "url": "https://www.portaventuraworld.com/en/rides/requirements"
+        },
+        {
+          "name": "Wikipédia em inglês: PortAventura Park",
+          "url": "https://en.wikipedia.org/wiki/PortAventura_Park"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Montanhas-russas emblemáticas",
+      "photo": "sight-portaventura-russas",
+      "text": [
+        "É aqui que o parque faz a fama. Para as grandes, a altura mínima costuma ser de 1,40 m; há opções a partir de cerca de 1,05 m (Tomahawk) para quem ainda está criando coragem. Confira a regra na porta de cada uma.",
+        "Se montanha-russa é a prioridade, vá às mais famosas logo na abertura. O trecho das filas é o que mais come o dia."
+      ],
+      "highlights": [
+        {
+          "name": "Shambhala",
+          "text": [
+            "A mais alta do parque, com 76 metros e uma descida de 78, chegando a 134 km/h. O forte dela são as cinco corcovas do trilho, que fazem você flutuar no assento. Não dá voltas de cabeça para baixo. Área China, a partir de 1,40 m: para quem gosta de altura e velocidade."
+          ],
+          "photo": "sight-portaventura-shambhala"
+        },
+        {
+          "name": "Dragon Khan",
+          "text": [
+            "O símbolo do parque desde 1995: oito inversões em pouco mais de um minuto, a até 110 km/h. Quando abriu, nenhuma montanha-russa do mundo virava tantas vezes. Área China, de 1,40 m a 1,95 m: para quem não se incomoda em ficar de ponta-cabeça."
+          ],
+          "photo": "sight-portaventura-dragon-khan"
+        },
+        {
+          "name": "Furius Baco",
+          "text": [
+            "Começa no susto: um lançamento leva de 0 a 135 km/h em cerca de 3 segundos, num percurso de 850 metros. Os assentos ficam nas laterais do carro, com as pernas soltas, num tema de colheita de uvas. Área Mediterrània, a partir de 1,40 m."
+          ],
+          "photo": "sight-portaventura-furius-baco"
+        },
+        {
+          "name": "Stampida",
+          "text": [
+            "Montanha-russa de madeira em que dois trens correm lado a lado, disputando corrida, com cerca de 1 quilômetro e muitos sobe e desce, a uns 70 km/h. Treme como as de antigamente. Far West, a partir de 1,20 m."
+          ],
+          "photo": "sight-portaventura-stampida"
+        },
+        {
+          "name": "Uncharted",
+          "text": [
+            "Inaugurada em 2023, é em boa parte fechada e conta uma história: você acompanha Nathan Drake atrás de um tesouro asteca, com cinco lançamentos, um deles de lado, e sem inversões. Far West, a partir de 1,10 m com um adulto. Boa porta de entrada para quem tem criança já maior."
+          ],
+          "photo": null
+        }
+      ],
+      "sources": [
+        {
+          "name": "PortAventura: Shambhala",
+          "url": "https://www.portaventuraworld.com/en/rides/shambhala"
+        },
+        {
+          "name": "PortAventura: Dragon Khan",
+          "url": "https://www.portaventuraworld.com/en/rides/dragon-khan"
+        },
+        {
+          "name": "PortAventura: as atrações imperdíveis",
+          "url": "https://www.portaventuraworld.com/blog/en/best-attractions-portaventura-park"
+        },
+        {
+          "name": "Wikipédia em inglês: Uncharted",
+          "url": "https://en.wikipedia.org/wiki/Uncharted:_The_Enigma_of_Penitence"
+        },
+        {
+          "name": "PortAventura: altura mínima por atração",
+          "url": "https://www.portaventuraworld.com/en/rides/requirements"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Espetáculos e desfiles",
+      "photo": "sight-portaventura-shows",
+      "text": [
+        "Entre uma fila e outra, os shows são o melhor descanso, e mudam conforme a temporada. Ao chegar, pegue a programação do dia e escolha dois ou três: os de teatro fechado pedem chegada antecipada."
+      ],
+      "highlights": [
+        {
+          "name": "Desfile e FiestAventura",
+          "text": [
+            "O PortAventura Parade passa pela área Mediterrània com carros e personagens. O FiestAventura é o grande show ali mesmo, à beira do lago; a programação costuma concentrá-lo no alto verão."
+          ],
+          "photo": "sight-portaventura-desfile"
+        },
+        {
+          "name": "Danças da Polinésia",
+          "text": [
+            "Aloha Tahití, Pareos en Bora Bora e Noches de Fuego en Tahití apresentam danças das ilhas do Pacífico, num palco ao ar livre. Agradam a todas as idades."
+          ],
+          "photo": "sight-portaventura-polinesia-show"
+        },
+        {
+          "name": "Gran Teatro Maya e Gran Teatro Imperial",
+          "text": [
+            "São as casas de espetáculo do México e da China, onde ficam as produções maiores, que variam a cada temporada."
+          ],
+          "photo": "sight-portaventura-teatro"
+        },
+        {
+          "name": "Saloon do Far West",
+          "text": [
+            "Can Can Express, com dança e música, e shows de ação ao estilo faroeste. Bom para sentar um pouco e entrar no clima."
+          ],
+          "photo": "sight-portaventura-saloon"
+        }
+      ],
+      "sources": [
+        {
+          "name": "PortAventura: espetáculos",
+          "url": "https://www.portaventuraworld.com/en/shows"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Ferrari Land",
+      "photo": "sight-portaventura-ferrari",
+      "text": [
+        "É um parque separado, ao lado do principal, aberto em 2017 e dedicado à marca italiana: velocidade, simuladores e cenários que imitam a Itália, com a praça de São Marcos e o Coliseu. É bem menor; algumas horas costumam bastar, e você precisa de ingresso que o inclua."
+      ],
+      "highlights": [
+        {
+          "name": "Red Force",
+          "text": [
+            "A estrela: lança você de 0 a 180 km/h em cerca de 5 segundos e sobe na vertical até 112 metros, apresentada como a mais alta e rápida da Europa. Dura muito pouco e é intensa. A partir de 1,40 m."
+          ],
+          "photo": "sight-portaventura-red-force"
+        },
+        {
+          "name": "Thrill Towers",
+          "text": [
+            "Duas torres de 55 metros, uma de queda livre e outra que dispara e quica. A partir de 1,30 m com adulto."
+          ],
+          "photo": "sight-portaventura-torres"
+        },
+        {
+          "name": "Simuladores: Flying Dreams e Racing Legends",
+          "text": [
+            "Flying Dreams é um voo sobre monumentos da Europa (1,00 m com adulto). Racing Legends é um simulador sobre a história das corridas (1,10 m com adulto). Para quem quer emoção sem susto. Pilotos mais sérios podem testar o Pole Position Challenge, de Fórmula 1 (1,40 m)."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Para os menores: Junior Red Force e Maranello Grand Race",
+          "text": [
+            "O Junior Red Force é a versão infantil da estrela (0,95 m com adulto). No Maranello Grand Race você guia um carro por um circuito (1,00 m com adulto)."
+          ],
+          "photo": null
+        }
+      ],
+      "sources": [
+        {
+          "name": "Ferrari Land: atrações",
+          "url": "https://www.portaventuraworld.com/en/ferrari-land/rides"
+        },
+        {
+          "name": "Wikipédia em inglês: PortAventura World",
+          "url": "https://en.wikipedia.org/wiki/PortAventura_World"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Caribe Aquatic Park",
+      "photo": "sight-portaventura-caribe",
+      "text": [
+        "O parque aquático tem tema caribenho, com praias artificiais, palmeiras e música latina, numa área de cerca de 5 hectares ao lado do parque principal. Só abre na temporada quente e tem ingresso próprio. Leve chinelo, protetor solar e roupa de banho, e reserve um dia à parte se quiser aproveitar."
+      ],
+      "highlights": [
+        {
+          "name": "King Khajuna",
+          "text": [
+            "Um toboágua de queda quase livre, de 31 metros de altura. É o desafio do parque, a partir de 1,40 m."
+          ],
+          "photo": null
+        },
+        {
+          "name": "El Tifón e Ciclón Tropical",
+          "text": [
+            "Os toboáguas de emoção forte para quem gosta de curvas: El Tifón a partir de 1,20 m e Ciclón Tropical a partir de 1,40 m."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Coral Bay e o Cyclone Water Coaster",
+          "text": [
+            "A área familiar mais nova, com o Cyclone Water Coaster, uma \"montanha-russa de água\" feita em boia (1,10 m com adulto), e a Bahía Pirata."
+          ],
+          "photo": null
+        },
+        {
+          "name": "El Río Loco e as áreas infantis",
+          "text": [
+            "O rio lento para boiar sem pressa, a Laguna de Woody e a Zona Indoor, coberta, para os pequenos."
+          ],
+          "photo": "sight-portaventura-rio-loco"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Caribe Aquatic Park: atrações",
+          "url": "https://www.portaventuraworld.com/en/aquatic-park/rides"
+        },
+        {
+          "name": "Wikipédia em inglês: PortAventura World",
+          "url": "https://en.wikipedia.org/wiki/PortAventura_World"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Áreas familiares e atrações infantis",
+      "photo": "sight-portaventura-sesamo",
+      "text": [
+        "Criança pequena tem muito o que fazer. O centro é a SésamoAventura, área da Vila Sésamo aberta em 2011, e há brinquedos infantis espalhados pelas outras áreas. Muitas atrações aceitam os menores só com um adulto junto: confira a altura antes de entrar na fila."
+      ],
+      "highlights": [
+        {
+          "name": "Street Mission",
+          "text": [
+            "Um passeio interativo e coberto por oito cenários, com projeções 3D e os personagens da Vila Sésamo. A partir de 0,90 m com adulto, agrada também aos pais."
+          ],
+          "photo": "sight-portaventura-street"
+        },
+        {
+          "name": "Tami Tami",
+          "text": [
+            "A primeira montanha-russa de muita criança, a partir de 1,00 m com adulto."
+          ],
+          "photo": "sight-portaventura-tami"
+        },
+        {
+          "name": "La Granja de Elmo e El Salto de Blas",
+          "text": [
+            "Um passeio calmo pela fazenda do Elmo e uma mini torre de queda, para quem quer brincar de \"gente grande\" (0,95 m com adulto)."
+          ],
+          "photo": "sight-portaventura-blas"
+        },
+        {
+          "name": "Magic Fish e outras",
+          "text": [
+            "Carrossel aquático com carrinhos em forma de jet ski (1,20 m com adulto). No Far West há ainda carrossel e minimontanhas como a Tomahawk."
+          ],
+          "photo": "sight-portaventura-magic-fish"
+        }
+      ],
+      "sources": [
+        {
+          "name": "PortAventura: altura mínima por atração",
+          "url": "https://www.portaventuraworld.com/en/rides/requirements"
+        },
+        {
+          "name": "PortAventura: as atrações imperdíveis",
+          "url": "https://www.portaventuraworld.com/blog/en/best-attractions-portaventura-park"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Restaurantes e lojas temáticas",
+      "photo": "sight-portaventura-comer",
+      "text": [
+        "Cada área tem comida no clima do cenário, do bufê chinês ao churrasco do Velho Oeste, além de quiosques. Há serviço de mesa em poucos endereços; a maioria é autosserviço ou lanche. Para não perder tempo, almoce fora do horário de pico.",
+        "As lojas vendem artigos do parque e das marcas parceiras, como a Uncharted Depot, e as da Ferrari Land, para fãs da escuderia."
+      ],
+      "highlights": [
+        {
+          "name": "Marco Polo (China)",
+          "text": [
+            "Bufê grande, com saladas, arroz, massas, peixes, carnes e pratos asiáticos. Boa escolha para grupos com gostos diferentes."
+          ],
+          "photo": null
+        },
+        {
+          "name": "La Cantina e Hacienda El Charro (México)",
+          "text": [
+            "Comida mexicana: La Cantina em autosserviço, com burritos e chili; El Charro com serviço de mesa, com nachos, fajitas e tacos."
+          ],
+          "photo": "sight-portaventura-mexicano"
+        },
+        {
+          "name": "The Iron Horse e The Old Steak House (Far West)",
+          "text": [
+            "Hambúrguer, costelinha e carnes em cenário de faroeste, o primeiro com mesa servida e o segundo em autosserviço."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Racó de Mar (Mediterrània)",
+          "text": [
+            "Cozinha mediterrânea, com arrozes e saladas e serviço de mesa, para uma pausa mais calma."
+          ],
+          "photo": "sight-portaventura-raco"
+        }
+      ],
+      "sources": [
+        {
+          "name": "PortAventura: restaurantes",
+          "url": "https://www.portaventuraworld.com/en/restaurants"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Eventos sazonais",
+      "photo": "sight-portaventura-temporadas",
+      "text": [
+        "O parque muda de cara ao longo do ano. Se a sua viagem coincidir com uma temporada, você ganha shows e decoração que não existem no resto do ano, mas também filas maiores em fins de semana e feriados. Veja no calendário oficial o que está programado para a data."
+      ],
+      "highlights": [
+        {
+          "name": "Halloween",
+          "text": [
+            "Do fim do verão até novembro: desfile, o show Horror en el Lago na Mediterrània e passagens de terror, como as de Angkor e REC Experience, inspiradas em lendas e filmes. As de susto não são para crianças pequenas."
+          ],
+          "photo": "sight-portaventura-halloween"
+        },
+        {
+          "name": "Natal",
+          "text": [
+            "Luzes, desfile de Natal, o Circo de Navidad no Gran Teatro Imperial e a chegada dos emissários reais, com fogos sobre o lago."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Carnaval",
+          "text": [
+            "Desfile próprio e animação de rua, numa versão mais curta e festiva."
+          ],
+          "photo": null
+        }
+      ],
+      "sources": [
+        {
+          "name": "PortAventura: espetáculos",
+          "url": "https://www.portaventuraworld.com/en/shows"
+        },
+        {
+          "name": "PortAventura: Halloween",
+          "url": "https://www.portaventuraworld.com/blog/en/halloween26"
+        }
+      ]
+    }
+  ]
+}
