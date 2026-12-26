@@ -241,5 +241,42 @@
         "Fachadas com esgrafiados, janelas e capitéis de épocas diferentes no mesmo muro."
       ]
     }
+  ],
+  "extras": [
+    {
+      "line": "Pátio do Museu Frederic Marès: o antigo jardim do palácio real, com laranjeiras e uma fonte, ao lado da Catedral.",
+      "name": "Pátio do Museu Frederic Marès",
+      "photo": "sight-barri-gotic-pati-museu-mares",
+      "text": [
+        "Ao lado da Catedral, pela Plaça de Sant Iu, entra-se num pátio rodeado de pórticos e plantado de laranjeiras, com uma fonte no centro. É o verger, o jardim do antigo Palau Reial Major, a residência em Barcelona dos reis da Coroa de Aragão, do século X ao XV.",
+        "O que se vê hoje é uma recriação. Na primeira metade do século XX, os edifícios em volta da Catedral foram reconstruídos para evocar o ambiente medieval, mais do que para restaurar com rigor, e aqui se reaproveitaram elementos de arquitetura vindos de outros edifícios.",
+        "Depois dos reis, o conjunto abrigou o Tribunal da Inquisição, no fim do século XV, o convento de Santa Clara, a partir de 1718, e casas particulares no século XIX. Desde 1946 é a sede do museu criado pelo escultor e colecionador Frederic Marès.",
+        "No dia de Corpus Christi, a fonte recebe o ou com balla: um ovo que dança sobre o jato de água.",
+        "O pátio tem entrada gratuita. O museu abre de terça a sábado das 10h às 19h e aos domingos e feriados das 11h às 20h; fecha às segundas que não são feriado e em 1/1, 1/5, 24/6 e 25/12, e em 26/12 e 6/1 fecha às 14h. A entrada do museu custa 4,40 €; é grátis no primeiro domingo do mês e aos domingos a partir das 15h."
+      ],
+      "sources": [
+        {
+          "name": "Museu Frederic Marès: o pátio do antigo Palau Reial Major",
+          "url": "https://www.bcn.cat/museumares/interactiu/palaureialmajor/verger_eng.html"
+        },
+        {
+          "name": "Museu Frederic Marès: horários e preços",
+          "url": "https://www.barcelona.cat/museufredericmares/ca/visita/horaris-i-preus"
+        },
+        {
+          "name": "Museus de Barcelona: Museu Frederic Marès",
+          "url": "https://www.barcelona.cat/museusbarcelona/ca/museu/museu-frederic-mares-92086001132"
+        },
+        {
+          "name": "Wikipédia em catalão: Museu Frederic Marès",
+          "url": "https://ca.wikipedia.org/wiki/Museu_Frederic_Mar%C3%A8s"
+        }
+      ],
+      "look": [
+        "A torre da Catedral, vista por cima dos arcos.",
+        "A fonte redonda no meio das laranjeiras.",
+        "O brasão do Tribunal da Inquisição, na fachada que dá para a Carrer dels Comtes."
+      ]
+    }
   ]
 }

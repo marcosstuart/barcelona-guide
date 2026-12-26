@@ -300,6 +300,21 @@
     "source": "https://commons.wikimedia.org/wiki/File:Carrer_del_la_Pietat_-_panoramio.jpg"
   },
   {
+    "id": "sight-barri-gotic-pati-museu-mares",
+    "place": "barri-gotic",
+    "role": "sight",
+    "file": "images/sights/barri-gotic/pati-museu-mares",
+    "width": 1000,
+    "height": 664,
+    "alt": "Pátio de tijolo com laranjeiras, uma fonte redonda no centro e arcos de pedra ao fundo",
+    "caption": "O pátio do Museu Frederic Marès",
+    "title": "Barcelona. Museu Frederic Mares. Pati (antic verger del Palau Reial Major, reconstruït) (14742897402).jpg",
+    "author": "Catalan Art & Architecture Gallery (Josep Bracons)",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Barcelona._Museu_Frederic_Mares._Pati_(antic_verger_del_Palau_Reial_Major,_reconstru%C3%AFt)_(14742897402).jpg"
+  },
+  {
     "id": "sight-begur-castelo",
     "place": "begur",
     "role": "sight",

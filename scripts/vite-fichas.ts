@@ -32,8 +32,8 @@ export function fichas(): Plugin {
       if (name === 'trilhas') return code({ trails, photos: pick(trails.map(t => t.photo)) })
       if (name.startsWith('ficha/')) {
         const place = name.slice(6), file = join(dir, `${place}.json`)
-        const sights = existsSync(file) ? json<SightFile>(file).items : [], here = trails.filter(t => t.place === place)
-        return code({ sights, trails: here, photos: pick([...sights.flatMap(s => [s.photo, ...(s.highlights ?? []).map(h => h.photo)]), ...here.map(t => t.photo)]) })
+        const data = existsSync(file) ? json<SightFile>(file) : undefined, sights = data?.items ?? [], extras = data?.extras ?? [], here = trails.filter(t => t.place === place)
+        return code({ sights, extras, trails: here, photos: pick([...extras.map(e => e.photo), ...sights.flatMap(s => [s.photo, ...(s.highlights ?? []).map(h => h.photo)]), ...here.map(t => t.photo)]) })
       }
     },
     configureServer(server) {

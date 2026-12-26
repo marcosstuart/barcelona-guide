@@ -471,6 +471,7 @@ details[open] > summary .when-open { display: inline; }
 .prose p:last-child { margin: 0; }
 .see-group + .see-group { margin-top: 32px; }
 .see-group h3 { margin-bottom: 10px; }
+.see-extras { margin-top: 32px; }
 .sources li { padding-block: 6px; font-size: .9375rem; overflow-wrap: anywhere; }
 .items li { padding-block: 13px; border-top: 1px solid var(--line); max-width: 46em; }
 .items strong { display: block; font-weight: 650; }

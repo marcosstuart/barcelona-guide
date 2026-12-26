@@ -43,6 +43,7 @@ const docs: Doc[] = [
   ...attractions.map((a): Doc => ({ group: 'Lugares em Barcelona', title: a.name, to: placeUrl(a.id), lines: strings([a, city[a.id]]) })),
   ...beyond.map((b): Doc => ({ group: isFestival(b) ? 'Festas' : 'Catalunha', title: b.name, sub: b.region, to: placeUrl(b.id), lines: strings([b, verifiedOf(b.id)]) })),
   ...files.flatMap(f => f.items.map((s): Doc => ({ group: 'O que ver ou fazer', title: s.name, sub: findPlace(f.place)?.name, to: `${placeUrl(f.place)}#${seeId(s.name)}`, lines: strings([findPlace(f.place)?.see[s.see] ?? '', s.text, s.look, s.highlights]) }))),
+  ...files.flatMap(f => (f.extras ?? []).map((s): Doc => ({ group: 'O que ver ou fazer', title: s.name, sub: findPlace(f.place)?.name, to: `${placeUrl(f.place)}#${seeId(s.name)}`, lines: strings([s.line, s.text, s.look]) }))),
   ...trilhas.trails.map((t): Doc => ({ group: 'Trilhas', title: t.nome, sub: `Trilha, ${findPlace(t.place)?.name}`, to: `${placeUrl(t.place)}#trilha-${t.id}`, lines: strings(t) })),
   ...dayTrips.map((t): Doc => ({ group: 'Passeios', title: t.title, sub: 'Passeio de um dia', to: `/passeios/${t.id}`, lines: [...strings(t), ...story(`passeio:${t.id}`)] })),
   ...itineraries.map((d): Doc => ({ group: 'Roteiros', title: d.title, sub: `Barcelona em três dias, dia ${d.day}`, to: `/tres-dias/${d.day}`, lines: [...strings(d), ...story(`dias:${d.day}`)] })),

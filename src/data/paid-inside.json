@@ -6,7 +6,8 @@
   ],
   "barri-gotic": [
     {"nome": "Catedral de Barcelona", "principal": true, "adulto": 16, "texto": "16 €; reduzido 14 €.", "fonte": "https://catedralbcn.org/en/tourist-visit/visiting-hours/"},
-    {"nome": "MUHBA Plaça del Rei", "adulto": 7.3, "texto": "7,30 €, ingresso combinado com outros espaços do museu.", "fonte": "https://www.barcelona.cat/museuhistoria/en/prices"}
+    {"nome": "MUHBA Plaça del Rei", "adulto": 7.3, "texto": "7,30 €, ingresso combinado com outros espaços do museu.", "fonte": "https://www.barcelona.cat/museuhistoria/en/prices"},
+    {"nome": "Museu Frederic Marès", "adulto": 4.4, "texto": "4,40 €; reduzido 2,50 €; grátis no 1.º domingo do mês e aos domingos depois das 15h. O pátio é gratuito.", "fonte": "https://www.barcelona.cat/museufredericmares/ca/visita/horaris-i-preus"}
   ],
   "el-born": [
     {"nome": "Santa Maria del Mar, visita guiada", "lugar": "santa-maria-del-mar", "adulto": null},

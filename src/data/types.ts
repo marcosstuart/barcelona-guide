@@ -55,7 +55,9 @@ export type Sight = {
   /** Imperdíveis dentro do item (brinquedos, salas, trilhas, obras), cada um com texto e foto próprios */
   highlights?: { name: string; text: string[]; photo?: string | null }[]
 }
-export type SightFile = { place: string; items: Sight[] }
+/** Ponto acrescentado à ficha, fora da lista original de "O que ver": traz a própria linha de apresentação. */
+export type ExtraSight = Omit<Sight, 'see'> & { line: string }
+export type SightFile = { place: string; items: Sight[]; extras?: ExtraSight[] }
 
 /** Trilha concreta de uma ficha (src/data/trails.json). Campo sem fonte fica null: nunca se estima. */
 export type Trail = {

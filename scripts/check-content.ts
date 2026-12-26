@@ -355,6 +355,13 @@ for (const b of beyond) if (b.seeGroups && JSON.stringify(b.seeGroups.flatMap((g
     if (name !== `${file.place}.json`) fail(`sights/${name}: o nome do arquivo não corresponde à ficha "${file.place}".`)
     const place = places.find((p) => p.id === file.place)
     if (!place) { fail(`sights/${name}: ficha inexistente "${file.place}".`); continue }
+    for (const e of file.extras ?? []) {
+      const where = `sights/${name}, ponto extra "${e.name}"`
+      if (!e.name || !e.line || !e.text?.length || !e.sources?.length) fail(`${where}: falta nome, linha, texto ou fonte.`)
+      if (e.sources?.some((x) => !x.name || !/^https?:\/\//.test(x.url))) fail(`${where}: fonte sem nome ou sem endereço.`)
+      if (e.photo && !photos.some((p) => p.id === e.photo && p.role === 'sight' && p.place === file.place)) fail(`${where}: a fotografia "${e.photo}" não existe em photos-sights.json.`)
+      if ([...file.items, ...(file.extras ?? [])].some((o) => o !== e && seeId(o.name) === seeId(e.name))) fail(`${where}: outro item da ficha dá a mesma âncora.`)
+    }
     const used = new Set<number>()
     for (const s of file.items) {
       const where = `sights/${name}, "${s.name}"`

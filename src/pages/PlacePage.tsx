@@ -69,7 +69,7 @@ function awayInfo(place: BeyondPlace): Info {
 export default function PlacePage() {
   const { id = '' } = useParams()
   const place = findPlace(id)
-  const { sights, trails, photos } = useFichaData(id)
+  const { sights, extras = [], trails, photos } = useFichaData(id)
   useTitle(place?.name)
   if (!place) return <NotFound />
 
@@ -98,10 +98,13 @@ export default function PlacePage() {
       summary={place.description}
       info={inCity ? cityInfo(inCity) : awayInfo(away!)}
       body={{
-        title: 'O que ver ou fazer', count: place.see.length,
+        title: 'O que ver ou fazer', count: place.see.length + extras.length,
         content: away?.seeGroups
           ? away.seeGroups.map((g, n, all) => <section key={g.title} className="see-group"><h3>{g.title}</h3><SeeList items={g.items} from={all.slice(0, n).reduce((sum, x) => sum + x.items.length, 0)} sights={sights} photos={photos} level={4} /></section>)
-          : <SeeList items={place.see} sights={sights} photos={photos} />,
+          : <>
+            <SeeList items={place.see} sights={sights} photos={photos} />
+            {extras.length > 0 && <section className="see-group see-extras"><h3>Mais para ver por perto</h3><SeeList items={extras.map(e => e.line)} sights={extras.map((e, see) => ({ ...e, see }))} photos={photos} level={4} /></section>}
+          </>,
       }}
       trails={trails.length > 0 && { count: trails.length, content: <TrailList trails={trails} photos={photos} /> }}
       gallery={galleryOf(id)}
