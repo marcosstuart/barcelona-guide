@@ -51,7 +51,7 @@ export function MapBlock({ label, pins, lines, legend, note, seeOn, extra, ask, 
           </li>
         ))}
       </ol>
-      {seeOn && <p className="actions"><Link className="btn btn-quiet" to={seeOn}><Icon name="map" />Ver no mapa</Link></p>}
+      {seeOn && <p className="actions"><Link className="btn btn-quiet" to={seeOn}><Icon name="map" />Ver no mapa geral</Link></p>}
       {extra}
     </Section>
   )

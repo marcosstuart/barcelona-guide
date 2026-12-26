@@ -101,7 +101,7 @@ export function WalkMap({ walk, place, url, sights, extras, seeOn }: Props) {
       {!car && <p className="fine">A ordem é uma sugestão do guia. As visitas não estão incluídas no tempo: conte à parte o que ficar em cada ponto. Distância e tempo são calculados pelos caminhos a pé do OpenStreetMap, de marcador a marcador, sem contar ladeiras, semáforos nem paradas{guess ? '; onde não há caminho mapeado entre portas vizinhas, vale a linha reta' : ''}.</p>}
       {/* A conferência é da posição no mapa, não de horários nem de acesso. */}
       <p className="fine">Posição dos pontos: OpenStreetMap{[...walk.partes.flatMap(p => p.pontos), ...(walk.fora ?? [])].some(p => p.fonte.nome === 'Wikipédia') && ' e Wikipédia'} <QuietMark state="confirmado" />.{loose && ` Fora do mapa, por não terem um ponto único: ${loose}.`}{missing && ` Sem posição confirmada: ${missing}.`}</p>
-      <p className="actions"><Link className="btn btn-quiet" to={seeOn}><Icon name="map" />Ver {car ? 'a região' : place} no mapa geral</Link></p>
+      <p className="actions"><Link className="btn btn-quiet" to={seeOn} aria-label={`Ver ${car ? 'a região' : place} no mapa geral`}><Icon name="map" />Ver no mapa geral</Link></p>
     </div>
   )
 }

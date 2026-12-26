@@ -34,7 +34,7 @@ export default function Explore() {
       <Paged parts={[...groups.map(g => ({ id: g.id, title: g.short })), awayFav.length > 0 && { id: 'catalunha', title: 'Catalunha' }]}>
       <div className="wrap">
         <FilterBar q={f.q} onQ={f.onQ} theme={f.pick('tema', themes.map(t => ({ value: t.id, label: t.title })))} fav={favs} categories={f.pick('categoria', categories.map(c => ({ value: c.id, label: c.short })))}
-          count={list.length + awayFav.length} noun={['lugar', 'lugares']} note={visited > 0 ? `${visited} já ${visited === 1 ? 'visitado' : 'visitados'}` : undefined} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+          count={list.length + awayFav.length} noun={['lugar', 'lugares']} note={visited > 0 ? `${visited} já ${visited === 1 ? 'visto' : 'vistos'}` : undefined} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
         {groups.map(g => <Group key={g.id} id={g.id} title={g.title}><Cards items={g.items.map(a => placeCard(a))} /></Group>)}
         {awayFav.length > 0 && <Group id="catalunha" title="Catalunha"><Cards items={awayFav.map(b => placeCard(b))} /></Group>}
       </div>

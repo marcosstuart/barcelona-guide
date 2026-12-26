@@ -58,7 +58,7 @@ export default function Beyond() {
         <Shortcuts links={[
           { to: '/catalunha/mapa', icon: 'map', label: 'Mapa', name: 'Mapa da Catalunha' },
           { to: '/catalunha/rotas', icon: 'days', label: 'Roteiros', name: 'Roteiros na Catalunha' },
-          { to: '/catalunha/calendario', icon: 'flame', label: 'Calendário', name: 'Calendário de festas' },
+          { to: '/catalunha/calendario', icon: 'dates', label: 'Calendário', name: 'Calendário de festas' },
         ]} />
       </PageHeader>
       <Paged parts={[{ id: 'lugares', title: 'Os lugares' }, { id: 'categorias', title: 'O que fazer' }]}>
@@ -98,7 +98,7 @@ function Category({ c }: { c: (typeof regionCategories)[number] }) {
         {c.id === 'festas' && festivalsIntro.map(p => <p key={p} className="read">{p}</p>)}
         <Shortcuts links={[
           { to: `/catalunha/mapa?categoria=${c.id}`, icon: 'map', label: 'Ver no mapa' },
-          ...(c.id === 'festas' ? [{ to: '/catalunha/calendario', icon: 'calendar', label: 'Calendário', name: 'Calendário de festas' }, { to: '/tradicoes', icon: 'flame', label: 'Tradições' }] satisfies Shortcut[] : []),
+          ...(c.id === 'festas' ? [{ to: '/catalunha/calendario', icon: 'dates', label: 'Calendário', name: 'Calendário de festas' }, { to: '/tradicoes', icon: 'flame', label: 'Tradições' }] satisfies Shortcut[] : []),
         ]} />
       </PageHeader>
       <Paged parts={[{ id: 'lugares', title: 'Os lugares' }, { id: 'categorias', title: 'Outras categorias' }]}>

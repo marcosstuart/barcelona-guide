@@ -13,7 +13,7 @@ import StoreNotice from '../planner/ui/StoreNotice'
 import PrintView from '../planner/ui/PrintView'
 import Settings from '../planner/ui/Settings'
 import TripMap, { dayColours } from '../planner/ui/TripMap'
-import { CostBox, Legend, Warns, countStops, dur, longDate, placeName, shortDate, visitsOf, type Apply } from '../planner/ui/common'
+import { CostBox, Legend, Warns, countStops, dateRange, dur, longDate, placeName, shortDate, visitsOf, type Apply } from '../planner/ui/common'
 import '../planner/trip.css'
 import '../planner/mode.css'
 
@@ -225,7 +225,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
     <div className="mv mve">
       <div className="mv-screen">
         <PageHeader title={readOnly ? trip.name : <Name trip={trip} apply={apply} />} crumbs={crumbs} backTo="/minha-viagem"
-          sub={<>{longDate(trip.date)}{end !== trip.date && ` a ${longDate(end)}`} · {summary}</>}>
+          sub={<>{dateRange(trip.date, end)} · {summary}</>}>
           {readOnly && <Notice title="Viagem compartilhada.">Salve para poder editar. <span className="actions"><button type="button" className="btn" onClick={keep}>Salvar nas minhas viagens</button></span></Notice>}
         </PageHeader>
         <div className="wrap">

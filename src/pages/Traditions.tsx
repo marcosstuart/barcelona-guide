@@ -37,7 +37,7 @@ export default function Traditions() {
     <>
       <PageHeader cover title="Tradições" sub="O que a Catalunha celebra, e onde e quando você pode ver" photo={photoOf('castells')}>
         <Intro text={traditionsIntro} />
-        <Shortcuts links={[{ to: '/catalunha/calendario', icon: 'flame', label: 'Calendário de festas' }, { to: '/catalunha/categoria/festas', icon: 'peaks', label: 'Festas na Catalunha' }]} />
+        <Shortcuts links={[{ to: '/catalunha/calendario', icon: 'dates', label: 'Calendário de festas' }, { to: '/catalunha/categoria/festas', icon: 'peaks', label: 'Festas na Catalunha' }]} />
       </PageHeader>
       <Paged parts={[...groups.filter(g => g.list.length > 0).map(g => ({ id: g.id, title: g.title })), { id: 'festas', title: 'Onde ver tudo junto' }]}>
       <div className="wrap">

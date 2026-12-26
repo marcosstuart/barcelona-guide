@@ -1,7 +1,6 @@
 /* Página "Já vi": listas de marcação com alvo de toque grande. */
 .seen { max-width: 52rem; padding-bottom: 48px; }
 .seen section { scroll-margin-top: calc(var(--top) + 8px); }
-.seen h2 { font-size: 1.6rem; }
 .seen-total { margin: 20px 0 8px; font-size: 1.25rem; }
 .seen-bar { display: block; width: 100%; max-width: 32rem; height: 8px; border: 0; border-radius: 4px; overflow: hidden; background: var(--line); appearance: none; }
 .seen-bar::-webkit-progress-bar { background: var(--line); }
@@ -18,8 +17,7 @@
 .seen-done .seen-thumb { opacity: .55; }
 .seen-done p a { color: var(--soft); }
 .seen-show { align-items: center; margin-top: 40px; }
-.seen-group { margin-top: 24px; border-top: 1px solid var(--line); }
-.seen-show + .seen-group { border-top: 3px solid var(--ink); }
+.seen-group { margin-top: 40px; border-top: 3px solid var(--ink); }
 .seen h2 + .fine { margin-top: 10px; }
 .seen-bar + .fine { margin-top: 12px; }
 .seen-check { margin-right: -10px; }

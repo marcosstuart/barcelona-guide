@@ -83,6 +83,7 @@ export function Ficha({ header, tabs, summary, history, story, days, kind = 'rot
     { id: 'informacoes', title: 'Informações práticas', whole: <PracticalInfo info={info} /> },
     { id: body.title === 'Programação' ? 'programacao' : 'o-que-ver', title: body.title, count: body.count, content: body.content },
     walk && { id: 'mapa', title: walk.title, content: walk.content },
+    map && !walk && { id: 'mapa', title: 'Mapa', whole: <MapBlock {...map} /> },
     stops.length > 0 && { id: 'paradas', title: `Lugares deste ${kind}`, count: stops.reduce((n, g) => n + g.links.length, 0), content: <PlaceLinks groups={stops} /> },
     trails && { id: 'trilhas', title: 'Trilhas', count: trails.count, content: trails.content },
     gallery?.length && {
@@ -94,7 +95,6 @@ export function Ficha({ header, tabs, summary, history, story, days, kind = 'rot
     },
     arrive && { id: 'como-chegar', title: 'Como chegar', content: arrive },
     tips && { id: 'dicas', title: 'Dicas', content: tips },
-    map && !walk && { id: 'mapa', title: 'Mapa', whole: <MapBlock {...map} /> },
     taste && taste.dishes.length + taste.regions.length > 0 && { id: 'o-que-provar', title: 'O que provar', content: <Taste {...taste} /> },
     places?.length && { id: 'lugares', title: 'Lugares relacionados', count: places.length, content: <Cards items={places} row /> },
     routes?.length && { id: 'roteiros', title: 'Passeios e roteiros relacionados', short: 'Passeios e roteiros', count: routes.length, content: <Cards items={routes} row /> },

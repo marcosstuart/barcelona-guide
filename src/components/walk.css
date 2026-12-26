@@ -9,6 +9,7 @@
 .wk-list .mb-links { flex-wrap: wrap; gap: 0 18px; }
 .wk-list .mb-links a { display: inline-flex; align-items: center; min-height: 40px; padding-block: 0; }
 .wk-list button { padding-block: 6px; }
+@media (max-width: 599px) { .wk-list .mb-links { gap: 0 10px; } }
 .wk .block8 { flex: none; }
 .wk-part .wk-h { margin: 26px 0 0; font-size: 1.0625rem; }
 /* Volta à vista do percurso inteiro, depois de tocar num ponto ou aproximar. */

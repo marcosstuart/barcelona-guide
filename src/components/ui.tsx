@@ -53,12 +53,15 @@ export function Heart({ id, name }: { id: string; name: string }) {
   return <button type="button" className="heart" aria-pressed={f} onClick={() => toggleSaved('fav', id)} aria-label={`Favorito: ${name}`}><Icon name="heart" /></button>
 }
 
+/** A mesma marcação em todo o guia: "Já vi"; num prato, "Já provei". */
+export const seenWord = (id: string) => (id.startsWith('prato/') ? 'Já provei' : 'Já vi')
+
 export function SaveButtons({ id, name }: { id: string; name: string }) {
   const { fav, seen } = useSaved()
   return (
     <>
       <button type="button" className="btn btn-quiet" aria-pressed={fav.includes(id)} aria-label={`Favorito: ${name}`} onClick={() => toggleSaved('fav', id)}><Icon name="heart" />Favorito</button>
-      <button type="button" className="btn btn-quiet" aria-pressed={seen.includes(id)} aria-label={`Visitado: ${name}`} onClick={() => toggleSaved('seen', id)}><Icon name="check" />Visitado</button>
+      <button type="button" className="btn btn-quiet" aria-pressed={seen.includes(id)} aria-label={`${seenWord(id)}: ${name}`} onClick={() => toggleSaved('seen', id)}><Icon name="check" />{seenWord(id)}</button>
     </>
   )
 }

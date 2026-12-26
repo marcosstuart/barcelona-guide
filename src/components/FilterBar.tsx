@@ -84,7 +84,7 @@ export function FilterBar({ q, onQ, onFocus, duration, season, theme, car, fav, 
           )}
           {yesNo.length > 0 && (
             <Chips label="Mostrar só">
-              {yesNo.map(t => <button type="button" className="chip" key={t.label} aria-pressed={t.on} onClick={t.toggle}>{t.label === 'Favoritos' && <Icon name="heart" />}{t.label}</button>)}
+              {yesNo.map(t => <button type="button" className={t.label === 'Favoritos' ? 'chip chip-fav' : 'chip'} key={t.label} aria-pressed={t.on} onClick={t.toggle}>{t.label === 'Favoritos' && <Icon name="heart" />}{t.label}</button>)}
             </Chips>
           )}
           {order && (

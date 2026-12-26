@@ -33,7 +33,7 @@ export function Actions({ id, title, trip, anchor }: ActionsProps) {
     <div className="acts">
       <SaveButtons id={id} name={title} />
       <ShareButton title={title} anchor={anchor} />
-      {trip && <Link className="btn" to={trip.to}><Icon name={trip.kind === 'lugar' ? 'plus' : 'sliders'} />{trip.kind === 'lugar' ? 'Acrescentar à minha viagem' : 'Adaptar em Minha viagem'}</Link>}
+      {trip && <Link className="btn" to={trip.to}><Icon name={trip.kind === 'lugar' ? 'plus' : 'trip'} />{trip.kind === 'lugar' ? 'Acrescentar à minha viagem' : 'Adaptar em Minha viagem'}</Link>}
     </div>
   )
 }

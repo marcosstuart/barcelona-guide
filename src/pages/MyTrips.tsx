@@ -2,12 +2,13 @@ import { useEffect, useRef, useState, type Dispatch, type FormEvent, type ReactN
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
+import { Paged } from '../components/Paged'
 import { Icon, Picture } from '../components/ui'
 import { access, type Access } from '../data/day-trips'
 import { heroOf, normalise, useTitle } from '../lib'
 import { activeTrip, addStop, bases, createTrip, fromRoute, isDate, isoDate as iso, lastDate, places, startRoutes as routes, ticket } from '../planner/engine'
 import { ActiveTripBanner } from '../planner/ActiveTripBanner'
-import { baseLabel } from '../planner/ui/common'
+import { baseLabel, dateRange } from '../planner/ui/common'
 import StoreNotice from '../planner/ui/StoreNotice'
 import { deleteTrip, duplicateTrip, saveTrip, tripUrl, useTrips } from '../planner/store'
 import type { Mode, Pace, PPlace, Trip } from '../planner/types'
@@ -23,14 +24,6 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 const insideAndOut = places.filter(p => p.modo === 'ambos').map(p => p.id)
 const modeOfRoute = (carro: string): Mode => (carro === 'sim' || carro === 'recomendado' ? 'carro' : 'tp')
 
-const part = (d: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('pt-BR', { ...o, timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`))
-/** "6 a 8 de março de 2027" */
-function range(a: string, b: string) {
-  const full = { day: 'numeric', month: 'long', year: 'numeric' } as const
-  if (a === b) return part(a, full)
-  const from = a.slice(0, 7) === b.slice(0, 7) ? String(Number(a.slice(8))) : part(a, a.slice(0, 4) === b.slice(0, 4) ? { day: 'numeric', month: 'long' } : full)
-  return `${from} a ${part(b, full)}`
-}
 
 const starts: [Start, string, string][] = [
   ['livre', 'Escolher lugares', 'Você marca o que quer ver e o guia distribui pelos dias.'],
@@ -51,12 +44,14 @@ export default function MyTrips() {
       <PageHeader title="Minha viagem">
         <p className="lead">Monte a sua viagem com os lugares do guia. Ela fica salva só neste aparelho, e você pode compartilhar por link.</p>
       </PageHeader>
+      <Paged parts={[{ id: 'suas-viagens', title: 'Suas viagens' }, { id: 'nova-viagem', title: 'Nova viagem' }]}>
       <div className="wrap mv">
         <StoreNotice />
         <ActiveTripBanner key={useTrips().map(t => t.id + t.date).join()} />
         <Saved />
         <NewTripForm />
       </div>
+      </Paged>
     </>
   )
 }
@@ -93,7 +88,7 @@ function Saved() {
   const duplicate = (t: Trip) => { duplicateTrip(t.id); setMsg(`Cópia de “${t.name}” criada.`) }
   const remove = (t: Trip) => { deleteTrip(t.id); setAsking(null); setMsg(`“${t.name}” apagada.`); heading.current?.focus() }
   return (
-    <section className="mv-section" aria-labelledby="h-viagens">
+    <section id="suas-viagens" tabIndex={-1} className="grp mv-section" aria-labelledby="h-viagens">
       <h2 id="h-viagens" ref={heading} tabIndex={-1}>Suas viagens</h2>
       <p className="fine mv-status" aria-live="polite">{msg}</p>
       {ids.length > 0 && (
@@ -130,9 +125,8 @@ function SavedTrip({ t, today, asking, ask, duplicate, remove, add }: { t: Trip;
   return (
     <li className={now ? 'mv-trip mv-now' : 'mv-trip'}>
       <h3><Link to={tripUrl(t.id)}>{t.name}</Link></h3>
-      <p className="mv-when">{range(t.date, end)}</p>
+      <p className="mv-when">{dateRange(t.date, end)}</p>
       <p className="mv-facts"><span>{plural(t.days.length, 'dia', 'dias')}</span><span>{plural(stops, 'parada', 'paradas')}</span><span>{t.mode === 'carro' ? 'De carro' : 'Transporte público'}</span></p>
-      {now && <p><Link className="btn" to={tripUrl(t.id)}>Em viagem: abrir o dia de hoje</Link></p>}
       {asking ? (
         // As chaves impedem que o botão “Apagar” vire “Sim, apagar”: um clique duplo apagaria a viagem.
         <div key="confirmar" className="mvh-actions" role="group" aria-label={`Apagar ${t.name}`}>
@@ -237,7 +231,7 @@ function NewTripForm() {
   }
 
   return (
-    <section className="mv-section mv-new" id="nova-viagem" ref={top} aria-labelledby="h-nova">
+    <section className="grp mv-section mv-new" id="nova-viagem" tabIndex={-1} ref={top} aria-labelledby="h-nova">
       <h2 id="h-nova">Nova viagem</h2>
       <form onSubmit={submit} noValidate>
         <ol>

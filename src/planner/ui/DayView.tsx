@@ -6,9 +6,13 @@ import { TransitSteps } from '../../components/TransitSteps'
 import { Block8, Icon } from '../../components/ui'
 import { addDay, addStop, autoMinutes, bases, dropAct, fixes, isTime, mark, moveStop, optionPrice, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
 import { mapDay } from '../export'
-import type { PlanDay, Trip } from '../types'
+import { QuietMark } from '../../components/StateMark'
+import type { PlanDay, State, Trip } from '../types'
 import AddPlace from './AddPlace'
 import { CostBox, Draft, StateMark, Warns, baseLabel, baseName, inText, dur, howName, legExtra, placeName, visitsOf, type Apply, type LegRow, type VisitRow } from './common'
+
+/** Na linha do dia, o que é seguro leva só o sinal; a palavra fica para o que é estimado, desconhecido ou mudado por você. */
+const Mark = ({ state }: { state: State }) => (state === 'ajustado' ? <StateMark state={state} /> : <QuietMark state={state} />)
 
 export const stopDomId = (k: string) => `mv-stop-${k}`
 
@@ -25,7 +29,7 @@ export function Leg({ row }: { row: LegRow }) {
     <li className="mv-row mv-leg">
       <div className="mv-time">{row.start}</div>
       <div className="mv-body">
-        <p className="mv-line"><strong>{howName[row.how] ?? 'Deslocamento'}, {dur(row.min)}</strong> <StateMark state={row.state} /></p>
+        <p className="mv-line"><strong>{howName[row.how] ?? 'Deslocamento'}, {dur(row.min)}</strong> <Mark state={row.state} /></p>
         <p className="mv-sub">{row.from} → {row.to}</p>
         {legExtra(row) && <p className="mv-sub">{legExtra(row)}</p>}
         {row.nota && <p className="mv-sub">No roteiro: {row.nota}</p>}
@@ -73,8 +77,8 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
   const tracking = !readOnly && (
     <div className="mv-track" role="group" aria-label={`Acompanhamento de ${place.nome}`}>
       <button type="button" className="chip" aria-pressed={row.status === 'feito'} onClick={() => toggle('feito')}><Icon name="check" />Feito</button>
-      <button type="button" className="chip" aria-pressed={row.status === 'pulado'} onClick={() => toggle('pulado')}><Icon name="arrow" />Pular</button>
-      {day.i < trip.days.length - 1 && row.status !== 'feito' && <button type="button" className="chip" onClick={() => { if (postponeStop(apply, k, place.nome)) refocus(neighbour(trip, day.i, k)) }}><Icon name="calendar" />Adiar</button>}
+      <button type="button" className="chip" aria-pressed={row.status === 'pulado'} onClick={() => toggle('pulado')}><Icon name="skip" />Pular</button>
+      {day.i < trip.days.length - 1 && row.status !== 'feito' && <button type="button" className="chip" onClick={() => { if (postponeStop(apply, k, place.nome)) refocus(neighbour(trip, day.i, k)) }}><Icon name="later" />Adiar</button>}
     </div>
   )
   return (
@@ -95,9 +99,9 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
         {place.modo === 'ambos' && !readOnly && (
           <div className="mv-mode" role="group" aria-label={`Como ver ${place.nome}`}>{option(false)}{option(true)}</div>
         )}
-        <p className="mv-line">{fora ? 'Parada' : 'Visita'} de {dur(row.min)} <StateMark state={row.state} /></p>
+        <p className="mv-line">{fora ? 'Parada' : 'Visita'} de {dur(row.min)} <Mark state={row.state} /></p>
         {row.why && <p className="mv-sub">{row.why}</p>}
-        <p className="mv-line mv-open">{row.open.text} <StateMark state={row.open.state} /></p>
+        <p className="mv-line mv-open">{row.open.text} <Mark state={row.open.state} /></p>
         <Price place={place} cost={row.cost} fora={fora} options={row.options ?? []} />
         {row.booking && <p className="mv-line"><strong>Reserva:</strong> {row.booking.replace(/^Reserva (\S)/, (_, c: string) => c)}</p>}
         <Warns list={day.warns.filter(w => w.stop === k)} />
@@ -108,7 +112,7 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
             <button type="button" id={`mv-up-${k}`} className="mv-ico" aria-label={`Subir ${place.nome}`} disabled={index === 0} onClick={() => move(index - 1, 'up')}><Icon name="up" /></button>
             <button type="button" id={`mv-down-${k}`} className="mv-ico" aria-label={`Descer ${place.nome}`} disabled={index === count - 1} onClick={() => move(index + 1, 'down')}><Icon name="down" /></button>
             <details className="mv-edit">
-              <summary aria-label={`Editar ${place.nome}`}><Icon name="sliders" />Editar</summary>
+              <summary aria-label={`Editar ${place.nome}`}><Icon name="edit" />Editar</summary>
               <div className="mv-edit-in">
                 <label className="mv-field"><span>Dia</span>
                   <select value={day.i} onChange={e => {
@@ -291,11 +295,11 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
         {trouble.list.length > 0 && (
           <section className="mv-fixes" aria-labelledby="mv-fixes-title">
             <h3 id="mv-fixes-title">Para caber nos horários</h3>
-            {trouble.order && <p><button type="button" className="btn btn-light" onClick={reorder}>Mudar a ordem do dia</button></p>}
+            {trouble.order && <p><button type="button" className="btn btn-quiet" onClick={reorder}>Mudar a ordem do dia</button></p>}
             {trouble.list.map(f => (
               <div key={f.k + f.text}>
                 <p>{f.text}</p>
-                {f.actions.length > 0 && <p className="actions">{f.actions.map(a => <button key={a.label} type="button" className="btn btn-light" onClick={() => { if (apply(() => a.trip, a.done)) toTitle() }}>{a.label}</button>)}</p>}
+                {f.actions.length > 0 && <p className="actions">{f.actions.map(a => <button key={a.label} type="button" className="btn btn-quiet" onClick={() => { if (apply(() => a.trip, a.done)) toTitle() }}>{a.label}</button>)}</p>}
               </div>
             ))}
           </section>
@@ -334,7 +338,7 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
               <li key={`${r.type}-${x}`} className={`mv-row mv-${r.type}`}>
                 <div className="mv-time">{r.start}</div>
                 <div className="mv-body">
-                  <p className="mv-line"><strong>{r.type === 'lunch' ? 'Almoço' : 'Tempo livre'}, {dur(r.min)}</strong> {r.type === 'lunch' && <StateMark state={r.state} />}</p>
+                  <p className="mv-line"><strong>{r.type === 'lunch' ? 'Almoço' : 'Tempo livre'}, {dur(r.min)}</strong> {r.type === 'lunch' && <Mark state={r.state} />}</p>
                   {r.text && r.text !== 'Tempo livre' && <p className="mv-sub">{r.text}</p>}
                 </div>
               </li>

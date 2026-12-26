@@ -9,12 +9,12 @@ export function DayRoute({ day, of }: { day: MapDay; /** De que dia se trata, pa
   const one = links.length === 1 ? links[0] : undefined
   return (
     <div className="gmaps" role="group" aria-label={`Google Maps: ${of}`}>
-      {!one && <p className="gmaps-t"><Icon name="map" />Abrir no Google Maps</p>}
+      {!one && <p className="gmaps-t"><Icon name="out" />Abrir no Google Maps</p>}
       <ul className="gmaps-links">
         {links.map((l, i) => (
           <li key={l.href}>
             <a className="btn btn-quiet" href={l.href} target="_blank" rel="noopener noreferrer">
-              {one ? <><Icon name="map" />Abrir no Google Maps</> : linkText(l, i, day)}<span className="sr"> ({one ? `${of}, ${modeName[l.mode]}, ` : ''}abre em nova aba)</span>
+              {one ? <><Icon name="out" />Abrir no Google Maps</> : linkText(l, i, day)}<span className="sr"> ({one ? `${of}, ${modeName[l.mode]}, ` : ''}abre em nova aba)</span>
             </a>
           </li>
         ))}
@@ -32,7 +32,7 @@ export const KmlHelp = ({ id }: { id?: string }) => <p className="fine gmaps-hel
 export function KmlDownload({ name, days, label = 'Baixar para o Google Maps (KML)' }: { name: string; days: MapDay[]; label?: string }) {
   return (
     <div className="gmaps">
-      <button type="button" className="btn btn-quiet" aria-describedby="kml-ajuda" onClick={() => downloadKml(name, days, siteUrl())}><Icon name="down" />{label}</button>
+      <button type="button" className="btn btn-quiet" aria-describedby="kml-ajuda" onClick={() => downloadKml(name, days, siteUrl())}><Icon name="download" />{label}</button>
       <KmlHelp id="kml-ajuda" />
     </div>
   )

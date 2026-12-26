@@ -68,7 +68,7 @@ export default function Home() {
       <section id="dias" tabIndex={-1} className="wrap" aria-labelledby="h-dias">
         <h2 id="h-dias">Barcelona em três dias</h2>
         <Cards items={itineraries.map(dayCard)} big />
-        <p className="actions"><Link className="btn" to="/roteiros">Mais roteiros, de um fim de semana a sete dias</Link></p>
+        <p className="actions"><Link className="btn btn-quiet" to="/roteiros">Mais roteiros, de um fim de semana a sete dias</Link></p>
       </section>
 
       <section id="viagem" tabIndex={-1} className="wrap home-sec tips-teaser" aria-labelledby="h-viagem">
@@ -100,7 +100,7 @@ export default function Home() {
         <div>
           <h2 id="h-passeios">Passeios</h2>
           <p>Ir e voltar no mesmo dia: Montserrat, Girona, Sitges e outros passeios com programação hora a hora, transporte e plano para a chuva.</p>
-          <Link className="btn" to="/passeios">Ver passeios</Link>
+          <Link className="btn btn-quiet" to="/passeios">Ver passeios</Link>
         </div>
       </section>
 
@@ -109,7 +109,7 @@ export default function Home() {
         <div>
           <h2 id="h-museus">Museus de Barcelona</h2>
           <p>De Picasso a Miró, da galera dos estaleiros reais ao museu do Barça: o que ver, quanto custa e quando a entrada é grátis.</p>
-          <Link className="btn" to="/museus">Ver os museus</Link>
+          <Link className="btn btn-quiet" to="/museus">Ver os museus</Link>
         </div>
       </section>
 
@@ -118,7 +118,7 @@ export default function Home() {
         <div>
           <h2 id="h-beyond">Catalunha</h2>
           <p>Com mais dias, a Catalunha se abre: praias e vilas de pedra, neve nos Pireneus, mosteiros e festas que atravessaram séculos.</p>
-          <Link className="btn" to="/catalunha">Ver a Catalunha</Link>
+          <Link className="btn btn-quiet" to="/catalunha">Ver a Catalunha</Link>
         </div>
       </section>
 
@@ -127,7 +127,7 @@ export default function Home() {
         <div>
           <h2 id="h-comida">Comida</h2>
           <p>O que provar, onde e quando: da bomba da Barceloneta aos calçots de Valls, com as especialidades de cada região.</p>
-          <Link className="btn" to="/comida">Ver a comida</Link>
+          <Link className="btn btn-quiet" to="/comida">Ver a comida</Link>
         </div>
       </section>
 
@@ -136,7 +136,7 @@ export default function Home() {
         <div>
           <h2 id="h-trad">Tradições</h2>
           <p>Torres humanas, gigantes que dançam, diabos com fogo e um tronco que dá presentes: o que a Catalunha celebra, de onde vem e onde ver.</p>
-          <Link className="btn" to="/tradicoes">Ver as tradições</Link>
+          <Link className="btn btn-quiet" to="/tradicoes">Ver as tradições</Link>
         </div>
       </section>
 

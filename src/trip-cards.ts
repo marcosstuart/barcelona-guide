@@ -5,6 +5,7 @@ import { nightsOf, seasons, type SeasonId, type Trip } from './data/trips'
 import { routeVisits, ticketShort } from './cost'
 import { heroOf, photoById } from './lib'
 
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 export const seasonText = (list: SeasonId[]) => (list.length ? list.map(s => seasons[s]).join(', ') : 'Todo o ano')
 export const totals = { 'meio dia': 'Meio dia', 'dia inteiro': 'Dia inteiro', 'dia longo': 'Dia longo' }
 
@@ -28,7 +29,7 @@ export const tripVisits = (t: Trip) => routeVisits(t.id) ?? stopsOf(t)
 export const tripPhoto = (t: Trip) => heroOf(t.cover) ?? photoById(t.cover)
 export const nightText = (t: Trip) => { const n = nightsOf(t).reduce((s, x) => s + x.nights, 0); return n ? `${n} ${n === 1 ? 'noite' : 'noites'} fora` : 'dormindo sempre em casa' }
 export const tripCard = (t: Trip): CardData => ({
-  to: `/roteiros/${t.id}`, title: t.title, kicker: `${seasonText(t.seasons)}, ${nightText(t)}`, text: t.summary, photo: tripPhoto(t), id: `roteiro/${t.id}`,
+  to: `/roteiros/${t.id}`, title: t.title, kicker: `${cap(seasonText(t.seasons).toLowerCase())}, ${nightText(t)}`, text: t.summary, photo: tripPhoto(t), id: `roteiro/${t.id}`,
   facts: [ticketShort(tripVisits(t)), `${t.days.length} dias`, access[carLevel[t.car]]],
 })
 

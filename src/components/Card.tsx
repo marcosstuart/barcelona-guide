@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Photo } from '../data/types'
 import { useSaved } from '../lib'
-import { Heart, Picture } from './ui'
+import { Heart, Picture, seenWord } from './ui'
 
 export type CardData = {
   to: string
@@ -29,7 +29,7 @@ export function Card({ to, title, kicker, text, photo, facts, id, row, big }: Ca
         <h3><Link to={to}>{title}</Link></h3>
         {kicker && <p className="card-kicker">{kicker}</p>}
         <p className="card-sum">{text}</p>
-        <p className="card-facts">{[...facts, seen && 'Visitado'].filter(Boolean).join('\u00a0· ')}</p>
+        <p className="card-facts">{[...facts, seen && seenWord(id)].filter(Boolean).join('\u00a0· ').replace(/ €/g, '\u00a0€')}</p>
       </div>
     </li>
   )

@@ -5,7 +5,7 @@ export type Part = { id: string; title: string }
 
 /** Barra das seções, sempre à esquerda. No computador é uma lista que acompanha a rolagem;
  *  no celular, um traço fino por seção que, ao toque, abre a mesma lista. */
-export function Rail({ parts }: { parts: Part[] }) {
+export function Rail({ parts, quiet }: { parts: Part[]; quiet?: boolean }) {
   const { search } = useLocation()
   const [now, setNow] = useState(0)
   const [open, setOpen] = useState(false)
@@ -80,7 +80,7 @@ export function Rail({ parts }: { parts: Part[] }) {
         <svg className="rail-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" /></svg>
         {parts.map((p, n) => <i key={p.id} className={n === at ? 'rail-now' : undefined} />)}
       </button>
-      {hint && !open && <span className="rail-hint" aria-hidden="true">Seções</span>}
+      {hint && !quiet && !open && <span className="rail-hint" aria-hidden="true">Seções</span>}
       <ul id={panel} className="rail-list" ref={list}>
         {parts.map((p, n) => (
           <li key={p.id}><Link to={{ search, hash: p.id }} aria-current={n === at ? 'location' : undefined} onClick={() => { held.current = p.id; setNow(n); setOpen(false) }}>{p.title}</Link></li>

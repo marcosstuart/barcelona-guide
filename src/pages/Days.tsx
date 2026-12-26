@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { placeCard } from '../cards'
 import { dayVisits } from '../city-cards'
 import { Ficha, around } from '../components/Ficha'
 import { DayRoute, KmlDownload } from '../components/GoogleMaps'
@@ -19,7 +18,7 @@ import { trips } from '../data/trips'
 import { tasteAt } from '../food'
 import { cityDays, threeDays } from '../guide-days'
 import { formatDistance, photoById, useTitle } from '../lib'
-import { findPlace, placeUrl } from '../places'
+import { placeUrl } from '../places'
 import { stopsOf, tripCard } from '../trip-cards'
 import { NotFound } from './NotFound'
 
@@ -116,7 +115,6 @@ export default function Days() {
         legend: [{ kind: 'walk', text: 'A pé' }, { kind: 'ride', text: 'Transporte, traçado aproximado' }, { kind: 'opt', text: 'Opcional' }],
       }}
       taste={tasteAt(ids)}
-      places={ids.map(findPlace).filter(p => !!p).map(p => placeCard(p))}
       routes={trips.filter(t => t.kinds.includes('cidade') && stopsOf(t).some(s => ids.includes(s))).slice(0, 4).map(tripCard)}
       prev={{ to: `/tres-dias/${prev.day}`, name: `Dia ${prev.day}: ${prev.title}` }}
       next={{ to: `/tres-dias/${next.day}`, name: `Dia ${next.day}: ${next.title}` }}

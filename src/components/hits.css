@@ -11,7 +11,7 @@
 .finder .search { display: block; max-width: 40rem; }
 .finder .search input { min-height: 54px; font-size: 1.0625rem; }
 .finder .search .icon { top: 17px; }
-.finder section { margin-top: 36px; }
+.finder section { margin-top: clamp(48px, 6vw, 88px); padding-top: 22px; border-top: 3px solid var(--ink); }
 .finder h2 small { font: 500 1rem var(--text); color: var(--soft); }
 .finder section > .btn { margin-top: 10px; }
 .finder-ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }

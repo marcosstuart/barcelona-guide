@@ -94,7 +94,7 @@ export default function Seen() {
       <PageHeader title="Já vi" sub="Marque o que já conhece e veja o que falta" crumbs={[{ to: '/', label: 'Início' }]}>
         <p className="seen-total"><strong>{done} de {unique.length}</strong> vistos</p>
         <Bar done={done} total={unique.length} label="Progresso total" />
-        <p className="fine">As marcações ficam só neste aparelho e valem também para o botão "Visitado" das fichas.</p>
+        <p className="fine">As marcações ficam só neste aparelho e valem também para o botão “Já vi” das fichas.</p>
       </PageHeader>
       <Paged parts={parts}>
       <div className="wrap seen">

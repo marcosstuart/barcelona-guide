@@ -119,7 +119,7 @@ export default function App() {
           </Suspense>
         </ErrorBoundary>
       </main>
-      {!isMap && !pathname.startsWith('/minha-viagem') && <BackToTop path={pathname} />}
+      {!isMap && pathname.replace(/\/+$/, '') !== '/minha-viagem' && <BackToTop path={pathname} />}
       {!isMap && (
         <footer className="foot">
           <p className="foot-name"><Mark id="mark-foot" /><Name /></p>

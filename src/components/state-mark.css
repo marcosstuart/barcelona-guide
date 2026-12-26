@@ -12,6 +12,6 @@
 .mv-quiet { gap: 6px; font-weight: 400; }
 .mv-quiet.mv-st-confirmado i { width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--sea); }
 .mv-quiet.mv-st-recomendacao i { width: 7px; height: 7px; border-width: 1.5px; border-color: var(--line-strong); }
-.info-fact > .mv-st:not(.mv-quiet) { padding: 1px 8px; border-radius: var(--r); background: var(--clay-tint); color: var(--clay-dark); }
+.info-fact > .mv-st:not(.mv-quiet), .wk-sum > .mv-st:not(.mv-quiet), .mb-list .mv-st:not(.mv-quiet) { padding: 1px 8px; border-radius: var(--r); background: var(--clay-tint); color: var(--clay-dark); }
 .mv-legend { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 12px 0 0; }
 .mv-legend .mv-st { margin: 0; font-size: .8125rem; }

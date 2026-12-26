@@ -35,9 +35,10 @@ export default function Arrive() {
         <Notice title="Qual escolher?">Uma pessoa com pouca bagagem: ônibus. Três ou quatro pessoas, muitas malas ou chegada tarde: táxi, que por pessoa sai por um preço parecido.</Notice>
       </div>
 
-      <section id="onibus" tabIndex={-1} className="wrap arrive" aria-labelledby="h-bus">
+      <div className="wrap"><section id="onibus" tabIndex={-1} className="grp" aria-labelledby="h-bus">
+        <h2 id="h-bus">De ônibus</h2>
+        <div className="arrive">
         <div>
-          <h2 id="h-bus">1. De ônibus</h2>
           <p>O <strong>Aerobús</strong> liga os dois terminais ao centro, 24 horas por dia, todos os dias do ano. A viagem demora 30 a 35 minutos. <Src href="https://aerobusbarcelona.es/en/faqs/" /></p>
           <TransitSteps options={[{
             from: 'Aeroporto, saída do desembarque (T1 ou T2)', line: 'Aerobús A1 (do T1) ou A2 (do T2)', to: 'Plaça Universitat', lastLeg: 'Cerca de 300 m a pé, 5 min', back: 'Plaça Catalunya ou Carrer Sepúlveda (não é em Plaça Universitat)',
@@ -62,10 +63,11 @@ export default function Arrive() {
         <div className="where-map">
           <LazyMap label="Mapa: do ponto do Aerobús até em casa" fitZoom={17} labelZoom={15} pins={[{ key: 'bus', name: 'Ponto do Aerobús', label: '1', lat: busStop.lat, lng: busStop.lng }, { key: 'home', name: 'Casa', label: '2', lat: home.lat, lng: home.lng }]} />
         </div>
-      </section>
+        </div>
+      </section></div>
 
-      <section id="taxi" tabIndex={-1} className="wrap" aria-labelledby="h-car">
-        <h2 id="h-car">2. De táxi ou Uber</h2>
+      <div className="wrap"><section id="taxi" tabIndex={-1} className="grp" aria-labelledby="h-car">
+        <h2 id="h-car">De táxi ou Uber</h2>
         <p className="lead">Cerca de 20 a 30 minutos, conforme o trânsito. Mostre o endereço ao motorista: «Diputació, dos-cents divuit, tocant a Aribau».</p>
         <div className="arrive-two">
           <section>
@@ -87,7 +89,7 @@ export default function Arrive() {
             <p>O preço aparece antes de você confirmar e sobe quando há muita demanda. Compare com a Cabify e a Bolt, que também atendem no aeroporto. <Src href="https://www.barcelona.com/transportation/barcelona-airport-bcn/taxi" /></p>
           </section>
         </div>
-      </section>
+      </section></div>
       <div className="wrap"><p className="fine">Consultado em dezembro de 2026. As tarifas de táxi são as de 2026 e podem mudar em janeiro. Confirme antes de viajar.</p></div>
       </Paged>
     </>

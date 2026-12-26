@@ -1,5 +1,5 @@
 /* Minha viagem: página de entrada. */
-.mv-section { margin-top: 56px; scroll-margin-top: 20px; }
+.mv-section { scroll-margin-top: calc(var(--top) + 8px); }
 .mv-status { margin: 6px 0; min-height: 1.4em; }
 
 .mv-trips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 0 32px; }
@@ -44,7 +44,9 @@
 .mv-car { color: var(--clay-dark) !important; font-weight: 600; }
 
 /* A lista rola com a página; a barra de ação acompanha até o fim do formulário. */
-.mv-submit { position: sticky; z-index: 20; bottom: var(--tabbar); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin: 24px -12px 0; padding: 10px 12px; background: var(--paper); border-top: 1px solid var(--line-strong); box-shadow: 0 14px 0 var(--paper); }
+.mv-submit { position: sticky; z-index: 20; bottom: var(--tabbar); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin: 24px calc(-1 * var(--gut)) 0; padding: 10px var(--gut); background: var(--paper); border-top: 1px solid var(--line-strong); box-shadow: 0 14px 0 var(--paper); }
+.mv-submit .btn { margin-left: auto; }
+@media (min-width: 1024px) { .mv-submit { margin-inline: 0; padding-inline: 0; } }
 .mv-total { font-weight: 600; }
 .mv-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .mv-item { scroll-margin-bottom: calc(var(--tabbar) + 80px); }

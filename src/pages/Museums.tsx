@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { FilterBar, options, useFilters } from '../components/FilterBar'
 import { MapBlock, googleMaps } from '../components/MapBlock'
 import { PageHeader } from '../components/PageHeader'
-import { Paged } from '../components/Paged'
+import { MainList, Paged } from '../components/Paged'
 import { Section } from '../components/Section'
 import { Figure, Fold, FoldList, Sources } from '../components/SeeList'
 import { QuietMark, StateLegend, StateMark } from '../components/StateMark'
@@ -60,8 +60,8 @@ function Item({ m, n, onMap, level = 3 }: { m: Museum; n: number; onMap: () => v
       {m.note && <p className="fine">{m.note}</p>}
       {m.guide?.map(g => <p key={g.to}>Este museu entra na ficha <Link to={g.to}>{g.label}</Link> do guia.</p>)}
       <p className="actions">
-        <button type="button" className="chip" aria-pressed={seen} onClick={() => setSeen([`museu/${m.id}`], !seen)}><Icon name="check" />Já vi</button>
-        <a className="btn btn-quiet" href={googleMaps(m)} target="_blank" rel="noreferrer" aria-label={`Abrir ${m.name} no Google Maps`}><Icon name="map" />Abrir no Google Maps</a>
+        <button type="button" className="btn btn-quiet" aria-pressed={seen} onClick={() => setSeen([`museu/${m.id}`], !seen)}><Icon name="check" />Já vi</button>
+        <a className="btn btn-quiet" href={googleMaps(m)} target="_blank" rel="noreferrer" aria-label={`Abrir ${m.name} no Google Maps`}><Icon name="out" />Abrir no Google Maps</a>
         <a className="btn btn-quiet" href={m.website} target="_blank" rel="noreferrer" aria-label={`Site oficial: ${m.name}`}><Icon name="out" />Site oficial</a>
         <button type="button" className="btn btn-quiet" onClick={onMap}><Icon name="pin" />Ver no mapa abaixo</button>
       </p>
@@ -85,32 +85,29 @@ export default function Museums() {
   // Limpar tira os filtros e a busca, mas mantém a ordem escolhida.
   const clear = () => f.clear('bairro')
   const items = (some: Museum[], level?: 4) => <FoldList count={some.length}>{some.map(m => <Item key={m.id} m={m} n={n(m)} level={level} onMap={() => toMap(m.id)} />)}</FoldList>
-  const parts = [{ id: 'gratis', title: 'Quando é grátis' }, { id: 'museus', title: 'Os museus', count: museums.length }, ...(list.length ? [{ id: 'mapa', title: 'Mapa' }] : []), { id: 'monumentos', title: 'Gaudí e monumentos' }]
+  const parts = [{ id: 'museus', title: 'Os museus' }, ...(list.length ? [{ id: 'mapa', title: 'Mapa' }] : []), { id: 'gratis', title: 'Quando é grátis' }, { id: 'monumentos', title: 'Gaudí e monumentos' }]
   return (
     <article className="ficha">
-      <PageHeader cover title="Museus de Barcelona" sub="Arte, história, ciência, mar, design, música e programas com crianças" crumbs={[{ to: '/lugares', label: 'Lugares' }]} photo={heroOf('placa-espanya-mnac')}>
-        <p className="read">Uma seleção de {museums.length} museus e centros de exposição, do Picasso ao museu do Barça. Toque em um nome para ver o que há lá dentro, quanto custa e quando abre. Preços e horários foram consultados em {consulted}, em pleno inverno: no verão alguns horários mudam.</p>
+      <PageHeader cover title="Museus de Barcelona" sub="Arte, história, ciência, mar, design, música e programas com crianças" photo={heroOf('placa-espanya-mnac')}>
+        <p className="lead">Uma seleção de {museums.length} museus e centros de exposição, do Picasso ao museu do Barça. Toque em um nome para ver o que há lá dentro, quanto custa e quando abre. Preços e horários foram consultados em {consulted}, em pleno inverno: no verão alguns horários mudam.</p>
       </PageHeader>
       <Paged parts={parts}>
-      <nav id="indice" className="wrap ficha-index" aria-label="Nesta página" tabIndex={-1}>
-        <p aria-hidden="true">Nesta página</p>
-        <ul>{parts.map(({ id, title, count }) => <li key={id}><Link to={{ search, hash: id }}>{title}{!!count && ` (${count})`}</Link></li>)}</ul>
-      </nav>
-      <Free />
-      <Section id="museus" title="Os museus">
-        <FilterBar q={f.q} onQ={f.onQ} categories={f.pick('tipo', options(museumTypes))}
+      <div className="wrap">
+      <MainList id="museus" title="Os museus" bar={<FilterBar q={f.q} onQ={f.onQ} categories={f.pick('tipo', options(museumTypes))}
           toggles={[{ label: 'Grátis no 1.º domingo', ...sunday }, { label: 'Bom com crianças (sugestão)', ...kids }, { label: 'Ainda não vi', ...left }]}
           order={{ value: byZone.on ? 'bairro' : 'tema', onChange: v => { if ((v === 'bairro') !== byZone.on) byZone.toggle() }, options: [{ value: 'tema', label: 'Por tema' }, { value: 'bairro', label: 'Por bairro' }] }}
-          count={list.length} noun={['museu', 'museus']} clear={clear} />
+          count={list.length} noun={['museu', 'museus']} clear={clear} />}>
         {byZone.on ? museumZones.map(z => ({ z, some: list.filter(m => m.zone === z.id) })).filter(g => g.some.length > 0).map(({ z, some }) => (
           <section key={z.id} className="museum-zone"><h3>{z.title}</h3><p className="fine">{z.note} <QuietMark state="recomendacao" /></p>{items(some, 4)}</section>
         )) : list.length > 0 && items(list)}
-      </Section>
+      </MainList>
+      </div>
       {list.length > 0 && (
         <MapBlock key={list.map(m => m.id).join()} label="Mapa dos museus de Barcelona" ask={ask} fitZoom={14} focusZoom={17} cluster="page"
           pins={list.map(m => ({ key: m.id, name: m.name.split(' — ')[0], label: String(n(m)), lat: m.lat, lng: m.lng }))}
           note="Os números são os mesmos da lista. Onde os museus ficam juntos, o mapa mostra quantos são: toque no grupo para aproximar. Coordenadas do OpenStreetMap." />
       )}
+      <Free />
       <Section id="monumentos" title="Gaudí e monumentos">
         <p>Casas de Gaudí e grandes monumentos também têm exposições, mas já contam com ficha própria no guia e por isso não entram nesta lista: <Link to="/lugar/sagrada-familia">Sagrada Família</Link>, <Link to="/lugar/casa-batllo">Casa Batlló</Link>, <Link to="/lugar/la-pedrera">La Pedrera</Link>, <Link to="/lugar/park-guell">Park Güell</Link>, <Link to="/lugar/palau-de-la-musica">Palau de la Música</Link> e <Link to="/lugar/santa-maria-del-mar">Santa Maria del Mar</Link>.</p>
       </Section>

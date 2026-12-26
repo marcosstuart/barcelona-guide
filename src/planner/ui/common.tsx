@@ -12,9 +12,10 @@ const stateHelp: Record<State, string> = {
   desconhecido: 'não temos o dado; confira', ajustado: 'você escolheu',
 }
 export { StateMark, stateName }
+const calm = (s: State) => s === 'confirmado' || s === 'recomendacao'
 export const Legend = () => (
   <ul className="mv-legend" aria-label="Legenda dos estados">
-    {(Object.keys(stateName) as State[]).map(s => <li key={s}><StateMark state={s} /> <span>{stateHelp[s]}</span></li>)}
+    {(Object.keys(stateName) as State[]).map(s => <li key={s}>{calm(s) ? <span className={`mv-st mv-st-${s} mv-quiet`}><i aria-hidden="true" />{stateName[s]}</span> : <StateMark state={s} />} <span>{stateHelp[s]}</span></li>)}
   </ul>
 )
 
@@ -56,6 +57,14 @@ const asDate = (iso: string) => new Date(`${iso}T12:00:00`)
 export const shortDate = (iso: string) => {
   const d = asDate(iso)
   return Number.isNaN(+d) ? iso : `${week[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}`
+}
+const part = (d: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('pt-BR', { ...o, timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`))
+/** "6 a 8 de março de 2027": o mesmo formato na lista de viagens, na viagem e na versão para imprimir. */
+export function dateRange(a: string, b: string) {
+  const full = { day: 'numeric', month: 'long', year: 'numeric' } as const
+  if (a === b) return part(a, full)
+  const from = a.slice(0, 7) === b.slice(0, 7) ? String(Number(a.slice(8))) : part(a, a.slice(0, 4) === b.slice(0, 4) ? { day: 'numeric', month: 'long' } : full)
+  return `${from} a ${part(b, full)}`
 }
 export const longDate = (iso: string) => {
   const d = asDate(iso)

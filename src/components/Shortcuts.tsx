@@ -6,7 +6,7 @@ export type Shortcut = { to: string; icon: IconName; /** curto, para o celular *
 /** Introdução longa: o primeiro parágrafo fica à vista e o resto abre no toque, para a lista não começar duas telas abaixo. O texto não muda. */
 export const Intro = ({ text }: { text: string[] }) => (
   <>
-    <p className="read">{text[0]}</p>
+    <p className="lead">{text[0]}</p>
     {text.length > 1 && <details className="intro-more"><summary>Continuar lendo</summary>{text.slice(1).map(p => <p key={p} className="read">{p}</p>)}</details>}
   </>
 )

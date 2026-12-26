@@ -14,7 +14,7 @@ export const dishCard = (d: FoodEntry): CardData => {
 /** Âncora de um produto, doce ou experiência. */
 export const itemId = (name: string) => `item-${slug(name)}`
 export const Items = ({ items, anchors }: { items: FoodItem[]; /** dá a cada item o seu endereço */ anchors?: boolean }) => (
-  <ul className="items">{items.map(i => <li key={i.name + i.text} id={anchors ? itemId(i.name) : undefined} tabIndex={anchors ? -1 : undefined}>{i.name && <strong>{i.name}</strong>}{i.text}</li>)}</ul>
+  <ul className="items">{items.map(i => <li key={i.name + i.text} id={anchors ? itemId(i.name) : undefined} tabIndex={anchors ? -1 : undefined}>{i.name && <strong>{i.name}</strong>}{i.name ? i.text[0].toUpperCase() + i.text.slice(1) : i.text}</li>)}</ul>
 )
 
 /** Seção "O que provar" das fichas. */

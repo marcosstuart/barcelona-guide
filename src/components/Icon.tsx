@@ -31,6 +31,11 @@ const paths = {
   lock: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',
   copy: 'M9 9h11v11H9zM15 9V4H4v11h5',
   jar: 'M8 3.500h8v3H8zM7 6.500h10l1.500 3v10.500h-13V9.500zM9 13h6',
+  later: 'M12 20.500a8.500 8.500 0 1 0 0-17 8.500 8.500 0 0 0 0 17zM12 7.500V12l3 2',
+  skip: 'M6 6l7 6-7 6zM17 6v12',
+  download: 'M12 4v11M7.500 10.500L12 15l4.500-4.500M5 17v3h14v-3',
+  edit: 'M5 19l1-4L16.500 4.500l3 3L9 18z',
+  dates: 'M4 6h16v14H4zM4 10.500h16M8.500 3.500V8M15.500 3.500V8M8 14h2M14 14h2M8 17h2',
   unlock: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 6.800-1.200',
 }
 export type IconName = keyof typeof paths

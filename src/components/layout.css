@@ -106,10 +106,8 @@
   .ph-head { display: flex; flex-direction: column; }
   .ph-head > .credit { order: -1; align-self: flex-end; margin: -16px 0 8px; }
 }
-/* Cartões de lista no celular: os dados práticos não disputam com o nome do lugar. */
-@media (max-width: 599px) { .cards:not(.cards-big) .card-facts { color: var(--soft); font-weight: 500; font-size: .875rem; } }
 /* Seletores: seta própria, afastada da borda. */
-.fb-panel .select select, .mv-field select, .select select { appearance: none; -webkit-appearance: none; padding-right: 36px; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2320242a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center / 16px; }
+.fb-panel .select select, main .mv-field select, main .select select { appearance: none; -webkit-appearance: none; padding-right: 36px; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2320242a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center / 16px; }
 /* Do aeroporto a casa: os três botões em grade no celular. */
 @media (max-width: 599px) {
   .home-address { padding: 20px; }
@@ -132,3 +130,23 @@
 .intro-more[open] summary::before { content: '–'; }
 .intro-more[open] summary { color: var(--soft); }
 @media print { .intro-more > * { display: block; } }
+
+/* ───────── Segunda rodada de design ───────── */
+/* Fichas: índice com altura de toque; ações e notas dentro dos itens em letra de interface. */
+@media (max-width: 1023px) { .ficha-index a { min-height: 44px; } }
+.welcome .actions, .sight-body .actions { font: 400 1.0625rem/1.6 var(--text); max-width: none; }
+.welcome .actions { margin-top: 20px; }
+@media (min-width: 1024px) { .welcome .actions { grid-column: 2; } .sea { border-radius: var(--r); } }
+.sight-body p.fine { font: 400 .875rem/1.6 var(--text); }
+.sight-body .mv-st, .sight-body .mv-legend { font-family: var(--text); }
+/* Lista sem nenhuma foto: sem o quadrado vazio. */
+.see-list:not(:has(img.sight-thumb)) .sight-nophoto { display: none; }
+.see-list:not(:has(img.sight-thumb)) :is(.sight-row, .sight summary) { grid-template-columns: minmax(0, 1fr); }
+/* Ritmo das listas dentro de uma seção. */
+.grp > .rows, .grp > .items { margin-top: 28px; }
+.one-day { margin-top: 48px; }
+@media (max-width: 599px) {
+  .grp > .rows, .grp > .items { margin-top: 20px; }
+  .tl-photo .tl-pause { margin-right: -94px; }
+  .gmaps .btn { padding-inline: 14px; font-size: .9375rem; }
+}

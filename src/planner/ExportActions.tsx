@@ -162,7 +162,7 @@ export default function ExportActions({ trip, plan, readOnly, say, share, childr
         <ul>
           {option('share', 'Compartilhar o link', 'Quem abrir vê a viagem e pode salvar uma cópia', share)}
           {option('mail', 'Enviar por e-mail', hasMap ? 'Com o PDF, o mapa e o calendário' : 'Com o PDF da viagem', email)}
-          {option('down', 'Baixar PDF', 'A programação completa, para ler ou imprimir', savePdf)}
+          {option('download', 'Baixar PDF', 'A programação completa, para ler ou imprimir', savePdf)}
           {option('calendar', 'Adicionar ao calendário', 'Um evento por parada (arquivo ICS)', calendar)}
           {hasMap && option('map', 'Baixar para o Google Maps', 'Todas as paradas num mapa (arquivo KML)', maps, { 'aria-describedby': 'mv-kml' })}
           {option('copy', 'Copiar texto', 'Para colar numa mensagem ou nota', copy)}

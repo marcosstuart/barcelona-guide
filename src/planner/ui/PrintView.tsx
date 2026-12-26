@@ -2,14 +2,14 @@ import { costText, optionPrice } from '../engine'
 import { dayLinks, linkText, modeName } from '../../gmaps'
 import { lunchLine, mapDay } from '../export'
 import type { Plan, Trip } from '../types'
-import { CostBox, Legend, StateMark, Warns, baseLabel, dur, inText, howName, legExtra, longDate, placeName } from './common'
+import { CostBox, Legend, StateMark, Warns, baseLabel, dateRange, dur, inText, howName, legExtra, longDate, placeName } from './common'
 
 /** Versão para papel: todos os dias, sem controles. Escondida na tela. */
 export default function PrintView({ trip, plan, summary, end }: { trip: Trip; plan: Plan; summary: string; end: string }) {
   return (
     <div className="mv-print">
       <h1>{trip.name}</h1>
-      <p>{longDate(trip.date)}{end !== trip.date && ` a ${longDate(end)}`}. {summary}.</p>
+      <p>{dateRange(trip.date, end)}. {summary}.</p>
       <CostBox label="Ingressos da viagem" cost={plan.cost} days={plan.days} mode={trip.mode} people={trip.people} open />
       <Legend />
       <Warns list={plan.warns} />
