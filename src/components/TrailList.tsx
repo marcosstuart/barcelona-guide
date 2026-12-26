@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Section } from './Section'
 import { Credit, Icon } from './ui'
 import { trails, trailsOf } from '../data/trails'
 import { asset, photoById, placeUrl } from '../lib'
@@ -13,8 +14,7 @@ export function TrailList({ place }: { place: string }) {
   const list = trailsOf(place)
   if (!list.length) return null
   return (
-    <section className="wrap trails" aria-labelledby="h-trilhas">
-      <h2 id="h-trilhas">Trilhas</h2>
+    <Section id="trilhas" title="Trilhas">
       <p className="fine">Dados consultados nas fontes em dezembro de 2026. O que a fonte não informa aparece como não informado. Confirme o estado dos caminhos e a previsão do tempo antes de sair.</p>
       <ul className="trail-list">
         {list.map(t => {
@@ -43,13 +43,13 @@ export function TrailList({ place }: { place: string }) {
                 <p><strong>Quando ir e cuidados:</strong> {t.quando ?? missing}</p>
                 <p><strong>Como chegar ao início:</strong> {t.comoChegar ?? missing}</p>
                 <p className="actions"><a className="btn btn-quiet" href={t.infoUrl} target="_blank" rel="noreferrer">Onde se informar<Icon name="out" /></a></p>
-                <p className="trail-sources">{t.sources.length > 1 ? 'Fontes' : 'Fonte'}: {t.sources.map((s, n) => <span key={s.url}>{n > 0 && '; '}<a href={s.url} target="_blank" rel="noreferrer">{s.name}</a></span>)}</p>
+                <p className="trail-sources">{t.sources.length > 1 ? 'Fontes' : 'Fonte'}: {t.sources.map((s, n) => <span key={n}>{n > 0 && '; '}<a href={s.url} target="_blank" rel="noreferrer">{s.name}</a></span>)}</p>
               </div>
             </li>
           )
         })}
       </ul>
-    </section>
+    </Section>
   )
 }
 

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Notice } from '../../components/Notice'
 import { TransitSteps } from '../../components/TransitSteps'
 import { Block8, Icon } from '../../components/ui'
 import { addDay, addStop, autoMinutes, bases, costText, mark, moveStop, organise, patchDay, patchStop, removeDay, removeStop, suggest, ticket, euro } from '../engine'
@@ -121,7 +122,7 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
                   <button type="button" className="chip" aria-pressed={!!stop.lock} onClick={() => apply(t => patchStop(t, k, { lock: stop.lock ? undefined : true }), stop.lock ? 'Parada desbloqueada.' : 'Parada bloqueada: reorganizar não a muda de dia.')}>
                     <Icon name={stop.lock ? 'lock' : 'unlock'} />{stop.lock ? 'Bloqueada' : 'Bloquear'}
                   </button>
-                  <button type="button" className="chip" onClick={() => { if (apply(t => removeStop(t, k), `${place.nome} saiu da viagem.`)) refocus('mv-day-title') }}><Icon name="trash" />Remover</button>
+                  <button type="button" className="btn btn-quiet" onClick={() => { if (apply(t => removeStop(t, k), `${place.nome} saiu da viagem.`)) refocus('mv-day-title') }}><Icon name="trash" />Remover</button>
                 </div>
               </div>
             </details>
@@ -158,7 +159,7 @@ function Suggestions({ title, list, onAdd }: { title: string; list: { p: string;
         {list.map(s => (
           <li key={s.p}>
             <span><strong>{placeName(s.p)}</strong>{s.why && <small>{s.why}</small>}</span>
-            <button type="button" className="chip" aria-label={`Acrescentar ${placeName(s.p)}`} onClick={() => onAdd(s.p)}><Icon name="plus" />Acrescentar</button>
+            <button type="button" className="btn btn-quiet" aria-label={`Acrescentar ${placeName(s.p)}`} onClick={() => onAdd(s.p)}><Icon name="plus" />Acrescentar</button>
           </li>
         ))}
       </ul>
@@ -224,8 +225,8 @@ export default function DayView(props: Common & { day: PlanDay; goDay: (i: numbe
             <button type="button" className="chip" aria-pressed={!!raw.lock} onClick={() => apply(t => patchDay(t, i, { lock: raw.lock ? undefined : true }), raw.lock ? 'Dia desbloqueado.' : 'Dia bloqueado: reorganizar não mexe nele.')}>
               <Icon name={raw.lock ? 'lock' : 'unlock'} />{raw.lock ? 'Dia bloqueado' : 'Bloquear dia'}
             </button>
-            <button type="button" className="chip" disabled={trip.days.length >= 21} onClick={() => { if (apply(t => addDay(t, i), `Novo dia ${i + 2} criado.`)) { goDay(i + 1); toTitle() } }}><Icon name="plus" />Dia depois deste</button>
-            <button type="button" id="mv-del-day" className="chip" disabled={trip.days.length <= 1} aria-expanded={confirming} onClick={() => setConfirming(!confirming)}><Icon name="trash" />Remover dia</button>
+            <button type="button" className="btn btn-quiet" disabled={trip.days.length >= 21} onClick={() => { if (apply(t => addDay(t, i), `Novo dia ${i + 2} criado.`)) { goDay(i + 1); toTitle() } }}><Icon name="plus" />Dia depois deste</button>
+            <button type="button" id="mv-del-day" className="btn btn-quiet" disabled={trip.days.length <= 1} aria-expanded={confirming} onClick={() => setConfirming(!confirming)}><Icon name="trash" />Remover dia</button>
           </div>
         )}
         {confirming && (
@@ -238,9 +239,7 @@ export default function DayView(props: Common & { day: PlanDay; goDay: (i: numbe
       </header>
 
       {!raw.stops.length && (
-        <div className="mv-empty">
-          <p><strong>Este dia ainda está vazio.</strong> {readOnly ? '' : 'Acrescente um lugar ou escolha uma das sugestões abaixo.'}</p>
-        </div>
+        <Notice title="Este dia ainda está vazio.">{readOnly ? '' : 'Acrescente um lugar ou escolha uma das sugestões abaixo.'}</Notice>
       )}
 
       {day.rows.length > 0 && (

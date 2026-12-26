@@ -1,0 +1,307 @@
+{
+  "place": "festa-major-gracia",
+  "items": [
+    {
+      "see": 0,
+      "name": "Ruas decoradas e instalações temáticas",
+      "photo": "sight-festa-major-gracia-ruas-puigmarti",
+      "text": [
+        "É o que faz a festa de Gràcia ser única: os moradores passam o ano preparando a decoração da própria rua ou praça, e na semana de 15 de agosto ela vira um cenário com tema próprio. Pode ser fundo do mar, castelo, selva, história do bairro ou uma crítica bem-humorada a algum assunto do momento.",
+        "Muita coisa é feita de material reaproveitado: garrafas, caixas de leite, cápsulas de café, caixas de ovos e latas viram flores, bichos e peixes. A lista de ruas e os temas mudam todo ano, então pegue o mapa oficial.",
+        "Conte de três a quatro horas para percorrer boa parte delas, andando pelo miolo do antigo povoado. De dia você vê melhor os detalhes e enfrenta menos gente; à noite há luzes e música."
+      ],
+      "look": [
+        "O teto das ruas, onde costuma estar o trabalho mais elaborado.",
+        "Os portais na entrada de cada rua, herança da estética das exposições do século XIX."
+      ],
+      "highlights": [
+        {
+          "name": "Carrer de Puigmartí e carrer del Progrés",
+          "photo": "sight-festa-major-gracia-lanternas",
+          "text": [
+            "No fim dos anos 1970, quando a festa quase morreu, as comissões destas duas ruas eram as únicas que continuavam a fazer a decoração. São um bom ponto de partida para entender a resistência do bairro."
+          ]
+        },
+        {
+          "name": "Carrer del Progrés",
+          "photo": "sight-festa-major-gracia-progres",
+          "text": [
+            "A rua costuma virar um ambiente em que você entra, com portal, figuras grandes e efeitos. Vale olhar de perto como cada peça foi construída."
+          ]
+        },
+        {
+          "name": "Carrer de Verdi",
+          "photo": "sight-festa-major-gracia-verdi",
+          "text": [
+            "Uma das ruas mais conhecidas do bairro, que também entra na festa com decoração própria e programação. Os temas mudam: as fotos mostram edições passadas."
+          ]
+        },
+        {
+          "name": "Sacadas e portais",
+          "photo": "sight-festa-major-gracia-balcao",
+          "text": [
+            "Além das ruas, há decoração de sacadas, entradas de prédios e lojas. Olhe para cima e para os lados enquanto anda."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Fundació Festa Major de Gràcia: a festa",
+          "url": "https://festamajordegracia.cat/la-festa-major-de-gracia/"
+        },
+        {
+          "name": "Wikipédia em catalão: Festa Major de Gràcia",
+          "url": "https://ca.wikipedia.org/wiki/Festa_Major_de_Gr%C3%A0cia"
+        },
+        {
+          "name": "Cultura Popular (Prefeitura de Barcelona): Festa major de Gràcia",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/festa-major-de-gracia"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Concurso de decoração de ruas",
+      "photo": "sight-festa-major-gracia-concurso",
+      "text": [
+        "As ruas não se enfeitam só para passear: elas competem. A primeira referência a um concurso é de 1877, voltada para lojas, e nos anos 1920 o distrito passou a premiar as melhores ruas. Hoje um júri com gente ligada à criação dá prêmios em várias categorias.",
+        "Os resultados saem durante a própria festa, num ato na Plaça de la Vila. Vale ir depois do anúncio para visitar as premiadas, sabendo que as filas aumentam. Para o anúncio em si, meia hora basta."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Festa Major de Gràcia",
+          "url": "https://ca.wikipedia.org/wiki/Festa_Major_de_Gr%C3%A0cia"
+        },
+        {
+          "name": "Cultura Popular (Prefeitura de Barcelona): Festa major de Gràcia",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/festa-major-de-gracia"
+        },
+        {
+          "name": "Fundació Festa Major de Gràcia: concursos",
+          "url": "https://festamajordegracia.cat/concursos/"
+        },
+        {
+          "name": "Cultura Popular: programação da festa de Gràcia de 2022",
+          "url": "https://barcelona.cat/culturapopular/en/noticia/844618"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Concertos e música ao vivo",
+      "photo": "sight-festa-major-gracia-concertos",
+      "text": [
+        "Quase toda rua e praça decorada tem sua própria programação de shows e bailes, do fim da tarde até a noite. Há de tudo, de bandas de rock e rumba a orquestras de baile e habaneras.",
+        "A tradição vem dos envelats, grandes tendas sem colunas, montadas com cordas e roldanas e decoradas como salões de baile. Gràcia chegou a ter cinco deles na festa, e os das praças del Sol e del Diamant funcionaram até os anos 1970. Escolha uma praça e reserve a noite."
+      ],
+      "highlights": [
+        {
+          "name": "Shows nas praças",
+          "photo": "sight-festa-major-gracia-concertos",
+          "text": [
+            "Praças como a del Sol recebem palcos para shows. Chegue antes da atração que você quer ver, porque o espaço é pequeno."
+          ]
+        },
+        {
+          "name": "A memória dos envelats",
+          "photo": "sight-festa-major-gracia-envelat",
+          "text": [
+            "O salão de baile efêmero virou tema até de decoração. Foi num envelat da Plaça del Diamant que a protagonista do romance A praça do Diamante, de Mercè Rodoreda, conheceu o futuro marido."
+          ]
+        },
+        {
+          "name": "Habaneras e rom cremat",
+          "photo": null,
+          "text": [
+            "Grupos de habaneras, canções marinheiras ligadas a Cuba, cantam em ruas e praças, muitas vezes acompanhadas de rom cremat, rum flambado."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Fundació Festa Major de Gràcia: a festa",
+          "url": "https://festamajordegracia.cat/la-festa-major-de-gracia/"
+        },
+        {
+          "name": "Wikipédia em catalão: Festa Major de Gràcia",
+          "url": "https://ca.wikipedia.org/wiki/Festa_Major_de_Gr%C3%A0cia"
+        },
+        {
+          "name": "Cultura Popular: programação da festa de Gràcia de 2022",
+          "url": "https://barcelona.cat/culturapopular/en/noticia/844618"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Cultura popular, gigantes e atividades comunitárias",
+      "photo": "sight-festa-major-gracia-gegants",
+      "text": [
+        "Gràcia tem seu próprio elenco festivo: gigantes, a águia, o leão, o dragão, diabos, bastoners, trabucaires e os Castellers de la Vila de Gràcia. Eles seguem um protocolo, e o dia forte é 15 de agosto, festa da Assunção.",
+        "A abertura é na véspera, com o pregão lido da sacada da sede do distrito, na Plaça de la Vila. O calendário exato dos outros atos sai no programa do ano. Para acompanhar um ato, conte de uma a duas horas."
+      ],
+      "look": [
+        "O Toc de Gràcia, dança dos gigantes que só se apresenta na festa maior."
+      ],
+      "highlights": [
+        {
+          "name": "Manhã do dia 15",
+          "photo": "sight-festa-major-gracia-gegants-vila",
+          "text": [
+            "Começa cedo, com gralhas, tambores, pólvora e trabucos. Depois um cortejo leva as figuras até a missa na igreja de Santa Maria e volta à Plaça de la Vila, onde cada grupo dança em ordem. À tarde há um grande cortejo de cultura popular pelas ruas."
+          ]
+        },
+        {
+          "name": "Diada castellera e pilar caminat",
+          "photo": "sight-festa-major-gracia-castellers",
+          "text": [
+            "A grande exibição de torres humanas é no domingo mais próximo do dia 15, na Plaça de la Vila, com os anfitriões de Gràcia e dois grupos convidados. Na véspera, um pilar de quatro andares desce andando da Plaça del Sol até a Plaça de la Vila, seguido de uma apresentação noturna."
+          ]
+        },
+        {
+          "name": "Correfoc",
+          "photo": "sight-festa-major-gracia-correfoc",
+          "text": [
+            "Na última noite, diabos e bestas de fogo das colles do bairro e convidadas correm pelas ruas. No fim há versos satíricos e fogos, e cada grupo faz sua exibição na Plaça de la Vila. Vá coberto se quiser chegar perto."
+          ]
+        },
+        {
+          "name": "Homenagem a Sant Roc",
+          "photo": "sight-festa-major-gracia-trabucaires",
+          "text": [
+            "No dia 16, os grupos vão até a capela do santo, na esquina das ruas Fraternitat e Llibertat, com salvas dos trabucaires, dança dos gigantes e um pilar em que a criança no topo oferece flores."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Cultura Popular (Prefeitura de Barcelona): Festa major de Gràcia",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/festa-major-de-gracia"
+        },
+        {
+          "name": "Wikipédia em catalão: Festa Major de Gràcia",
+          "url": "https://ca.wikipedia.org/wiki/Festa_Major_de_Gr%C3%A0cia"
+        },
+        {
+          "name": "Cultura Popular: programação da festa de Gràcia de 2022",
+          "url": "https://barcelona.cat/culturapopular/en/noticia/844618"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Oficinas e atividades para famílias",
+      "photo": "sight-festa-major-gracia-gegantons",
+      "text": [
+        "As comissões de rua programam brincadeiras, oficinas e refeições para todas as idades, e a cultura popular tem versões feitas para crianças. O horário bom com elas é a manhã e o começo da tarde, antes da lotação.",
+        "O cardápio varia de rua para rua e de ano para ano: consulte o programa e reserve meio dia."
+      ],
+      "highlights": [
+        {
+          "name": "Gigantes da Fundació",
+          "photo": "sight-festa-major-gracia-gegantons",
+          "text": [
+            "Os gegantons Torradet e Gresca saem em cortejo para dançar pelas ruas decoradas, ao alcance das crianças."
+          ]
+        },
+        {
+          "name": "Oficina de ball de bastons",
+          "photo": null,
+          "text": [
+            "Os Bastoners de Gràcia ensinam a dança em que se batem bastões no ritmo. Em 2022, a oficina aconteceu no dia de Sant Roc."
+          ]
+        },
+        {
+          "name": "Correfoc infantil",
+          "photo": null,
+          "text": [
+            "Na última noite, antes do correfoc dos adultos, os diabos jovens têm o seu, pelas ruas centrais do bairro."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Cultura Popular (Prefeitura de Barcelona): Festa major de Gràcia",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/festa-major-de-gracia"
+        },
+        {
+          "name": "Cultura Popular: programação da festa de Gràcia de 2022",
+          "url": "https://barcelona.cat/culturapopular/en/noticia/844618"
+        },
+        {
+          "name": "Wikipédia em catalão: Festa Major de Gràcia",
+          "url": "https://ca.wikipedia.org/wiki/Festa_Major_de_Gr%C3%A0cia"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Praças e espaços de encontro do bairro",
+      "photo": "sight-festa-major-gracia-placa-vila",
+      "text": [
+        "Gràcia foi um município separado de Barcelona e ainda funciona em torno de praças pequenas. Na festa, elas são o lugar de sentar, respirar entre uma rua e outra e assistir aos atos.",
+        "Alterne ruas cheias com praças: meia hora em cada uma já muda o ritmo do passeio."
+      ],
+      "highlights": [
+        {
+          "name": "Plaça de la Vila de Gràcia",
+          "photo": "sight-festa-major-gracia-placa-vila",
+          "text": [
+            "É o centro cerimonial: pregão, gigantes, castellers, anúncio dos prêmios e fim do correfoc. A torre do relógio é a referência para se encontrar."
+          ]
+        },
+        {
+          "name": "Plaça de la Virreina",
+          "photo": "sight-festa-major-gracia-virreina",
+          "text": [
+            "Ponto de partida de cortejos, como o que leva as autoridades ao pregão e a despedida dos gigantes no fim da festa."
+          ]
+        },
+        {
+          "name": "Plaça del Sol e Plaça del Diamant",
+          "photo": "sight-festa-major-gracia-concertos",
+          "text": [
+            "Duas praças ligadas à música e ao baile. Do Sol sai o pilar que caminha até a Plaça de la Vila."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Cultura Popular (Prefeitura de Barcelona): Festa major de Gràcia",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/festa-major-de-gracia"
+        },
+        {
+          "name": "Wikipédia em catalão: Festa Major de Gràcia",
+          "url": "https://ca.wikipedia.org/wiki/Festa_Major_de_Gr%C3%A0cia"
+        },
+        {
+          "name": "Fundació Festa Major de Gràcia: a festa",
+          "url": "https://festamajordegracia.cat/la-festa-major-de-gracia/"
+        },
+        {
+          "name": "Cultura Popular: programação da festa de Gràcia de 2022",
+          "url": "https://barcelona.cat/culturapopular/en/noticia/844618"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Gastronomia e bancas populares",
+      "photo": "sight-festa-major-gracia-bancas",
+      "text": [
+        "Comer junto na rua faz parte da festa: além dos bailes, shows e oficinas, as comissões de rua organizam refeições coletivas, e os bares e restaurantes do bairro ficam muito concorridos. Tudo isso é sustentado por associações de moradores.",
+        "Os jantares de rua são da vizinhança e costumam ter organização própria, então não se sente numa mesa sem convite ou inscrição. Respeite a sinalização e os horários, leve o lixo até as lixeiras e conte com filas nas noites de maior movimento."
+      ],
+      "sources": [
+        {
+          "name": "Cultura Popular (Prefeitura de Barcelona): Festa major de Gràcia",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/festa-major-de-gracia"
+        },
+        {
+          "name": "Fundació Festa Major de Gràcia: a festa",
+          "url": "https://festamajordegracia.cat/la-festa-major-de-gracia/"
+        }
+      ]
+    }
+  ]
+}

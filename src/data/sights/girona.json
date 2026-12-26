@@ -22,11 +22,53 @@
         {
           "name": "Wikipédia em inglês: Girona Cathedral",
           "url": "https://en.wikipedia.org/wiki/Girona_Cathedral"
+        },
+        {
+          "name": "Wikipédia em catalão: Tapís de la Creació",
+          "url": "https://ca.wikipedia.org/wiki/Tapís_de_la_Creació"
+        },
+        {
+          "name": "Wikipédia em catalão: Beatus de Girona",
+          "url": "https://ca.wikipedia.org/wiki/Beatus_de_Girona"
         }
       ],
       "look": [
         "Os capitéis do claustro, com cenas bíblicas, bichos e folhagens.",
         "O Tapete da Criação, a grande peça do tesouro."
+      ],
+      "highlights": [
+        {
+          "name": "Tapete da Criação",
+          "text": [
+            "É a peça que sozinha justifica entrar no museu da catedral: um bordado em lã colorida do século XI ou começo do XII, com 3,58 m de altura por 4,50 m de largura. No centro está Cristo e, à volta dele, as cenas da criação do mundo.",
+            "Procure as divisões em círculo e as figuras das bordas, que se leem como um grande diagrama. Entre os bordados românicos, ele só é comparado à tapeçaria de Bayeux."
+          ],
+          "photo": "sight-girona-tapete"
+        },
+        {
+          "name": "Claustro românico",
+          "text": [
+            "O claustro, do século XII, tem planta em trapézio, porque precisou se adaptar ao traçado da muralha. São quatro galerias com colunas duplas e capitéis esculpidos com cenas da Bíblia.",
+            "Caminhe devagar pelas galerias olhando os capitéis um a um. Eles lembram os de Sant Pere de Galligants, o que permite comparar os dois no mesmo dia."
+          ],
+          "photo": "sight-girona-claustro"
+        },
+        {
+          "name": "Beato de Girona",
+          "text": [
+            "É um manuscrito iluminado terminado em julho de 975, com 284 folhas de pergaminho, guardado na catedral desde 1078. As pinturas, de cores fortes, ilustram o Apocalipse.",
+            "Parte delas é da monja Ende, que trabalhou com o monge Emeterius: ela é uma das poucas mulheres artistas da Idade Média conhecidas pelo nome. Como é um livro, só dá para ver as páginas que estiverem abertas."
+          ],
+          "photo": "sight-girona-beato"
+        },
+        {
+          "name": "Torre de Carlos Magno",
+          "text": [
+            "A torre românica chamada de Carlemany é o que sobrou de pé, à vista, da catedral românica consagrada em 1038. Ela ficou encaixada na construção gótica, erguida a partir de 1312.",
+            "Olhe para ela por fora e compare a pedra e as janelas com o restante do edifício: em poucos passos você vê duas épocas."
+          ],
+          "photo": "sight-girona-carlemany"
+        }
       ]
     },
     {
@@ -85,11 +127,49 @@
         {
           "name": "Wikipédia em catalão: Museu d'Història dels Jueus",
           "url": "https://ca.wikipedia.org/wiki/Museu_d%27Hist%C3%B2ria_dels_Jueus_(Girona)"
+        },
+        {
+          "name": "Wikipédia em catalão: Museu d'Història dels Jueus (Girona)",
+          "url": "https://ca.wikipedia.org/wiki/Museu_d'Història_dels_Jueus_(Girona)"
         }
       ],
       "look": [
         "As lápides hebraicas.",
         "O banho ritual (micvê)."
+      ],
+      "highlights": [
+        {
+          "name": "Lápides do cemitério de Montjuïc",
+          "text": [
+            "As pedras funerárias com inscrições em hebraico vieram do cemitério judaico de Montjuïc, em Girona. São o contato mais direto com as pessoas que viveram no bairro antes da expulsão de 1492.",
+            "Ficam na parte do museu dedicada à cultura, à religião e ao cotidiano judaicos, no primeiro andar."
+          ],
+          "photo": "sight-girona-lapides"
+        },
+        {
+          "name": "O micvê, banho ritual",
+          "text": [
+            "O museu ocupa o lugar da última sinagoga do Call, e escavações entre 2012 e 2015 recuperaram partes dela, entre as quais o micvê, o banho usado para purificação ritual.",
+            "É um resto pequeno e discreto: procure-o com calma e leia os painéis, porque ele explica que este prédio era o centro da vida religiosa do bairro."
+          ],
+          "photo": null
+        },
+        {
+          "name": "O pátio e o edifício",
+          "text": [
+            "O centro Bonastruc ça Porta funciona no antigo Casal Ferrer, no meio do Call. O nome homenageia Moisés ben Nahman, mestre nascido em Girona.",
+            "No pátio, repare na grande estrela de Davi desenhada no piso."
+          ],
+          "photo": "sight-girona-patio"
+        },
+        {
+          "name": "Ciência, comércio e documentos",
+          "text": [
+            "O segundo andar trata da vida cultural, econômica e científica das comunidades judaicas da Catalunha, com nomes como Nahmanides e o astrônomo Jacob ben David Bonjorn.",
+            "Há joias, utensílios e documentos originais, além de reproduções de selos e de livros de medicina."
+          ],
+          "photo": null
+        }
       ]
     },
     {
@@ -114,6 +194,32 @@
       "look": [
         "As torres redondas carolíngias ao lado das bases quadradas mais antigas.",
         "A vista dos telhados, da catedral e de Sant Feliu."
+      ],
+      "highlights": [
+        {
+          "name": "Torre Gironella",
+          "text": [
+            "Fica no ponto mais alto da muralha romana e guarda restos de uma torre quadrada do século III. Ao longo dos séculos caiu, foi reconstruída e reforçada, até ser explodida pelas tropas de Napoleão em 1814.",
+            "Hoje o que se vê é uma ruína. Vale pelo que conta e pela vista do entorno."
+          ],
+          "photo": "sight-girona-gironella"
+        },
+        {
+          "name": "Jardins dels Alemanys e Portal da Rainha Joana",
+          "text": [
+            "Ao pé do trecho alto da muralha, os jardins ocupam a área do antigo quartel dos Alemanys. É um canto sombreado e tranquilo, com paredões grossos de pedra.",
+            "Procure o portal da rainha Joana e use os jardins como pausa antes ou depois de subir à muralha."
+          ],
+          "photo": "sight-girona-alemanys"
+        },
+        {
+          "name": "A caminhada por cima da muralha",
+          "text": [
+            "É o ponto alto do passeio: você anda sobre o muro, com os telhados do centro, o campanário da catedral e as colinas ao redor.",
+            "Há escadas e trechos estreitos. Vá com calçado firme e evite as horas de sol forte, porque quase não há sombra lá em cima."
+          ],
+          "photo": "sight-girona-adarve"
+        }
       ]
     },
     {
@@ -129,11 +235,49 @@
         {
           "name": "Wikipédia em catalão: Cases de l'Onyar",
           "url": "https://ca.wikipedia.org/wiki/Cases_de_l%27Onyar"
+        },
+        {
+          "name": "Wikipédia em catalão: Casa Masó",
+          "url": "https://ca.wikipedia.org/wiki/Casa_Masó"
+        },
+        {
+          "name": "Wikipédia em catalão: Pont de Pedra (Girona)",
+          "url": "https://ca.wikipedia.org/wiki/Pont_de_Pedra_(Girona)"
+        },
+        {
+          "name": "Wikipédia em catalão: Pont d'en Gómez",
+          "url": "https://ca.wikipedia.org/wiki/Pont_d'en_Gómez"
         }
       ],
       "look": [
         "A fachada branca da Casa Masó.",
         "As vistas a partir das pontes de Pedra e das Peixateries Velles."
+      ],
+      "highlights": [
+        {
+          "name": "Casa Masó",
+          "text": [
+            "No número 29 do carrer Ballesteries está a casa onde nasceu o arquiteto Rafael Masó, resultado da união de quatro casas, reformadas a partir de 1911. Desde 2006 é sede da Fundação Rafael Masó.",
+            "É a chance de ver uma das casas do Onyar por dentro, com a sala de jantar, o vitral e a galeria envidraçada com cerâmica amarela voltada para o rio. Consulte no site da fundação como visitar."
+          ],
+          "photo": "sight-girona-maso"
+        },
+        {
+          "name": "Pont de Pedra",
+          "text": [
+            "A ponte de três arcos, com cerca de 65 metros, substituiu uma do século XIV e foi inaugurada em 1856. Liga o centro antigo à parte nova da cidade.",
+            "Do meio dela você tem uma vista aberta das duas margens do Onyar."
+          ],
+          "photo": "sight-girona-pont-pedra"
+        },
+        {
+          "name": "Pont d'en Gómez",
+          "text": [
+            "Também chamada ponte da Princesa, é uma passarela de um só arco, muito fina, de concreto armado, construída em 1915. Chega à pujada de Sant Feliu passando por baixo de um prédio, a Casa Miquel Gómez.",
+            "Repare na fachada dessa casa voltada para o rio, toda ornamentada, bem diferente das vizinhas."
+          ],
+          "photo": "sight-girona-pont-gomez"
+        }
       ]
     },
     {
@@ -174,13 +318,55 @@
           "url": "https://www.spain.info/pt_BR/lugares-interesse/basilica-san-felix/"
         },
         {
-          "name": "Prefeitura de Girona: estudo de Pere Freixas sobre Sant Feliu",
-          "url": "https://cdn.girona.cat/sgdap/sgdapdocs/ConfAMGi_2021_Freixas.pdf"
+          "name": "Museu d'Art de Girona: a leoa",
+          "url": "https://museuart.cat/en/?p=43853"
+        },
+        {
+          "name": "Enciclopèdia.cat: Aloi de Montbrai",
+          "url": "https://www.enciclopedia.cat/lart-gotic-a-catalunya/aloi-de-montbrai"
+        },
+        {
+          "name": "Wikipédia em catalão: Església de Sant Feliu de Girona",
+          "url": "https://ca.wikipedia.org/wiki/Església_de_Sant_Feliu_de_Girona"
         }
       ],
       "look": [
         "Os sarcófagos nas paredes junto ao altar.",
         "O campanário sem a ponta."
+      ],
+      "highlights": [
+        {
+          "name": "Os sarcófagos romanos",
+          "text": [
+            "Nas paredes do presbitério estão encaixados oito sarcófagos romanos e dos primeiros cristãos, dos séculos III e IV.",
+            "O do rapto de Prosérpina é um bom exemplo: olhe de perto os cavalos, o carro e as figuras em movimento, esculpidos numa faixa comprida de mármore."
+          ],
+          "photo": "sight-girona-sarcofagos"
+        },
+        {
+          "name": "São Narciso",
+          "text": [
+            "Segundo a tradição, São Narciso foi um dos primeiros bispos de Girona. O sepulcro gótico em alabastro foi feito entre 1326 e 1328 por Joan de Tournai.",
+            "No século XVIII ganhou uma capela barroca própria. Compare o relevo gótico, delicado, com a decoração da capela."
+          ],
+          "photo": "sight-girona-narciso"
+        },
+        {
+          "name": "O Cristo jacente",
+          "text": [
+            "É uma figura de Cristo morto, em alabastro, ligada a um contrato de 1350 com o escultor Aloi de Montbrai para um Santo Sepulcro nesta igreja. A autoria da figura em si é discutida entre os estudiosos.",
+            "Aproxime-se para ver o rosto, as mãos e o desenho do corpo."
+          ],
+          "photo": "sight-girona-jacente"
+        },
+        {
+          "name": "A Lleona",
+          "text": [
+            "Ao pé da escadaria, uma leoa de pedra sobe por uma coluna. A original, do século XIII, está no Museu de Arte de Girona; a da rua é uma cópia.",
+            "O costume manda beijar o traseiro da leoa para garantir a volta à cidade. Você não precisa beijar para tirar a foto."
+          ],
+          "photo": "sight-girona-lleona"
+        }
       ]
     },
     {
@@ -201,6 +387,40 @@
       "look": [
         "A rosácea da fachada, com quase 3,5 metros de diâmetro.",
         "Os capitéis do claustro."
+      ],
+      "highlights": [
+        {
+          "name": "O claustro",
+          "text": [
+            "Da segunda metade do século XII, tem colunas em pares e um grupo de cinco colunas no meio de cada galeria. A galeria norte é a mais antiga.",
+            "Os capitéis misturam cenas bíblicas, animais e plantas. É um lugar pequeno e silencioso, ótimo para olhar detalhes sem pressa."
+          ],
+          "photo": "sight-girona-claustro-galligants"
+        },
+        {
+          "name": "A igreja românica",
+          "text": [
+            "A igreja do antigo mosteiro beneditino é de meados do século XII. Por dentro, o que impressiona é a pedra nua, as colunas com capitéis e a luz que entra pelas janelas da abside.",
+            "Na fachada, procure a grande rosácea, com cerca de 3,5 metros, e a inscrição que atribui a janela a um autor chamado Pere."
+          ],
+          "photo": "sight-girona-igreja-galligants"
+        },
+        {
+          "name": "O campanário octogonal",
+          "text": [
+            "A torre tem três andares, e os dois de cima são octogonais. Ela fazia parte da muralha da cidade, sofreu danos nas guerras napoleônicas e foi restaurada nos anos 1960.",
+            "Vale olhar de fora, contornando o edifício."
+          ],
+          "photo": "sight-girona-campanario"
+        },
+        {
+          "name": "Museu de Arqueologia",
+          "text": [
+            "O mosteiro abriga desde 1857 o museu arqueológico, hoje sede de Girona do Museu d'Arqueologia de Catalunya.",
+            "A visita junta as duas coisas: as peças arqueológicas e o próprio edifício, que é uma das atrações."
+          ],
+          "photo": null
+        }
       ]
     },
     {
@@ -216,11 +436,53 @@
         {
           "name": "Wikipédia em catalão: Banys àrabs de Girona",
           "url": "https://ca.wikipedia.org/wiki/Banys_%C3%A0rabs_de_Girona"
+        },
+        {
+          "name": "Wikipédia em catalão: Banys àrabs de Girona",
+          "url": "https://ca.wikipedia.org/wiki/Banys_àrabs_de_Girona"
+        },
+        {
+          "name": "Patrimoni Cultural: Banhos Árabes (inglês)",
+          "url": "https://patrimoni.gencat.cat/en/node/1333"
         }
       ],
       "look": [
         "Os capitéis das oito colunas.",
         "O hipocausto, espaço sob o piso por onde circulava o calor."
+      ],
+      "highlights": [
+        {
+          "name": "Apoditério, o vestiário",
+          "text": [
+            "É a primeira sala e a mais bonita: uma piscina octogonal no centro, cercada por oito colunas finas, e em cima um lanternim que deixa entrar a luz.",
+            "Olhe para cima e repare nos capitéis, com motivos de plantas e águias."
+          ],
+          "photo": "sight-girona-apoditerio"
+        },
+        {
+          "name": "Frigidário, a sala fria",
+          "text": [
+            "Era a sala do banho frio, a primeira da sequência que ia da água mais fria à mais quente, como nas termas romanas.",
+            "Hoje está vazia: imagine a água no nicho atrás dos arcos."
+          ],
+          "photo": "sight-girona-frigidario"
+        },
+        {
+          "name": "Tepidário, a sala morna",
+          "text": [
+            "Era a sala de temperatura intermediária, onde o corpo se acostumava ao calor antes de seguir adiante.",
+            "É um espaço simples, bom para perceber a ordem de uso das salas."
+          ],
+          "photo": "sight-girona-tepidario"
+        },
+        {
+          "name": "Caldário, a sala quente",
+          "text": [
+            "Era a sala do calor e do vapor, aquecida por um forno ao lado. Os banhos foram públicos até o século XIV e o edifício foi restaurado no século XX.",
+            "Depois dela, você terá visto o percurso completo de um banho medieval."
+          ],
+          "photo": "sight-girona-caldario"
+        }
       ]
     },
     {
@@ -234,21 +496,43 @@
       ],
       "sources": [
         {
-          "name": "Time Out: Rambla de la Llibertat",
-          "url": "https://www.timeout.com/girona/things-to-do/la-rambla-de-la-llibertat"
+          "name": "Wikipédia em catalão: Rambla de la Llibertat",
+          "url": "https://ca.wikipedia.org/wiki/Rambla_de_la_Llibertat"
         },
         {
-          "name": "Wikipédia em catalão: Muralles de Girona (cercos da cidade)",
-          "url": "https://ca.wikipedia.org/wiki/Muralles_de_Girona"
-        },
-        {
-          "name": "Catalunya Film Commission: Plaça de la Independència",
-          "url": "https://www.bcncatfilmcommission.com/en/location/independ%C3%A8ncia-square"
+          "name": "Wikipédia em catalão: Plaça de la Independència (Girona)",
+          "url": "https://ca.wikipedia.org/wiki/Plaça_de_la_Independència_(Girona)"
         }
       ],
       "look": [
         "O monumento aos defensores, no centro da praça.",
         "As arcadas da Rambla."
+      ],
+      "highlights": [
+        {
+          "name": "Rambla de la Llibertat",
+          "text": [
+            "É o passeio tradicional dos moradores, que começa perto do Pont de Pedra e acompanha o rio. Antes da forma atual, ali funcionava o grande mercado da cidade.",
+            "Aos sábados há bancas de flores, e os cafés servem para a parada do vermute."
+          ],
+          "photo": "sight-girona-rambla"
+        },
+        {
+          "name": "As arcadas e as três cabeças",
+          "text": [
+            "Do lado leste, os prédios têm arcadas medievais e neoclássicas, algumas com janelas góticas.",
+            "Procure nos capitéis as três cabeças esculpidas, que representam três pessoas executadas. Há duas versões sobre quem eram."
+          ],
+          "photo": "sight-girona-arcadas"
+        },
+        {
+          "name": "O monumento da Plaça de la Independència",
+          "text": [
+            "A praça mede 92 por 45 metros e é cercada por arcadas. As obras começaram em 1856, e os dois extremos só foram construídos no fim do século XX.",
+            "No centro, a escultura aos defensores de Girona substituiu em 1894 uma coluna dedicada à Constituição."
+          ],
+          "photo": null
+        }
       ]
     },
     {
@@ -257,13 +541,21 @@
       "photo": "sight-girona-sant-domenec",
       "text": [
         "Este é um dos cantos mais fotogênicos do Barri Vell. A subida leva a um encontro de escadarias: de um lado o Palau dels Agullana, casarão barroco sobre um arco; no alto, a fachada de Sant Martí Sacosta, com sua escadaria própria.",
-        "Mais acima fica o antigo convento de Sant Domènec, fundado em 1253, que desde o ano 2000 faz parte da Universidade de Girona.",
+        "Mais acima fica o antigo convento de Sant Domènec, fundado no fim de 1252 (uma placa na igreja indica 1253). A igreja, de uma só nave, foi consagrada em 1338, e o conjunto hoje é sede da Universidade de Girona.",
         "O melhor jeito de conhecer a região é sem roteiro rígido, subindo e descendo entre o carrer de la Força, a catedral e a muralha."
       ],
       "sources": [
         {
-          "name": "Time Out: convento de Sant Domènec",
-          "url": "https://www.timeout.com/girona/things-to-do/convent-de-sant-domenec"
+          "name": "Enciclopèdia.cat: o convento de Sant Domènec",
+          "url": "https://enciclopedia.cat/lart-gotic-a-catalunya/el-convent-de-sant-domenec-de-girona"
+        },
+        {
+          "name": "Enciclopèdia.cat: o convento de Sant Domènec",
+          "url": "https://enciclopedia.cat/lart-gotic-a-catalunya/el-convent-de-sant-domenec-de-girona"
+        },
+        {
+          "name": "Enciclopèdia.cat: o convento de Sant Domènec",
+          "url": "https://enciclopedia.cat/lart-gotic-a-catalunya/el-convent-de-sant-domenec-de-girona"
         },
         {
           "name": "Wikimedia Commons: Escalinata de Sant Martí",
@@ -319,11 +611,41 @@
         {
           "name": "Wikipédia em catalão: Muralles de Girona",
           "url": "https://ca.wikipedia.org/wiki/Muralles_de_Girona"
+        },
+        {
+          "name": "Live the World: locações de Game of Thrones em Girona (inglês)",
+          "url": "https://livetheworld.com/post/game-of-thrones-filming-locations-in-girona-ppww"
         }
       ],
       "look": [
         "A escadaria da catedral.",
         "Os arredores dos Banhos Árabes e de Sant Pere."
+      ],
+      "highlights": [
+        {
+          "name": "Escadaria da catedral: o Grande Septo",
+          "text": [
+            "Na sexta temporada, a escadaria e a fachada viraram o Grande Septo, na cena em que Jaime Lannister sobe os degraus a cavalo à frente das tropas Tyrell.",
+            "Para reconhecer o enquadramento, olhe de baixo, da praça ao pé dos degraus. As estátuas foram cobertas para a filmagem."
+          ],
+          "photo": "sight-girona-got-catedral"
+        },
+        {
+          "name": "Banhos Árabes: Braavos",
+          "text": [
+            "Os banhos aparecem na perseguição a Arya Stark em Braavos.",
+            "Compare os arcos e as colunas com o que você lembra das cenas. A série usa enquadramentos fechados e efeitos, então nem tudo é igual."
+          ],
+          "photo": "sight-girona-got-banys"
+        },
+        {
+          "name": "Sant Pere de Galligants: a Cidadela",
+          "text": [
+            "O interior do mosteiro serviu de cenário para a biblioteca da Cidadela, em Vilavelha (Oldtown), onde Sam chega no último episódio da temporada.",
+            "Na vida real o que há ali é o museu de arqueologia, sem estantes."
+          ],
+          "photo": "sight-girona-got-galligants"
+        }
       ]
     },
     {
@@ -343,6 +665,36 @@
         {
           "name": "3CatInfo: Temps de Flors 2026",
           "url": "https://www.3cat.cat/3catinfo/temps-de-flors-2026-a-girona-5-novetats-que-no-et-pots-perdre/noticia/3407052/"
+        },
+        {
+          "name": "Wikipédia em catalão: Girona, Temps de Flors",
+          "url": "https://ca.wikipedia.org/wiki/Girona,_Temps_de_Flors"
+        }
+      ],
+      "highlights": [
+        {
+          "name": "A escadaria florida",
+          "text": [
+            "Os degraus da catedral viram um tapete de flores com desenho diferente a cada ano. É a imagem mais conhecida do festival.",
+            "Veja de baixo e, depois, do alto. É também o ponto mais cheio: vá cedo."
+          ],
+          "photo": "sight-girona-flors-escadaria"
+        },
+        {
+          "name": "Subterrâneos e monumentos",
+          "text": [
+            "Espaços de pedra, como os subterrâneos da catedral, recebem instalações artísticas que misturam flores, luz e outros materiais.",
+            "A lista muda a cada edição, então pegue o mapa oficial do ano antes de começar."
+          ],
+          "photo": "sight-girona-flors-soterranis"
+        },
+        {
+          "name": "Pátios e jardins particulares",
+          "text": [
+            "Desde os anos 1990 o festival se espalhou por todo o centro antigo, incluindo pátios e jardins de casas particulares que entram no percurso.",
+            "Esta é a parte que você só consegue ver nesses dias. Siga o itinerário marcado."
+          ],
+          "photo": null
         }
       ]
     }

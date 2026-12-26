@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState, type Dispatch, type FormEvent, type ReactNode, type SetStateAction } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Notice } from '../components/Notice'
+import { PageHeader } from '../components/PageHeader'
 import { Icon, Picture } from '../components/ui'
+import { access, type Access } from '../data/day-trips'
 import { heroOf, normalise, useTitle } from '../lib'
-import { bases, createTrip, fromRoute, lastDate, places, routes, ticket } from '../planner/engine'
+import { addStop, bases, createTrip, fromRoute, lastDate, places, routes, ticket } from '../planner/engine'
 import { deleteTrip, duplicateTrip, saveTrip, tripUrl, useTrips } from '../planner/store'
 import type { Mode, Pace, PPlace, Trip } from '../planner/types'
 import '../planner/home.css'
@@ -44,17 +47,35 @@ const paces: [Pace, string, string][] = [
 export default function MyTrips() {
   useTitle('Minha viagem')
   return (
-    <div className="wrap page mv">
-      <h1>Minha viagem</h1>
-      <p className="lead">Monte a sua viagem com os lugares do guia. Ela fica salva só neste aparelho, e você pode compartilhar por link.</p>
-      <Saved />
-      <NewTripForm />
-    </div>
+    <>
+      <PageHeader title="Minha viagem">
+        <p className="lead">Monte a sua viagem com os lugares do guia. Ela fica salva só neste aparelho, e você pode compartilhar por link.</p>
+      </PageHeader>
+      <div className="wrap mv">
+        <Saved />
+        <NewTripForm />
+      </div>
+    </>
   )
 }
 
+/** Lugares pedidos por uma ficha: /minha-viagem?lugar=id ou ?lugar=id,id&dias=2 */
+function useAsked() {
+  const [params] = useSearchParams()
+  return { ids: (params.get('lugar') ?? '').split(',').filter(id => places.some(p => p.id === id)), days: Number(params.get('dias')) || 0 }
+}
+const namesOf = (ids: string[]) => ids.map(id => places.find(p => p.id === id)!.nome.split(' — ')[0]).join(', ')
+
 function Saved() {
   const trips = useTrips()
+  const navigate = useNavigate()
+  const { ids } = useAsked()
+  const add = (t: Trip) => {
+    const has = new Set(t.days.flatMap(d => d.stops.map(s => s.p)))
+    const next = ids.filter(id => !has.has(id)).reduce((x, id) => addStop(x, id), t)
+    if (next !== t) saveTrip(next)
+    navigate(tripUrl(t.id))
+  }
   const [asking, setAsking] = useState<string | null>(null)
   const [msg, setMsg] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
@@ -65,18 +86,19 @@ function Saved() {
     <section className="mv-section" aria-labelledby="h-viagens">
       <h2 id="h-viagens" ref={heading} tabIndex={-1}>Suas viagens</h2>
       <p className="fine mv-status" aria-live="polite">{msg}</p>
+      {ids.length > 0 && <Notice title="Acrescentar à minha viagem">{namesOf(ids)}. {trips.length ? 'Escolha uma das viagens abaixo ou monte uma nova.' : 'Monte a viagem no formulário abaixo: a escolha já está marcada.'}</Notice>}
       {!trips.length ? (
-        <p className="mvh-empty">Você ainda não tem nenhuma viagem. <a href="#nova-viagem">Comece a primeira aqui embaixo</a> ou parta de um dos <Link to="/roteiros">roteiros</Link>.</p>
+        <Notice title="Você ainda não tem nenhuma viagem."><a href="#nova-viagem">Comece a primeira aqui embaixo</a> ou parta de um dos <Link to="/roteiros">roteiros</Link>.</Notice>
       ) : (
         <ul className="mv-trips">
-          {trips.map(t => <SavedTrip key={t.id} t={t} today={today} asking={asking === t.id} ask={v => setAsking(v ? t.id : null)} duplicate={() => duplicate(t)} remove={() => remove(t)} />)}
+          {trips.map(t => <SavedTrip key={t.id} t={t} today={today} asking={asking === t.id} ask={v => setAsking(v ? t.id : null)} duplicate={() => duplicate(t)} remove={() => remove(t)} add={ids.length ? () => add(t) : undefined} />)}
         </ul>
       )}
     </section>
   )
 }
 
-function SavedTrip({ t, today, asking, ask, duplicate, remove }: { t: Trip; today: string; asking: boolean; ask: (v: boolean) => void; duplicate: () => void; remove: () => void }) {
+function SavedTrip({ t, today, asking, ask, duplicate, remove, add }: { t: Trip; add?: () => void; today: string; asking: boolean; ask: (v: boolean) => void; duplicate: () => void; remove: () => void }) {
   // Uma viagem estragada não pode derrubar a lista.
   let end = t.date
   try { end = lastDate(t) } catch { /* fica só o primeiro dia */ }
@@ -99,8 +121,9 @@ function SavedTrip({ t, today, asking, ask, duplicate, remove }: { t: Trip; toda
         </div>
       ) : (
         <div key="acoes" className="mvh-actions">
-          <button type="button" className="save-btn" onClick={duplicate} aria-label={`Duplicar ${t.name}`}>Duplicar</button>
-          <button type="button" className="save-btn" ref={trigger} onClick={() => ask(true)} aria-label={`Apagar ${t.name}`}>Apagar</button>
+          {add && <button type="button" className="btn" onClick={add}><Icon name="plus" />Acrescentar a esta viagem</button>}
+          <button type="button" className="btn btn-quiet" onClick={duplicate} aria-label={`Duplicar ${t.name}`}>Duplicar</button>
+          <button type="button" className="btn btn-quiet" ref={trigger} onClick={() => ask(true)} aria-label={`Apagar ${t.name}`}>Apagar</button>
         </div>
       )}
     </li>
@@ -137,17 +160,18 @@ const Search = ({ label, value, onChange }: { label: string; value: string; onCh
 function NewTripForm() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  const asked = useAsked()
   const wanted = params.get('roteiro')
   const initial = routes.find(r => r.id === wanted)
   const [start, setStart] = useState<Start>(initial ? 'roteiro' : 'livre')
   const [routeId, setRouteId] = useState(initial?.id ?? '')
   const [date, setDate] = useState(tomorrow)
-  const [days, setDays] = useState(3)
+  const [days, setDays] = useState(Math.min(MAX_DAYS, asked.days || 3))
   const [from, setFrom] = useState('barcelona')
   const [to, setTo] = useState('barcelona')
   const [mode, setMode] = useState<Mode>(initial ? modeOfRoute(initial.carro) : 'tp')
   const [pace, setPace] = useState<Pace>('equilibrado')
-  const [picked, setPicked] = useState<string[]>([])
+  const [picked, setPicked] = useState<string[]>(asked.ids)
   const [outside, setOutside] = useState<string[]>([])
   const [error, setError] = useState('')
   const top = useRef<HTMLElement>(null)
@@ -286,7 +310,7 @@ function PlacePicker({ picked, mode, outside, setOutside, toggle, clear }: { pic
       <Search label="Buscar um lugar" value={q} onChange={setQ} />
       <div className="mv-picked">
         <p aria-live="polite">{plural(picked.length, 'escolhido', 'escolhidos')}</p>
-        {picked.length > 0 && <button type="button" className="save-btn" onClick={clear}>Limpar</button>}
+        {picked.length > 0 && <button type="button" className="btn btn-quiet" onClick={clear}>Limpar</button>}
       </div>
       <div className="mv-list mv-places">
         {groups.map(([title, items]) => items.length > 0 && (
@@ -300,7 +324,7 @@ function PlacePicker({ picked, mode, outside, setOutside, toggle, clear }: { pic
                     <label className="mv-item">
                       <input type="checkbox" checked={picked.includes(p.id)} onChange={() => toggle(p.id)} />
                       {photo ? <span className="mv-thumb" aria-hidden="true"><Picture photo={photo} sizes="56px" /></span> : <span className="mv-thumb" aria-hidden="true" />}
-                      <span><strong>{p.nome.split(' — ')[0]}</strong><small>{p.modo === 'ambos' && outside.includes(p.id) ? 'grátis (só por fora)' : ticket(p.id).text}</small>{mode === 'tp' && p.acesso !== null && p.acesso >= 3 && <small className="mv-car">Pede carro</small>}</span>
+                      <span><strong>{p.nome.split(' — ')[0]}</strong><small>{p.modo === 'ambos' && outside.includes(p.id) ? 'grátis (só por fora)' : ticket(p.id).text}</small>{mode === 'tp' && p.acesso !== null && p.acesso >= 3 && <small className="mv-car">{access[p.acesso as Access]}</small>}</span>
                     </label>
                     {p.modo === 'ambos' && picked.includes(p.id) && (
                       <div className="mv-mode mv-mode-pick" role="group" aria-label={`Como ver ${p.nome}`}>

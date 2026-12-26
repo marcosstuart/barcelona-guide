@@ -21,14 +21,14 @@ const here: Record<string, { dishes?: string[]; region?: string }> = {
   'la-molina-masella': { region: serra }, 'vall-de-nuria': { region: serra }, 'vallter-port-del-comte': { region: serra },
   natal: { dishes: ['escudella-i-carn-dolla', 'canelons-de-sant-esteve', 'torro-de-agramunt-e-neules'] }, 'sant-joan': { dishes: ['coca-de-sant-joan'] },
 }
-const season: Record<string, SeasonId[]> = {
+export const dishSeasons: Record<string, SeasonId[]> = {
   'calcots-e-a-calcotada': ['inverno'], xato: ['inverno'], 'escudella-i-carn-dolla': ['inverno'], 'faves-a-la-catalana': ['primavera'],
   'carxofes-a-la-brasa': ['inverno'], 'panellets-e-castanhas': ['outono'], 'coca-de-sant-joan': ['verao'],
 }
 export const tasteAt = (ids: string[], seasons: SeasonId[] = []) => {
   const found = ids.map(id => here[id]).filter(Boolean)
   const d = new Set(found.flatMap(f => f.dishes ?? []))
-  if (seasons.length === 1) for (const [id, s] of Object.entries(season)) if (s.includes(seasons[0])) d.add(id)
+  if (seasons.length === 1) for (const [id, s] of Object.entries(dishSeasons)) if (s.includes(seasons[0])) d.add(id)
   const r = new Set(found.map(f => f.region).filter(Boolean))
   return { dishes: dishes.filter(x => d.has(x.id)), regions: foodRegions.filter(x => r.has(x.id)) }
 }

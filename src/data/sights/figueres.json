@@ -22,11 +22,77 @@
         {
           "name": "Fundação Gala-Salvador Dalí: os museus Dalí (inglês)",
           "url": "https://www.salvador-dali.org/en/?p=7358"
+        },
+        {
+          "name": "Museu Dalí: a coleção",
+          "url": "https://www.salvador-dali.org/en/museums/dali-theatre-museum-in-figueres/the-collection/121/face-of-mae-west-which-can-be-used-as-an-apartment"
+        },
+        {
+          "name": "Catálogo Dalí: O Palácio do Vento",
+          "url": "https://catalogues.salvador-dali.org/catalogues/en/heritageobject/96/"
+        },
+        {
+          "name": "Wikipedia em inglês: Rainy Taxi",
+          "url": "https://en.wikipedia.org/wiki/Rainy_Taxi"
+        },
+        {
+          "name": "Wikipedia em inglês: Dalí Jewels",
+          "url": "https://en.wikipedia.org/wiki/Dal%C3%AD_Jewels"
         }
       ],
       "look": [
         "A sala Mae West, em que móveis formam um rosto.",
         "Telas como Leda atômica e Galatea das esferas."
+      ],
+      "highlights": [
+        {
+          "name": "O Táxi Chuvoso, no pátio",
+          "text": [
+            "No meio do pátio, a antiga plateia, há um automóvel de verdade com manequins dentro: um motorista com cabeça de tubarão e uma passageira cercada de verduras e caracóis. É a reconstrução de uma obra que Dalí apresentou em Paris em 1938.",
+            "A graça é que chove dentro do carro. O público aciona a chuva com uma moeda, então tenha um trocado à mão e espere alguém fazer isso se quiser só assistir."
+          ],
+          "photo": null
+        },
+        {
+          "name": "A Sala Mae West",
+          "text": [
+            "É uma sala de estar montada como um rosto: de perto você vê móveis e objetos soltos, e do ponto de vista certo tudo se junta no rosto da atriz Mae West, com o famoso sofá em forma de lábios.",
+            "Procure o ponto de observação e olhe dali antes de circular pelos móveis."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Sala do Palácio do Vento",
+          "text": [
+            "Olhe para o teto: é uma pintura de 5,79 por 11,50 metros, em cinco painéis, feita entre 1970 e 1973 para o salão nobre do antigo teatro. Dalí assinou o painel central sob os pés de Gala.",
+            "O nome vem de um verso do poeta Maragall. Reserve alguns minutos parado no meio da sala, olhando para cima."
+          ],
+          "photo": null
+        },
+        {
+          "name": "A cúpula",
+          "text": [
+            "Sobre o antigo palco está a cúpula geodésica de vidro, projetada pelo arquiteto Emilio Pérez Piñero. Ela virou a marca do museu e da própria cidade.",
+            "Veja por dentro, no salão sob ela, e por fora, do pátio e da rua."
+          ],
+          "photo": "sight-figueres-cupula-patio"
+        },
+        {
+          "name": "A cripta de Dalí",
+          "text": [
+            "Abaixo do palco, sob a cúpula, está o túmulo do artista, que morreu em 1989. É um espaço sóbrio, em contraste com o resto do museu.",
+            "É fácil passar direto: procure a entrada antes de subir para as outras salas."
+          ],
+          "photo": "sight-figueres-cripta"
+        },
+        {
+          "name": "Dalí·Joies",
+          "text": [
+            "Num edifício anexo, reformado por Òscar Tusquets, ficam as joias de ouro e pedras preciosas desenhadas por Dalí e executadas pela oficina do joalheiro Carlos Alemany em Nova York, além dos desenhos. Entre as peças mais conhecidas estão O Olho do Tempo (1949) e O Coração Real (1953).",
+            "A exposição tem entrada própria, separada do museu, e muita gente passa sem ver. Confira no site da Fundação como o ingresso funciona."
+          ],
+          "photo": null
+        }
       ]
     },
     {
@@ -101,6 +167,32 @@
       ],
       "look": [
         "Os brinquedos que foram de Dalí, Lorca e Miró."
+      ],
+      "highlights": [
+        {
+          "name": "A coleção de brinquedos",
+          "text": [
+            "São mais de 4 mil peças: cavalos de papelão, trens, carros, bonecas, teatrinhos, marionetes, piões, robôs, máquinas a vapor e aparelhos de mágica.",
+            "Fotos antigas de crianças acompanham muitas vitrines e ajudam a datar cada brinquedo e a ver como se brincava."
+          ],
+          "photo": "sight-figueres-brinquedos"
+        },
+        {
+          "name": "Brinquedos de gente famosa",
+          "text": [
+            "Parte das peças pertenceu a nomes conhecidos: Salvador e Anna Maria Dalí, Federico García Lorca, Joan Miró, Joan Brossa e o escritor Quim Monzó, entre outros.",
+            "Vale ler as etiquetas: é o que transforma um brinquedo comum em um pedaço de biografia."
+          ],
+          "photo": null
+        },
+        {
+          "name": "O casarão de 1767",
+          "text": [
+            "O edifício foi projetado em 1767 por Pere M. Cermeño, o mesmo engenheiro do castelo de Sant Ferran, e reformado em 1931 para virar o Hotel Paris.",
+            "Antes de entrar, olhe da Rambla: a fachada tem três partes, frontão no centro e um escudo de armas."
+          ],
+          "photo": null
+        }
       ]
     },
     {
@@ -121,6 +213,32 @@
       "look": [
         "Os capitéis e peças vindos de Sant Pere de Rodes.",
         "Os relevos de Marès na fachada."
+      ],
+      "highlights": [
+        {
+          "name": "Arqueologia",
+          "text": [
+            "O acervo reúne achados das escavações de Empúries, objetos de sepulturas megalíticas da serra da Albera e urnas funerárias antigas.",
+            "É uma boa introdução à região, sobretudo se você pretende visitar Empúries."
+          ],
+          "photo": null
+        },
+        {
+          "name": "O românico de Sant Pere de Rodes",
+          "text": [
+            "Há elementos esculpidos e capitéis vindos do mosteiro de Sant Pere de Rodes, parte deles doada pelo colecionador e escultor Frederic Marès.",
+            "Olhe os capitéis de perto: é a chance de ver à altura dos olhos um trabalho que no mosteiro ficava no alto."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Pintura catalã",
+          "text": [
+            "A coleção de pintura cresceu com legados e doações, como o de Alfons Moncanut, e inclui nomes como Joaquim Mir, Joaquim Sunyer, Ricard Canals, Antoni Tàpies, Joan Ponç e Modest Cuixart.",
+            "O que está em sala pode mudar com as exposições temporárias, então confira no site do museu se há uma obra que você faz questão de ver."
+          ],
+          "photo": null
+        }
       ]
     },
     {
@@ -145,6 +263,40 @@
       "look": [
         "As cavalariças, para cerca de 450 cavalos.",
         "Os baluartes e o fosso vistos do alto."
+      ],
+      "highlights": [
+        {
+          "name": "Cavalariças",
+          "text": [
+            "No nível do fosso, do lado leste, está uma nave dupla enorme, abobadada, feita para alojar três esquadrões de cavalaria, cerca de 450 cavalos.",
+            "É o espaço mais impressionante e fotogênico da fortaleza: caminhe até o fundo olhando a sequência de arcos e as manjedouras de pedra."
+          ],
+          "photo": "sight-figueres-cavalaricas"
+        },
+        {
+          "name": "Pátio de armas",
+          "text": [
+            "É a grande praça central, de 12 mil metros quadrados, cercada pelos edifícios do quartel. Dali se entende o tamanho do conjunto.",
+            "É uma área aberta: no verão, leve água e proteção contra o sol."
+          ],
+          "photo": "sight-figueres-patio-armas"
+        },
+        {
+          "name": "As cisternas subterrâneas",
+          "text": [
+            "A 8 metros abaixo do pátio ficam quatro grandes reservatórios, com capacidade conjunta de 9 mil metros cúbicos, com um sistema de enchimento e esvaziamento planejado contra sabotagem.",
+            "O acesso ao subsolo depende do tipo de visita: consulte no site do castelo antes de ir."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Fosso e defesas externas",
+          "text": [
+            "O fosso, com cerca de 10 hectares, abriga as obras de defesa avançadas: um grande hornaveque (um baluarte avançado em forma de chifres), outros dois menores, sete revelins e galerias de contramina.",
+            "Ao percorrer o perímetro, repare como cada saliência cobre a vizinha, para que nenhum ponto da muralha ficasse sem proteção."
+          ],
+          "photo": "sight-figueres-defesas"
+        }
       ]
     },
     {
@@ -220,11 +372,41 @@
         {
           "name": "Wikipédia em catalão: Josep Azemar i Pont",
           "url": "https://ca.wikipedia.org/wiki/Josep_Azemar_i_Pont"
+        },
+        {
+          "name": "Wikipédia em catalão: Casa Abdó Polí i Deseia",
+          "url": "https://ca.wikipedia.org/wiki/Casa_Abdó_Polí_i_Deseia"
         }
       ],
       "look": [
         "A torre com relógio da Casa Cusí.",
         "A galeria envidraçada da Casa Salleres."
+      ],
+      "highlights": [
+        {
+          "name": "Casa Cusí (Rambla, 20)",
+          "text": [
+            "Encomendada a Josep Azemar em 1894. Repare na torre com relógio, na galeria de arcos sob o telhado e nas sacadas de pedra trabalhada.",
+            "É a da foto principal deste item e a mais fácil de reconhecer, pela torre."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Casa Salleres (Rambla, 17)",
+          "text": [
+            "Também de Azemar, de 1904. O que chama a atenção é a grande galeria envidraçada de esquadrias verdes, saliente sobre a rua, e o coroamento ondulado da fachada.",
+            "Olhe do outro lado da Rambla, para pegar a fachada inteira."
+          ],
+          "photo": "sight-figueres-salleres"
+        },
+        {
+          "name": "Casa Polí i Deseia (Rambla, 15)",
+          "text": [
+            "De 1864, atribuída a Josep Roca i Bros, é anterior ao modernismo e serve de comparação: linhas clássicas, colunas planas decoradas com flores e um medalhão com a data no alto.",
+            "Há indícios de que foi construída para ser uma hospedaria."
+          ],
+          "photo": "sight-figueres-poli"
+        }
       ]
     },
     {
@@ -271,11 +453,45 @@
         {
           "name": "Fundação Gala-Salvador Dalí: Castelo Gala Dalí (inglês)",
           "url": "https://www.salvador-dali.org/en/visit/gala-dali-castle/"
+        },
+        {
+          "name": "Wikipédia em catalão: Casa-Museu Salvador Dalí",
+          "url": "https://ca.wikipedia.org/wiki/Casa-Museu_Salvador_Dalí"
+        },
+        {
+          "name": "Wikipédia em catalão: Castell de Púbol",
+          "url": "https://ca.wikipedia.org/wiki/Castell_de_Púbol"
         }
       ],
       "look": [
         "Em Portlligat, as janelas que enquadram a baía.",
         "Em Púbol, a cripta de Gala e o Cadillac na garagem."
+      ],
+      "highlights": [
+        {
+          "name": "Casa de Portlligat",
+          "text": [
+            "A casa foi crescendo por quarenta anos a partir de cabanas de pescadores. Por dentro é um labirinto de salas pequenas, com desníveis e janelas de formatos diferentes que enquadram a baía; o ponto de partida é o Salão do Urso.",
+            "A visita passa pela área íntima, pelo ateliê e pelos espaços ao ar livre. A reserva é obrigatória."
+          ],
+          "photo": "sight-figueres-portlligat-patio"
+        },
+        {
+          "name": "Castelo de Púbol",
+          "text": [
+            "Gala recebeu o castelo de presente em 1969: ele estava em mau estado, foi restaurado e a decoração interior foi criada por Dalí. Ela passou ali os verões entre os anos 1970 e 1980.",
+            "A visita segue um percurso de mão única pelas salas onde o casal viveu, com pátio e garagem."
+          ],
+          "photo": "sight-figueres-pubol"
+        },
+        {
+          "name": "Cripta de Gala e jardim, em Púbol",
+          "text": [
+            "Gala morreu em 1982 e está enterrada no subsolo do castelo, num mausoléu desenhado por Dalí. A cripta e o banheiro dela não são acessíveis a pessoas com mobilidade reduzida.",
+            "Lá fora, percorra o jardim até a piscina, com a fonte cercada de bustos e esculturas."
+          ],
+          "photo": "sight-figueres-pubol-jardim"
+        }
       ]
     }
   ]

@@ -1,4 +1,6 @@
 import { Suspense, lazy, useState } from 'react'
+import { Notice } from '../components/Notice'
+import { PageHeader } from '../components/PageHeader'
 import { TransitSteps } from '../components/TransitSteps'
 import { Icon } from '../components/ui'
 import { busStop, home } from '../data/home'
@@ -13,10 +15,11 @@ export default function Arrive() {
   const [copied, setCopied] = useState(false)
   const copy = () => navigator.clipboard?.writeText(home.address).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2500) }, () => undefined)
   return (
-    <div className="page">
-      <div className="wrap">
-        <h1>Do aeroporto a casa</h1>
+    <>
+      <PageHeader title="Do aeroporto a casa" crumbs={[{ to: '/', label: 'Início' }]}>
         <p className="lead">Há duas formas simples: o ônibus, que para a cinco minutos a pé, ou um carro até a porta.</p>
+      </PageHeader>
+      <div className="wrap">
         <section className="home-address" aria-labelledby="h-morada">
           <h2 id="h-morada">O endereço</h2>
           <p className="home-street">Carrer de la Diputació, 218<br />Piso 2<br />08011 Barcelona</p>
@@ -27,7 +30,7 @@ export default function Arrive() {
           </p>
           <p className="sr" aria-live="polite">{copied && 'Endereço copiado'}</p>
         </section>
-        <p className="advice"><strong>Qual escolher?</strong> Uma pessoa com pouca bagagem: ônibus. Três ou quatro pessoas, muitas malas ou chegada tarde: táxi, que por pessoa sai por um preço parecido.</p>
+        <Notice title="Qual escolher?">Uma pessoa com pouca bagagem: ônibus. Três ou quatro pessoas, muitas malas ou chegada tarde: táxi, que por pessoa sai por um preço parecido.</Notice>
       </div>
 
       <section className="wrap arrive" aria-labelledby="h-bus">
@@ -81,11 +84,11 @@ export default function Arrive() {
               <div><dt>Quanto custa</dt><dd>Em média, cerca de 30 €</dd></div>
               <div><dt>Destino</dt><dd>Carrer de la Diputació, 218</dd></div>
             </dl>
-            <p>O preço aparece antes de você confirmar e sobe quando há muita procura. Compare com a Cabify e a Bolt, que também atendem no aeroporto. <Src href="https://www.barcelona.com/transportation/barcelona-airport-bcn/taxi" /></p>
+            <p>O preço aparece antes de você confirmar e sobe quando há muita demanda. Compare com a Cabify e a Bolt, que também atendem no aeroporto. <Src href="https://www.barcelona.com/transportation/barcelona-airport-bcn/taxi" /></p>
           </section>
         </div>
       </section>
       <div className="wrap"><p className="fine">Consultado em dezembro de 2026. As tarifas de táxi são as de 2026 e podem mudar em janeiro. Confirme antes de viajar.</p></div>
-    </div>
+    </>
   )
 }

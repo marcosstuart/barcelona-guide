@@ -13,7 +13,7 @@
       "source": "https://sagradafamilia.org/en/schedules-how-to-get"
     },
     "booking": null,
-    "visit": "1 h 30 a 2 h; mais 30 min com torres",
+    "visit": "1 h 30–2 h; mais 30 min com torres",
     "notes": [],
     "website": null,
     "pending": [
@@ -47,7 +47,7 @@
       "text": "Compra antecipada recomendada. Você pode entrar até 30 minutos após o horário do ingresso; não há reentrada.",
       "source": "https://parkguell.barcelona/en/planning-your-visit/prices-and-times"
     },
-    "visit": "1 h 30 a 2 h",
+    "visit": "1 h 30–2 h",
     "notes": [
       {
         "text": "Segundo o site oficial, a Prefeitura aprovou a compra em 1922; 1926 é o ano em que abriu como parque público.",
@@ -236,7 +236,7 @@
       "text": "Nos dias gratuitos é necessária reserva antecipada online.",
       "source": "https://www.museunacional.cat/en/opening-hours-and-prices"
     },
-    "visit": "2 a 3 h com museu; 45 min só pela vista",
+    "visit": "2–3 h com museu; 45 min só pela vista",
     "notes": [],
     "website": null,
     "pending": [
@@ -309,7 +309,7 @@
       "text": "Ingressos no site oficial; visitas gratuitas são retiradas na bilheteria.",
       "source": "https://santpaubarcelona.org/en/prepara-la-teva-visita/"
     },
-    "visit": "1 h 15 a 1 h 30",
+    "visit": "1 h 15–1 h 30",
     "notes": [
       {
         "text": "O texto do guia fala em cerca de 17 €. O preço atual está acima; em janeiro de 2027 sobe um euro.",
@@ -346,7 +346,7 @@
       "text": "Compra online no site oficial; antecipar garante melhores preços.",
       "source": "https://www.fcbarcelona.com/en/tickets/camp-nou-experience"
     },
-    "visit": "1 h 30 a 2 h",
+    "visit": "1 h 30–2 h",
     "notes": [
       {
         "text": "O estádio continua em obras. Confirme o que o seu ingresso deixa ver nesse dia.",
@@ -381,7 +381,7 @@
   },
   "santa-maria-del-mar": {
     "price": {
-      "text": "Visita guiada com terraços (cerca de 1h): 19 €, na loja do Turisme de Barcelona. A igreja tem também visitas culturais pagas com outros preços.",
+      "text": "Visita guiada com terraços (cerca de 1 h): 19 €, na loja do Turisme de Barcelona. A igreja tem também visitas culturais pagas com outros preços.",
       "source": "https://bcnshop.barcelonaturisme.com/shopv3/en/product/30675/"
     },
     "hours": {
@@ -390,7 +390,7 @@
     },
     "metro": null,
     "booking": null,
-    "visit": "30 a 45 min; cerca de 1 h com terraços",
+    "visit": "30–45 min; cerca de 1 h com terraços",
     "notes": [],
     "website": null,
     "pending": [
@@ -416,7 +416,7 @@
       "text": "Ingressos da Catedral e do MUHBA disponíveis online.",
       "source": "https://catedralbcn.org/en/tourist-visit/visiting-hours/"
     },
-    "visit": "2 a 3 h",
+    "visit": "2–3 h",
     "notes": [],
     "website": null,
     "pending": [
@@ -457,7 +457,7 @@
       "text": "Casa Amatller: ingressos em tickets.casessingulars.com.",
       "source": "https://amatller.org/en/"
     },
-    "visit": "1 a 2 h, sem entrar nas casas",
+    "visit": "1–2 h, sem entrar nas casas",
     "notes": [],
     "website": "https://amatller.org/en/",
     "pending": [
@@ -546,7 +546,7 @@
       "source": "https://barcelonaurbana.com/ca/blog/parc-de-la-ciutadella-horaris-gossos-i-zoo"
     },
     "booking": null,
-    "visit": "1 a 2 h",
+    "visit": "1–2 h",
     "notes": [],
     "website": "https://www.barcelona.cat/en/what-to-do-in-bcn/parks-and-gardens/parc-de-la-ciutadella-92086011921",
     "pending": [
@@ -579,7 +579,7 @@
       "source": "https://www.barcelonaturisme.com/wv3/en/page/1211/arc-de-triomf.html"
     },
     "booking": null,
-    "visit": "15 a 30 min",
+    "visit": "15–30 min",
     "notes": [],
     "website": "https://www.barcelonaturisme.com/wv3/en/page/1211/arc-de-triomf.html",
     "pending": [],
@@ -602,7 +602,7 @@
       "source": "https://ajuntament.barcelona.cat/premsa/2025/07/18/recomanacions-de-mobilitat-per-a-la-manifestacio-de-lorgull-lgbtqia-a-la-qual-participa-activament-tmb/"
     },
     "booking": null,
-    "visit": "45 min a 1 h",
+    "visit": "45 min–1 h",
     "notes": [],
     "website": "https://www.barcelona.cat/ca/coneixbcn/pics/el-passeig-de-sant-joan-99400387388",
     "pending": [
@@ -729,7 +729,7 @@
       "source": "https://www.barcelona.cat/en/what-to-do-in-bcn/montjuic-park/how-get-and-around-park"
     },
     "booking": null,
-    "visit": "30 a 45 min",
+    "visit": "30–45 min",
     "notes": [],
     "website": "https://barcelona.cat/en/que-pots-fer-a-bcn/parcs-i-jardins/jardins-del-mirador-de-l-alcalde-1338142144",
     "pending": [

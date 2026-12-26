@@ -1,0 +1,67 @@
+import type { ReactNode } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import type { Photo } from '../data/types'
+import { Credit, Icon, Picture, SaveButtons, ShareButton } from './ui'
+
+export type Crumb = { to: string; label: string }
+export type ActionsProps = {
+  /** Chave de favorito e visitado: id do lugar, ou "passeio/id", "roteiro/id", "rota/n", "tradicao/id", "prato/id" */
+  id: string
+  title: string
+  /** "Acrescentar à minha viagem" (lugar) ou "Adaptar em Minha viagem" (itinerário) */
+  trip?: { to: string; kind: 'lugar' | 'itinerario' }
+  /** Âncora a compartilhar, quando o item não tem página própria */
+  anchor?: string
+}
+export type PageHeaderProps = {
+  title: ReactNode
+  sub?: ReactNode
+  /** Do nível mais alto ao mais próximo. Sem trilha: página de primeiro nível do menu. */
+  crumbs?: Crumb[]
+  /** Sempre voltar a este endereço, em vez de recuar no histórico */
+  backTo?: string
+  photo?: Photo
+  /** Capa baixa, das páginas de lista */
+  cover?: boolean
+  actions?: ActionsProps
+  children?: ReactNode
+}
+
+/** Linha de ações, igual em todas as fichas. */
+export function Actions({ id, title, trip, anchor }: ActionsProps) {
+  return (
+    <div className="acts">
+      <SaveButtons id={id} name={title} />
+      <ShareButton title={title} anchor={anchor} />
+      {trip && <Link className="btn" to={trip.to}><Icon name={trip.kind === 'lugar' ? 'plus' : 'sliders'} />{trip.kind === 'lugar' ? 'Acrescentar à minha viagem' : 'Adaptar em Minha viagem'}</Link>}
+    </div>
+  )
+}
+
+/** Cabeçalho único: voltar e trilha, foto de capa, título, subtítulo, crédito e ações. */
+export function PageHeader({ title, sub, crumbs, backTo, photo, cover, actions, children }: PageHeaderProps) {
+  const navigate = useNavigate()
+  const { key } = useLocation()
+  const up = backTo ?? crumbs?.at(-1)?.to ?? '/'
+  const back = () => (backTo || key === 'default' ? navigate(up) : navigate(-1))
+  return (
+    <header className={`ph${cover ? ' ph-cover' : ''}${photo ? '' : ' ph-plain'}`}>
+      {crumbs && (
+        <div className="wrap ph-bar">
+          <button type="button" className="back" onClick={back}><Icon name="back" />Voltar</button>
+          <nav aria-label="Localização no guia" className="crumbs">
+            {crumbs.map((c, n) => <span key={c.to}>{n > 0 && <i aria-hidden="true">/</i>}<Link to={c.to}>{c.label}</Link></span>)}
+          </nav>
+        </div>
+      )}
+      {photo && <figure className="ph-photo"><Picture photo={photo} sizes="100vw" eager /></figure>}
+      <div className="wrap ph-head">
+        <h1>{title}</h1>
+        {sub && <p className="ph-sub">{sub}</p>}
+        {photo && <Credit photo={photo} />}
+        {actions && <Actions {...actions} />}
+        {children}
+      </div>
+    </header>
+  )
+}

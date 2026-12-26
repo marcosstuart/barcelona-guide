@@ -13,7 +13,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.4036,
     "lng": 2.1744,
-    "priceTag": "≈ €26",
+    "priceTag": "cerca de 26 €",
     "nearby": [
       "sant-pau",
       "passeig-de-sant-joan",
@@ -26,7 +26,7 @@ export const attractions: Attraction[] = [
     "cost": [
       {
         "list": [
-          "Entrada básica: aproximadamente €26 por adulto.",
+          "Ingresso básico: cerca de 26 € por adulto.",
           "Ingressos com acesso às torres e experiências especiais têm preços superiores.",
           "Existem tarifas reduzidas para determinadas categorias de visitantes."
         ]
@@ -71,7 +71,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.4136,
     "lng": 2.1528,
-    "priceTag": "≈ €18 · zonas gratuitas",
+    "priceTag": "cerca de 18 € · zonas gratuitas",
     "nearby": [
       "gracia",
       "bunkers-del-carmel",
@@ -84,7 +84,7 @@ export const attractions: Attraction[] = [
     "cost": [
       {
         "list": [
-          "Zona monumental: aproximadamente €18 por adulto.",
+          "Zona monumental: cerca de 18 € por adulto.",
           "Existem áreas do parque com acesso gratuito.",
           "Os preços e as condições de acesso podem variar."
         ]
@@ -129,7 +129,7 @@ export const attractions: Attraction[] = [
     "lat": 41.3926,
     "lng": 2.164,
     "areaNote": "Ponto representativo: a meio da avenida",
-    "priceTag": "Gratuito",
+    "priceTag": "Grátis",
     "nearby": [
       "casa-batllo",
       "la-pedrera",
@@ -182,7 +182,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.3917,
     "lng": 2.1649,
-    "priceTag": "≈ €30–35",
+    "priceTag": "cerca de 30–35 €",
     "nearby": [
       "passeig-de-gracia",
       "la-pedrera",
@@ -193,7 +193,7 @@ export const attractions: Attraction[] = [
     ],
     "cost": [
       {
-        "p": "A entrada começa aproximadamente nos €30–35 por adulto, dependendo da experiência escolhida."
+        "p": "O ingresso custa a partir de cerca de 30–35 € por adulto, dependendo da experiência escolhida."
       }
     ],
     "booking": [
@@ -232,7 +232,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.3953,
     "lng": 2.1619,
-    "priceTag": "≈ €29 ou mais",
+    "priceTag": "cerca de 29 € ou mais",
     "nearby": [
       "passeig-de-gracia",
       "casa-batllo",
@@ -243,7 +243,7 @@ export const attractions: Attraction[] = [
     ],
     "cost": [
       {
-        "p": "A visita completa custa aproximadamente €29 ou mais por adulto, dependendo da modalidade."
+        "p": "A visita completa custa cerca de 29 € ou mais por adulto, dependendo da modalidade."
       }
     ],
     "booking": [
@@ -283,7 +283,7 @@ export const attractions: Attraction[] = [
     "lat": 41.3834,
     "lng": 2.1769,
     "areaNote": "Ponto representativo: centro do bairro",
-    "priceTag": "Gratuito",
+    "priceTag": "Grátis",
     "nearby": [
       "la-rambla-boqueria",
       "el-born",
@@ -295,7 +295,7 @@ export const attractions: Attraction[] = [
     ],
     "cost": [
       {
-        "p": "Passear pelo bairro é gratuito. Algumas atrações, como a Catedral, têm entrada paga."
+        "p": "Passear pelo bairro é gratuito. Algumas atrações, como a Catedral, têm ingresso pago."
       }
     ],
     "booking": [
@@ -339,7 +339,7 @@ export const attractions: Attraction[] = [
     "lat": 41.3851,
     "lng": 2.183,
     "areaNote": "Ponto representativo: Passeig del Born",
-    "priceTag": "Gratuito",
+    "priceTag": "Grátis",
     "nearby": [
       "santa-maria-del-mar",
       "parc-de-la-ciutadella",
@@ -351,7 +351,7 @@ export const attractions: Attraction[] = [
     ],
     "cost": [
       {
-        "p": "Passear pelo bairro é gratuito. Museus e algumas atrações têm entrada paga."
+        "p": "Passear pelo bairro é gratuito. Museus e algumas atrações têm ingresso pago."
       }
     ],
     "booking": [
@@ -403,7 +403,7 @@ export const attractions: Attraction[] = [
     ],
     "cost": [
       {
-        "p": "A entrada turística pode ser paga, dependendo do horário e do tipo de visita."
+        "p": "O ingresso turístico pode ser pago, dependendo do horário e do tipo de visita."
       }
     ],
     "booking": [
@@ -442,7 +442,7 @@ export const attractions: Attraction[] = [
     "lat": 41.3817,
     "lng": 2.1717,
     "areaNote": "Ponto representativo: Mercat de la Boqueria",
-    "priceTag": "Gratuito",
+    "priceTag": "Grátis",
     "nearby": [
       "barri-gotic",
       "palau-de-la-musica",
@@ -496,7 +496,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.3876,
     "lng": 2.1753,
-    "priceTag": "≈ €24",
+    "priceTag": "cerca de 24 €",
     "nearby": [
       "barri-gotic",
       "el-born",
@@ -507,7 +507,7 @@ export const attractions: Attraction[] = [
     ],
     "cost": [
       {
-        "p": "A visita guiada custa aproximadamente €24 por adulto. Os concertos têm preços variáveis."
+        "p": "A visita guiada custa cerca de 24 € por adulto. Os concertos têm preços variáveis."
       }
     ],
     "booking": [
@@ -544,7 +544,7 @@ export const attractions: Attraction[] = [
     "lat": 41.3882,
     "lng": 2.187,
     "areaNote": "Ponto representativo: centro do parque",
-    "priceTag": "Gratuito",
+    "priceTag": "Grátis",
     "nearby": [
       "arc-de-triomf",
       "el-born",
@@ -593,7 +593,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.3911,
     "lng": 2.1806,
-    "priceTag": "Gratuito",
+    "priceTag": "Grátis",
     "nearby": [
       "parc-de-la-ciutadella",
       "passeig-de-sant-joan",
@@ -638,7 +638,7 @@ export const attractions: Attraction[] = [
     "lat": 41.3985,
     "lng": 2.1711,
     "areaNote": "Ponto representativo: a meio da avenida",
-    "priceTag": "Gratuito",
+    "priceTag": "Grátis",
     "nearby": [
       "arc-de-triomf",
       "sagrada-familia",
@@ -686,7 +686,7 @@ export const attractions: Attraction[] = [
     "lat": 41.3793,
     "lng": 2.1898,
     "areaNote": "Ponto representativo: centro do bairro",
-    "priceTag": "Gratuito",
+    "priceTag": "Grátis",
     "nearby": [
       "parc-de-la-ciutadella",
       "santa-maria-del-mar",
@@ -736,7 +736,7 @@ export const attractions: Attraction[] = [
     "lat": 41.4002,
     "lng": 2.1576,
     "areaNote": "Ponto representativo: Plaça de la Vila de Gràcia",
-    "priceTag": "Gratuito",
+    "priceTag": "Grátis",
     "nearby": [
       "park-guell",
       "la-pedrera",
@@ -787,7 +787,7 @@ export const attractions: Attraction[] = [
     "lat": 41.3636,
     "lng": 2.158,
     "areaNote": "Ponto representativo: centro da colina",
-    "priceTag": "Gratuito · atrações pagas",
+    "priceTag": "Grátis · atrações pagas",
     "nearby": [
       "placa-espanya-mnac",
       "mirador-de-lalcalde",
@@ -862,7 +862,7 @@ export const attractions: Attraction[] = [
       {
         "list": [
           "Praça e espaços exteriores: gratuitos.",
-          "Entrada no MNAC: paga, com tarifas especiais e dias de acesso gratuito."
+          "Ingresso do MNAC: pago, com tarifas especiais e dias de acesso gratuito."
         ]
       }
     ],
@@ -901,7 +901,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.4193,
     "lng": 2.1617,
-    "priceTag": "Gratuito",
+    "priceTag": "Grátis",
     "nearby": [
       "park-guell",
       "sant-pau",
@@ -932,7 +932,7 @@ export const attractions: Attraction[] = [
       "Durante a Guerra Civil Espanhola, Barcelona foi alvo de vários bombardeios aéreos, especialmente entre 1937 e 1939.",
       "Em 1937, foi instalada no Turó de la Rovira uma bateria antiaérea para defender a cidade dos ataques aéreos. A posição elevada permitia uma visão ampla sobre Barcelona e os seus arredores.",
       "Depois da guerra, a zona passou por uma transformação social importante.",
-      "Durante as décadas seguintes, o local acolheu um bairro de habitações informais, construídas por famílias que chegavam a Barcelona à procura de trabalho e melhores condições de vida.",
+      "Durante as décadas seguintes, o local acolheu um bairro de habitações informais, construídas por famílias que chegavam a Barcelona em busca de trabalho e melhores condições de vida.",
       "Muitas dessas famílias viviam em condições difíceis e construíram as suas próprias casas com materiais disponíveis.",
       "Com o tempo, as estruturas militares foram sendo abandonadas e o local se tornou um mirante muito popular.",
       "A sua história é interessante porque reúne três dimensões diferentes de Barcelona: a Guerra Civil, a imigração interna e o crescimento urbano do século XX."
@@ -982,7 +982,7 @@ export const attractions: Attraction[] = [
       "Torre de Collserola: apreciar a torre de telecomunicações projetada por Norman Foster, visível na paisagem da montanha."
     ],
     "history": [
-      "O Tibidabo começou a desenvolver-se como destino de lazer no final do século XIX, quando Barcelona crescia rapidamente e a população procurava novos espaços de passeio e entretenimento.",
+      "O Tibidabo começou a se desenvolver como destino de lazer no final do século XIX, quando Barcelona crescia rapidamente e a população procurava novos espaços de passeio e entretenimento.",
       "Em 1901 abriu o parque de diversões, um dos mais antigos da Europa.",
       "Na época, a subida à montanha já era uma experiência especial. Foram desenvolvidas infraestruturas de transporte para facilitar o acesso e transformar o Tibidabo num destino de fim de semana.",
       "O parque conserva algumas atrações históricas que ajudam a entender como era o entretenimento no início do século XX.",
@@ -1003,7 +1003,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.3667,
     "lng": 2.1695,
-    "priceTag": "Gratuito",
+    "priceTag": "Grátis",
     "nearby": [
       "montjuic",
       "placa-espanya-mnac",
@@ -1047,7 +1047,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.4116,
     "lng": 2.1744,
-    "priceTag": "≈ €17",
+    "priceTag": "cerca de 17 €",
     "nearby": [
       "sagrada-familia",
       "park-guell",
@@ -1058,7 +1058,7 @@ export const attractions: Attraction[] = [
     ],
     "cost": [
       {
-        "p": "A visita custa aproximadamente €17 por adulto, dependendo da modalidade."
+        "p": "A visita custa cerca de 17 € por adulto, dependendo da modalidade."
       }
     ],
     "booking": [

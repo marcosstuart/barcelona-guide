@@ -1,92 +1,272 @@
 [
-  {
-    "slug": "catedral",
-    "title": "Main facade of the Cathedral of Girona and stairs.jpg",
-    "alt": "Fachada barroca da Catedral de Girona no alto da grande escadaria",
-    "caption": "A fachada e a escadaria"
-  },
-  {
-    "slug": "nave",
-    "title": "Girona Cathedral 2020 - nave.jpg",
-    "alt": "Nave única e ampla da catedral, com abóbada gótica e capela-mor ao fundo",
-    "caption": "A grande nave"
-  },
-  {
-    "slug": "call",
-    "title": "Carrer del Call Girona-2.jpg",
-    "alt": "Rua estreita em degraus no bairro judaico, com a torre da catedral ao fundo",
-    "caption": "Uma rua do Call"
-  },
-  {
-    "slug": "museu-jueus",
-    "title": "229 Museu d'Història dels Jueus, c. Força 8 (Girona), pati.JPG",
-    "alt": "Pátio do Museu de História dos Judeus, com arco de pedra e portas",
-    "caption": "O pátio do museu"
-  },
-  {
-    "slug": "muralhas",
-    "title": "City walls in Girona, Spain 01.jpg",
-    "alt": "Caminho sobre a muralha de Girona entre árvores e prédios antigos",
-    "caption": "O caminho sobre a muralha"
-  },
-  {
-    "slug": "onyar",
-    "title": "194 Les cases de l'Onyar (Girona), des del pont de les Peixateries Velles.jpg",
-    "alt": "Casas coloridas às margens do rio Onyar vistas através da treliça vermelha da ponte",
-    "caption": "As casas do Onyar pela ponte"
-  },
-  {
-    "slug": "eiffel",
-    "title": "Girona - Pont de las Peixateries Velles 01 2016-11-12.jpg",
-    "alt": "Interior da ponte de treliça metálica vermelha sobre o Onyar",
-    "caption": "Dentro da ponte de Eiffel"
-  },
-  {
-    "slug": "sant-feliu",
-    "title": "Iglesia de Sant Feliu (1).jpg",
-    "alt": "Campanário truncado da Basílica de Sant Feliu acima dos telhados",
-    "caption": "O campanário de Sant Feliu"
-  },
-  {
-    "slug": "galligants",
-    "title": "142 Sant Pere de Galligants (Girona), seu del Museu d'Arqueologia de Catalunya.jpg",
-    "alt": "Fachada românica de pedra com rosácea e portal em arcos",
-    "caption": "A fachada de Sant Pere"
-  },
-  {
-    "slug": "banys",
-    "title": "Banys Àrabs - Apodyterium.jpg",
-    "alt": "Piscina octogonal rodeada de colunas finas sob uma claraboia",
-    "caption": "A piscina e as colunas"
-  },
-  {
-    "slug": "independencia",
-    "title": "Girona - Plaça de la Independència 01.jpg",
-    "alt": "Praça com prédios uniformes de arcadas e monumento no centro",
-    "caption": "A Plaça de la Independència"
-  },
-  {
-    "slug": "sant-domenec",
-    "title": "172 Palau dels Agullana i escales de Sant Martí (Girona).JPG",
-    "alt": "Escadaria entre casas de pedra, com arco, palácio e fachada de igreja ao alto",
-    "caption": "As escadas de Sant Domènec e Sant Martí"
-  },
-  {
-    "slug": "devesa",
-    "title": "Gerona - Parque y Jardín de la Devesa 01.jpg",
-    "alt": "Alameda de plátanos altos ao longo de um caminho de terra",
-    "caption": "Uma alameda de plátanos"
-  },
-  {
-    "slug": "filmagens",
-    "title": "172 Portal de Sobreportes (Girona), cara exterior, des de la pujada del Rei Martí.jpg",
-    "alt": "Duas torres redondas de pedra ladeando o portal de Sobreportes",
-    "caption": "O Portal de Sobreportes"
-  },
-  {
-    "slug": "temps-de-flors",
-    "title": "Catedral de Girona, temps de flors 2012, escales.jpg",
-    "alt": "Escadaria da catedral coberta de faixas de flores e grama",
-    "caption": "A escadaria florida em 2012"
-  }
+ {
+  "slug": "catedral",
+  "title": "Main facade of the Cathedral of Girona and stairs.jpg",
+  "alt": "Fachada barroca da Catedral de Girona no alto da grande escadaria",
+  "caption": "A fachada e a escadaria"
+ },
+ {
+  "slug": "nave",
+  "title": "Girona Cathedral 2020 - nave.jpg",
+  "alt": "Nave única e ampla da catedral, com abóbada gótica e capela-mor ao fundo",
+  "caption": "A grande nave"
+ },
+ {
+  "slug": "call",
+  "title": "Carrer del Call Girona-2.jpg",
+  "alt": "Rua estreita em degraus no bairro judaico, com a torre da catedral ao fundo",
+  "caption": "Uma rua do Call"
+ },
+ {
+  "slug": "museu-jueus",
+  "title": "229 Museu d'Història dels Jueus, c. Força 8 (Girona), pati.JPG",
+  "alt": "Pátio do Museu de História dos Judeus, com arco de pedra e portas",
+  "caption": "O pátio do museu"
+ },
+ {
+  "slug": "muralhas",
+  "title": "City walls in Girona, Spain 01.jpg",
+  "alt": "Caminho sobre a muralha de Girona entre árvores e prédios antigos",
+  "caption": "O caminho sobre a muralha"
+ },
+ {
+  "slug": "onyar",
+  "title": "194 Les cases de l'Onyar (Girona), des del pont de les Peixateries Velles.jpg",
+  "alt": "Casas coloridas às margens do rio Onyar vistas através da treliça vermelha da ponte",
+  "caption": "As casas do Onyar pela ponte"
+ },
+ {
+  "slug": "eiffel",
+  "title": "Girona - Pont de las Peixateries Velles 01 2016-11-12.jpg",
+  "alt": "Interior da ponte de treliça metálica vermelha sobre o Onyar",
+  "caption": "Dentro da ponte de Eiffel"
+ },
+ {
+  "slug": "sant-feliu",
+  "title": "Iglesia de Sant Feliu (1).jpg",
+  "alt": "Campanário truncado da Basílica de Sant Feliu acima dos telhados",
+  "caption": "O campanário de Sant Feliu"
+ },
+ {
+  "slug": "galligants",
+  "title": "142 Sant Pere de Galligants (Girona), seu del Museu d'Arqueologia de Catalunya.jpg",
+  "alt": "Fachada românica de pedra com rosácea e portal em arcos",
+  "caption": "A fachada de Sant Pere"
+ },
+ {
+  "slug": "banys",
+  "title": "Banys Àrabs - Apodyterium.jpg",
+  "alt": "Piscina octogonal rodeada de colunas finas sob uma claraboia",
+  "caption": "A piscina e as colunas"
+ },
+ {
+  "slug": "independencia",
+  "title": "Girona - Plaça de la Independència 01.jpg",
+  "alt": "Praça com prédios uniformes de arcadas e monumento no centro",
+  "caption": "A Plaça de la Independència"
+ },
+ {
+  "slug": "sant-domenec",
+  "title": "172 Palau dels Agullana i escales de Sant Martí (Girona).JPG",
+  "alt": "Escadaria entre casas de pedra, com arco, palácio e fachada de igreja ao alto",
+  "caption": "As escadas de Sant Domènec e Sant Martí"
+ },
+ {
+  "slug": "devesa",
+  "title": "Gerona - Parque y Jardín de la Devesa 01.jpg",
+  "alt": "Alameda de plátanos altos ao longo de um caminho de terra",
+  "caption": "Uma alameda de plátanos"
+ },
+ {
+  "slug": "filmagens",
+  "title": "172 Portal de Sobreportes (Girona), cara exterior, des de la pujada del Rei Martí.jpg",
+  "alt": "Duas torres redondas de pedra ladeando o portal de Sobreportes",
+  "caption": "O Portal de Sobreportes"
+ },
+ {
+  "slug": "temps-de-flors",
+  "title": "Catedral de Girona, temps de flors 2012, escales.jpg",
+  "alt": "Escadaria da catedral coberta de faixas de flores e grama",
+  "caption": "A escadaria florida em 2012"
+ },
+ {
+  "slug": "tapete",
+  "title": "Tapís de la Creació- Tapís restaurat. Anvers.jpg",
+  "alt": "Bordado medieval com um grande círculo dividido em cenas e Cristo no centro",
+  "caption": "O Tapete da Criação"
+ },
+ {
+  "slug": "claustro",
+  "title": "Girona Cathedral 2020 - cloister.jpg",
+  "alt": "Galerias de arcos com colunas duplas em volta do claustro",
+  "caption": "O claustro"
+ },
+ {
+  "slug": "beato",
+  "title": "Beato de Gerona. Fº 171v e 172r.jpg",
+  "alt": "Duas páginas iluminadas com um dragão vermelho e anjos sobre faixas coloridas",
+  "caption": "Páginas do Beato de Girona"
+ },
+ {
+  "slug": "carlemany",
+  "title": "289 Catedral de Girona, campanar romànic, o torre de Carlemany.JPG",
+  "alt": "Torre românica de vários andares com janelas em arco junto à catedral",
+  "caption": "A torre de Carlemany"
+ },
+ {
+  "slug": "lapides",
+  "title": "JosefBarYaakovGirona.jpg",
+  "alt": "Lápide de pedra clara com inscrição em hebraico",
+  "caption": "Lápide de Josef bar Yaakov"
+ },
+ {
+  "slug": "patio",
+  "title": "14300 JMG.jpg",
+  "alt": "Pátio com uma estrela de Davi desenhada no piso",
+  "caption": "O pátio do museu"
+ },
+ {
+  "slug": "gironella",
+  "title": "304 Restes de la torre Gironella des de la torre del Telègraf (Girona).JPG",
+  "alt": "Ruínas de uma torre entre vegetação, com morros ao fundo",
+  "caption": "O que restou da torre Gironella"
+ },
+ {
+  "slug": "alemanys",
+  "title": "298 Portal de la Reina Joana, jardins de la caserna dels Alemanys (Girona).JPG",
+  "alt": "Baluarte de pedra com uma porta em arco num jardim com árvores",
+  "caption": "O portal da rainha Joana"
+ },
+ {
+  "slug": "adarve",
+  "title": "GironaPasseigDeLaMuralla.jpg",
+  "alt": "Passeio no alto da muralha com a catedral ao fundo",
+  "caption": "A catedral vista da muralha"
+ },
+ {
+  "slug": "maso",
+  "title": "Menjador Casa Masó.JPG",
+  "alt": "Sala de jantar com mesa de madeira, cadeiras, pratos de louça e luminária com vitral",
+  "caption": "A sala de jantar da Casa Masó"
+ },
+ {
+  "slug": "pont-pedra",
+  "title": "Girona 060.JPG",
+  "alt": "Ponte de pedra com arcos sobre o rio e casas nas margens",
+  "caption": "O Pont de Pedra"
+ },
+ {
+  "slug": "pont-gomez",
+  "title": "475 Façana del riu de la casa Miquel Gómez i pont d'en Gómez (Girona).JPG",
+  "alt": "Fachada ocre ornamentada sobre o rio, com a passarela passando por baixo dela",
+  "caption": "A Casa Gómez e a ponte"
+ },
+ {
+  "slug": "sarcofagos",
+  "title": "Sarcófago del Rapto de Proserpina, Gerona.jpg",
+  "alt": "Relevo romano com cavalos e figuras num sarcófago encaixado na parede",
+  "caption": "O sarcófago do rapto de Prosérpina"
+ },
+ {
+  "slug": "narciso",
+  "title": "NarcisFeliu.jpg",
+  "alt": "Representação de São Narciso na igreja de Sant Feliu",
+  "caption": "São Narciso em Sant Feliu"
+ },
+ {
+  "slug": "jacente",
+  "title": "Aloi de Montbrai (1350) Gerona.jpg",
+  "alt": "Escultura de Cristo morto deitado numa urna de vidro dentro da igreja",
+  "caption": "O Cristo jacente"
+ },
+ {
+  "slug": "lleona",
+  "title": "084 Cul de la Lleona, pl. Sant Feliu (Girona).jpg",
+  "alt": "Escultura de uma leoa agarrada a uma coluna, vista por trás",
+  "caption": "A Lleona"
+ },
+ {
+  "slug": "claustro-galligants",
+  "title": "409 Sant Pere de Galligants, façana sud del claustre (Girona).JPG",
+  "alt": "Fachada sul do mosteiro românico, com janelas em arco e a torre octogonal atrás",
+  "caption": "O mosteiro visto do lado do claustro"
+ },
+ {
+  "slug": "igreja-galligants",
+  "title": "Sant Pere de Galligants - Interior.JPG",
+  "alt": "Abside de pedra com três janelas e colunas altas",
+  "caption": "A abside da igreja"
+ },
+ {
+  "slug": "campanario",
+  "title": "Monestir de Sant Pere de Galligants - 002.jpg",
+  "alt": "Torre octogonal românica com janelas em arco",
+  "caption": "O campanário"
+ },
+ {
+  "slug": "apoditerio",
+  "title": "Spain.Girona.Banys.Arabs.Apodyterium.02.JPG",
+  "alt": "Colunas e arcos vistos de baixo, com o lanternim octogonal iluminado",
+  "caption": "O lanternim do apoditério"
+ },
+ {
+  "slug": "frigidario",
+  "title": "Spain.Girona.Banys.Arabs.Frigidarium.JPG",
+  "alt": "Sala de pedra com dois arcos apoiados em colunas e escada lateral",
+  "caption": "O frigidário"
+ },
+ {
+  "slug": "tepidario",
+  "title": "Spain.Girona.Banys.Arabs.Tepidarium.JPG",
+  "alt": "Sala de parede de pedra com fragmentos expostos num banco",
+  "caption": "O tepidário"
+ },
+ {
+  "slug": "caldario",
+  "title": "Spain.Girona.Banys.Arabs.Caldarium.JPG",
+  "alt": "Dois arcos de pedra com colunas sobre um piso elevado",
+  "caption": "O caldário"
+ },
+ {
+  "slug": "rambla",
+  "title": "052 Rambla de la Llibertat (Girona).JPG",
+  "alt": "Rambla arborizada com mesas ao ar livre e prédios com arcadas",
+  "caption": "A Rambla de la Llibertat"
+ },
+ {
+  "slug": "arcadas",
+  "title": "Rambla de la Llibertat P1290879.JPG",
+  "alt": "Arcadas baixas de pedra sob prédios, com uma pequena árvore à frente",
+  "caption": "As arcadas da Rambla"
+ },
+ {
+  "slug": "got-catedral",
+  "title": "Catedral de Girona - Escalinates.JPG",
+  "alt": "A longa escadaria e a fachada da catedral vistas de baixo",
+  "caption": "A escadaria que virou o Grande Septo"
+ },
+ {
+  "slug": "got-banys",
+  "title": "388 Banys Àrabs de Girona, arcades de l'apodyterium.JPG",
+  "alt": "Arcadas de pedra com colunas em luz baixa",
+  "caption": "Arcadas dos Banhos Árabes"
+ },
+ {
+  "slug": "got-galligants",
+  "title": "Sant Pere de Galligants.JPG",
+  "alt": "Cabeceira de uma igreja românica com absides redondas e torre",
+  "caption": "Sant Pere de Galligants"
+ },
+ {
+  "slug": "flors-escadaria",
+  "title": "Temps de flors 2007 Edició 52 012.jpg",
+  "alt": "Escadaria coberta por canteiros geométricos de flores, com público ao fundo",
+  "caption": "A escadaria na edição de 2007"
+ },
+ {
+  "slug": "flors-soterranis",
+  "title": "Edició 2019 - Soterranis de la Catedral.jpg",
+  "alt": "Instalação branca iluminada dentro de uma abóbada de pedra",
+  "caption": "Instalação nos subterrâneos da catedral em 2019"
+ }
 ]

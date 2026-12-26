@@ -5,5 +5,5 @@ export const home = {
   lat: 41.38617,
   lng: 2.16161,
 }
-/** Paragem do Aerobús no sentido aeroporto-centro (OpenStreetMap). */
-export const busStop = { name: 'Plaça Universitat, paragem do Aerobús', lat: 41.38606, lng: 2.16396 }
+/** Parada do Aerobús no sentido aeroporto-centro (OpenStreetMap). */
+export const busStop = { name: 'Plaça Universitat, parada do Aerobús', lat: 41.38606, lng: 2.16396 }

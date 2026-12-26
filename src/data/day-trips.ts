@@ -34,11 +34,11 @@ const p = (pace: DayPlan['pace'], steps: [string, string, string?][]): DayPlan =
 
 export const dayTrips: DayTrip[] = [
   {
-    id: 'sitges', title: 'Sitges', cover: 'sitges', place: 'sitges', access: 1, total: 'dia inteiro', there: '4 a 6 horas', seasons: [],
+    id: 'sitges', title: 'Sitges', cover: 'sitges', place: 'sitges', access: 1, total: 'dia inteiro', there: '4–6 h', seasons: [],
     stops: [{ name: 'Estação de Sitges', lat: 41.2394, lng: 1.8091 }, { name: 'Centro e igreja', lat: 41.2354, lng: 1.8114 }],
     summary: 'Mar, ruas brancas e museus pequenos, com a estação a dez minutos a pé da praia.',
     plan: p('leve', [
-      ['9:30', 'Trem para Sitges.'],
+      ['09:30', 'Trem para Sitges.'],
       ['10:30', 'Centro antigo, da estação até a igreja de Sant Bartomeu i Santa Tecla.', '1 h'],
       ['11:30', 'Cau Ferrat e Maricel, se você gosta de arte. Fecham às segundas-feiras.', '1 h 15'],
       ['13:30', 'Almoço. No inverno, peça xató.', '1 h 30'],
@@ -49,11 +49,11 @@ export const dayTrips: DayTrip[] = [
     care: 'Em meio dia também dá para fazer: corte os museus e almoce já em Barcelona.',
   },
   {
-    id: 'montserrat', title: 'Montserrat', cover: 'montserrat', place: 'montserrat', access: 1, total: 'dia inteiro', there: '5 a 6 horas', seasons: [],
+    id: 'montserrat', title: 'Montserrat', cover: 'montserrat', place: 'montserrat', access: 1, total: 'dia inteiro', there: '5–6 h', seasons: [],
     stops: [{ name: 'Mosteiro de Montserrat', lat: 41.5934, lng: 1.8375 }],
     summary: 'A montanha de rocha redonda, o mosteiro e uma trilha na medida das suas pernas.',
     plan: p('normal', [
-      ['8:30', 'Trem saindo da Plaça d’Espanya, com passagem combinada para o Aeri ou para o trem de cremalheira.'],
+      ['08:30', 'Trem saindo da Plaça d’Espanya, com passagem combinada para o Aeri ou para o trem de cremalheira.'],
       ['10:15', 'Basílica e La Moreneta, antes de chegarem os grupos.', '1 h 15'],
       ['11:45', 'Mirantes e, se você se interessar, o museu.', '1 h'],
       ['13:00', 'Almoço cedo, ou piquenique trazido de casa.', '1 h'],
@@ -64,11 +64,11 @@ export const dayTrips: DayTrip[] = [
     care: 'O trem se divide em dois ramais e a parada muda conforme você use o Aeri ou o trem de cremalheira. Escolha antes de sair.',
   },
   {
-    id: 'girona', title: 'Girona', cover: 'girona', place: 'girona', access: 1, total: 'dia inteiro', there: '5 a 6 horas', seasons: [],
+    id: 'girona', title: 'Girona', cover: 'girona', place: 'girona', access: 1, total: 'dia inteiro', there: '5–6 h', seasons: [],
     stops: [{ name: 'Estação de Girona', lat: 41.9794, lng: 2.8171 }, { name: 'Catedral', lat: 41.9875, lng: 2.8263 }],
     summary: 'Catedral, bairro judeu e muralhas, tudo a pé a partir da estação.',
     plan: p('normal', [
-      ['9:00', 'Trem para Girona. O rápido custa mais e poupa bastante tempo.'],
+      ['09:00', 'Trem para Girona. O rápido custa mais e poupa bastante tempo.'],
       ['10:15', 'Pontes e casas do Onyar, a caminho do Barri Vell.', '45 min'],
       ['11:00', 'Catedral e Sant Feliu.', '1 h 30'],
       ['12:45', 'Call Jueu e Museu de História dos Judeus.', '1 h'],
@@ -79,11 +79,11 @@ export const dayTrips: DayTrip[] = [
     book: 'Trem rápido, com antecedência. Em maio, no Temps de Flors, reserve também a mesa.', rain: 'Catedral, museu dos judeus e banhos árabes. Deixe as muralhas.', kids: 'Bom, mas com muitas escadas. Carrinho de bebê só na parte baixa.',
   },
   {
-    id: 'figueres', title: 'Figueres e Dalí', cover: 'figueres', place: 'figueres', access: 1, total: 'dia inteiro', there: '4 a 5 horas', seasons: [],
+    id: 'figueres', title: 'Figueres e Dalí', cover: 'figueres', place: 'figueres', access: 1, total: 'dia inteiro', there: '4–5 h', seasons: [],
     stops: [{ name: 'Teatro-Museu Dalí', lat: 42.268, lng: 2.9597 }, { name: 'Castell de Sant Ferran', lat: 42.2737, lng: 2.9484 }],
     summary: 'Um dia feito para o Teatro-Museu Dalí, com uma cidade agradável em volta.',
     plan: p('normal', [
-      ['9:00', 'Trem para Figueres. O rápido para em Figueres-Vilafant, fora do centro.'],
+      ['09:00', 'Trem para Figueres. O rápido para em Figueres-Vilafant, fora do centro.'],
       ['10:45', 'Teatro-Museu Dalí, no horário do ingresso. Não se esqueça da seção de joias.', '2 h'],
       ['13:00', 'Almoço perto da Rambla.', '1 h 15'],
       ['14:30', 'Castell de Sant Ferran, a uns 20 minutos a pé, ou centro histórico.', '1 h 30'],
@@ -93,11 +93,11 @@ export const dayTrips: DayTrip[] = [
     care: 'Não tente juntar Cadaqués no mesmo dia. Para isso há o roteiro «Na terra de Dalí».',
   },
   {
-    id: 'tarragona', title: 'Tarragona romana', cover: 'tarragona', place: 'tarragona', access: 1, total: 'dia inteiro', there: '5 a 6 horas', seasons: [],
+    id: 'tarragona', title: 'Tarragona romana', cover: 'tarragona', place: 'tarragona', access: 1, total: 'dia inteiro', there: '5–6 h', seasons: [],
     stops: [{ name: 'Anfiteatro', lat: 41.1147, lng: 1.2593 }, { name: 'Catedral', lat: 41.1194, lng: 1.2581 }],
     summary: 'Um anfiteatro sobre o mar e uma cidade medieval assentada sobre a romana.',
     plan: p('normal', [
-      ['9:00', 'Trem regional para a estação central de Tarragona, junto ao mar.'],
+      ['09:00', 'Trem regional para a estação central de Tarragona, junto ao mar.'],
       ['10:30', 'Anfiteatro e circo, com o ingresso conjunto se você for entrar em vários recintos.', '1 h 45'],
       ['12:30', 'Muralhas e Catedral.', '1 h 30'],
       ['14:00', 'Almoço na Part Alta ou no bairro de pescadores, El Serrallo.', '1 h 30'],
@@ -108,11 +108,11 @@ export const dayTrips: DayTrip[] = [
     care: 'O trem de alta velocidade para em Camp de Tarragona, longe do centro. Para este passeio, escolha o regional.',
   },
   {
-    id: 'portaventura', title: 'PortAventura', cover: 'portaventura', place: 'portaventura', access: 2, total: 'dia longo', there: '7 a 9 horas', seasons: ['primavera', 'verao', 'outono'],
+    id: 'portaventura', title: 'PortAventura', cover: 'portaventura', place: 'portaventura', access: 2, total: 'dia longo', there: '7–9 h', seasons: ['primavera', 'verao', 'outono'],
     stops: [{ name: 'PortAventura World', lat: 41.087, lng: 1.1586 }],
     summary: 'Um parque de diversões de verdade, para ir cedo e voltar cansado.',
     plan: p('exigente', [
-      ['8:00', 'Saída de casa, de trem ou de carro.'],
+      ['08:00', 'Saída de casa, de trem ou de carro.'],
       ['10:00', 'Entrada na abertura. Comece pelas montanhas-russas mais procuradas.', '3 h'],
       ['13:00', 'Almoço cedo, antes da fila.', '1 h'],
       ['14:00', 'Zonas temáticas, espetáculos e atrações de água nas horas de calor.', '3 h 30'],
@@ -123,11 +123,11 @@ export const dayTrips: DayTrip[] = [
     care: 'Um parque por dia. Juntar Ferrari Land encurta os dois.',
   },
   {
-    id: 'tossa-de-mar', title: 'Tossa de Mar', cover: 'tossa-de-mar', place: 'tossa-de-mar', access: 1, total: 'dia inteiro', there: '5 a 6 horas', seasons: ['primavera', 'verao', 'outono'],
+    id: 'tossa-de-mar', title: 'Tossa de Mar', cover: 'tossa-de-mar', place: 'tossa-de-mar', access: 1, total: 'dia inteiro', there: '5–6 h', seasons: ['primavera', 'verao', 'outono'],
     stops: [{ name: 'Tossa de Mar', lat: 41.7168, lng: 2.934 }],
     summary: 'A amostra mais acessível da Costa Brava: muralha, enseadas e praia num só passeio a pé.',
     plan: p('normal', [
-      ['9:15', 'Ônibus direto a partir da Estació del Nord (1h20), ou carro. No inverno é a primeira partida.'],
+      ['09:15', 'Ônibus direto a partir da Estació del Nord (1 h 20), ou carro. No inverno é a primeira partida.'],
       ['10:45', 'Vila Vella: muralhas, ruínas da igreja e farol.', '1 h 30'],
       ['12:30', 'Es Codolar, a enseada por trás das muralhas.', '45 min'],
       ['13:30', 'Almoço de peixe. O prato da terra é o cim i tomba.', '1 h 30'],
@@ -137,11 +137,11 @@ export const dayTrips: DayTrip[] = [
     book: 'Ônibus, no verão e nos fins de semana.', rain: 'Fraco com chuva. Resta o pequeno museu do farol; melhor mudar de dia.', kids: 'Muito bom: praia e castelo juntos.',
   },
   {
-    id: 'montblanc', info: ['montblanc', 'poblet'], title: 'Montblanc e Poblet', cover: 'montblanc', place: 'montblanc', access: 3, total: 'dia inteiro', there: '5 a 6 horas', seasons: [],
+    id: 'montblanc', info: ['montblanc', 'poblet'], title: 'Montblanc e Poblet', cover: 'montblanc', place: 'montblanc', access: 3, total: 'dia inteiro', there: '5–6 h', seasons: [],
     stops: [{ name: 'Mosteiro de Poblet', lat: 41.3811, lng: 1.0825 }, { name: 'Montblanc', lat: 41.3762, lng: 1.1621 }],
     summary: 'Um grande mosteiro cisterciense e uma vila ainda cercada de muralhas, a dez minutos um do outro.',
     plan: p('normal', [
-      ['8:30', 'Saída de casa, de carro.'],
+      ['08:30', 'Saída de casa, de carro.'],
       ['10:15', 'Mosteiro de Poblet.', '1 h 30'],
       ['12:15', 'Montblanc: Plaça Major e Santa Maria.', '1 h'],
       ['13:30', 'Almoço em Montblanc.', '1 h 30'],
@@ -152,11 +152,11 @@ export const dayTrips: DayTrip[] = [
     care: 'Sem carro, faça só Montblanc. Em dezembro de 2026 não havia trens até lá: um ônibus fazia o último trecho, com poucos horários.',
   },
   {
-    id: 'santes-creus', info: ['santes-creus', 'valls'], title: 'Santes Creus e Valls', cover: 'mosteiros', place: 'mosteiros', access: 3, total: 'dia inteiro', there: '4 a 5 horas', seasons: [],
+    id: 'santes-creus', info: ['santes-creus', 'valls'], title: 'Santes Creus e Valls', cover: 'mosteiros', place: 'mosteiros', access: 3, total: 'dia inteiro', there: '4–5 h', seasons: [],
     stops: [{ name: 'Mosteiro de Santes Creus', lat: 41.3463, lng: 1.3641 }, { name: 'Valls', lat: 41.2861, lng: 1.2499 }],
     summary: 'O mosteiro mais tranquilo da Rota do Cister, seguido de um almoço que, no inverno, pode ser calçotada.',
     plan: p('leve', [
-      ['9:15', 'Saída de casa, de carro.'],
+      ['09:15', 'Saída de casa, de carro.'],
       ['10:45', 'Santes Creus: igreja, claustro e palácio real.', '1 h 30'],
       ['12:30', 'Estrada para Valls e volta pelo centro.', '45 min'],
       ['13:30', 'Almoço em Valls. Na época, calçotada com reserva.', '2 h 30'],
@@ -166,11 +166,11 @@ export const dayTrips: DayTrip[] = [
     care: 'O mosteiro fecha às segundas-feiras. De outubro a abril, aos domingos fecha às 15h. Quem dirige não bebe.',
   },
   {
-    id: 'besalu-garrotxa', info: ['besalu', 'garrotxa'], title: 'Besalú e os vulcões', cover: 'besalu', place: 'garrotxa', access: 3, total: 'dia longo', there: '6 horas', seasons: ['primavera', 'outono'],
+    id: 'besalu-garrotxa', info: ['besalu', 'garrotxa'], title: 'Besalú e os vulcões', cover: 'besalu', place: 'garrotxa', access: 3, total: 'dia longo', there: '6 h', seasons: ['primavera', 'outono'],
     stops: [{ name: 'Besalú', lat: 42.1993, lng: 2.7012 }, { name: 'Santa Pau', lat: 42.1447, lng: 2.5711 }, { name: 'Fageda d’en Jordà', lat: 42.1506, lng: 2.5109 }],
     summary: 'Uma ponte medieval de manhã e uma floresta sobre lava à tarde.',
     plan: p('exigente', [
-      ['8:15', 'Saída de casa, de carro.'],
+      ['08:15', 'Saída de casa, de carro.'],
       ['10:00', 'Besalú: ponte, judiaria e praças.', '1 h 45'],
       ['12:15', 'Santa Pau, uma vila pequena de pedra.', '45 min'],
       ['13:15', 'Almoço com fesols, o feijão de Santa Pau.', '1 h 30'],
@@ -181,11 +181,11 @@ export const dayTrips: DayTrip[] = [
     care: 'Sem carro, faça só Besalú: há ônibus direto da TEISA, com poucos horários. Dá para ver a vila em duas a três horas, mas com a viagem conte um dia inteiro.',
   },
   {
-    id: 'emporda', info: ['peratallada', 'pals'], title: 'Peratallada, Pals e o mar', cover: 'peratallada-pals', place: 'peratallada-pals', access: 3, total: 'dia longo', there: '6 horas', seasons: ['primavera', 'verao', 'outono'],
+    id: 'emporda', info: ['peratallada', 'pals'], title: 'Peratallada, Pals e o mar', cover: 'peratallada-pals', place: 'peratallada-pals', access: 3, total: 'dia longo', there: '6 h', seasons: ['primavera', 'verao', 'outono'],
     stops: [{ name: 'Peratallada', lat: 41.9778, lng: 3.0899 }, { name: 'Pals', lat: 41.971, lng: 3.148 }, { name: 'Calella de Palafrugell', lat: 41.8881, lng: 3.1836 }],
     summary: 'Duas vilas medievais e, para acabar, uma enseada. Uma só.',
     plan: p('exigente', [
-      ['8:15', 'Saída de casa, de carro.'],
+      ['08:15', 'Saída de casa, de carro.'],
       ['10:15', 'Peratallada.', '1 h 15'],
       ['11:45', 'Pals e a vista sobre os arrozais.', '1 h 15'],
       ['13:15', 'Almoço de arroz de Pals.', '1 h 30'],
@@ -196,11 +196,11 @@ export const dayTrips: DayTrip[] = [
     care: 'No verão o trânsito e o estacionamento podem estragar o plano. Com uma noite em Begur fica muito melhor.',
   },
   {
-    id: 'rupit', title: 'Rupit e o Salt de Sallent', cover: 'rupit', place: 'rupit', access: 3, total: 'dia inteiro', there: '4 a 5 horas', seasons: ['primavera', 'outono'],
+    id: 'rupit', title: 'Rupit e o Salt de Sallent', cover: 'rupit', place: 'rupit', access: 3, total: 'dia inteiro', there: '4–5 h', seasons: ['primavera', 'outono'],
     stops: [{ name: 'Rupit', lat: 42.0243, lng: 2.4654 }],
     summary: 'Ponte suspensa, ruas de pedra e uma caminhada até a falésia de onde cai a água.',
     plan: p('normal', [
-      ['8:30', 'Saída de casa, por Vic.'],
+      ['08:30', 'Saída de casa, por Vic.'],
       ['10:30', 'Rupit: ponte suspensa e centro.', '45 min'],
       ['11:30', 'Caminhada de ida e volta até o Salt de Sallent.', '2 h'],
       ['13:45', 'Almoço em Rupit.', '1 h 30'],
@@ -210,12 +210,12 @@ export const dayTrips: DayTrip[] = [
     care: 'A cascata depende da chuva dos dias anteriores e pode estar seca.',
   },
   {
-    id: 'vall-de-nuria', title: 'Vall de Núria', cover: 'vall-de-nuria', place: 'vall-de-nuria', access: 2, total: 'dia longo', there: '4 a 5 horas', seasons: [],
+    id: 'vall-de-nuria', title: 'Vall de Núria', cover: 'vall-de-nuria', place: 'vall-de-nuria', access: 2, total: 'dia longo', there: '4–5 h', seasons: [],
     stops: [{ name: 'Ribes de Freser', lat: 42.3056, lng: 2.1683 }, { name: 'Núria', lat: 42.3972, lng: 2.1534, rail: true }],
     summary: 'Um vale a quase dois mil metros onde só se chega de trem de cremalheira ou a pé.',
     plan: p('exigente', [
-      ['6:00', 'Saída de casa. Sem carro: ônibus da R3 em Fabra i Puig até Vic e trem das 7h24 até Ribes de Freser. De carro dá para sair às 7h00.'],
-      ['9:35', 'Trem de cremalheira para Núria.', '40 min'],
+      ['06:00', 'Saída de casa. Sem carro: ônibus da R3 em Fabra i Puig até Vic e trem das 7h24 até Ribes de Freser. De carro dá para sair às 7h.'],
+      ['09:35', 'Trem de cremalheira para Núria.', '40 min'],
       ['11:00', 'Volta ao lago e santuário, ou neve no inverno.', '1 h 30'],
       ['13:00', 'Almoço em Núria.', '1 h'],
       ['14:00', 'Uma trilha curta e bem sinalizada.', '1 h 30'],
@@ -225,12 +225,12 @@ export const dayTrips: DayTrip[] = [
     care: 'São muitas horas de transporte, e mais ainda enquanto a R3 tiver ônibus entre Barcelona e La Garriga. Quem puder, durma em Ribes.',
   },
   {
-    id: 'la-molina', title: 'Um dia de neve em La Molina', cover: 'la-molina-masella', place: 'la-molina-masella', access: 3, total: 'dia longo', there: '5 horas', seasons: ['inverno'],
+    id: 'la-molina', title: 'Um dia de neve em La Molina', cover: 'la-molina-masella', place: 'la-molina-masella', access: 3, total: 'dia longo', there: '5 h', seasons: ['inverno'],
     stops: [{ name: 'La Molina', lat: 42.3445, lng: 1.9558 }],
     summary: 'Esqui ou trenó e volta no mesmo dia, para quem não se importa de madrugar.',
     plan: p('exigente', [
-      ['6:45', 'Saída de casa. De carro são cerca de duas horas sem trânsito nem neve.'],
-      ['9:15', 'Material e forfait, comprado antes pela internet.', '45 min'],
+      ['06:45', 'Saída de casa. De carro são cerca de duas horas sem trânsito nem neve.'],
+      ['09:15', 'Material e forfait, comprado antes pela internet.', '45 min'],
       ['10:00', 'Pistas ou aula de iniciação.', '3 h'],
       ['13:00', 'Almoço cedo.', '45 min'],
       ['13:45', 'Mais pistas.', '2 h'],
@@ -240,11 +240,11 @@ export const dayTrips: DayTrip[] = [
     care: 'Leve correntes e confirme o estado da estrada. Masella fica ao lado e o domínio é interligado.',
   },
   {
-    id: 'colonia-guell', title: 'Colònia Güell', cover: 'passeio-colonia-guell', access: 1, total: 'meio dia', there: '2 horas', seasons: [],
+    id: 'colonia-guell', title: 'Colònia Güell', cover: 'passeio-colonia-guell', access: 1, total: 'meio dia', there: '2 h', seasons: [],
     stops: [{ name: 'Cripta Gaudí, Colònia Güell', lat: 41.3638, lng: 2.0279 }],
     summary: 'A igreja onde Gaudí ensaiou a Sagrada Família, no meio de um vilarejo operário.',
     plan: p('leve', [
-      ['9:30', 'Trem dos FGC saindo da Plaça d’Espanya.'],
+      ['09:30', 'Trem dos FGC saindo da Plaça d’Espanya.'],
       ['10:15', 'Centro de visitantes e cripta.', '1 h'],
       ['11:15', 'Volta pela colônia: casas de operários, escola e fábrica.', '45 min'],
       ['12:15', 'Trem de volta para casa, a tempo do almoço.'],
@@ -253,7 +253,7 @@ export const dayTrips: DayTrip[] = [
     care: 'No fim de semana fecha às 15h: vá de manhã.',
   },
   {
-    id: 'penedes', info: ['sant-sadurni'], title: 'Cava em Sant Sadurní d’Anoia', cover: 'passeio-penedes', access: 1, total: 'dia inteiro', there: '4 a 5 horas', seasons: [],
+    id: 'penedes', info: ['sant-sadurni'], title: 'Cava em Sant Sadurní d’Anoia', cover: 'passeio-penedes', access: 1, total: 'dia inteiro', there: '4–5 h', seasons: [],
     stops: [{ name: 'Sant Sadurní d’Anoia', lat: 41.4254, lng: 1.7852 }],
     summary: 'Uma vinícola, uma prova e um almoço sem pressa. De trem, para todos poderem brindar.',
     plan: p('leve', [
@@ -267,26 +267,26 @@ export const dayTrips: DayTrip[] = [
     care: 'Entre a estação e algumas vinícolas há dois a três quilômetros. Escolha uma a que se chegue a pé.',
   },
   {
-    id: 'vic', title: 'Vic em dia de mercado', cover: 'passeio-vic', access: 1, total: 'dia inteiro', there: '4 horas', seasons: [],
+    id: 'vic', title: 'Vic em dia de mercado', cover: 'passeio-vic', access: 1, total: 'dia inteiro', there: '4 h', seasons: [],
     stops: [{ name: 'Plaça Major de Vic', lat: 41.9304, lng: 2.2546 }],
     summary: 'Uma das praças mais bonitas da Catalunha, um templo romano e embutidos com fama merecida.',
     plan: p('leve', [
-      ['9:20', 'Ônibus direto para Vic a partir de Fabra i Puig (1h05, a cada 20 minutos enquanto durarem as obras da R3).'],
+      ['09:20', 'Ônibus direto para Vic a partir de Fabra i Puig (1 h 05, a cada 20 minutos enquanto durarem as obras da R3).'],
       ['10:45', 'Plaça Major e mercado, nos dias em que há.', '1 h'],
       ['11:45', 'Templo romano e Catedral.', '1 h'],
       ['13:00', 'Almoço, com llonganissa de Vic.', '1 h 30'],
       ['14:45', 'Museu de arte medieval ou ruas do centro.', '1 h 15'],
-      ['16:15', 'Ônibus direto de volta para casa. Há partidas até as 22h00.'],
+      ['16:15', 'Ônibus direto de volta para casa. Há partidas até as 22h.'],
     ]),
     book: 'Nada, fora dos dias de grandes feiras.', rain: 'O museu episcopal é um dos melhores de arte românica.', kids: 'O mercado sim, o museu depende.',
     care: 'Enquanto durarem as obras da R3, o trajeto é feito de ônibus até La Garriga e depois de trem. O fim está previsto para o primeiro trimestre de 2027.',
   },
   {
-    id: 'cardona', title: 'Cardona: castelo e montanha de sal', cover: 'passeio-cardona', access: 3, total: 'dia inteiro', there: '4 a 5 horas', seasons: [],
+    id: 'cardona', title: 'Cardona: castelo e montanha de sal', cover: 'passeio-cardona', access: 3, total: 'dia inteiro', there: '4–5 h', seasons: [],
     stops: [{ name: 'Castelo de Cardona', lat: 41.9145, lng: 1.6845 }, { name: 'Parque Cultural da Montanha de Sal', lat: 41.9083, lng: 1.6722 }],
     summary: 'Uma fortaleza no alto e galerias de sal por baixo. Diferente de tudo o resto neste guia.',
     plan: p('normal', [
-      ['8:45', 'Saída de casa, de carro.'],
+      ['08:45', 'Saída de casa, de carro.'],
       ['10:30', 'Montanha de sal, em visita guiada.', '1 h 15'],
       ['12:15', 'Centro medieval.', '45 min'],
       ['13:15', 'Almoço em Cardona.', '1 h 30'],

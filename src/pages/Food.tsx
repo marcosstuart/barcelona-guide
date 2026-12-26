@@ -1,14 +1,26 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { Cards, type CardData } from '../components/Card'
+import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
+import { Notice } from '../components/Notice'
+import { Actions, PageHeader } from '../components/PageHeader'
+import { Section } from '../components/Section'
 import { Credit, Icon, Picture } from '../components/ui'
 import { dishes, drinks, experiences, firstTastes, foodCalendar, foodIntro, foodRegions, products, sweets, type FoodEntry, type FoodItem } from '../data/food'
-import { foodPhoto, tasteAt } from '../food'
-import { photoById, useTitle } from '../lib'
+import { seasons, type SeasonId } from '../data/trips'
+import { dishSeasons, foodPhoto, type tasteAt } from '../food'
+import { found, photoById, useSaved, useTitle } from '../lib'
 
 const photoOf = (id: string) => photoById(`comida-${foodPhoto[id]}`)
-const Crumbs = () => <nav className="crumbs" aria-label="Localização no guia"><Link to="/comida">Gastronomia</Link></nav>
+const food = { to: '/comida', label: 'Comida' }
+const entryText = (e: FoodEntry) => [e.name, ...e.notes, ...e.facts.flatMap(f => [f.label, f.text, ...f.list.map(i => `${i.name} ${i.text}`)])].join(' ')
+const dishCard = (d: FoodEntry): CardData => {
+  const when = d.facts.find(f => f.label === 'Quando')
+  return { to: `/comida/pratos#${d.id}`, title: d.name, text: d.facts[0].text, photo: photoOf(d.id), id: `prato/${d.id}`, facts: [when?.text ? when.text.split(/[.;]/)[0] : 'Todo o ano'] }
+}
 
 const Items = ({ items }: { items: FoodItem[] }) => (
-  <ul className="see-list">{items.map(i => <li key={i.name + i.text}>{i.name && <strong>{i.name}: </strong>}{i.text}</li>)}</ul>
+  <ul className="items">{items.map(i => <li key={i.name + i.text}>{i.name && <strong>{i.name}</strong>}{i.text}</li>)}</ul>
 )
 
 function Entry({ e }: { e: FoodEntry }) {
@@ -22,10 +34,11 @@ function Entry({ e }: { e: FoodEntry }) {
     <article id={e.id} className={`dish ${photo ? '' : 'dish-plain'}`}>
       {photo && <figure><Picture photo={photo} sizes="(min-width: 900px) 38vw, 100vw" /><figcaption><Credit photo={photo} /></figcaption></figure>}
       <div>
-        <h2>{e.name}</h2>
+        <h3>{e.name}</h3>
+        <Actions id={`prato/${e.id}`} title={e.name} anchor={e.id} />
         {e.notes.filter(n => !n.startsWith('- ')).map(n => <p key={n}>{n}</p>)}
         {bullets.length > 0 && <Items items={bullets} />}
-        <dl>{e.facts.map(f => (
+        <dl className="info">{e.facts.map(f => (
           <div key={f.label}><dt>{f.label}</dt><dd>{f.text}{f.list.length > 0 && <ul>{f.list.map(i => <li key={i.name + i.text}>{i.name && <strong>{i.name}: </strong>}{i.text}</li>)}</ul>}</dd></div>
         ))}</dl>
       </div>
@@ -33,118 +46,131 @@ function Entry({ e }: { e: FoodEntry }) {
   )
 }
 
+/** Busca, época e favoritos sobre as entradas de comida, iguais em todas as páginas da seção. */
+function useFood(bySeason = false) {
+  const f = useFilters()
+  const { fav } = useSaved()
+  const favs = f.flag('favoritos'), when = bySeason ? f.get('epoca') as SeasonId | '' : ''
+  const keep = <T extends FoodEntry>(list: T[]) => list.filter(e => (!favs.on || fav.includes(`prato/${e.id}`)) && (!when || !dishSeasons[e.id] || dishSeasons[e.id].includes(when)) && found(f.q, entryText(e)))
+  const keepItems = (list: FoodItem[]) => (favs.on || when ? [] : list.filter(i => found(f.q, i.name, i.text)))
+  const bar = (count: number, noun: [string, string]) => (
+    <FilterBar q={f.q} onQ={f.onQ} season={bySeason ? f.pick('epoca', options(seasons)) : undefined} fav={favs} count={count} noun={noun} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+  )
+  return { keep, keepItems, bar }
+}
+
+const Group = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
+  <section className="grp" aria-labelledby={`h-${id}`}><h2 id={`h-${id}`}>{title}</h2>{children}</section>
+)
+
 export default function Food() {
-  useTitle('Gastronomia catalã')
+  useTitle('Comida')
   const now = new Date().getMonth()
-  const cover = photoById('comida-calcots') ?? photoOf('pa-amb-tomaquet')
+  const { keep, bar } = useFood(true)
+  const list = keep(dishes)
   return (
     <>
-      <header className="away-head">
-        <Picture photo={cover} sizes="100vw" eager />
-        <div className="wrap away-title">
-          <h1>Gastronomia catalã</h1>
-          <div>
-            <p className="lead">O que comer, beber e provar na Catalunha</p>
-            <p className="actions">
-              <Link className="btn" to="/comida/pratos">Pratos e doces</Link>
-              <Link className="btn btn-quiet" to="/comida/regioes">Por região</Link>
-              <Link className="btn btn-quiet" to="/comida/despensa">Produtos e bebidas</Link>
-            </p>
-          </div>
-          {cover && <Credit photo={cover} />}
-        </div>
-      </header>
-      <section className="wrap food-intro">{foodIntro.map(p => <p key={p}>{p}</p>)}</section>
+      <PageHeader cover title="Comida" sub="O que comer, beber e provar na Catalunha" photo={photoById('comida-calcots') ?? photoOf('pa-amb-tomaquet')}>
+        {foodIntro.map(p => <p key={p} className="read">{p}</p>)}
+        <p className="actions">
+          <Link className="btn btn-quiet" to="/comida/pratos">Pratos e doces</Link>
+          <Link className="btn btn-quiet" to="/comida/despensa">Produtos e bebidas</Link>
+          <Link className="btn btn-quiet" to="/comida/regioes">Especialidades por região</Link>
+        </p>
+      </PageHeader>
+      <div className="wrap">
+        {bar(list.length, ['prato', 'pratos'])}
+        <Cards items={list.map(dishCard)} />
 
-      <section className="wrap food-now" aria-labelledby="h-cal">
-        <h2 id="h-cal">Calendário gastronômico</h2>
-        {foodCalendar.intro.map(p => <p key={p}>{p}</p>)}
-        <ol className="food-months">{foodCalendar.months.map((m, i) => (
-          <li key={m.month} aria-current={i === now ? 'date' : undefined}><h3>{m.month}{i === now && <small>agora</small>}</h3><p>{m.text}</p></li>
-        ))}</ol>
-      </section>
+        <Group id="regioes" title="Cada região, a sua mesa">
+          <ul className="tiles tiles-3">{foodRegions.map(r => <li key={r.id}><Link to={`/comida/regioes#${r.id}`}><Picture photo={photoOf(r.id)} sizes="(min-width: 900px) 33vw, 50vw" /><span>{r.name}</span></Link></li>)}</ul>
+        </Group>
 
-      <section className="wrap" aria-labelledby="h-first">
-        <h2 id="h-first">Os sabores que não devem faltar em uma primeira visita</h2>
-        {firstTastes.intro.map(p => <p key={p} className="cat-intro">{p}</p>)}
-        <ol className="first-tastes">{firstTastes.items.map(t => <li key={t}>{t}</li>)}</ol>
-        {firstTastes.closing.map(p => <p key={p} className="advice">{p.replace(/\*\*/g, '')}</p>)}
-      </section>
+        <Group id="calendario" title="Calendário gastronômico">
+          {foodCalendar.intro.map(p => <p key={p}>{p}</p>)}
+          <ol className="food-months">{foodCalendar.months.map((m, i) => (
+            <li key={m.month} aria-current={i === now ? 'date' : undefined}><h3>{m.month}{i === now && <small>agora</small>}</h3><p>{m.text}</p></li>
+          ))}</ol>
+        </Group>
 
-      <section className="wrap finder" aria-labelledby="h-reg">
-        <h2 id="h-reg">Cada região, a sua mesa</h2>
-        <ul className="tiles tiles-3">{foodRegions.map(r => <li key={r.id}><Link to={`/comida/regioes#${r.id}`}><Picture photo={photoOf(r.id)} sizes="(min-width: 900px) 33vw, 50vw" /><span>{r.name}</span></Link></li>)}</ul>
-      </section>
+        <Group id="primeira" title="Os sabores que não devem faltar em uma primeira visita">
+          {firstTastes.intro.map(p => <p key={p}>{p}</p>)}
+          <ol className="first-tastes">{firstTastes.items.map(t => <li key={t}>{t}</li>)}</ol>
+          {firstTastes.closing.map(p => <Notice key={p}>{p.replace(/\*\*/g, '')}</Notice>)}
+        </Group>
 
-      <section className="wrap finder" aria-labelledby="h-exp">
-        <h2 id="h-exp">Experiências gastronômicas que justificam uma viagem</h2>
-        <Items items={experiences} />
-        <p className="actions"><Link className="btn" to="/roteiros?tema=comida">Roteiros à mesa<Icon name="arrow" /></Link></p>
-      </section>
+        <Group id="experiencias" title="Experiências gastronômicas que justificam uma viagem">
+          <Items items={experiences} />
+          <p className="actions"><Link className="btn btn-quiet" to="/roteiros?tema=comida">Roteiros à mesa</Link></p>
+        </Group>
+      </div>
     </>
   )
 }
 
 export function Dishes() {
-  useTitle('Pratos e tradições')
+  useTitle('Pratos e doces')
   const groups = [['barcelona', 'Pratos e experiências gastronômicas de Barcelona'], ['epoca', 'Pratos sazonais e tradições gastronômicas']] as const
+  const { keep, keepItems, bar } = useFood(true)
+  const list = keep(dishes), sweet = keepItems(sweets.items)
   return (
-    <div className="wrap page">
-      <Crumbs />
-      <h1>Pratos e tradições</h1>
-      <nav className="jump" aria-label="Pratos nesta página">{dishes.map(d => <Link key={d.id} to={`#${d.id}`}>{d.name.split(' — ')[0]}</Link>)}</nav>
-      {groups.map(([g, title]) => (
-        <section key={g} className="dish-group"><p className="days-title">{title}</p>{dishes.filter(d => d.group === g).map(d => <Entry key={d.id} e={d} />)}</section>
-      ))}
-    </div>
+    <>
+      <PageHeader cover title="Pratos e doces" crumbs={[food]} photo={photoOf('crema-catalana')} />
+      <div className="wrap">
+        {bar(list.length + sweet.length, ['prato ou doce', 'pratos e doces'])}
+        {list.length > 0 && <nav className="jump" aria-label="Pratos nesta página">{list.map(d => <Link key={d.id} to={{ search: location.search, hash: d.id }}>{d.name.split(' — ')[0]}</Link>)}</nav>}
+        {groups.map(([g, title]) => {
+          const items = list.filter(d => d.group === g)
+          return items.length > 0 && <Group key={g} id={g} title={title}>{items.map(d => <Entry key={d.id} e={d} />)}</Group>
+        })}
+        {sweet.length > 0 && <Group id="doces" title="Doces e sobremesas tradicionais">{sweets.intro.map(p => <p key={p}>{p}</p>)}<Items items={sweet} /></Group>}
+      </div>
+    </>
   )
 }
 
 export function FoodRegions() {
   useTitle('Especialidades por região')
+  const { keep, bar } = useFood()
+  const list = keep(foodRegions)
   return (
-    <div className="wrap page">
-      <Crumbs />
-      <h1>Especialidades por região</h1>
-      <nav className="jump" aria-label="Regiões nesta página">{foodRegions.map(d => <Link key={d.id} to={`#${d.id}`}>{d.name}</Link>)}</nav>
-      {foodRegions.map(r => <Entry key={r.id} e={r} />)}
-    </div>
+    <>
+      <PageHeader cover title="Especialidades por região" crumbs={[food]} photo={photoOf('costa-brava-e-emporda')} />
+      <div className="wrap">
+        {bar(list.length, ['região', 'regiões'])}
+        {list.length > 0 && <nav className="jump" aria-label="Regiões nesta página">{list.map(d => <Link key={d.id} to={{ search: location.search, hash: d.id }}>{d.name}</Link>)}</nav>}
+        <div className="grp">{list.map(r => <Entry key={r.id} e={r} />)}</div>
+      </div>
+    </>
   )
 }
 
 export function Pantry() {
-  useTitle('Produtos, bebidas e doces')
+  useTitle('Produtos e bebidas')
+  const { keep, keepItems, bar } = useFood()
+  const goods = keepItems(products.items), list = keep(drinks)
   return (
-    <div className="wrap page">
-      <Crumbs />
-      <h1>Produtos, bebidas e doces</h1>
-      <section className="dish-group"><h2>Produtos locais que vale a pena conhecer</h2>{products.intro.map(p => <p key={p} className="cat-intro">{p}</p>)}<Items items={products.items} /></section>
-      <section className="dish-group"><p className="days-title">Bebidas típicas</p>{drinks.map(d => <Entry key={d.id} e={d} />)}</section>
-      <section className="dish-group"><h2>Doces e sobremesas tradicionais</h2>{sweets.intro.map(p => <p key={p} className="cat-intro">{p}</p>)}<Items items={sweets.items} /></section>
-    </div>
+    <>
+      <PageHeader cover title="Produtos e bebidas" crumbs={[food]} photo={photoOf('ratafia')} />
+      <div className="wrap">
+        {bar(goods.length + list.length, ['produto ou bebida', 'produtos e bebidas'])}
+        {goods.length > 0 && <Group id="produtos" title="Produtos locais que vale a pena conhecer">{products.intro.map(p => <p key={p}>{p}</p>)}<Items items={goods} /></Group>}
+        {list.length > 0 && <Group id="bebidas" title="Bebidas típicas">{list.map(d => <Entry key={d.id} e={d} />)}</Group>}
+      </div>
+    </>
   )
 }
 
-/** "O que provar" num lugar ou num roteiro. */
-export function Taste({ dishes: d, regions, title }: ReturnType<typeof tasteAt> & { title: string }) {
+/** Seção "O que provar" das fichas. */
+export function Taste({ dishes: d, regions }: ReturnType<typeof tasteAt>) {
   if (!d.length && !regions.length) return null
   return (
-    <section className="wrap taste">
-      <h2>{title}</h2>
+    <Section id="o-que-provar" title="O que provar">
       {regions.map(r => {
         const list = r.facts.find(f => f.list.length)?.list ?? []
-        return <div key={r.id}><Items items={list} /><Link className="more" to={`/comida/regioes#${r.id}`}>A cozinha de {r.name}<Icon name="arrow" /></Link></div>
+        return <div key={r.id} className="taste-region"><Items items={list} /><p className="actions"><Link className="btn btn-quiet" to={`/comida/regioes#${r.id}`}>A cozinha de {r.name}</Link></p></div>
       })}
-      {d.length > 0 && <ul className="taste-dishes">{d.map(x => {
-        const when = x.facts.find(f => f.label === 'Quando')
-        return (
-          <li key={x.id}>
-            {photoOf(x.id) && <Picture photo={photoOf(x.id)} sizes="(min-width: 900px) 160px, 30vw" />}
-            <div><h3><Link to={`/comida/pratos#${x.id}`}>{x.name}</Link></h3><p>{x.facts[0].text}</p>{when && <p className="fine">{when.text}</p>}</div>
-          </li>
-        )
-      })}</ul>}
-    </section>
+      {d.length > 0 && <Cards items={d.map(dishCard)} row />}
+    </Section>
   )
 }
-export const TasteHere = ({ id }: { id: string }) => <Taste {...tasteAt([id])} title="O que provar aqui" />

@@ -48,7 +48,7 @@ export const beyond: BeyondPlace[] = [
     "lat": 41.2354,
     "lng": 1.8114,
     "areaNote": "Ponto representativo: centro da vila",
-    "priceTag": "Gratuito · museus pagos",
+    "priceTag": "Grátis · museus pagos",
     "glance": {
       "stay": "Meio dia ou dia inteiro",
       "transport": "Trem prático",
@@ -77,7 +77,7 @@ export const beyond: BeyondPlace[] = [
       {
         "list": [
           "Passear pelo centro histórico, calçadão à beira-mar e praias é gratuito.",
-          "Museus, casas históricas e algumas exposições têm entrada paga.",
+          "Museus, casas históricas e algumas exposições têm ingresso pago.",
           "Restaurantes e mesas ao ar livre variam bastante de preço conforme a localização, sobretudo junto ao mar.",
           "O transporte de trem é normalmente a opção mais econômica e prática."
         ]
@@ -152,7 +152,7 @@ export const beyond: BeyondPlace[] = [
       {
         "list": [
           "A paisagem e vários percursos a pé são gratuitos.",
-          "O acesso ao recinto do santuário pode ser feito sem pagar uma entrada geral, mas museu, experiências audiovisuais, visitas guiadas e alguns espaços têm ingresso.",
+          "O acesso ao recinto do santuário pode ser feito sem pagar um ingresso geral, mas museu, experiências audiovisuais, visitas guiadas e alguns espaços têm ingresso.",
           "Trem, trem de cremalheira ou teleférico são pagos; existem passagens combinadas vendidas pelos operadores.",
           "Restaurantes, hospedagem e serviços no recinto têm custos próprios."
         ]
@@ -162,7 +162,7 @@ export const beyond: BeyondPlace[] = [
       {
         "list": [
           "Confirmar antecipadamente horários religiosos, acesso à imagem de La Moreneta, Escolania e museu.",
-          "Comprar com antecedência as passagens de transporte combinado em períodos de grande procura.",
+          "Comprar com antecedência as passagens de transporte combinado em períodos de grande demanda.",
           "Para trilhas, verificar previsão do tempo, estado dos caminhos e funcionamento dos funiculares.",
           "A visita à Escolania depende do calendário escolar e litúrgico."
         ]
@@ -226,7 +226,7 @@ export const beyond: BeyondPlace[] = [
       {
         "list": [
           "Caminhar pelo centro histórico, pontes e muralhas é gratuito.",
-          "Catedral, museus, banhos árabes e alguns monumentos têm entrada paga.",
+          "Catedral, museus, banhos árabes e alguns monumentos têm ingresso pago.",
           "O trem de alta velocidade reduz significativamente o tempo de viagem, mas o preço depende da antecedência e do serviço.",
           "Visitas guiadas e experiências temáticas são pagas."
         ]
@@ -235,7 +235,7 @@ export const beyond: BeyondPlace[] = [
     "booking": [
       {
         "list": [
-          "Reservar ingressos para monumentos e visitas guiadas em datas de grande procura.",
+          "Reservar ingressos para monumentos e visitas guiadas em datas de grande demanda.",
           "Verificar horários da Catedral, Museu de História dos Judeus e Banhos Árabes.",
           "Para visitar durante Temps de Flors, reservar hospedagem e planejar percursos com antecedência: a cidade recebe muitos visitantes."
         ]
@@ -307,7 +307,7 @@ export const beyond: BeyondPlace[] = [
       {
         "list": [
           "Passear pelo centro e pela Rambla é gratuito.",
-          "O Teatro-Museu Dalí e outros museus têm entrada paga.",
+          "O Teatro-Museu Dalí e outros museus têm ingresso pago.",
           "O Castell de Sant Ferran tem modalidades de visita e atividades com preços próprios.",
           "O custo de transporte depende do trem escolhido e da antecedência."
         ]
@@ -381,7 +381,7 @@ export const beyond: BeyondPlace[] = [
       {
         "list": [
           "Passear pelo centro histórico, Rambla Nova e zonas costeiras é gratuito.",
-          "Monumentos romanos, museus e visitas guiadas têm entrada paga.",
+          "Monumentos romanos, museus e visitas guiadas têm ingresso pago.",
           "Existem ingressos combinados para vários espaços patrimoniais; confirmar a oferta vigente.",
           "O trem regional é uma opção prática; a estação de alta velocidade Camp de Tarragona fica fora do centro e exige conexão adicional."
         ]
@@ -400,7 +400,7 @@ export const beyond: BeyondPlace[] = [
       "Anfiteatro romano junto ao mar.",
       "Circo romano e vestígios do Pretório.",
       "Muralhas romanas e Passeig Arqueològic.",
-      "Fórum Provincial e vestígios do Fórum da Colónia.",
+      "Fórum Provincial e vestígios do Fórum da Colônia.",
       "Catedral de Tarragona e claustro.",
       "Museu Nacional Arqueològic, conforme a sua localização e funcionamento na data da visita.",
       "Balcó del Mediterrani, mirante sobre o mar.",
@@ -426,7 +426,7 @@ export const beyond: BeyondPlace[] = [
     "region": "Tarragonès",
     "lat": 41.087,
     "lng": 1.1586,
-    "priceTag": "Entrada paga",
+    "priceTag": "Ingresso pago",
     "glance": {
       "stay": "Dia inteiro",
       "transport": "Transporte público possível; confirme a conexão",
@@ -453,7 +453,7 @@ export const beyond: BeyondPlace[] = [
     "cost": [
       {
         "list": [
-          "Entrada paga; o preço varia conforme parque, data, duração, idade e modalidade de ingresso.",
+          "Ingresso pago; o preço varia conforme parque, data, duração, idade e modalidade de ingresso.",
           "Existem ingressos para um parque, vários parques e estadias com hotel.",
           "Estacionamento, refeições, passes express e algumas experiências podem ter custos adicionais.",
           "O parque aquático tem funcionamento sazonal."
@@ -579,7 +579,7 @@ export const beyond: BeyondPlace[] = [
     "lat": 41.7168,
     "lng": 2.934,
     "areaNote": "Ponto representativo: Vila Vella",
-    "priceTag": "Gratuito · museu pago",
+    "priceTag": "Grátis · museu pago",
     "glance": {
       "stay": "Dia inteiro",
       "transport": "Ônibus ou carro; não há trem",
@@ -728,7 +728,7 @@ export const beyond: BeyondPlace[] = [
     "lat": 41.9542,
     "lng": 3.2088,
     "areaNote": "Ponto representativo: Begur",
-    "priceTag": "Gratuito",
+    "priceTag": "Grátis",
     "glance": {
       "stay": "Fim de semana",
       "transport": "Carro fortemente recomendado",
@@ -763,7 +763,7 @@ export const beyond: BeyondPlace[] = [
         "list": [
           "Passeios pelos centros históricos, praias e caminhos costeiros são gratuitos.",
           "Estacionamento, atividades náuticas e passeios de barco podem ser pagos.",
-          "No verão, hospedagem e alimentação têm alta procura."
+          "No verão, hospedagem e alimentação têm alta demanda."
         ]
       }
     ],
@@ -807,7 +807,7 @@ export const beyond: BeyondPlace[] = [
     "areaNote": "Ponto representativo: ponte medieval",
     "priceTag": "Passeio gratuito",
     "glance": {
-      "stay": "Duas a três horas na vila; com a viagem, um dia",
+      "stay": "2–3 h na vila; com a viagem, um dia",
       "transport": "Há ônibus direto, com poucos horários; de carro há mais liberdade",
       "season": "Todo o ano"
     },
@@ -875,7 +875,7 @@ export const beyond: BeyondPlace[] = [
     "areaNote": "Ponto representativo: Peratallada",
     "priceTag": "Passeio gratuito",
     "glance": {
-      "stay": "Três a quatro horas nas duas vilas; com a viagem, um dia",
+      "stay": "3–4 h nas duas vilas; com a viagem, um dia",
       "transport": "Carro recomendado",
       "season": "Todo o ano"
     },
@@ -1045,7 +1045,7 @@ export const beyond: BeyondPlace[] = [
     "areaNote": "Ponto representativo: centro de Montblanc",
     "priceTag": "Passeio gratuito · monumentos pagos",
     "glance": {
-      "stay": "Três horas na vila; com Poblet e a viagem, um dia",
+      "stay": "3 h na vila; com Poblet e a viagem, um dia",
       "transport": "Carro recomendado para combinar com os mosteiros",
       "season": "Todo o ano"
     },
@@ -1180,7 +1180,7 @@ export const beyond: BeyondPlace[] = [
     ],
     "history": [
       "La Molina é reconhecida como uma das estações pioneiras do esqui na Espanha e tem uma longa tradição de esportes de inverno. O desenvolvimento da estação acompanhou a expansão do turismo de montanha e das infraestruturas ferroviárias e rodoviárias na Cerdanya. A ligação com Masella através do domínio Alp 2500 criou uma das maiores áreas de esqui dos Pireneus orientais.",
-      "A Cerdanya é um vale de altitude com uma identidade cultural e paisagística própria, marcado pela proximidade da fronteira francesa e pela presença de vilarejos agrícolas, igrejas românicas e arquitetura de montanha. No verão, a região continua a ser um destino de natureza, caminhadas e ciclismo, por isso a estação não deve ser apresentada exclusivamente como destino de neve."
+      "A Cerdanya é um vale de altitude com uma identidade cultural e paisagística própria, marcado pela proximidade da fronteira francesa e pela presença de vilarejos agrícolas, igrejas românicas e arquitetura de montanha. No verão, a região continua sendo um destino de natureza, caminhadas e ciclismo, por isso a estação não deve ser apresentada exclusivamente como destino de neve."
     ]
   },
   {
@@ -1538,7 +1538,7 @@ export const beyond: BeyondPlace[] = [
     "lat": 41.3811,
     "lng": 1.0825,
     "areaNote": "Ponto representativo: Poblet. Sant Pere de Rodes fica no Alt Empordà, no extremo oposto",
-    "priceTag": "Entradas pagas",
+    "priceTag": "Ingressos pagos",
     "glance": {
       "stay": "Dia inteiro, por zona",
       "transport": "Carro recomendado",
@@ -1775,7 +1775,7 @@ export const beyond: BeyondPlace[] = [
     "lat": 41.3917,
     "lng": 2.1649,
     "areaNote": "Ponto representativo: Passeig de Gràcia, Barcelona",
-    "priceTag": "Gratuito",
+    "priceTag": "Grátis",
     "glance": {
       "transport": "Transporte público",
       "season": "23 de abril"

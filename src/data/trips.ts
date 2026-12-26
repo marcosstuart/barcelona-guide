@@ -27,7 +27,7 @@ export const kinds = { cidade: 'Barcelona', comida: 'À mesa', cultura: 'Arte e 
 export type SeasonId = keyof typeof seasons
 export type KindId = keyof typeof kinds
 
-/** `place`: ficha que fala desta paragem, quando a ficha junta vários lugares */
+/** `place`: ficha que fala desta parada, quando a ficha junta vários lugares */
 export type Spot = { name: string; lat: number; lng: number; place?: string; rail?: true }
 
 const poblet: Spot = { name: 'Mosteiro de Poblet', lat: 41.3811, lng: 1.0825, place: 'mosteiros' }
@@ -90,7 +90,7 @@ export const trips: Trip[] = [
   {
     id: 'cidade-e-mar', title: 'Cidade e mar', cover: 'sitges', kinds: ['cidade', 'mar'], seasons: ['primavera', 'verao', 'outono'], car: 'não',
     summary: 'Um dia em Barcelona sempre a caminho da praia e outro em Sitges, a uma viagem de trem.',
-    when: 'De maio a outubro para banhos. Fora disso, continua a ser um belo passeio.',
+    when: 'De maio a outubro para banhos. Fora disso, continua sendo um belo passeio.',
     days: [
       { title: 'Do Born à Barceloneta', stops: ['el-born', 'parc-de-la-ciutadella', 'arc-de-triomf', 'barceloneta'], text: 'Manhã de ruas estreitas, sombra no parque e tarde de areia.', move: 'Todo a pé.' },
       { title: 'Sitges', stops: ['sitges'], text: 'Centro antigo e museus de manhã, praia à tarde. Fique para o pôr do sol junto à igreja antes de voltar.', move: 'Trem de ida e volta; em Sitges, tudo a pé.' },

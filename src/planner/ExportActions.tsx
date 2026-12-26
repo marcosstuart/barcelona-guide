@@ -45,8 +45,8 @@ export default function ExportActions({ trip, plan, readOnly, onOpen }: { trip: 
   }
   return (
     <>
-      <button type="button" className="chip" onClick={email}><Icon name="mail" />Enviar por e-mail</button>
-      <button type="button" className="chip" onClick={calendar}><Icon name="calendar" />Adicionar ao calendário</button>
+      <button type="button" className="btn btn-quiet" onClick={email}><Icon name="mail" />Enviar por e-mail</button>
+      <button type="button" className="btn btn-quiet" onClick={calendar}><Icon name="calendar" />Adicionar ao calendário</button>
       <div className="mv-toast" aria-live="polite">
         {msg && <p><span>{msg}</span><button type="button" className="mv-ico" aria-label="Fechar aviso" onClick={() => setMsg('')}><Icon name="close" /></button></p>}
       </div>

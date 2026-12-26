@@ -1,0 +1,250 @@
+{
+  "place": "la-patum",
+  "items": [
+    {
+      "see": 0,
+      "name": "Passadas e atos de rua",
+      "photo": "sight-la-patum-passada",
+      "text": [
+        "As passades são os cortejos pelo centro antigo de Berga: algumas comparsas (os grupos de figuras) percorrem ruas e praças e param em pontos fixos para saltar. “Saltar” é como se chama aqui cada atuação.",
+        "A primeira é na quarta-feira véspera de Corpus, ao meio-dia e à noite, em honra das autoridades; à noite saem o Tabal, as Maces, as Guites e os Gegants Vells. No sábado há outra, por um percurso diferente, que termina em Tirabols.",
+        "É a forma mais tranquila de conhecer as figuras de perto, sem o aperto da Plaça de Sant Pere."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Patum de Berga",
+          "url": "https://ca.wikipedia.org/wiki/Patum_de_Berga"
+        },
+        {
+          "name": "UNESCO: a Patum de Berga",
+          "url": "https://ich.unesco.org/en/RL/patum-of-berga-00156"
+        },
+        {
+          "name": "NacióDigital: guia prático da Patum",
+          "url": "https://naciodigital.cat/bergueda/cultura/guia-practica-de-la-patum-de-berga-2026-tot-el-que-has-de-saber.html"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Tambor, música e personagens",
+      "photo": "sight-la-patum-tabal",
+      "text": [
+        "O Tabal é o tambor grande, de uns 18 quilos, e o único elemento presente em todos os atos. É o som dele, “pa-tum”, que dá ritmo à festa e, até 1661, era o único instrumento. Ele sai pelas ruas já no domingo da Ascensão, quando a prefeitura aprova a festa em plenário.",
+        "Hoje uma cobla (a banda catalã) toca melodias próprias de cada comparsa, muitas compostas no fim do século XIX por Joaquim Serra, o “Quimserra”. A exceção são as Guites, que só têm o tambor."
+      ],
+      "highlights": [
+        {
+          "name": "Nans Vells",
+          "photo": "sight-la-patum-nans-vells",
+          "text": [
+            "Quatro cabeçudos com chapéu de três pontas, peruca, batas azuis e vermelhas e castanholas. Chegaram em 1853 e sua música alterna uma parte em valsa e outra em pasodoble."
+          ]
+        },
+        {
+          "name": "Nans Nous",
+          "photo": "sight-la-patum-nans-nous",
+          "text": [
+            "Quatro cabeçudos que formam um casal jovem e um velho, comprados em 1890. Têm a melodia mais popular da festa e uma coreografia em três momentos: a entrada, a cruz e a corrente."
+          ]
+        },
+        {
+          "name": "Turcs, diabos, águia e gigantes",
+          "photo": null,
+          "text": [
+            "As outras comparsas têm seus próprios itens nesta lista. Na ordem da Patum, entram Turcs i Cavallets, Maces, Guites, Àliga, Nans Vells, Gegants, Nans Nous e, no fim, todos nos Tirabols."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Patum de Berga",
+          "url": "https://ca.wikipedia.org/wiki/Patum_de_Berga"
+        },
+        {
+          "name": "UNESCO: a Patum de Berga",
+          "url": "https://ich.unesco.org/en/RL/patum-of-berga-00156"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Turcs i Cavallets",
+      "photo": "sight-la-patum-turcs",
+      "text": [
+        "É o primeiro salt da Patum e encena uma batalha medieval. São oito participantes: quatro turcos a pé, vestidos à moda moura, e quatro cavaleiros cristãos montados em cavalinhos de cartão presos à cintura.",
+        "Depois de cinco investidas, a vitória é dos Cavallets. A dança foi acompanhada só pelo tambor até 1888, quando ganhou partitura, e conserva a forma antiga de saltar. Como abre a sequência, chegue cedo para pegar um bom lugar."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Patum de Berga",
+          "url": "https://ca.wikipedia.org/wiki/Patum_de_Berga"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Maces e Guites",
+      "photo": "sight-la-patum-maces-guites",
+      "text": [
+        "São os dois grupos que trazem o fogo para o meio do público antes dos Plens. Vêm logo depois dos Turcs i Cavallets e aparecem tanto de dia quanto à noite.",
+        "Vale assistir da primeira vez um pouco afastado, para entender o movimento, porque a multidão se abre e se fecha de repente quando as guites avançam."
+      ],
+      "highlights": [
+        {
+          "name": "Maces",
+          "photo": "sight-la-patum-maces",
+          "text": [
+            "Diabos de traje verde e vermelho, com máscara e um pau de mais de dois metros terminado em maça com petardo. Ao meio-dia são oito, com música de 1963; na Patum completa saltam quatro, sem máscara, só ao som do Tabal. Dividem o salto com os anjos, numa luta entre o bem e o mal."
+          ]
+        },
+        {
+          "name": "Guita Grossa",
+          "photo": "sight-la-patum-guita-grossa",
+          "text": [
+            "Uma besta de corpo de mula, pescoço de girafa (mais de quatro metros) e cabeça de dragão, com três fuets (fogos) acesos na boca. A função dela é perseguir o público, por isso não tem coreografia fixa."
+          ]
+        },
+        {
+          "name": "Guita Xica",
+          "photo": "sight-la-patum-guita-fuets",
+          "text": [
+            "A versão menor da Guita Grossa sai junto com ela, também com fogo na boca e movida ao som do Tabal. Menor não quer dizer mansa: mantenha a cabeça e os braços cobertos."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Patum de Berga",
+          "url": "https://ca.wikipedia.org/wiki/Patum_de_Berga"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Àliga e Gegants",
+      "photo": "sight-la-patum-aliga",
+      "text": [
+        "São os momentos solenes da festa: depois do fogo das Guites, a praça se concentra numa dança lenta e elegante e depois nas valsas dos gigantes."
+      ],
+      "highlights": [
+        {
+          "name": "Àliga",
+          "photo": "sight-la-patum-aliga",
+          "text": [
+            "A águia, feita de cartão e madeira, com coroa condal, foi construída em 1756. Seu balé é considerado o de maior valor coreográfico e musical da Patum, e a melodia, em duas partes (uma solene, outra rápida), está entre as mais conhecidas da música tradicional catalã."
+          ]
+        },
+        {
+          "name": "Gegants Vells",
+          "photo": "sight-la-patum-gegants-vells",
+          "text": [
+            "Os gigantes vestidos de sarracenos são duas duplas, quatro figuras de cerca de quatro metros e uns cem quilos. Os Vells são a dupla antiga e são os que saem nas passadas."
+          ]
+        },
+        {
+          "name": "Gegants Nous",
+          "photo": "sight-la-patum-gegants-nous",
+          "text": [
+            "A segunda dupla foi comprada em 1891. As quatro figuras dançam juntas uma valsa, girando no meio da multidão."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Patum de Berga",
+          "url": "https://ca.wikipedia.org/wiki/Patum_de_Berga"
+        },
+        {
+          "name": "UNESCO: a Patum de Berga",
+          "url": "https://ich.unesco.org/en/RL/patum-of-berga-00156"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Plens, o momento de fogo",
+      "photo": "sight-la-patum-plens",
+      "text": [
+        "É a imagem mais famosa da Patum. As luzes da praça se apagam e cerca de cem diabos de verde e vermelho, cobertos de ramos de vidalba (uma trepadeira), com máscaras e nove petardos cada um nos chifres e na cauda, saltam ao mesmo tempo, girando no sentido anti-horário.",
+        "Só há Plens na Patum completa, à noite, depois da segunda e da quarta ronda das comparsas. São uns quatro saltos por noite.",
+        "Se for entrar na praça, vá com roupa velha de algodão, manga e calça compridas, sapato fechado, lenço e chapéu cobrindo cabeça e olhos. Deixe mochila e carrinho de bebê fora, não leve vidro e, ao saltar, gire no sentido anti-horário, em grupos de no máximo duas pessoas."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Patum de Berga",
+          "url": "https://ca.wikipedia.org/wiki/Patum_de_Berga"
+        },
+        {
+          "name": "NacióDigital: guia prático da Patum",
+          "url": "https://naciodigital.cat/bergueda/cultura/guia-practica-de-la-patum-de-berga-2026-tot-el-que-has-de-saber.html"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Tirabol",
+      "photo": "sight-la-patum-tirabol",
+      "text": [
+        "É o final: gigantes, guites e público se misturam sem separação nenhuma na Plaça de Sant Pere, pulando e girando juntos. É quando quem veio assistir vira parte da festa.",
+        "Há quatro músicas de Tirabol, entre elas a conhecida como “La Banya de Bou”, um vals-jota e “La Patumaire”. A praça costuma passar da capacidade, então só entre se estiver à vontade no aperto."
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Patum de Berga",
+          "url": "https://ca.wikipedia.org/wiki/Patum_de_Berga"
+        },
+        {
+          "name": "UNESCO: a Patum de Berga",
+          "url": "https://ich.unesco.org/en/RL/patum-of-berga-00156"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Atos diurnos e noturnos",
+      "photo": "sight-la-patum-lluiment",
+      "text": [
+        "A festa dura de quarta a domingo, e o mesmo roteiro muda completamente conforme a hora. De dia há luz para ver trajes e coreografias; à noite, o fogo domina e a praça fica muito mais apertada. Se for a sua primeira vez, comece por um ato diurno.",
+        "Os horários mudam a cada edição, então confira o programa oficial."
+      ],
+      "highlights": [
+        {
+          "name": "Patum de lluïment (meio-dia)",
+          "photo": "sight-la-patum-lluiment",
+          "text": [
+            "Na quinta de Corpus e no domingo, depois da missa. Cada comparsa salta uma vez, sem os Plens, e a sequência termina nos Tirabols. É a melhor escolha para ver as figuras com calma."
+          ]
+        },
+        {
+          "name": "Patum completa (noite)",
+          "photo": "sight-la-patum-completa",
+          "text": [
+            "Quinta e domingo à noite. As comparsas saltam quatro vezes e os Plens entram depois da segunda e da quarta rondas. É a mais intensa e a mais cheia."
+          ]
+        },
+        {
+          "name": "Patum infantil",
+          "photo": "sight-la-patum-infantil",
+          "text": [
+            "Na sexta, com figuras em tamanho menor conduzidas por crianças: passada de manhã, lluïment ao meio-dia e a versão completa à tarde. Boa opção para quem viaja com crianças."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipédia em catalão: Patum de Berga",
+          "url": "https://ca.wikipedia.org/wiki/Patum_de_Berga"
+        },
+        {
+          "name": "NacióDigital: guia prático da Patum",
+          "url": "https://naciodigital.cat/bergueda/cultura/guia-practica-de-la-patum-de-berga-2026-tot-el-que-has-de-saber.html"
+        },
+        {
+          "name": "UNESCO: a Patum de Berga",
+          "url": "https://ich.unesco.org/en/RL/patum-of-berga-00156"
+        }
+      ]
+    }
+  ]
+}

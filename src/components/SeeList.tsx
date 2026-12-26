@@ -1,12 +1,16 @@
-import { Credit, Rich } from './ui'
+import { Credit, Icon, Rich } from './ui'
 import type { Photo, Sight } from '../data/types'
 import { asset, photoById } from '../lib'
 
-/** "Nome: frase" -> nome em destaque. */
-const Line = ({ text }: { text: string }) => {
+/** Nome em destaque: o de "Nome: frase", o do detalhe, ou o próprio item quando é curto. */
+const Line = ({ text, name }: { text: string; name?: string }) => {
   const k = text.indexOf(': ')
-  return k > 0 ? <><strong>{text.slice(0, k)}:</strong> <Rich text={text.slice(k + 2)} /></> : <Rich text={text} />
+  if (k > 0 && k < 80) return <><strong>{text.slice(0, k)}</strong><Rich text={text.slice(k + 2, k + 3).toUpperCase() + text.slice(k + 3)} /></>
+  const bare = text.replace(/\.$/, '')
+  if (name && name !== bare) return <><strong>{name}</strong><Rich text={text} /></>
+  return bare.length <= 90 ? <strong><Rich text={bare} /></strong> : <Rich text={text} />
 }
+const NoPhoto = () => <span className="sight-thumb sight-nophoto" aria-hidden="true"><Icon name="pin" /></span>
 
 const SightPhoto = ({ photo, size }: { photo: Photo; size: 'thumb' | 'full' }) => {
   const thumb = size === 'thumb'
@@ -30,8 +34,8 @@ function SightItem({ line, sight }: { line: string; sight: Sight }) {
     <li className="sight">
       <details>
         <summary>
-          {photo ? <SightPhoto photo={photo} size="thumb" /> : <span className="sight-thumb sight-nophoto" />}
-          <span><Line text={line} /><span className="sight-more" /></span>
+          {photo ? <SightPhoto photo={photo} size="thumb" /> : <NoPhoto />}
+          <span><Line text={line} name={sight.name} /><span className="sight-more" /></span>
         </summary>
         <div className="sight-body">
           {photo && <figure><SightPhoto photo={photo} size="full" /><figcaption>{photo.caption}. <Credit photo={photo} /></figcaption></figure>}
@@ -45,7 +49,7 @@ function SightItem({ line, sight }: { line: string; sight: Sight }) {
               {h.text.map(p => <p key={p}>{p}</p>)}
             </li>
           })}</ul></>}
-          {sight.sources.length > 0 && <p className="sight-sources">{sight.sources.length > 1 ? 'Fontes' : 'Fonte'}: {sight.sources.map((s, n) => <span key={s.url}>{n > 0 && '; '}<a href={s.url} target="_blank" rel="noreferrer">{s.name}</a></span>)}</p>}
+          {sight.sources.length > 0 && <p className="sight-sources">{sight.sources.length > 1 ? 'Fontes' : 'Fonte'}: {sight.sources.map((s, n) => <span key={n}>{n > 0 && '; '}<a href={s.url} target="_blank" rel="noreferrer">{s.name}</a></span>)}</p>}
         </div>
       </details>
     </li>
@@ -56,10 +60,10 @@ function SightItem({ line, sight }: { line: string; sight: Sight }) {
 export function SeeList({ items, see, sights }: { items: string[]; see: string[]; sights: Sight[] }) {
   const of = (s: string) => sights.find(x => x.see === see.indexOf(s))
   return (
-    <ul className={`see-list${items.some(of) ? ' sight-list' : ''}`}>
+    <ul className="see-list">
       {items.map(s => {
         const sight = of(s)
-        return sight ? <SightItem key={s} line={s} sight={sight} /> : <li key={s}><Line text={s} /></li>
+        return sight ? <SightItem key={s} line={s} sight={sight} /> : <li key={s} className="sight"><div className="sight-row"><NoPhoto /><span><Line text={s} /></span></div></li>
       })}
     </ul>
   )

@@ -1,0 +1,538 @@
+{
+  "place": "begur",
+  "items": [
+    {
+      "see": 0,
+      "name": "Castelo de Begur e mirantes",
+      "photo": "sight-begur-castelo",
+      "text": [
+        "No alto de um morro de cerca de 260 metros ficam as ruínas do castelo, citado desde 1019. Ele passou pelos condes de Barcelona e pelos barões de Cruïlles, foi arrasado por tropas francesas em 1694 e explodido de vez pelos ingleses em 1810, durante as guerras napoleônicas.",
+        "Sobraram a base de uma torre redonda, muralhas, uma sala abobadada e uma cisterna. Suba pela vista, não por um castelo inteiro: de um lado a vila e a planície do Empordà, do outro o mar.",
+        "A subida a pé pelas ruas do centro é curta, mas íngreme. Somando as vistas, reserve cerca de uma hora."
+      ],
+      "look": [
+        "A torre cilíndrica de base inclinada.",
+        "O mirante construído no começo do século XX, apelidado de balcão do Empordà."
+      ],
+      "highlights": [
+        {
+          "name": "A vila vista do castelo",
+          "photo": "sight-begur-vista-castelo",
+          "text": [
+            "É a recompensa da subida: o desenho das ruas, as torres de defesa despontando entre os telhados e, em dia limpo, a planície e a costa."
+          ]
+        },
+        {
+          "name": "Mirante do Cap de Begur, o Semàfor",
+          "photo": "sight-begur-semafor",
+          "text": [
+            "No cabo fica o Semàfor, construção de 1891 que servia de observatório meteorológico e orientava os navios. Dali se abre um panorama das falésias e da zona de Fornells."
+          ]
+        },
+        {
+          "name": "Mirante de Puig Rodó",
+          "photo": null,
+          "text": [
+            "Ao norte da vila, a vista alcança Sa Riera, a praia de Pals, as ilhas Medes, o Cap de Creus e os Pireneus ao fundo. Do Mas d'en Pinc são uns 15 minutos a pé."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Viquipèdia: Castell de Begur",
+          "url": "https://ca.wikipedia.org/wiki/Castell_de_Begur"
+        },
+        {
+          "name": "Turisme de Begur (oficial): guia de trilhas e praias",
+          "url": "https://visitbegur.cat/wp-content/uploads/2026/02/BEGUR-senderisme-i-platges-cat_eng.pdf"
+        },
+        {
+          "name": "Turisme de Begur: torres de defesa",
+          "url": "https://visitbegur.cat/en/discover/culture/defence-towers/"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Centro histórico e casas de indianos",
+      "photo": "sight-begur-centro",
+      "text": [
+        "No século XIX, Begur tinha cerca de 2 mil habitantes e mais de 500 foram tentar a sorte na América, principalmente em Cuba. Quem voltou rico, o indiano, construiu casarões com galerias, colunas e pinturas que lembram a travessia.",
+        "O passeio é o próprio centro: ruas inclinadas, casas de fachada colorida e torres medievais entre elas. O Centro de Interpretação dos Indianos, na Carrer Bonaventura Carreras, conta essa história e propõe uma rota com audioguia.",
+        "Reserve de uma hora e meia a duas horas para andar e visitar o centro de interpretação."
+      ],
+      "look": [
+        "As galerias com arcos nas casas dos indianos.",
+        "As torres redondas do século XVI entre os telhados."
+      ],
+      "highlights": [
+        {
+          "name": "O Casino",
+          "photo": "sight-begur-casino",
+          "text": [
+            "Criado como casa de lazer e cultura da vila, foi erguido em parte com as pedras de uma torre de defesa demolida, a do Mas Carreras."
+          ]
+        },
+        {
+          "name": "As torres de defesa",
+          "photo": "sight-begur-torres",
+          "text": [
+            "Autorizadas em 1577 contra os ataques de piratas, eram onze; restam seis. A de Sant Ramon tem uma porta minúscula, para dificultar a entrada de invasores, e a de Can Marquès está bem conservada."
+          ]
+        },
+        {
+          "name": "Mas d'en Pinc",
+          "photo": null,
+          "text": [
+            "Casa de campo fortificada com torre, que nos anos 1960 foi da bailarina de flamenco Carmen Amaya e hoje é da prefeitura. A torre pode ser visitada e olha para a encosta norte do castelo."
+          ]
+        },
+        {
+          "name": "Igreja de Sant Pere",
+          "photo": "sight-begur-sant-pere",
+          "text": [
+            "Gótico tardio com traços renascentistas, construída entre o começo do século XVI e meados do XVII. Os retábulos barrocos se perderam no incêndio de 1936, na Guerra Civil."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Turisme de Begur: Centro de Interpretação dos Indianos",
+          "url": "https://visitbegur.cat/en/discover/culture/interpretation-center-of-the-indians-of-catalonia-begur/"
+        },
+        {
+          "name": "Catalan News: os indianos",
+          "url": "https://catalannews.com/society-science/item/indians-catalan-merchants-with-a-200-year-history"
+        },
+        {
+          "name": "Turisme de Begur: torres de defesa",
+          "url": "https://visitbegur.cat/en/discover/culture/defence-towers/"
+        },
+        {
+          "name": "Viquipèdia: Sant Pere de Begur",
+          "url": "https://ca.wikipedia.org/wiki/Sant_Pere_de_Begur"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Sa Tuna, Aiguablava e Sa Riera",
+      "photo": "sight-begur-sa-tuna",
+      "text": [
+        "São três enseadas bem diferentes do litoral de Begur: Sa Tuna, pequena e de pedras; Aiguablava, de areia fina e água clara e rasa; e Sa Riera, a maior e mais perto da vila.",
+        "As estradas até elas são sinuosas e o estacionamento enche no verão. Escolha uma ou duas por dia e chegue cedo."
+      ],
+      "highlights": [
+        {
+          "name": "Sa Tuna",
+          "photo": "sight-begur-sa-tuna-casas",
+          "text": [
+            "Praia de pedras com cerca de 80 metros, antigas casas de pescadores e barcos puxados para a margem. Tem chuveiro, bar e estacionamento."
+          ]
+        },
+        {
+          "name": "Aiguablava",
+          "photo": "sight-begur-aiguablava",
+          "text": [
+            "A areia é fina e clara, e a água, transparente e de pouca profundidade, boa para quem vai com crianças. Tem estrutura completa e centro de mergulho."
+          ]
+        },
+        {
+          "name": "Sa Riera",
+          "photo": "sight-begur-sa-riera",
+          "text": [
+            "Com uns 230 metros de areia fina, é a mais prática: serviços, atividades náuticas e casas antigas de pescadores junto à areia."
+          ]
+        },
+        {
+          "name": "Illa Roja",
+          "photo": "sight-begur-illa-roja",
+          "text": [
+            "Praia ao pé de um rochedo vermelho, um dos cartões-postais da Costa Brava. É de naturismo e se chega a pé, por escadas, a partir de Sa Riera ou do Racó."
+          ]
+        },
+        {
+          "name": "Platja Fonda",
+          "photo": "sight-begur-platja-fonda",
+          "text": [
+            "Encaixada lá embaixo, pede descer uma centena de degraus. A areia é grossa e cinza, e o cenário, quase intocado. Chega-se a pé por Fornells."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Turisme de Begur (oficial): guia de trilhas e praias",
+          "url": "https://visitbegur.cat/wp-content/uploads/2026/02/BEGUR-senderisme-i-platges-cat_eng.pdf"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Calella de Palafrugell e antigas casas de pescadores",
+      "photo": "sight-begur-calella",
+      "text": [
+        "Calella nasceu como povoado de pescadores numa costa de rochas e prainhas, e o miolo antigo se manteve quase intacto apesar da construção do século XX. No século XIX o porto exportava cortiça, vinho e coral; o turismo chegou nos anos 1950.",
+        "São ruas estreitas, casas caiadas de telhado inclinado e uma sequência de pequenas praias ligadas por um passeio. Reserve de meio dia, com banho e almoço."
+      ],
+      "highlights": [
+        {
+          "name": "Praia do Canadell",
+          "photo": "sight-begur-canadell",
+          "text": [
+            "Uma das praias principais de Calella, ao lado de Port Bo e de en Calau, com casas de veraneio debruçadas sobre a água."
+          ]
+        },
+        {
+          "name": "Jardins de Cap Roig",
+          "photo": "sight-begur-cap-roig",
+          "text": [
+            "Começados em 1927 pelo coronel russo Nicolai Woevodsky e pela inglesa Dorothy Webster, têm cerca de 20 hectares, umas 800 espécies e cerca de 20 esculturas. Hoje são cuidados pela Fundação La Caixa.",
+            "A entrada é paga. O percurso marcado leva cerca de uma hora e meia; no verão há festival de música."
+          ]
+        },
+        {
+          "name": "Castelo de Cap Roig",
+          "photo": "sight-begur-cap-roig-castelo",
+          "text": [
+            "A construção de pedra no meio dos jardins abriga um auditório subterrâneo e salas. Em volta, a vista desce pelos pinheiros até o mar."
+          ]
+        },
+        {
+          "name": "Cantada d'havaneres",
+          "photo": "sight-begur-havaneres",
+          "text": [
+            "Desde os anos 1960, o primeiro sábado de julho reúne milhares de pessoas na praia para ouvir havaneras, canções de ritmo cubano ligadas à memória dos marinheiros."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Viquipèdia: Calella de Palafrugell",
+          "url": "https://ca.wikipedia.org/wiki/Calella_de_Palafrugell"
+        },
+        {
+          "name": "Visit Costa Brava: bairro marítimo de Port Bo",
+          "url": "https://www.visitacostabrava.com/en/what-to-visit/retreats/maritime-quarter-of-port-bo"
+        },
+        {
+          "name": "Turismo de Palafrugell (oficial): Jardins de Cap Roig",
+          "url": "https://plus.palafrugell.cat/en/?p=204"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Port Bo e arcadas",
+      "photo": "sight-begur-port-bo",
+      "text": [
+        "Port Bo é o coração marítimo de Calella e um dos postais mais conhecidos da Costa Brava, protegido como bem cultural de interesse nacional. O bairro se formou no século XVIII, quando barracas de pescadores deram lugar a casas e ruas.",
+        "As arcadas, Les Voltes, serviam para leiloar peixe, consertar redes e conversar. Hoje dão sombra a quem passeia. É uma parada de 30 a 60 minutos, melhor cedo ou no fim da tarde."
+      ],
+      "look": [
+        "Os barcos de pesca na areia.",
+        "As portas e janelas azuis nas paredes caiadas."
+      ],
+      "highlights": [
+        {
+          "name": "A praia dos barcos",
+          "photo": "sight-begur-port-bo-praia",
+          "text": [
+            "A pequena praia em frente às arcadas ainda guarda barcos de pesca puxados para a areia."
+          ]
+        },
+        {
+          "name": "Ruelas de trás",
+          "photo": "sight-begur-port-bo-ruela",
+          "text": [
+            "Atrás da orla, as ruas mantêm o traçado original, com calçamento de pedra e casas de pescadores."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Visit Costa Brava: bairro marítimo de Port Bo",
+          "url": "https://www.visitacostabrava.com/en/what-to-visit/retreats/maritime-quarter-of-port-bo"
+        },
+        {
+          "name": "Viquipèdia: Calella de Palafrugell",
+          "url": "https://ca.wikipedia.org/wiki/Calella_de_Palafrugell"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Llafranc e passeio marítimo",
+      "photo": "sight-begur-llafranc",
+      "text": [
+        "Llafranc é uma baía em meia-lua entre o Cap de Sant Sebastià e Calella. Antes de ser balneário, foi um porto romano que despachava ânforas de vinho e cerâmica.",
+        "O passeio marítimo, arborizado, é plano e tranquilo, bom para fim de tarde e para emendar com a caminhada até Calella (cerca de 1 hora) ou a subida ao farol."
+      ],
+      "highlights": [
+        {
+          "name": "A praia e o passeio",
+          "photo": "sight-begur-llafranc-praia",
+          "text": [
+            "A praia de areia acompanha o passeio de ponta a ponta, com o morro do farol fechando um lado da baía."
+          ]
+        },
+        {
+          "name": "Caminho até Calella",
+          "photo": "sight-begur-llafranc-ronda",
+          "text": [
+            "O trecho do GR 92 entre os dois povoados é curto e muito bonito: cerca de 3,6 km do passeio de Llafranc até a zona de Calella e Cap Roig, segundo o turismo local, cerca de 55 minutos."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Viquipèdia: Llafranc",
+          "url": "https://ca.wikipedia.org/wiki/Llafranc"
+        },
+        {
+          "name": "Rutes Pirineus: de Llafranc a Tamariu (mapa e descrição)",
+          "url": "https://www.rutespirineus.cat/images/de-llafranc-a-tamariu-camins-tradicionals-ronda/RUTAS-PIRINEOS-de-llafranc-a-tamariu-camins-tradicionals-ronda_ca.pdf"
+        },
+        {
+          "name": "Turismo de Palafrugell (oficial): caminhada de Sant Sebastià a Cap Roig",
+          "url": "https://plus.palafrugell.cat/en/?p=283"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Far de Sant Sebastià e mirante",
+      "photo": "sight-begur-farol",
+      "text": [
+        "O morro de Sant Sebastià, sobre Llafranc, junta dois mil e quinhentos anos num mesmo lugar: um povoado ibérico, uma torre de vigia do século XV, uma ermida e hospedaria do século XVIII e o farol, aceso desde 1857.",
+        "O farol é dos mais potentes do litoral, visível a cerca de 60 km. Os mirantes dão a melhor vista sobre Llafranc e Calella.",
+        "Dá para chegar de carro ou a pé, subindo de Llafranc. Reserve uma hora; a torre tem entrada paga."
+      ],
+      "highlights": [
+        {
+          "name": "Ermida e hospedaria",
+          "photo": "sight-begur-ermida",
+          "text": [
+            "Construídas no começo do século XVIII, ficam coladas à torre de vigia, que hoje tem uma exposição e um terraço no alto."
+          ]
+        },
+        {
+          "name": "Povoado ibérico",
+          "photo": null,
+          "text": [
+            "Restos de um assentamento dos indigetes, povo ibero que viveu aqui antes dos romanos e negociava com os gregos de Empúries e Roses. A visita é ao ar livre."
+          ]
+        },
+        {
+          "name": "Mirante de Joaquim Turró",
+          "photo": "sight-begur-mirante",
+          "text": [
+            "Um dos três mirantes do conjunto. Do outro lado da rua do farol se veem Llafranc, Calella, as ilhas Formigues e as montanhas do interior."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Turismo de Palafrugell (oficial): Sant Sebastià de la Guarda",
+          "url": "https://plus.palafrugell.cat/en/conjunt-monumental-de-sant-sebastia-de-la-guarda"
+        },
+        {
+          "name": "Rutes Pirineus: de Llafranc a Tamariu (mapa e descrição)",
+          "url": "https://www.rutespirineus.cat/images/de-llafranc-a-tamariu-camins-tradicionals-ronda/RUTAS-PIRINEOS-de-llafranc-a-tamariu-camins-tradicionals-ronda_ca.pdf"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Tamariu e enseada",
+      "photo": "sight-begur-tamariu",
+      "text": [
+        "Tamariu é um dos três povoados à beira-mar de Palafrugell, tranquilo: uma enseada de água clara, casas brancas baixas, pinheiros nas encostas e um passeio curto à beira-mar.",
+        "Vale para um banho e um almoço sem pressa, de duas a três horas. O estacionamento é limitado no verão."
+      ],
+      "highlights": [
+        {
+          "name": "Passeio do Mar",
+          "photo": "sight-begur-tamariu-passeio",
+          "text": [
+            "O calçadão acompanha a praia e é o centro da vida do povoado."
+          ]
+        },
+        {
+          "name": "Cala Pedrosa",
+          "photo": "sight-begur-pedrosa",
+          "text": [
+            "Ao sul de Tamariu pelo caminho de ronda, cerca de meia hora, uma enseada isolada de seixos de granito, com pouco sol no fim do dia. A descida pede cuidado, sobretudo depois de chuva."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Rutes Pirineus: de Llafranc a Tamariu (mapa e descrição)",
+          "url": "https://www.rutespirineus.cat/images/de-llafranc-a-tamariu-camins-tradicionals-ronda/RUTAS-PIRINEOS-de-llafranc-a-tamariu-camins-tradicionals-ronda_ca.pdf"
+        },
+        {
+          "name": "Turisme de Begur (oficial): guia de trilhas e praias",
+          "url": "https://visitbegur.cat/wp-content/uploads/2026/02/BEGUR-senderisme-i-platges-cat_eng.pdf"
+        }
+      ]
+    },
+    {
+      "see": 8,
+      "name": "Camí de Ronda entre localidades",
+      "photo": "sight-begur-ronda",
+      "text": [
+        "O camí de ronda era a trilha das patrulhas que vigiavam o contrabando e dos pescadores. Hoje acompanha a costa entre enseadas, com trechos calçados, escadas e sobe e desce. Boa parte coincide com o GR 92, o sendeiro do Mediterrâneo, marcado em branco e vermelho.",
+        "Escolha um trecho conforme o tempo e o preparo. Leve água e calçado fechado, e não passe por trechos à beira d'água com mar agitado. Confira no posto de turismo se há interdições."
+      ],
+      "highlights": [
+        {
+          "name": "Sa Riera, Illa Roja e Platja del Racó",
+          "photo": "sight-begur-ronda-illa-roja",
+          "text": [
+            "O trecho mais fotogênico de Begur: cerca de 1,6 km e 1h30 ida e volta, dificuldade média, com escadas. Começa e termina em Sa Riera."
+          ]
+        },
+        {
+          "name": "Aiguafreda e Sa Tuna",
+          "photo": "sight-begur-ronda-aiguafreda",
+          "text": [
+            "Cerca de 2 km e 1 hora ida e volta, dificuldade baixa, com escadas. Liga duas enseadas pequenas; em Aiguafreda há mesas de piquenique sob os pinheiros."
+          ]
+        },
+        {
+          "name": "Aiguablava, Fornells e Platja Fonda",
+          "photo": "sight-begur-ronda-fornells",
+          "text": [
+            "Cerca de 2,5 km e 2 horas ida e volta, dificuldade média, passando pelas pequenas enseadas e pela marina de Fornells."
+          ]
+        },
+        {
+          "name": "Llafranc a Tamariu (circular)",
+          "photo": "sight-begur-ronda-pedrosa",
+          "text": [
+            "Rota circular de 11,7 km, cerca de 4 horas sem paradas, 420 metros de subida acumulada, dificuldade média. Sai do posto de turismo de Llafranc, vai pelo interior (PR-C 107, passando por um dólmen) até Tamariu e volta pela costa e pelo farol."
+          ]
+        },
+        {
+          "name": "GR 92 de Begur a Tamariu",
+          "photo": null,
+          "text": [
+            "Para um dia inteiro: 11,5 km, cerca de 5 horas, 237 metros de desnível, dificuldade média a alta. Sai do centro de Begur pelo caminho velho de Sa Tuna e passa pelo Cap de Begur, Fornells e Aiguablava. Planeje a volta de táxi ou ônibus antes de sair."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Turisme de Begur (oficial): guia de trilhas e praias",
+          "url": "https://visitbegur.cat/wp-content/uploads/2026/02/BEGUR-senderisme-i-platges-cat_eng.pdf"
+        },
+        {
+          "name": "Rutes Pirineus: de Llafranc a Tamariu (mapa e descrição)",
+          "url": "https://www.rutespirineus.cat/images/de-llafranc-a-tamariu-camins-tradicionals-ronda/RUTAS-PIRINEOS-de-llafranc-a-tamariu-camins-tradicionals-ronda_ca.pdf"
+        },
+        {
+          "name": "Turismo de Palafrugell (oficial): caminhada de Sant Sebastià a Cap Roig",
+          "url": "https://plus.palafrugell.cat/en/?p=283"
+        }
+      ]
+    },
+    {
+      "see": 9,
+      "name": "Passeios de barco, caiaque e snorkeling",
+      "photo": "sight-begur-snorkel",
+      "text": [
+        "A água clara e as enseadas rochosas fazem do litoral de Begur um bom lugar para snorkel e caiaque. Sa Riera e Aiguablava concentram a estrutura, com atividades náuticas e centros de mergulho.",
+        "Reserve meio dia. Passeios dependem do mar e da temporada, então confirme no posto de turismo e deixe folga no roteiro."
+      ],
+      "highlights": [
+        {
+          "name": "Reserva marinha de Ses Negres",
+          "photo": null,
+          "text": [
+            "Trecho de costa entre Sa Riera e Aiguafreda, rico em fauna e flora e usado para estudar espécies do Mediterrâneo. Dá para chegar à beira pelo caminho de ronda."
+          ]
+        },
+        {
+          "name": "Saídas de Aiguablava",
+          "photo": "sight-begur-barcos",
+          "text": [
+            "A enseada abrigada é um bom ponto para caiaque e para passeios que param em calas sem acesso fácil por terra."
+          ]
+        },
+        {
+          "name": "Sa Riera",
+          "photo": "sight-begur-caiaque-riera",
+          "text": [
+            "Praia grande, com serviços de atividades náuticas e centro de mergulho, prática para quem está sem carro, porque o ônibus chega até ela."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Turisme de Begur (oficial): guia de trilhas e praias",
+          "url": "https://visitbegur.cat/wp-content/uploads/2026/02/BEGUR-senderisme-i-platges-cat_eng.pdf"
+        }
+      ]
+    },
+    {
+      "see": 10,
+      "name": "Pals e Peratallada, complemento de interior",
+      "photo": "sight-begur-pals",
+      "text": [
+        "A poucos quilômetros das praias, duas vilas medievais de pedra mostram o outro lado do Empordà. Em Pals, um bairro gótico sobre uma colina entre arrozais; em Peratallada, uma vila cavada na rocha que quase não mudou desde a Idade Média.",
+        "Ambas se visitam a pé, em uma a duas horas cada. Dá para fazer as duas numa tarde, de carro."
+      ],
+      "highlights": [
+        {
+          "name": "Pals: igreja de Sant Pere e Torre de les Hores",
+          "photo": "sight-begur-pals-igreja",
+          "text": [
+            "No alto da vila antiga ficam a igreja gótica de Sant Pere, de nave única, e a Torre de les Hores, torre redonda românica que sobrou do antigo castelo, com o sino do relógio."
+          ]
+        },
+        {
+          "name": "Pals: bairro gótico e mirante Josep Pla",
+          "photo": "sight-begur-pals-muralha",
+          "text": [
+            "Ruelas de pedra, arcos, janelas góticas e muralha com torres do século XIV. No mirante Josep Pla, o escritor mostrava aos amigos a planície e as ilhas Medes."
+          ]
+        },
+        {
+          "name": "Peratallada: o castelo",
+          "photo": "sight-begur-peratallada-palacio",
+          "text": [
+            "Assentado num bloco de arenito recortado, é documentado desde 1065, com torre de menagem e palácio. O nome da vila quer dizer pedra talhada, pelos fossos abertos na rocha."
+          ]
+        },
+        {
+          "name": "Peratallada: Plaça de les Voltes",
+          "photo": "sight-begur-voltes",
+          "text": [
+            "A praça porticada no coração da vila, ótima para um café à sombra."
+          ]
+        },
+        {
+          "name": "Peratallada: igreja de Sant Esteve",
+          "photo": "sight-begur-sant-esteve",
+          "text": [
+            "Igreja românica tardia a uns 200 metros ao norte da muralha, do lado de fora do Portal de la Verge, a entrada da vila."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Viquipèdia: Pals",
+          "url": "https://ca.wikipedia.org/wiki/Pals"
+        },
+        {
+          "name": "Patrimoni.gencat: vila medieval de Peratallada",
+          "url": "https://patrimoni.gencat.cat/en/collection/medieval-village-peratallada"
+        },
+        {
+          "name": "Viquipèdia: Peratallada",
+          "url": "https://ca.wikipedia.org/wiki/Peratallada"
+        }
+      ]
+    }
+  ]
+}

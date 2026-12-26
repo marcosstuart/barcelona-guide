@@ -1,0 +1,10 @@
+/* Estados: sempre texto + forma. */
+.mv-st { display: inline-flex; align-items: center; gap: 5px; font-size: .8125rem; font-weight: 500; color: var(--soft); white-space: nowrap; vertical-align: baseline; }
+:not(li) > .mv-st { margin-left: 4px; }
+.mv-st i { display: inline-block; width: 11px; height: 11px; flex: none; }
+.mv-st-confirmado i { border: 5.5px solid var(--sea); }
+.mv-st-estimado i { border: 2px dashed var(--ink); border-radius: 50%; }
+.mv-st-recomendacao i { width: 9px; height: 9px; border: 2px solid var(--clay); transform: rotate(45deg); }
+.mv-st-desconhecido i { width: 14px; height: 14px; border: 1px dotted var(--ink); font: 700 11px/12px var(--text); font-style: normal; text-align: center; color: var(--ink); }
+.mv-st-desconhecido i::before { content: '?'; }
+.mv-st-ajustado i { width: 0; height: 0; border: 6px solid transparent; border-top: 0; border-bottom: 11px solid var(--clay); }

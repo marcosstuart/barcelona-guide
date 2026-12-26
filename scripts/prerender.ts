@@ -53,11 +53,11 @@ const pages: Page[] = [
   },
   page('lugares', 'Lugares', 'Os 22 lugares do guia de Barcelona, por categoria e por tema.'),
   page('mapa', 'Mapa', 'Os lugares do guia no mapa de Barcelona.'),
-  page('tres-dias', '3 dias em Barcelona', 'Três itinerários para conhecer o centro histórico, o Modernismo e Montjuïc.'),
+  page('tres-dias', 'Barcelona em três dias', 'Três dias prontos para conhecer o centro histórico, o Modernismo e Montjuïc.'),
   ...itineraries.map((it) => page(`tres-dias/${it.day}`, `Dia ${it.day}: ${it.title}`, summary(it.description))),
   ...attractions.map((a) => placePage('lugar', a)),
   { ...page('chegar', 'Do aeroporto a casa', 'Como chegar de ônibus, táxi ou Uber.'), hidden: true },
-  page('passeios', 'Passeios de um dia', 'Passeios de ida e volta a partir de Barcelona, com programação, transporte e alternativa para a chuva.'),
+  page('passeios', 'Passeios', 'Passeios de ida e volta a partir de Barcelona, com programação, transporte e alternativa para a chuva.'),
   ...dayTrips.map((t) => {
     const hero = photos.find((f) => f.id === t.cover || (f.place === t.cover && f.role === 'hero'))
     return { ...page(`passeios/${t.id}`, t.title, summary(t.summary)), image: hero && `${hero.file}.jpg`, alt: hero?.alt }
@@ -69,11 +69,11 @@ const pages: Page[] = [
   }),
   page('minha-viagem', 'Minha viagem', 'Monte a sua viagem com os lugares do guia, guarde no seu aparelho e compartilhe por link.'),
   { ...page('minha-viagem/viagem', 'Sua viagem', 'Uma viagem montada com os lugares do guia, dia a dia.'), hidden: true },
-  page('comida', 'Gastronomia catalã', 'O que comer, beber e provar na Catalunha, por época e por região.'),
-  page('comida/pratos', 'Pratos e tradições', 'Do pa amb tomàquet aos calçots: o que é, onde provar e quando.'),
+  page('comida', 'Comida', 'O que comer, beber e provar na Catalunha, por época e por região.'),
+  page('comida/pratos', 'Pratos e doces', 'Do pa amb tomàquet aos calçots, mais os doces tradicionais: o que é, onde provar e quando.'),
   page('comida/regioes', 'Especialidades por região', 'O que provar na Costa Brava, em Girona, Tarragona, no Delta do Ebro, em Lleida e nos Pireneus.'),
-  page('comida/despensa', 'Produtos, bebidas e doces', 'Produtos locais, cava, vinhos, vermute, ratafia e doces tradicionais.'),
-  page('tradicoes', 'Tradições e cultura popular', 'Castells, gegants, correfocs, sardana, Tió de Nadal: o que a Catalunha celebra, de onde vem e onde ver.'),
+  page('comida/despensa', 'Produtos e bebidas', 'Produtos locais, cava, vinhos, vermute e ratafia.'),
+  page('tradicoes', 'Tradições', 'Castells, gegants, correfocs, sardana, Tió de Nadal: o que a Catalunha celebra, de onde vem e onde ver.'),
   ...traditions.map((t) => {
     const hero = photos.find((f) => f.id === `tradicao-${t.id}`)
     return { ...page(`tradicoes/${t.id}`, t.name, t.resumo), image: hero && `${hero.file}.jpg`, alt: hero?.alt }
@@ -81,7 +81,7 @@ const pages: Page[] = [
   page('dicas', 'Dicas práticas', 'Como organizar as visitas, reservas, transportes, segurança e gastronomia em Barcelona.'),
   page('creditos', 'Créditos', 'Créditos das fotografias, dos mapas e dos percursos usados no guia.'),
   ...(beyond.length
-    ? [page('catalunha', 'Além de Barcelona', 'Vinte destinos, dez festas e tradições e nove rotas na Catalunha.'), page('catalunha/mapa', 'Mapa da Catalunha', 'Destinos e festas da Catalunha no mapa.'), page('catalunha/calendario', 'Calendário de festas', 'As festas da Catalunha, de janeiro a dezembro, com datas habituais.'), page('catalunha/rotas', 'Rotas na Catalunha', 'Nove propostas de rotas a partir de Barcelona, com mapa, duração e transporte.'),
+    ? [page('catalunha', 'Catalunha', 'Vinte destinos, dez festas e tradições e nove roteiros na Catalunha.'), page('catalunha/mapa', 'Mapa da Catalunha', 'Destinos e festas da Catalunha no mapa.'), page('catalunha/calendario', 'Calendário de festas', 'As festas da Catalunha, de janeiro a dezembro, com datas habituais.'), page('catalunha/rotas', 'Roteiros na Catalunha', 'Nove propostas de roteiros a partir de Barcelona, com mapa, duração e transporte.'),
         ...regionCategories.map((c) => page(`catalunha/categoria/${c.id}`, c.title, `${c.title}: ${beyond.filter((b) => b.categories.includes(c.id)).map((b) => b.name.split(' — ')[0]).join(', ')}.`)),
         ...beyondRoutes.map((r) => page(`catalunha/rotas/${r.n}`, r.title, `${r.duration}. ${r.transport}. ${r.steps[0]}`)),
         ...beyond.map((b) => placePage('catalunha', b))]

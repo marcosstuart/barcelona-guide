@@ -56,3 +56,6 @@ export const useSaved = () =>
 
 export const formatDistance = (m: number) =>
   m < 1000 ? `${Math.max(50, Math.round(m / 50) * 50)} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`
+
+/** A busca de todas as listas: sem ligar a acentos nem a maiúsculas. */
+export const found = (q: string, ...texts: (string | undefined)[]) => !q.trim() || normalise(texts.join(' ')).includes(normalise(q.trim()))

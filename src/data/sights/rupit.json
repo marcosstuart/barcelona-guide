@@ -1,0 +1,363 @@
+{
+  "place": "rupit",
+  "items": [
+    {
+      "see": 0,
+      "name": "Ponte suspensa de Rupit",
+      "photo": "sight-rupit-ponte",
+      "text": [
+        "É a passarela pênsil na entrada do povoado e o cartão de visita de Rupit. Ela cruza a riera, o riacho que contorna a vila num desfiladeiro e passa bem fundo lá embaixo.",
+        "Foi construída em 1945 por artesãos do próprio povoado: os ferreiros Francesc e Pere Rovira, o pedreiro Salvi Vila e Joaquim Marsal. A ideia era resolver a travessia, e o balanço acabou virando atração.",
+        "A travessia leva um instante. As principais trilhas a pé saem do escritório de turismo, e várias delas começam justamente passando pela ponte."
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Rupit i Pruit: ponte suspensa",
+          "url": "https://www.rupitpruit.cat/turisme/llocs-dinteres/pont-penjat.html"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: itinerário do Salt de Sallent",
+          "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/2-itinerari-del-salt-del-sallent.html"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: itinerário de Santa Magdalena e mirante do Soler",
+          "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/3-itinerari-de-santa-magdalena-i-mirador-del-soler.html"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Ruas empedradas e casas de pedra",
+      "photo": "sight-rupit-ruas",
+      "text": [
+        "Rupit conserva ruas de pedra e casas rústicas dos séculos XVI e XVII. O povoado nasceu ao abrigo do castelo, no alto das rochas, e o nome viria do latim rupes, rocha, o que explica as ladeiras e os degraus talhados no próprio chão.",
+        "Várias portas, janelas e escadas daqui foram reproduzidas no Poble Espanyol de Barcelona. Se você já passou por lá, vai reconhecer.",
+        "Reserve cerca de uma hora para o núcleo, com calçado que não escorregue."
+      ],
+      "highlights": [
+        {
+          "name": "Carrer del Fossar",
+          "photo": "sight-rupit-fossar",
+          "text": [
+            "Rua íngreme e em degraus, com o nome do antigo cemitério que ficava ali. Repare na janela dupla de canto de Can Lo (número 2), na janela com sacada de Can Betes (11) e na escada com alpendre de Can Banús (23), todas representadas no Poble Espanyol."
+          ]
+        },
+        {
+          "name": "Plaça dels Cavallers",
+          "photo": null,
+          "text": [
+            "No alto do carrer del Fossar, de onde partia o difícil caminho para a fortaleza. Era o ponto de reunião e conversa das pessoas de posição."
+          ]
+        },
+        {
+          "name": "La Ferreria",
+          "photo": null,
+          "text": [
+            "A antiga ferraria, com origem em 1711, tem um portal de grandes pedras em cunha tão particular que também foi copiado no Poble Espanyol. Fica na rua Barbacana, 8."
+          ]
+        },
+        {
+          "name": "Molí d'en Marandes",
+          "photo": null,
+          "text": [
+            "A riera chegou a ter 12 moinhos, vários destruídos pelas enchentes de 1940. Este, de farinha, do século XVII, é um dos que sobreviveram e funcionou até 1962."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Folheto oficial: Camins del Collsacabra a Rupit i Pruit (PDF)",
+          "url": "https://www.rupitpruit.cat/media/repository/turisme/doc/rutes_de_senderisme.pdf"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: carrer del Fossar",
+          "url": "https://www.rupitpruit.cat/turisme/llocs-dinteres/carrer-del-fossar.html"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: castelo",
+          "url": "https://www.rupitpruit.cat/turisme/llocs-dinteres/castell-de-rupit.html"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Plaça Major e igreja de Sant Miquel",
+      "photo": "sight-rupit-praca",
+      "text": [
+        "A igreja e a praça ficam lado a lado no miolo do povoado. Na Plaça Major estão a prefeitura e a escola, e dali se tem uma bela vista da ermida de Santa Magdalena, do outro lado do desfiladeiro.",
+        "Sant Miquel é um edifício barroco com elementos neoclássicos, em planta de cruz latina. Era filial de Sant Joan de Fàbregues e só virou paróquia em 1878. Vinte minutos bastam para o conjunto."
+      ],
+      "highlights": [
+        {
+          "name": "Retábulo-mor barroco",
+          "photo": null,
+          "text": [
+            "Obra de 1617 ligada ao escultor Domènec Casamira, de Ripoll, dedicada a Santo Estêvão. Não foi feito para cá: veio de Olot, foi comprado pela paróquia em 1828 e instalado em 1830."
+          ]
+        },
+        {
+          "name": "Campanário",
+          "photo": "sight-rupit-igreja",
+          "text": [
+            "Foi erguido depois da igreja, entre o fim do século XVIII e o século XIX."
+          ]
+        },
+        {
+          "name": "Janela gótica de Can Sallent",
+          "photo": null,
+          "text": [
+            "No número 3 da Plaça Major, outro detalhe que ganhou réplica no Poble Espanyol."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Rupit i Pruit: Plaça Major e Can Sallent",
+          "url": "https://www.rupitpruit.cat/turisme/llocs-dinteres/placa-major-i-can-sallent.html"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: igreja de Sant Miquel",
+          "url": "https://www.rupitpruit.cat/turisme/llocs-dinteres/esglesia-de-sant-miquel.html"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Restos do castelo e mirantes",
+      "photo": "sight-rupit-castelo",
+      "text": [
+        "O castelo foi erguido por volta do ano 1000 sobre grandes penhas no meio do povoado, e aparece em documento de 1040 como parte da casa de Cardona. É a origem de Rupit: as primeiras casas cresceram em volta dele.",
+        "Hoje está em ruínas e não se pode visitar. Você o observa de baixo e, para ver o conjunto da vila com a rocha, vale atravessar até Santa Magdalena."
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Rupit i Pruit: castelo de Rupit",
+          "url": "https://www.rupitpruit.cat/turisme/llocs-dinteres/castell-de-rupit.html"
+        },
+        {
+          "name": "Folheto oficial: Camins del Collsacabra a Rupit i Pruit (PDF)",
+          "url": "https://www.rupitpruit.cat/media/repository/turisme/doc/rutes_de_senderisme.pdf"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: ermida de Santa Magdalena",
+          "url": "https://www.rupitpruit.cat/turisme/llocs-dinteres/ermita-de-santa-magdalena.html"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Percurso até o Salt de Sallent",
+      "photo": "sight-rupit-salt",
+      "text": [
+        "É a grande caminhada de Rupit. A riera atravessa o povoado e, uns 3 km adiante, despenca da beira do planalto numa queda de mais de 100 metros, rumo à represa de Susqueda. O volume de água depende das chuvas.",
+        "Itinerário do Salt de Sallent (oficial nº 2): sai do escritório de turismo, passa pela ponte suspensa, pela Plaça Major, pela margem da riera, pelo moinho e salto do Rodó e pela fonte da Pomereda, e termina no mirante do salto. São 3 km, com 100 m de desnível. Conte 1h15 indo e voltando pelo mesmo caminho, ou 2h voltando pela pista de Sant Joan de Fàbregues.",
+        "A beirada é um penhasco: não chegue perto da borda, sobretudo com pedra molhada, e controle as crianças. Em emergência, o número é 112."
+      ],
+      "look": [
+        "A rocha em forma de plataforma por onde a água se lança."
+      ],
+      "highlights": [
+        {
+          "name": "Molí e salt del Rodó",
+          "photo": null,
+          "text": [
+            "Parada no meio do caminho, junto à riera, onde você passa por um antigo moinho e uma queda menor antes do grande salto."
+          ]
+        },
+        {
+          "name": "Mirador do Salt de Sallent",
+          "photo": "sight-rupit-mirador-salt",
+          "text": [
+            "O ponto final do itinerário. É dali que se entende a altura do penhasco."
+          ]
+        },
+        {
+          "name": "Sant Joan de Fàbregues",
+          "photo": "sight-rupit-fabregues",
+          "text": [
+            "Igreja românica a 810 metros de altitude, no alto do salto e a menos de meio quilômetro dele. Os terremotos de 1427 a danificaram muito, e a Diputació de Barcelona a restaurou depois de 1978. Dá para incluí-la na volta."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Rupit i Pruit: itinerário do Salt de Sallent",
+          "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/2-itinerari-del-salt-del-sallent.html"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: riera de Rupit e Salt de Sallent",
+          "url": "https://www.rupitpruit.cat/turisme/llocs-dinteres/riera-de-rupit-i-salt-del-sallent.html"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: Sant Joan de Fàbregues",
+          "url": "https://www.rupitpruit.cat/turisme/llocs-dinteres/sant-joan-de-fabregues.html"
+        },
+        {
+          "name": "Folheto oficial: Camins del Collsacabra a Rupit i Pruit (PDF)",
+          "url": "https://www.rupitpruit.cat/media/repository/turisme/doc/rutes_de_senderisme.pdf"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Mirantes sobre o vale e as falésias do Collsacabra",
+      "photo": "sight-rupit-cingleres",
+      "text": [
+        "O Collsacabra é um planalto de cerca de 1.100 metros de altitude média, cortado por paredões que a erosão desenhou na direção do rio Ter. É protegido como espaço natural, com azinheiras, carvalhos, faias e, nos penhascos, aves que fazem ninho na rocha.",
+        "Perto de Rupit, os mirantes mais fáceis de alcançar a pé são o do Soler e o dels Bassis. Outros pedem carro. Meio dia permite combinar uma caminhada curta com um mirante mais distante."
+      ],
+      "highlights": [
+        {
+          "name": "Santa Magdalena e mirador del Soler",
+          "photo": "sight-rupit-magdalena",
+          "text": [
+            "Itinerário circular nº 3, saindo e voltando ao escritório de turismo pela ponte suspensa: 3 km, 110 m de desnível, cerca de 50 minutos. A ermida, do século XVII, fica num morro rochoso separado da vila pelo desfiladeiro."
+          ]
+        },
+        {
+          "name": "Mirador dels Bassis",
+          "photo": null,
+          "text": [
+            "Itinerário circular nº 4, que passa por Santa Magdalena, Els Bassis, o Coll de la Palomera e o mirante do Soler: 5,5 km, 125 m de desnível, cerca de 1h15."
+          ]
+        },
+        {
+          "name": "L'Agullola",
+          "photo": "sight-rupit-agullola",
+          "text": [
+            "Penhasco separado do paredão, no fim do plano de Fàbregues, abaixo da igreja de Sant Joan. É um dos perfis mais característicos da região e vigia os vales das Guilleries e as represas de Sau e Susqueda."
+          ]
+        },
+        {
+          "name": "Santuari del Far",
+          "photo": "sight-rupit-far",
+          "text": [
+            "A 11 km de Rupit, a 1.123 metros, com vista para a represa de Susqueda, os paredões de Tavertet e o Montseny. Há restaurante e área de piquenique."
+          ]
+        },
+        {
+          "name": "Tavertet",
+          "photo": "sight-rupit-tavertet",
+          "text": [
+            "A 9 km por pista asfaltada, é um povoado assentado sobre um paredão de 200 metros, com mirante para as falésias e a represa de Sau."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Rupit i Pruit: itinerário de Santa Magdalena e mirante do Soler",
+          "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/3-itinerari-de-santa-magdalena-i-mirador-del-soler.html"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: itinerário do mirante dels Bassis",
+          "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/4-itinerari-del-mirador-dels-bassis.html"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: L'Agullola",
+          "url": "https://www.rupitpruit.cat/turisme/llocs-dinteres/lagullola.html"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: Rupit e arredores",
+          "url": "https://www.rupitpruit.cat/turisme/rupit-i-els-seu-voltants"
+        },
+        {
+          "name": "Folheto oficial: Camins del Collsacabra a Rupit i Pruit (PDF)",
+          "url": "https://www.rupitpruit.cat/media/repository/turisme/doc/rutes_de_senderisme.pdf"
+        },
+        {
+          "name": "Viquipèdia em catalão: Collsacabra",
+          "url": "https://ca.wikipedia.org/wiki/Collsacabra"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Trilhas rurais e percursos circulares",
+      "photo": "sight-rupit-trilhas",
+      "text": [
+        "A prefeitura publica um folheto com itinerários numerados que saem do escritório de turismo, com mapa. Escolha pelo tempo que você tem: há passeios de 50 minutos e caminhadas de meio dia.",
+        "Leve água, confira a previsão do tempo, respeite propriedades e rebanhos, não faça fogo e traga seu lixo de volta. Acampar livremente não é permitido."
+      ],
+      "highlights": [
+        {
+          "name": "Itinerário das Fontes de Rupit (nº 1)",
+          "photo": null,
+          "text": [
+            "Circular de 5 km, 140 m de desnível, cerca de 1h15. Passa pelo Torrent Mal, pela fonte da Guitarra, pelo Pla de la Fontana, pela fonte del Saltiri e pela Font Vella."
+          ]
+        },
+        {
+          "name": "Itinerário pelos arredores de Pruit (nº 5)",
+          "photo": "sight-rupit-pruit",
+          "text": [
+            "Circular de 14,5 km, 200 m de desnível, cerca de 4 horas, por Pruit, La Rovira, Coll de Pruit, Estany del Coll e La Fontana."
+          ]
+        },
+        {
+          "name": "De Rupit a Tavertet (nº 6)",
+          "photo": "sight-rupit-tavertet",
+          "text": [
+            "Linear, 15 km, 350 m de desnível, cerca de 4 horas, pelo Mas Rajols e pelo paredão do Avenc. Combine antes como vai voltar."
+          ]
+        },
+        {
+          "name": "Volta al Collsacabra (nº 7)",
+          "photo": null,
+          "text": [
+            "Grande circular de 63 km ligando Rupit, Tavertet, Cantonigròs, Cabrera, Falgars d'en Bas, a Salut e o Far. É travessia para caminhantes preparados, em várias jornadas."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Rupit i Pruit: trilhas a pé",
+          "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu"
+        },
+        {
+          "name": "Folheto oficial: Camins del Collsacabra a Rupit i Pruit (PDF)",
+          "url": "https://www.rupitpruit.cat/media/repository/turisme/doc/rutes_de_senderisme.pdf"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: itinerário das fontes de Rupit",
+          "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/1-itinerari-de-les-fonts-de-rupit.html"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: itinerário pelos arredores de Pruit",
+          "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/5-itinerari-pels-voltants-de-rupit.html"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: itinerário de Rupit a Tavertet",
+          "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/6-itinerari-de-rupit-a-tavertet.html"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: volta ao Collsacabra",
+          "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/7-volta-al-collsacabra.html"
+        }
+      ]
+    },
+    {
+      "see": 7,
+      "name": "Pruit e a paisagem rural",
+      "photo": "sight-rupit-pruit",
+      "text": [
+        "Pruit é o outro núcleo do município, a 950 metros de altitude e a uns 2,5 km de Rupit: a igreja de Sant Andreu no alto de uma crista, poucas casas e muitas masias espalhadas. Os dois municípios se fundiram em 1977, e hoje Pruit tem menos de cem moradores.",
+        "A igreja já é citada no ano 995. A original era românica e teria desabado nos terremotos de 1427.",
+        "Vá de carro para uma parada curta ou a pé pelo itinerário nº 5. É área de trabalho no campo: não entre em propriedades."
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Rupit i Pruit: igreja de Sant Andreu de Pruit",
+          "url": "https://www.rupitpruit.cat/turisme/llocs-dinteres/esglesia-de-sant-andreu-de-pruit.html"
+        },
+        {
+          "name": "Viquipèdia em catalão: Pruit",
+          "url": "https://ca.wikipedia.org/wiki/Pruit"
+        },
+        {
+          "name": "Ajuntament de Rupit i Pruit: itinerário pelos arredores de Pruit",
+          "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/5-itinerari-pels-voltants-de-rupit.html"
+        }
+      ]
+    }
+  ]
+}

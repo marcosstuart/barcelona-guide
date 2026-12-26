@@ -1,5 +1,3 @@
-.trails { margin-bottom: var(--gap); }
-.trails h2 + .fine { margin-top: 14px; }
 .trail-list { list-style: none; margin: 24px 0 0; padding: 0; }
 .trail { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 28px; border-top: 1px solid var(--line); overflow-wrap: break-word; }
 .trail figure { margin: 0; align-self: start; }

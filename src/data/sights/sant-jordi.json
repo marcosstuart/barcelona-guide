@@ -1,0 +1,297 @@
+{
+  "place": "sant-jordi",
+  "items": [
+    {
+      "see": 0,
+      "name": "Bancas de livros e rosas",
+      "photo": "sight-sant-jordi-parada-livros",
+      "text": [
+        "Sant Jordi, em 23 de abril, é o dia do padroeiro da Catalunha e também o dia do livro e dos namorados. A cidade se enche de bancas e o costume é presentear com um livro e uma rosa, hoje sem distinção de quem dá ou recebe cada um, e também entre amigos, família e colegas.",
+        "Há bancas em todos os distritos, com a maior concentração no Eixample. É dia útil na cidade, mas as ruas centrais ficam muito cheias. Conte ao menos meio dia e, para escolher livros com calma, vá pela manhã.",
+        "A UNESCO adotou o 23 de abril como Dia Mundial do Livro e do Direito Autoral em 1995."
+      ],
+      "look": [
+        "Livros em catalão, em destaque nesse dia.",
+        "Descontos: é tradição vender livros com abatimento."
+      ],
+      "highlights": [
+        {
+          "name": "A rosa",
+          "photo": "sight-sant-jordi-rosas",
+          "text": [
+            "A lenda conta que São Jorge matou o dragão que ia devorar a filha do rei, e do sangue nasceu uma roseira. Já no século XV havia em Barcelona uma feira de rosas em torno do Palau de la Generalitat. A rosa costuma vir com uma espiga de trigo e fitas com as cores catalãs."
+          ]
+        },
+        {
+          "name": "O livro",
+          "photo": "sight-sant-jordi-parada-livros",
+          "text": [
+            "A ligação com os livros começou nos anos 1920, por proposta do editor valenciano Vicent Clavel. A festa passou para o 23 de abril, data associada às mortes de Cervantes e Shakespeare."
+          ]
+        },
+        {
+          "name": "Onde procurar",
+          "photo": "sight-sant-jordi-passeio-gracia",
+          "text": [
+            "No Eixample, há bancas na Plaça de Catalunya, na Plaça Universitat, na Rambla de Catalunya, no Passeig de Gràcia e no Passeig de Sant Joan. Na Ciutat Vella, no Portal de l'Àngel até a Avinguda de la Catedral e no Passeig de Lluís Companys."
+          ]
+        },
+        {
+          "name": "Quadrinhos e infantil",
+          "photo": null,
+          "text": [
+            "Na edição de 2026, o Passeig de Sant Joan e o Passeig de Lluís Companys concentraram quadrinhos, literatura infantil e juvenil e bancas voltadas a famílias. Boa opção para quem vai com crianças."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Prefeitura de Barcelona: Diada de Sant Jordi",
+          "url": "https://www.barcelona.cat/santjordi/ca"
+        },
+        {
+          "name": "Prefeitura de Barcelona: bancas e áreas de Sant Jordi",
+          "url": "https://www.barcelona.cat/santjordi/ca/parades-de-roses-i-llibres"
+        },
+        {
+          "name": "Cultura Popular (Prefeitura de Barcelona): Sant Jordi",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/sant-jordi"
+        },
+        {
+          "name": "Wikipédia em catalão: Diada de Sant Jordi",
+          "url": "https://ca.wikipedia.org/wiki/Diada_de_Sant_Jordi"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Livrarias e editoras com programação especial",
+      "photo": "sight-sant-jordi-livraria-ona",
+      "text": [
+        "As livrarias montam bancas próprias, tanto nas áreas reservadas do centro quanto na porta de casa, em vários bairros. É ali que se acham os lançamentos, os autores convidados e a orientação de quem conhece os livros.",
+        "Se você procura algo em português ou outra língua, pergunte: há livros em muitos idiomas, embora o catalão seja a estrela. Reserve uma a duas horas."
+      ],
+      "highlights": [
+        {
+          "name": "Bancas das livrarias",
+          "photo": "sight-sant-jordi-livraria-central",
+          "text": [
+            "Grandes livrarias, como Ona e La Central, ocupam trechos inteiros com mesas e tendas. A Rambla, que abrigava muitas delas, ficou sem bancas de livros em 2026 por causa de obras, e elas foram para a área do Portal de l'Àngel e da Catedral."
+          ]
+        },
+        {
+          "name": "Diàlegs de Sant Jordi",
+          "photo": null,
+          "text": [
+            "Nos dias anteriores, as bibliotecas da cidade organizam conversas entre escritores e leitores sobre obras recentes. Exigem inscrição."
+          ]
+        },
+        {
+          "name": "Pregão da leitura",
+          "photo": null,
+          "text": [
+            "Na véspera, um autor convidado lê um discurso sobre a leitura no Saló de Cent da Prefeitura. Em 2026 foi a escritora britânica Ali Smith."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Prefeitura de Barcelona: bancas e áreas de Sant Jordi",
+          "url": "https://www.barcelona.cat/santjordi/ca/parades-de-roses-i-llibres"
+        },
+        {
+          "name": "3CatInfo: guia de Sant Jordi 2026",
+          "url": "https://www.3cat.cat/3catinfo/guia-de-sant-jordi-2026-la-rambla-de-barcelona-sense-parades-i-oferta-diversificada/noticia/3404757/"
+        },
+        {
+          "name": "Prefeitura de Barcelona: Diàlegs de Sant Jordi",
+          "url": "https://www.barcelona.cat/santjordi/ca/dialegs-de-sant-jordi"
+        },
+        {
+          "name": "Cultura Popular (Prefeitura de Barcelona): Sant Jordi",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/sant-jordi"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Sessões de autógrafos e encontros com autores",
+      "photo": "sight-sant-jordi-autografos",
+      "text": [
+        "Escritores passam o dia se revezando nas bancas para assinar livros. Cada livraria ou editora tem sua própria grade, com horários curtos, divulgada poucos dias antes. Para os nomes mais populares, as filas são longas.",
+        "Escolha um ou dois autores, veja onde e quando assinam e monte o passeio em volta disso. Entre fila e deslocamento, conte uma hora para cada um."
+      ],
+      "look": [
+        "As listas de autores publicadas pelas livrarias e pela imprensa na semana da festa."
+      ],
+      "highlights": [
+        {
+          "name": "Fila do autor",
+          "photo": "sight-sant-jordi-autografos",
+          "text": [
+            "Em geral você compra o livro na própria banca e espera a vez. Confirme na banca se aceitam exemplar trazido de casa."
+          ]
+        },
+        {
+          "name": "Autores menos disputados",
+          "photo": "sight-sant-jordi-autografos-banca",
+          "text": [
+            "Muitos autores assinam sem fila nenhuma e têm tempo para conversar. Passear sem lista rende bons encontros."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "3CatInfo: guia de Sant Jordi 2026",
+          "url": "https://www.3cat.cat/3catinfo/guia-de-sant-jordi-2026-la-rambla-de-barcelona-sense-parades-i-oferta-diversificada/noticia/3404757/"
+        },
+        {
+          "name": "Wikipédia em catalão: Diada de Sant Jordi",
+          "url": "https://ca.wikipedia.org/wiki/Diada_de_Sant_Jordi"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Passear pelo Passeig de Gràcia, Rambla de Catalunya e centro histórico",
+      "photo": "sight-sant-jordi-passeio-gracia",
+      "text": [
+        "O coração da festa é uma grande área fechada para carros no Eixample, entre a Diagonal e a Gran Via e entre as ruas Balmes e Pau Claris. Nas edições recentes ela se estendeu pelo Portal de l'Àngel até a catedral e por um trecho do Gran de Gràcia.",
+        "Vá de metrô e a pé. Do centro antigo ao alto do Passeig de Gràcia, com paradas nas bancas, conte de três a quatro horas. O meio da tarde é o período mais lotado. A organização pode mudar a cada ano."
+      ],
+      "highlights": [
+        {
+          "name": "Passeig de Gràcia",
+          "photo": "sight-sant-jordi-pedrera",
+          "text": [
+            "É onde fica a maior parte das bancas de livros, com as fachadas modernistas ao fundo, entre elas a da Pedrera."
+          ]
+        },
+        {
+          "name": "Rambla de Catalunya",
+          "photo": "sight-sant-jordi-rambla-catalunya",
+          "text": [
+            "Paralela ao Passeig de Gràcia, tem canteiro central arborizado e bancas de livros e flores. Alterne entre as duas ruas."
+          ]
+        },
+        {
+          "name": "Centro histórico",
+          "photo": "sight-sant-jordi-ajuntament",
+          "text": [
+            "Do Portal de l'Àngel à Plaça de la Catedral há bancas, e na Plaça Sant Jaume ficam a Prefeitura e o Palau de la Generalitat."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Prefeitura de Barcelona: bancas e áreas de Sant Jordi",
+          "url": "https://www.barcelona.cat/santjordi/ca/parades-de-roses-i-llibres"
+        },
+        {
+          "name": "3CatInfo: guia de Sant Jordi 2026",
+          "url": "https://www.3cat.cat/3catinfo/guia-de-sant-jordi-2026-la-rambla-de-barcelona-sense-parades-i-oferta-diversificada/noticia/3404757/"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Observar a decoração e atividades culturais da cidade",
+      "photo": "sight-sant-jordi-batllo",
+      "text": [
+        "Muitas sacadas ganham a senyera, a bandeira catalã, e lojas e prédios se enfeitam com rosas, livros e dragões. Além das bancas, há leituras, atividades em bibliotecas, música na rua e programação em cada distrito.",
+        "É um passeio de observação que se faz junto com o das bancas; não precisa de horário à parte, a não ser que você escolha um espetáculo."
+      ],
+      "highlights": [
+        {
+          "name": "Fachada de rosas da Casa Batlló",
+          "photo": "sight-sant-jordi-batllo",
+          "text": [
+            "Entre 21 e 23 de abril, nas edições recentes, as sacadas da casa de Gaudí se cobrem de rosas. Dá para ver da calçada em poucos minutos; entrar na casa é outra visita, paga."
+          ]
+        },
+        {
+          "name": "Sardanas na Plaça Sant Jaume",
+          "photo": null,
+          "text": [
+            "A dança em roda catalã, acompanhada de cobla, faz parte da tradição do dia diante da Prefeitura."
+          ]
+        },
+        {
+          "name": "A lenda",
+          "photo": "sight-sant-jordi-rosas",
+          "text": [
+            "A versão catalã situa a luta com o dragão em Montblanc, na província de Tarragona. Dragõezinhos aparecem em vitrines e nas bancas de rosas."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Cultura Popular (Prefeitura de Barcelona): Sant Jordi",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/sant-jordi"
+        },
+        {
+          "name": "Casa Batlló: a Diada de Sant Jordi",
+          "url": "https://www.casabatllo.es/ca/la-diada-de-sant-jordi/"
+        },
+        {
+          "name": "Prefeitura de Barcelona: portas abertas na Prefeitura",
+          "url": "https://www.barcelona.cat/santjordi/ca/portes-obertes-lajuntament-sant-jordi"
+        },
+        {
+          "name": "Prefeitura de Barcelona: a lenda de Sant Jordi",
+          "url": "https://www.barcelona.cat/santjordi/ca/la-llegenda"
+        },
+        {
+          "name": "Wikipédia em catalão: Diada de Sant Jordi",
+          "url": "https://ca.wikipedia.org/wiki/Diada_de_Sant_Jordi"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Visitar edifícios com jornadas especiais",
+      "photo": "sight-sant-jordi-generalitat",
+      "text": [
+        "Vários prédios normalmente fechados ou pagos fazem jornada de portas abertas no dia 23 ou perto dele. É uma ótima chance de ver por dentro o poder municipal e o governo da Catalunya.",
+        "A programação e as regras mudam a cada ano, e alguns lugares pedem inscrição antecipada. Escolha um ou dois: com fila, cada visita pode levar de uma a duas horas."
+      ],
+      "highlights": [
+        {
+          "name": "Ajuntament (Prefeitura)",
+          "photo": "sight-sant-jordi-salo-cent",
+          "text": [
+            "A entrada é livre, com lotação limitada, pela fachada gótica do carrer de la Ciutat. O percurso inclui o Saló de Cent, o Saló de Cròniques e a Galeria Gòtica, e no pátio se vendem rosas solidárias."
+          ]
+        },
+        {
+          "name": "Palau de la Generalitat",
+          "photo": "sight-sant-jordi-generalitat",
+          "text": [
+            "Em 2026, com inscrição prévia, o público viu o pátio gótico, o Pati dels Tarongers, o Saló de Sant Jordi e a capela do santo."
+          ]
+        },
+        {
+          "name": "Recinte Modernista de Sant Pau",
+          "photo": null,
+          "text": [
+            "O antigo hospital modernista também abriu as portas em 2026, com reserva prévia pela internet."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Prefeitura de Barcelona: portas abertas na Prefeitura",
+          "url": "https://www.barcelona.cat/santjordi/ca/portes-obertes-lajuntament-sant-jordi"
+        },
+        {
+          "name": "betevé: portas abertas de Sant Jordi",
+          "url": "https://beteve.cat/agenda/portes-obertes-sant-jordi-barcelona/"
+        },
+        {
+          "name": "Cultura Popular (Prefeitura de Barcelona): Sant Jordi",
+          "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/sant-jordi"
+        }
+      ]
+    }
+  ]
+}

@@ -1,20 +1,16 @@
 import { useEffect, useRef, useState, type InputHTMLAttributes } from 'react'
+import { Notice } from '../../components/Notice'
+import { StateMark, stateName } from '../../components/StateMark'
 import { baseOf, placeOf } from '../engine'
 import type { PlanDay, Row, State, Trip, Warn } from '../types'
 
 export type Apply = (fn: (t: Trip) => Trip, msg?: string) => boolean
 
-export const stateName: Record<State, string> = {
-  confirmado: 'confirmado', estimado: 'estimado', recomendacao: 'recomendação do guia',
-  desconhecido: 'desconhecido', ajustado: 'ajustado por você',
-}
 const stateHelp: Record<State, string> = {
   confirmado: 'vem de fonte verificável', estimado: 'foi calculado', recomendacao: 'orientação nossa',
   desconhecido: 'não temos o dado; confira', ajustado: 'você escolheu',
 }
-export const StateMark = ({ state }: { state: State }) => (
-  <span className={`mv-st mv-st-${state}`}><i aria-hidden="true" />{stateName[state] ?? state}</span>
-)
+export { StateMark, stateName }
 export const Legend = () => (
   <ul className="mv-legend" aria-label="Legenda dos estados">
     {(Object.keys(stateName) as State[]).map(s => <li key={s}><StateMark state={s} /> <span>{stateHelp[s]}</span></li>)}
@@ -25,7 +21,7 @@ export const byLevel = (w: Warn[]) => [...w].sort((a, b) => Number(a.level !== '
 export const Warns = ({ list }: { list: Warn[] }) => list.length ? (
   <ul className="mv-warns">
     {byLevel(list).map((w, i) => (
-      <li key={i} className={`mv-warn mv-warn-${w.level}`}><strong>{w.level === 'atencao' ? 'Atenção' : 'Nota'}:</strong> {w.text}</li>
+      <li key={i}><Notice kind={w.level === 'atencao' ? 'atencao' : 'dica'} title={w.level === 'atencao' ? undefined : 'Nota'}>{w.text}</Notice></li>
     ))}
   </ul>
 ) : null

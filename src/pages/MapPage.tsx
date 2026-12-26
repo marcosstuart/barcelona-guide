@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { FilterBar } from '../components/FilterBar'
 import MapView from '../components/MapView'
 import { Block8, Icon, Picture } from '../components/ui'
 import { attractions } from '../data/attractions'
@@ -75,15 +76,8 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
             <Link to="/mapa" aria-current={scope === 'city' ? 'page' : undefined}>Barcelona</Link>
             <Link to="/catalunha/mapa" aria-current={scope === 'beyond' ? 'page' : undefined}>Catalunha</Link>
           </nav>
-          <label className="search"><Icon name="search" /><span className="sr">Procurar lugar</span>
-            <input type="search" placeholder="Procurar um lugar" value={q} onFocus={() => setOpen(true)} onChange={e => setQ(e.target.value)} />
-          </label>
-          <label className="select map-filter"><span className="sr">Categoria</span>
-            <select value={cat} onChange={e => { const v = e.target.value; setParams(v ? { categoria: v } : {}, { replace: true }) }}>
-              <option value="">Todas as categorias</option>
-              {sections.map(c => <option key={c.id} value={c.id}>{c.short}</option>)}
-            </select>
-          </label>
+          <FilterBar q={q} onQ={setQ} onFocus={() => setOpen(true)} categories={{ value: cat, onChange: v => setParams(v ? { categoria: v } : {}, { replace: true }), options: sections.map(c => ({ value: c.id, label: c.short })) }}
+            count={list.length} noun={['lugar', 'lugares']} clear={() => { setQ(''); setParams({}, { replace: true }) }} />
           {sections.map(c => {
             const items = list.filter(a => a.section === c.id)
             return items.length > 0 && (
@@ -97,7 +91,6 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
               </section>
             )
           })}
-          {!list.length && <p>Nenhum lugar com esse nome.</p>}
         </div>
       </div>
     </div>

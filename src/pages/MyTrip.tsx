@@ -1,5 +1,7 @@
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Notice } from '../components/Notice'
+import { PageHeader } from '../components/PageHeader'
 import { Icon } from '../components/ui'
 import { useTitle } from '../lib'
 import { costText, lastDate, organise, patchTrip, plan, restore, today } from '../planner/engine'
@@ -14,14 +16,15 @@ import { Legend, Warns, countStops, dur, longDate, placeName, shortDate, visitsO
 import '../planner/trip.css'
 import '../planner/mode.css'
 
+const crumbs = [{ to: '/minha-viagem', label: 'Minha viagem' }]
+
 function Problem({ title, children }: { title: string; children: ReactNode }) {
   useTitle(title)
   return (
-  <div className="mv wrap page">
-    <h1 className="mv-problem">{title}</h1>
-    <p className="lead">{children}</p>
-    <p><Link className="btn" to="/minha-viagem">Ir para Minha viagem</Link></p>
-  </div>
+    <PageHeader title={title} crumbs={crumbs} backTo="/minha-viagem">
+      <p className="lead">{children}</p>
+      <p className="actions"><Link className="btn" to="/minha-viagem">Ir para Minha viagem</Link></p>
+    </PageHeader>
   )
 }
 
@@ -170,13 +173,12 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
 
   return (
     <div className="mv mve">
-      <div className="mv-screen wrap page">
-        {readOnly && (
-          <div className="mv-shared">
-            <p><strong>Viagem compartilhada.</strong> Salve para poder editar.</p>
-            <button type="button" className="btn" onClick={keep}>Salvar nas minhas viagens</button>
-          </div>
-        )}
+      <div className="mv-screen">
+        <PageHeader title={readOnly ? trip.name : <Name trip={trip} apply={apply} />} crumbs={crumbs} backTo="/minha-viagem"
+          sub={<>{longDate(trip.date)}{end !== trip.date && ` a ${longDate(end)}`} · {summary}</>}>
+          {readOnly && <Notice title="Viagem compartilhada.">Salve para poder editar. <span className="actions"><button type="button" className="btn" onClick={keep}>Salvar nas minhas viagens</button></span></Notice>}
+        </PageHeader>
+        <div className="wrap">
         {td && (
           <section className="mv-today" aria-label="Hoje">
             <h2>Hoje · dia {td.day + 1}</h2>
@@ -190,33 +192,29 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
           </section>
         )}
 
-        <header className="mv-head">
-          <p className="mv-back"><Link to="/minha-viagem"><Icon name="back" />Minha viagem</Link></p>
-          {readOnly ? <h1>{trip.name}</h1> : <Name trip={trip} apply={apply} />}
-          <p className="mv-dates">{longDate(trip.date)}{end !== trip.date && ` a ${longDate(end)}`}</p>
-          <p className="mv-sub">{summary}</p>
+        <div className="mv-head">
           <p className="mv-head-cost"><strong>Custo da viagem:</strong> {costText(p.cost)} <small>(só ingressos; sem transporte nem comida)</small></p>
           <div className="mv-actions">
-            <button type="button" className="chip" onClick={share}><Icon name="share" />Compartilhar</button>
-            <button type="button" className="chip" onClick={() => window.print()}><Icon name="print" />Imprimir ou PDF</button>
+            <button type="button" className="btn btn-quiet" onClick={share}><Icon name="share" />Compartilhar</button>
+            <button type="button" className="btn btn-quiet" onClick={() => window.print()}><Icon name="print" />Imprimir ou PDF</button>
             <ExportActions trip={trip} plan={p} readOnly={readOnly} onOpen={() => setStatus('')} />
             {!readOnly && (
               <>
-                <button type="button" className="chip" aria-expanded={settings} aria-controls="mv-settings" onClick={() => setSettings(!settings)}><Icon name="sliders" />Ajustes</button>
-                <button type="button" className="chip" onClick={() => apply(organise, 'Viagem reorganizada.')} aria-describedby="mv-organise-help">Reorganizar tudo</button>
-                <button type="button" className="chip" disabled={!history.length} onClick={undo}><Icon name="undo" />Desfazer</button>
+                <button type="button" className="btn btn-quiet" aria-expanded={settings} aria-controls="mv-settings" onClick={() => setSettings(!settings)}><Icon name="sliders" />Ajustes</button>
+                <button type="button" className="btn btn-quiet" onClick={() => apply(organise, 'Viagem reorganizada.')} aria-describedby="mv-organise-help">Reorganizar tudo</button>
+                <button type="button" className="btn btn-quiet" disabled={!history.length} onClick={undo}><Icon name="undo" />Desfazer</button>
               </>
             )}
           </div>
           {!readOnly && <p className="fine" id="mv-organise-help">Ao reorganizar, paradas e dias bloqueados, durações e horas marcadas ficam como estão.</p>}
           {link && <label className="mv-field mv-linkbox"><span>Link da viagem</span><input readOnly value={link} onFocus={e => e.target.select()} /></label>}
           {!readOnly && <div id="mv-settings" hidden={!settings}>{settings && <Settings trip={trip} apply={apply} />}</div>}
-        </header>
+        </div>
 
         <div className="mv-toast" aria-live="polite">
           {status && <p><span>{status}</span>{history.length > 0 && !/desfeita|^Link|Copie/.test(status) && <button type="button" className="mv-toast-undo" onClick={() => { undo(); focusId.current = 'mv-day-title' }}>Desfazer</button>}<button type="button" className="mv-ico" aria-label="Fechar aviso" onClick={() => setStatus('')}><Icon name="close" /></button></p>}
         </div>
-        <div role="alert">{error && <p className="mv-error">{error}</p>}</div>
+        <div role="alert">{error && <Notice kind="atencao">{error}</Notice>}</div>
 
         <Warns list={p.warns} />
         <details className="mv-key"><summary>O que significam os estados</summary><Legend /></details>
@@ -275,12 +273,13 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
               {trip.out.map(o => (
                 <li key={o.p}>
                   <span><strong>{placeName(o.p)}</strong><small>{o.why}</small></span>
-                  {!readOnly && <button type="button" className="chip" aria-label={`Repor ${placeName(o.p)}`} onClick={() => { if (apply(t => restore(t, o.p), `${placeName(o.p)} voltou à viagem.`)) focusId.current = 'mv-day-title' }}>Repor</button>}
+                  {!readOnly && <button type="button" className="btn btn-quiet" aria-label={`Repor ${placeName(o.p)}`} onClick={() => { if (apply(t => restore(t, o.p), `${placeName(o.p)} voltou à viagem.`)) focusId.current = 'mv-day-title' }}>Repor</button>}
                 </li>
               ))}
             </ul>
           </section>
         )}
+        </div>
       </div>
       <PrintView trip={trip} plan={p} summary={summary} end={end} />
     </div>
@@ -296,9 +295,7 @@ function Name({ trip, apply }: { trip: Trip; apply: Apply }) {
     if (v !== trip.name) apply(t => patchTrip(t, { name: v }), 'Nome salvo.')
   }
   return (
-    <h1 className="mv-name">
-      <textarea rows={1} maxLength={80} aria-label="Nome da viagem (editável)" value={name} onChange={e => setName(e.target.value.replace(/\n/g, ''))} onBlur={save}
+      <textarea className="mv-name" rows={1} maxLength={80} aria-label="Nome da viagem (editável)" value={name} onChange={e => setName(e.target.value.replace(/\n/g, ''))} onBlur={save}
         onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur() } }} />
-    </h1>
   )
 }

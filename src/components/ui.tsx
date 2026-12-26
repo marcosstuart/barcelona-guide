@@ -1,7 +1,6 @@
 import { Fragment, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
-import type { Block, Photo, Place } from '../data/types'
-import { asset, heroOf, placeUrl, toggleSaved, useSaved } from '../lib'
+import type { Block, Photo } from '../data/types'
+import { asset, toggleSaved, useSaved } from '../lib'
 
 const paths = {
   heart: 'M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.200a4.300 4.300 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20z',
@@ -81,25 +80,26 @@ export const Blocks = ({ blocks }: { blocks: Block[] }) => (
 
 export const Block8 = ({ children, colour }: { children: ReactNode; colour?: string }) => <span className="block8" style={colour ? { background: colour } : undefined}>{children}</span>
 
-export function SaveButtons({ id, name, labels }: { id: string; name: string; labels?: boolean }) {
+/** Só o coração, sobre a foto do cartão. */
+export function Heart({ id, name }: { id: string; name: string }) {
+  const f = useSaved().fav.includes(id)
+  return <button type="button" className="heart" aria-pressed={f} onClick={() => toggleSaved('fav', id)} aria-label={`Favorito: ${name}`}><Icon name="heart" /></button>
+}
+
+export function SaveButtons({ id, name }: { id: string; name: string }) {
   const { fav, seen } = useSaved()
-  const f = fav.includes(id), s = seen.includes(id)
   return (
-    <div className="save">
-      <button type="button" className="save-btn" aria-pressed={f} onClick={() => toggleSaved('fav', id)} aria-label={labels ? undefined : `Favorito: ${name}`}>
-        <Icon name="heart" />{labels && (f ? 'Nos favoritos' : 'Favorito')}
-      </button>
-      <button type="button" className="save-btn" aria-pressed={s} onClick={() => toggleSaved('seen', id)} aria-label={labels ? undefined : `Visitado: ${name}`}>
-        <Icon name="check" />{labels && (s ? 'Visitado' : 'Marcar visitado')}
-      </button>
-    </div>
+    <>
+      <button type="button" className="btn btn-quiet" aria-pressed={fav.includes(id)} aria-label={`Favorito: ${name}`} onClick={() => toggleSaved('fav', id)}><Icon name="heart" />Favorito</button>
+      <button type="button" className="btn btn-quiet" aria-pressed={seen.includes(id)} aria-label={`Visitado: ${name}`} onClick={() => toggleSaved('seen', id)}><Icon name="check" />Visitado</button>
+    </>
   )
 }
 
-export function ShareButton({ title }: { title: string }) {
+export function ShareButton({ title, anchor }: { title: string; anchor?: string }) {
   const [msg, setMsg] = useState('')
   const share = async () => {
-    const url = location.href
+    const url = anchor ? `${location.href.split('#')[0]}#${anchor}` : location.href
     if (navigator.share) {
       try { await navigator.share({ title, url }) } catch { /* cancelado */ }
       return
@@ -107,21 +107,5 @@ export function ShareButton({ title }: { title: string }) {
     try { await navigator.clipboard.writeText(url); setMsg('Link copiado') } catch { setMsg('Copie o link da barra de endereço') }
     setTimeout(() => setMsg(''), 2500)
   }
-  return <button type="button" className="save-btn" onClick={share}><Icon name="share" /><span aria-live="polite">{msg || 'Compartilhar'}</span></button>
-}
-
-export function PlaceCard({ place, kicker, sizes = '(min-width: 900px) 33vw, 100vw', className = '' }: { place: Place & { n?: number }; kicker?: string; sizes?: string; className?: string }) {
-  return (
-    <article className={`card ${className}`}>
-      <div className="card-photo">
-        <Picture photo={heroOf(place.id)} sizes={sizes} />
-        <SaveButtons id={place.id} name={place.name} />
-      </div>
-      <div className="card-text">
-        <h3><Link to={placeUrl(place.id)}>{place.name}</Link></h3>
-        <p>{place.description[0]}</p>
-        <p className="card-meta">{kicker && <span>{kicker}</span>}<span>{place.priceTag}</span></p>
-      </div>
-    </article>
-  )
+  return <button type="button" className="btn btn-quiet" onClick={share}><Icon name="share" /><span aria-live="polite">{msg || 'Compartilhar'}</span></button>
 }

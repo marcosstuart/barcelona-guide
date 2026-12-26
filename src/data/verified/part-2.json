@@ -11,7 +11,7 @@
     },
     "price": null,
     "hours": {
-      "text": "La Molina: na temporada de neve, das 9h00 às 17h00; no Natal, das 9h00 às 13h00. Confirmar o calendário.",
+      "text": "La Molina: na temporada de neve, das 9h às 17h; no Natal, das 9h às 13h. Confirmar o calendário.",
       "source": "https://pirineu365.cat/en/lamolina/resort/practical-information/"
     },
     "booking": {
@@ -68,7 +68,7 @@
       "source": "https://portdelcomte.net/tarifes-generals/"
     },
     "hours": {
-      "text": "Vallter: das 9h00 às 17h00 na alta e na baixa temporada; fechado em 25 de dezembro.",
+      "text": "Vallter: das 9h às 17h na alta e na baixa temporada; fechado em 25 de dezembro.",
       "source": "https://pirineu365.cat/en/vallter/resort/practical-information/"
     },
     "booking": {
@@ -119,7 +119,7 @@
       "source": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/com-accedir-hi/CAT-FAQS_RegulacioRNICapdeCreus.pdf"
     },
     "hours": {
-      "text": "Centro de informação El Cortalet (Aiguamolls): 9h00-18h30 de 1 março a 24 outubro; 9h00-17h00 de 25 outubro a 28 fevereiro.",
+      "text": "Centro de informação El Cortalet (Aiguamolls): 9h–18h30 de 1 março a 24 outubro; 9h–17h de 25 outubro a 28 fevereiro.",
       "source": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguamolls-emporda/el-parc/dades-dinteres/"
     },
     "booking": null,
@@ -149,7 +149,7 @@
       ]
     },
     "hours": {
-      "text": "Santes Creus e Sant Pere de Rodes: ter-sáb 10h00-17h30 (out-abr) ou 19h00 (mai-set); dom e feriados 10h00-15h00; fecham às segundas que não são feriado, 25-26/12, 1 e 6/1.",
+      "text": "Santes Creus e Sant Pere de Rodes: ter-sáb 10h–17h30 (out-abr) ou 19h (mai-set); dom e feriados 10h–15h; fecham às segundas que não são feriado, 25-26/12, 1 e 6/1.",
       "source": "https://patrimoni.gencat.cat/ca/monuments/monuments/conjunt-monumental-de-sant-pere-de-rodes"
     },
     "booking": {
@@ -217,12 +217,12 @@
   },
   "sant-joan": {
     "transport": {
-      "text": "Na edição de 2026 o metrô funcionou sem interrupção das 5h00 de 23 de junho até as 24h00 de 24 de junho.",
+      "text": "Na edição de 2026 o metrô funcionou sem interrupção das 5h de 23 de junho até as 24h de 24 de junho.",
       "source": "https://ajuntament.barcelona.cat/premsa/2026/06/21/dispositiu-dels-serveis-municipals-per-la-revetlla-de-sant-joan/"
     },
     "needsCar": "não",
     "season": {
-      "text": "Noite de 23 para 24 de junho. Em 2026 as praias de Barcelona tinham de estar vazias às 6h00 do dia 24.",
+      "text": "Noite de 23 para 24 de junho. Em 2026 as praias de Barcelona tinham de estar vazias às 6h do dia 24.",
       "source": "https://ajuntament.barcelona.cat/premsa/2026/06/21/dispositiu-dels-serveis-municipals-per-la-revetlla-de-sant-joan/"
     },
     "price": null,

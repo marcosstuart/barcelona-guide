@@ -34,7 +34,7 @@ export const beyondRoutes: BeyondRoute[] = [
     "duration": "Um dia",
     "overnight": "Não é necessária",
     "transport": "Trem, com trem de cremalheira ou teleférico",
-    "booking": "Compre a passagem combinada de transporte com antecedência em épocas de muita procura. Confirme museu, Escolania e acesso à imagem.",
+    "booking": "Compre a passagem combinada de transporte com antecedência em épocas de muita demanda. Confirme museu, Escolania e acesso à imagem.",
     "mode": "nenhum",
     "stops": [
       {
@@ -68,7 +68,7 @@ export const beyondRoutes: BeyondRoute[] = [
     "duration": "Um dia",
     "overnight": "Não é necessária",
     "transport": "Trem; na cidade, a pé",
-    "booking": "Reserve monumentos e visitas guiadas em datas de grande procura, sobretudo no Temps de Flors.",
+    "booking": "Reserve monumentos e visitas guiadas em datas de grande demanda, sobretudo no Temps de Flors.",
     "mode": "pe",
     "stops": [
       {
