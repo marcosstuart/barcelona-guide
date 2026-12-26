@@ -32,7 +32,8 @@ type Props = {
 const icon = (p: Pin, on: boolean) =>
   L.divIcon({
     className: '',
-    iconSize: [34, 34],
+    // 40 px de área de toque em volta do marcador de 34 px.
+    iconSize: [40, 40],
     html: `<span class="pin ${p.tone === 'option' ? 'pin-option' : ''} ${on ? 'pin-on' : ''}"${p.colour && !on ? ` style="background:${p.colour}"` : ''}>${p.label}</span>`,
   })
 
@@ -55,7 +56,11 @@ export default function MapView({ pins, lines, selected, onSelect, cluster, bott
   }
 
   useEffect(() => {
-    const m = L.map(el.current!, { zoomControl: false, scrollWheelZoom: !preview, dragging: !preview, touchZoom: !preview, doubleClickZoom: !preview, boxZoom: !preview, keyboard: !preview, minZoom: 7, fadeAnimation: !still, zoomAnimation: !still })
+    // Mapa no meio de uma página (sem agrupamento): a roda do mouse e um dedo continuam rolando a página.
+    const full = !preview && !!cluster
+    const twoFingers = !preview && !cluster && matchMedia('(pointer: coarse)').matches
+    el.current!.classList.toggle('map-two', twoFingers)
+    const m = L.map(el.current!, { zoomControl: false, scrollWheelZoom: full, dragging: !preview && !twoFingers, touchZoom: !preview, doubleClickZoom: !preview, boxZoom: !preview, keyboard: !preview, minZoom: 7, fadeAnimation: !still, zoomAnimation: !still })
     map.current = m
     m.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>')
     if (!preview) L.control.zoom({ position: 'topright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(m)
@@ -68,12 +73,12 @@ export default function MapView({ pins, lines, selected, onSelect, cluster, bott
     const target: L.LayerGroup = cluster
       ? L.markerClusterGroup({
           maxClusterRadius: 44, disableClusteringAtZoom: focusZoom, showCoverageOnHover: false, animate: false,
-          iconCreateFunction: c => L.divIcon({ className: '', iconSize: [84, 34], html: `<span class="pin-cluster">${c.getChildCount()} lugares</span>` }),
+          iconCreateFunction: c => L.divIcon({ className: '', iconSize: [84, 40], html: `<span class="pin-cluster">${c.getChildCount()} lugares</span>` }),
         })
       : L.layerGroup()
     pins.forEach(p => {
       const mk = L.marker([p.lat, p.lng], { icon: icon(p, false), alt: p.name, title: '', keyboard: true })
-      mk.bindTooltip(p.name, { direction: 'right', offset: [18, 0], permanent: true, className: 'pin-name' })
+      mk.bindTooltip(p.name, { direction: 'right', offset: [20, 0], permanent: true, className: 'pin-name' })
       mk.on('click', () => select.current?.(p.key))
       mk.on('add', () => { const n = mk.getElement(); n?.setAttribute('aria-label', p.name) })
       markers.current.set(p.key, mk)

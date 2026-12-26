@@ -427,7 +427,7 @@ export const attractions: Attraction[] = [
       "Ao contrário de muitas igrejas medievais, Santa Maria del Mar apresenta uma grande unidade arquitetônica. O interior é amplo, relativamente simples e transmite uma sensação de leveza.",
       "A igreja ficou conhecida internacionalmente através do romance A Catedral do Mar, de Ildefonso Falcones, cuja narrativa se passa na Barcelona medieval e acompanha a construção do edifício."
     ],
-    "website": "https://www.santamariadelmarbarcelona.org/"
+    "website": "https://www.santamariadelmar.barcelona/"
   },
   {
     "n": 9,
@@ -1047,7 +1047,7 @@ export const attractions: Attraction[] = [
     ],
     "lat": 41.4116,
     "lng": 2.1744,
-    "priceTag": "cerca de 17 €",
+    "priceTag": "cerca de 19 €",
     "nearby": [
       "sagrada-familia",
       "park-guell",

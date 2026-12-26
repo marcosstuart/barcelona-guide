@@ -52,6 +52,10 @@
       {
         "text": "Segundo o site oficial, a Prefeitura aprovou a compra em 1922; 1926 é o ano em que abriu como parque público.",
         "source": "https://parkguell.barcelona/en/park-guell/over-hundred-years-history"
+      },
+      {
+        "text": "Em dezembro de 2026 a Casa-Museu Gaudí, dentro do parque, estava temporariamente fechada.",
+        "source": "https://sagradafamilia.org/en/casa-museu-gaudi"
       }
     ],
     "website": null,
@@ -111,11 +115,11 @@
   },
   "la-pedrera": {
     "price": {
-      "text": "Essential: adulto 29 €; maiores de 65 e estudantes 22 €; 12–17 anos 14,50 €; 0–11 grátis.",
+      "text": "Essential: adulto 29 €; maiores de 65 e estudantes 22 €; 12–17 anos 14,50 €; 0–11 grátis.", "state": "estimado",
       "source": "https://www.lapedrera.com/en/tickets/la-pedrera-essential/"
     },
     "hours": {
-      "text": "2 nov. 2026–25 fev. 2027: todos os dias 9h–18h30; sessões noturnas 19h–23h.",
+      "text": "2 nov. 2026–25 fev. 2027: todos os dias 9h–18h30; sessões noturnas 19h–23h.", "state": "estimado",
       "source": "https://www.lapedrera.com/en/practical-information/"
     },
     "metro": {
@@ -124,11 +128,16 @@
     },
     "booking": null,
     "visit": "1 h 30",
-    "notes": [],
+    "notes": [
+      {
+        "text": "Sites não oficiais indicam fechamento para manutenção de 11 a 17/1/2027 e, de 26/12/2026 a 3/1/2027, horário estendido até as 20h30. Confirme no site oficial antes de ir.",
+        "source": null
+      }
+    ],
     "website": null,
     "pending": [
       "preços e horário na página oficial, que não foi possível abrir (os valores vêm de resultados de pesquisa)",
-      "possível fechamento em janeiro"
+      "fechamento de 11 a 17/1/2027, visto só em fontes não oficiais"
     ],
     "stops": [
       {
@@ -237,11 +246,14 @@
       "source": "https://www.museunacional.cat/en/opening-hours-and-prices"
     },
     "visit": "2–3 h com museu; 45 min só pela vista",
-    "notes": [],
-    "website": null,
-    "pending": [
-      "Estado do mirante do terraço (a página é contraditória)."
+    "notes": [
+      {
+        "text": "Em dezembro de 2026 o mirante dos terraços estava temporariamente fechado para obras, sem data de reabertura.",
+        "source": "https://www.museunacional.cat/en/opening-hours-and-prices"
+      }
     ],
+    "website": null,
+    "pending": [],
     "stops": [
       {
         "line": "Metrô L1 ou L3 (e FGC)",
@@ -255,11 +267,11 @@
   },
   "tibidabo": {
     "price": {
-      "text": "Parque completo: 39 € (mais de 1,20 m); 90–120 cm: 15,50 €; maiores de 60: 11,70 €. Funicular Cuca de Llum ida e volta: 13,50 €.",
+      "text": "Parque completo: 39 € (mais de 1,20 m; inclui o funicular Cuca de Llum); 90–120 cm: 15,50 €; maiores de 60: 11,70 €. Área panorâmica livre, com atrações a 4 € cada. Só o funicular, ida e volta: 13,50 €.",
       "source": "https://tibidabo.cat/en/plan-the-visit/rates"
     },
     "hours": {
-      "text": "Dez. 2026: parque aberto aos fins de semana e 7, 8, 22–24 e 28–30; 2–5 jan. Atrações a partir das 11h. Área panorâmica fecha em 25 e 26 dez.",
+      "text": "Dez. 2026: parque aberto aos fins de semana e 7, 8, 22–24 e 28–30; 2–5 jan. Atrações a partir das 11h. Área panorâmica fecha em 25 e 26 dez. Depois de 5 de janeiro o calendário consultado só volta a listar a área panorâmica e o funicular, nos fins de semana a partir de 6 de fevereiro.",
       "source": "https://tibidabo.cat/en/plan-the-visit/schedules"
     },
     "metro": {
@@ -294,7 +306,7 @@
   },
   "sant-pau": {
     "price": {
-      "text": "Visita livre: 18 € antes das 14h, 17 € depois; guiada 21 €; menores de 12 com adulto grátis. A partir de 1 jan. 2027: online 19 €/18 €.",
+      "text": "A partir de 1 jan. 2027, visita livre online: 19 € antes das 14h, 18 € depois (bilheteria: 20 €/19 €); guiada 22 €; menores de 12 com adulto grátis. Até 31 dez. 2026: 18 €/17 €.",
       "source": "https://santpaubarcelona.org/en/prepara-la-teva-visita/"
     },
     "hours": {
@@ -312,7 +324,7 @@
     "visit": "1 h 15–1 h 30",
     "notes": [
       {
-        "text": "O texto do guia fala em cerca de 17 €. O preço atual está acima; em janeiro de 2027 sobe um euro.",
+        "text": "O texto do guia fala em cerca de 17 €. Em 2027 o preço subiu: vale o que está acima.",
         "source": null
       }
     ],
@@ -331,7 +343,7 @@
   },
   "camp-nou": {
     "price": {
-      "text": "Museu a partir de 28 €; Spotify Camp Nou Experience a partir de 69 €. O estádio continua em obras; há museu, mirante das obras e vista panorâmica.",
+      "text": "Museu (com audioguia e mirante das obras) a partir de 28 €; Spotify Camp Nou Experience, que acrescenta a vista panorâmica do estádio, a partir de 69 €. O estádio continua em obras.",
       "source": "https://www.fcbarcelona.com/en/tickets/camp-nou-experience"
     },
     "hours": {
@@ -356,8 +368,6 @@
     "website": null,
     "pending": [
       "Estado detalhado e calendário das obras.",
-      "Acesso ao interior do estádio na experiência de 69 €: confirmar.",
-      "Horário do museu ao domingo.",
       "Horário de domingo: pode ser reduzido; confira na compra."
     ],
     "stops": [
@@ -381,20 +391,24 @@
   },
   "santa-maria-del-mar": {
     "price": {
-      "text": "Visita guiada com terraços (cerca de 1 h): 19 €, na loja do Turisme de Barcelona. A igreja tem também visitas culturais pagas com outros preços.",
-      "source": "https://bcnshop.barcelonaturisme.com/shopv3/en/product/30675/"
+      "text": "Visita cultural (interior, cripta, tribunas, torres e terraços): 8 € por pessoa. Há visitas guiadas com preço próprio.",
+      "source": "https://www.santamariadelmar.barcelona/en/horaris-i-tarifes/"
     },
     "hours": {
-      "text": "A visita guiada com terraços não acontece em 24, 25, 26 e 31 dez. nem em 1 jan.",
-      "source": "https://bcnshop.barcelonaturisme.com/shopv3/en/product/30675/"
+      "text": "Visita cultural: seg.–sáb. 10h–18h, dom. 13h–18h; última entrada 17h30. Fora desse horário a entrada na igreja é livre.",
+      "source": "https://www.santamariadelmar.barcelona/en/horaris-i-tarifes/"
     },
     "metro": null,
     "booking": null,
     "visit": "30–45 min; cerca de 1 h com terraços",
-    "notes": [],
+    "notes": [
+      {
+        "text": "Torres e terraços não são permitidos a menores de 8 anos; dos 8 aos 17, só com um adulto.",
+        "source": "https://www.santamariadelmar.barcelona/en/accessibility-and-regulations-for-the-cultural-visit/"
+      }
+    ],
     "website": null,
     "pending": [
-      "preço e horário da visita cultural",
       "horário de culto",
       "metrô mais próximo"
     ]
@@ -405,7 +419,7 @@
       "source": "https://catedralbcn.org/en/tourist-visit/visiting-hours/"
     },
     "hours": {
-      "text": "Catedral (turismo): dias úteis 9h30–18h30, sáb. 9h30–17h15, dom. e feriados 14h–17h. MUHBA: ter.–sáb. 10h–19h, dom. 10h–20h; fecha às segundas e em 25 dez.",
+      "text": "Catedral (turismo): dias úteis 9h30–18h30, sáb. 9h30–17h15, dom. e feriados religiosos 14h–17h. MUHBA Plaça del Rei: ter.–sáb. 10h–19h, dom. 10h–20h; fecha às segundas, 1/1, 1/5, 24/6 e 25/12.",
       "source": "https://catedralbcn.org/en/tourist-visit/visiting-hours/"
     },
     "metro": {
@@ -417,7 +431,12 @@
       "source": "https://catedralbcn.org/en/tourist-visit/visiting-hours/"
     },
     "visit": "2–3 h",
-    "notes": [],
+    "notes": [
+      {
+        "text": "Horários do MUHBA; em 26/12 e 6/1 os espaços abertos fecham às 14h.",
+        "source": "https://www.barcelona.cat/museuhistoria/en/opening-hours"
+      }
+    ],
     "website": null,
     "pending": [
       "Alterações da Catedral em dias de festa religiosa."
@@ -477,29 +496,34 @@
   },
   "el-born": {
     "price": {
-      "text": "Acesso ao espaço gratuito; o sítio arqueológico não está incluído.",
-      "source": "https://guia.barcelona.cat/en/detall/el-born-centre-de-cultura-i-memoria_92086008839.html"
+      "text": "Passear pelo bairro e entrar no El Born Centre de Cultura são grátis. Sítio arqueológico só com visita guiada: 4,20 € (reduzido 2,90 €). Exposições: 3 €. O Museu Picasso e outras atrações têm ingresso próprio.",
+      "source": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"
     },
     "hours": {
-      "text": "Mar.–out.: ter.–dom. e feriados 10h–20h. Nov.–fev.: ter.–sáb. 10h–19h; dom. e feriados 10h–20h. Fecha 25/12 e 1/1; 26/12 há indicações contraditórias.",
-      "source": "https://guia.barcelona.cat/en/detall/el-born-centre-de-cultura-i-memoria_92086008839.html"
+      "text": "El Born Centre de Cultura: nov.–fev., ter.–sáb. 10h–19h; mar.–out., ter.–sáb. 10h–20h; dom. e feriados 10h–20h. Fecha às segundas, 1/1, 1/5, 24/6 e 25/12; em 26/12 e 6/1 fecha às 14h.",
+      "source": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"
     },
-    "metro": null,
+    "metro": {
+      "text": "Jaume I ou Barceloneta (L4); Arc de Triomf (L1).",
+      "source": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"
+    },
     "booking": {
       "text": "Informações e reservas: 93 256 68 50.",
       "source": "https://guia.barcelona.cat/en/detall/el-born-centre-de-cultura-i-memoria_92086008839.html"
     },
     "visit": "2 h",
-    "notes": [
+    "notes": [],
+    "website": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born",
+    "pending": [],
+    "stops": [
       {
-        "text": "As fontes divergem sobre o horário de fechamento aos domingos de inverno: 19h ou 20h.",
-        "source": null
+        "line": "Metrô L4",
+        "to": "Jaume I ou Barceloneta",
+        "source": {
+          "line": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born",
+          "to": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"
+        }
       }
-    ],
-    "website": "https://guia.barcelona.cat/en/detall/el-born-centre-de-cultura-i-memoria_92086008839.html",
-    "pending": [
-      "Metrô",
-      "Preço atual do sítio arqueológico (4,20 € visto apenas em resumo de pesquisa)"
     ]
   },
   "la-rambla-boqueria": {
@@ -657,27 +681,27 @@
     "hours": null,
     "metro": {
       "text": "Fontana (L3); ônibus 22, 24, 39, 114, 116 e V17 servem praças do bairro.",
-      "source": "https://barcelonaturisme.com/wv3/en/page/455/squares-in-gracia.html"
+      "source": "https://web.archive.org/web/20260112182114/https://www.barcelonaturisme.com/wv3/en/page/455/squares-in-gracia.html"
     },
     "booking": null,
     "visit": "2 h",
     "notes": [],
-    "website": "https://barcelonaturisme.com/wv3/en/page/455/squares-in-gracia.html",
+    "website": "https://ajuntament.barcelona.cat/gracia/ca/el-districte-i-els-seus-barris",
     "pending": [],
     "stops": [
       {
         "line": "Metrô L3",
         "to": "Fontana",
         "source": {
-          "line": "https://barcelonaturisme.com/wv3/en/page/455/squares-in-gracia.html",
-          "to": "https://barcelonaturisme.com/wv3/en/page/455/squares-in-gracia.html"
+          "line": "https://web.archive.org/web/20260112182114/https://www.barcelonaturisme.com/wv3/en/page/455/squares-in-gracia.html",
+          "to": "https://web.archive.org/web/20260112182114/https://www.barcelonaturisme.com/wv3/en/page/455/squares-in-gracia.html"
         }
       },
       {
         "line": "Ônibus 22, 24, 39, 114, 116 ou V17",
         "to": null,
         "source": {
-          "line": "https://barcelonaturisme.com/wv3/en/page/455/squares-in-gracia.html"
+          "line": "https://web.archive.org/web/20260112182114/https://www.barcelonaturisme.com/wv3/en/page/455/squares-in-gracia.html"
         }
       }
     ]
@@ -702,8 +726,12 @@
     "visit": "1 h, mais a subida",
     "notes": [
       {
-        "text": "O recinto tem horário de fechamento e pode fechar antes do pôr do sol, sobretudo no verão. Confirme antes de subir.",
+        "text": "Na maior parte do ano o sol se põe depois que o recinto fecha; só entre meados de novembro e meados de dezembro, mais ou menos, o pôr do sol fica perto das 17h30. Confirme antes de subir.",
         "source": null
+      },
+      {
+        "text": "Espaços do museu (grátis): quarta, sexta, sábado e domingo; out.–mai. 10h–14h, jun.–set. 16h–19h.",
+        "source": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira"
       }
     ],
     "website": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira",
@@ -730,11 +758,15 @@
     },
     "booking": null,
     "visit": "30–45 min",
-    "notes": [],
+    "notes": [
+      {
+        "text": "O funicular voltou a funcionar em 13/4/2026, depois de obras. Funicular e teleférico costumam parar algumas semanas por ano para revisão, em geral no começo do ano: confira antes de ir.",
+        "source": "https://ajuntament.barcelona.cat/premsa/2026/04/10/el-funicular-de-montjuic-repren-el-servei-despres-de-les-afectacions-per-les-obres-al-collector-daigues-de-vila-i-vila/"
+      }
+    ],
     "website": "https://barcelona.cat/en/que-pots-fer-a-bcn/parcs-i-jardins/jardins-del-mirador-de-l-alcalde-1338142144",
     "pending": [
-      "Ponto de ônibus mais próximo (linha 150 segue até o castelo)",
-      "Estado atual do teleférico"
+      "Ponto de ônibus mais próximo (linha 150 segue até o castelo)"
     ],
     "stops": [
       {

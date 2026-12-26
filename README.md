@@ -25,6 +25,8 @@ npm run preview   # ver a versão final
 | `src/data/beyond.ts`, `beyond-routes.ts` | Destinos, festas e rotas na Catalunha |
 | `src/data/trips.ts` | Roteiros de dois a sete dias e zonas onde dormir |
 | `src/data/food.ts`, `src/food.ts` | Gastronomia, e a ligação entre comida e lugares |
+| `src/data/sights/<id>.json`, `trails.json` | Detalhes de cada item de "O que ver ou fazer" e trilhas; cada ficha carrega só os seus (`scripts/vite-fichas.ts`) |
+| `src/data/stories.json` | "Por que este roteiro", história, curiosidades e links de passeios, roteiros e dias |
 | `src/data/photos.json`, `photos-beyond.json`, `photos-food.json` | Fotografias e respectivos créditos |
 | `public/images` | Arquivos das fotografias |
 | `content` | Textos originais do guia (duas partes e gastronomia) |
@@ -64,7 +66,7 @@ As escolhas estão em `scripts/photo-picks.json`, e `scripts/fetch-photos.mjs` b
 3. Confirme em `src/data/photos.json` o autor, a licença, a fonte e o texto alternativo (`alt`).
 4. Rode `npm run check`.
 
-Cada fotografia tem dois arquivos em `public/`: `<file>.jpg` (1600 px) e `<file>-800.jpg`. Use apenas imagens cuja licença permita a utilização e mantenha o crédito correto.
+Cada fotografia tem três arquivos em `public/`: `<file>.jpg` (1600 px), `<file>-800.jpg` e `<file>-400.jpg`. Use apenas imagens cuja licença permita a utilização e mantenha o crédito correto.
 
 ## Seção «Além de Barcelona»
 

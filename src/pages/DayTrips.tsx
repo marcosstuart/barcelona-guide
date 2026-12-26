@@ -7,16 +7,18 @@ import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Plan } from '../components/Plan'
 import { checkedNote, type InfoFact } from '../components/PracticalInfo'
-import { TransportList, fareFacts, hasTransport, roadText, roads } from '../components/Transport'
+import { TransportList, fareFacts, hasTransport } from '../components/Transport'
 import { ticketLong } from '../cost'
 import { access, dayTrips, overnight, type Access } from '../data/day-trips'
+import { useStory } from '../data/ficha'
 import { seasons, trips, type SeasonId } from '../data/trips'
 import { tasteAt } from '../food'
-import { findPlace, found, heroOf, photoById, placeUrl, useSaved, useTitle } from '../lib'
+import { found, heroOf, photoById, useSaved, useTitle } from '../lib'
+import { findPlace, placeUrl } from '../places'
 import { verifiedOf } from '../region'
 import { outingCard, outingPhoto, outingPlaces, seasonText, stopsOf, totals, tripCard } from '../trip-cards'
-import { NotFound } from './Extras'
-import { Taste } from './Food'
+import { roadText, roads } from '../roads'
+import { NotFound } from './NotFound'
 
 export default function DayTrips() {
   useTitle('Passeios')
@@ -34,6 +36,7 @@ export default function DayTrips() {
       </PageHeader>
       <div className="wrap">
         <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} noCar={noCar} fav={favs} count={list.length} noun={['passeio', 'passeios']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+        <h2 className="sr">Lista de passeios</h2>
         <Cards items={list.map(outingCard)} />
 
         <section className="grp" aria-labelledby="h-noite">
@@ -57,7 +60,8 @@ export default function DayTrips() {
 export function DayTripPage() {
   const { id = '' } = useParams()
   const t = dayTrips.find(x => x.id === id)
-  useTitle(t?.title)
+  const story = useStory(`passeio:${id}`)
+  useTitle(t && `${t.title}, passeio de um dia`)
   if (!t) return <NotFound />
   const road = roads[`dia-${t.id}`]
   const place = t.place ? findPlace(t.place) : undefined
@@ -74,7 +78,7 @@ export function DayTripPage() {
         crumbs: [{ to: '/passeios', label: 'Passeios' }],
         actions: { id: card.id, title: t.title, trip: { to: `/minha-viagem?roteiro=${t.id}`, kind: 'itinerario' } },
       }}
-      summary={[t.summary]}
+      summary={[t.summary]} story={story} kind="passeio"
       info={{
         custo: [{ text: ticketLong(inside), state: 'estimado' }, sure(v?.price, 'Ingresso'), ...fareFacts(infos, true)],
         duracao: [{ text: `${totals[t.total]}, com a viagem.`, state: 'recomendacao' }, { label: 'No destino', text: `${t.there}.`, state: 'recomendacao' }],
@@ -87,7 +91,7 @@ export function DayTripPage() {
         title: 'Programação',
         content: (
           <>
-            <Plan plan={t.plan} />
+            <Plan plan={t.plan} links={story?.links} />
             <p className="fine">Horários sugeridos para dar ritmo ao dia. Não são horários de transporte nem de abertura.</p>
           </>
         ),
@@ -110,13 +114,13 @@ export function DayTripPage() {
       }
       map={{
         label: `Mapa do passeio: ${t.title}`,
-        pins: t.stops.map((s, i) => ({ key: s.name, name: s.name, label: String(i + 1), lat: s.lat, lng: s.lng })),
+        pins: (t.pinOrder?.map(i => t.stops[i]) ?? t.stops).map((s, i) => ({ key: s.name, name: s.name, label: String(i + 1), lat: s.lat, lng: s.lng })),
         lines: road && t.access >= 3 ? [{ points: road.line }] : [],
         legend: road && t.access >= 3 ? [{ kind: 'walk', text: 'De carro' }] : undefined,
         fitZoom: t.stops.length > 1 ? 14 : 13, labelZoom: 9,
-        seeOn: `/catalunha/mapa${t.place ? `?lugar=${t.place}` : ''}`,
+        seeOn: t.place ? `/catalunha/mapa?lugar=${t.place}` : undefined,
       }}
-      taste={t.place && <Taste {...tasteAt([t.place], t.seasons)} />}
+      taste={t.place ? tasteAt([t.place], t.seasons) : undefined}
       places={place && [placeCard(place)]}
       routes={t.place ? trips.filter(x => stopsOf(x).includes(t.place!)).slice(0, 4).map(tripCard) : undefined}
       prev={{ to: `/passeios/${prev.id}`, name: prev.title }}

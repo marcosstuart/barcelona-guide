@@ -134,9 +134,9 @@
    ],
    "highlights": [
     {
-     "name": "Desfile e FiestAventura",
+     "name": "Desfile e show no lago",
      "text": [
-      "O PortAventura Parade passa pela área Mediterrània com carros e personagens. O FiestAventura é o grande show ali mesmo, à beira do lago; a programação costuma concentrá-lo no alto verão."
+      "O PortAventura Parade passa pela área Mediterrània com carros e personagens. O show noturno FiestAventura, que por 27 temporadas encerrou o dia no lago, teve a última apresentação em setembro de 2026. O parque anunciou um novo espetáculo para 2027, ainda sem data: veja a programação do dia."
      ],
      "photo": "sight-portaventura-desfile"
     },
@@ -398,6 +398,20 @@
      "url": "https://www.portaventuraworld.com/blog/en/halloween26"
     }
    ]
-  }
- ]
+  },
+    {
+      "see": 8,
+      "name": "Hotéis temáticos",
+      "photo": null,
+      "text": [
+        "Os hotéis ficam dentro do complexo e só interessam a quem quer dormir lá para juntar dois dias de parques. Para quem vai e volta no mesmo dia a partir de Barcelona, não muda nada: pode ignorar este item."
+      ],
+      "sources": [
+        {
+          "name": "PortAventura World",
+          "url": "https://www.portaventuraworld.com/en/hotels-portaventura"
+        }
+      ]
+    }
+  ]
 }

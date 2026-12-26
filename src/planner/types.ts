@@ -50,7 +50,7 @@ export type Trip = {
   walk?: boolean
   days: Day[]
   /** O que ficou de fora e por quê */
-  out: { p: string; why: string; min?: number; at?: string; fora?: boolean }[]
+  out: { p: string; why: string; min?: number; at?: string; rmin?: number; fora?: boolean }[]
   /** Acompanhamento: chave da parada → estado */
   done: Record<string, 'feito' | 'pulado'>
   /** Roteiro publicado de onde partiu, se houver */
@@ -67,8 +67,8 @@ export type PPlace = {
   foto: string | null
   vis: { min: number; max: number } | { periodo: 'meio-dia' | 'dia' | 'fim-de-semana' } | null
   visEst: State
-  ab: { est: State; livre?: boolean; regras?: any[]; excecoes?: any[]; fechaNosDias?: number[]; fonte?: string }
-  res: { tipo: 'obrigatoria' | 'recomendada' | 'disponivel' | 'nao'; detalhe?: string } | null
+  ab: Hours & { livre?: boolean }
+  res: { tipo: 'obrigatoria' | 'recomendada' | 'condicional' | 'disponivel' | 'nao'; detalhe?: string } | null
   via?: string
   mun?: string
   /** 1 (fácil sem carro) a 4 (só de carro); null = desconhecido */
@@ -79,15 +79,30 @@ export type PPlace = {
   modo: 'ambos' | 'so-entrar' | 'livre'
   fora: { min: number; nota: string } | null
   /** Preço de adulto mais baixo citado no guia; adulto null = o guia não tem número */
-  preco: { adulto: number | null; gratis: boolean; texto: string | null; fonte: string | null; est: 'confirmado' | 'desconhecido' }
+  preco: { adulto: number | null; porData?: { de: string; ate?: string; adulto: number }[]; gratis: boolean; texto: string | null; fonte: string | null; est: 'confirmado' | 'desconhecido' }
 }
-/** Ingressos por pessoa: soma dos preços conhecidos e quantos ingressos pagos não têm preço no guia */
-export type Cost = { eur: number; unknown: number }
+export type HoursRule = { parte?: string; de?: string; ate?: string; datas?: string[]; dias?: number[]; abre?: string; fecha?: string | null; ultimaEntrada?: string; ultimaEntradaMinAntes?: number }
+export type Hours = {
+  est: State; regras?: HoursRule[]; excecoes?: { parte?: string; datas: string[]; fechado?: boolean; abre?: string; fecha?: string; nota?: string }[]
+  fechaNosDias?: (number | { parte?: string; dias: number[]; excetoFeriados?: boolean })[]
+  /** Épocas do ano em que não abre, "MM-DD" */
+  fechado?: { de: string; ate: string }[]; fonte?: string
+}
+/** Por adulto: soma dos ingressos com preço, quantos ingressos não têm preço e quantas atrações pagas opcionais ficam fora da soma */
+export type Cost = { eur: number; unknown: number; options: number }
+export type CostDetail = { included: { nome: string; eur: number }[]; unknown: string[]; options: { nome: string; eur: number | null; onde: string }[] }
+/** Atração paga dentro de um lugar de acesso livre. `aberto`: o que o guia sabe do horário nessa data. */
+export type PaidOption = { nome: string; lugar?: string; eur: number | null; texto?: string; fonte?: string; aberto?: string; fechado?: true }
 export type PBase = { id: string; nome: string; lat: number; lng: number }
-export type PRoute = { id: string; tipo: 'roteiro' | 'passeio'; nome: string; carro: string; dias: { dorme: string; escolha?: boolean; sugestoes?: string[]; paradas: { p: string; min: number | null; hora: string }[] }[] }
+export type PRoute = {
+  id: string; tipo: 'roteiro' | 'passeio'; nome: string; carro: string
+  /** Estações do ano para que foi pensado; "quando ir" do roteiro; janela da festa ou temporada de que depende ("MM-DD" ou "AAAA-MM-DD") */
+  epoca?: string[]; /** Hora de sair de casa, se o passeio a disser */ saida?: string; quando?: string; janela?: { de: string; ate: string }
+  dias: { dorme: string; escolha?: boolean; sugestoes?: string[]; paradas: { p: string; min: number | null; hora: string }[] }[]
+}
 
 export type Warn = {
-  /** fechado | fecha-cedo | abre-depois | horario-desconhecido | reserva | hora-marcada | feriado | feriado-local | transporte | ultima-volta | trecho-desconhecido | dia-longo | conducao | vigencia | sazonal | sem-duracao | vazio */
+  /** fechado | fecha-cedo | abre-depois | horario-desconhecido | reserva | hora-marcada | feriado | feriado-local | transporte | ultima-volta | sem-partida | saida-antecipada | trecho-desconhecido | dia-longo | conducao | vigencia | sazonal | sem-duracao | vazio */
   kind: string
   level: 'atencao' | 'info'
   text: string
@@ -95,8 +110,8 @@ export type Warn = {
   stop?: string
 }
 export type Row =
-  | { type: 'leg'; start: string; end: string; min: number; how: 'a-pe' | 'carro' | 'transporte' | 'desconhecido'; state: State; from: string; to: string; text: string; detail?: string; km?: number; alt?: string; opcoes?: import('../data/types').TransitOption[] }
-  | { type: 'visit'; start: string; end: string; min: number; state: State; why: string; stop: Stop; place: PPlace; open: { state: State; text: string }; booking?: string; fixed?: boolean; status?: 'feito' | 'pulado'; fora?: boolean; cost: { eur: number | null; state: State; text: string } }
+  | { type: 'leg'; start: string; end: string; min: number; how: 'a-pe' | 'carro' | 'transporte' | 'desconhecido'; state: State; from: string; to: string; text: string; detail?: string; km?: number; alt?: string; opcoes?: import('../data/types').TransitOption[]; /** Entra ou sai de Barcelona, ou corre fora dela */ fora?: true }
+  | { type: 'visit'; start: string; end: string; min: number; state: State; why: string; stop: Stop; place: PPlace; open: { state: State; text: string }; booking?: string; fixed?: boolean; status?: 'feito' | 'pulado'; fora?: boolean; cost: { eur: number | null; state: State; text: string }; options?: PaidOption[] }
   | { type: 'lunch'; start: string; end: string; min: number; state: 'recomendacao'; text: string }
   | { type: 'free'; start: string; end: string; min: number; text: string }
 export type PlanDay = {

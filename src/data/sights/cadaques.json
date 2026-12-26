@@ -233,7 +233,7 @@
       "name": "Paisagem e trilhas do Parque Natural de Cap de Creus",
       "photo": "sight-cadaques-parque",
       "text": [
-        "É o ponto mais a leste da Península Ibérica, onde os Pireneus afundam no mar. O parque natural, criado em 1998, protege rochas com cerca de 300 milhões de anos de história, esculpidas por água, sal e pela tramontana, o vento norte que passa dos 150 km/h.",
+        "É o ponto mais a leste da Península Ibérica, onde os Pireneus afundam no mar. O parque natural, criado em 1998, protege rochas com centenas de milhões de anos, esculpidas por água, sal e pela tramontana, o vento norte que passa dos 150 km/h.",
         "A vegetação é baixa e a sombra quase não existe. Na reserva integral da ponta é obrigatório andar só pelas trilhas sinalizadas, não se pode fazer fogo nem acampar, e o banho é indicado apenas nas calas Culip, Gentils e Jugadora.",
         "Reserve meio dia no mínimo, com água, chapéu e calçado fechado. Se ventar forte, evite a beira das falésias."
       ],
@@ -242,7 +242,7 @@
           "name": "Camí de Tudela até Cala Culip",
           "photo": "sight-cadaques-gran-masturbador",
           "text": [
-            "Itinerário 17 do parque: 2 km, cerca de 1 hora, dificuldade média; com os caminhos secundários, some uns 30 minutos. Começa no Paratge de Tudela, na estrada do farol, e desce até a cala.",
+            "Itinerário 17 do parque (Paratge de Tudela): circular, 4 km, 110 m de desnível, cerca de 1h30, fácil. Começa no Coll de ses Portes, na estrada do farol, e desce até a cala; a volta pelo Rec de Francalós é íngreme, e dá para voltar pelo mesmo caminho.",
             "No caminho está a Roca Cavallera, a mais famosa do parque, que inspirou o quadro O grande masturbador, de Dalí (1929). A área foi um Club Med, demolido entre 2007 e 2010 para devolver a paisagem."
           ]
         },
@@ -255,10 +255,10 @@
           ]
         },
         {
-          "name": "Itinerário da Cova de s'Infern",
+          "name": "A Cova de s'Infern",
           "photo": "sight-cadaques-cova-infern",
           "text": [
-            "Parte do itinerário 15, junto ao farol: 1,3 km, cerca de 1 hora, dificuldade média. É uma gruta aberta pela erosão, cujo nome talvez venha da cor avermelhada que ganha com os primeiros raios de sol.",
+            "Fica no percurso do itinerário 15, junto ao farol. É uma gruta aberta pela erosão, cujo nome talvez venha da cor avermelhada que ganha com os primeiros raios de sol.",
             "O terreno é pontiagudo, com falésias e passagens estreitas."
           ]
         },
@@ -266,7 +266,7 @@
           "name": "Volta da ponta do Cap de Creus",
           "photo": "sight-cadaques-punta",
           "text": [
-            "A volta mais exigente do itinerário 15: 2,4 km, cerca de 2 horas, dificuldade alta. Olha para a illa de s'Encalladora, com 600 metros, a maior ilhota da Catalunha."
+            "Itinerário 15 do parque: circular, 2,1 km, 100 m de desnível, cerca de 45 minutos, classificado como fácil, mas com trechos muito pedregosos. Olha para a illa de s'Encalladora, com 600 metros, a maior ilhota da Catalunha."
           ]
         },
         {
@@ -279,16 +279,20 @@
       ],
       "sources": [
         {
-          "name": "Parc Natural de Cap de Creus: folheto oficial dos itinerários 15 e 17",
-          "url": "https://empordaturisme.com/wp-content/uploads/2021/07/Itineraris-15-17-Cap-de-Creus-CAT1.pdf"
-        },
-        {
           "name": "Parcs Naturals de Catalunya: Cap de Creus",
-          "url": "https://parcsnaturals.gencat.cat/ca/cap-creus/"
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/inici/"
         },
         {
           "name": "Turismo de Cadaqués (oficial): folheto Cadaqués, Portlligat, Cap de Creus",
           "url": "https://www.visitcadaques.org/img/documents/Cadaques_CAT_CAST_ITA_Octubre_2023.pdf"
+        },
+        {
+          "name": "Parque Natural do Cap de Creus: folheto do itinerário 15",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/15.PNCC-PUNTA-CAP-CREUS-cat.pdf"
+        },
+        {
+          "name": "Parque Natural do Cap de Creus: folheto do itinerário 17",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/17.PNCC-TUDELA-cat.pdf"
         }
       ]
     },
@@ -299,7 +303,7 @@
       "text": [
         "O farol foi construído em meados do século XIX sobre a base de uma antiga torre de vigia, que alertava Cadaqués contra piratas, e continua funcionando.",
         "Junto a ele fica o Espai Cap de Creus, centro de informação e pequeno museu sobre o ambiente do parque, aberto conforme a temporada.",
-        "De Cadaqués são cerca de 8 km por uma única estrada estreita, com estacionamento perto do farol; na alta temporada pode haver restrições de acesso. A pé pelo caminho antigo são cerca de 8 km e 2 horas só de ida. No local, reserve pelo menos uma hora."
+        "De Cadaqués são cerca de 8 km por uma única estrada estreita. Em 2026, carros e motos não puderam ir até o farol nos dias de restrição (todos os dias em julho e agosto, das 9h30 às 21h30, além de datas na primavera, em junho, em setembro e no outono): havia ônibus de traslado pago a partir do estacionamento gratuito do Corral d'en Morell. Confira as datas do ano no site do parque. A pé, o itinerário 19 tem 9,2 km e cerca de 3h15 só de ida. No local, reserve pelo menos uma hora."
       ],
       "look": [
         "As lâminas dobradas de rocha escura e os veios claros de pegmatita.",
@@ -317,7 +321,7 @@
           "name": "Caminho antigo de Cadaqués ao farol",
           "photo": "sight-cadaques-cami-far",
           "text": [
-            "Nome: Camí antic del Far. Liga Cadaqués ao farol em cerca de 8 km e 2 horas, dificuldade média, com acesso a algumas calas. Combine a volta de carro antes de sair, ou calcule o dobro."
+            "Itinerário 19 do parque, que segue o caminho antigo: 9,2 km, cerca de 3h15, dificuldade moderada, com acesso a algumas calas. São números só de ida: resolva a volta antes de sair."
           ]
         },
         {
@@ -330,12 +334,16 @@
       ],
       "sources": [
         {
-          "name": "Parc Natural de Cap de Creus: folheto oficial dos itinerários 15 e 17",
-          "url": "https://empordaturisme.com/wp-content/uploads/2021/07/Itineraris-15-17-Cap-de-Creus-CAT1.pdf"
-        },
-        {
           "name": "Turismo de Cadaqués (oficial): folheto Cadaqués, Portlligat, Cap de Creus",
           "url": "https://www.visitcadaques.org/img/documents/Cadaques_CAT_CAST_ITA_Octubre_2023.pdf"
+        },
+        {
+          "name": "Parque Natural do Cap de Creus: folheto do itinerário 19",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/19.PNCC-CADAQUES-CAP-CREUS-cast.pdf"
+        },
+        {
+          "name": "Parque Natural do Cap de Creus: como chegar",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/gaudeix-del-parc/com-accedir-hi/"
         }
       ]
     },
@@ -489,7 +497,7 @@
           "name": "Camí antic até o Cap de Creus",
           "photo": null,
           "text": [
-            "Para um dia de caminhada: cerca de 8 km e 2 horas de ida até o farol, dificuldade média. Folheto e mapa no site do parque e no posto de turismo."
+            "Para um dia de caminhada: 9,2 km e cerca de 3h15 de ida até o farol (itinerário 19), dificuldade moderada. Folheto e mapa no site do parque e no posto de turismo."
           ]
         }
       ],
@@ -499,12 +507,12 @@
           "url": "https://visorando.com/en/walk-cadaques-el-far-de-cala-nans/"
         },
         {
-          "name": "Parc Natural de Cap de Creus: folheto oficial dos itinerários 15 e 17",
-          "url": "https://empordaturisme.com/wp-content/uploads/2021/07/Itineraris-15-17-Cap-de-Creus-CAT1.pdf"
-        },
-        {
           "name": "Turismo de Cadaqués (oficial): folheto Cadaqués, Portlligat, Cap de Creus",
           "url": "https://www.visitcadaques.org/img/documents/Cadaques_CAT_CAST_ITA_Octubre_2023.pdf"
+        },
+        {
+          "name": "Parque Natural do Cap de Creus: folheto do itinerário 19",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/19.PNCC-CADAQUES-CAP-CREUS-cast.pdf"
         }
       ]
     }

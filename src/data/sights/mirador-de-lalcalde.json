@@ -90,9 +90,13 @@
       "photo": "sight-mirador-de-lalcalde-castelo",
       "text": [
         "O castelo está a poucos passos, no topo da montanha. A fortificação nasceu em 1640, durante a revolta catalã, e a construção atual foi feita na segunda metade do século XVIII, pelo engenheiro militar Juan Martín Cermeño. Ali o presidente da Generalitat Lluís Companys foi fuzilado em 1940, e desde 2007 o lugar pertence à prefeitura.",
-        "Para montar o passeio, você pode chegar de teleférico, visitar o castelo e descer pelos jardins. Abaixo do mirante, a grande esplanada no alto dos Jardins de Joan Brossa é a continuação natural da caminhada."
+        "Para montar o passeio, você pode chegar de teleférico (pago), visitar o castelo (também pago: 12 €, 8 € reduzido) e descer pelos jardins. Abaixo do mirante, a grande esplanada no alto dos Jardins de Joan Brossa é a continuação natural da caminhada."
       ],
       "sources": [
+        {
+          "name": "Castelo de Montjuïc (oficial): informações práticas",
+          "url": "https://ajuntament.barcelona.cat/castelldemontjuic/es/la-visita/informacion-practica"
+        },
         {
           "name": "Wikipédia em inglês: Montjuïc Castle",
           "url": "https://en.wikipedia.org/wiki/Montju%C3%AFc_Castle"

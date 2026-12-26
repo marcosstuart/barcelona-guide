@@ -1,0 +1,4676 @@
+{
+  "passeio:sitges": {
+    "why": [
+      "O dia mais fácil do guia: trem, mar e nenhuma pressa. O fio é caminhar da estação até a igreja sobre o mar, ver um pouco de arte antes do almoço e deixar a tarde para a praia.",
+      "Serve para quem quer descansar de Barcelona sem complicação, inclusive com crianças. Comparado a Tossa de Mar, há menos muralha e enseada, e mais vida de vila e museu."
+    ],
+    "history": [
+      "Sitges foi por séculos uma vila pequena de pescadores e vinhedos. No século XIX, moradores que tinham feito fortuna nas Américas voltaram e ergueram as casas de indianos que você vê no caminho da estação ao centro.",
+      "No fim do século, o pintor Santiago Rusiñol montou aqui o Cau Ferrat e puxou artistas e intelectuais atrás dele. Alguns anos depois, o colecionador americano Charles Deering construiu o Maricel ao lado. Por isso os museus, a igreja e o mar ficam todos no mesmo promontório: uma parada puxa a outra."
+    ],
+    "curiosities": [
+      "“Cau” quer dizer toca, refúgio, e “ferrat” lembra a coleção de ferros forjados de Rusiñol.",
+      "Em 1894, dois quadros de El Greco que Rusiñol comprara em Paris foram recebidos em Sitges com um cortejo festivo.",
+      "A igreja atual, começada em 1665, é a terceira no mesmo lugar: antes houve uma românica e uma gótica.",
+      "Deering rompeu com Miquel Utrillo, que dirigiu as obras do Maricel, e foi embora em 1921 levando a coleção."
+    ],
+    "links": [
+      {
+        "label": "Sitges",
+        "to": "/catalunha/sitges",
+        "href": "https://www.sitgesanytime.com/"
+      },
+      {
+        "label": "Sant Bartomeu i Santa Tecla",
+        "to": "/catalunha/sitges#ver-igreja-de-sant-bartomeu-i-santa-tecla"
+      },
+      {
+        "label": "Cau Ferrat",
+        "to": "/catalunha/sitges#ver-museu-do-cau-ferrat",
+        "href": "https://museusdesitges.cat/en/museum/cau-ferrat/cau-ferrat-museum",
+        "note": "fecha às segundas"
+      },
+      {
+        "label": "Maricel",
+        "to": "/catalunha/sitges#ver-museu-de-maricel",
+        "href": "https://museusdesitges.cat/"
+      },
+      {
+        "label": "Palau de Maricel",
+        "to": "/catalunha/sitges#ver-palau-de-maricel",
+        "href": "https://museusdesitges.cat/en/museum/palau-de-maricel/palau-de-maricel",
+        "note": "só com visita guiada"
+      },
+      {
+        "label": "Centro antigo",
+        "to": "/catalunha/sitges#ver-ruas-do-centro-antigo"
+      },
+      {
+        "label": "calçadão à beira-mar",
+        "to": "/catalunha/sitges#ver-passeig-maritim"
+      },
+      {
+        "label": "Praia",
+        "to": "/catalunha/sitges#ver-praias-de-sant-sebastia-e-da-fragata"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Sitges Anytime: percurso pelo centro histórico",
+        "url": "https://www.sitgesanytime.com/en/experiencies/route-through-the-old-town-of-sitges/"
+      },
+      {
+        "name": "Museus de Sitges: Museu del Cau Ferrat",
+        "url": "https://museusdesitges.cat/en/museum/cau-ferrat/cau-ferrat-museum"
+      },
+      {
+        "name": "Museus de Sitges: Palau de Maricel",
+        "url": "https://museusdesitges.cat/en/museum/palau-de-maricel/palau-de-maricel"
+      },
+      {
+        "name": "Diputació de Barcelona: patrimônio de Sitges",
+        "url": "https://patrimonicultural.diba.cat/print/pdf/node/68217"
+      }
+    ]
+  },
+  "passeio:montserrat": {
+    "why": [
+      "A escapada clássica: uma montanha que não parece com nenhuma outra e um mosteiro que é símbolo da Catalunha. A ordem do dia foge da multidão: basílica cedo, museu e almoço enquanto os grupos chegam, montanha à tarde.",
+      "Vale para quem quer natureza sem carro e sem trilha obrigatória. É o passeio em que o próprio transporte, de teleférico ou cremalheira, já é parte da graça."
+    ],
+    "history": [
+      "A tradição conta que a imagem da Virgem foi achada numa gruta da montanha, a Santa Cova. O culto cresceu na Idade Média, os beneditinos fizeram ali um centro religioso e cultural, e Montserrat virou destino de peregrinação.",
+      "O mosteiro foi destruído nas guerras napoleônicas e reconstruído; por isso boa parte do que se vê é mais nova do que a imagem que se venera. Nos períodos de repressão, foi também um abrigo da língua e da cultura catalãs.",
+      "O passeio segue essa história na ordem: primeiro o santuário, depois o caminho até a gruta ou os mirantes de Sant Joan, para ver o lugar que deu origem a tudo."
+    ],
+    "curiosities": [
+      "A Moreneta é uma escultura românica do século XII, em madeira, com cerca de 95 centímetros.",
+      "A explicação mais aceita para o rosto escuro da imagem é a fumaça das velas acesas durante séculos.",
+      "O trem de cremalheira estreou em 1892, fechou em 1957 e só voltou em 2003.",
+      "O teleférico, inaugurado em 1930, conserva boa parte do maquinário alemão original.",
+      "A Escolania, o coro de meninos do mosteiro, é citada em documentos desde a Idade Média."
+    ],
+    "links": [
+      {
+        "label": "Montserrat",
+        "to": "/catalunha/montserrat",
+        "href": "https://www.montserratvisita.com/"
+      },
+      {
+        "label": "Basílica",
+        "to": "/catalunha/montserrat#ver-basilica-e-la-moreneta",
+        "href": "https://abadiamontserrat.cat/",
+        "note": "reserve o acesso à imagem"
+      },
+      {
+        "label": "La Moreneta",
+        "to": "/catalunha/montserrat#ver-basilica-e-la-moreneta",
+        "href": "https://abadiamontserrat.cat/",
+        "note": "reserve o acesso à imagem"
+      },
+      {
+        "label": "museu",
+        "to": "/catalunha/montserrat#ver-museu-de-montserrat",
+        "href": "https://www.museudemontserrat.cat/"
+      },
+      {
+        "label": "Funicular de Sant Joan",
+        "to": "/catalunha/montserrat#ver-funicular-de-sant-joan-e-mirantes",
+        "href": "https://www.cremallerademontserrat.cat/"
+      },
+      {
+        "label": "Santa Cova",
+        "to": "/catalunha/montserrat#ver-santa-cova"
+      },
+      {
+        "label": "Aeri",
+        "to": "/catalunha/montserrat#ver-cremalheira-ou-teleferico",
+        "href": "https://aeridemontserrat.com/"
+      },
+      {
+        "label": "trem de cremalheira",
+        "to": "/catalunha/montserrat#ver-cremalheira-ou-teleferico",
+        "href": "https://www.cremallerademontserrat.cat/"
+      },
+      {
+        "label": "Escolania",
+        "to": "/catalunha/montserrat#ver-escolania-de-montserrat",
+        "href": "https://abadiamontserrat.cat/",
+        "note": "confirme se canta no dia"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Wikipédia em catalão: Mare de Déu de Montserrat (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Mare_de_D%C3%A9u_de_Montserrat"
+      },
+      {
+        "name": "Wikipédia em catalão: Escolania de Montserrat (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Escolania_de_Montserrat"
+      },
+      {
+        "name": "Wikipédia em catalão: Cremallera de Montserrat (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Cremallera_de_Montserrat"
+      },
+      {
+        "name": "Wikipédia em catalão: Aeri de Montserrat (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Aeri_de_Montserrat"
+      }
+    ]
+  },
+  "passeio:girona": {
+    "why": [
+      "É o passeio de cidade histórica mais completo sem carro. O percurso sobe da estação pelo rio até a catedral e volta descendo pelas muralhas, sem repetir caminho.",
+      "Para quem gosta de andar e de história em camadas: romana, judaica, medieval e a cidade colorida à beira do Onyar."
+    ],
+    "history": [
+      "Girona nasceu como a Gerunda romana, num ponto de passagem para a França, e viveu cercada de muralhas. A catedral ocupa o alto onde houve um templo romano, e o bairro judeu cresceu logo abaixo, em torno do antigo eixo romano.",
+      "A comunidade judaica foi um centro intelectual importante até a expulsão de 1492. Depois a cidade atravessou cercos, os mais duros na guerra contra Napoleão.",
+      "Quando a muralha deixou de ser necessária, os trechos que sobraram viraram passeio. Fechar o dia por cima deles é rever, de cima, tudo o que você visitou."
+    ],
+    "curiosities": [
+      "O Pont de les Peixateries Velles, de ferro vermelho, foi construído em 1877 pela empresa de Gustave Eiffel, anos antes da torre de Paris.",
+      "Os Banhos Árabes não são árabes: são um prédio românico do fim do século XII que copiou o modelo do norte da África.",
+      "A obra gótica da catedral começou em 1312, mas a fachada é barroca e suas esculturas só chegaram na década de 1960.",
+      "As cores atuais das casas do Onyar foram escolhidas pelos artistas Enric Ansesa e Jaume Faixó, na recuperação iniciada em 1982."
+    ],
+    "links": [
+      {
+        "label": "Girona",
+        "to": "/catalunha/girona",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "Onyar",
+        "to": "/catalunha/girona#ver-casas-do-rio-onyar"
+      },
+      {
+        "label": "Pontes",
+        "to": "/catalunha/girona#ver-pont-de-les-peixateries-velles"
+      },
+      {
+        "label": "Barri Vell",
+        "to": "/catalunha/girona#ver-pujada-de-sant-domenec-e-barri-vell"
+      },
+      {
+        "label": "Catedral",
+        "to": "/catalunha/girona#ver-catedral-e-escadaria"
+      },
+      {
+        "label": "Sant Feliu",
+        "to": "/catalunha/girona#ver-basilica-de-sant-feliu"
+      },
+      {
+        "label": "Call Jueu",
+        "to": "/catalunha/girona#ver-call-jueu"
+      },
+      {
+        "label": "Museu de História dos Judeus",
+        "to": "/catalunha/girona#ver-museu-de-historia-dos-judeus",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "museu dos judeus",
+        "to": "/catalunha/girona#ver-museu-de-historia-dos-judeus",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "muralhas",
+        "to": "/catalunha/girona#ver-passeio-pelas-muralhas"
+      },
+      {
+        "label": "banhos árabes",
+        "to": "/catalunha/girona#ver-banys-arabs"
+      },
+      {
+        "label": "Temps de Flors",
+        "to": "/catalunha/girona#ver-temps-de-flors"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Wikipédia em catalão: Muralles de Girona (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Muralles_de_Girona"
+      },
+      {
+        "name": "Wikipédia em catalão: Call de Girona (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Call_de_Girona"
+      },
+      {
+        "name": "Gran Enciclopèdia Catalana: Catedral de Girona",
+        "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/catedral-de-girona"
+      },
+      {
+        "name": "Wikipédia em catalão: Pont de les Peixateries Velles (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Pont_de_les_Peixateries_Velles"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: Banhos árabes de Girona",
+        "url": "https://patrimoni.gencat.cat/en/node/1333"
+      }
+    ]
+  },
+  "passeio:figueres": {
+    "why": [
+      "O passeio existe por causa de um museu, e o resto se organiza em volta do horário do ingresso: trem de manhã, Dalí, almoço na Rambla e, à tarde, uma fortaleza enorme que quase ninguém visita.",
+      "Ideal para dia de chuva e para quem quer arte sem precisar de carro. Se você também quer a casa do pintor e a paisagem que ele pintava, o passeio não basta: veja o roteiro Na terra de Dalí."
+    ],
+    "history": [
+      "Dalí nasceu em Figueres em 1904. O antigo teatro municipal, onde ele decidiu fazer o seu museu, pegou fogo no fim da Guerra Civil e ficou anos em ruínas. A proposta do prefeito é de 1961, e o museu abriu em 1974.",
+      "Dalí está enterrado ali, na cripta sob o palco, e viveu os últimos anos na torre ao lado. Museu, casa natal e centro ficam a poucos minutos uns dos outros.",
+      "O Castell de Sant Ferran conta a outra história de Figueres: a de cidade de fronteira. Foi começado em 1753 para vigiar a passagem para a França."
+    ],
+    "curiosities": [
+      "A Torre Galatea, vermelha e coroada de ovos gigantes, é na verdade o último resto visível da muralha medieval, a antiga Torre Gorgot.",
+      "No pátio do museu, que era a plateia do teatro, há um Cadillac onde chove por dentro.",
+      "O Castell de Sant Ferran é o maior monumento da Catalunha em dimensões, com cerca de 32 hectares.",
+      "Em 1939, o castelo recebeu a última sessão do parlamento da República em solo espanhol."
+    ],
+    "links": [
+      {
+        "label": "Figueres",
+        "to": "/catalunha/figueres",
+        "href": "https://visitfigueres.cat/"
+      },
+      {
+        "label": "Teatro-Museu Dalí",
+        "to": "/catalunha/figueres#ver-teatro-museu-dali",
+        "href": "https://www.salvador-dali.org/en/visit/dali-theatre-museum/",
+        "note": "compre o ingresso antes"
+      },
+      {
+        "label": "Teatro-Museu",
+        "to": "/catalunha/figueres#ver-teatro-museu-dali",
+        "href": "https://www.salvador-dali.org/en/visit/dali-theatre-museum/",
+        "note": "compre o ingresso antes"
+      },
+      {
+        "label": "seção de joias",
+        "to": "/catalunha/figueres#ver-teatro-museu-dali",
+        "href": "https://www.salvador-dali.org/en/visit/dali-theatre-museum/",
+        "note": "a seção de joias fica no complexo do museu"
+      },
+      {
+        "label": "Rambla",
+        "to": "/catalunha/figueres#ver-la-rambla-e-centro-historico"
+      },
+      {
+        "label": "Castell de Sant Ferran",
+        "to": "/catalunha/figueres#ver-castelo-de-sant-ferran",
+        "href": "https://castellsantferran.com/"
+      },
+      {
+        "label": "centro histórico",
+        "to": "/catalunha/figueres#ver-la-rambla-e-centro-historico"
+      },
+      {
+        "label": "Na terra de Dalí",
+        "to": "/roteiros/na-terra-de-dali"
+      },
+      {
+        "label": "Cadaqués",
+        "to": "/catalunha/cadaques",
+        "href": "https://www.visitcadaques.org/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Fundação Gala-Salvador Dalí",
+        "url": "https://www.salvador-dali.org/en/visit/dali-theatre-museum/"
+      },
+      {
+        "name": "Wikipédia em catalão: Teatre-Museu Dalí (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Teatre-Museu_Dal%C3%AD"
+      },
+      {
+        "name": "Wikipédia em catalão: Torre Gorgot (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Torre_Gorgot"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: Castelo de Sant Ferran",
+        "url": "https://patrimoni.gencat.cat/en/node/31802"
+      }
+    ]
+  },
+  "passeio:tarragona": {
+    "why": [
+      "Um dia de Roma junto ao mar. A programação começa lá embaixo, no anfiteatro e no circo, sobe até as muralhas e a catedral e desce de novo pela Rambla Nova: a cidade é uma escada, e essa ordem poupa pernas.",
+      "Para quem gosta de ruínas que se entendem sem guia, inclusive crianças. Tem praia ao lado, coisa que Girona não tem."
+    ],
+    "history": [
+      "Tarraco foi base militar de Roma contra Cartago e se tornou a capital de uma grande província da Hispânia. O alto do morro era o fórum provincial; logo abaixo ficava o circo, e junto ao mar, fora das muralhas, o anfiteatro.",
+      "A cidade medieval e a moderna cresceram em cima disso: a Plaça de la Font ocupa a antiga arena do circo, e há casas apoiadas nas arquibancadas. A catedral ergue-se onde ficava o recinto do templo ao imperador Augusto.",
+      "O conjunto romano é Patrimônio Mundial da UNESCO desde 2000."
+    ],
+    "curiosities": [
+      "As muralhas começaram no fim do século III a.C. e estão entre as primeiras grandes obras romanas na Península Ibérica.",
+      "Em 259, o bispo Frutuoso e dois diáconos foram executados no anfiteatro; no século VI ergueu-se uma basílica na arena em memória deles.",
+      "O circo tinha cerca de 325 metros de comprimento e, o que é incomum, ficava dentro da cidade.",
+      "O aqueduto chamado Pont del Diable, nos arredores, foi montado com blocos assentados a seco, sem argamassa."
+    ],
+    "links": [
+      {
+        "label": "Tarragona",
+        "to": "/catalunha/tarragona",
+        "href": "https://www.tarragonaturisme.cat/"
+      },
+      {
+        "label": "Anfiteatro",
+        "to": "/catalunha/tarragona#ver-anfiteatro-romano",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "circo",
+        "to": "/catalunha/tarragona#ver-circo-romano-e-pretorio",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "Muralhas",
+        "to": "/catalunha/tarragona#ver-muralhas-romanas-e-passeig-arqueologic",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "Catedral",
+        "to": "/catalunha/tarragona#ver-catedral-de-tarragona-e-claustro",
+        "href": "https://catedraldetarragona.com/"
+      },
+      {
+        "label": "Part Alta",
+        "to": "/catalunha/tarragona#ver-part-alta-o-nucleo-historico"
+      },
+      {
+        "label": "Rambla Nova",
+        "to": "/catalunha/tarragona#ver-rambla-nova"
+      },
+      {
+        "label": "Balcó del Mediterrani",
+        "to": "/catalunha/tarragona#ver-balco-del-mediterrani"
+      },
+      {
+        "label": "Santa Tecla",
+        "to": "/catalunha/santa-tecla",
+        "href": "https://www.tarragonaturisme.cat/"
+      },
+      {
+        "label": "praia",
+        "to": "/catalunha/tarragona#ver-praias-miracle-arrabassada-e-tamarit"
+      },
+      {
+        "label": "El Serrallo",
+        "to": "/catalunha/tarragona",
+        "href": "https://www.tarragonaturisme.cat/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Wikipédia em catalão: Amfiteatre de Tarragona (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Amfiteatre_de_Tarragona"
+      },
+      {
+        "name": "Tarragona Turisme: Pretório e circo romano",
+        "url": "https://tarragonaturisme.cat/en/monument/praetorium-and-roman-circus-mht"
+      },
+      {
+        "name": "Museu d’Història de Tarragona: monumentos",
+        "url": "https://www.tarragona.cat/patrimoni/museu-historia/monuments"
+      }
+    ]
+  },
+  "passeio:portaventura": {
+    "why": [
+      "Aqui não há fio histórico: é um dia de parque. A ordem da programação existe para fugir das filas, com as montanhas-russas logo na abertura e shows e água nas horas quentes.",
+      "Para adolescentes, fãs de velocidade e famílias com crianças que já cumprem as alturas mínimas."
+    ],
+    "history": [
+      "O parque abriu em 1995, entre Salou e Vila-seca, na Costa Daurada, pensado para somar diversão às férias de praia. Ferrari Land veio em 2017.",
+      "O passeio dentro dele é uma volta por “mundos” temáticos: Mediterrâneo, Polynesia, China, México e Far West, com a SésamoAventura para os pequenos."
+    ],
+    "curiosities": [
+      "Ferrari Land, o parque da marca italiana aqui, não deve ser confundido com o Ferrari World, que fica em Abu Dhabi.",
+      "Para as grandes montanhas-russas, a altura mínima costuma ser de 1,40 m; há opções a partir de cerca de 1,05 m.",
+      "Um trenzinho liga algumas das áreas temáticas e poupa caminhada no fim do dia."
+    ],
+    "links": [
+      {
+        "label": "PortAventura",
+        "to": "/catalunha/portaventura#ver-portaventura-park-e-as-areas-tematicas",
+        "href": "https://www.portaventuraworld.com/",
+        "note": "ingressos pela internet"
+      },
+      {
+        "label": "montanhas-russas",
+        "to": "/catalunha/portaventura#ver-montanhas-russas-emblematicas"
+      },
+      {
+        "label": "espetáculos",
+        "to": "/catalunha/portaventura#ver-espetaculos-e-desfiles"
+      },
+      {
+        "label": "Ferrari Land",
+        "to": "/catalunha/portaventura#ver-ferrari-land",
+        "href": "https://www.portaventuraworld.com/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Wikipédia em inglês: PortAventura Park (apoio)",
+        "url": "https://en.wikipedia.org/wiki/PortAventura_Park"
+      },
+      {
+        "name": "PortAventura World: requisitos das atrações",
+        "url": "https://www.portaventuraworld.com/en/rides/requirements"
+      }
+    ]
+  },
+  "passeio:tossa-de-mar": {
+    "why": [
+      "A Costa Brava em um dia e sem carro. O percurso começa na parte antiga, no alto do cabo, desce para uma enseada e termina na praia, na ordem que o ônibus permite.",
+      "Para quem quer mar com um pouco de história. Comparada a Sitges, é mais rochosa, mais cenográfica e mais longe."
+    ],
+    "history": [
+      "A Vila Vella nasceu de uma carta de povoamento de 1187, dada pelo abade do mosteiro de Ripoll, que já previa um recinto fortificado no monte. As muralhas protegiam os moradores dos ataques vindos do mar.",
+      "O farol, no ponto mais alto, ocupa o lugar do antigo castelo. Lá de cima se entende o resto do dia: a praia grande de um lado, o Codolar do outro, encostado na muralha.",
+      "No século XX, a paisagem atraiu artistas estrangeiros, e a filmagem de Pandora, com Ava Gardner, em 1950, pôs Tossa no mapa."
+    ],
+    "curiosities": [
+      "A Vila Vella é apontada como o único povoado medieval fortificado ainda de pé no litoral catalão.",
+      "A atriz Ava Gardner ganhou uma estátua na parte antiga, lembrança das filmagens de 1950.",
+      "O farol começou a funcionar em 1917, para iluminar um trecho escuro da costa entre os faróis de Calella e Palamós.",
+      "Desde 1999 o farol opera sozinho; as salas livres viraram um centro sobre os faróis do Mediterrâneo."
+    ],
+    "links": [
+      {
+        "label": "Tossa de Mar",
+        "to": "/catalunha/tossa-de-mar",
+        "href": "https://visittossa.com/"
+      },
+      {
+        "label": "Vila Vella",
+        "to": "/catalunha/tossa-de-mar#ver-vila-vella-e-muralhas-medievais"
+      },
+      {
+        "label": "muralhas",
+        "to": "/catalunha/tossa-de-mar#ver-vila-vella-e-muralhas-medievais"
+      },
+      {
+        "label": "farol",
+        "to": "/catalunha/tossa-de-mar#ver-far-de-tossa",
+        "href": "https://visittossa.com/en/cultural-heritage/art-and-culture/tossas-lighthouse/"
+      },
+      {
+        "label": "Es Codolar",
+        "to": "/catalunha/tossa-de-mar#ver-platja-d-es-codolar"
+      },
+      {
+        "label": "Camí de Ronda",
+        "to": "/catalunha/tossa-de-mar#ver-caminhadas-costeiras-e-cami-de-ronda"
+      },
+      {
+        "label": "Praia",
+        "to": "/catalunha/tossa-de-mar#ver-platja-gran"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Gran Enciclopèdia Catalana: castelo e Vila Vella de Tossa",
+        "url": "https://www.enciclopedia.cat/catalunya-romanica/castell-i-vila-vella-tossa-de-mar"
+      },
+      {
+        "name": "Wikipédia em catalão: Far de Tossa (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Far_de_Tossa"
+      },
+      {
+        "name": "Visit Tossa: o farol",
+        "url": "https://visittossa.com/en/cultural-heritage/art-and-culture/tossas-lighthouse/"
+      }
+    ]
+  },
+  "passeio:montblanc": {
+    "why": [
+      "Junta duas coisas da mesma Idade Média que ficam a dez minutos uma da outra: um mosteiro onde reis foram enterrados e uma vila que ainda vive dentro das muralhas.",
+      "Poblet vem primeiro porque tem horários mais rígidos; Montblanc, com almoço e volta a pé, ocupa o resto do dia sem pressa. Para quem tem carro e gosta de pedra e silêncio."
+    ],
+    "history": [
+      "Poblet foi fundado em 1150 por doação de Ramon Berenguer IV, na época em que os cistercienses organizavam terras, fé e economia nesta parte da Catalunha.",
+      "No século XIV, o rei Pere III, o Cerimonioso, fez de Poblet o panteão da dinastia e o cercou de muralhas. O mesmo rei mandou fortificar as principais vilas durante a guerra contra Castela, e Montblanc ergueu as suas, com a ajuda dos moradores.",
+      "Mosteiro e vila contam, juntos, como essa região era governada e defendida."
+    ],
+    "curiosities": [
+      "Os túmulos reais de Poblet ficam suspensos sobre dois grandes arcos, e você passa por baixo deles.",
+      "Os sepulcros foram violados depois de 1835; os restos só voltaram a Poblet em 1952.",
+      "A muralha de Montblanc tem cerca de 1.500 metros de perímetro e umas trinta torres.",
+      "Segundo a tradição recolhida pelo folclorista Joan Amades, foi em Montblanc que São Jorge matou o dragão. A vila celebra isso em abril desde 1987."
+    ],
+    "links": [
+      {
+        "label": "Poblet",
+        "to": "/catalunha/mosteiros#ver-igreja-e-claustro-de-poblet",
+        "href": "https://www.poblet.cat/"
+      },
+      {
+        "label": "Montblanc",
+        "to": "/catalunha/montblanc",
+        "href": "https://www.montblancmedieval.cat/"
+      },
+      {
+        "label": "Plaça Major",
+        "to": "/catalunha/montblanc#ver-placa-major-e-ruas-do-centro"
+      },
+      {
+        "label": "Santa Maria",
+        "to": "/catalunha/montblanc#ver-igreja-de-santa-maria-la-major"
+      },
+      {
+        "label": "muralhas",
+        "to": "/catalunha/montblanc#ver-muralhas-medievais-e-torres",
+        "href": "https://www.montblancmedieval.cat/que-fer/visita-lliure-a-la-muralla"
+      },
+      {
+        "label": "muralha",
+        "to": "/catalunha/montblanc#ver-muralhas-medievais-e-torres",
+        "href": "https://www.montblancmedieval.cat/que-fer/visita-lliure-a-la-muralla"
+      },
+      {
+        "label": "Rota do Cister",
+        "to": "/catalunha/mosteiros",
+        "href": "https://www.larutadelcister.info/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Mosteiro de Poblet: história",
+        "url": "https://www.poblet.cat/ca/el-monument/historia/"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: Poblet",
+        "url": "https://patrimoni.gencat.cat/en/collection/royal-monastery-santa-maria-de-poblet"
+      },
+      {
+        "name": "Montblanc Medieval: visita à muralha",
+        "url": "https://www.montblancmedieval.cat/que-fer/visita-lliure-a-la-muralla"
+      },
+      {
+        "name": "Setmana Medieval de Montblanc: programa",
+        "url": "https://www.setmanamedieval.cat/programa/"
+      }
+    ]
+  },
+  "passeio:santes-creus": {
+    "why": [
+      "O passeio para quem quer um mosteiro cisterciense sem multidão e um almoço à mesa como programa principal. No inverno, a combinação é quase perfeita: claustro de manhã, calçots em Valls depois.",
+      "É mais curto e mais calmo que Montblanc e Poblet. Sem vontade de almoço demorado, escolha o outro."
+    ],
+    "history": [
+      "Santes Creus é um dos três grandes mosteiros da Rota do Cister e guardou reis antes de Poblet virar panteão: Pere el Gran, morto em 1285, e Jaume II com Blanca d’Anjou estão na igreja. Por isso há aqui também um palácio real.",
+      "Valls, a poucos quilômetros, é a capital da região e a terra de duas tradições catalãs: a calçotada e os castells. O dia passa do silêncio monástico para a mesa barulhenta."
+    ],
+    "curiosities": [
+      "A restauração de 2010 revelou que os restos de Pere el Gran tinham chegado intactos, caso único entre os reis da Coroa de Aragão, assim como os de Blanca d’Anjou.",
+      "A origem dos calçots é atribuída pela tradição a um camponês de Valls, o Xat de Benaiges, no fim do século XIX, mas não há documento que prove.",
+      "A Grande Festa da Calçotada de Valls existe desde 1982 e acontece no último domingo de janeiro.",
+      "Valls é considerada o berço dos castells, e a Plaça del Blat é chamada de quilômetro zero das torres humanas."
+    ],
+    "links": [
+      {
+        "label": "Santes Creus",
+        "to": "/catalunha/mosteiros#ver-igreja-e-claustro-de-santes-creus",
+        "href": "https://patrimoni.gencat.cat/ca/monuments/monuments/reial-monestir-de-santes-creus",
+        "note": "fecha às segundas"
+      },
+      {
+        "label": "igreja",
+        "to": "/catalunha/mosteiros#ver-igreja-e-claustro-de-santes-creus",
+        "href": "https://patrimoni.gencat.cat/ca/monuments/monuments/reial-monestir-de-santes-creus",
+        "note": "fecha às segundas"
+      },
+      {
+        "label": "claustro",
+        "to": "/catalunha/mosteiros#ver-igreja-e-claustro-de-santes-creus",
+        "href": "https://patrimoni.gencat.cat/ca/monuments/monuments/reial-monestir-de-santes-creus",
+        "note": "fecha às segundas"
+      },
+      {
+        "label": "Valls",
+        "href": "https://www.valls.cat/"
+      },
+      {
+        "label": "Rota do Cister",
+        "to": "/catalunha/mosteiros",
+        "href": "https://www.larutadelcister.info/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Patrimoni Cultural da Generalitat: Santes Creus",
+        "url": "https://patrimoni.gencat.cat/en/collection/royal-monastery-santes-creus"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: guia de Santes Creus (PDF)",
+        "url": "https://patrimoni.gencat.cat/en/monuments/content/download/2303/file/Guide%20of%20visit%20English"
+      },
+      {
+        "name": "3Cat: a origem da calçotada",
+        "url": "https://www.3cat.cat/3catinfo/lorigen-de-la-calcotada-com-va-neixer-una-de-les-festes-que-mes-ens-identifica/noticia/3395814/"
+      },
+      {
+        "name": "Wikipédia em inglês: Calçot (apoio)",
+        "url": "https://en.wikipedia.org/wiki/Cal%C3%A7ot"
+      },
+      {
+        "name": "Ara: a história dos Xiquets de Valls",
+        "url": "https://en.ara.cat/misc/glory-uncertainty-and-history-of-the-xiquets-valls_1_5541518.html"
+      },
+      {
+        "name": "3Cat: Valls abre o museu casteller",
+        "url": "https://www.3cat.cat/3catinfo/valls-estrena-el-museu-casteller-de-catalunya-mon-casteller/noticia-amp/3248645/"
+      }
+    ]
+  },
+  "passeio:besalu-garrotxa": {
+    "why": [
+      "Um dia de duas metades: pedra medieval de manhã e lava à tarde. Besalú fica no caminho para a Garrotxa, por isso a ordem quase se impõe.",
+      "Para quem quer natureza sem trilha difícil e não se importa em dirigir. É um dia longo; se preferir calma, faça o roteiro Outono nos vulcões."
+    ],
+    "history": [
+      "Besalú foi sede de um condado independente na Alta Idade Média e controlava a passagem do rio Fluvià pela ponte fortificada. Teve uma comunidade judaica importante, de que restou o mikvé, o banho ritual.",
+      "O mesmo rio desce da Garrotxa, uma região moldada por vulcões ao longo de milhares de anos. A Fageda d’en Jordà é um bosque de faias que cresceu sobre um derrame de lava do vulcão Croscat.",
+      "Santa Pau, no meio do caminho, foi sede de uma baronia poderosa e continua fechada dentro da muralha: é o almoço com o sabor da terra, os fesols."
+    ],
+    "curiosities": [
+      "A ponte de Besalú que você atravessa é uma reconstrução dos anos 1960: em 1939, na Guerra Civil, dois arcos foram dinamitados.",
+      "O mikvé de Besalú foi descoberto por acaso em 1964.",
+      "A Fageda cresce a apenas uns 550 metros de altitude, muito abaixo do que se espera de um bosque de faias.",
+      "A lava deixou o chão da Fageda tão ondulado que ele nunca serviu para lavoura, o que ajudou a salvar o bosque."
+    ],
+    "links": [
+      {
+        "label": "Besalú",
+        "to": "/catalunha/besalu",
+        "href": "https://besalu.cat/"
+      },
+      {
+        "label": "ponte",
+        "to": "/catalunha/besalu#ver-pont-vell-a-ponte-medieval-fortificada"
+      },
+      {
+        "label": "judiaria",
+        "to": "/catalunha/besalu#ver-antigo-bairro-judaico"
+      },
+      {
+        "label": "praças",
+        "to": "/catalunha/besalu#ver-placa-major-e-ruas-do-centro-historico"
+      },
+      {
+        "label": "Santa Pau",
+        "to": "/catalunha/garrotxa#ver-santa-pau"
+      },
+      {
+        "label": "Fageda d’en Jordà",
+        "to": "/catalunha/garrotxa#ver-fageda-d-en-jorda",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/"
+      },
+      {
+        "label": "Fageda",
+        "to": "/catalunha/garrotxa#ver-fageda-d-en-jorda",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/"
+      },
+      {
+        "label": "Croscat",
+        "to": "/catalunha/garrotxa#ver-vulcao-croscat"
+      },
+      {
+        "label": "Outono nos vulcões",
+        "to": "/roteiros/outono-nos-vulcoes"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Patrimoni Cultural da Generalitat: Besalú",
+        "url": "https://patrimoni.gencat.cat/en/collection/besalu"
+      },
+      {
+        "name": "Wikipédia em catalão: Pont de Besalú (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Pont_de_Besal%C3%BA"
+      },
+      {
+        "name": "Parque Natural da Garrotxa: itinerários",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num1/index.html"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: Santa Pau",
+        "url": "https://patrimoni.gencat.cat/en/node/11465"
+      }
+    ]
+  },
+  "passeio:emporda": {
+    "why": [
+      "Duas vilas de pedra e um mergulho: o resumo do Empordà num dia. Peratallada e Pals ficam a poucos quilômetros uma da outra, e Calella está no caminho para o mar.",
+      "Para quem tem carro e quer paisagem e mesa mais do que monumento. Com uma noite em Begur, vira outro passeio, muito melhor."
+    ],
+    "history": [
+      "Peratallada quer dizer pedra talhada: a vila se assenta numa rocha de arenito, cortada para fazer ruas, fossos e defesas em volta do castelo.",
+      "Pals ocupa uma elevação sobre a planície dos arrozais. O castelo ficou arruinado na guerra do século XV, e o rei mandou usar as pedras na igreja e nas muralhas, preservando a torre como vigia.",
+      "Depois das duas vilas do interior, Calella de Palafrugell mostra o outro lado da mesma região: as casas de pescadores viradas para o mar."
+    ],
+    "curiosities": [
+      "A Torre de les Hores ganhou o nome por causa do pequeno campanário que recebeu no fim do século XV.",
+      "O escritor Josep Pla, nascido em Palafrugell, escreveu que Pals merecia cem visitas pela paisagem.",
+      "O castelo de Peratallada já aparece em documentos de 1065 e hoje é propriedade particular."
+    ],
+    "links": [
+      {
+        "label": "Peratallada",
+        "to": "/catalunha/peratallada-pals#ver-ruas-de-pedra-e-passagens-estreitas",
+        "href": "https://www.visitforallac.cat/"
+      },
+      {
+        "label": "Pals",
+        "to": "/catalunha/peratallada-pals#ver-recinte-gotic-e-ruas-do-nucleo-antigo",
+        "href": "https://www.visitpals.com/"
+      },
+      {
+        "label": "arrozais",
+        "to": "/catalunha/peratallada-pals#ver-arrozais-e-paisagem-agricola"
+      },
+      {
+        "label": "Calella de Palafrugell",
+        "to": "/catalunha/begur#ver-calella-de-palafrugell-e-antigas-casas-de-pescadores",
+        "href": "https://visitpalafrugell.cat/"
+      },
+      {
+        "label": "Begur",
+        "to": "/catalunha/begur",
+        "href": "https://visitbegur.cat/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Patrimoni Cultural da Generalitat: Peratallada",
+        "url": "https://patrimoni.gencat.cat/en/collection/medieval-village-peratallada"
+      },
+      {
+        "name": "Gran Enciclopèdia Catalana: Pals",
+        "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/pals"
+      },
+      {
+        "name": "Visit Pals: a vila medieval",
+        "url": "https://www.visitpals.com/ca/descobrir/vila-medieval/"
+      }
+    ]
+  },
+  "passeio:rupit": {
+    "why": [
+      "Uma vila de pedra com uma caminhada de verdade, mas curta, que termina num penhasco com cachoeira. A ponte suspensa abre o dia e a trilha vem antes do almoço, quando há mais luz.",
+      "Para quem quer campo e sossego, com carro. É o passeio mais sensível à chuva: em seca não há cascata, com piso molhado não há segurança."
+    ],
+    "history": [
+      "Rupit cresceu num território de montanha, de lavoura, gado e madeira, o Collsacabra, um planalto cortado por falésias. O castelo, hoje em ruínas, mostrava quem mandava ali.",
+      "A riera que passa sob a ponte suspensa é a mesma que, uns 3 km adiante, despenca da beira do planalto no Salt de Sallent, rumo à represa de Susqueda. Seguir a trilha é seguir o riacho do povoado até a queda."
+    ],
+    "curiosities": [
+      "A ponte suspensa foi construída em 1945 por artesãos do próprio povoado: dois ferreiros, um pedreiro e um ajudante.",
+      "O Salt de Sallent tem mais de 100 metros de queda.",
+      "O itinerário oficial até o salto tem 3 km e 100 metros de desnível."
+    ],
+    "links": [
+      {
+        "label": "Rupit",
+        "to": "/catalunha/rupit",
+        "href": "https://www.rupitpruit.cat/"
+      },
+      {
+        "label": "ponte suspensa",
+        "to": "/catalunha/rupit#ver-ponte-suspensa-de-rupit"
+      },
+      {
+        "label": "Salt de Sallent",
+        "to": "/catalunha/rupit#ver-percurso-ate-o-salt-de-sallent",
+        "href": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/2-itinerari-del-salt-del-sallent.html"
+      },
+      {
+        "label": "Vic",
+        "to": "/passeios/vic",
+        "href": "https://www.victurisme.cat/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Ajuntament de Rupit i Pruit: ponte suspensa",
+        "url": "https://www.rupitpruit.cat/turisme/llocs-dinteres/pont-penjat.html"
+      },
+      {
+        "name": "Ajuntament de Rupit i Pruit: itinerário do Salt de Sallent",
+        "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/2-itinerari-del-salt-del-sallent.html"
+      }
+    ]
+  },
+  "passeio:vall-de-nuria": {
+    "why": [
+      "O passeio em que chegar é o programa. Não há estrada até o santuário: sobe-se de trem de cremalheira desde Ribes de Freser, e lá em cima o dia gira em volta do lago.",
+      "Para famílias e para quem quer alta montanha sem caminhar muito. Exige madrugar; quem puder, dorme em Ribes."
+    ],
+    "history": [
+      "O vale foi por séculos terra de pastoreio e de passagem pelos Pireneus. Um documento de 1162 já cita um abrigo para peregrinos ao lado da capela, e a tradição liga a imagem da Virgem a São Gil, que teria vivido ali.",
+      "Em 1931 chegou o trem de cremalheira, que abriu o vale ao turismo sem precisar de estrada. É por isso que santuário, lago e trilhas continuam juntos num lugar sem carros."
+    ],
+    "curiosities": [
+      "São 12,5 quilômetros de linha e 1.059 metros de desnível; a cremalheira só entra em ação a partir do km 5,5.",
+      "Há um apeadeiro, Rialb, onde o trem só para a pedido.",
+      "A fachada atual do santuário só ficou pronta em 1946, e o campanário em 1964.",
+      "A Mare de Déu de Núria é considerada a padroeira do Pirineu catalão."
+    ],
+    "links": [
+      {
+        "label": "Ribes de Freser",
+        "to": "/catalunha/vall-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "trem de cremalheira",
+        "to": "/catalunha/vall-de-nuria#ver-trem-de-cremalheira-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "Trem de cremalheira",
+        "to": "/catalunha/vall-de-nuria#ver-trem-de-cremalheira-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "Núria",
+        "to": "/catalunha/vall-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "santuário",
+        "to": "/catalunha/vall-de-nuria#ver-santuario-de-nuria"
+      },
+      {
+        "label": "lago",
+        "to": "/catalunha/vall-de-nuria#ver-lago-e-paisagem"
+      },
+      {
+        "label": "Ribes",
+        "to": "/catalunha/vall-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "Vic",
+        "to": "/passeios/vic",
+        "href": "https://www.victurisme.cat/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Wikipédia em catalão: Cremallera de Núria (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Cremallera_de_N%C3%BAria"
+      },
+      {
+        "name": "Vall de Núria: o santuário",
+        "url": "https://pirineu365.cat/valldenuria/estacio/santuari/"
+      }
+    ]
+  },
+  "passeio:la-molina": {
+    "why": [
+      "Um dia de neve a partir de casa. Tudo na programação é contra o relógio: passe e equipamento comprados antes, almoço cedo e volta antes da fila.",
+      "Para quem nunca esquiou e quer uma aula, ou para quem esquia e só tem um dia. Com um fim de semana, o roteiro Neve sem carro rende muito mais."
+    ],
+    "history": [
+      "La Molina é a pioneira do esqui na Catalunha, e cresceu junto com o trem que sobe até a Cerdanya: há uma estação a 1.500 m, abaixo da base de esqui, a 1.700 m.",
+      "A vizinha Masella, aberta em 1967, liga-se a ela pelo alto do maciço da Tosa d’Alp. Juntas formam o domínio Alp 2500."
+    ],
+    "curiosities": [
+      "O Alp 2500 é anunciado como o maior domínio esquiável dos Pireneus, com cerca de 145 km de pistas.",
+      "O topo de Masella, na Tosa, está a 2.535 metros.",
+      "É uma das poucas estações da Catalunha a que se chega de trem, na linha que sai de Barcelona."
+    ],
+    "links": [
+      {
+        "label": "La Molina",
+        "to": "/catalunha/la-molina-masella",
+        "href": "https://pirineu365.cat/lamolina/inici/"
+      },
+      {
+        "label": "Masella",
+        "to": "/catalunha/la-molina-masella#ver-esqui-alpino-e-snowboard",
+        "href": "https://www.masella.com/"
+      },
+      {
+        "label": "Neve sem carro",
+        "to": "/roteiros/neve-fim-de-semana"
+      }
+    ],
+    "sources": [
+      {
+        "name": "La Molina: domínio Alp 2500",
+        "url": "https://pirineu365.cat/en/lamolina/resort/alp2500/"
+      },
+      {
+        "name": "Masella: ficha técnica",
+        "url": "https://www.masella.com/ca/paginas/fitxa-tecnica"
+      }
+    ]
+  },
+  "passeio:colonia-guell": {
+    "why": [
+      "Meio dia para entender Gaudí antes ou depois da Sagrada Família. A cripta é o ensaio, e a volta pela colônia mostra para quem ela foi feita.",
+      "É o passeio mais curto e barato do guia, ótimo para quem já viu o essencial de Barcelona. Não é um parque nem uma igreja monumental: é um vilarejo operário real."
+    ],
+    "history": [
+      "Em 1890, Eusebi Güell levou a sua indústria têxtil do bairro de Sants para Santa Coloma de Cervelló, longe dos conflitos trabalhistas da cidade. Em volta da fábrica ergueu casas, escola, cooperativa e espaços culturais: um pequeno povoado.",
+      "Para a igreja, encomendada em 1898, chamou Gaudí. Os outros edifícios são sobretudo de Joan Rubió e Francesc Berenguer, colaboradores próximos dele.",
+      "A primeira pedra da igreja foi posta em 1908, mas a família parou de financiar em 1914. Só a nave de baixo, a cripta, foi concluída e benzida em 1915. A fábrica fechou em 1973, e o conjunto foi recuperado depois."
+    ],
+    "curiosities": [
+      "A igreja planejada teria uma cúpula de 40 metros; o que existe é só o andar de baixo.",
+      "A cripta foi um laboratório de soluções estruturais, como arcos catenários e colunas inclinadas, que Gaudí levou depois à Sagrada Família.",
+      "A cripta é Patrimônio Mundial da UNESCO desde 2005.",
+      "A colônia tinha médico, farmácia, escola, comércio, teatro e cooperativa."
+    ],
+    "links": [
+      {
+        "label": "Colònia Güell",
+        "href": "https://gaudicoloniaguell.org/en/",
+        "note": "ingresso da cripta pela internet"
+      },
+      {
+        "label": "cripta",
+        "href": "https://gaudicoloniaguell.org/en/",
+        "note": "ingresso da cripta pela internet"
+      },
+      {
+        "label": "Centro de visitantes",
+        "href": "https://gaudicoloniaguell.org/en/",
+        "note": "ingresso da cripta pela internet"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Cripta Gaudí, Colònia Güell: história",
+        "url": "https://gaudicoloniaguell.org/en/history/"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: Colònia Güell",
+        "url": "https://patrimoni.gencat.cat/en/node/11006"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: a cripta",
+        "url": "https://patrimoni.gencat.cat/en/node/1362"
+      },
+      {
+        "name": "Diputació de Barcelona: patrimônio da Colònia Güell",
+        "url": "https://patrimonicultural.diba.cat/print/pdf/node/64775"
+      }
+    ]
+  },
+  "passeio:penedes": {
+    "why": [
+      "O passeio do brinde: de trem, para ninguém ficar de motorista. Uma vinícola de manhã, almoço sem pressa e, se houver fôlego, uma segunda, menor, para comparar.",
+      "Para adultos que gostam de saber como se faz o que bebem. Funciona muito bem com chuva, porque as caves são subterrâneas."
+    ],
+    "history": [
+      "Sant Sadurní d’Anoia é a capital do cava, o espumante catalão feito com segunda fermentação dentro da própria garrafa. A família Raventós conta que Josep Raventós fez ali o primeiro, em 1872, depois de conhecer a região de Champagne.",
+      "Poucos anos depois, a praga da filoxera devastou os vinhedos. A reconstrução veio com mais força: a Codorníu encomendou ao arquiteto Josep Puig i Cadafalch as suas novas instalações, e o cava virou a indústria da cidade.",
+      "Por isso o dia alterna caves e vila: elas cresceram juntas."
+    ],
+    "curiosities": [
+      "A paternidade do primeiro cava em 1872 é a versão mais repetida, mas há quem a conteste.",
+      "As caves modernistas da Codorníu, de Puig i Cadafalch, são monumento protegido; o mesmo arquiteto assina a Casa Amatller, no Passeig de Gràcia.",
+      "As uvas tradicionais do cava têm nomes locais: macabeo, xarel·lo e parellada."
+    ],
+    "links": [
+      {
+        "label": "Sant Sadurní d’Anoia",
+        "href": "https://santsadurni.cat/"
+      },
+      {
+        "label": "Sant Sadurní",
+        "href": "https://santsadurni.cat/"
+      },
+      {
+        "label": "vinícola",
+        "href": "https://www.codorniu.com/",
+        "note": "visita com hora marcada"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Raventós: as origens",
+        "url": "https://www.raventos.com/origins"
+      },
+      {
+        "name": "Penedès Turisme: Sant Sadurní",
+        "url": "https://www.penedesturisme.cat/en/node/300"
+      },
+      {
+        "name": "Diputació de Barcelona: caves Codorníu",
+        "url": "https://patrimonicultural.diba.cat/print/pdf/node/99226"
+      },
+      {
+        "name": "Institut d’Estudis Catalans: a filoxera e o cava (PDF)",
+        "url": "https://publicacions.iec.cat/repository/pdf/00000342/00000010.pdf"
+      }
+    ]
+  },
+  "passeio:vic": {
+    "why": [
+      "Um dia de cidade do interior, sem monumento famoso e com muita vida local. A programação encaixa a praça e o mercado de manhã, o templo e a catedral antes do almoço e o museu depois.",
+      "Para quem gosta de mercado, embutido e arte medieval. Vá numa terça ou num sábado: é o que muda o passeio."
+    ],
+    "history": [
+      "Vic é a capital da comarca de Osona, e a Plaça Major já era lugar de mercado ao ar livre antes de haver casas em volta. A cidade cresceu em torno dessa esplanada.",
+      "O templo romano passou séculos escondido dentro do antigo castelo dos Montcada, usado como prisão. Só apareceu quando a prisão foi demolida, em 1882.",
+      "Pouco depois, em 1891, o bispo Josep Morgades abriu o Museu Episcopal, que reuniu a arte das igrejas da região, sobretudo românica e gótica."
+    ],
+    "curiosities": [
+      "O templo romano sobreviveu justamente por estar embutido nas paredes medievais.",
+      "O museu guarda cerca de 29 mil peças; hoje se apresenta como Museu de Arte Medieval (MEV).",
+      "A llonganissa de Vic tem indicação geográfica protegida e leva só sal e pimenta-do-reino como temperos.",
+      "A cura da llonganissa dura no mínimo 45 dias, e a névoa da planície de Vic é parte da receita."
+    ],
+    "links": [
+      {
+        "label": "Vic",
+        "href": "https://www.victurisme.cat/"
+      },
+      {
+        "label": "Plaça Major",
+        "href": "https://www.victurisme.cat/"
+      },
+      {
+        "label": "Templo romano",
+        "href": "https://www.victurisme.cat/"
+      },
+      {
+        "label": "Catedral",
+        "href": "https://www.victurisme.cat/"
+      },
+      {
+        "label": "MEV",
+        "href": "https://museuartmedieval.cat/"
+      },
+      {
+        "label": "museu episcopal",
+        "href": "https://museuartmedieval.cat/"
+      },
+      {
+        "label": "Museu de arte medieval",
+        "href": "https://museuartmedieval.cat/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Patrimoni Cultural da Generalitat: templo romano de Vic",
+        "url": "https://patrimoni.gencat.cat/en/node/11871"
+      },
+      {
+        "name": "Ajuntament de Vic: rota turística",
+        "url": "https://guia.vic.cat/enmapa/doc/ruta_turistica/20.pdf"
+      },
+      {
+        "name": "Gran Enciclopèdia Catalana: Museu Episcopal de Vic",
+        "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/museu-episcopal-de-vic"
+      },
+      {
+        "name": "Governo do Reino Unido: registro da IGP Llonganissa de Vic",
+        "url": "https://www.gov.uk/protected-food-drink-names/salchichon-de-vic-slash-llonganissa-de-vic"
+      },
+      {
+        "name": "Nació Digital: regulamento da IGP Llonganissa de Vic",
+        "url": "https://naciodigital.cat/osona/economia/agricultura-aprova-el-nou-reglament-de-la-igp-llonganissa-de-vic.html"
+      }
+    ]
+  },
+  "passeio:cardona": {
+    "why": [
+      "Um dia de uma só história: o sal. De manhã você vê a fortaleza que ele pagou e, por dentro da montanha, de onde ele vinha (ou o contrário, conforme o horário reservado).",
+      "Para quem quer algo diferente de tudo, ótimo com crianças. Precisa de carro e de reserva para a mina."
+    ],
+    "history": [
+      "A montanha de sal é explorada desde o Neolítico. O lucro do sal fez dos senhores de Cardona uma das linhagens mais poderosas da Coroa de Aragão, e o castelo no alto vigiava essa riqueza. Ao lado dele, a igreja românica de Sant Vicenç servia a uma comunidade de cônegos protegida pela família.",
+      "Mais tarde o castelo perdeu a função de residência e virou praça de guerra, cercado de baluartes. Na Guerra de Sucessão, foi a última fortaleza catalã a se render, em 18 de setembro de 1714, uma semana depois de Barcelona.",
+      "No século XX, o engenheiro Emili Viader encontrou sais de potássio, e a mina industrial funcionou até 1990. A visita de hoje ocupa esse antigo recinto mineiro."
+    ],
+    "curiosities": [
+      "Já na Antiguidade, o escritor Aulo Gélio falava de uma grande montanha de sal puro que crescia à medida que se tirava dela.",
+      "A parte mais antiga do castelo é a Torre de la Minyona, ligada a uma lenda sobre a filha dos senhores que teria sido presa ali por amar um chefe muçulmano.",
+      "Orson Welles usou o castelo como cenário de um filme.",
+      "A montanha é um diapiro: uma massa de sal que sobe de baixo da terra e aflora na superfície."
+    ],
+    "links": [
+      {
+        "label": "Castelo",
+        "href": "https://cardonaturisme.cat/visita/castell-de-cardona"
+      },
+      {
+        "label": "Sant Vicenç",
+        "href": "https://cardonaturisme.cat/visita/castell-de-cardona"
+      },
+      {
+        "label": "Montanha de sal",
+        "href": "https://cardonaturisme.cat/visita-cardona/muntanya-de-sal/",
+        "note": "visita guiada com hora marcada"
+      },
+      {
+        "label": "montanha de sal",
+        "href": "https://cardonaturisme.cat/visita-cardona/muntanya-de-sal/",
+        "note": "visita guiada com hora marcada"
+      },
+      {
+        "label": "mina",
+        "href": "https://cardonaturisme.cat/visita-cardona/muntanya-de-sal/",
+        "note": "visita guiada com hora marcada"
+      },
+      {
+        "label": "Cardona",
+        "href": "https://cardonaturisme.cat/"
+      },
+      {
+        "label": "Centro medieval",
+        "href": "https://cardonaturisme.cat/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Patrimoni Cultural da Generalitat: Castelo de Cardona",
+        "url": "https://patrimoni.gencat.cat/en/monuments/monuments/cardona-castle"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: Montanha de Sal",
+        "url": "https://patrimoni.gencat.cat/en/collection/cultural-park-salt-mountain-cardona"
+      },
+      {
+        "name": "Cardona Turisme",
+        "url": "https://cardonaturisme.cat/"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: guia do castelo (PDF)",
+        "url": "https://patrimoni.gencat.cat/en/monuments/content/download/726/file/Guide%20visit%20english"
+      }
+    ]
+  },
+  "roteiro:primeiro-fim-de-semana": {
+    "why": [
+      "É o roteiro para quem só tem dois dias e nunca esteve aqui. Um dia conta a cidade antiga, a pé até o mar; o outro conta Gaudí e o bairro que cresceu quando as muralhas caíram.",
+      "Fica de fora Montjuïc: se houver um terceiro dia, prefira o percurso Barcelona em três dias. A ordem vai do mais antigo ao mais novo, e termina sempre em lugar bom para sentar."
+    ],
+    "curiosities": [
+      "As muralhas que apertavam a cidade antiga só começaram a ser derrubadas em 1854; o Eixample do segundo dia nasceu daí.",
+      "A Boqueria começou como mercado ao ar livre junto às muralhas; o mercado atual foi inaugurado em 1840.",
+      "Santa Maria del Mar, começada em 1329, foi erguida em grande parte pela gente do bairro, com os carregadores do porto levando as pedras."
+    ],
+    "links": [
+      {
+        "label": "Bairro Gótico",
+        "to": "/lugar/barri-gotic"
+      },
+      {
+        "label": "Plaça Sant Jaume",
+        "to": "/lugar/barri-gotic#ver-placa-sant-jaume"
+      },
+      {
+        "label": "Plaça del Rei",
+        "to": "/lugar/barri-gotic#ver-placa-del-rei"
+      },
+      {
+        "label": "Catedral",
+        "to": "/lugar/barri-gotic#ver-catedral-de-barcelona",
+        "href": "https://catedralbcn.org/"
+      },
+      {
+        "label": "Rambla",
+        "to": "/lugar/la-rambla-boqueria"
+      },
+      {
+        "label": "Mercat de la Boqueria",
+        "to": "/lugar/la-rambla-boqueria#ver-mercat-de-la-boqueria",
+        "href": "https://www.boqueria.barcelona/",
+        "note": "fecha aos domingos"
+      },
+      {
+        "label": "Boqueria",
+        "to": "/lugar/la-rambla-boqueria#ver-mercat-de-la-boqueria",
+        "href": "https://www.boqueria.barcelona/",
+        "note": "fecha aos domingos"
+      },
+      {
+        "label": "El Born",
+        "to": "/lugar/el-born"
+      },
+      {
+        "label": "Carrer Montcada",
+        "to": "/lugar/el-born#ver-carrer-de-montcada"
+      },
+      {
+        "label": "antigo mercado",
+        "to": "/lugar/el-born#ver-el-born-centre-de-cultura-i-memoria"
+      },
+      {
+        "label": "Santa Maria del Mar",
+        "to": "/lugar/santa-maria-del-mar",
+        "href": "https://www.santamariadelmar.barcelona/"
+      },
+      {
+        "label": "Parc de la Ciutadella",
+        "to": "/lugar/parc-de-la-ciutadella"
+      },
+      {
+        "label": "Barceloneta",
+        "to": "/lugar/barceloneta"
+      },
+      {
+        "label": "museu da Plaça del Rei",
+        "to": "/lugar/barri-gotic#ver-muhba-museu-de-historia-de-barcelona",
+        "href": "https://www.barcelona.cat/museuhistoria/en/opening-hours"
+      },
+      {
+        "label": "Sagrada Família",
+        "to": "/lugar/sagrada-familia",
+        "href": "https://sagradafamilia.org/en/tickets",
+        "note": "ingresso com hora marcada"
+      },
+      {
+        "label": "Passeig de Gràcia",
+        "to": "/lugar/passeig-de-gracia"
+      },
+      {
+        "label": "La Pedrera",
+        "to": "/lugar/la-pedrera",
+        "href": "https://lapedrera.com/en/"
+      },
+      {
+        "label": "Casa Batlló",
+        "to": "/lugar/casa-batllo",
+        "href": "https://www.casabatllo.es/en/online-tickets/"
+      },
+      {
+        "label": "Casa Amatller",
+        "to": "/lugar/passeig-de-gracia#ver-casa-amatller",
+        "href": "https://amatller.org/en/"
+      },
+      {
+        "label": "Gràcia",
+        "to": "/lugar/gracia"
+      },
+      {
+        "label": "Park Güell",
+        "to": "/lugar/park-guell",
+        "href": "https://parkguell.barcelona/en/buy-tickets",
+        "note": "zona monumental com hora marcada"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Museu d’Història de Barcelona: horários e espaços",
+        "url": "https://www.barcelona.cat/museuhistoria/en/opening-hours"
+      },
+      {
+        "name": "Museu d’Història de Barcelona: El Born",
+        "url": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"
+      },
+      {
+        "name": "Sagrada Família: site oficial",
+        "url": "https://sagradafamilia.org/"
+      }
+    ]
+  },
+  "roteiro:gaudi-e-modernismo": {
+    "why": [
+      "Um fim de semana para comparar. No primeiro dia, três arquitetos quase porta a porta no Passeig de Gràcia e o Palau; no segundo, a Sagrada Família, o hospital de Sant Pau em frente e o parque de Gaudí.",
+      "Serve para quem já viu a cidade antiga e quer entender o Modernismo, não apenas fotografar. Quase tudo tem interior, então funciona com chuva."
+    ],
+    "history": [
+      "O Modernismo é a arquitetura da Barcelona que enriqueceu com a indústria e saiu das muralhas para o Eixample. Famílias burguesas disputavam fachadas no Passeig de Gràcia, e foi ali que Gaudí, Domènech i Montaner e Puig i Cadafalch acabaram vizinhos.",
+      "O mesmo movimento fez edifícios coletivos: o Palau, para um coro, e Sant Pau, um hospital. A Sagrada Família e o Park Güell mostram os dois extremos de Gaudí, a fé e a cidade-jardim."
+    ],
+    "curiosities": [
+      "La Pedrera quer dizer “a pedreira”: era um apelido por causa da fachada de pedra.",
+      "O Park Güell nasceu como loteamento de luxo, uma cidade-jardim que não vingou como condomínio.",
+      "O Palau de la Música foi construído entre 1905 e 1908 para o Orfeó Català.",
+      "A Casa Batlló não foi erguida do zero: Gaudí transformou um prédio de 1877."
+    ],
+    "links": [
+      {
+        "label": "La Pedrera",
+        "to": "/lugar/la-pedrera",
+        "href": "https://lapedrera.com/en/"
+      },
+      {
+        "label": "Passeig de Gràcia",
+        "to": "/lugar/passeig-de-gracia"
+      },
+      {
+        "label": "Casa Batlló",
+        "to": "/lugar/casa-batllo",
+        "href": "https://www.casabatllo.es/en/online-tickets/"
+      },
+      {
+        "label": "Amatller",
+        "to": "/lugar/passeig-de-gracia#ver-casa-amatller",
+        "href": "https://amatller.org/en/"
+      },
+      {
+        "label": "Lleó Morera",
+        "to": "/lugar/passeig-de-gracia#ver-casa-lleo-morera"
+      },
+      {
+        "label": "Palau de la Música",
+        "to": "/lugar/palau-de-la-musica",
+        "href": "https://www.palaumusica.cat/en",
+        "note": "visita guiada ou concerto"
+      },
+      {
+        "label": "Palau",
+        "to": "/lugar/palau-de-la-musica",
+        "href": "https://www.palaumusica.cat/en",
+        "note": "visita guiada ou concerto"
+      },
+      {
+        "label": "Sagrada Família",
+        "to": "/lugar/sagrada-familia",
+        "href": "https://sagradafamilia.org/en/tickets",
+        "note": "ingresso com hora marcada"
+      },
+      {
+        "label": "Avinguda de Gaudí",
+        "to": "/lugar/sant-pau"
+      },
+      {
+        "label": "Recinte Modernista de Sant Pau",
+        "to": "/lugar/sant-pau",
+        "href": "https://santpaubarcelona.org/en/"
+      },
+      {
+        "label": "Sant Pau",
+        "to": "/lugar/sant-pau",
+        "href": "https://santpaubarcelona.org/en/"
+      },
+      {
+        "label": "Park Güell",
+        "to": "/lugar/park-guell",
+        "href": "https://parkguell.barcelona/en/buy-tickets",
+        "note": "zona monumental com hora marcada"
+      },
+      {
+        "label": "Gràcia",
+        "to": "/lugar/gracia"
+      },
+      {
+        "label": "Casa Vicens",
+        "to": "/lugar/gracia",
+        "href": "https://casavicens.org/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Palau de la Música Catalana",
+        "url": "https://www.palaumusica.cat/en"
+      },
+      {
+        "name": "Recinte Modernista de Sant Pau",
+        "url": "https://santpaubarcelona.org/en/"
+      },
+      {
+        "name": "Park Güell: mais de cem anos de história",
+        "url": "https://parkguell.barcelona/en/park-guell/over-hundred-years-history"
+      },
+      {
+        "name": "Sagrada Família: site oficial",
+        "url": "https://sagradafamilia.org/"
+      }
+    ]
+  },
+  "roteiro:cidade-e-mar": {
+    "why": [
+      "A ideia é nunca ficar longe da água: um dia em Barcelona que desce do Born até a praia e outro em Sitges, a uma viagem de trem.",
+      "Para quem quer banho sem abrir mão de um pouco de cidade, entre primavera e outono."
+    ],
+    "curiosities": [
+      "A Barceloneta foi construída no século XVIII em terrenos ganhos ao mar, para pescadores e trabalhadores do porto.",
+      "A frente de praia que você vê foi aberta para os Jogos de 1992; antes era uma orla industrial.",
+      "O Arc de Triomf não celebra vitória militar: foi a porta de entrada da Exposição de 1888."
+    ],
+    "links": [
+      {
+        "label": "El Born",
+        "to": "/lugar/el-born"
+      },
+      {
+        "label": "antigo mercado",
+        "to": "/lugar/el-born#ver-el-born-centre-de-cultura-i-memoria"
+      },
+      {
+        "label": "mercado",
+        "to": "/lugar/el-born#ver-el-born-centre-de-cultura-i-memoria"
+      },
+      {
+        "label": "Carrer Montcada",
+        "to": "/lugar/el-born#ver-carrer-de-montcada"
+      },
+      {
+        "label": "Santa Maria del Mar",
+        "to": "/lugar/santa-maria-del-mar",
+        "href": "https://www.santamariadelmar.barcelona/"
+      },
+      {
+        "label": "Parc de la Ciutadella",
+        "to": "/lugar/parc-de-la-ciutadella"
+      },
+      {
+        "label": "Arc de Triomf",
+        "to": "/lugar/arc-de-triomf"
+      },
+      {
+        "label": "Barceloneta",
+        "to": "/lugar/barceloneta"
+      },
+      {
+        "label": "Sitges",
+        "to": "/catalunha/sitges",
+        "href": "https://www.sitgesanytime.com/"
+      },
+      {
+        "label": "igreja",
+        "to": "/catalunha/sitges#ver-igreja-de-sant-bartomeu-i-santa-tecla"
+      },
+      {
+        "label": "Cau Ferrat",
+        "to": "/catalunha/sitges#ver-museu-do-cau-ferrat",
+        "href": "https://museusdesitges.cat/en/museum/cau-ferrat/cau-ferrat-museum",
+        "note": "fecha às segundas"
+      },
+      {
+        "label": "Maricel",
+        "to": "/catalunha/sitges#ver-museu-de-maricel",
+        "href": "https://museusdesitges.cat/"
+      },
+      {
+        "label": "Palau de Maricel",
+        "to": "/catalunha/sitges#ver-palau-de-maricel",
+        "href": "https://museusdesitges.cat/en/museum/palau-de-maricel/palau-de-maricel",
+        "note": "só com visita guiada"
+      },
+      {
+        "label": "Born",
+        "to": "/lugar/el-born"
+      },
+      {
+        "label": "Sant Bartomeu i Santa Tecla",
+        "to": "/catalunha/sitges#ver-igreja-de-sant-bartomeu-i-santa-tecla"
+      },
+      {
+        "label": "calçadão à beira-mar",
+        "to": "/catalunha/sitges#ver-passeig-maritim"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Museu d’Història de Barcelona: El Born",
+        "url": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"
+      },
+      {
+        "name": "Sitges Anytime: percurso pelo centro histórico",
+        "url": "https://www.sitgesanytime.com/en/experiencies/route-through-the-old-town-of-sitges/"
+      }
+    ]
+  },
+  "roteiro:sem-gastar-muito": {
+    "why": [
+      "Dois dias sem comprar um ingresso: rua, parque, praça e vista. O primeiro fica no plano, da cidade romana ao Passeig de Sant Joan; o segundo sobe, de Montjuïc aos Bunkers, para ver tudo de cima.",
+      "Para quem está com o orçamento curto ou já pagou o bastante em museus. Exige pernas."
+    ],
+    "curiosities": [
+      "Os Bunkers foram uma bateria antiaérea da Guerra Civil e depois um bairro de barracas construído pelos próprios moradores.",
+      "O Mirador de l’Alcalde foi inaugurado em 1969 e homenageia o prefeito Porcioles, do período franquista.",
+      "O Parc de la Ciutadella ocupa o terreno da fortaleza que Filipe V mandou erguer para vigiar a cidade depois de 1714."
+    ],
+    "links": [
+      {
+        "label": "Bairro Gótico",
+        "to": "/lugar/barri-gotic"
+      },
+      {
+        "label": "muralha romana",
+        "to": "/lugar/barri-gotic#ver-muralhas-romanas"
+      },
+      {
+        "label": "Plaça del Rei",
+        "to": "/lugar/barri-gotic#ver-placa-del-rei"
+      },
+      {
+        "label": "Plaça Sant Felip Neri",
+        "to": "/lugar/barri-gotic#ver-ruas-medievais"
+      },
+      {
+        "label": "La Rambla",
+        "to": "/lugar/la-rambla-boqueria"
+      },
+      {
+        "label": "Boqueria",
+        "to": "/lugar/la-rambla-boqueria#ver-mercat-de-la-boqueria",
+        "href": "https://www.boqueria.barcelona/",
+        "note": "fecha aos domingos"
+      },
+      {
+        "label": "El Born",
+        "to": "/lugar/el-born"
+      },
+      {
+        "label": "mercado",
+        "to": "/lugar/el-born#ver-el-born-centre-de-cultura-i-memoria"
+      },
+      {
+        "label": "Santa Maria del Mar",
+        "to": "/lugar/santa-maria-del-mar",
+        "href": "https://www.santamariadelmar.barcelona/"
+      },
+      {
+        "label": "Fossar de les Moreres",
+        "to": "/lugar/el-born"
+      },
+      {
+        "label": "Parc de la Ciutadella",
+        "to": "/lugar/parc-de-la-ciutadella"
+      },
+      {
+        "label": "Arc de Triomf",
+        "to": "/lugar/arc-de-triomf"
+      },
+      {
+        "label": "Passeig de Sant Joan",
+        "to": "/lugar/passeig-de-sant-joan"
+      },
+      {
+        "label": "Plaça d’Espanya",
+        "to": "/lugar/placa-espanya-mnac#ver-placa-d-espanya"
+      },
+      {
+        "label": "MNAC",
+        "to": "/lugar/placa-espanya-mnac#ver-mnac",
+        "href": "https://www.museunacional.cat/en"
+      },
+      {
+        "label": "Jardins de Montjuïc",
+        "to": "/lugar/montjuic#ver-jardins-de-montjuic"
+      },
+      {
+        "label": "Mirador de l’Alcalde",
+        "to": "/lugar/mirador-de-lalcalde"
+      },
+      {
+        "label": "Praças de Gràcia",
+        "to": "/lugar/gracia"
+      },
+      {
+        "label": "Gràcia",
+        "to": "/lugar/gracia"
+      },
+      {
+        "label": "Bunkers del Carmel",
+        "to": "/lugar/bunkers-del-carmel",
+        "href": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira",
+        "note": "confirme o horário de acesso"
+      },
+      {
+        "label": "Montjuïc",
+        "to": "/lugar/montjuic"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Museu d’Història de Barcelona: Turó de la Rovira",
+        "url": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira"
+      },
+      {
+        "name": "Museu d’Història de Barcelona: El Born",
+        "url": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"
+      },
+      {
+        "name": "Museu d’Història de Barcelona: horários e espaços",
+        "url": "https://www.barcelona.cat/museuhistoria/en/opening-hours"
+      }
+    ]
+  },
+  "roteiro:dias-de-chuva": {
+    "why": [
+      "Dois dias de teto. O primeiro é sobre luz: vitrais da Sagrada Família, pavilhões de Sant Pau, a sala do Palau e a nave de Santa Maria del Mar. O segundo é de museu pela manhã e uma casa de Gaudí à tarde.",
+      "Para quando a previsão estraga praia e parque. Reserve antes: com chuva, todo mundo tem a mesma ideia."
+    ],
+    "curiosities": [
+      "Sant Pau foi um hospital de verdade, financiado em grande parte pelo legado do banqueiro Pau Gil, e seus pavilhões se ligam por túneis.",
+      "O MNAC ocupa o Palácio Nacional, construído para a Exposição de 1929.",
+      "O Palau de la Música e Sant Pau são do mesmo arquiteto, Lluís Domènech i Montaner."
+    ],
+    "links": [
+      {
+        "label": "Sagrada Família",
+        "to": "/lugar/sagrada-familia",
+        "href": "https://sagradafamilia.org/en/tickets",
+        "note": "ingresso com hora marcada"
+      },
+      {
+        "label": "Sant Pau",
+        "to": "/lugar/sant-pau",
+        "href": "https://santpaubarcelona.org/en/"
+      },
+      {
+        "label": "Palau de la Música",
+        "to": "/lugar/palau-de-la-musica",
+        "href": "https://www.palaumusica.cat/en",
+        "note": "visita guiada ou concerto"
+      },
+      {
+        "label": "Palau",
+        "to": "/lugar/palau-de-la-musica",
+        "href": "https://www.palaumusica.cat/en",
+        "note": "visita guiada ou concerto"
+      },
+      {
+        "label": "Santa Maria del Mar",
+        "to": "/lugar/santa-maria-del-mar",
+        "href": "https://www.santamariadelmar.barcelona/"
+      },
+      {
+        "label": "MNAC",
+        "to": "/lugar/placa-espanya-mnac#ver-mnac",
+        "href": "https://www.museunacional.cat/en"
+      },
+      {
+        "label": "La Pedrera",
+        "to": "/lugar/la-pedrera",
+        "href": "https://lapedrera.com/en/"
+      },
+      {
+        "label": "Casa Batlló",
+        "to": "/lugar/casa-batllo",
+        "href": "https://www.casabatllo.es/en/online-tickets/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Recinte Modernista de Sant Pau",
+        "url": "https://santpaubarcelona.org/en/"
+      },
+      {
+        "name": "Palau de la Música Catalana",
+        "url": "https://www.palaumusica.cat/en"
+      },
+      {
+        "name": "Sagrada Família: site oficial",
+        "url": "https://sagradafamilia.org/"
+      }
+    ]
+  },
+  "roteiro:neve-fim-de-semana": {
+    "why": [
+      "O fim de semana de neve para quem não tem carro, possível porque a mesma linha de trem serve as duas paradas: um dia nas pistas de La Molina, uma noite em Ribes de Freser e um dia no vale de Núria.",
+      "Para famílias e iniciantes. Quem esquia muito aproveita melhor dois dias em La Molina e Masella."
+    ],
+    "history": [
+      "A linha que sobe de Barcelona para a Cerdanya fez destes vales o primeiro destino de neve dos catalães: La Molina é a estação pioneira, e Ribes é a porta do cremalheira de Núria, aberto em 1931."
+    ],
+    "curiosities": [
+      "Não há estrada até Núria: sem o cremalheira, só a pé.",
+      "São 1.059 metros de desnível entre Ribes e o vale.",
+      "La Molina e Masella formam o domínio Alp 2500, ligado pelo alto do maciço da Tosa d’Alp."
+    ],
+    "links": [
+      {
+        "label": "La Molina",
+        "to": "/catalunha/la-molina-masella",
+        "href": "https://pirineu365.cat/lamolina/inici/"
+      },
+      {
+        "label": "Vall de Núria",
+        "to": "/catalunha/vall-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "Núria",
+        "to": "/catalunha/vall-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "Ribes de Freser",
+        "to": "/catalunha/vall-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "Trem de cremalheira",
+        "to": "/catalunha/vall-de-nuria#ver-trem-de-cremalheira-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "santuário",
+        "to": "/catalunha/vall-de-nuria#ver-santuario-de-nuria"
+      },
+      {
+        "label": "lago",
+        "to": "/catalunha/vall-de-nuria#ver-lago-e-paisagem"
+      },
+      {
+        "label": "Masella",
+        "to": "/catalunha/la-molina-masella#ver-esqui-alpino-e-snowboard",
+        "href": "https://www.masella.com/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "La Molina: domínio Alp 2500",
+        "url": "https://pirineu365.cat/en/lamolina/resort/alp2500/"
+      },
+      {
+        "name": "Wikipédia em catalão: Cremallera de Núria (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Cremallera_de_N%C3%BAria"
+      },
+      {
+        "name": "Vall de Núria: o santuário",
+        "url": "https://pirineu365.cat/valldenuria/estacio/santuari/"
+      }
+    ]
+  },
+  "roteiro:romanos-e-montanhas-russas": {
+    "why": [
+      "Um acordo de família: ruínas para os adultos no primeiro dia, parque para os mais novos no segundo. A noite em Tarragona ou Salou evita duas viagens a partir de Barcelona.",
+      "Para quem viaja com crianças maiores ou adolescentes. Se ninguém liga para montanha-russa, faça o passeio Tarragona romana."
+    ],
+    "curiosities": [
+      "Gladiadores e bigas de um lado, montanhas-russas do outro: o anfiteatro e o parque estão a poucos quilômetros, separados por quase dois mil anos.",
+      "O anfiteatro de Tarraco foi em parte talhado na própria rocha da encosta.",
+      "PortAventura abriu em 1995, e Ferrari Land em 2017."
+    ],
+    "links": [
+      {
+        "label": "Tarragona",
+        "to": "/catalunha/tarragona",
+        "href": "https://www.tarragonaturisme.cat/"
+      },
+      {
+        "label": "Anfiteatro",
+        "to": "/catalunha/tarragona#ver-anfiteatro-romano",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "circo romano",
+        "to": "/catalunha/tarragona#ver-circo-romano-e-pretorio",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "circo",
+        "to": "/catalunha/tarragona#ver-circo-romano-e-pretorio",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "Muralhas",
+        "to": "/catalunha/tarragona#ver-muralhas-romanas-e-passeig-arqueologic",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "muralhas",
+        "to": "/catalunha/tarragona#ver-muralhas-romanas-e-passeig-arqueologic",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "Catedral",
+        "to": "/catalunha/tarragona#ver-catedral-de-tarragona-e-claustro",
+        "href": "https://catedraldetarragona.com/"
+      },
+      {
+        "label": "Part Alta",
+        "to": "/catalunha/tarragona#ver-part-alta-o-nucleo-historico"
+      },
+      {
+        "label": "Rambla Nova",
+        "to": "/catalunha/tarragona#ver-rambla-nova"
+      },
+      {
+        "label": "Balcó del Mediterrani",
+        "to": "/catalunha/tarragona#ver-balco-del-mediterrani"
+      },
+      {
+        "label": "PortAventura",
+        "to": "/catalunha/portaventura#ver-portaventura-park-e-as-areas-tematicas",
+        "href": "https://www.portaventuraworld.com/",
+        "note": "ingressos pela internet"
+      },
+      {
+        "label": "Ferrari Land",
+        "to": "/catalunha/portaventura#ver-ferrari-land",
+        "href": "https://www.portaventuraworld.com/"
+      },
+      {
+        "label": "montanhas-russas",
+        "to": "/catalunha/portaventura#ver-montanhas-russas-emblematicas"
+      },
+      {
+        "label": "El Serrallo",
+        "to": "/catalunha/tarragona",
+        "href": "https://www.tarragonaturisme.cat/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Wikipédia em catalão: Amfiteatre de Tarragona (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Amfiteatre_de_Tarragona"
+      },
+      {
+        "name": "Wikipédia em inglês: PortAventura Park (apoio)",
+        "url": "https://en.wikipedia.org/wiki/PortAventura_Park"
+      }
+    ]
+  },
+  "roteiro:vilas-de-pedra": {
+    "why": [
+      "Um fim de semana medieval em três tamanhos: a vila-ponte de Besalú, a cidade de Girona e os povoados minúsculos do Empordà. A noite em Girona deixa as muralhas quase para você.",
+      "Melhor fora do verão, quando a pedra não queima e há menos gente."
+    ],
+    "history": [
+      "As três paradas viveram da mesma lógica medieval: controlar uma passagem e fechar-se em volta dela. Em Besalú era a ponte sobre o Fluvià; em Girona, o caminho para a França; no Empordà, o castelo sobre a planície.",
+      "Besalú e Girona também dividem uma história judaica, com bairro próprio e banho ou museu que a lembram."
+    ],
+    "curiosities": [
+      "Besalú já não tinha judeus por volta de 1435, antes mesmo da expulsão de 1492.",
+      "Peratallada quer dizer pedra talhada.",
+      "A presença de judeus em Girona é documentada desde o ano 888."
+    ],
+    "links": [
+      {
+        "label": "Besalú",
+        "to": "/catalunha/besalu",
+        "href": "https://besalu.cat/"
+      },
+      {
+        "label": "ponte fortificada",
+        "to": "/catalunha/besalu#ver-pont-vell-a-ponte-medieval-fortificada"
+      },
+      {
+        "label": "ponte",
+        "to": "/catalunha/besalu#ver-pont-vell-a-ponte-medieval-fortificada"
+      },
+      {
+        "label": "judiaria",
+        "to": "/catalunha/besalu#ver-antigo-bairro-judaico"
+      },
+      {
+        "label": "Girona",
+        "to": "/catalunha/girona",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "Catedral",
+        "to": "/catalunha/girona#ver-catedral-e-escadaria"
+      },
+      {
+        "label": "Call Jueu",
+        "to": "/catalunha/girona#ver-call-jueu"
+      },
+      {
+        "label": "Onyar",
+        "to": "/catalunha/girona#ver-casas-do-rio-onyar"
+      },
+      {
+        "label": "Muralhas",
+        "to": "/catalunha/girona#ver-passeio-pelas-muralhas"
+      },
+      {
+        "label": "muralhas",
+        "to": "/catalunha/girona#ver-passeio-pelas-muralhas"
+      },
+      {
+        "label": "Barri Vell",
+        "to": "/catalunha/girona#ver-pujada-de-sant-domenec-e-barri-vell"
+      },
+      {
+        "label": "Museu de História dos Judeus",
+        "to": "/catalunha/girona#ver-museu-de-historia-dos-judeus",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "Temps de Flors",
+        "to": "/catalunha/girona#ver-temps-de-flors"
+      },
+      {
+        "label": "Peratallada",
+        "to": "/catalunha/peratallada-pals#ver-ruas-de-pedra-e-passagens-estreitas",
+        "href": "https://www.visitforallac.cat/"
+      },
+      {
+        "label": "Pals",
+        "to": "/catalunha/peratallada-pals#ver-recinte-gotic-e-ruas-do-nucleo-antigo",
+        "href": "https://www.visitpals.com/"
+      },
+      {
+        "label": "Torre de les Hores",
+        "to": "/catalunha/peratallada-pals#ver-torre-de-les-hores"
+      },
+      {
+        "label": "arrozais",
+        "to": "/catalunha/peratallada-pals#ver-arrozais-e-paisagem-agricola"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Patrimoni Cultural da Generalitat: Besalú",
+        "url": "https://patrimoni.gencat.cat/en/collection/besalu"
+      },
+      {
+        "name": "Wikipédia em catalão: Call de Girona (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Call_de_Girona"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: Peratallada",
+        "url": "https://patrimoni.gencat.cat/en/collection/medieval-village-peratallada"
+      },
+      {
+        "name": "Gran Enciclopèdia Catalana: Pals",
+        "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/pals"
+      }
+    ]
+  },
+  "roteiro:carnaval": {
+    "why": [
+      "O fim de semana em que o programa é a festa. O sábado é leve, no Gótico e no Born, para chegar descansado ao domingo de desfile em Sitges.",
+      "Para quem gosta de multidão e fantasia, e sabe que volta tarde. Para ver Sitges com calma, escolha outro fim de semana."
+    ],
+    "history": [
+      "O Carnaval é a despedida antes da Quaresma, com sátira e inversão de papéis. Em Sitges ele ganhou identidade própria ao longo do século XX, numa vila que já tinha fama de aberta desde os tempos dos artistas do Cau Ferrat."
+    ],
+    "curiosities": [
+      "A data muda todo ano, porque segue o calendário da Páscoa.",
+      "Os grupos preparam fantasias e carros ao longo de meses: o desfile é obra de moradores, não de uma empresa.",
+      "Em Sitges também há tapetes de flores em Corpus Christi, outra festa de rua da vila."
+    ],
+    "links": [
+      {
+        "label": "Bairro Gótico",
+        "to": "/lugar/barri-gotic"
+      },
+      {
+        "label": "Catedral",
+        "to": "/lugar/barri-gotic#ver-catedral-de-barcelona",
+        "href": "https://catedralbcn.org/"
+      },
+      {
+        "label": "Plaça del Rei",
+        "to": "/lugar/barri-gotic#ver-placa-del-rei"
+      },
+      {
+        "label": "El Born",
+        "to": "/lugar/el-born"
+      },
+      {
+        "label": "Santa Maria del Mar",
+        "to": "/lugar/santa-maria-del-mar",
+        "href": "https://www.santamariadelmar.barcelona/"
+      },
+      {
+        "label": "Sitges",
+        "to": "/catalunha/sitges",
+        "href": "https://www.sitgesanytime.com/"
+      },
+      {
+        "label": "igreja",
+        "to": "/catalunha/sitges#ver-igreja-de-sant-bartomeu-i-santa-tecla"
+      },
+      {
+        "label": "Carnaval de Sitges",
+        "to": "/catalunha/carnaval-sitges",
+        "href": "https://www.sitgesanytime.com/"
+      },
+      {
+        "label": "Carnaval",
+        "to": "/catalunha/carnaval-sitges",
+        "href": "https://www.sitgesanytime.com/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Sitges Anytime: percurso pelo centro histórico",
+        "url": "https://www.sitgesanytime.com/en/experiencies/route-through-the-old-town-of-sitges/"
+      },
+      {
+        "name": "Cultura Popular de Barcelona",
+        "url": "https://www.barcelona.cat/culturapopular/"
+      }
+    ]
+  },
+  "roteiro:barcelona-a-mesa": {
+    "why": [
+      "Barcelona contada pela hora de comer. O primeiro dia vai do mercado ao bairro dos pescadores; o segundo é do vermute, que aqui é um hábito social, não só uma bebida.",
+      "Para quem prefere mesa a museu. Não dá para fazer no domingo o primeiro dia, porque a Boqueria fecha."
+    ],
+    "curiosities": [
+      "A Boqueria nasceu como feira ao ar livre junto às muralhas medievais.",
+      "O nome Rambla vem de uma palavra árabe ligada a leito de água: ali corria um riacho junto à muralha.",
+      "Gràcia foi uma vila separada até 1897, e as praças onde se toma o vermute eram o centro dela."
+    ],
+    "links": [
+      {
+        "label": "Boqueria",
+        "to": "/lugar/la-rambla-boqueria#ver-mercat-de-la-boqueria",
+        "href": "https://www.boqueria.barcelona/",
+        "note": "fecha aos domingos"
+      },
+      {
+        "label": "mercado",
+        "to": "/lugar/la-rambla-boqueria#ver-mercat-de-la-boqueria",
+        "href": "https://www.boqueria.barcelona/",
+        "note": "fecha aos domingos"
+      },
+      {
+        "label": "El Born",
+        "to": "/lugar/el-born"
+      },
+      {
+        "label": "Barceloneta",
+        "to": "/lugar/barceloneta"
+      },
+      {
+        "label": "Passeig de Sant Joan",
+        "to": "/lugar/passeig-de-sant-joan"
+      },
+      {
+        "label": "Arc de Triomf",
+        "to": "/lugar/arc-de-triomf"
+      },
+      {
+        "label": "Gràcia",
+        "to": "/lugar/gracia"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Museu d’Història de Barcelona: El Born",
+        "url": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"
+      },
+      {
+        "name": "Cultura Popular de Barcelona",
+        "url": "https://www.barcelona.cat/culturapopular/"
+      }
+    ]
+  },
+  "roteiro:calcots-e-cava": {
+    "why": [
+      "O fim de semana de inverno das duas coisas que a Catalunha faz à volta da mesa: espumante e cebola na brasa. Um dia de vinícola, de trem; um dia de calçotada em Valls, de carro.",
+      "Para quem vem entre janeiro e março e gosta de comer com as mãos."
+    ],
+    "history": [
+      "As duas paradas são vizinhas na Catalunha agrícola. Em Sant Sadurní, a segunda fermentação em garrafa transformou o vinho do Penedès em cava a partir de 1872, segundo a família Raventós. Em Valls, um jeito camponês de assar cebola virou festa coletiva."
+    ],
+    "curiosities": [
+      "A lenda atribui o calçot ao Xat de Benaiges, um camponês de Valls, no fim do século XIX.",
+      "O Calçot de Valls tem indicação geográfica protegida.",
+      "A Grande Festa da Calçotada acontece no último domingo de janeiro."
+    ],
+    "links": [
+      {
+        "label": "Sant Sadurní d’Anoia",
+        "to": "/passeios/penedes",
+        "href": "https://santsadurni.cat/"
+      },
+      {
+        "label": "Sant Sadurní",
+        "to": "/passeios/penedes",
+        "href": "https://santsadurni.cat/"
+      },
+      {
+        "label": "vinícola",
+        "href": "https://www.codorniu.com/",
+        "note": "visita com hora marcada"
+      },
+      {
+        "label": "Valls",
+        "to": "/passeios/santes-creus",
+        "href": "https://www.valls.cat/"
+      },
+      {
+        "label": "Montblanc",
+        "to": "/catalunha/montblanc",
+        "href": "https://www.montblancmedieval.cat/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Raventós: as origens",
+        "url": "https://www.raventos.com/origins"
+      },
+      {
+        "name": "3Cat: a origem da calçotada",
+        "url": "https://www.3cat.cat/3catinfo/lorigen-de-la-calcotada-com-va-neixer-una-de-les-festes-que-mes-ens-identifica/noticia/3395814/"
+      },
+      {
+        "name": "Wikipédia em inglês: Calçot (apoio)",
+        "url": "https://en.wikipedia.org/wiki/Cal%C3%A7ot"
+      }
+    ]
+  },
+  "roteiro:delta-do-ebro": {
+    "why": [
+      "Um fim de semana plano e largo, o oposto da Costa Brava. Primeiro dia entre arrozais em Deltebre; segundo nas baías, em Sant Carles de la Ràpita, onde se criam mexilhões e ostras.",
+      "Para quem tem carro, quer comer arroz no lugar onde ele cresce e gosta de ver aves."
+    ],
+    "history": [
+      "O delta é terra nova, feita pelos sedimentos do Ebro. O arroz se firmou com os canais de irrigação: o da margem direita, de 1857, e o da esquerda, de 1912. Hoje a maior parte da terra cultivável é arrozal.",
+      "Sant Carles de la Ràpita nasceu de um projeto grandioso do século XVIII: Carlos III quis ali uma cidade nova ligada a um porto e a um canal de navegação. A cidade ideal não se completou como planejada, mas o porto continua sendo o coração do lugar."
+    ],
+    "curiosities": [
+      "O Delta é parque natural desde 1983 e integra a Reserva da Biosfera das Terras do Ebro desde 2013.",
+      "O canal aberto para navegação acabou aproveitado para regar os campos, depois que o trem tirou a sua razão de ser.",
+      "As duas baías de cultivo se chamam Alfacs, ao sul, e Fangar, ao norte."
+    ],
+    "links": [
+      {
+        "label": "Delta",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/inici/"
+      },
+      {
+        "label": "Deltebre",
+        "href": "https://deltebre.cat/"
+      },
+      {
+        "label": "Sant Carles de la Ràpita",
+        "href": "https://larapita.cat/"
+      },
+      {
+        "label": "Baía dels Alfacs",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/inici/"
+      },
+      {
+        "label": "Tarragona",
+        "to": "/catalunha/tarragona",
+        "href": "https://www.tarragonaturisme.cat/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Gran Enciclopèdia Catalana: Delta de l’Ebre",
+        "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/delta-de-lebre"
+      },
+      {
+        "name": "Enciclopèdia Catalana: canal de la dreta de l’Ebre",
+        "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/canal-de-la-dreta-de-lebre"
+      },
+      {
+        "name": "Universitat de Lleida: a nova povoação de Sant Carles de la Ràpita (1780–1794)",
+        "url": "https://portalrecerca.udl.cat/documentos/638802236c720410d9c83a5c?lang=eu"
+      },
+      {
+        "name": "Diari de Tarragona: mexilhão e ostra das baías do Delta",
+        "url": "https://www.diaridetarragona.com/economia/57917/mejillon-y-ostra-rizada-de-las-bahias-del-delta-de-lebre-20180903-0037-msdt201809030037.html"
+      }
+    ]
+  },
+  "roteiro:noite-de-sant-joan": {
+    "why": [
+      "O roteiro é organizado em volta de uma noite só. O dia 23 poupa energia; a festa vai até de manhã; o dia 24 é de ar livre e silêncio em Montjuïc.",
+      "Para quem gosta de festa de rua. Quem tem medo de estrondo ou viaja com cachorro deve ficar longe."
+    ],
+    "history": [
+      "Sant Joan junta o santo cristão a celebrações muito mais antigas do solstício de verão, em que o fogo marcava luz, purificação e a passagem de estação. Na Catalunha ele é também uma festa de identidade, com a chama trazida do Canigó."
+    ],
+    "curiosities": [
+      "A Flama del Canigó é levada da montanha e distribuída pelas localidades para acender as fogueiras.",
+      "A coca de Sant Joan costuma ter frutas cristalizadas ou creme.",
+      "O dia 24 é feriado: por isso a noite não precisa acabar cedo."
+    ],
+    "links": [
+      {
+        "label": "Gràcia",
+        "to": "/lugar/gracia"
+      },
+      {
+        "label": "coca de Sant Joan",
+        "to": "/catalunha/sant-joan#ver-coca-de-sant-joan"
+      },
+      {
+        "label": "Fogueiras",
+        "to": "/catalunha/sant-joan#ver-fogueiras-e-celebracoes-de-bairro"
+      },
+      {
+        "label": "praia",
+        "to": "/lugar/barceloneta"
+      },
+      {
+        "label": "Barceloneta",
+        "to": "/lugar/barceloneta"
+      },
+      {
+        "label": "Montjuïc",
+        "to": "/lugar/montjuic"
+      },
+      {
+        "label": "Mirador de l’Alcalde",
+        "to": "/lugar/mirador-de-lalcalde"
+      },
+      {
+        "label": "Sant Joan",
+        "to": "/catalunha/sant-joan"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Cultura Popular de Barcelona",
+        "url": "https://www.barcelona.cat/culturapopular/"
+      }
+    ]
+  },
+  "roteiro:patum-e-corpus": {
+    "why": [
+      "Duas maneiras catalãs de celebrar Corpus Christi na mesma semana: a delicada, um ovo dançando num chafariz de claustro, e a de fogo, em Berga.",
+      "Para quem quer ver uma festa que quase nenhum turista conhece e aceita planejar com meses de antecedência. Não é roteiro para quem foge de aperto."
+    ],
+    "history": [
+      "Corpus Christi ganhou na Europa medieval procissões públicas, e na Catalunha elas vieram com figuras, danças, flores e pequenas encenações.",
+      "Em Barcelona sobrou o gesto silencioso do ovo sobre a fonte, documentado desde o século XVII. Em Berga, as encenações que acompanhavam a procissão viraram a Patum, documentada desde o século XV."
+    ],
+    "curiosities": [
+      "O ovo do Ou com Balla é oco: ele se equilibra no jato de água sem cair.",
+      "A UNESCO proclamou a Patum obra-prima do patrimônio imaterial em 2005.",
+      "Nos Plens, o momento mais intenso, figuras cobertas de fogo dançam ao som do tambor numa praça cheia."
+    ],
+    "links": [
+      {
+        "label": "L’Ou com Balla",
+        "to": "/catalunha/corpus-christi#ver-l-ou-com-balla",
+        "href": "https://www.barcelona.cat/culturapopular/"
+      },
+      {
+        "label": "Claustro da Catedral",
+        "to": "/lugar/barri-gotic#ver-catedral-de-barcelona",
+        "href": "https://catedralbcn.org/"
+      },
+      {
+        "label": "Catedral",
+        "to": "/lugar/barri-gotic#ver-catedral-de-barcelona",
+        "href": "https://catedralbcn.org/"
+      },
+      {
+        "label": "Gótico",
+        "to": "/lugar/barri-gotic"
+      },
+      {
+        "label": "El Born",
+        "to": "/lugar/el-born"
+      },
+      {
+        "label": "La Patum",
+        "to": "/catalunha/la-patum",
+        "href": "https://www.lapatum.cat/"
+      },
+      {
+        "label": "Patum",
+        "to": "/catalunha/la-patum",
+        "href": "https://www.lapatum.cat/"
+      },
+      {
+        "label": "Berga",
+        "to": "/catalunha/la-patum",
+        "href": "http://www.turismeberga.cat/"
+      },
+      {
+        "label": "Corpus Christi",
+        "to": "/catalunha/corpus-christi"
+      },
+      {
+        "label": "Corpus",
+        "to": "/catalunha/corpus-christi"
+      },
+      {
+        "label": "Plaça de Sant Pere",
+        "to": "/catalunha/la-patum",
+        "href": "https://www.lapatum.cat/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "La Patum de Berga",
+        "url": "https://www.lapatum.cat/"
+      },
+      {
+        "name": "Cultura Popular de Barcelona",
+        "url": "https://www.barcelona.cat/culturapopular/"
+      }
+    ]
+  },
+  "roteiro:emporda-a-mesa": {
+    "why": [
+      "O roteiro segue o prato, não o monumento: gamba em Palamós, arroz em Pals, anchova em L’Escala e doce em Girona. Cada parada é o lugar onde aquilo faz sentido comer.",
+      "Para quem tem carro e viaja com fome. As enseadas aparecem, mas como intervalo."
+    ],
+    "history": [
+      "O Empordà sempre comeu entre o mar e a planície. Nos portos se pescava e salgava; atrás deles, os arrozais de Pals e as vilas com castelo cuidavam da terra.",
+      "L’Escala fez da salga da anchova um ofício, e Palamós mantém um porto de pesca ativo, onde a frota de arrasto traz a gamba vermelha."
+    ],
+    "curiosities": [
+      "O museu de L’Escala dedicado à anchova e ao sal funciona no antigo matadouro da vila.",
+      "Palamós tem um museu da pesca dentro do próprio porto.",
+      "Perto de L’Escala ficam as ruínas de Empúries, porta de entrada de gregos e romanos na península."
+    ],
+    "links": [
+      {
+        "label": "Palamós",
+        "to": "/catalunha/costa-brava#ver-palamos-porto-museu-da-pesca-e-praias",
+        "href": "https://visitpalamos.cat/"
+      },
+      {
+        "label": "gamba de Palamós",
+        "href": "https://museudelapesca.org/"
+      },
+      {
+        "label": "La Fosca",
+        "to": "/catalunha/costa-brava#ver-palamos-porto-museu-da-pesca-e-praias",
+        "href": "https://visitpalamos.cat/"
+      },
+      {
+        "label": "Camí de Ronda",
+        "to": "/catalunha/begur#ver-cami-de-ronda-entre-localidades"
+      },
+      {
+        "label": "Begur",
+        "to": "/catalunha/begur",
+        "href": "https://visitbegur.cat/"
+      },
+      {
+        "label": "Palafrugell",
+        "href": "https://visitpalafrugell.cat/"
+      },
+      {
+        "label": "Peratallada",
+        "to": "/catalunha/peratallada-pals#ver-ruas-de-pedra-e-passagens-estreitas",
+        "href": "https://www.visitforallac.cat/"
+      },
+      {
+        "label": "Pals",
+        "to": "/catalunha/peratallada-pals#ver-recinte-gotic-e-ruas-do-nucleo-antigo",
+        "href": "https://www.visitpals.com/"
+      },
+      {
+        "label": "arrozais",
+        "to": "/catalunha/peratallada-pals#ver-arrozais-e-paisagem-agricola"
+      },
+      {
+        "label": "L’Escala",
+        "to": "/catalunha/costa-brava#ver-l-escala-e-as-ruinas-de-empuries",
+        "href": "https://www.visitescala.com/"
+      },
+      {
+        "label": "Girona",
+        "to": "/catalunha/girona",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "Barri Vell",
+        "to": "/catalunha/girona#ver-pujada-de-sant-domenec-e-barri-vell"
+      },
+      {
+        "label": "Catedral",
+        "to": "/catalunha/girona#ver-catedral-e-escadaria"
+      },
+      {
+        "label": "Onyar",
+        "to": "/catalunha/girona#ver-casas-do-rio-onyar"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Visitmuseum (Generalitat): Museu de l’Anxova i de la Sal",
+        "url": "https://visitmuseum.gencat.cat/en/museum/museu-de-l-anxova-i-de-la-sal"
+      },
+      {
+        "name": "Visitmuseum (Generalitat): Museu de la Pesca de Palamós",
+        "url": "https://visitmuseum.gencat.cat/en/museum/museu-de-la-pesca"
+      },
+      {
+        "name": "Museu d’Arqueologia de Catalunya: Empúries",
+        "url": "https://www.mac.cat/ca/Visita-ns-Portada/Empuries-Portada-Seu"
+      },
+      {
+        "name": "Gran Enciclopèdia Catalana: Pals",
+        "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/pals"
+      }
+    ]
+  },
+  "roteiro:costa-brava": {
+    "why": [
+      "A Costa Brava com uma mala só: Tossa na chegada, duas noites na zona de Begur e uma manhã medieval antes de voltar.",
+      "Para quem quer mar e caminhada curta e tem carro. Menos ambicioso que o roteiro de cinco dias, e por isso mais descansado."
+    ],
+    "history": [
+      "Esta costa viveu da pesca e da pequena navegação, com o medo dos ataques vindos do mar; daí as muralhas de Tossa e o castelo de Begur, um pouco afastado da praia.",
+      "No século XIX, muitos foram para as Américas. Os que voltaram ricos construíram em Begur as casas de indianos."
+    ],
+    "curiosities": [
+      "O Camí de Ronda liga enseadas vizinhas a pé, rente ao mar.",
+      "Calella de Palafrugell conserva as antigas casas de pescadores junto à praia.",
+      "Ava Gardner filmou em Tossa em 1950 e ganhou estátua na parte antiga."
+    ],
+    "links": [
+      {
+        "label": "Tossa de Mar",
+        "to": "/catalunha/tossa-de-mar",
+        "href": "https://visittossa.com/"
+      },
+      {
+        "label": "Tossa",
+        "to": "/catalunha/tossa-de-mar",
+        "href": "https://visittossa.com/"
+      },
+      {
+        "label": "Vila Vella",
+        "to": "/catalunha/tossa-de-mar#ver-vila-vella-e-muralhas-medievais"
+      },
+      {
+        "label": "muralhas",
+        "to": "/catalunha/tossa-de-mar#ver-vila-vella-e-muralhas-medievais"
+      },
+      {
+        "label": "farol",
+        "to": "/catalunha/tossa-de-mar#ver-far-de-tossa",
+        "href": "https://visittossa.com/en/cultural-heritage/art-and-culture/tossas-lighthouse/"
+      },
+      {
+        "label": "Platja Gran",
+        "to": "/catalunha/tossa-de-mar#ver-platja-gran"
+      },
+      {
+        "label": "Es Codolar",
+        "to": "/catalunha/tossa-de-mar#ver-platja-d-es-codolar"
+      },
+      {
+        "label": "Begur",
+        "to": "/catalunha/begur",
+        "href": "https://visitbegur.cat/"
+      },
+      {
+        "label": "Sa Tuna",
+        "to": "/catalunha/begur#ver-sa-tuna-aiguablava-e-sa-riera"
+      },
+      {
+        "label": "Aiguablava",
+        "to": "/catalunha/begur#ver-sa-tuna-aiguablava-e-sa-riera"
+      },
+      {
+        "label": "Tamariu",
+        "to": "/catalunha/begur#ver-tamariu-e-enseada"
+      },
+      {
+        "label": "Llafranc",
+        "to": "/catalunha/begur#ver-llafranc-e-passeio-maritimo"
+      },
+      {
+        "label": "Calella de Palafrugell",
+        "to": "/catalunha/begur#ver-calella-de-palafrugell-e-antigas-casas-de-pescadores",
+        "href": "https://visitpalafrugell.cat/"
+      },
+      {
+        "label": "Calella",
+        "to": "/catalunha/begur#ver-calella-de-palafrugell-e-antigas-casas-de-pescadores",
+        "href": "https://visitpalafrugell.cat/"
+      },
+      {
+        "label": "Camí de Ronda",
+        "to": "/catalunha/begur#ver-cami-de-ronda-entre-localidades"
+      },
+      {
+        "label": "farol de Sant Sebastià",
+        "to": "/catalunha/begur#ver-far-de-sant-sebastia-e-mirante"
+      },
+      {
+        "label": "castelo",
+        "to": "/catalunha/begur#ver-castelo-de-begur-e-mirantes"
+      },
+      {
+        "label": "Peratallada",
+        "to": "/catalunha/peratallada-pals#ver-ruas-de-pedra-e-passagens-estreitas",
+        "href": "https://www.visitforallac.cat/"
+      },
+      {
+        "label": "Pals",
+        "to": "/catalunha/peratallada-pals#ver-recinte-gotic-e-ruas-do-nucleo-antigo",
+        "href": "https://www.visitpals.com/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Gran Enciclopèdia Catalana: castelo e Vila Vella de Tossa",
+        "url": "https://www.enciclopedia.cat/catalunya-romanica/castell-i-vila-vella-tossa-de-mar"
+      },
+      {
+        "name": "Visit Tossa: o farol",
+        "url": "https://visittossa.com/en/cultural-heritage/art-and-culture/tossas-lighthouse/"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: Peratallada",
+        "url": "https://patrimoni.gencat.cat/en/collection/medieval-village-peratallada"
+      }
+    ]
+  },
+  "roteiro:na-terra-de-dali": {
+    "why": [
+      "Três dias para ver o que o passeio de um dia não mostra: o museu que Dalí inventou em Figueres, a casa onde ele de fato morou e a paisagem que aparece nos quadros. Girona fecha a volta.",
+      "Para quem gosta de arte e não se importa com curvas. A ordem segue a geografia; reserve a casa de Portlligat antes de tudo, porque é ela que decide as datas."
+    ],
+    "history": [
+      "Dalí nasceu em Figueres e passou a juventude entre a cidade e os verões em Cadaqués. Em 1930 instalou-se numa cabana de pescador em Portlligat, que foi ampliando com Gala durante quarenta anos.",
+      "As rochas de Cap de Creus, comidas pelo vento e pelo mar, entraram na sua pintura. Muito depois, ele fez do teatro queimado de Figueres o seu museu, e ali está enterrado. O roteiro percorre essa vida quase de ponta a ponta."
+    ],
+    "curiosities": [
+      "A casa de Portlligat foi a única casa fixa de Dalí.",
+      "Ela cresceu a partir de várias cabanas juntadas, até virar um labirinto de salas e degraus.",
+      "O farol do Cap de Creus, de 1853, fica no ponto mais oriental da Península Ibérica.",
+      "Gala morreu em 1982; no ano seguinte Dalí deu o nome dela à torre do museu."
+    ],
+    "links": [
+      {
+        "label": "Teatro-Museu Dalí",
+        "to": "/catalunha/figueres#ver-teatro-museu-dali",
+        "href": "https://www.salvador-dali.org/en/visit/dali-theatre-museum/",
+        "note": "compre o ingresso antes"
+      },
+      {
+        "label": "Teatro-Museu de Figueres",
+        "to": "/catalunha/figueres#ver-teatro-museu-dali",
+        "href": "https://www.salvador-dali.org/en/visit/dali-theatre-museum/",
+        "note": "compre o ingresso antes"
+      },
+      {
+        "label": "Figueres",
+        "to": "/catalunha/figueres",
+        "href": "https://visitfigueres.cat/"
+      },
+      {
+        "label": "Rambla",
+        "to": "/catalunha/figueres#ver-la-rambla-e-centro-historico"
+      },
+      {
+        "label": "Cadaqués",
+        "to": "/catalunha/cadaques",
+        "href": "https://www.visitcadaques.org/"
+      },
+      {
+        "label": "igreja",
+        "to": "/catalunha/cadaques#ver-centro-historico-e-igreja-de-santa-maria"
+      },
+      {
+        "label": "baía",
+        "to": "/catalunha/cadaques#ver-passeio-maritimo-e-baia"
+      },
+      {
+        "label": "Portlligat",
+        "to": "/catalunha/cadaques#ver-portlligat-e-a-paisagem-que-inspirou-dali"
+      },
+      {
+        "label": "Casa-Museu Dalí",
+        "to": "/catalunha/cadaques#ver-casa-museu-salvador-dali-em-portlligat",
+        "href": "https://www.salvador-dali.org/en/visit/salvador-dali-house-museum/",
+        "note": "só com reserva"
+      },
+      {
+        "label": "Casa-Museu de Portlligat",
+        "to": "/catalunha/cadaques#ver-casa-museu-salvador-dali-em-portlligat",
+        "href": "https://www.salvador-dali.org/en/visit/salvador-dali-house-museum/",
+        "note": "só com reserva"
+      },
+      {
+        "label": "casa de Portlligat",
+        "to": "/catalunha/cadaques#ver-casa-museu-salvador-dali-em-portlligat",
+        "href": "https://www.salvador-dali.org/en/visit/salvador-dali-house-museum/",
+        "note": "só com reserva"
+      },
+      {
+        "label": "Cap de Creus",
+        "to": "/catalunha/cap-de-creus-aiguamolls",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/"
+      },
+      {
+        "label": "farol",
+        "to": "/catalunha/cap-de-creus-aiguamolls#ver-farol-do-cap-de-creus",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/",
+        "note": "confirme o acesso de carro"
+      },
+      {
+        "label": "Girona",
+        "to": "/catalunha/girona",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "Catedral",
+        "to": "/catalunha/girona#ver-catedral-e-escadaria"
+      },
+      {
+        "label": "Call Jueu",
+        "to": "/catalunha/girona#ver-call-jueu"
+      },
+      {
+        "label": "muralha",
+        "to": "/catalunha/girona#ver-passeio-pelas-muralhas"
+      },
+      {
+        "label": "bairro judeu",
+        "to": "/catalunha/girona#ver-call-jueu"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Fundação Gala-Salvador Dalí",
+        "url": "https://www.salvador-dali.org/en/visit/dali-theatre-museum/"
+      },
+      {
+        "name": "Wikipédia em catalão: Teatre-Museu Dalí (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Teatre-Museu_Dal%C3%AD"
+      },
+      {
+        "name": "Wikipédia em catalão: Torre Gorgot (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Torre_Gorgot"
+      }
+    ]
+  },
+  "roteiro:outono-nos-vulcoes": {
+    "why": [
+      "Três dias de verde e ocre: a vila-ponte na chegada, um dia inteiro a pé entre crateras e, na volta, a cachoeira de Rupit. Duas noites em Olot ou Santa Pau.",
+      "Para caminhantes sem pretensão de montanha. No outono as faias mudam de cor, e é essa a razão da época."
+    ],
+    "history": [
+      "O fio é a geologia. A Garrotxa foi moldada por erupções ao longo de milhares de anos; a lava deu pedra para as casas, solo para a lavoura e o chão estranho onde cresce a Fageda.",
+      "Rupit, já no Collsacabra, mostra outro relevo, de planaltos cortados por falésias, e por isso o último dia termina numa queda d’água."
+    ],
+    "curiosities": [
+      "A cratera de Santa Margarida tem cerca de 350 metros de diâmetro e uma ermida no meio.",
+      "O poeta Joan Maragall dedicou um poema à Fageda d’en Jordà.",
+      "Em Castellfollit de la Roca, na mesma região, o povoado se alinha sobre um paredão de basalto de mais de 50 metros."
+    ],
+    "links": [
+      {
+        "label": "Besalú",
+        "to": "/catalunha/besalu",
+        "href": "https://besalu.cat/"
+      },
+      {
+        "label": "ponte",
+        "to": "/catalunha/besalu#ver-pont-vell-a-ponte-medieval-fortificada"
+      },
+      {
+        "label": "bairro judeu",
+        "to": "/catalunha/besalu#ver-antigo-bairro-judaico"
+      },
+      {
+        "label": "igreja de Sant Pere",
+        "to": "/catalunha/besalu#ver-igreja-de-sant-pere"
+      },
+      {
+        "label": "Olot",
+        "to": "/catalunha/garrotxa#ver-olot-e-o-seu-patrimonio",
+        "href": "https://www.turismeolot.com/cat/inici.html"
+      },
+      {
+        "label": "Santa Pau",
+        "to": "/catalunha/garrotxa#ver-santa-pau"
+      },
+      {
+        "label": "Fageda d’en Jordà",
+        "to": "/catalunha/garrotxa#ver-fageda-d-en-jorda",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/"
+      },
+      {
+        "label": "Fageda",
+        "to": "/catalunha/garrotxa#ver-fageda-d-en-jorda",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/"
+      },
+      {
+        "label": "Vulcão de Santa Margarida",
+        "to": "/catalunha/garrotxa#ver-vulcao-de-santa-margarida"
+      },
+      {
+        "label": "Santa Margarida",
+        "to": "/catalunha/garrotxa#ver-vulcao-de-santa-margarida"
+      },
+      {
+        "label": "Croscat",
+        "to": "/catalunha/garrotxa#ver-vulcao-croscat"
+      },
+      {
+        "label": "Rupit",
+        "to": "/catalunha/rupit",
+        "href": "https://www.rupitpruit.cat/"
+      },
+      {
+        "label": "ponte suspensa",
+        "to": "/catalunha/rupit#ver-ponte-suspensa-de-rupit"
+      },
+      {
+        "label": "Salt de Sallent",
+        "to": "/catalunha/rupit#ver-percurso-ate-o-salt-de-sallent",
+        "href": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/2-itinerari-del-salt-del-sallent.html"
+      },
+      {
+        "label": "Vic",
+        "to": "/passeios/vic",
+        "href": "https://www.victurisme.cat/"
+      },
+      {
+        "label": "Garrotxa",
+        "to": "/catalunha/garrotxa",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Parque Natural da Garrotxa: itinerários",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num1/index.html"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: Santa Pau",
+        "url": "https://patrimoni.gencat.cat/en/node/11465"
+      },
+      {
+        "name": "Ajuntament de Rupit i Pruit: itinerário do Salt de Sallent",
+        "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/2-itinerari-del-salt-del-sallent.html"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: Besalú",
+        "url": "https://patrimoni.gencat.cat/en/collection/besalu"
+      }
+    ]
+  },
+  "roteiro:romanos-e-mosteiros": {
+    "why": [
+      "Três dias em ordem de calendário: Roma em Tarragona, o auge medieval em Poblet e Montblanc e o panteão mais antigo em Santes Creus, já no caminho de casa.",
+      "Para quem gosta de história contada em pedra e não faz questão de praia. Fora do verão, o interior é muito mais agradável."
+    ],
+    "history": [
+      "Tarraco governava uma vasta província romana. Séculos depois, quando os reis da Coroa de Aragão e os condes de Barcelona avançaram sobre estas terras, entregaram parte delas aos monges cistercienses, que organizaram lavoura, fé e poder.",
+      "Santes Creus guardou os primeiros desses reis; em 1340, Pere III fez de Poblet o panteão oficial da dinastia. Montblanc, ao lado, fortificou-se no mesmo século."
+    ],
+    "curiosities": [
+      "A catedral de Tarragona fica onde era o recinto do templo ao imperador Augusto.",
+      "Poblet continua habitado por monges cistercienses.",
+      "O Pont del Diable tem 27 metros de altura e foi montado sem argamassa.",
+      "Em Poblet, você passa por baixo dos túmulos dos reis."
+    ],
+    "links": [
+      {
+        "label": "Tarragona",
+        "to": "/catalunha/tarragona",
+        "href": "https://www.tarragonaturisme.cat/"
+      },
+      {
+        "label": "Anfiteatro",
+        "to": "/catalunha/tarragona#ver-anfiteatro-romano",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "circo romano",
+        "to": "/catalunha/tarragona#ver-circo-romano-e-pretorio",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "Catedral",
+        "to": "/catalunha/tarragona#ver-catedral-de-tarragona-e-claustro",
+        "href": "https://catedraldetarragona.com/"
+      },
+      {
+        "label": "Part Alta",
+        "to": "/catalunha/tarragona#ver-part-alta-o-nucleo-historico"
+      },
+      {
+        "label": "muralhas",
+        "to": "/catalunha/tarragona#ver-muralhas-romanas-e-passeig-arqueologic",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "aqueduto",
+        "to": "/catalunha/tarragona#ver-pont-del-diable-aqueduto-de-les-ferreres"
+      },
+      {
+        "label": "Poblet",
+        "to": "/catalunha/mosteiros#ver-igreja-e-claustro-de-poblet",
+        "href": "https://www.poblet.cat/"
+      },
+      {
+        "label": "Montblanc",
+        "to": "/catalunha/montblanc",
+        "href": "https://www.montblancmedieval.cat/"
+      },
+      {
+        "label": "Muralhas",
+        "to": "/catalunha/montblanc#ver-muralhas-medievais-e-torres",
+        "href": "https://www.montblancmedieval.cat/que-fer/visita-lliure-a-la-muralla"
+      },
+      {
+        "label": "L’Espluga de Francolí",
+        "href": "https://esplugaturisme.cat/"
+      },
+      {
+        "label": "Santes Creus",
+        "to": "/catalunha/mosteiros#ver-igreja-e-claustro-de-santes-creus",
+        "href": "https://patrimoni.gencat.cat/ca/monuments/monuments/reial-monestir-de-santes-creus",
+        "note": "fecha às segundas"
+      },
+      {
+        "label": "túmulos reais",
+        "to": "/catalunha/mosteiros#ver-tumulos-reais-de-santes-creus"
+      },
+      {
+        "label": "Valls",
+        "to": "/passeios/santes-creus",
+        "href": "https://www.valls.cat/"
+      },
+      {
+        "label": "Rota do Cister",
+        "to": "/catalunha/mosteiros",
+        "href": "https://www.larutadelcister.info/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Museu d’Història de Tarragona: monumentos",
+        "url": "https://www.tarragona.cat/patrimoni/museu-historia/monuments"
+      },
+      {
+        "name": "Mosteiro de Poblet: história",
+        "url": "https://www.poblet.cat/ca/el-monument/historia/"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: Poblet",
+        "url": "https://patrimoni.gencat.cat/en/collection/royal-monastery-santa-maria-de-poblet"
+      },
+      {
+        "name": "Patrimoni Cultural da Generalitat: Santes Creus",
+        "url": "https://patrimoni.gencat.cat/en/collection/royal-monastery-santes-creus"
+      },
+      {
+        "name": "Montblanc Medieval: visita à muralha",
+        "url": "https://www.montblancmedieval.cat/que-fer/visita-lliure-a-la-muralla"
+      }
+    ]
+  },
+  "roteiro:com-criancas": {
+    "why": [
+      "Uma coisa grande por dia e muito espaço para correr: parque e praia, o lagarto do Park Güell e, por último, o parque de diversões no alto, que é o prêmio.",
+      "Para crianças pequenas e adultos sem pressa. As tardes são folgadas de propósito."
+    ],
+    "curiosities": [
+      "O lagarto de mosaico do Park Güell é o dragão da escadaria: procure a fila de fotos.",
+      "O parque de diversões do Tibidabo abriu em 1901 e é um dos mais antigos da Europa.",
+      "A cascata e o lago da Ciutadella nasceram com o parque que substituiu uma fortaleza."
+    ],
+    "links": [
+      {
+        "label": "Parc de la Ciutadella",
+        "to": "/lugar/parc-de-la-ciutadella"
+      },
+      {
+        "label": "Arc de Triomf",
+        "to": "/lugar/arc-de-triomf"
+      },
+      {
+        "label": "Barceloneta",
+        "to": "/lugar/barceloneta"
+      },
+      {
+        "label": "Park Güell",
+        "to": "/lugar/park-guell",
+        "href": "https://parkguell.barcelona/en/buy-tickets",
+        "note": "zona monumental com hora marcada"
+      },
+      {
+        "label": "Gràcia",
+        "to": "/lugar/gracia"
+      },
+      {
+        "label": "Tibidabo",
+        "to": "/lugar/tibidabo",
+        "href": "https://www.tibidabo.cat/en",
+        "note": "confira os dias de abertura"
+      },
+      {
+        "label": "aquário",
+        "href": "https://www.aquariumbcn.com/"
+      },
+      {
+        "label": "Montjuïc",
+        "to": "/lugar/montjuic"
+      },
+      {
+        "label": "castelo",
+        "to": "/lugar/montjuic#ver-castelo-de-montjuic",
+        "href": "https://ajuntament.barcelona.cat/castelldemontjuic/en"
+      },
+      {
+        "label": "teleférico",
+        "to": "/lugar/montjuic#ver-teleferico",
+        "href": "https://www.telefericdemontjuic.cat/en"
+      },
+      {
+        "label": "jardins",
+        "to": "/lugar/montjuic#ver-jardins-de-montjuic"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Park Güell: mais de cem anos de história",
+        "url": "https://parkguell.barcelona/en/park-guell/over-hundred-years-history"
+      }
+    ]
+  },
+  "roteiro:natal": {
+    "why": [
+      "Três dias de dezembro: a feira e o centro antigo, o Eixample iluminado e um dia de montanha em Montserrat para tomar ar frio.",
+      "Para quem vem antes do dia 23 e quer entender o Natal catalão, que tem personagens próprios. Depois disso, a feira já fechou."
+    ],
+    "history": [
+      "O Natal catalão mistura o presépio cristão com tradições do campo. A feira de Santa Llúcia, junto à Catedral, é o mercado onde se compram há muito tempo as figuras, o musgo e os troncos."
+    ],
+    "curiosities": [
+      "O Tió de Nadal é um tronco que as crianças “alimentam” no Advento e depois batem para que solte doces.",
+      "O caganer, figura agachada escondida no presépio, é associado popularmente à fertilidade e à sorte.",
+      "Para muitas crianças, a grande noite é a da Cavalgada de Reis, em 5 de janeiro."
+    ],
+    "links": [
+      {
+        "label": "Fira de Santa Llúcia",
+        "to": "/catalunha/natal#ver-fira-de-santa-llucia"
+      },
+      {
+        "label": "Catedral",
+        "to": "/lugar/barri-gotic#ver-catedral-de-barcelona",
+        "href": "https://catedralbcn.org/"
+      },
+      {
+        "label": "Tió",
+        "to": "/catalunha/natal#ver-tio-de-nadal"
+      },
+      {
+        "label": "caganer",
+        "to": "/catalunha/natal#ver-caganer"
+      },
+      {
+        "label": "caganers",
+        "to": "/catalunha/natal#ver-caganer"
+      },
+      {
+        "label": "Bairro Gótico",
+        "to": "/lugar/barri-gotic"
+      },
+      {
+        "label": "Plaça Sant Jaume",
+        "to": "/lugar/barri-gotic#ver-placa-sant-jaume"
+      },
+      {
+        "label": "Santa Maria del Mar",
+        "to": "/lugar/santa-maria-del-mar",
+        "href": "https://www.santamariadelmar.barcelona/"
+      },
+      {
+        "label": "Casa Batlló",
+        "to": "/lugar/casa-batllo",
+        "href": "https://www.casabatllo.es/en/online-tickets/"
+      },
+      {
+        "label": "Sagrada Família",
+        "to": "/lugar/sagrada-familia",
+        "href": "https://sagradafamilia.org/en/tickets",
+        "note": "ingresso com hora marcada"
+      },
+      {
+        "label": "Passeig de Gràcia",
+        "to": "/lugar/passeig-de-gracia"
+      },
+      {
+        "label": "Montserrat",
+        "to": "/catalunha/montserrat",
+        "href": "https://www.montserratvisita.com/"
+      },
+      {
+        "label": "Escolania",
+        "to": "/catalunha/montserrat#ver-escolania-de-montserrat",
+        "href": "https://abadiamontserrat.cat/",
+        "note": "confirme se canta no dia"
+      },
+      {
+        "label": "Cavalgada de Reis",
+        "to": "/catalunha/natal#ver-cavalcada-de-reis"
+      },
+      {
+        "label": "Basílica",
+        "to": "/catalunha/montserrat#ver-basilica-e-la-moreneta",
+        "href": "https://abadiamontserrat.cat/",
+        "note": "reserve o acesso à imagem"
+      },
+      {
+        "label": "La Moreneta",
+        "to": "/catalunha/montserrat#ver-basilica-e-la-moreneta",
+        "href": "https://abadiamontserrat.cat/",
+        "note": "reserve o acesso à imagem"
+      },
+      {
+        "label": "Funicular de Sant Joan",
+        "to": "/catalunha/montserrat#ver-funicular-de-sant-joan-e-mirantes",
+        "href": "https://www.cremallerademontserrat.cat/"
+      },
+      {
+        "label": "Santa Cova",
+        "to": "/catalunha/montserrat#ver-santa-cova"
+      },
+      {
+        "label": "Aeri",
+        "to": "/catalunha/montserrat#ver-cremalheira-ou-teleferico",
+        "href": "https://aeridemontserrat.com/"
+      },
+      {
+        "label": "trem de cremalheira",
+        "to": "/catalunha/montserrat#ver-cremalheira-ou-teleferico",
+        "href": "https://www.cremallerademontserrat.cat/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Ajuntament de Barcelona: Natal",
+        "url": "https://www.barcelona.cat/nadal"
+      },
+      {
+        "name": "Wikipédia em catalão: Escolania de Montserrat (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Escolania_de_Montserrat"
+      }
+    ]
+  },
+  "roteiro:agosto-em-gracia": {
+    "why": [
+      "A semana da festa de Gràcia com o calor administrado: ruas decoradas de manhã e à noite, um dia de praia em Sitges e um de mar e mirante.",
+      "Para quem vem em meados de agosto e aguenta multidão à noite."
+    ],
+    "history": [
+      "Gràcia foi um povoado separado de Barcelona até 1897 e guardou o hábito de fazer as coisas em vizinhança. A festa maior nasceu em torno das celebrações religiosas, e decorar ruas virou a sua marca, com concurso entre elas."
+    ],
+    "curiosities": [
+      "As decorações são feitas pelas próprias associações de moradores, muitas vezes com material reciclado.",
+      "As ruas competem num concurso.",
+      "A festa costuma acontecer em torno de 15 de agosto."
+    ],
+    "links": [
+      {
+        "label": "Park Güell",
+        "to": "/lugar/park-guell",
+        "href": "https://parkguell.barcelona/en/buy-tickets",
+        "note": "zona monumental com hora marcada"
+      },
+      {
+        "label": "Gràcia",
+        "to": "/lugar/gracia"
+      },
+      {
+        "label": "Festa Major de Gràcia",
+        "to": "/catalunha/festa-major-gracia",
+        "href": "https://festamajordegracia.cat/"
+      },
+      {
+        "label": "Ruas decoradas",
+        "to": "/catalunha/festa-major-gracia#ver-ruas-decoradas-e-instalacoes-tematicas"
+      },
+      {
+        "label": "Sitges",
+        "to": "/catalunha/sitges",
+        "href": "https://www.sitgesanytime.com/"
+      },
+      {
+        "label": "Barceloneta",
+        "to": "/lugar/barceloneta"
+      },
+      {
+        "label": "Montjuïc",
+        "to": "/lugar/montjuic"
+      },
+      {
+        "label": "castelo",
+        "to": "/lugar/montjuic#ver-castelo-de-montjuic",
+        "href": "https://ajuntament.barcelona.cat/castelldemontjuic/en"
+      },
+      {
+        "label": "jardins",
+        "to": "/lugar/montjuic#ver-jardins-de-montjuic"
+      },
+      {
+        "label": "Mirador de l’Alcalde",
+        "to": "/lugar/mirador-de-lalcalde"
+      },
+      {
+        "label": "Sant Bartomeu i Santa Tecla",
+        "to": "/catalunha/sitges#ver-igreja-de-sant-bartomeu-i-santa-tecla"
+      },
+      {
+        "label": "Cau Ferrat",
+        "to": "/catalunha/sitges#ver-museu-do-cau-ferrat",
+        "href": "https://museusdesitges.cat/en/museum/cau-ferrat/cau-ferrat-museum",
+        "note": "fecha às segundas"
+      },
+      {
+        "label": "Maricel",
+        "to": "/catalunha/sitges#ver-museu-de-maricel",
+        "href": "https://museusdesitges.cat/"
+      },
+      {
+        "label": "Palau de Maricel",
+        "to": "/catalunha/sitges#ver-palau-de-maricel",
+        "href": "https://museusdesitges.cat/en/museum/palau-de-maricel/palau-de-maricel",
+        "note": "só com visita guiada"
+      },
+      {
+        "label": "calçadão à beira-mar",
+        "to": "/catalunha/sitges#ver-passeig-maritim"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Festa Major de Gràcia",
+        "url": "https://festamajordegracia.cat/"
+      }
+    ]
+  },
+  "roteiro:cidade-e-arredores": {
+    "why": [
+      "É Barcelona em três dias com dois respiros: Montserrat no segundo e Girona no quarto. Alternar cidade e saída evita o cansaço de cinco dias de museu.",
+      "Para uma primeira visita longa, sem carro e dormindo sempre em casa."
+    ],
+    "curiosities": [
+      "No mesmo roteiro cabem a Barcino romana, a Barcelona medieval, a modernista e a olímpica.",
+      "A Moreneta, a imagem venerada em Montserrat, é a padroeira da Catalunha.",
+      "Girona e Barcelona têm cada uma o seu bairro antigo, mas o de Girona se atravessa em escadas, à beira do Onyar."
+    ],
+    "links": [
+      {
+        "label": "Bairro Gótico",
+        "to": "/lugar/barri-gotic"
+      },
+      {
+        "label": "Catedral",
+        "to": "/lugar/barri-gotic#ver-catedral-de-barcelona",
+        "href": "https://catedralbcn.org/"
+      },
+      {
+        "label": "Plaça del Rei",
+        "to": "/lugar/barri-gotic#ver-placa-del-rei"
+      },
+      {
+        "label": "Plaça Sant Jaume",
+        "to": "/lugar/barri-gotic#ver-placa-sant-jaume"
+      },
+      {
+        "label": "Palau de la Música",
+        "to": "/lugar/palau-de-la-musica",
+        "href": "https://www.palaumusica.cat/en",
+        "note": "visita guiada ou concerto"
+      },
+      {
+        "label": "El Born",
+        "to": "/lugar/el-born"
+      },
+      {
+        "label": "Santa Maria del Mar",
+        "to": "/lugar/santa-maria-del-mar",
+        "href": "https://www.santamariadelmar.barcelona/"
+      },
+      {
+        "label": "antigo mercado",
+        "to": "/lugar/el-born#ver-el-born-centre-de-cultura-i-memoria"
+      },
+      {
+        "label": "Parc de la Ciutadella",
+        "to": "/lugar/parc-de-la-ciutadella"
+      },
+      {
+        "label": "museu da Plaça del Rei",
+        "to": "/lugar/barri-gotic#ver-muhba-museu-de-historia-de-barcelona",
+        "href": "https://www.barcelona.cat/museuhistoria/en/opening-hours"
+      },
+      {
+        "label": "Montserrat",
+        "to": "/catalunha/montserrat",
+        "href": "https://www.montserratvisita.com/"
+      },
+      {
+        "label": "funicular",
+        "to": "/catalunha/montserrat#ver-funicular-de-sant-joan-e-mirantes",
+        "href": "https://www.cremallerademontserrat.cat/"
+      },
+      {
+        "label": "Sagrada Família",
+        "to": "/lugar/sagrada-familia",
+        "href": "https://sagradafamilia.org/en/tickets",
+        "note": "ingresso com hora marcada"
+      },
+      {
+        "label": "Passeig de Gràcia",
+        "to": "/lugar/passeig-de-gracia"
+      },
+      {
+        "label": "La Pedrera",
+        "to": "/lugar/la-pedrera",
+        "href": "https://lapedrera.com/en/"
+      },
+      {
+        "label": "Casa Batlló",
+        "to": "/lugar/casa-batllo",
+        "href": "https://www.casabatllo.es/en/online-tickets/"
+      },
+      {
+        "label": "Park Güell",
+        "to": "/lugar/park-guell",
+        "href": "https://parkguell.barcelona/en/buy-tickets",
+        "note": "zona monumental com hora marcada"
+      },
+      {
+        "label": "Gràcia",
+        "to": "/lugar/gracia"
+      },
+      {
+        "label": "Girona",
+        "to": "/catalunha/girona",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "bairro judeu",
+        "to": "/catalunha/girona#ver-call-jueu"
+      },
+      {
+        "label": "muralhas",
+        "to": "/catalunha/girona#ver-passeio-pelas-muralhas"
+      },
+      {
+        "label": "Plaça d’Espanya",
+        "to": "/lugar/placa-espanya-mnac#ver-placa-d-espanya"
+      },
+      {
+        "label": "MNAC",
+        "to": "/lugar/placa-espanya-mnac#ver-mnac",
+        "href": "https://www.museunacional.cat/en"
+      },
+      {
+        "label": "Montjuïc",
+        "to": "/lugar/montjuic"
+      },
+      {
+        "label": "Anel Olímpico",
+        "to": "/lugar/montjuic#ver-anel-olimpico"
+      },
+      {
+        "label": "Mirador de l’Alcalde",
+        "to": "/lugar/mirador-de-lalcalde"
+      },
+      {
+        "label": "Barceloneta",
+        "to": "/lugar/barceloneta"
+      },
+      {
+        "label": "Basílica",
+        "to": "/catalunha/montserrat#ver-basilica-e-la-moreneta",
+        "href": "https://abadiamontserrat.cat/",
+        "note": "reserve o acesso à imagem"
+      },
+      {
+        "label": "La Moreneta",
+        "to": "/catalunha/montserrat#ver-basilica-e-la-moreneta",
+        "href": "https://abadiamontserrat.cat/",
+        "note": "reserve o acesso à imagem"
+      },
+      {
+        "label": "Funicular de Sant Joan",
+        "to": "/catalunha/montserrat#ver-funicular-de-sant-joan-e-mirantes",
+        "href": "https://www.cremallerademontserrat.cat/"
+      },
+      {
+        "label": "Santa Cova",
+        "to": "/catalunha/montserrat#ver-santa-cova"
+      },
+      {
+        "label": "Aeri",
+        "to": "/catalunha/montserrat#ver-cremalheira-ou-teleferico",
+        "href": "https://aeridemontserrat.com/"
+      },
+      {
+        "label": "trem de cremalheira",
+        "to": "/catalunha/montserrat#ver-cremalheira-ou-teleferico",
+        "href": "https://www.cremallerademontserrat.cat/"
+      },
+      {
+        "label": "Escolania",
+        "to": "/catalunha/montserrat#ver-escolania-de-montserrat",
+        "href": "https://abadiamontserrat.cat/",
+        "note": "confirme se canta no dia"
+      },
+      {
+        "label": "Onyar",
+        "to": "/catalunha/girona#ver-casas-do-rio-onyar"
+      },
+      {
+        "label": "Pontes",
+        "to": "/catalunha/girona#ver-pont-de-les-peixateries-velles"
+      },
+      {
+        "label": "Barri Vell",
+        "to": "/catalunha/girona#ver-pujada-de-sant-domenec-e-barri-vell"
+      },
+      {
+        "label": "Sant Feliu",
+        "to": "/catalunha/girona#ver-basilica-de-sant-feliu"
+      },
+      {
+        "label": "Call Jueu",
+        "to": "/catalunha/girona#ver-call-jueu"
+      },
+      {
+        "label": "Museu de História dos Judeus",
+        "to": "/catalunha/girona#ver-museu-de-historia-dos-judeus",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "museu dos judeus",
+        "to": "/catalunha/girona#ver-museu-de-historia-dos-judeus",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "banhos árabes",
+        "to": "/catalunha/girona#ver-banys-arabs"
+      },
+      {
+        "label": "Temps de Flors",
+        "to": "/catalunha/girona#ver-temps-de-flors"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Museu d’Història de Barcelona: horários e espaços",
+        "url": "https://www.barcelona.cat/museuhistoria/en/opening-hours"
+      },
+      {
+        "name": "Wikipédia em catalão: Call de Girona (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Call_de_Girona"
+      }
+    ]
+  },
+  "roteiro:costa-brava-inteira": {
+    "why": [
+      "A costa de sul a norte, com duas bases: duas noites em Begur e duas em Cadaqués. Muda a paisagem a cada dia, da muralha de Tossa às rochas do cabo, e termina no museu de Dalí.",
+      "Para quem tem carro e cinco dias e quer a costa inteira sem trocar de cama toda noite. Comparada à Costa Brava com calma, vai muito mais longe e dirige-se mais."
+    ],
+    "history": [
+      "O nome Costa Brava, costa brava mesmo, vale mais no norte: cabos, enseadas fechadas e vento. Os povoados se defenderam do mar com muralhas e torres e viveram da pesca, da vinha e do comércio.",
+      "No século XX vieram os artistas. Dalí transformou essa geografia em pintura, e é por isso que o roteiro sobe até ele."
+    ],
+    "curiosities": [
+      "Cadaqués ficou muito tempo isolada atrás da serra, o que ajudou a conservar a vila.",
+      "A tramontana, o vento do norte, esculpe as rochas do Cap de Creus.",
+      "O mosteiro de Sant Pere de Rodes, na serra de Verdera, tem vista sobre o Cap de Creus e o mar."
+    ],
+    "links": [
+      {
+        "label": "Tossa de Mar",
+        "to": "/catalunha/tossa-de-mar",
+        "href": "https://visittossa.com/"
+      },
+      {
+        "label": "Vila Vella",
+        "to": "/catalunha/tossa-de-mar#ver-vila-vella-e-muralhas-medievais"
+      },
+      {
+        "label": "farol",
+        "to": "/catalunha/tossa-de-mar#ver-far-de-tossa",
+        "href": "https://visittossa.com/en/cultural-heritage/art-and-culture/tossas-lighthouse/"
+      },
+      {
+        "label": "Begur",
+        "to": "/catalunha/begur",
+        "href": "https://visitbegur.cat/"
+      },
+      {
+        "label": "Sa Tuna",
+        "to": "/catalunha/begur#ver-sa-tuna-aiguablava-e-sa-riera"
+      },
+      {
+        "label": "Aiguablava",
+        "to": "/catalunha/begur#ver-sa-tuna-aiguablava-e-sa-riera"
+      },
+      {
+        "label": "Tamariu",
+        "to": "/catalunha/begur#ver-tamariu-e-enseada"
+      },
+      {
+        "label": "Camí de Ronda",
+        "to": "/catalunha/begur#ver-cami-de-ronda-entre-localidades"
+      },
+      {
+        "label": "Calella de Palafrugell",
+        "to": "/catalunha/begur#ver-calella-de-palafrugell-e-antigas-casas-de-pescadores",
+        "href": "https://visitpalafrugell.cat/"
+      },
+      {
+        "label": "Llafranc",
+        "to": "/catalunha/begur#ver-llafranc-e-passeio-maritimo"
+      },
+      {
+        "label": "Castelo de Begur",
+        "to": "/catalunha/begur#ver-castelo-de-begur-e-mirantes"
+      },
+      {
+        "label": "Peratallada",
+        "to": "/catalunha/peratallada-pals#ver-ruas-de-pedra-e-passagens-estreitas",
+        "href": "https://www.visitforallac.cat/"
+      },
+      {
+        "label": "Pals",
+        "to": "/catalunha/peratallada-pals#ver-recinte-gotic-e-ruas-do-nucleo-antigo",
+        "href": "https://www.visitpals.com/"
+      },
+      {
+        "label": "L’Escala",
+        "to": "/catalunha/costa-brava#ver-l-escala-e-as-ruinas-de-empuries",
+        "href": "https://www.visitescala.com/"
+      },
+      {
+        "label": "Empúries",
+        "to": "/catalunha/costa-brava#ver-l-escala-e-as-ruinas-de-empuries",
+        "href": "https://www.mac.cat/ca/Visita-ns-Portada/Empuries-Portada-Seu"
+      },
+      {
+        "label": "Cadaqués",
+        "to": "/catalunha/cadaques",
+        "href": "https://www.visitcadaques.org/"
+      },
+      {
+        "label": "Portlligat",
+        "to": "/catalunha/cadaques#ver-portlligat-e-a-paisagem-que-inspirou-dali"
+      },
+      {
+        "label": "Casa-Museu Dalí",
+        "to": "/catalunha/cadaques#ver-casa-museu-salvador-dali-em-portlligat",
+        "href": "https://www.salvador-dali.org/en/visit/salvador-dali-house-museum/",
+        "note": "só com reserva"
+      },
+      {
+        "label": "Casa-Museu de Portlligat",
+        "to": "/catalunha/cadaques#ver-casa-museu-salvador-dali-em-portlligat",
+        "href": "https://www.salvador-dali.org/en/visit/salvador-dali-house-museum/",
+        "note": "só com reserva"
+      },
+      {
+        "label": "Cap de Creus",
+        "to": "/catalunha/cap-de-creus-aiguamolls",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/"
+      },
+      {
+        "label": "mosteiro de Sant Pere de Rodes",
+        "to": "/catalunha/mosteiros#ver-igreja-romanica-de-sant-pere-de-rodes",
+        "href": "https://patrimoni.gencat.cat/ca/monuments/monuments/conjunt-monumental-de-sant-pere-de-rodes"
+      },
+      {
+        "label": "Teatro-Museu Dalí",
+        "to": "/catalunha/figueres#ver-teatro-museu-dali",
+        "href": "https://www.salvador-dali.org/en/visit/dali-theatre-museum/",
+        "note": "compre o ingresso antes"
+      },
+      {
+        "label": "Teatro-Museu de Figueres",
+        "to": "/catalunha/figueres#ver-teatro-museu-dali",
+        "href": "https://www.salvador-dali.org/en/visit/dali-theatre-museum/",
+        "note": "compre o ingresso antes"
+      },
+      {
+        "label": "Teatro-Museu",
+        "to": "/catalunha/figueres#ver-teatro-museu-dali",
+        "href": "https://www.salvador-dali.org/en/visit/dali-theatre-museum/",
+        "note": "compre o ingresso antes"
+      },
+      {
+        "label": "Figueres",
+        "to": "/catalunha/figueres",
+        "href": "https://visitfigueres.cat/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Gran Enciclopèdia Catalana: castelo e Vila Vella de Tossa",
+        "url": "https://www.enciclopedia.cat/catalunya-romanica/castell-i-vila-vella-tossa-de-mar"
+      },
+      {
+        "name": "Wikipédia em catalão: Teatre-Museu Dalí (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Teatre-Museu_Dal%C3%AD"
+      },
+      {
+        "name": "Museu d’Arqueologia de Catalunya: Empúries",
+        "url": "https://www.mac.cat/ca/Visita-ns-Portada/Empuries-Portada-Seu"
+      }
+    ]
+  },
+  "roteiro:vulcoes-e-pirineus": {
+    "why": [
+      "Cinco dias subindo: medieval em Besalú, vulcões na Garrotxa, Ripoll no caminho, alta montanha em Núria e Vic na descida. É a fuga do calor.",
+      "Para quem gosta de andar e tem carro. Mais longo e mais montanhoso que Outono nos vulcões."
+    ],
+    "history": [
+      "O caminho sobe pelos rios por onde a Catalunha medieval se organizou. Besalú foi sede de condado; Ripoll, o mosteiro que o conde Guifré fundou por volta de 879, para firmar as terras de montanha.",
+      "Ripoll ganhou com o abade Oliba um dos grandes centros de cultura da época, com um scriptorium que produzia Bíblias ilustradas. O portal de pedra, de cerca de 1150, é o motivo da parada."
+    ],
+    "curiosities": [
+      "Guifré el Pelós está enterrado em Ripoll.",
+      "O terremoto de 1428 derrubou a abóbada da igreja; um incêndio em 1835 arrasou o mosteiro, que foi reconstruído no fim do século XIX.",
+      "O portal de Ripoll é lido como uma Bíblia esculpida em pedra."
+    ],
+    "links": [
+      {
+        "label": "Besalú",
+        "to": "/catalunha/besalu",
+        "href": "https://besalu.cat/"
+      },
+      {
+        "label": "ponte",
+        "to": "/catalunha/besalu#ver-pont-vell-a-ponte-medieval-fortificada"
+      },
+      {
+        "label": "bairro judeu",
+        "to": "/catalunha/besalu#ver-antigo-bairro-judaico"
+      },
+      {
+        "label": "Olot",
+        "to": "/catalunha/garrotxa#ver-olot-e-o-seu-patrimonio",
+        "href": "https://www.turismeolot.com/cat/inici.html"
+      },
+      {
+        "label": "Santa Pau",
+        "to": "/catalunha/garrotxa#ver-santa-pau"
+      },
+      {
+        "label": "Fageda d’en Jordà",
+        "to": "/catalunha/garrotxa#ver-fageda-d-en-jorda",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/"
+      },
+      {
+        "label": "Santa Margarida",
+        "to": "/catalunha/garrotxa#ver-vulcao-de-santa-margarida"
+      },
+      {
+        "label": "Croscat",
+        "to": "/catalunha/garrotxa#ver-vulcao-croscat"
+      },
+      {
+        "label": "Ripoll",
+        "href": "https://www.monestirderipoll.cat/"
+      },
+      {
+        "label": "Mosteiro de Santa Maria",
+        "href": "https://www.monestirderipoll.cat/"
+      },
+      {
+        "label": "Ribes de Freser",
+        "to": "/catalunha/vall-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "Ribes",
+        "to": "/catalunha/vall-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "Núria",
+        "to": "/catalunha/vall-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "Trem de cremalheira",
+        "to": "/catalunha/vall-de-nuria#ver-trem-de-cremalheira-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "trem de cremalheira",
+        "to": "/catalunha/vall-de-nuria#ver-trem-de-cremalheira-de-nuria",
+        "href": "https://pirineu365.cat/valldenuria/inici/"
+      },
+      {
+        "label": "santuário",
+        "to": "/catalunha/vall-de-nuria#ver-santuario-de-nuria"
+      },
+      {
+        "label": "lago",
+        "to": "/catalunha/vall-de-nuria#ver-lago-e-paisagem"
+      },
+      {
+        "label": "Vic",
+        "to": "/passeios/vic",
+        "href": "https://www.victurisme.cat/"
+      },
+      {
+        "label": "Plaça Major",
+        "to": "/passeios/vic",
+        "href": "https://www.victurisme.cat/"
+      },
+      {
+        "label": "templo romano",
+        "to": "/passeios/vic",
+        "href": "https://www.victurisme.cat/"
+      },
+      {
+        "label": "Garrotxa",
+        "to": "/catalunha/garrotxa",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Mosteiro de Santa Maria de Ripoll: história",
+        "url": "https://www.monestirderipoll.cat/"
+      },
+      {
+        "name": "Parque Natural da Garrotxa: itinerários",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num1/index.html"
+      },
+      {
+        "name": "Wikipédia em catalão: Cremallera de Núria (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Cremallera_de_N%C3%BAria"
+      }
+    ]
+  },
+  "roteiro:sant-jordi-e-primavera": {
+    "why": [
+      "Cinco dias com o 23 de abril no meio: a cidade antiga e Gaudí antes, o dia das rosas na rua e, depois, duas saídas ligadas à mesma história, a lenda do dragão em Montblanc e Girona em flor.",
+      "Para quem pode escolher a data e gosta de livro, rua cheia e primavera."
+    ],
+    "history": [
+      "Sant Jordi é o padroeiro da Catalunha. A lenda diz que ele venceu um dragão para salvar uma princesa e que do sangue nasceu uma roseira; daí a rosa. A ligação com o livro ganhou força no século XX.",
+      "Uma tradição recolhida pelo folclorista Joan Amades situa a luta em Montblanc, e por isso a vila entra no roteiro."
+    ],
+    "curiosities": [
+      "O 23 de abril é também o Dia Mundial do Livro, instituído pela UNESCO.",
+      "A Casa Batlló se decora com rosas, e a sua fachada é lida como o próprio dragão.",
+      "A Setmana Medieval de Montblanc existe desde 1987."
+    ],
+    "links": [
+      {
+        "label": "Bairro Gótico",
+        "to": "/lugar/barri-gotic"
+      },
+      {
+        "label": "Generalitat",
+        "to": "/lugar/barri-gotic#ver-placa-sant-jaume"
+      },
+      {
+        "label": "El Born",
+        "to": "/lugar/el-born"
+      },
+      {
+        "label": "Parc de la Ciutadella",
+        "to": "/lugar/parc-de-la-ciutadella"
+      },
+      {
+        "label": "Sagrada Família",
+        "to": "/lugar/sagrada-familia",
+        "href": "https://sagradafamilia.org/en/tickets",
+        "note": "ingresso com hora marcada"
+      },
+      {
+        "label": "Gràcia",
+        "to": "/lugar/gracia"
+      },
+      {
+        "label": "Park Güell",
+        "to": "/lugar/park-guell",
+        "href": "https://parkguell.barcelona/en/buy-tickets",
+        "note": "zona monumental com hora marcada"
+      },
+      {
+        "label": "Sant Jordi",
+        "to": "/catalunha/sant-jordi",
+        "href": "https://www.barcelona.cat/santjordi"
+      },
+      {
+        "label": "Passeig de Gràcia",
+        "to": "/lugar/passeig-de-gracia"
+      },
+      {
+        "label": "Casa Batlló",
+        "to": "/lugar/casa-batllo",
+        "href": "https://www.casabatllo.es/en/online-tickets/"
+      },
+      {
+        "label": "Rambla de Catalunya",
+        "to": "/lugar/passeig-de-gracia"
+      },
+      {
+        "label": "Gótico",
+        "to": "/lugar/barri-gotic"
+      },
+      {
+        "label": "Montblanc",
+        "to": "/catalunha/montblanc",
+        "href": "https://www.montblancmedieval.cat/"
+      },
+      {
+        "label": "Plaça Major",
+        "to": "/catalunha/montblanc#ver-placa-major-e-ruas-do-centro"
+      },
+      {
+        "label": "igreja de Santa Maria",
+        "to": "/catalunha/montblanc#ver-igreja-de-santa-maria-la-major"
+      },
+      {
+        "label": "Muralhas",
+        "to": "/catalunha/montblanc#ver-muralhas-medievais-e-torres",
+        "href": "https://www.montblancmedieval.cat/que-fer/visita-lliure-a-la-muralla"
+      },
+      {
+        "label": "Setmana Medieval",
+        "to": "/catalunha/montblanc#ver-setmana-medieval-de-sant-jordi",
+        "href": "https://www.setmanamedieval.cat/programa/"
+      },
+      {
+        "label": "Girona",
+        "to": "/catalunha/girona",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "Rota do Cister",
+        "to": "/catalunha/mosteiros",
+        "href": "https://www.larutadelcister.info/"
+      },
+      {
+        "label": "Onyar",
+        "to": "/catalunha/girona#ver-casas-do-rio-onyar"
+      },
+      {
+        "label": "Pontes",
+        "to": "/catalunha/girona#ver-pont-de-les-peixateries-velles"
+      },
+      {
+        "label": "Barri Vell",
+        "to": "/catalunha/girona#ver-pujada-de-sant-domenec-e-barri-vell"
+      },
+      {
+        "label": "Sant Feliu",
+        "to": "/catalunha/girona#ver-basilica-de-sant-feliu"
+      },
+      {
+        "label": "Call Jueu",
+        "to": "/catalunha/girona#ver-call-jueu"
+      },
+      {
+        "label": "Museu de História dos Judeus",
+        "to": "/catalunha/girona#ver-museu-de-historia-dos-judeus",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "museu dos judeus",
+        "to": "/catalunha/girona#ver-museu-de-historia-dos-judeus",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "banhos árabes",
+        "to": "/catalunha/girona#ver-banys-arabs"
+      },
+      {
+        "label": "Temps de Flors",
+        "to": "/catalunha/girona#ver-temps-de-flors"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Ajuntament de Barcelona: Sant Jordi",
+        "url": "https://www.barcelona.cat/santjordi"
+      },
+      {
+        "name": "Setmana Medieval de Montblanc: programa",
+        "url": "https://www.setmanamedieval.cat/programa/"
+      }
+    ]
+  },
+  "roteiro:setembro-em-festa": {
+    "why": [
+      "Duas festas maiores quase juntas, Santa Tecla em Tarragona e La Mercè em Barcelona, com praia antes e depois. O dia de Gaudí no meio é descanso.",
+      "Para quem quer cultura popular de verdade: castells, gigantes e fogo, vistos de perto."
+    ],
+    "history": [
+      "As duas cidades celebram a padroeira: Santa Tecla em Tarragona, a Virgem da Mercè em Barcelona. Nas duas, o que começou como devoção e procissão virou grande festa cívica, e os mesmos elementos voltam: cortejos de figuras, torres humanas e fogo.",
+      "Ver as duas seguidas é comparar o jeito de cada cidade."
+    ],
+    "curiosities": [
+      "O correfoc é uma corrida sob faíscas: quem entra deve ir de algodão e cabeça coberta.",
+      "Os castells têm uma base chamada pinya, e no topo sobe uma criança, a enxaneta.",
+      "La Mercè enche as ruas com atividades gratuitas."
+    ],
+    "links": [
+      {
+        "label": "Barceloneta",
+        "to": "/lugar/barceloneta"
+      },
+      {
+        "label": "El Born",
+        "to": "/lugar/el-born"
+      },
+      {
+        "label": "Santa Tecla",
+        "to": "/catalunha/santa-tecla",
+        "href": "https://www.tarragonaturisme.cat/"
+      },
+      {
+        "label": "Tarragona",
+        "to": "/catalunha/tarragona",
+        "href": "https://www.tarragonaturisme.cat/"
+      },
+      {
+        "label": "Anfiteatro",
+        "to": "/catalunha/tarragona#ver-anfiteatro-romano",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "circo",
+        "to": "/catalunha/tarragona#ver-circo-romano-e-pretorio",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "Part Alta",
+        "to": "/catalunha/tarragona#ver-part-alta-o-nucleo-historico"
+      },
+      {
+        "label": "Seguici Popular",
+        "to": "/catalunha/santa-tecla#ver-seguici-popular-e-cortejos"
+      },
+      {
+        "label": "castells",
+        "to": "/catalunha/tradicoes#ver-castells-as-torres-humanas"
+      },
+      {
+        "label": "Mercè",
+        "to": "/catalunha/la-merce",
+        "href": "https://www.barcelona.cat/lamerce/"
+      },
+      {
+        "label": "Gegants",
+        "to": "/catalunha/la-merce#ver-gegants-e-capgrossos"
+      },
+      {
+        "label": "Plaça Sant Jaume",
+        "to": "/lugar/barri-gotic#ver-placa-sant-jaume"
+      },
+      {
+        "label": "Gótico",
+        "to": "/lugar/barri-gotic"
+      },
+      {
+        "label": "Correfoc",
+        "to": "/catalunha/la-merce#ver-correfoc"
+      },
+      {
+        "label": "Sagrada Família",
+        "to": "/lugar/sagrada-familia",
+        "href": "https://sagradafamilia.org/en/tickets",
+        "note": "ingresso com hora marcada"
+      },
+      {
+        "label": "Park Güell",
+        "to": "/lugar/park-guell",
+        "href": "https://parkguell.barcelona/en/buy-tickets",
+        "note": "zona monumental com hora marcada"
+      },
+      {
+        "label": "Sitges",
+        "to": "/catalunha/sitges",
+        "href": "https://www.sitgesanytime.com/"
+      },
+      {
+        "label": "Sant Bartomeu i Santa Tecla",
+        "to": "/catalunha/sitges#ver-igreja-de-sant-bartomeu-i-santa-tecla"
+      },
+      {
+        "label": "Cau Ferrat",
+        "to": "/catalunha/sitges#ver-museu-do-cau-ferrat",
+        "href": "https://museusdesitges.cat/en/museum/cau-ferrat/cau-ferrat-museum",
+        "note": "fecha às segundas"
+      },
+      {
+        "label": "Maricel",
+        "to": "/catalunha/sitges#ver-museu-de-maricel",
+        "href": "https://museusdesitges.cat/"
+      },
+      {
+        "label": "Palau de Maricel",
+        "to": "/catalunha/sitges#ver-palau-de-maricel",
+        "href": "https://museusdesitges.cat/en/museum/palau-de-maricel/palau-de-maricel",
+        "note": "só com visita guiada"
+      },
+      {
+        "label": "calçadão à beira-mar",
+        "to": "/catalunha/sitges#ver-passeig-maritim"
+      }
+    ],
+    "sources": [
+      {
+        "name": "La Mercè: programa oficial",
+        "url": "https://www.barcelona.cat/lamerce/"
+      },
+      {
+        "name": "Cultura Popular de Barcelona",
+        "url": "https://www.barcelona.cat/culturapopular/"
+      },
+      {
+        "name": "Wikipédia em catalão: Amfiteatre de Tarragona (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Amfiteatre_de_Tarragona"
+      }
+    ]
+  },
+  "roteiro:uma-semana-sem-carro": {
+    "why": [
+      "Sete dias sem arrumar mala: três de Barcelona, intercalados com Montserrat, Girona e um dia de sol ou de ruínas, e uma despedida em Montjuïc.",
+      "É o roteiro para hóspede de uma semana. Os dias mais leves vêm depois dos mais puxados; troque a ordem conforme o tempo e os fechamentos de segunda."
+    ],
+    "curiosities": [
+      "As saídas cobrem quatro épocas: montanha sagrada, cidade medieval, Roma e a vila dos artistas.",
+      "No Museu Picasso, na Carrer Montcada, o prédio é parte da visita: são palácios medievais.",
+      "Do Turó de la Rovira, onde ficam os Bunkers, você reconhece de cima boa parte dos lugares de Barcelona desta semana."
+    ],
+    "links": [
+      {
+        "label": "Bairro Gótico",
+        "to": "/lugar/barri-gotic"
+      },
+      {
+        "label": "La Rambla",
+        "to": "/lugar/la-rambla-boqueria"
+      },
+      {
+        "label": "Boqueria",
+        "to": "/lugar/la-rambla-boqueria#ver-mercat-de-la-boqueria",
+        "href": "https://www.boqueria.barcelona/",
+        "note": "fecha aos domingos"
+      },
+      {
+        "label": "El Born",
+        "to": "/lugar/el-born"
+      },
+      {
+        "label": "Santa Maria del Mar",
+        "to": "/lugar/santa-maria-del-mar",
+        "href": "https://www.santamariadelmar.barcelona/"
+      },
+      {
+        "label": "Carrer Montcada",
+        "to": "/lugar/el-born#ver-carrer-de-montcada"
+      },
+      {
+        "label": "Museu Picasso",
+        "to": "/lugar/el-born#ver-museu-picasso",
+        "href": "https://museupicassobcn.cat/en",
+        "note": "reserve o horário"
+      },
+      {
+        "label": "Sagrada Família",
+        "to": "/lugar/sagrada-familia",
+        "href": "https://sagradafamilia.org/en/tickets",
+        "note": "ingresso com hora marcada"
+      },
+      {
+        "label": "Sant Pau",
+        "to": "/lugar/sant-pau",
+        "href": "https://santpaubarcelona.org/en/"
+      },
+      {
+        "label": "La Pedrera",
+        "to": "/lugar/la-pedrera",
+        "href": "https://lapedrera.com/en/"
+      },
+      {
+        "label": "Passeig de Gràcia",
+        "to": "/lugar/passeig-de-gracia"
+      },
+      {
+        "label": "Montserrat",
+        "to": "/catalunha/montserrat",
+        "href": "https://www.montserratvisita.com/"
+      },
+      {
+        "label": "Park Güell",
+        "to": "/lugar/park-guell",
+        "href": "https://parkguell.barcelona/en/buy-tickets",
+        "note": "zona monumental com hora marcada"
+      },
+      {
+        "label": "Gràcia",
+        "to": "/lugar/gracia"
+      },
+      {
+        "label": "Bunkers del Carmel",
+        "to": "/lugar/bunkers-del-carmel",
+        "href": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira",
+        "note": "confirme o horário de acesso"
+      },
+      {
+        "label": "Girona",
+        "to": "/catalunha/girona",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "Sitges",
+        "to": "/catalunha/sitges",
+        "href": "https://www.sitgesanytime.com/"
+      },
+      {
+        "label": "Tarragona",
+        "to": "/catalunha/tarragona",
+        "href": "https://www.tarragonaturisme.cat/"
+      },
+      {
+        "label": "Colònia Güell",
+        "to": "/passeios/colonia-guell",
+        "href": "https://gaudicoloniaguell.org/en/",
+        "note": "ingresso da cripta pela internet"
+      },
+      {
+        "label": "MNAC",
+        "to": "/lugar/placa-espanya-mnac#ver-mnac",
+        "href": "https://www.museunacional.cat/en"
+      },
+      {
+        "label": "Jardins de Montjuïc",
+        "to": "/lugar/montjuic#ver-jardins-de-montjuic"
+      },
+      {
+        "label": "Montjuïc",
+        "to": "/lugar/montjuic"
+      },
+      {
+        "label": "Barceloneta",
+        "to": "/lugar/barceloneta"
+      },
+      {
+        "label": "Basílica",
+        "to": "/catalunha/montserrat#ver-basilica-e-la-moreneta",
+        "href": "https://abadiamontserrat.cat/",
+        "note": "reserve o acesso à imagem"
+      },
+      {
+        "label": "La Moreneta",
+        "to": "/catalunha/montserrat#ver-basilica-e-la-moreneta",
+        "href": "https://abadiamontserrat.cat/",
+        "note": "reserve o acesso à imagem"
+      },
+      {
+        "label": "Funicular de Sant Joan",
+        "to": "/catalunha/montserrat#ver-funicular-de-sant-joan-e-mirantes",
+        "href": "https://www.cremallerademontserrat.cat/"
+      },
+      {
+        "label": "Santa Cova",
+        "to": "/catalunha/montserrat#ver-santa-cova"
+      },
+      {
+        "label": "Aeri",
+        "to": "/catalunha/montserrat#ver-cremalheira-ou-teleferico",
+        "href": "https://aeridemontserrat.com/"
+      },
+      {
+        "label": "trem de cremalheira",
+        "to": "/catalunha/montserrat#ver-cremalheira-ou-teleferico",
+        "href": "https://www.cremallerademontserrat.cat/"
+      },
+      {
+        "label": "Escolania",
+        "to": "/catalunha/montserrat#ver-escolania-de-montserrat",
+        "href": "https://abadiamontserrat.cat/",
+        "note": "confirme se canta no dia"
+      },
+      {
+        "label": "Onyar",
+        "to": "/catalunha/girona#ver-casas-do-rio-onyar"
+      },
+      {
+        "label": "Pontes",
+        "to": "/catalunha/girona#ver-pont-de-les-peixateries-velles"
+      },
+      {
+        "label": "Barri Vell",
+        "to": "/catalunha/girona#ver-pujada-de-sant-domenec-e-barri-vell"
+      },
+      {
+        "label": "Sant Feliu",
+        "to": "/catalunha/girona#ver-basilica-de-sant-feliu"
+      },
+      {
+        "label": "Call Jueu",
+        "to": "/catalunha/girona#ver-call-jueu"
+      },
+      {
+        "label": "Museu de História dos Judeus",
+        "to": "/catalunha/girona#ver-museu-de-historia-dos-judeus",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "museu dos judeus",
+        "to": "/catalunha/girona#ver-museu-de-historia-dos-judeus",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "banhos árabes",
+        "to": "/catalunha/girona#ver-banys-arabs"
+      },
+      {
+        "label": "Temps de Flors",
+        "to": "/catalunha/girona#ver-temps-de-flors"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Museu d’Història de Barcelona: Turó de la Rovira",
+        "url": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira"
+      },
+      {
+        "name": "Museu d’Història de Barcelona: El Born",
+        "url": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"
+      }
+    ]
+  },
+  "roteiro:volta-a-catalunha": {
+    "why": [
+      "Um círculo de sete dias no sentido que evita repetir estrada: sul romano, mosteiros, montanha sagrada, vulcões, Dalí, mar e Girona.",
+      "Para quem quer uma ideia do país inteiro e aceita ver cada lugar uma vez só. São três bases e um dia longo ao volante."
+    ],
+    "history": [
+      "O percurso quase segue a história: Tarraco romana, os mosteiros que organizaram o sul na Idade Média, Montserrat como símbolo da identidade catalã, as vilas condais do norte e, no fim, o século XX de Dalí."
+    ],
+    "curiosities": [
+      "Num só círculo você passa por Patrimônios Mundiais como Tarraco e Poblet.",
+      "A paisagem muda de arrozais e vinhas para faias sobre lava e rochas de cabo.",
+      "Figueres e Cadaqués contam as duas metades da vida de Dalí: o museu e a casa."
+    ],
+    "links": [
+      {
+        "label": "Tarragona",
+        "to": "/catalunha/tarragona",
+        "href": "https://www.tarragonaturisme.cat/"
+      },
+      {
+        "label": "anfiteatro",
+        "to": "/catalunha/tarragona#ver-anfiteatro-romano",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "circo",
+        "to": "/catalunha/tarragona#ver-circo-romano-e-pretorio",
+        "href": "https://www.tarragona.cat/patrimoni/museu-historia"
+      },
+      {
+        "label": "Part Alta",
+        "to": "/catalunha/tarragona#ver-part-alta-o-nucleo-historico"
+      },
+      {
+        "label": "Aqueduto",
+        "to": "/catalunha/tarragona#ver-pont-del-diable-aqueduto-de-les-ferreres"
+      },
+      {
+        "label": "Mosteiro de Poblet",
+        "to": "/catalunha/mosteiros#ver-igreja-e-claustro-de-poblet",
+        "href": "https://www.poblet.cat/"
+      },
+      {
+        "label": "Poblet",
+        "to": "/catalunha/mosteiros#ver-igreja-e-claustro-de-poblet",
+        "href": "https://www.poblet.cat/"
+      },
+      {
+        "label": "Montblanc",
+        "to": "/catalunha/montblanc",
+        "href": "https://www.montblancmedieval.cat/"
+      },
+      {
+        "label": "Muralhas",
+        "to": "/catalunha/montblanc#ver-muralhas-medievais-e-torres",
+        "href": "https://www.montblancmedieval.cat/que-fer/visita-lliure-a-la-muralla"
+      },
+      {
+        "label": "Montserrat",
+        "to": "/catalunha/montserrat",
+        "href": "https://www.montserratvisita.com/"
+      },
+      {
+        "label": "basílica",
+        "to": "/catalunha/montserrat#ver-basilica-e-la-moreneta",
+        "href": "https://abadiamontserrat.cat/",
+        "note": "reserve o acesso à imagem"
+      },
+      {
+        "label": "Vic",
+        "to": "/passeios/vic",
+        "href": "https://www.victurisme.cat/"
+      },
+      {
+        "label": "Garrotxa",
+        "to": "/catalunha/garrotxa",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/"
+      },
+      {
+        "label": "Fageda d’en Jordà",
+        "to": "/catalunha/garrotxa#ver-fageda-d-en-jorda",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/"
+      },
+      {
+        "label": "Santa Margarida",
+        "to": "/catalunha/garrotxa#ver-vulcao-de-santa-margarida"
+      },
+      {
+        "label": "Croscat",
+        "to": "/catalunha/garrotxa#ver-vulcao-croscat"
+      },
+      {
+        "label": "Santa Pau",
+        "to": "/catalunha/garrotxa#ver-santa-pau"
+      },
+      {
+        "label": "Olot",
+        "to": "/catalunha/garrotxa#ver-olot-e-o-seu-patrimonio",
+        "href": "https://www.turismeolot.com/cat/inici.html"
+      },
+      {
+        "label": "Besalú",
+        "to": "/catalunha/besalu",
+        "href": "https://besalu.cat/"
+      },
+      {
+        "label": "Teatro-Museu Dalí",
+        "to": "/catalunha/figueres#ver-teatro-museu-dali",
+        "href": "https://www.salvador-dali.org/en/visit/dali-theatre-museum/",
+        "note": "compre o ingresso antes"
+      },
+      {
+        "label": "Teatro-Museu",
+        "to": "/catalunha/figueres#ver-teatro-museu-dali",
+        "href": "https://www.salvador-dali.org/en/visit/dali-theatre-museum/",
+        "note": "compre o ingresso antes"
+      },
+      {
+        "label": "Figueres",
+        "to": "/catalunha/figueres",
+        "href": "https://visitfigueres.cat/"
+      },
+      {
+        "label": "Cadaqués",
+        "to": "/catalunha/cadaques",
+        "href": "https://www.visitcadaques.org/"
+      },
+      {
+        "label": "Portlligat",
+        "to": "/catalunha/cadaques#ver-portlligat-e-a-paisagem-que-inspirou-dali"
+      },
+      {
+        "label": "Casa-Museu Dalí",
+        "to": "/catalunha/cadaques#ver-casa-museu-salvador-dali-em-portlligat",
+        "href": "https://www.salvador-dali.org/en/visit/salvador-dali-house-museum/",
+        "note": "só com reserva"
+      },
+      {
+        "label": "Casa-Museu de Portlligat",
+        "to": "/catalunha/cadaques#ver-casa-museu-salvador-dali-em-portlligat",
+        "href": "https://www.salvador-dali.org/en/visit/salvador-dali-house-museum/",
+        "note": "só com reserva"
+      },
+      {
+        "label": "Cap de Creus",
+        "to": "/catalunha/cap-de-creus-aiguamolls",
+        "href": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/"
+      },
+      {
+        "label": "Girona",
+        "to": "/catalunha/girona",
+        "href": "https://web.girona.cat/"
+      },
+      {
+        "label": "Catedral",
+        "to": "/catalunha/girona#ver-catedral-e-escadaria"
+      },
+      {
+        "label": "Barri Vell",
+        "to": "/catalunha/girona#ver-pujada-de-sant-domenec-e-barri-vell"
+      },
+      {
+        "label": "Rota do Cister",
+        "to": "/catalunha/mosteiros",
+        "href": "https://www.larutadelcister.info/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Wikipédia em catalão: Amfiteatre de Tarragona (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Amfiteatre_de_Tarragona"
+      },
+      {
+        "name": "Mosteiro de Poblet: história",
+        "url": "https://www.poblet.cat/ca/el-monument/historia/"
+      },
+      {
+        "name": "Parque Natural da Garrotxa: itinerários",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num1/index.html"
+      },
+      {
+        "name": "Wikipédia em catalão: Teatre-Museu Dalí (apoio)",
+        "url": "https://ca.wikipedia.org/wiki/Teatre-Museu_Dal%C3%AD"
+      }
+    ]
+  },
+  "dias:1": {
+    "why": [
+      "O primeiro dia é o da cidade que existia antes de Gaudí. Anda-se quase só a pé, das ruas romanas ao parque, numa linha que vai ficando mais nova e mais aberta.",
+      "Serve para chegar: nada é longe, há onde sentar a cada hora e só o Palau pede relógio."
+    ],
+    "history": [
+      "Barcino, a colônia romana, ocupava a pequena elevação onde hoje está o Gótico. A cidade medieval cresceu para o lado do porto, no bairro da Ribeira, com seus comerciantes e a igreja de Santa Maria del Mar.",
+      "A derrota de 1714 custou caro a esse bairro: Filipe V mandou demolir casas para erguer a Cidadela. No século XIX a fortaleza caiu e virou o parque, sede da Exposição de 1888, anunciada pelo Arc de Triomf. O percurso do dia percorre essa história na ordem."
+    ],
+    "curiosities": [
+      "As quatro colunas do templo de Augusto ficam escondidas dentro de um prédio do Gótico.",
+      "Sob o antigo mercado do Born aparecem as ruas e casas destruídas depois de 1714.",
+      "A Rambla corre onde antes havia um leito de água junto à muralha.",
+      "O Palau de la Música, de 1905 a 1908, foi feito para um coro, o Orfeó Català."
+    ],
+    "links": [
+      {
+        "label": "Bairro Gótico",
+        "to": "/lugar/barri-gotic"
+      },
+      {
+        "label": "Catedral de Barcelona",
+        "to": "/lugar/barri-gotic#ver-catedral-de-barcelona",
+        "href": "https://catedralbcn.org/"
+      },
+      {
+        "label": "Catedral",
+        "to": "/lugar/barri-gotic#ver-catedral-de-barcelona",
+        "href": "https://catedralbcn.org/"
+      },
+      {
+        "label": "Plaça del Rei",
+        "to": "/lugar/barri-gotic#ver-placa-del-rei"
+      },
+      {
+        "label": "MUHBA",
+        "to": "/lugar/barri-gotic#ver-muhba-museu-de-historia-de-barcelona",
+        "href": "https://www.barcelona.cat/museuhistoria/en/opening-hours"
+      },
+      {
+        "label": "Plaça Sant Jaume",
+        "to": "/lugar/barri-gotic#ver-placa-sant-jaume"
+      },
+      {
+        "label": "La Rambla",
+        "to": "/lugar/la-rambla-boqueria"
+      },
+      {
+        "label": "Mercat de la Boqueria",
+        "to": "/lugar/la-rambla-boqueria#ver-mercat-de-la-boqueria",
+        "href": "https://www.boqueria.barcelona/",
+        "note": "fecha aos domingos"
+      },
+      {
+        "label": "Boqueria",
+        "to": "/lugar/la-rambla-boqueria#ver-mercat-de-la-boqueria",
+        "href": "https://www.boqueria.barcelona/",
+        "note": "fecha aos domingos"
+      },
+      {
+        "label": "Palau de la Música Catalana",
+        "to": "/lugar/palau-de-la-musica",
+        "href": "https://www.palaumusica.cat/en",
+        "note": "visita guiada ou concerto"
+      },
+      {
+        "label": "Palau de la Música",
+        "to": "/lugar/palau-de-la-musica",
+        "href": "https://www.palaumusica.cat/en",
+        "note": "visita guiada ou concerto"
+      },
+      {
+        "label": "El Born",
+        "to": "/lugar/el-born"
+      },
+      {
+        "label": "antigo mercado",
+        "to": "/lugar/el-born#ver-el-born-centre-de-cultura-i-memoria"
+      },
+      {
+        "label": "Santa Maria del Mar",
+        "to": "/lugar/santa-maria-del-mar",
+        "href": "https://www.santamariadelmar.barcelona/"
+      },
+      {
+        "label": "Parc de la Ciutadella",
+        "to": "/lugar/parc-de-la-ciutadella"
+      },
+      {
+        "label": "Arc de Triomf",
+        "to": "/lugar/arc-de-triomf"
+      },
+      {
+        "label": "Barceloneta",
+        "to": "/lugar/barceloneta"
+      },
+      {
+        "label": "Barcino",
+        "to": "/lugar/barri-gotic#ver-muhba-museu-de-historia-de-barcelona",
+        "href": "https://www.barcelona.cat/museuhistoria/en/opening-hours"
+      },
+      {
+        "label": "mosaico de Miró",
+        "to": "/lugar/la-rambla-boqueria"
+      },
+      {
+        "label": "Plaça del Pi",
+        "to": "/lugar/barri-gotic#ver-placa-del-pi"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Museu d’Història de Barcelona: horários e espaços",
+        "url": "https://www.barcelona.cat/museuhistoria/en/opening-hours"
+      },
+      {
+        "name": "Museu d’Història de Barcelona: El Born",
+        "url": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"
+      },
+      {
+        "name": "Palau de la Música Catalana",
+        "url": "https://www.palaumusica.cat/en"
+      }
+    ]
+  },
+  "dias:2": {
+    "why": [
+      "O dia de Gaudí e dos seus contemporâneos, na ordem que poupa subidas: basílica cedo, Sant Pau ao lado, Park Güell e depois ladeira abaixo até o Passeig de Gràcia.",
+      "Não é para entrar em tudo: escolha dois ou três interiores e use o resto como passeio de fachadas."
+    ],
+    "history": [
+      "Quando as muralhas caíram, a partir de 1854, a cidade se espalhou pelo Eixample, desenhado por Ildefons Cerdà. O Passeig de Gràcia, antigo caminho para a vila de Gràcia, virou a vitrine da burguesia.",
+      "Cada família queria a fachada mais notável, e Gaudí, Domènech i Montaner e Puig i Cadafalch trabalharam lado a lado. A Sagrada Família, começada em 1882 e assumida por Gaudí em 1883, e o Park Güell, pensado como cidade-jardim para Eusebi Güell, completam o mesmo momento."
+    ],
+    "curiosities": [
+      "O quarteirão da Batlló, da Amatller e da Lleó Morera é chamado de Illa de la Discòrdia, por juntar três estilos rivais.",
+      "As colunas da Sagrada Família se ramificam como árvores.",
+      "La Pedrera, de 1906 a 1912, não depende de paredes estruturais entre os apartamentos.",
+      "Sant Pau e o Palau de la Música são de Domènech i Montaner, o mesmo da Casa Lleó Morera."
+    ],
+    "links": [
+      {
+        "label": "Sagrada Família",
+        "to": "/lugar/sagrada-familia",
+        "href": "https://sagradafamilia.org/en/tickets",
+        "note": "ingresso com hora marcada"
+      },
+      {
+        "label": "Recinte Modernista de Sant Pau",
+        "to": "/lugar/sant-pau",
+        "href": "https://santpaubarcelona.org/en/"
+      },
+      {
+        "label": "Sant Pau",
+        "to": "/lugar/sant-pau",
+        "href": "https://santpaubarcelona.org/en/"
+      },
+      {
+        "label": "Avinguda de Gaudí",
+        "to": "/lugar/sant-pau"
+      },
+      {
+        "label": "Park Güell",
+        "to": "/lugar/park-guell",
+        "href": "https://parkguell.barcelona/en/buy-tickets",
+        "note": "zona monumental com hora marcada"
+      },
+      {
+        "label": "Gràcia",
+        "to": "/lugar/gracia"
+      },
+      {
+        "label": "Passeig de Gràcia",
+        "to": "/lugar/passeig-de-gracia"
+      },
+      {
+        "label": "La Pedrera (Casa Milà)",
+        "to": "/lugar/la-pedrera",
+        "href": "https://lapedrera.com/en/"
+      },
+      {
+        "label": "La Pedrera",
+        "to": "/lugar/la-pedrera",
+        "href": "https://lapedrera.com/en/"
+      },
+      {
+        "label": "Pedrera",
+        "to": "/lugar/la-pedrera",
+        "href": "https://lapedrera.com/en/"
+      },
+      {
+        "label": "Casa Batlló",
+        "to": "/lugar/casa-batllo",
+        "href": "https://www.casabatllo.es/en/online-tickets/"
+      },
+      {
+        "label": "Batlló",
+        "to": "/lugar/casa-batllo",
+        "href": "https://www.casabatllo.es/en/online-tickets/"
+      },
+      {
+        "label": "Casa Amatller",
+        "to": "/lugar/passeig-de-gracia#ver-casa-amatller",
+        "href": "https://amatller.org/en/"
+      },
+      {
+        "label": "Casa Lleó Morera",
+        "to": "/lugar/passeig-de-gracia#ver-casa-lleo-morera"
+      },
+      {
+        "label": "Plaça de Catalunya",
+        "to": "/lugar/passeig-de-gracia"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Sagrada Família: site oficial",
+        "url": "https://sagradafamilia.org/"
+      },
+      {
+        "name": "Park Güell: mais de cem anos de história",
+        "url": "https://parkguell.barcelona/en/park-guell/over-hundred-years-history"
+      },
+      {
+        "name": "Recinte Modernista de Sant Pau",
+        "url": "https://santpaubarcelona.org/en/"
+      }
+    ]
+  },
+  "dias:3": {
+    "why": [
+      "O terceiro dia é da montanha e das vistas. Sobe-se por etapas, da Plaça d’Espanya ao castelo, e no fim você escolhe: descer ao mar ou ir a um mirante do outro lado.",
+      "Para quem já viu o essencial embaixo e quer a cidade de cima, com um museu no meio."
+    ],
+    "history": [
+      "Montjuïc foi durante séculos ponto de vigia sobre o porto, e o castelo que começou no século XVII serviu também de prisão.",
+      "A colina ganhou outra cara com duas festas internacionais: a Exposição de 1929, que deixou o Palácio Nacional, as torres e a avenida, e os Jogos de 1992, que deixaram o Anel Olímpico. O dia atravessa essas três camadas, de baixo para cima."
+    ],
+    "curiosities": [
+      "O nome Montjuïc é geralmente explicado como “monte dos judeus”, talvez por um antigo cemitério judaico.",
+      "As Torres Venezianas foram inspiradas nos campanários de Veneza.",
+      "O Palácio Nacional, construído para uma exposição, hoje guarda uma das coleções de pintura românica mais importantes do mundo.",
+      "Os Bunkers eram uma bateria antiaérea instalada em 1937."
+    ],
+    "links": [
+      {
+        "label": "Plaça d’Espanya",
+        "to": "/lugar/placa-espanya-mnac#ver-placa-d-espanya"
+      },
+      {
+        "label": "Torres Venezianas",
+        "to": "/lugar/placa-espanya-mnac#ver-torres-venezianas"
+      },
+      {
+        "label": "MNAC",
+        "to": "/lugar/placa-espanya-mnac#ver-mnac",
+        "href": "https://www.museunacional.cat/en"
+      },
+      {
+        "label": "Poble Espanyol",
+        "to": "/lugar/placa-espanya-mnac#ver-poble-espanyol",
+        "href": "https://poble-espanyol.com/"
+      },
+      {
+        "label": "Anel Olímpico",
+        "to": "/lugar/montjuic#ver-anel-olimpico"
+      },
+      {
+        "label": "Estádio Olímpico",
+        "to": "/lugar/montjuic#ver-anel-olimpico"
+      },
+      {
+        "label": "Palau Sant Jordi",
+        "to": "/lugar/montjuic#ver-anel-olimpico"
+      },
+      {
+        "label": "Castelo de Montjuïc",
+        "to": "/lugar/montjuic#ver-castelo-de-montjuic",
+        "href": "https://ajuntament.barcelona.cat/castelldemontjuic/en"
+      },
+      {
+        "label": "castelo",
+        "to": "/lugar/montjuic#ver-castelo-de-montjuic",
+        "href": "https://ajuntament.barcelona.cat/castelldemontjuic/en"
+      },
+      {
+        "label": "teleférico",
+        "to": "/lugar/montjuic#ver-teleferico",
+        "href": "https://www.telefericdemontjuic.cat/en"
+      },
+      {
+        "label": "Mirador de l’Alcalde",
+        "to": "/lugar/mirador-de-lalcalde"
+      },
+      {
+        "label": "Bunkers del Carmel",
+        "to": "/lugar/bunkers-del-carmel",
+        "href": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira",
+        "note": "confirme o horário de acesso"
+      },
+      {
+        "label": "Bunkers",
+        "to": "/lugar/bunkers-del-carmel",
+        "href": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira",
+        "note": "confirme o horário de acesso"
+      },
+      {
+        "label": "Tibidabo",
+        "to": "/lugar/tibidabo",
+        "href": "https://www.tibidabo.cat/en",
+        "note": "confira os dias de abertura"
+      },
+      {
+        "label": "Barceloneta",
+        "to": "/lugar/barceloneta"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Museu d’Història de Barcelona: Turó de la Rovira",
+        "url": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira"
+      }
+    ]
+  }
+}

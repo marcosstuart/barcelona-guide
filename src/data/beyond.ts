@@ -227,6 +227,7 @@ export const beyond: BeyondPlace[] = [
         "list": [
           "Caminhar pelo centro histórico, pontes e muralhas é gratuito.",
           "Catedral, museus, banhos árabes e alguns monumentos têm ingresso pago.",
+          "Preços nos sites oficiais em dezembro de 2026: Catedral com a Basílica de Sant Feliu, 7,50 € (reduzido 5 €); Museu de História dos Judeus, 6 € (reduzido 3 €; grátis no primeiro domingo do mês); Banhos Árabes, 3 € (reduzido 1 €).",
           "O trem de alta velocidade reduz significativamente o tempo de viagem, mas o preço depende da antecedência e do serviço.",
           "Visitas guiadas e experiências temáticas são pagas."
         ]
@@ -308,6 +309,7 @@ export const beyond: BeyondPlace[] = [
         "list": [
           "Passear pelo centro e pela Rambla é gratuito.",
           "O Teatro-Museu Dalí e outros museus têm ingresso pago.",
+          "Teatro-Museu Dalí: a partir de 18,50 € (reduzido a partir de 15 €), com as salas de joias incluídas. Fora de julho e agosto costuma fechar às segundas; nesses dois meses abre todos os dias, das 9h às 20h (site oficial, 2026).",
           "O Castell de Sant Ferran tem modalidades de visita e atividades com preços próprios.",
           "O custo de transporte depende do trem escolhido e da antecedência."
         ]
@@ -608,6 +610,7 @@ export const beyond: BeyondPlace[] = [
         "list": [
           "Centro histórico, muralhas e praias podem ser explorados gratuitamente.",
           "Museus, passeios de barco e atividades aquáticas são pagos.",
+          "O centro de interpretação no farol, dentro da Vila Vella, custa 3 € (reduzido 1,50 €). O Museu Municipal estava fechado para obras no fim de 2026.",
           "Estacionamento pode ser caro ou difícil no verão."
         ]
       }
@@ -684,6 +687,7 @@ export const beyond: BeyondPlace[] = [
         "list": [
           "Passear em Cadaqués e explorar muitos pontos costeiros é gratuito.",
           "A Casa-Museu Salvador Dalí em Portlligat exige ingresso.",
+          "Casa-Museu de Portlligat: 15,50 € (reduzido 12 €); em julho e agosto, 18,50 € (reduzido 14 €). Só com reserva antecipada.",
           "Atividades no parque natural, passeios de barco e visitas guiadas podem ser pagos.",
           "Estacionamento é limitado e pode ser pago, sobretudo no verão."
         ]
@@ -694,6 +698,7 @@ export const beyond: BeyondPlace[] = [
         "list": [
           "Reservar a Casa-Museu de Portlligat com bastante antecedência: a capacidade é limitada.",
           "Confirmar acessos, estacionamento e eventuais restrições sazonais no Cap de Creus.",
+          "Em 2026, carros e motos não chegavam ao farol do Cap de Creus em julho e agosto (das 9h30 às 21h30) nem em várias datas da primavera e do outono; havia traslado pago desde o Corral d'en Morell. Confira o calendário no site do parque.",
           "Reservar hospedagem na alta temporada.",
           "Verificar condições meteorológicas antes de fazer trilhas expostas ao vento."
         ]
@@ -772,6 +777,7 @@ export const beyond: BeyondPlace[] = [
         "list": [
           "Reservar hospedagem e atividades náuticas na alta temporada.",
           "Verificar regras de estacionamento e acesso às praias.",
+          "No verão (em geral de junho a setembro), a prefeitura de Begur mantém um ônibus de praia entre o centro e Sa Riera, Sa Tuna e Aiguablava, uma alternativa ao estacionamento disputado.",
           "Confirmar condições dos caminhos costeiros antes de fazer percursos longos."
         ]
       }
@@ -832,6 +838,7 @@ export const beyond: BeyondPlace[] = [
         "list": [
           "Passear pela vila e atravessar a ponte é gratuito.",
           "Museus, visitas guiadas e espaços patrimoniais específicos podem ter entrada paga.",
+          "O mikvé só se visita com guia do posto de turismo, em visita paga: cerca de 2,25 € (folheto municipal sem data; confirme preço e horário).",
           "O estacionamento pode ser pago nas zonas mais próximas do centro."
         ]
       }
@@ -859,7 +866,7 @@ export const beyond: BeyondPlace[] = [
     ],
     "history": [
       "Besalú foi um importante centro político na Alta Idade Média e chegou a ser sede de um condado independente. Sua posição, junto ao rio e em rotas que ligavam o interior à costa e aos Pireneus, favoreceu o comércio e o desenvolvimento urbano. A ponte fortificada, cuja configuração atual é medieval, controlava a passagem sobre o Fluvià e servia ao mesmo tempo como infraestrutura e defesa.",
-      "A vila abrigou uma comunidade judaica com presença documentada durante a Idade Média. O mikvé, associado ao ritual de purificação judaico, é um testemunho raro desse passado. A expulsão dos judeus em 1492 encerrou uma parte importante da história social da vila. Besalú conserva uma imagem urbana muito coerente, mas deve ser interpretada como um povoado vivo, com sucessivas transformações ao longo dos séculos, e não como um cenário congelado no tempo."
+      "A vila abrigou uma comunidade judaica com presença documentada durante a Idade Média. O mikvé, associado ao ritual de purificação judaico, é um testemunho raro desse passado. O bairro judaico foi isolado em 1415 e, cerca de vinte anos depois, já não havia judeus na vila, antes mesmo da expulsão de 1492. Besalú conserva uma imagem urbana muito coerente, mas deve ser interpretada como um povoado vivo, com sucessivas transformações ao longo dos séculos, e não como um cenário congelado no tempo."
     ]
   },
   {
@@ -1114,9 +1121,9 @@ export const beyond: BeyondPlace[] = [
       "natureza"
     ],
     "region": "Cerdanya",
-    "lat": 42.3445,
-    "lng": 1.9558,
-    "areaNote": "Ponto representativo: La Molina",
+    "lat": 42.3367,
+    "lng": 1.9403,
+    "areaNote": "Ponto representativo: base da estação de esqui de La Molina",
     "priceTag": "Passe de esqui e aluguel pagos",
     "glance": {
       "stay": "Dia inteiro ou fim de semana",
@@ -1484,7 +1491,8 @@ export const beyond: BeyondPlace[] = [
           "Verificar acessos, avisos de vento e restrições ambientais.",
           "Reservar visitas guiadas ou atividades de observação de aves quando necessário.",
           "Respeitar períodos de nidificação e zonas de proteção.",
-          "Confirmar se determinados acessos rodoviários têm restrições na alta temporada."
+          "Confirmar se determinados acessos rodoviários têm restrições na alta temporada.",
+          "Em 2026, carros e motos não chegavam ao farol do Cap de Creus em julho e agosto (das 9h30 às 21h30) nem em várias datas da primavera e do outono; havia traslado pago desde o Corral d'en Morell, em Cadaqués. Confira o calendário no site do parque."
         ]
       }
     ],
@@ -2194,7 +2202,7 @@ export const beyond: BeyondPlace[] = [
       "Caganer, figura tradicional dos presépios.",
       "Cavalcada de Reis, na noite de 5 de janeiro.",
       "Mercados e iluminações de Natal.",
-      "Roscón de Reyes e doces tradicionais.",
+      "Tortell de Reis (a rosca de Reis catalã) e doces tradicionais.",
       "Atividades familiares e concertos natalinos."
     ],
     "history": [

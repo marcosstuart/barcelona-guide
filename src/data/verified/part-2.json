@@ -9,7 +9,13 @@
       "text": "La Molina: Inverno 2026-2027: de 4 de dezembro de 2026 a 4 de abril de 2027, sujeito às condições de neve.",
       "source": "https://pirineu365.cat/en/noticia/pirineu365-unveils-the-2026-2027-winter-season-with-the-new-skiers-day-and-a-unified-online-store/"
     },
-    "price": null,
+    "price": {
+      "text": "Passe de 1 dia, adulto (25–64), inverno 2026-2027: La Molina + Masella (Alp 2500) 57 € online e 60 € na bilheteria; só Masella 53 € online e 56 € na bilheteria, sem o seguro nem o cartão. Passe só de La Molina: sem preço confirmado (consultado em dezembro de 2026).",
+      "source": "https://pirineu365.cat/en/lamolina/resort/rates/",
+      "extraSources": [
+        "https://www.masella.com/ca/paginas/forfets_masella"
+      ]
+    },
     "hours": {
       "text": "La Molina: na temporada de neve, das 9h às 17h; no Natal, das 9h às 13h. Confirmar o calendário.",
       "source": "https://pirineu365.cat/en/lamolina/resort/practical-information/"
@@ -19,8 +25,8 @@
       "source": "https://pirineu365.cat/en/lamolina/resort/rates/"
     },
     "pending": [
-      "preço do passe de esqui diário de La Molina",
-      "datas, horários e preços de Masella",
+      "preço do passe de esqui diário só de La Molina",
+      "datas e horários de Masella",
       "transporte público até a Masella",
       "trecho da R3 com ônibus substituto entre Barcelona e La Garriga/Centelles por obras (https://rodalies.gencat.cat/ca/detalls/article/02_02_PAT_R3)",
       "condições atuais do ingresso combinado Skitren"
@@ -64,8 +70,11 @@
       "source": "https://pirineu365.cat/en/noticia/pirineu365-unveils-the-2026-2027-winter-season-with-the-new-skiers-day-and-a-unified-online-store/"
     },
     "price": {
-      "text": "Port del Comte, passe de esqui de 1 dia, adulto: 45,50 € (alta temporada) ou 39 € (baixa); seguro 4 € (consultado em dezembro de 2026).",
-      "source": "https://portdelcomte.net/tarifes-generals/"
+      "text": "Passe de esqui de 1 dia, adulto. Vallter: 35 € (tarde, a partir das 13h: 28 €). Port del Comte: 45,50 € (alta temporada) ou 39 € (baixa); seguro 4 € (consultado em dezembro de 2026).",
+      "source": "https://portdelcomte.net/tarifes-generals/",
+      "extraSources": [
+        "https://pirineu365.cat/en/vallter/resort/rates/"
+      ]
     },
     "hours": {
       "text": "Vallter: das 9h às 17h na alta e na baixa temporada; fechado em 25 de dezembro.",
@@ -76,7 +85,6 @@
       "source": "https://pirineu365.cat/en/vallter/resort/practical-information/"
     },
     "pending": [
-      "preço do passe de esqui diário de Vallter",
       "datas de abertura e fechamento e horários de Port del Comte",
       "dias e horários do ônibus da neve para Vallter na temporada 2026-2027",
       "transporte público até Port del Comte (há ônibus ALSA até Solsona: https://turismesolsones.com/en/guia-practica/com-arribar/)"
@@ -132,7 +140,7 @@
   },
   "mosteiros": {
     "transport": {
-      "text": "Poblet: trem R13/R14 até l'Espluga de Francolí. Santes Creus: ônibus Valls–El Pont d'Armentera, com ponto no local. Sant Pere de Rodes: sem conexão verificada.",
+      "text": "Poblet: trem R13/R14 até La Plana-Picamoixons, ônibus de substituição até L'Espluga de Francolí e mais cerca de 3 km. Santes Creus: ônibus Valls–El Pont d'Armentera, com ponto no local. Sant Pere de Rodes: sem conexão verificada.",
       "source": "https://www.larutadelcister.info/en/how-arrive",
       "extraSources": [
         "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/01_24_PATS/HORARIOS/R13_R14_-RT1-2026-RESTABLIMENT..pdf"
@@ -149,7 +157,7 @@
       ]
     },
     "hours": {
-      "text": "Santes Creus e Sant Pere de Rodes: ter-sáb 10h–17h30 (out-abr) ou 19h (mai-set); dom e feriados 10h–15h; fecham às segundas que não são feriado, 25-26/12, 1 e 6/1.",
+      "text": "Poblet (15 set.–14 jun.): seg. a sáb. 10h–12h30 e 15h–18h; domingos e feriados 10h30–12h30 e 15h–18h; fecha 25-26/12, 1 e 6/1. Santes Creus e Sant Pere de Rodes: ter. a sáb. 10h–17h30 (out.–abr.) ou até 19h (mai.–set.); domingos e feriados 10h–15h; fecham às segundas que não são feriado, 25-26/12, 1 e 6/1.",
       "source": "https://patrimoni.gencat.cat/ca/monuments/monuments/conjunt-monumental-de-sant-pere-de-rodes"
     },
     "booking": {
@@ -157,7 +165,6 @@
       "source": "https://patrimoni.gencat.cat/ca/monuments/monuments/reial-monestir-de-santes-creus"
     },
     "pending": [
-      "horário regular atualizado de Poblet (confirmar na página oficial)",
       "distância e conexão entre a estação de l'Espluga e Poblet",
       "horários do ônibus para Santes Creus",
       "transporte público até Sant Pere de Rodes"

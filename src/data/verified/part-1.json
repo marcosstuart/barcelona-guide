@@ -7,7 +7,7 @@
     "needsCar": "não",
     "season": null,
     "price": {
-      "text": "Cau Ferrat e Maricel: 12 €; Fundació Stämpfli: 5 €; Palau de Maricel: 10 €. Gratuito para menores de 16 anos (consultado em dezembro de 2026).",
+      "text": "Cau Ferrat e Maricel: 12 €; Fundació Stämpfli: 7 €; Palau de Maricel (visita guiada): 12 €. Grátis para menores de 16 anos e na primeira quarta-feira do mês, se não for feriado (consultado em dezembro de 2026).",
       "source": "https://www.museusdesitges.cat/en/fees"
     },
     "hours": {
@@ -33,19 +33,28 @@
     "needsCar": "não",
     "season": null,
     "price": {
-      "text": "Museu de Montserrat: 12 €; reduzido 10 € (consultado em dezembro de 2026).",
-      "source": "https://www.montserratvisita.com/en/culture/montserrat-museum"
+      "text": "Trono da Virgem com basílica: cerca de 12 € online e 14 € na bilheteria (confira na página de venda). Museu: 12 € (reduzido 10 €). Aeri (2026): 10 € ida, 15 € ida e volta. Cremalheira: 9 € ida e 15 € ida e volta até 31/12/2026; 9,35 € e 15,55 € em 2027. Funicular de Sant Joan (2027): 17,75 € ida e volta. O funicular da Santa Cova está fora de serviço até novo aviso (consultado em dezembro de 2026).",
+      "source": "https://www.montserratvisita.com/en/culture/montserrat-museum",
+      "extraSources": [
+        "https://tickets.montserratvisita.com/en",
+        "https://aeridemontserrat.com/en/timetables-and-fares/",
+        "https://turistren.cat/en/trains/montserrat-rack-railway-and-funiculars/"
+      ]
     },
     "hours": {
-      "text": "Museu de Montserrat: 10h–17h45; em 25 de dezembro, 10h–14h.",
-      "source": "https://www.montserratvisita.com/en/practical-information/opening-hours"
+      "text": "Basílica: 7h–20h. Trono da Virgem: 8h–10h30 e 12h–18h25. Museu: 10h–17h45. Escolania em período letivo: seg. a sex. 13h, seg. a qui. 18h45, domingos e feriados 12h e 18h45; não canta aos sábados.",
+      "source": "https://abadiamontserrat.cat/en/seccio/santuari/Basilica-and-other-places-of-worship",
+      "extraSources": [
+        "https://www.montserratvisita.com/en/spirituality/escolania"
+      ]
     },
-    "booking": null,
+    "booking": {
+      "text": "O ingresso do Trono da Virgem é vendido com horário marcado; compre antes em dias de muito movimento.",
+      "source": "https://tickets.montserratvisita.com/en"
+    },
     "pending": [
-      "Preço do acesso à basílica e à imagem de La Moreneta",
-      "Regras de reserva para La Moreneta e Escolania",
-      "Preços do FGC, do Aeri e do trem de cremalheira",
-      "Horários atuais da basílica e da Escolania"
+      "Preço do FGC isolado",
+      "Datas de retorno do funicular da Santa Cova"
     ],
     "corrections": []
   },
@@ -109,8 +118,12 @@
     "needsCar": "não",
     "season": null,
     "price": {
-      "text": "Monumentos do Museu d'Història: 5 € por recinto; ingresso conjunto de 5 recintos 15 € (consultado em dezembro de 2026).",
-      "source": "https://www.tarragona.cat/patrimoni/museu-historia/visites/preus-i-venda-dentrades"
+      "text": "Monumentos do Museu d'Història: 5 € por recinto; ingresso conjunto de 5 recintos 15 €. Museu Arqueológico (MNAT): novas salas grátis até 6 de janeiro de 2027, com reserva; depois 7 € (consultado em dezembro de 2026).",
+      "source": "https://www.tarragona.cat/patrimoni/museu-historia/visites/preus-i-venda-dentrades",
+      "extraSources": [
+        "https://www.mnat.cat/en/",
+        "https://patrimoni.gencat.cat/ca/coleccio/mnat"
+      ]
     },
     "hours": {
       "text": "Inverno (27 out.–31 mar.): terça a sábado, abertura 9h/9h30 e fechamento 18h30–20h conforme o recinto; domingo 9h30–14h30; fecha às segundas, salvo feriados.",
@@ -118,7 +131,7 @@
     },
     "booking": null,
     "pending": [
-      "Funcionamento e preço do Museu Nacional Arqueològic",
+      "Horário do Museu Arqueológico nas festas",
       "Preço da visita à Catedral",
       "Duração da viagem e eventuais obras na linha"
     ],
@@ -126,7 +139,7 @@
   },
   "portaventura": {
     "transport": {
-      "text": "Rodalies, linhas R17 ou RT2, até a estação PortAventura. Há plano de transporte alternativo por obras entre Garraf e Sitges: confirmar antes.",
+      "text": "Rodalies, linhas R17 ou RT2, até a estação PortAventura. Há obras frequentes na linha ao sul de Barcelona: confira o horário antes de sair.",
       "source": "https://www.portaventuraworld.com/en/destination/planning/how-to-get-to-portaventura"
     },
     "needsCar": "não",
@@ -224,8 +237,8 @@
   },
   "begur": {
     "transport": {
-      "text": "Sem trem direto: trem até Flaçà, ônibus até Palafrugell e outro até Begur (Moventis Sarfa).",
-      "source": "https://visitbegur.cat/en/plan/how-to-get-there/"
+      "text": "Ônibus direto Moventis Sarfa (linha 1) da Estació del Nord até Begur, com poucas partidas; a alternativa é o trem até Flaçà e dois ônibus, via Palafrugell.",
+      "source": "https://www.moventis.es/sites/moventis/files/line/files/1_bcn_costa_brava_122026_0.pdf"
     },
     "needsCar": "recomendado",
     "season": null,
@@ -236,7 +249,7 @@
       "source": "https://visitbegur.cat/en/plan/how-to-get-there/"
     },
     "pending": [
-      "Ônibus direto saindo de Barcelona e respectivos horários",
+      "Horários do ônibus direto a partir de 2 de janeiro de 2027",
       "Acesso a Calella, Llafranc e Tamariu de transporte público no inverno",
       "Regras de estacionamento e acesso às praias em 2027"
     ],
@@ -265,7 +278,7 @@
   },
   "peratallada-pals": {
     "transport": {
-      "text": "Pals tem ônibus direto (Moventis Sarfa, linha 1) desde a Estació del Nord. Para Peratallada não há ida e volta no mesmo dia. A linha 22 liga La Bisbal, Peratallada, Pals, Begur e Palafrugell.",
+      "text": "Pals tem ônibus direto (Moventis Sarfa, linha 1) desde a Estació del Nord. Para Peratallada não há ida e volta no mesmo dia. A linha 22 liga La Bisbal, Peratallada, Pals, Begur e Palafrugell, só em dias úteis, com uma viagem por sentido.",
       "source": "https://www.moventis.es/sites/moventis/files/line/files/22_la_bisbal-pals-palafrugell_tot_any.pdf"
     },
     "needsCar": "recomendado",
@@ -305,8 +318,8 @@
   },
   "montblanc": {
     "transport": {
-      "text": "Rodalies regional, linha R14 (Barcelona–Lleida via Tarragona e Reus), até Montblanc.",
-      "source": "https://rodalies.gencat.cat/en/sobre-rodalies/linies-i-estacions/servei_regionals/r14/index.html"
+      "text": "Rodalies regionais R13/R14 até La Plana-Picamoixons e ônibus de substituição até Montblanc: desde julho de 2026, sem data de retorno dos trens nesse trecho.",
+      "source": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf"
     },
     "needsCar": "recomendado",
     "season": null,
@@ -315,7 +328,7 @@
       "source": "https://www.poblet.cat/ca/visita-turistica/"
     },
     "hours": {
-      "text": "Muralha (3 €), jan.–fev.: quinta a sábado 10h–14h e 16h–18h; domingos e feriados 10h–14h; fecha 1 e 6 jan. e 28–31 jan.",
+      "text": "Muralha (3 €): em dezembro de 2026 abriu só de 3 a 8; o resto do mês fica fechada. Jan.–fev.: quinta a sábado 10h–14h e 16h–18h; domingos e feriados 10h–14h; fecha 1 e 6 jan. e 28–31 jan.",
       "source": "https://www.montblancmedieval.cat/que-fer/visites-guiades/visita-lliure-a-la-muralla"
     },
     "booking": {

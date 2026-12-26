@@ -1,5 +1,7 @@
+import { useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { shortName, threeDaysCard } from '../cards'
+import { shortName } from '../cards'
+import { threeDaysCard } from '../city-cards'
 import { Cards } from '../components/Card'
 import { Ficha, around } from '../components/Ficha'
 import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
@@ -8,20 +10,23 @@ import type { Line } from '../components/MapView'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { checkedNote } from '../components/PracticalInfo'
+import { OpenAll } from '../components/SeeList'
 import { Plan } from '../components/Plan'
-import { Transit, roadText, roads, transitIds } from '../components/Transport'
+import { Point, Transit, transitIds } from '../components/Transport'
 import { Block8, Icon, Picture } from '../components/ui'
 import { ticketLong } from '../cost'
 import { beyondRoutes } from '../data/beyond-routes'
 import { access, dayTrips } from '../data/day-trips'
+import { useStory } from '../data/ficha'
 import { tripPlans, type DayPlan } from '../data/trip-plans'
 import { kinds, lengthOf, lengths, nightsOf, seasons, trips, zones, type KindId, type SeasonId } from '../data/trips'
 import { tasteAt } from '../food'
-import { findPlace, found, heroOf, placeUrl, useSaved, useTitle } from '../lib'
+import { found, heroOf, useSaved, useTitle } from '../lib'
+import { findPlace, placeUrl } from '../places'
 import { verifiedOf } from '../region'
 import { carLevel, routeCard, routeLevel, stopsOf, tripCard, tripPhoto } from '../trip-cards'
-import { NotFound } from './Extras'
-import { Taste } from './Food'
+import { roadText, roads } from '../roads'
+import { NotFound } from './NotFound'
 
 export default function Trips() {
   useTitle('Roteiros')
@@ -65,6 +70,8 @@ export default function Trips() {
 export function TripPage() {
   const { id = '' } = useParams()
   const t = trips.find(x => x.id === id)
+  const story = useStory(`roteiro:${id}`)
+  const days = useRef<HTMLOListElement>(null)
   useTitle(t?.title)
   if (!t) return <NotFound />
   const nights = nightsOf(t)
@@ -85,7 +92,8 @@ export function TripPage() {
         crumbs: [{ to: '/roteiros', label: 'Roteiros' }, { to: `/roteiros?dias=${lengthOf(t).id}`, label: lengthOf(t).title }],
         actions: { id: `roteiro/${t.id}`, title: t.title, trip: { to: `/minha-viagem?roteiro=${t.id}`, kind: 'itinerario' } },
       }}
-      summary={[t.summary]}
+      summary={[t.summary]} story={story}
+      days={t.days.map((d, i) => { const e = tripPlans[t.id][i], plan = typeof e === 'string' ? dayTrips.find(x => x.id === e)!.plan : e; return { title: d.title, texts: [d.title, d.text, ...plan.steps.map(s => s.what)] } })}
       info={{
         custo: [{ text: ticketLong(stopsOf(t)), state: 'estimado' }, { text: 'Só ingressos: não inclui transporte, comida nem hospedagem.' }],
         duracao: [{ text: `${t.days.length} dias.`, state: 'recomendacao' }, { label: 'Onde dormir', text: nights.length ? `${nights.map(n => `${zones[n.zone].name} (${n.nights} ${n.nights === 1 ? 'noite' : 'noites'})`).join('; ')}.` : 'em casa, em Barcelona, todas as noites.' }],
@@ -97,7 +105,8 @@ export function TripPage() {
         title: 'Programação',
         content: (
           <>
-            <ol className="days">
+            <OpenAll list={days} />
+            <ol className="days" ref={days}>
               {t.days.map((d, i) => {
                 const road = roads[`${t.id}-${i + 1}`]
                 const entry = tripPlans[t.id][i]
@@ -105,10 +114,14 @@ export function TripPage() {
                 const plan = trip?.plan ?? (entry as DayPlan)
                 return (
                   <li key={d.title} id={`dia-${i + 1}`}>
-                    <h3><Block8>{i + 1}</Block8>{d.title}</h3>
-                    <p>{d.text}</p>
+                    <details open={i === 0}>
+                    <summary>
+                      <h3><Block8>{i + 1}</Block8>{d.title}</h3>
+                      <p>{d.text}</p>
+                      <span className="sight-more"><span className="when-closed">Ver o dia, hora a hora</span><span className="when-open">Fechar</span></span>
+                    </summary>
                     {d.stops.length > 0 && <p className="day-cost"><strong>Custo do dia:</strong> {ticketLong(d.stops)}</p>}
-                    <Plan plan={plan} from={i > 0 && t.days[i - 1].sleep ? `De ${zones[t.days[i - 1].sleep!].name.split(',')[0]}, onde você dormiu.` : 'De casa.'} to={d.sleep ? `Você dorme em ${zones[d.sleep].name.split(',')[0]}.` : 'De volta a casa.'} />
+                    <Plan plan={plan} links={story?.links} from={i > 0 && t.days[i - 1].sleep ? `De ${zones[t.days[i - 1].sleep!].name.split(',')[0]}, onde você dormiu.` : 'De casa.'} to={d.sleep ? `Você dorme em ${zones[d.sleep].name.split(',')[0]}.` : 'De volta a casa.'} />
                     {trip && <Notice title="Se chover">{trip.rain} <Link to={`/passeios/${trip.id}`}>Transporte, preços e mapa deste passeio</Link></Notice>}
                     {(d.stops.length > 0 || d.spots) && (
                       <ul className="day-stops">
@@ -118,18 +131,23 @@ export function TripPage() {
                     )}
                     <p><strong>Entre as paradas:</strong> {d.move}{road && ` Neste dia são ${roadText(`${t.id}-${i + 1}`)}.`}</p>
                     {road && road.min >= 150 && <Notice kind="atencao" title="Muita estrada.">Saia cedo, reveze o volante e corte uma parada se o dia atrasar.</Notice>}
+                    </details>
                   </li>
                 )
               })}
             </ol>
-            <p className="fine">Os horários são sugestões de ritmo, não horários de abertura. Distâncias e tempos de estrada são estimativas do OpenStreetMap, a partir do centro de Barcelona, sem trânsito.</p>
+            <p className="fine">Os horários são sugestões de ritmo, não horários de abertura. Distâncias e tempos de estrada são estimativas do OpenStreetMap, sem trânsito, desde o ponto de partida do dia (o centro de Barcelona ou a base da noite anterior).</p>
           </>
         ),
       }}
       arrive={away.length > 0 && (
         <>
           <p>Transporte público a partir de Barcelona.</p>
-          {away.map(s => { const f = verifiedOf(s)!.transport!; return <div key={s} className="point"><h3><Link to={placeUrl(s)}>{shortName(findPlace(s)!.name)}</Link></h3><p>{f.text} <a className="src" href={f.source} target="_blank" rel="noreferrer">Fonte</a></p><Transit ids={transitIds(s)} /></div> })}
+          {away.map(s => {
+            const f = verifiedOf(s)!.transport!, name = shortName(findPlace(s)!.name)
+            const body = <><p>{f.text} <a className="src" href={f.source} target="_blank" rel="noreferrer">Fonte</a></p><Transit ids={transitIds(s)} /><p><Link to={placeUrl(s)}>Ficha de {name}</Link></p></>
+            return away.length > 1 ? <Point key={s} title={name}>{body}</Point> : <div key={s}>{body}</div>
+          })}
           <p className="fine">{checkedNote}</p>
         </>
       )}
@@ -144,7 +162,7 @@ export function TripPage() {
         legend: lines.length ? [{ kind: 'walk', text: 'De carro' }] : undefined, note: 'O número indica o dia.',
         fitZoom: inTown ? 15 : 11, focusZoom: inTown ? 15 : 11, labelZoom: inTown ? 14 : 9, seeOn: inTown ? '/mapa' : '/catalunha/mapa',
       }}
-      taste={<Taste {...tasteAt(stopsOf(t), t.seasons)} />}
+      taste={tasteAt(stopsOf(t), t.seasons)}
       routes={more.map(tripCard)}
       prev={{ to: `/roteiros/${prev.id}`, name: prev.title }}
       next={{ to: `/roteiros/${next.id}`, name: next.title }}

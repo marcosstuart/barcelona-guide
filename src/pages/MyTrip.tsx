@@ -4,15 +4,16 @@ import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Icon } from '../components/ui'
 import { useTitle } from '../lib'
-import { costText, lastDate, organise, patchTrip, plan, restore, today } from '../planner/engine'
+import { costText, forget, isoDate, lastDate, mark, organise, patchTrip, plan, progress, restore, today } from '../planner/engine'
 import { decodeTrip, saveTrip, shareUrl, tripUrl, useTrip } from '../planner/store'
 import type { Plan, Trip } from '../planner/types'
-import DayView, { stopDomId } from '../planner/ui/DayView'
-import ExportActions from '../planner/ExportActions'
+import DayView, { postponeStop, stopDomId } from '../planner/ui/DayView'
+import ExportActions, { copyText } from '../planner/ExportActions'
+import StoreNotice from '../planner/ui/StoreNotice'
 import PrintView from '../planner/ui/PrintView'
 import Settings from '../planner/ui/Settings'
 import TripMap, { dayColours } from '../planner/ui/TripMap'
-import { Legend, Warns, countStops, dur, longDate, placeName, shortDate, visitsOf, type Apply } from '../planner/ui/common'
+import { CostBox, Legend, Warns, countStops, dur, longDate, placeName, shortDate, visitsOf, type Apply } from '../planner/ui/common'
 import '../planner/trip.css'
 import '../planner/mode.css'
 
@@ -58,6 +59,17 @@ const paceName = { rapido: 'ritmo rápido', equilibrado: 'ritmo equilibrado', tr
 const sessionKey = (id: string) => `mv-dia-${id}`
 const safe = <T,>(fn: () => T, fallback: T) => { try { return fn() } catch (e) { console.warn(e); return fallback } }
 
+function useOnline() {
+  const [online, setOnline] = useState(() => navigator.onLine)
+  useEffect(() => {
+    const on = () => setOnline(navigator.onLine)
+    window.addEventListener('online', on)
+    window.addEventListener('offline', on)
+    return () => { window.removeEventListener('online', on); window.removeEventListener('offline', on) }
+  }, [])
+  return online
+}
+
 function useNow() {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
@@ -70,7 +82,7 @@ function useNow() {
 function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
   useTitle(trip.name)
   const navigate = useNavigate()
-  const now = useNow()
+  const now = useNow(), online = useOnline(), hoje = isoDate(now)
   const p = useMemo<Plan | null>(() => safe(() => plan(trip), null), [trip])
   const td = useMemo(() => safe(() => today(trip, now), null), [trip, now])
   const [picked, setPicked] = useState<number>(() => {
@@ -81,7 +93,11 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
   const day = picked < 0 ? -1 : Math.min(picked, trip.days.length - 1)
   const [selected, setSelected] = useState<string | null>(null)
   const [settings, setSettings] = useState(false)
-  const [status, setStatus] = useState('')
+  const { state } = useLocation()
+  const [status, setText] = useState<string>(typeof state?.aviso === 'string' ? state.aviso : '')
+  const [undoable, setUndoable] = useState(false)
+  const setStatus = (text: string, undo = false) => { setText(text); setUndoable(undo) }
+  const say = (text: string) => setStatus(text)
   const [error, setError] = useState('')
   const [history, setHistory] = useState<Trip[]>([])
   const [link, setLink] = useState('')
@@ -103,7 +119,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
       current.current = saveTrip(next)
       setHistory(h => [...h.slice(-19), before])
       setError('')
-      setStatus(msg ?? '')
+      setStatus(typeof msg === 'function' ? msg() : msg ?? '', true)
       return true
     } catch (e) {
       console.warn(e)
@@ -144,8 +160,8 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
       if (navigator.share) {
         try { await navigator.share({ title: trip.name, url }); return } catch (e) { if ((e as Error).name === 'AbortError') return }
       }
-      await navigator.clipboard.writeText(url)
-      setStatus('Link copiado. Quem abrir vê a viagem e pode salvar uma cópia.')
+      if (!await copyText(url)) throw new Error('sem cópia')
+      setStatus('Link copiado. Leva a viagem toda, menos o que você marcou como feito ou pulado. Quem abrir pode salvar uma cópia.')
     } catch {
       if (url) { setLink(url); setStatus('Copie o link abaixo.') } else setError('Não foi possível criar o link.')
     }
@@ -170,6 +186,16 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
   const nDays = `${trip.days.length} ${trip.days.length === 1 ? 'dia' : 'dias'}`
   const summary = `${nDays}, ${stops} ${stops === 1 ? 'parada' : 'paradas'}, ${trip.mode === 'carro' ? 'de carro' : 'de transporte público'}, ${paceName[trip.pace]}`
   const planDay = day >= 0 ? p.days[day] : undefined
+  const done = progress(trip)
+  const next = td?.next, nextKey = next?.stop.k
+  const skipped = trip.days.flatMap((d, i) => d.stops.filter(s => trip.done[s.k] === 'pulado').map(s => ({ ...s, day: i })))
+  const started = hoje >= trip.date
+  const over = hoje > end
+  const back = (id: string, to?: number) => {
+    let at = -1
+    const name = placeName(id)
+    if (apply(t => { const r = restore(t, id, to, hoje); at = r.days.findIndex(d => d.stops.some(s => s.p === id)); return r }, () => (at >= 0 ? `${name} voltou, no dia ${at + 1}.` : `${name} não coube em nenhum dia sem problema. Escolha um dia ao lado para pôr mesmo assim.`)) && at >= 0) focusId.current = 'mv-day-title'
+  }
 
   return (
     <div className="mv mve">
@@ -179,6 +205,8 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
           {readOnly && <Notice title="Viagem compartilhada.">Salve para poder editar. <span className="actions"><button type="button" className="btn" onClick={keep}>Salvar nas minhas viagens</button></span></Notice>}
         </PageHeader>
         <div className="wrap">
+        <StoreNotice />
+        {!online && <Notice kind="atencao" title="Sem internet.">A programação, os avisos e as suas marcas continuam funcionando e salvos nesta página aberta. O mapa e as fichas que ainda não abriu precisam de rede; não recarregue a página.</Notice>}
         {td && (
           <section className="mv-today" aria-label="Hoje">
             <h2>Hoje · dia {td.day + 1}</h2>
@@ -186,33 +214,51 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
               <>
                 <p className="mv-next"><span>{td.next.start}</span><strong>{td.next.place.nome}</strong></p>
                 {td.leg && <p>{td.leg.text || `${td.leg.from} → ${td.leg.to}, ${dur(td.leg.min)}`}</p>}
-                <button type="button" className="btn btn-light" onClick={() => { const k = td.next!.stop.k; goDay(td.day); setTimeout(() => show(k), 0) }}>Ver a parada</button>
+                <p>{td.next.open.text}</p>
+                <div className="mv-actions">
+                  <button type="button" className="btn btn-light" onClick={() => { goDay(td.day); setTimeout(() => show(nextKey!), 0) }}>Ver a parada</button>
+                  <Link className="btn btn-light" to={td.next.place.url}>Abrir a ficha</Link>
+                  {!readOnly && (
+                    <>
+                      <button type="button" className="btn btn-light" onClick={() => apply(t => mark(t, nextKey!, 'feito'), `${next!.place.nome}: feito.`)}>Feito</button>
+                      <button type="button" className="btn btn-light" onClick={() => apply(t => mark(t, nextKey!, 'pulado'), `${next!.place.nome}: pulado.`)}>Pular</button>
+                      {td.day < trip.days.length - 1 && <button type="button" className="btn btn-light" onClick={() => postponeStop(apply, nextKey!, next!.place.nome)}>Adiar</button>}
+                    </>
+                  )}
+                </div>
               </>
             ) : <p>{trip.days[td.day]?.stops.length ? 'Não falta nenhuma parada por hoje.' : 'Sem paradas marcadas para hoje.'}</p>}
           </section>
         )}
 
         <div className="mv-head">
-          <p className="mv-head-cost"><strong>Custo da viagem:</strong> {costText(p.cost)} <small>(só ingressos; sem transporte nem comida)</small></p>
+          {!readOnly && (started || done.feito + done.pulado > 0) && done.total > 0 && (
+            <p className="mv-progress"><progress aria-label="Paradas feitas" max={done.total} value={done.feito} /> {done.feito} de {done.total} {done.total === 1 ? 'parada feita' : 'paradas feitas'}{done.pulado > 0 && `, ${done.pulado} ${done.pulado === 1 ? 'pulada' : 'puladas'}`}</p>
+          )}
+          <CostBox label="Ingressos da viagem" cost={p.cost} days={p.days} />
           <div className="mv-actions">
             <button type="button" className="btn btn-quiet" onClick={share}><Icon name="share" />Compartilhar</button>
             <button type="button" className="btn btn-quiet" onClick={() => window.print()}><Icon name="print" />Imprimir ou PDF</button>
-            <ExportActions trip={trip} plan={p} readOnly={readOnly} onOpen={() => setStatus('')} />
+            <ExportActions trip={trip} plan={p} readOnly={readOnly} say={say} />
             {!readOnly && (
               <>
                 <button type="button" className="btn btn-quiet" aria-expanded={settings} aria-controls="mv-settings" onClick={() => setSettings(!settings)}><Icon name="sliders" />Ajustes</button>
-                <button type="button" className="btn btn-quiet" onClick={() => apply(organise, 'Viagem reorganizada.')} aria-describedby="mv-organise-help">Reorganizar tudo</button>
+                <button type="button" className="btn btn-quiet" disabled={over} onClick={() => {
+                  const before = new Set(current.current.out.map(o => o.p))
+                  let left: string[] = []
+                  apply(t => { const r = organise(t, undefined, hoje); left = r.out.filter(o => !before.has(o.p)).map(o => placeName(o.p)); return r }, () => `Viagem reorganizada.${left.length ? ` Ficou de fora: ${left.join(', ')}. O motivo está no fim da página.` : ''}`)
+                }} aria-describedby="mv-organise-help">Reorganizar tudo</button>
                 <button type="button" className="btn btn-quiet" disabled={!history.length} onClick={undo}><Icon name="undo" />Desfazer</button>
               </>
             )}
           </div>
-          {!readOnly && <p className="fine" id="mv-organise-help">Ao reorganizar, paradas e dias bloqueados, durações e horas marcadas ficam como estão.</p>}
+          {!readOnly && <p className="fine" id="mv-organise-help">Ao reorganizar, paradas e dias bloqueados, durações e horas marcadas ficam como estão. O que você muda de dia ou de ordem fica bloqueado.{started && !over && ' Os dias que já passaram não mudam.'}</p>}
           {link && <label className="mv-field mv-linkbox"><span>Link da viagem</span><input readOnly value={link} onFocus={e => e.target.select()} /></label>}
           {!readOnly && <div id="mv-settings" hidden={!settings}>{settings && <Settings trip={trip} apply={apply} />}</div>}
         </div>
 
         <div className="mv-toast" aria-live="polite">
-          {status && <p><span>{status}</span>{history.length > 0 && !/desfeita|^Link|Copie/.test(status) && <button type="button" className="mv-toast-undo" onClick={() => { undo(); focusId.current = 'mv-day-title' }}>Desfazer</button>}<button type="button" className="mv-ico" aria-label="Fechar aviso" onClick={() => setStatus('')}><Icon name="close" /></button></p>}
+          {status && <p><span>{status}</span>{undoable && history.length > 0 && <button type="button" className="mv-toast-undo" onClick={() => { undo(); focusId.current = 'mv-day-title' }}>Desfazer</button>}<button type="button" className="mv-ico" aria-label="Fechar aviso" onClick={() => setStatus('')}><Icon name="close" /></button></p>}
         </div>
         <div role="alert">{error && <Notice kind="atencao">{error}</Notice>}</div>
 
@@ -235,7 +281,6 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
               <DayView key={day} day={planDay} trip={trip} apply={apply} readOnly={readOnly} live={!!td} goDay={goDay} refocus={id => { focusId.current = id }} />
             ) : (
               <section id="mv-day-title" tabIndex={-1} aria-label="Visão geral">
-                <p className="mv-head-cost"><strong>Total por adulto (só ingressos):</strong> {costText(p.cost)}</p>
                 <ol className="mv-overview">
                   {p.days.map(d => {
                     const v = visitsOf(d)
@@ -266,6 +311,22 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
           </aside>
         </div>
 
+        {!readOnly && skipped.length > 0 && (
+          <section className="mv-out" aria-labelledby="mv-skip-title">
+            <h2 id="mv-skip-title">Puladas</h2>
+            <ul>
+              {skipped.map(x => (
+                <li key={x.k}>
+                  <span><strong>{placeName(x.p)}</strong><small>Dia {x.day + 1}</small></span>
+                  <span className="mv-out-actions">
+                    <button type="button" className="btn btn-quiet" aria-label={`Recuperar ${placeName(x.p)} no dia ${x.day + 1}`} onClick={() => apply(t => mark(t, x.k, null), `${placeName(x.p)} voltou ao dia ${x.day + 1}.`)}>Recuperar</button>
+                    {x.day < trip.days.length - 1 && <button type="button" className="btn btn-quiet" aria-label={`Adiar ${placeName(x.p)}`} onClick={() => postponeStop(apply, x.k, placeName(x.p))}>Adiar</button>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {trip.out.length > 0 && (
           <section className="mv-out" aria-labelledby="mv-out-title">
             <h2 id="mv-out-title">Ficou de fora</h2>
@@ -273,7 +334,16 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
               {trip.out.map(o => (
                 <li key={o.p}>
                   <span><strong>{placeName(o.p)}</strong><small>{o.why}</small></span>
-                  {!readOnly && <button type="button" className="btn btn-quiet" aria-label={`Repor ${placeName(o.p)}`} onClick={() => { if (apply(t => restore(t, o.p), `${placeName(o.p)} voltou à viagem.`)) focusId.current = 'mv-day-title' }}>Repor</button>}
+                  {!readOnly && (
+                    <span className="mv-out-actions">
+                      <button type="button" className="btn btn-quiet" aria-label={`Repor ${placeName(o.p)} no melhor dia`} onClick={() => back(o.p)}>Repor</button>
+                      <select aria-label={`Pôr ${placeName(o.p)} num dia à sua escolha`} value="" onChange={e => back(o.p, Number(e.target.value))}>
+                        <option value="" disabled>Escolher o dia…</option>
+                        {trip.days.map((_, i) => <option key={i} value={i}>Dia {i + 1}</option>)}
+                      </select>
+                      <button type="button" className="mv-ico" aria-label={`Tirar ${placeName(o.p)} desta lista`} onClick={() => apply(t => forget(t, o.p), `${placeName(o.p)} saiu da lista.`)}><Icon name="close" /></button>
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

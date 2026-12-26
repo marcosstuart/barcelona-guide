@@ -12,35 +12,35 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
   'primeiro-fim-de-semana': [
     d('normal', [
       ['09:00', 'Bairro Gótico enquanto as ruas estão calmas: Plaça Sant Jaume, Plaça del Rei e a fachada da Catedral.', '1 h 30'],
-      ['10:45', 'La Rambla e Mercat de la Boqueria. No domingo, confirme antes se o mercado abre.', '45 min'],
+      ['10:45', 'La Rambla e Mercat de la Boqueria. O mercado fecha aos domingos, salvo aberturas excepcionais.', '45 min'],
       ['12:00', 'El Born: Carrer Montcada, o antigo mercado e Santa Maria del Mar.', '1 h 30'],
       ['13:30', 'Almoço numa das praças de El Born.', '1 h 30'],
       ['15:30', 'Parc de la Ciutadella para descansar as pernas.', '45 min'],
       ['17:00', 'Barceloneta: calçadão à beira-mar e fim de tarde na areia.', '1 h 30'],
     ], 'Com chuva, troque o parque e a praia pelo interior da Catedral e pelo museu da Plaça del Rei.'),
     d('normal', [
-      ['09:00', 'Sagrada Família por dentro, com ingresso para uma das primeiras entradas. De manhã, a luz entra pelos vitrais azuis e verdes.', '2 h'],
-      ['11:30', 'Metrô até o Passeig de Gràcia e passeio pelas fachadas: La Pedrera, Casa Batlló, Casa Amatller.', '1 h 15'],
-      ['13:00', 'Almoço no Eixample ou, melhor, em Gràcia.', '1 h 30'],
-      ['15:30', 'Park Güell, com hora marcada na zona monumental.', '1 h 30'],
-      ['17:30', 'Desça a pé até Gràcia e termine o dia numa das praças.', '1 h'],
-    ], 'Com chuva, troque o Park Güell pelo interior da Casa Batlló ou de La Pedrera.'),
+      ['10:30', 'Sagrada Família por dentro, com ingresso de manhã. É quando a luz entra pelos vitrais azuis e verdes.', '2 h'],
+      ['12:45', 'Metrô até o Passeig de Gràcia e passeio pelas fachadas: La Pedrera, Casa Batlló, Casa Amatller.', '1 h'],
+      ['14:00', 'Almoço no Eixample ou, melhor, em Gràcia.', '1 h 15'],
+      ['15:45', 'Park Güell, com hora marcada na zona monumental.', '1 h 30'],
+      ['17:45', 'Desça a pé até Gràcia e termine o dia numa das praças.', '1 h'],
+    ], 'No domingo, a Sagrada Família só abre às 10h30; nos outros dias, dá para começar mais cedo. Com chuva, troque o Park Güell pelo interior da Casa Batlló ou de La Pedrera.'),
   ],
   'gaudi-e-modernismo': [
     d('normal', [
       ['09:30', 'La Pedrera por dentro: pátios, apartamento e terraço das chaminés.', '1 h 30'],
       ['11:15', 'Desça o Passeig de Gràcia com calma até o quarteirão da Casa Batlló, da Amatller e da Lleó Morera.', '45 min'],
-      ['12:15', 'Casa Batlló: por dentro, se você ainda não estiver cansado de Gaudí; por fora, se estiver.', '1 h 15'],
-      ['13:45', 'Almoço no Eixample.', '1 h 15'],
-      ['16:00', 'Palau de la Música, numa visita guiada. Se houver concerto à noite, troque a visita pelo concerto.', '1 h'],
+      ['12:00', 'Casa Batlló: por dentro, se você ainda não estiver cansado de Gaudí; por fora, se estiver.', '1 h 15'],
+      ['13:30', 'Almoço no Eixample.', '1 h'],
+      ['15:00', 'Palau de la Música, numa visita guiada: elas terminam no meio da tarde, por volta das 15h30. Se houver concerto à noite, troque a visita pelo concerto.', '1 h'],
     ]),
     d('exigente', [
-      ['09:00', 'Sagrada Família por dentro.', '2 h'],
-      ['11:15', 'A pé pela Avinguda de Gaudí até o Recinte Modernista de Sant Pau.', '1 h 15'],
-      ['13:00', 'Almoço junto a Sant Pau.', '1 h 15'],
-      ['15:30', 'Park Güell, com hora marcada.', '1 h 30'],
-      ['17:30', 'Gràcia: Casa Vicens por fora e jantar cedo numa das praças.', '1 h 30'],
-    ], 'Três interiores num dia é muito. Se apertar, veja Sant Pau só do portão. Com chuva, corte o Park Güell.'),
+      ['10:30', 'Sagrada Família por dentro.', '2 h'],
+      ['12:45', 'A pé pela Avinguda de Gaudí até o Recinte Modernista de Sant Pau.', '1 h 15'],
+      ['14:15', 'Almoço junto a Sant Pau.', '1 h'],
+      ['16:00', 'Park Güell, com hora marcada.', '1 h 30'],
+      ['18:00', 'Gràcia: Casa Vicens por fora e jantar cedo numa das praças.', '1 h 30'],
+    ], 'No domingo, a Sagrada Família só abre às 10h30; nos outros dias, dá para começar às 9h. Três interiores num dia é muito: se apertar, veja Sant Pau só do portão. Com chuva, corte o Park Güell.'),
   ],
   'cidade-e-mar': [
     d('leve', [
@@ -54,7 +54,7 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
   'sem-gastar-muito': [
     d('normal', [
       ['09:30', 'Bairro Gótico: muralha romana, Plaça del Rei, Plaça Sant Felip Neri.', '1 h 30'],
-      ['11:15', 'La Rambla e uma volta pela Boqueria. Compre fruta e pão para o lanche.', '45 min'],
+      ['11:15', 'La Rambla e uma volta pela Boqueria (fecha aos domingos). Compre fruta e pão para o lanche.', '45 min'],
       ['12:15', 'El Born, por fora: mercado, Santa Maria del Mar, Fossar de les Moreres.', '1 h'],
       ['13:30', 'Lanche no Parc de la Ciutadella, à sombra e com vista para a cascata.', '1 h 30'],
       ['15:30', 'Arc de Triomf e Passeig de Sant Joan, a pé e sem pressa.', '1 h'],
@@ -72,9 +72,9 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['09:30', 'Sagrada Família por dentro. Mesmo sem sol, os vitrais valem.', '2 h'],
       ['12:00', 'Sant Pau: os pavilhões são ligados por túneis, por isso você se molha pouco.', '1 h 15'],
       ['13:30', 'Almoço perto de Sant Pau.', '1 h 15'],
-      ['15:30', 'Palau de la Música, em visita guiada.', '1 h'],
-      ['17:00', 'Santa Maria del Mar para fechar o dia.', '45 min'],
-    ], 'Para um dia mais leve, tire Sant Pau.'),
+      ['15:00', 'Palau de la Música, em visita guiada (elas acabam no meio da tarde).', '1 h'],
+      ['16:30', 'Santa Maria del Mar para fechar o dia.', '45 min'],
+    ], 'No domingo, a Sagrada Família só abre às 10h30: comece por ela nesse horário e encurte Sant Pau. Para um dia mais leve, tire Sant Pau.'),
     d('leve', [
       ['10:00', 'MNAC: a pintura românica primeiro, o Modernismo depois.', '2 h 30'],
       ['13:00', 'Almoço no museu ou no Poble-sec.', '1 h 15'],
@@ -99,8 +99,22 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
     ], 'Com vento forte ou aviso de avalanches, não saia dos percursos abertos.'),
   ],
   'romanos-e-montanhas-russas': [
-    'tarragona',
-    'portaventura',
+    d('normal', [
+      ['09:00', 'Trem regional para a estação central de Tarragona, junto ao mar.', ''],
+      ['10:30', 'Anfiteatro e circo romano.', '1 h 45'],
+      ['12:30', 'Muralhas e Catedral.', '1 h 30'],
+      ['14:00', 'Almoço na Part Alta ou em El Serrallo.', '1 h 30'],
+      ['15:45', 'Rambla Nova, Balcó del Mediterrani e praia, se o tempo ajudar.', '2 h'],
+      ['18:00', 'Entrada na hospedagem, em Tarragona ou Salou.', ''],
+    ], 'Os monumentos romanos fecham às segundas-feiras (salvo feriados): não comece a viagem numa segunda.'),
+    d('exigente', [
+      ['09:30', 'De Tarragona ou Salou ao parque, de trem ou ônibus local.', ''],
+      ['10:00', 'Entrada no PortAventura na abertura. Comece pelas montanhas-russas mais procuradas.', '3 h'],
+      ['13:00', 'Almoço cedo, antes da fila.', '1 h'],
+      ['14:00', 'Zonas temáticas, espetáculos e atrações de água nas horas de calor.', '3 h 30'],
+      ['17:30', 'Repetir o que você mais gostou, com menos fila.', '1 h'],
+      ['Fim do dia', 'Volta para Barcelona de trem. Confirme de manhã o horário: há poucos trens diretos.', ''],
+    ], 'Com chuva forte, várias atrações param. Veja o calendário e a previsão antes de comprar o ingresso.'),
   ],
   'vilas-de-pedra': [
     d('normal', [
@@ -316,11 +330,11 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['17:30', 'Ao anoitecer, luzes do centro e Santa Maria del Mar.', '1 h 30'],
     ]),
     d('normal', [
-      ['10:00', 'Sagrada Família por dentro. Em dezembro, o sol da tarde é baixo e aquece os vitrais vermelhos.', '2 h'],
+      ['10:30', 'Casa Batlló por dentro.', '1 h 15'],
       ['12:45', 'Almoço no Eixample.', '1 h 15'],
-      ['15:00', 'Casa Batlló por dentro.', '1 h 15'],
+      ['14:45', 'Sagrada Família por dentro. Em dezembro, o sol da tarde é baixo e aquece os vitrais vermelhos.', '2 h'],
       ['17:30', 'Passeig de Gràcia iluminado.', '1 h'],
-    ]),
+    ], 'Nos dias 25 e 26 de dezembro, a Sagrada Família fecha às 14h: nesses dias, visite-a de manhã.'),
     'montserrat',
   ],
   'agosto-em-gracia': [
@@ -445,7 +459,14 @@ export const tripPlans: Record<string, (DayPlan | string)[]> = {
       ['13:00', 'Almoço longe do centro.', '1 h 30'],
       ['17:00', 'Volte ao Gótico, ou fuja para casa com um livro novo.', ''],
     ], 'Com chuva, muitas bancas são recolhidas. As livrarias continuam abertas e cheias.'),
-    'montblanc',
+    d('normal', [
+      ['07:30', 'Trem R14 de Sants para Montblanc. Em dezembro de 2026, o último trecho era de ônibus substituto: confira o horário antes.', ''],
+      ['10:00', 'Plaça Major, igreja de Santa Maria e ruas do centro murado.', '1 h 30'],
+      ['11:45', 'Muralhas por fora e atividades da Setmana Medieval, conforme o programa.', '1 h 30'],
+      ['13:30', 'Almoço em Montblanc, com reserva.', '1 h 30'],
+      ['15:15', 'Mais programa na vila, ou um passeio em volta das muralhas.', '2 h'],
+      ['18:00', 'Volta para casa. Não deixe para o último transporte do dia.', ''],
+    ], 'Se o programa da Setmana Medieval não cair nesta data, a vila murada vale o dia de qualquer forma.'),
     'girona',
   ],
   'setembro-em-festa': [

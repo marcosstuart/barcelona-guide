@@ -95,7 +95,7 @@
       "name": "Estruturas militares",
       "photo": "sight-bunkers-del-carmel-baterias",
       "text": [
-        "Barcelona começou a ser bombardeada pelo ar em fevereiro de 1937, e as autoridades republicanas instalaram neste topo uma bateria antiaérea, construída em 1938, com quatro canhões Vickers de 105 mm.",
+        "Barcelona começou a ser bombardeada pelo ar em fevereiro de 1937, e as autoridades republicanas decidiram instalar neste topo uma bateria antiaérea, construída entre 1937 e 1938, com quatro canhões Vickers de 105 mm.",
         "Depois da guerra, a área virou moradia. O bairro de barracas conhecido como Los Cañones reaproveitou postos de comando e dormitórios militares e só foi desmontado em 1990, quando o barraquismo foi erradicado no distrito.",
         "O conjunto foi recuperado e aberto em 2011 como espaço do Museu de História de Barcelona, com o Pavilhão dos Oficiais, o Pavilhão da Tropa, o posto de comando, painéis no local e a exposição sobre a cidade bombardeada e a cidade informal do pós-guerra. Em 2012, a intervenção dividiu o primeiro lugar do Prêmio Europeu do Espaço Público Urbano."
       ],
@@ -120,10 +120,14 @@
       "photo": "sight-bunkers-del-carmel-por-do-sol",
       "text": [
         "O fim do dia é o momento mais procurado: o sol baixa do lado de Collserola e as luzes da cidade vão se acendendo até o mar. Vale ficar uns minutos depois que o sol some para ver essa troca.",
-        "A fama tem consequência: o lugar lota, e o acesso ao topo está sujeito a horários e restrições da prefeitura. Confira as regras atuais antes de subir, para não chegar com o recinto fechando.",
+        "Atenção ao horário: o recinto do topo fecha às 17h30 de outubro a abril e às 19h30 de maio a setembro. Na maior parte do ano o sol se põe depois disso; só entre meados de novembro e meados de dezembro, mais ou menos, o pôr do sol fica perto das 17h30. O lugar lota, e as regras podem mudar: confira antes de subir.",
         "Lembre que há bairros residenciais em volta. Leve um agasalho, leve seu lixo embora e evite barulho na descida."
       ],
       "sources": [
+        {
+          "name": "Museus de Barcelona: Turó de la Rovira (horário do recinto)",
+          "url": "https://www.barcelona.cat/museusbarcelona/es/museo/turo-de-la-rovira-museu-dhistoria-de-barcelona-99400267435"
+        },
         {
           "name": "MUHBA (Museu d'História de Barcelona): Turó de la Rovira",
           "url": "https://barcelona.cat/museuhistoria/en/heritages/els-espais-del-museu/turo-de-la-rovira"

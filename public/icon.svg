@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#103748"/>
+<g transform="translate(126 78) scale(8.125)">
+<clipPath id="c"><path d="M9 0h14l9 9v14l-9 9H9l-9-9V9z"/></clipPath>
+<g clip-path="url(#c)"><path fill="#f6c443" d="M0 0h32v32H0z"/><path stroke="#c8321e" stroke-width="3.556" d="M0 5.333h32M0 12.444h32M0 19.556h32M0 26.667h32"/></g></g>
+<text x="256" y="418" text-anchor="middle" font-family="Didot, 'Bodoni 72', Georgia, serif" font-size="78" letter-spacing="14" fill="#fbf8f2">GUIA</text>
+<text x="256" y="468" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="30" letter-spacing="9" fill="#f0e6d5">BARCELONA</text>
+</svg>

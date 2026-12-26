@@ -7,7 +7,7 @@
       "photo": "sight-cap-de-creus-aiguamolls-far",
       "text": [
         "O farol fica no ponto mais oriental da Península Ibérica, sobre um promontório a uns 87 metros acima do mar, no município de Cadaqués. Entrou em funcionamento em 1853, construído sobre os alicerces de uma antiga torre, e é um dos mais antigos da Catalunha.",
-        "O edifício abriga o ponto de informação do parque nessa área. Na alta temporada o acesso de carro costuma ser substituído por um ônibus de traslado; fora dela se chega dirigindo, com poucas vagas. Reserve pelo menos 1 hora para o farol e a volta em torno da ponta."
+        "O edifício abriga o ponto de informação do parque nessa área. Em 2026, o acesso de carro e moto foi fechado em julho e agosto (todos os dias, das 9h30 às 21h30) e em várias datas entre o fim de março e o começo de novembro; nesses dias há ônibus de traslado pago a partir do estacionamento gratuito do Corral d'en Morell, em Cadaqués. Fora deles se chega dirigindo, com poucas vagas. Confira o calendário no site do parque. Reserve pelo menos 1 hora para o farol e a volta em torno da ponta."
       ],
       "highlights": [
         {
@@ -38,6 +38,10 @@
         {
           "name": "Port de Barcelona: os faróis (PDF)",
           "url": "https://www.portdebarcelona.cat/ca/media/2871/download"
+        },
+        {
+          "name": "Parque Natural do Cap de Creus: como chegar",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/gaudeix-del-parc/com-accedir-hi/"
         }
       ]
     },
@@ -204,7 +208,7 @@
       "name": "Geologia e plantas moldadas pelo vento",
       "photo": "sight-cap-de-creus-aiguamolls-geologia",
       "text": [
-        "As rochas do Cap de Creus têm mais de 450 milhões de anos, xistos escuros atravessados por veios claros de pegmatita. A erosão do sal e do vento abre buracos e desenha figuras, a paisagem que alimentou a imaginação de Dalí.",
+        "As rochas do Cap de Creus têm centenas de milhões de anos: são xistos escuros atravessados por veios claros de pegmatita. A erosão do sal e do vento abre buracos e desenha figuras, a paisagem que alimentou a imaginação de Dalí.",
         "A vegetação é de arbustos baixos, adaptada à tramontana e marcada por incêndios. Há plantas que só existem ali, como o sèseli do Cap de Creus. Não arranque plantas nem leve pedras."
       ],
       "highlights": [
@@ -262,7 +266,7 @@
           "text": [
             "Circular, 6 quilômetros, plana, cerca de 1h30. Percorre as lagoas do Matà e a margem sul da lagoa da Massona até a praia, com vários esconderijos. O da Massona fecha de abril ao fim do verão para não perturbar os animais."
           ],
-          "photo": "sight-cap-de-creus-aiguamolls-platja"
+          "photo": null
         },
         {
           "name": "Observatório Senillosa",

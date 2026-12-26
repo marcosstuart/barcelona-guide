@@ -1,13 +1,23 @@
 /** Minha viagem: viagens guardadas só neste dispositivo, e o código de partilha por link. */
 import { useSyncExternalStore } from 'react'
-import { places, bases } from './engine.ts'
+import { WHY, isDate, isTime, places, bases } from './engine.ts'
 import type { Trip } from './types'
 
 const KEY = 'barcelona-guide-viagens'
+/** Por que as viagens não estão sendo guardadas neste aparelho, se for o caso. */
+export type StoreProblem = 'cheio' | 'indisponivel' | null
+let problem: StoreProblem = null
+/** Entradas guardadas que esta versão não sabe ler (de uma versão mais nova, por exemplo). Voltam a ser gravadas como estavam. */
+let unread: unknown[] = []
 const read = (): Trip[] => {
+  let text: string | null = null
+  try { text = localStorage.getItem(KEY); if (problem === 'indisponivel') problem = null } catch { problem = 'indisponivel'; return trips ?? [] }
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? '[]')
-    return Array.isArray(v) ? v.map(clean).filter((t): t is Trip => !!t) : []
+    const v = JSON.parse(text ?? '[]')
+    if (!Array.isArray(v)) return []
+    const list = v.map(x => ({ x, t: clean(x) }))
+    unread = list.filter(e => !e.t && e.x).map(e => e.x)
+    return list.flatMap(e => (e.t ? [e.t] : []))
   } catch { return [] }
 }
 let trips: Trip[] | null = null
@@ -15,11 +25,16 @@ const all = () => (trips ??= read())
 const listeners = new Set<() => void>()
 const commit = (next: Trip[]) => {
   trips = next
-  try { localStorage.setItem(KEY, JSON.stringify(next)) } catch { /* modo privado: fica só em memória */ }
+  try { localStorage.setItem(KEY, JSON.stringify([...next, ...unread])); problem = null } catch (e) { problem = /quota/i.test((e as Error)?.name ?? '') ? 'cheio' : 'indisponivel' }
   listeners.forEach(l => l())
 }
 if (typeof window !== 'undefined') window.addEventListener('storage', e => { if (e.key === KEY) { trips = read(); listeners.forEach(l => l()) } })
 const subscribe = (cb: () => void) => { listeners.add(cb); return () => listeners.delete(cb) }
+
+export const listTrips = () => all()
+export const storeProblem = (): StoreProblem => { all(); return problem }
+export const useStoreProblem = () => useSyncExternalStore(subscribe, storeProblem)
+export const useUnread = () => useSyncExternalStore(subscribe, () => { all(); return unread.length })
 
 export const newId = () => Math.random().toString(36).slice(2, 10)
 /** Viagens guardadas, da mais recente para a mais antiga. */
@@ -40,25 +55,26 @@ export const duplicateTrip = (id: string) => {
 /** Caminho interno do editor de uma viagem guardada. */
 export const tripUrl = (id: string) => `/minha-viagem/viagem?id=${id}`
 
-const HHMM = /^\d\d:\d\d$/
 /** Valida uma viagem vinda de fora (link ou armazenamento antigo). Devolve null se não servir; ignora o que não conhece. */
 export function clean(v: any): Trip | null {
-  if (!v || v.v !== 1 || !Array.isArray(v.days) || !v.days.length || v.days.length > 21 || !/^\d{4}-\d\d-\d\d$/.test(v.date)) return null
+  if (!v || v.v !== 1 || !Array.isArray(v.days) || !v.days.length || v.days.length > 21 || !isDate(v.date)) return null
   const okPlace = (p: unknown) => typeof p === 'string' && (!places.length || places.some(x => x.id === p))
   const okBase = (b: unknown): b is string => typeof b === 'string' && (!bases.length || bases.some(x => x.id === b))
   const seen = new Set<string>()
-  const days = v.days.map((d: any) => ({
+  const days = v.days.map((d: any, i: number) => ({
     sleep: okBase(d?.sleep) ? d.sleep : 'barcelona',
     ...(d?.lock ? { lock: true } : {}),
     ...(d?.ms ? { ms: true } : {}),
     ...(Array.isArray(d?.choice) ? { choice: d.choice.filter(okPlace) } : {}),
-    stops: (Array.isArray(d?.stops) ? d.stops : []).filter((s: any) => s && okPlace(s.p)).slice(0, 20).map((s: any) => {
-      let k = typeof s.k === 'string' && s.k && !seen.has(s.k) ? s.k : newId()
+    stops: (Array.isArray(d?.stops) ? d.stops : []).filter((s: any) => s && okPlace(s.p)).slice(0, 100).map((s: any, j: number) => {
+      // O link não leva as chaves: saem da posição, para o mesmo link dar sempre os mesmos eventos de calendário.
+      let k = typeof s.k === 'string' && s.k ? s.k : `d${i}s${j}`
+      if (seen.has(k)) k = newId()
       seen.add(k)
       return {
         k, p: s.p,
         ...(Number.isFinite(s.min) && s.min >= 5 && s.min <= 1440 ? { min: Math.round(s.min) } : {}),
-        ...(typeof s.at === 'string' && HHMM.test(s.at) ? { at: s.at } : {}),
+        ...(isTime(s.at) ? { at: s.at } : {}),
         ...(s.lock ? { lock: true } : {}),
         ...(Number.isFinite(s.rmin) && s.rmin > 0 ? { rmin: Math.round(s.rmin) } : {}),
         ...(s.fora === true ? { fora: true } : {}),
@@ -76,11 +92,11 @@ export function clean(v: any): Trip | null {
     to: okBase(v.to) ? v.to : 'barcelona',
     mode: v.mode === 'tp' ? 'tp' : 'carro',
     pace: v.pace === 'rapido' || v.pace === 'tranquilo' ? v.pace : 'equilibrado',
-    start: typeof v.start === 'string' && HHMM.test(v.start) ? v.start : '09:00',
+    start: isTime(v.start) ? v.start : '09:00',
     lunch: v.lunch !== false,
     ...(v.walk ? { walk: true } : {}),
     days,
-    out: (Array.isArray(v.out) ? v.out : []).filter((o: any) => o && okPlace(o.p)).slice(0, 60).map((o: any) => ({ p: o.p, why: String(o.why ?? '').slice(0, 200), ...(Number.isFinite(o.min) && o.min >= 5 && o.min <= 1440 ? { min: Math.round(o.min) } : {}), ...(typeof o.at === 'string' && HHMM.test(o.at) ? { at: o.at } : {}), ...(o.fora === true ? { fora: true } : {}) })),
+    out: (Array.isArray(v.out) ? v.out : []).filter((o: any, n: number, l: any[]) => o && okPlace(o.p) && l.findIndex(x => x?.p === o.p) === n).slice(0, 100).map((o: any) => ({ p: o.p, why: String(o.why ?? '').slice(0, 200), ...(Number.isFinite(o.min) && o.min >= 5 && o.min <= 1440 ? { min: Math.round(o.min) } : {}), ...(isTime(o.at) ? { at: o.at } : {}), ...(Number.isFinite(o.rmin) && o.rmin > 0 ? { rmin: Math.round(o.rmin) } : {}), ...(o.fora === true ? { fora: true } : {}) })),
     done,
     ...(typeof v.src === 'string' ? { src: v.src.slice(0, 60) } : {}),
     edited: Number.isFinite(v.edited) ? v.edited : Date.now(),
@@ -89,14 +105,46 @@ export function clean(v: any): Trip | null {
 
 const b64 = (bytes: Uint8Array) => { let s = ''; bytes.forEach(b => (s += String.fromCharCode(b))); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') }
 const unb64 = (s: string) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
-/** Código da viagem para pôr num link. Não leva o acompanhamento (feito/pulado) nem o identificador local. */
-export const encodeTrip = (t: Trip) => {
-  const { id: _id, done: _done, edited: _edited, ...rest } = t
-  return b64(new TextEncoder().encode(JSON.stringify(rest)))
+/* Formato 2 do link, compacto: [2, data, nome, de, para, "opções", saída, roteiro, dias, fora].
+   Opções: c|t (carro ou transporte), r|e|q (ritmo), a|- (almoço), w|- (caminhar).
+   Dia: "base[!m][!l][!c=lugar+lugar]|parada|parada"; parada: "id[;min][;@HHMM][;l][;f][;rMIN]"; em "fora", ";wN" é o motivo.
+   O formato 1 (o objeto da viagem em JSON) continua a ser lido. */
+type Bits = { p: string; min?: number; at?: string; lock?: boolean; fora?: boolean; rmin?: number }
+const packStop = (s: Bits) => [s.p, s.min ?? '', s.at ? `@${s.at.replace(':', '')}` : '', s.lock ? 'l' : '', s.fora ? 'f' : '', s.rmin ? `r${s.rmin}` : ''].filter(x => x !== '').join(';')
+const unpackStop = (text: string) => {
+  const [p, ...bits] = text.split(';'), s: Bits & { why?: string } = { p }
+  for (const b of bits) {
+    if (/^\d+$/.test(b)) s.min = +b
+    else if (b[0] === '@') s.at = `${b.slice(1, 3)}:${b.slice(3)}`
+    else if (b === 'l') s.lock = true
+    else if (b === 'f') s.fora = true
+    else if (b[0] === 'r') s.rmin = +b.slice(1)
+    else if (b[0] === 'w') s.why = WHY[+b.slice(1)]
+  }
+  return s
 }
-/** Lê um código de partilha. Devolve uma viagem com identificador novo, ainda não guardada, ou null se o código não servir. */
+const home = (b: string) => (b === 'barcelona' ? '' : b)
+/** Código da viagem para pôr num link. Leva dias, bases, ordem, durações, horas marcadas, bloqueios, modo de ver e o que ficou de fora; não leva o acompanhamento (feito/pulado) nem o identificador local. */
+export const encodeTrip = (t: Trip) => b64(new TextEncoder().encode(JSON.stringify([
+  2, t.date, t.name, home(t.from), home(t.to), `${t.mode === 'carro' ? 'c' : 't'}${t.pace === 'rapido' ? 'r' : t.pace === 'tranquilo' ? 'q' : 'e'}${t.lunch ? 'a' : '-'}${t.walk ? 'w' : '-'}`, t.start, t.src ?? '',
+  t.days.map(d => [[home(d.sleep), d.ms ? 'm' : '', d.lock ? 'l' : '', d.choice?.length ? `c=${d.choice.join('+')}` : ''].filter((x, i) => !i || x).join('!'), ...d.stops.map(packStop)].join('|')),
+  t.out.map(o => `${packStop(o)};w${Math.max(0, (WHY as readonly string[]).indexOf(o.why))}`),
+])))
+const expand = (v: any[]) => ({
+  v: 1, date: v[1], name: v[2], from: v[3] || 'barcelona', to: v[4] || 'barcelona', start: v[6], src: v[7] || undefined,
+  mode: v[5]?.[0] === 't' ? 'tp' : 'carro', pace: v[5]?.[1] === 'r' ? 'rapido' : v[5]?.[1] === 'q' ? 'tranquilo' : 'equilibrado', lunch: v[5]?.[2] !== '-', walk: v[5]?.[3] === 'w',
+  days: v[8].map((text: string) => {
+    const [head, ...stops] = text.split('|'), [sleep, ...flags] = head.split('!')
+    return { sleep: sleep || 'barcelona', ms: flags.includes('m'), lock: flags.includes('l'), choice: flags.find(f => f.startsWith('c='))?.slice(2).split('+'), stops: stops.map(unpackStop) }
+  }),
+  out: v[9]?.map(unpackStop),
+})
+/** Lê um código de partilha, de qualquer versão. Devolve uma viagem com identificador novo, ainda não guardada, ou null se o código não servir. */
 export const decodeTrip = (code: string): Trip | null => {
-  try { return clean({ ...JSON.parse(new TextDecoder().decode(unb64(code))), id: newId(), done: {} }) } catch { return null }
+  try {
+    const v = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(unb64(code)))
+    return clean({ ...(Array.isArray(v) ? (v[0] === 2 ? expand(v) : null) : v), id: newId(), done: {} })
+  } catch { return null }
 }
 /** Endereço completo para compartilhar. */
 export const shareUrl = (t: Trip) => `${location.origin}${import.meta.env.BASE_URL}minha-viagem/viagem#d=${encodeTrip(t)}`

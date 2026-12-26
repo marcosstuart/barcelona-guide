@@ -210,15 +210,15 @@
       "photo": "sight-tossa-de-mar-cami-ronda",
       "text": [
         "O Camí de Ronda é a trilha que acompanha o litoral, ligando praias e enseadas. Saindo de Tossa para o norte, ela passa por uma sequência de calas entre pinheiros e falésias, parte do percurso do GR 92, a grande trilha do Mediterrâneo.",
-        "A opção mais prática é a rota circular pela Cala Pola: 7,7 km, cerca de 2h30, 290 metros de subida acumulada, classificada como fácil. Ela vai por dentro, pela pista florestal junto à riera de Tossa e pelo maciço de Ardenya-Cadiretes, e volta pela costa, chegando pela praia da Mar Menuda.",
-        "Não há trechos técnicos, mas há uma subida curta e forte no litoral e uma descida em que se pode escorregar. Leve água, chapéu e calçado com sola aderente. Outros sites dão distâncias diferentes conforme o traçado, então siga a sinalização."
+        "A opção mais prática é a rota circular pela Cala Pola, que sai do posto de turismo: 6,6 km, cerca de 2 horas, dificuldade baixa, segundo o folheto do turismo de Tossa. Parte do caminho é por pista e parte pelo camí de ronda, junto à costa.",
+        "O camí de ronda é estreito e passa por pontos expostos no alto das falésias: não saia do caminho. Leve água, chapéu e calçado com sola aderente. Outros sites dão distâncias maiores conforme o traçado, então siga a sinalização."
       ],
       "highlights": [
         {
           "name": "Rota circular pela Cala Pola",
           "photo": "sight-tossa-de-mar-cala-pola",
           "text": [
-            "Nome: Ruta circular per la Cala La Pola. Sai de Tossa e volta a Tossa, com 7,7 km, cerca de 2h30 e 290 metros de desnível, fácil.",
+            "Sai de Tossa e volta a Tossa, com 6,6 km, cerca de 2 horas, dificuldade baixa.",
             "O ponto alto é a Cala Pola, uma baía de areia cercada de pinheiral, boa para descansar e nadar antes da volta."
           ]
         },
@@ -241,6 +241,10 @@
         {
           "name": "Femturisme: rota circular pela Cala Pola",
           "url": "https://femturisme.cat/ca/rutes/ruta-circular-per-la-cala-la-pola-a-tossa-de-mar"
+        },
+        {
+          "name": "Turismo de Tossa: folheto de trilhas",
+          "url": "https://visittossa.com/wp-content/uploads/2022/02/Fulleto_CATALA.pdf"
         }
       ]
     },

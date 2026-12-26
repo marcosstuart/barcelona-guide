@@ -110,8 +110,18 @@
 .mv-tag-unknown { border: 1px dotted var(--ink); }
 .mv-head-cost { margin: 8px 0 0; font-size: 1.0625rem; }
 .mv-head-cost small { color: var(--soft); }
-.mv-totals .mv-cost-total { grid-column: 1 / -1; }
-.mv-totals .mv-cost-total dd { font-size: 1.1875rem; color: var(--clay-dark); }
+.mv-cost-list { margin: 0 0 12px; font-size: .9375rem; }
+.mv-cost-list dt { font-weight: 600; }
+.mv-cost-list dd { margin: 0 0 8px; color: var(--soft); overflow-wrap: anywhere; }
+.mv-options-list li { padding-block: 6px; }
+.mv-options-list small { display: block; color: var(--soft); }
+.mv-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 8px 0; }
+.mv-progress progress { width: 160px; height: 10px; accent-color: var(--clay); }
+.mv-out-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mv-out li > .mv-out-actions { flex: 0 1 auto; }
+.mv-out-actions select { min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--field); color: var(--ink); padding: 6px 10px; font-size: 1rem; }
+.mv-manual { flex-basis: 100%; }
+.mv-manual textarea { width: 100%; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--field); color: var(--ink); padding: 10px 12px; font: inherit; }
 .mv-overview small.mv-day-cost { color: var(--clay-dark); font-weight: 600; }
 
 /* Folha "acrescentar lugar" */
@@ -155,5 +165,7 @@
   .mv-print-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .mv-print :is(.mv-st, .mv-legend, .mv-legend .mv-st) { color: #000; }
   .mv-print .mv-st i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mv-print .mv-cost-list { font-size: 10pt; }
+  .mv-print .mv-cost-list dd { color: #000; margin-bottom: 3px; }
   .mv-print .notice { background: none; border-color: #000; }
 }

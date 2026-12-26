@@ -1,7 +1,7 @@
 import { accessText } from './data/access'
 import { beyond, regionCategories, type BeyondPlace } from './data/beyond'
 
-export type Fact = { text: string; source: string } | null
+export type Fact = { text: string; source: string; state?: 'confirmado' | 'estimado' } | null
 export type Verified = {
   transport: Fact
   needsCar: 'não' | 'recomendado' | 'sim'

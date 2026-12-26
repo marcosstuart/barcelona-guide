@@ -29,7 +29,7 @@ export type Photo = {
   place: string
   /** 'sight' = foto de um item de "O que ver"; não entra na galeria da ficha. */
   role: 'hero' | 'gallery' | 'sight'
-  /** caminho relativo a public/, sem extensão: existem <file>.jpg (1600px) e <file>-800.jpg (em 'sight': 1000px e <file>-400.jpg) */
+  /** caminho relativo a public/, sem extensão: existem <file>.jpg (1600px), <file>-800.jpg e <file>-400.jpg (em 'sight': 1000px e <file>-400.jpg) */
   file: string
   width: number
   height: number
@@ -78,6 +78,17 @@ export type Trail = {
   photo: string | null
   sources: { name: string; url: string }[]
   infoUrl: string
+}
+
+/** "Por que este roteiro", história e links de um passeio, roteiro ou dia (src/data/stories.json).
+ *  Chaves: `passeio:<id>`, `roteiro:<id>`, `dias:<n>` e `rota:<n>`. */
+export type Story = {
+  why: string[]
+  history?: string[]
+  curiosities?: string[]
+  /** `to`: página ou item do guia ("/catalunha/figueres#ver-teatro-museu-dali"); `href`: site oficial */
+  links?: { label: string; to?: string; href?: string; note?: string }[]
+  sources: { name: string; url: string }[]
 }
 
 /** Uma forma de ir de transporte público: de onde sai, que linha, onde descer. `to: null` = parada de descida não confirmada. */

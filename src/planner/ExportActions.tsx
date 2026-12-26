@@ -8,29 +8,47 @@ import type { Plan, Trip } from './types'
 /* Viagem só de leitura ganha um identificador novo a cada visita; este sai do link e mantém os eventos estáveis. */
 const hash = (s: string) => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0; return h.toString(36) }
 
-export default function ExportActions({ trip, plan, readOnly, onOpen }: { trip: Trip; plan: Plan; readOnly: boolean; onOpen: () => void }) {
-  const [msg, setMsg] = useState('')
-  const say = (text: string) => { onOpen(); setMsg(text) }
+/** Copia pela área de transferência ou, onde ela não existe, pelo comando antigo do navegador. */
+export async function copyText(text: string): Promise<boolean> {
+  try { await navigator.clipboard.writeText(text); return true } catch { /* tenta do outro modo */ }
+  const box = document.createElement('textarea'), focused = document.activeElement as HTMLElement | null
+  box.value = text
+  box.style.cssText = 'position:fixed;top:0;left:0;opacity:0'
+  box.setAttribute('readonly', '')
+  document.body.append(box)
+  box.select()
+  try { return document.execCommand('copy') } catch { return false } finally { box.remove(); focused?.focus() }
+}
+
+export default function ExportActions({ trip, plan, readOnly, say }: { trip: Trip; plan: Plan; readOnly: boolean; /** Mostra o resultado no aviso da página */ say: (text: string) => void }) {
+  const [manual, setManual] = useState('')
   const email = async () => {
     try {
       const url = shareUrl(trip)
       // Nos celulares os apps de e-mail aceitam o corpo inteiro; no computador alguns programas cortam links longos
-      const full = `mailto:?subject=${encodeURIComponent(trip.name)}&body=${encodeURIComponent(tripText(trip, plan, url))}`
+      const full = `mailto:?subject=${encodeURIComponent(trip.name)}&body=${encodeURIComponent(tripText(trip, plan, url).replace(/\n/g, '\r\n'))}`
       if (window.matchMedia?.('(pointer: coarse)').matches && full.length < 15000) { window.location.href = full; say(''); return }
       const draft = mailDraft(trip, plan, url)
       let note = ''
       if (draft.level !== 'completa') {
         note = 'Para caber no e-mail, a programação vai resumida.'
-        try {
-          await navigator.clipboard.writeText(tripText(trip, plan, url))
-          note += ' A versão completa foi copiada: cole no corpo se quiser.'
-        } catch { /* sem acesso à área de transferência */ }
+        note += await copyText(tripText(trip, plan, url)) ? ' A versão completa foi copiada: cole no corpo se quiser.' : ' Para a versão completa, use “Copiar texto”.'
       }
       window.location.href = draft.href
       say(note)
     } catch (e) {
       console.warn(e)
       say('Não foi possível preparar o e-mail.')
+    }
+  }
+  const copy = async () => {
+    try {
+      const text = tripText(trip, plan, shareUrl(trip))
+      if (await copyText(text)) { setManual(''); say('Programação completa copiada. Cole num e-mail, mensagem ou nota.') }
+      else { setManual(text); say('O navegador não deixou copiar. Selecione o texto na caixa e copie.') }
+    } catch (e) {
+      console.warn(e)
+      say('Não foi possível preparar o texto.')
     }
   }
   const calendar = () => {
@@ -46,10 +64,10 @@ export default function ExportActions({ trip, plan, readOnly, onOpen }: { trip: 
   return (
     <>
       <button type="button" className="btn btn-quiet" onClick={email}><Icon name="mail" />Enviar por e-mail</button>
+      <button type="button" className="btn btn-quiet" onClick={copy}>Copiar texto</button>
       <button type="button" className="btn btn-quiet" onClick={calendar}><Icon name="calendar" />Adicionar ao calendário</button>
-      <div className="mv-toast" aria-live="polite">
-        {msg && <p><span>{msg}</span><button type="button" className="mv-ico" aria-label="Fechar aviso" onClick={() => setMsg('')}><Icon name="close" /></button></p>}
-      </div>
+      {manual && <label className="mv-field mv-linkbox mv-manual"><span>Programação em texto</span><textarea readOnly rows={8} value={manual} onFocus={e => e.target.select()} /></label>}
+
     </>
   )
 }

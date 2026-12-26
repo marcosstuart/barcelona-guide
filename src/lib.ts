@@ -1,23 +1,17 @@
 import { useEffect, useSyncExternalStore } from 'react'
-import { attractions } from './data/attractions'
-import { beyond } from './data/beyond'
 import photosJson from './data/photos.json'
 import photosBeyond from './data/photos-beyond.json'
 import photosFood from './data/photos-food.json'
 import photosTrad from './data/photos-traditions.json'
 import photosDay from './data/photos-daytrips.json'
-import photosSights from './data/photos-sights.json'
 import type { Photo, Place } from './data/types'
 
-export const photos = [...photosJson, ...photosBeyond, ...photosFood, ...photosDay, ...photosTrad, ...photosSights] as Photo[]
+/** Fotos das páginas. As de "O que ver" (photos-sights.json) vêm com a ficha: ver data/ficha.ts. */
+export const photos = [...photosJson, ...photosBeyond, ...photosFood, ...photosDay, ...photosTrad] as Photo[]
 export const asset = (p: string) => import.meta.env.BASE_URL + p
 export const photoById = (id: string) => photos.find(p => p.id === id)
 export const heroOf = (place: string) => photos.find(p => p.place === place && p.role === 'hero')
 export const galleryOf = (place: string) => photos.filter(p => p.place === place && p.role === 'gallery')
-
-const inCity = new Map<string, Place>(attractions.map(a => [a.id, a]))
-export const findPlace = (id: string): Place | undefined => inCity.get(id) ?? beyond.find(b => b.id === id)
-export const placeUrl = (id: string) => (inCity.has(id) ? `/lugar/${id}` : `/catalunha/${id}`)
 
 /** Nome ou texto da descrição contém a pesquisa, sem ligar a acentos. */
 export const matches = (p: Place & { region?: string }, q: string) => normalise([p.name, p.region, ...p.description].join(' ')).includes(normalise(q.trim()))
@@ -25,6 +19,8 @@ export const normalise = (s: string) => s.normalize('NFD').replace(/[\u0300-\u03
 
 export function useTitle(title?: string) {
   useEffect(() => {
+    // Sem título: a página não existe, e quem o põe é o aviso.
+    if (title === undefined) return
     document.title = title ? `${title} — Barcelona, The City Guide` : 'Barcelona — The City Guide'
   }, [title])
 }
@@ -40,10 +36,11 @@ const read = (): Saved => {
     return { fav: [], seen: [] }
   }
 }
+const none: Saved = { fav: [], seen: [] }
 let saved = read()
 const listeners = new Set<() => void>()
 const emit = () => listeners.forEach(l => l())
-window.addEventListener('storage', () => { saved = read(); emit() })
+if (typeof window !== 'undefined') window.addEventListener('storage', () => { saved = read(); emit() })
 
 export function toggleSaved(kind: keyof Saved, id: string) {
   const list = saved[kind]
@@ -52,7 +49,7 @@ export function toggleSaved(kind: keyof Saved, id: string) {
   emit()
 }
 export const useSaved = () =>
-  useSyncExternalStore(cb => { listeners.add(cb); return () => listeners.delete(cb) }, () => saved)
+  useSyncExternalStore(cb => { listeners.add(cb); return () => listeners.delete(cb) }, () => saved, () => none)
 
 export const formatDistance = (m: number) =>
   m < 1000 ? `${Math.max(50, Math.round(m / 50) * 50)} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`

@@ -59,9 +59,13 @@
       ],
       "look": [
         "Os janelões em arco da fachada.",
-        "Se entrar, o Salão dos Espelhos, que conserva a decoração romântica original."
+        "O Liceu informa que não há visitas guiadas no momento: para ver a sala por dentro, o caminho é assistir a um espetáculo."
       ],
       "sources": [
+        {
+          "name": "Liceu (oficial): perguntas frequentes",
+          "url": "https://www.liceubarcelona.cat/en/visit-us/regulations-faqs"
+        },
         {
           "name": "Wikipédia em catalão: Gran Teatre del Liceu",
           "url": "https://ca.wikipedia.org/wiki/Gran_Teatre_del_Liceu"
@@ -138,7 +142,7 @@
       "photo": "sight-la-rambla-boqueria-colom",
       "text": [
         "No fim da Rambla, a coluna foi erguida para a Exposição Universal de 1888, no espaço liberado pela demolição da muralha do mar. O projeto é de Gaietà Buïgas, com vários escultores, e a estátua do navegador mede 7 metros.",
-        "A base tem leões, relevos da vida de Colombo e figuras de Catalunha, Aragão, Castela e Leão. Dentro da coluna há um elevador que leva até um mirante sob a estátua.",
+        "A base tem leões, relevos da vida de Colombo e figuras de Catalunha, Aragão, Castela e Leão. Dentro da coluna há um elevador que leva até um mirante sob a estátua. A subida é paga: 7,50 € (4,50 € reduzido), das 8h30 às 14h30, segundo o portal de turismo da cidade; há outros guias com horários diferentes, então confira antes.",
         "Uma curiosidade: o braço de Colombo aponta para o mar, mas não na direção da América. Há várias teorias: uma diz que o dedo aponta para o mar porque, virado para a Rambla, terra adentro, o público não entenderia; outra, que ele indica a rota para a Índia, onde Colombo queria chegar."
       ],
       "look": [
@@ -146,6 +150,10 @@
         "As figuras aladas no segundo nível."
       ],
       "sources": [
+        {
+          "name": "Meet Barcelona: Mirador de Colom",
+          "url": "https://www.meet.barcelona/en/visit-and-love-it/points-interest-city/monument-a-cristofol-colom-92086011713"
+        },
         {
           "name": "Wikipédia em catalão: Monument a Colom",
           "url": "https://ca.wikipedia.org/wiki/Monument_a_Colom"
@@ -159,7 +167,7 @@
       "text": [
         "O Port Vell é a parte mais antiga do porto de Barcelona. Era uma área decadente de armazéns e trilhos até ser recuperada antes dos Jogos Olímpicos de 1992, e hoje é um passeio à beira d'água com marina.",
         "Para continuar a caminhada desde Colombo, atravesse a Rambla de Mar, passarela ondulada que leva ao Moll d'Espanya e gira em parte para deixar os barcos passarem. Do outro lado estão o centro comercial Maremàgnum e o Aquàrium.",
-        "Por perto, o antigo armazém Palau de Mar abriga o Museu de História da Catalunha."
+        "Por perto, o antigo armazém Palau de Mar abriga o Museu de História da Catalunha. O Aquàrium e o museu são pagos; o passeio pelo porto é grátis."
       ],
       "look": [
         "O desenho ondulado da passarela.",

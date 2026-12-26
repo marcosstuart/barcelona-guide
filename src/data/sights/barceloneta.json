@@ -54,9 +54,13 @@
       ],
       "look": [
         "As letras e os números gravados na fachada de pedra da casa de 1761, que marcavam os lotes.",
-        "A fonte dedicada à bailarina de flamenco Carmen Amaya, nascida no bairro, na rua de Sant Carles."
+        "A fonte dedicada à bailarina de flamenco Carmen Amaya, na Plaça de Brugada, perto do fim da rua de Sant Carles; ela nasceu no Somorrostro, o antigo bairro de barracas junto à praia."
       ],
       "sources": [
+        {
+          "name": "Wikipédia em catalão: Carmen Amaya",
+          "url": "https://ca.wikipedia.org/wiki/Carmen_Amaya"
+        },
         {
           "name": "Wikipédia em catalão: La Barceloneta",
           "url": "https://ca.wikipedia.org/wiki/La_Barceloneta"

@@ -95,7 +95,7 @@ export const trips: Trip[] = [
       { title: 'Do Born à Barceloneta', stops: ['el-born', 'parc-de-la-ciutadella', 'arc-de-triomf', 'barceloneta'], text: 'Manhã de ruas estreitas, sombra no parque e tarde de areia.', move: 'Todo a pé.' },
       { title: 'Sitges', stops: ['sitges'], text: 'Centro antigo e museus de manhã, praia à tarde. Fique para o pôr do sol junto à igreja antes de voltar.', move: 'Trem de ida e volta; em Sitges, tudo a pé.' },
     ],
-    book: ['Palau de Maricel, em Sitges, se você quiser a visita guiada'],
+    book: ['Palau de Maricel, em Sitges, se você quiser a visita guiada (aos domingos; em julho e agosto, às terças e quartas)'],
     care: 'Nas praias, não deixe os pertences sem vigilância.',
   },
   {
@@ -251,7 +251,7 @@ export const trips: Trip[] = [
       { title: 'Girona na volta', stops: ['girona'], text: 'Última parada: o bairro judeu e a catedral.', move: 'De carro.', drive: true },
     ],
     book: ['Casa-Museu de Portlligat, obrigatório e com antecedência', 'Teatro-Museu de Figueres', 'Hospedagem em Cadaqués'],
-    care: 'Em Cap de Creus, o vento pode ser muito forte. Confirme se a estrada está aberta para carros.',
+    care: 'O Teatro-Museu de Figueres fecha às segundas-feiras fora de julho e agosto, e a casa de Portlligat fecha às segundas de novembro a março: nessas épocas, não comece a viagem num domingo ou numa segunda. Em Cap de Creus, o vento pode ser muito forte; confirme se a estrada está aberta para carros.',
   },
   {
     id: 'outono-nos-vulcoes', title: 'Outono nos vulcões', cover: 'garrotxa', kinds: ['natureza', 'cultura', 'regional'], seasons: ['outono', 'primavera'], car: 'sim',
@@ -318,13 +318,14 @@ export const trips: Trip[] = [
     summary: 'Os três dias clássicos na cidade, mais Montserrat e Girona de trem. Dorme-se sempre em casa.',
     when: 'Todo o ano.',
     days: [
-      { title: 'O centro histórico', stops: ['barri-gotic', 'palau-de-la-musica', 'el-born', 'santa-maria-del-mar', 'parc-de-la-ciutadella'], text: 'O primeiro dia do itinerário de três dias, para seguir parada por parada.', move: 'Todo a pé.' },
+      { title: 'O centro histórico', stops: ['barri-gotic', 'palau-de-la-musica', 'el-born', 'santa-maria-del-mar', 'parc-de-la-ciutadella'], text: 'Uma versão mais curta do primeiro dia de Barcelona em três dias.', move: 'Todo a pé.' },
       { title: 'Montserrat', stops: ['montserrat'], text: 'Uma pausa da cidade. Mosteiro, funicular e uma trilha na sua medida.', move: 'Trem e depois trem de cremalheira ou teleférico.' },
       { title: 'Gaudí', stops: ['sagrada-familia', 'la-pedrera', 'casa-batllo', 'park-guell'], text: 'Escolha dois interiores e aprecie os outros por fora.', move: pe },
       { title: 'Girona', stops: ['girona'], text: 'Catedral, bairro judeu, muralhas e casas sobre o rio.', move: 'Trem; na cidade, a pé.' },
       { title: 'Montjuïc e mar', stops: ['placa-espanya-mnac', 'montjuic', 'mirador-de-lalcalde', 'barceloneta'], text: 'Museu e jardins de manhã, praia para a despedida.', move: 'Metrô, ônibus e a pé.' },
     ],
     book: ['Sagrada Família e Park Güell', 'Trem rápido para Girona', 'Transporte combinado para Montserrat'],
+    care: 'O MNAC fecha às segundas-feiras (salvo feriados): não deixe o dia de Montjuïc cair numa segunda.',
   },
   {
     id: 'costa-brava-inteira', title: 'Costa Brava de ponta a ponta', cover: 'tossa-de-mar', kinds: ['mar', 'natureza', 'cultura', 'regional'], seasons: ['primavera', 'verao', 'outono'], car: 'sim',
@@ -362,7 +363,7 @@ export const trips: Trip[] = [
       { title: 'A cidade antiga', stops: ['barri-gotic', 'el-born', 'parc-de-la-ciutadella'], text: 'Para aquecer as pernas.', move: 'Todo a pé.' },
       { title: 'Gaudí antes da festa', stops: ['sagrada-familia', 'park-guell', 'gracia'], text: 'Os interiores ficam para hoje. Amanhã é dia de rua.', move: pe },
       { title: 'Sant Jordi', stops: ['sant-jordi', 'passeig-de-gracia', 'casa-batllo'], text: 'Bancas de livros e rosas por todo o centro. Compre uma rosa e um livro para alguém.', move: 'A pé. O centro fica fechado para o trânsito.' },
-      { title: 'Montblanc', stops: ['montblanc'], text: 'A vila que reivindica a lenda do dragão celebra a Setmana Medieval por estes dias.', move: 'Trem regional R14; na vila, a pé.' },
+      { title: 'Montblanc', stops: ['montblanc'], text: 'A vila que reivindica a lenda do dragão celebra a Setmana Medieval por estes dias.', move: 'Trem R14 (em dezembro de 2026, com um trecho de ônibus substituto); na vila, a pé.' },
       { title: 'Girona', stops: ['girona'], text: 'Muralhas e jardins em flor.', move: 'Trem; na cidade, a pé.' },
     ],
     book: ['Sagrada Família e Park Güell', 'Casas de Gaudí no próprio dia 23: confirme se há horários especiais'],
@@ -397,7 +398,7 @@ export const trips: Trip[] = [
       { title: 'Montjuïc e despedida', stops: ['placa-espanya-mnac', 'montjuic', 'barceloneta'], text: 'Museu, jardins e o último mergulho.', move: 'Metrô e a pé.' },
     ],
     book: ['Sagrada Família e Park Güell', 'Trem rápido para Girona', 'Transporte combinado para Montserrat'],
-    care: 'Há obras na linha ao sul de Barcelona. Confirme os trens para Sitges e Tarragona.',
+    care: 'Há obras na linha ao sul de Barcelona. Confirme os trens para Sitges e Tarragona. O MNAC e os monumentos romanos de Tarragona fecham às segundas-feiras (salvo feriados): arrume a ordem dos dias para não cair neles.',
   },
   {
     id: 'volta-a-catalunha', title: 'Volta à Catalunha', cover: 'montblanc', kinds: ['regional', 'cultura', 'natureza', 'mar'], seasons: ['primavera', 'verao', 'outono'], car: 'sim',
@@ -413,7 +414,7 @@ export const trips: Trip[] = [
       { title: 'Girona e volta', stops: ['girona'], text: 'Uma última cidade antes de casa.', move: 'De carro.', drive: true },
     ],
     book: ['As três bases: Montblanc, Garrotxa e Cadaqués', 'Casa-Museu de Portlligat, obrigatório', 'Teatro-Museu de Figueres'],
-    care: 'Se sete dias parecerem apertados, corte Figueres ou os mosteiros, não o descanso.',
+    care: 'O Teatro-Museu de Figueres (fora de julho e agosto) e os monumentos romanos de Tarragona fecham às segundas-feiras: confira em que dia cai cada visita antes de escolher a data de saída. Se sete dias parecerem apertados, corte Figueres ou os mosteiros, não o descanso.',
   },
 ]
 

@@ -126,8 +126,16 @@
    ],
    "sources": [
     {
-     "name": "Parc Natural de Cap de Creus, itinerários 15 e 17",
-     "url": "https://empordaturisme.com/wp-content/uploads/2021/07/Itineraris-15-17-Cap-de-Creus-CAT1.pdf"
+     "name": "Parque Natural do Cap de Creus: folheto do itinerário 15",
+     "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/15.PNCC-PUNTA-CAP-CREUS-cat.pdf"
+    },
+    {
+     "name": "Parque Natural do Cap de Creus: folheto do itinerário 17",
+     "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/17.PNCC-TUDELA-cat.pdf"
+    },
+    {
+     "name": "Parque Natural do Cap de Creus: folheto do itinerário 19",
+     "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/19.PNCC-CADAQUES-CAP-CREUS-cast.pdf"
     }
    ],
    "highlights": [
@@ -141,15 +149,15 @@
     {
      "name": "Itinerário da Punta de Cap de Creus (15)",
      "text": [
-      "Sai da área do farol e percorre a ponta. O trecho principal tem 2.400 m, cerca de 2 horas, dificuldade alta. A variante até a Cova de s'Infern tem 1.300 m, cerca de 1 hora, dificuldade média; a cova foi aberta pelo mar e pelo vento."
+      "Sai da área do farol, contorna a ponta e passa pela Cova de s'Infern, aberta pelo mar e pelo vento. Circular, 2,1 km, 100 m de desnível, cerca de 45 minutos, classificado como fácil, mas com trechos muito pedregosos."
      ],
      "photo": "sight-costa-brava-creus-punta"
     },
     {
      "name": "Paratge de Tudela e Cala Culip (17)",
      "text": [
-      "O caminho de Tudela até a cala Culip tem 2.000 m, cerca de 1 hora, dificuldade média; os desvios somam uns 30 minutos. O lugar foi um Club Méditerranée, demolido e restaurado como natureza até 2010.",
-      "No mirante do pla de Tudela, dois grandes cubos de ferro emolduram a paisagem. De Culip, outro trecho de 2.000 m (45 minutos, média) segue até a cala Gentils."
+      "Circular de 4 km, com 110 m de desnível, cerca de 1h30, fácil, do Coll de ses Portes até a cala Culip. O lugar foi um Club Méditerranée, demolido e restaurado como natureza até 2010.",
+      "No mirante do pla de Tudela, dois grandes cubos de ferro emolduram a paisagem."
      ],
      "photo": "sight-costa-brava-creus-tudela"
     },
@@ -158,12 +166,12 @@
      "text": [
       "Talvez a rocha mais conhecida do cabo: é a que inspirou Dalí em O grande masturbador, de 1929. Fica no setor de Tudela, voltada para a cala Culleró."
      ],
-     "photo": "sight-costa-brava-creus-rocha"
+     "photo": null
     },
     {
      "name": "Caminho antigo de Cadaqués ao farol",
      "text": [
-      "Liga a vila ao farol: 8 km, cerca de 2 horas num sentido, dificuldade média segundo o parque. Combine a volta de outra forma ou conte com o dobro do tempo."
+      "Liga a vila ao farol (itinerário 19 do parque): 9,2 km, cerca de 3h15 num sentido, dificuldade moderada. Combine a volta de outra forma ou conte com o dobro do tempo."
      ],
      "photo": "sight-costa-brava-creus-cami"
     }
@@ -175,7 +183,7 @@
    "photo": "sight-costa-brava-begur",
    "text": [
     "Begur é uma vila no alto de um morro, coroada pelas ruínas de um castelo, com várias enseadas espalhadas pelo litoral do município. Vale pela combinação de centro histórico e praias pequenas entre pinheiros e rochas.",
-    "Quatro torres de defesa dos séculos XVI e XVII, erguidas contra os piratas, sobrevivem no centro. Há também as casas dos indianos, moradores que emigraram sobretudo para Cuba, enriqueceram e voltaram.",
+    "Seis das onze torres de defesa erguidas contra os piratas a partir do século XVI sobrevivem. Há também as casas dos indianos, moradores que emigraram sobretudo para Cuba, enriqueceram e voltaram.",
     "Para ver a vila e duas enseadas, conte um dia inteiro. As praias ficam separadas, então planeje o transporte entre elas."
    ],
    "look": [

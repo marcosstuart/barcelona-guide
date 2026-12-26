@@ -5,7 +5,8 @@ import { PageHeader } from '../components/PageHeader'
 import { Icon, Picture } from '../components/ui'
 import { access, type Access } from '../data/day-trips'
 import { heroOf, normalise, useTitle } from '../lib'
-import { addStop, bases, createTrip, fromRoute, lastDate, places, routes, ticket } from '../planner/engine'
+import { addStop, bases, createTrip, fromRoute, isDate, isoDate as iso, lastDate, places, routes, ticket } from '../planner/engine'
+import StoreNotice from '../planner/ui/StoreNotice'
 import { deleteTrip, duplicateTrip, saveTrip, tripUrl, useTrips } from '../planner/store'
 import type { Mode, Pace, PPlace, Trip } from '../planner/types'
 import '../planner/home.css'
@@ -13,10 +14,8 @@ import '../planner/mode.css'
 
 type Start = 'livre' | 'roteiro' | 'branco'
 
-const MAX_DAYS = 14
-const two = (n: number) => String(n).padStart(2, '0')
-/** Data local, "AAAA-MM-DD" */
-const iso = (d: Date) => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`
+const MAX_DAYS = 21
+
 const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d) }
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 const baseName = (id: string, nome: string) => (id === 'barcelona' ? 'Barcelona (casa)' : nome)
@@ -52,6 +51,7 @@ export default function MyTrips() {
         <p className="lead">Monte a sua viagem com os lugares do guia. Ela fica salva só neste aparelho, e você pode compartilhar por link.</p>
       </PageHeader>
       <div className="wrap mv">
+        <StoreNotice />
         <Saved />
         <NewTripForm />
       </div>
@@ -64,6 +64,11 @@ function useAsked() {
   const [params] = useSearchParams()
   return { ids: (params.get('lugar') ?? '').split(',').filter(id => places.some(p => p.id === id)), days: Number(params.get('dias')) || 0 }
 }
+/** O que se pediu e não coube: aparece ao abrir a viagem, para ninguém dar o lugar como incluído. */
+const leftOut = (t: Trip, ids: string[]) => {
+  const out = ids.filter(id => t.out.some(o => o.p === id))
+  return out.length ? `Não coube na viagem: ${namesOf(out)}. Veja o motivo e escolha um dia em “Ficou de fora”, no fim da página.` : ''
+}
 const namesOf = (ids: string[]) => ids.map(id => places.find(p => p.id === id)!.nome.split(' — ')[0]).join(', ')
 
 function Saved() {
@@ -72,9 +77,9 @@ function Saved() {
   const { ids } = useAsked()
   const add = (t: Trip) => {
     const has = new Set(t.days.flatMap(d => d.stops.map(s => s.p)))
-    const next = ids.filter(id => !has.has(id)).reduce((x, id) => addStop(x, id), t)
+    const next = ids.filter(id => !has.has(id)).reduce((x, id) => addStop(x, id, undefined, iso(new Date())), t)
     if (next !== t) saveTrip(next)
-    navigate(tripUrl(t.id))
+    navigate(tripUrl(t.id), { state: { aviso: leftOut(next, ids) } })
   }
   const [asking, setAsking] = useState<string | null>(null)
   const [msg, setMsg] = useState('')
@@ -196,7 +201,7 @@ function NewTripForm() {
   const submit = (e: FormEvent) => {
     e.preventDefault()
     setError('')
-    if (!date) return setError('Escolha o primeiro dia.')
+    if (!isDate(date)) return setError('Escolha uma data válida para o primeiro dia.')
     if (start === 'roteiro' && !route) return setError('Escolha um roteiro ou passeio.')
     if (start !== 'roteiro' && !(Number.isInteger(days) && days >= 1 && days <= MAX_DAYS)) return setError(`A viagem pode ter de 1 a ${MAX_DAYS} dias.`)
     if (start === 'livre' && !picked.length) return setError('Marque pelo menos um lugar, ou escolha “Viagem em branco”.')
@@ -205,7 +210,7 @@ function NewTripForm() {
         ? fromRoute(routeId, { date, mode, pace })
         : createTrip({ date, days, from, to, mode, pace, places: start === 'livre' ? picked : [], fora: outside })
       saveTrip(trip)
-      navigate(tripUrl(trip.id))
+      navigate(tripUrl(trip.id), { state: { aviso: leftOut(trip, trip.out.map(o => o.p)) } })
     } catch {
       setError('Não deu para montar a viagem. Confira as escolhas e tente de novo.')
     }

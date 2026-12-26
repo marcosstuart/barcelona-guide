@@ -1,17 +1,20 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { FilterBar } from '../components/FilterBar'
-import MapView from '../components/MapView'
+import LazyMap from '../components/LazyMap'
 import { Block8, Icon, Picture } from '../components/ui'
 import { attractions } from '../data/attractions'
 import { beyond, regionCategories } from '../data/beyond'
 import { categories } from '../data/categories'
-import { heroOf, normalise, placeUrl, useTitle } from '../lib'
+import { heroOf, normalise, useTitle } from '../lib'
+import { placeUrl } from '../places'
 
 const scopes = {
   city: { title: 'Mapa de Barcelona com os 22 lugares', places: attractions.map(a => ({ ...a, section: a.category as string })), sections: categories.map(c => ({ id: c.id as string, short: c.short, colour: undefined as string | undefined })), reset: 'Centrar na cidade', focus: 15, label: 16 },
   beyond: { title: 'Mapa da Catalunha com destinos e festas', places: beyond.map(b => ({ ...b, section: b.categories[0] as string })), sections: regionCategories.map(c => ({ id: c.id as string, short: c.title, colour: c.colour })), reset: 'Ver toda a região', focus: 13, label: 11 },
 }
+
+const onResize = (cb: () => void) => { addEventListener('resize', cb); return () => removeEventListener('resize', cb) }
 
 export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
   const { title, places: all, sections, reset, focus, label } = scopes[scope]
@@ -25,7 +28,7 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
   const [recentre, setRecentre] = useState(0)
-  const mobile = useMemo(() => matchMedia('(max-width: 899px)').matches, [])
+  const mobile = useSyncExternalStore(onResize, () => matchMedia('(max-width: 899px) and (min-height: 501px)').matches, () => false)
   const drag = useRef<{ y: number; moved: boolean } | null>(null)
   const listEl = useRef<HTMLDivElement>(null)
 
@@ -46,7 +49,7 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
   return (
     <div className="mapper">
       <h1 className="sr">{title}</h1>
-      <MapView key={cat} label={title} focusZoom={focus} labelZoom={label} pins={pins} cluster selected={selected} onSelect={select} recentre={recentre} bottomInset={mobile ? 236 : 0} />
+      <LazyMap key={cat} label={title} focusZoom={focus} labelZoom={label} pins={pins} cluster selected={selected} onSelect={select} recentre={recentre} bottomInset={mobile ? 236 : 0} />
       <button type="button" className="recentre" onClick={() => { select(null); setRecentre(n => n + 1) }}><Icon name="centre" />{reset}</button>
 
       <div className={`sheet ${open ? 'sheet-open' : ''}`}>

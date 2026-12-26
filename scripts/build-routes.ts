@@ -12,6 +12,9 @@ for (const it of itineraries)
     if (!r.ok) throw new Error(`${r.status} ${url}`)
     const route = (await r.json()).routes[0]
     out[`${it.day}-${i}`] = { m: Math.round(route.distance), line: route.geometry.coordinates.map(([x, y]: number[]) => [+y.toFixed(5), +x.toFixed(5)]) }
+    // Portas vizinhas: se o roteador der uma volta de mais do triplo, vale a reta.
+    const direct = Math.round(Math.hypot((b.lat - a.lat) * 111320, (b.lng - a.lng) * 111320 * Math.cos(a.lat * Math.PI / 180)))
+    if (direct < 100 && route.distance > direct * 3) out[`${it.day}-${i}`] = { m: direct, line: [[a.lat, a.lng], [b.lat, b.lng]] }
     console.log(it.day, a.name, '→', b.name, Math.round(route.distance), 'm')
     await new Promise(r => setTimeout(r, 1000))
   }

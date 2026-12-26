@@ -10,7 +10,7 @@ export const dayColours = ['#a83f24', '#174a63', '#4c6b2f', '#7a3e78', '#8a5a00'
 class MapGuard extends Component<{ children: ReactNode }, { bad: boolean }> {
   state = { bad: false }
   static getDerivedStateFromError() { return { bad: true } }
-  render() { return this.state.bad ? <p className="fine">Não foi possível mostrar o mapa.</p> : this.props.children }
+  render() { return this.state.bad ? <p className="fine">Não foi possível mostrar o mapa. Sem internet ele não carrega; a programação ao lado continua valendo.</p> : this.props.children }
 }
 
 const ok = (p: { lat: number; lng: number }) => Number.isFinite(p.lat) && Number.isFinite(p.lng)

@@ -588,7 +588,7 @@ export const dishes: (FoodEntry & { group: 'barcelona' | 'epoca' })[] = [
   },
   {
     "id": "torro-de-agramunt-e-neules",
-    "name": "Torró de Agramunt e neules",
+    "name": "Torró d’Agramunt e neules",
     "facts": [
       {
         "label": "O que são",
@@ -611,7 +611,7 @@ export const dishes: (FoodEntry & { group: 'barcelona' | 'epoca' })[] = [
         "list": [
           {
             "name": "",
-            "text": "Torró de Agramunt, com amêndoas ou avelãs."
+            "text": "Torró d’Agramunt, com amêndoas ou avelãs."
           },
           {
             "name": "",
@@ -890,7 +890,7 @@ export const foodRegions: FoodEntry[] = [
 
 export const products = {
   "intro": [
-    "Além dos pratos, a Catalunha possui produtos agrícolas e alimentares com denominações de origem e indicações geográficas protegidas.",
+    "Além dos pratos, a Catalunha possui produtos agrícolas e alimentares de origem reconhecida, vários deles com denominação de origem ou indicação geográfica protegida (não todos os desta lista).",
     "Alguns dos mais interessantes:"
   ],
   "items": [
@@ -1054,7 +1054,7 @@ export const sweets = {
       "text": "bolo tradicional da noite de Sant Joan."
     },
     {
-      "name": "Torró de Agramunt",
+      "name": "Torró d’Agramunt",
       "text": "doce tradicional de amêndoa ou avelã."
     }
   ]

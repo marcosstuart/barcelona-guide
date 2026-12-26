@@ -163,13 +163,17 @@
       "photo": "sight-park-guell-casa-museu",
       "text": [
         "Esta casa foi erguida como modelo do tipo de moradia que Eusebi Güell queria vender no loteamento. A iniciativa partiu do empreiteiro das obras do parque, Josep Pardo i Casanovas, e o projeto é de Francesc Berenguer i Mestres, amigo e colaborador de Gaudí.",
-        "Em 1906 o pai de Gaudí adquiriu a casa, e o arquiteto se mudou para lá com a família. Ficou até 1925, um ano antes de morrer, já no fim vivendo para a obra da Sagrada Família.",
-        "A associação Amics de Gaudí comprou o imóvel e o abriu como casa-museu em 1963. Atenção: a entrada é separada da visita ao parque, então confira antes se você quer incluí-la."
+        "Em 1906 a família comprou a casa (o site do parque atribui a compra ao pai de Gaudí; outras fontes, ao próprio arquiteto), e Gaudí se mudou para lá. Ficou até 1925, um ano antes de morrer, já no fim vivendo para a obra da Sagrada Família.",
+        "A associação Amics de Gaudí comprou o imóvel e o abriu como casa-museu em 1963. Atenção: em dezembro de 2026 a casa-museu estava temporariamente fechada, sem data de reabertura anunciada; dá para vê-la por fora. Quando aberta, o ingresso é separado do parque."
       ],
       "look": [
         "A torre com telhado pontiagudo, visível do parque."
       ],
       "sources": [
+        {
+          "name": "Sagrada Família (oficial): Casa-Museu Gaudí (aviso de fechamento temporário)",
+          "url": "https://sagradafamilia.org/en/casa-museu-gaudi"
+        },
         {
           "name": "Park Güell (oficial): Casa-Museu Gaudí",
           "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/gaudi-museum-house"

@@ -38,7 +38,7 @@ export const itineraries: Itinerary[] = [
       'Um dia quase todo a pé, das ruas da antiga Barcino até o parque que nasceu de uma fortaleza. As paradas da manhã ficam a poucos minutos umas das outras; a tarde se abre em El Born e termina entre árvores.',
     duration: 'Cerca de 7–9 h, com pausas',
     advice:
-      'Escolha um ou dois interiores, por exemplo a Catedral e o Palau de la Música, e deixe o resto para ver por fora. A visita ao Palau tem hora marcada: reserve-a primeiro e ajuste o dia em torno dela.',
+      'Escolha um ou dois interiores, por exemplo a Catedral e o Palau de la Música, e deixe o resto para ver por fora. A visita ao Palau tem hora marcada e termina no meio da tarde (por volta das 15h30): reserve-a primeiro e ajuste o dia em torno dela. A Boqueria fecha aos domingos.',
     photoId: 'barri-gotic',
     stops: [
       { name: 'Bairro Gótico', lat: 41.3834, lng: 2.1769, placeId: 'barri-gotic', photoId: 'barri-gotic', kind: 'principal', visit: 'exterior', time: '45–60 min', text: 'Comece cedo, com as ruas ainda calmas, e deixe-se perder um pouco antes de procurar os monumentos.' },
@@ -63,7 +63,7 @@ export const itineraries: Itinerary[] = [
       'De manhã, os dois grandes conjuntos do norte do Eixample. Depois sobe-se ao Park Güell e desce-se a pé por Gràcia até a avenida onde a burguesia catalã competia em fachadas.',
     duration: 'Cerca de 8–10 h, com pausas',
     advice:
-      'Não cabem todos os interiores num só dia. Uma escolha equilibrada: Sagrada Família e zona monumental do Park Güell por dentro, mais uma casa de Gaudí, Batlló ou La Pedrera. As restantes dá para ver bem da rua.',
+      'Não cabem todos os interiores num só dia. Uma escolha equilibrada: Sagrada Família e zona monumental do Park Güell por dentro, mais uma casa de Gaudí, Batlló ou La Pedrera. As restantes dá para ver bem da rua. Aos domingos, a Sagrada Família só abre às 10h30.',
     photoId: 'sagrada-familia',
     stops: [
       { name: 'Sagrada Família', lat: 41.4036, lng: 2.1744, placeId: 'sagrada-familia', photoId: 'sagrada-familia', kind: 'principal', visit: 'ambos', time: '30 min por fora · 1 h 30–2 h com interior', text: 'O interior é a visita paga a não perder. Reserve para o início da manhã.' },
@@ -85,7 +85,7 @@ export const itineraries: Itinerary[] = [
       'Uma subida por etapas: da Plaça d’Espanya aos palácios de 1929, depois aos estádios de 1992 e ao castelo, com o porto cada vez mais longe lá embaixo. No fim, escolha um último mirante ou o mar.',
     duration: 'Cerca de 6–8 h, mais a extensão final',
     advice:
-      'Escolha um museu, não dois. Os transportes de Montjuïc e do Tibidabo têm horários próprios e conexões sazonais: confirme-os na véspera.',
+      'Escolha um museu, não dois. O MNAC fecha às segundas-feiras (salvo feriados) e, aos domingos, às 15h. Os transportes de Montjuïc e do Tibidabo têm horários próprios e conexões sazonais: confirme-os na véspera.',
     photoId: 'placa-espanya-mnac',
     stops: [
       { name: 'Plaça d’Espanya', lat: 41.375, lng: 2.1491, placeId: 'placa-espanya-mnac', photoId: 'placa-espanya-mnac', kind: 'principal', visit: 'exterior', time: '10–15 min', text: 'O ponto de partida, com metrô à porta e o eixo monumental em frente.' },

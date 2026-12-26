@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type InputHTMLAttributes } from 'react'
 import { Notice } from '../../components/Notice'
 import { StateMark, stateName } from '../../components/StateMark'
-import { baseOf, placeOf } from '../engine'
-import type { PlanDay, Row, State, Trip, Warn } from '../types'
+import { baseOf, costDetail, costOutside, costText, euro, optionPrice, placeOf } from '../engine'
+import type { Cost, PlanDay, Row, State, Trip, Warn } from '../types'
 
-export type Apply = (fn: (t: Trip) => Trip, msg?: string) => boolean
+export type Apply = (fn: (t: Trip) => Trip, msg?: string | (() => string)) => boolean
 
 const stateHelp: Record<State, string> = {
   confirmado: 'vem de fonte verificável', estimado: 'foi calculado', recomendacao: 'orientação nossa',
@@ -25,6 +25,25 @@ export const Warns = ({ list }: { list: Warn[] }) => list.length ? (
     ))}
   </ul>
 ) : null
+
+/** Total por adulto, com o que entra na conta e o que ficou de fora. `open`: tudo à vista, para o papel. */
+export function CostBox({ label, cost, days, open }: { label: string; cost: Cost; days: PlanDay[]; open?: boolean }) {
+  const c = costDetail(days)
+  const body = (
+    <dl className="mv-cost-list">
+      {c.included.length > 0 && <><dt>Na conta</dt><dd>{c.included.map(x => `${x.nome}, ${euro(x.eur)}`).join('; ')}</dd></>}
+      {c.unknown.length > 0 && <><dt>Pagos, sem preço confirmado</dt><dd>{c.unknown.join('; ')}</dd></>}
+      {c.options.length > 0 && <><dt>Opcionais pagos, fora da conta</dt><dd>{c.options.map(x => `${x.nome}, ${optionPrice(x.eur)}`).join('; ')}</dd></>}
+      <dt>Também fora da conta</dt><dd>{costOutside.replace('Fora da conta: t', 'T')}</dd>
+    </dl>
+  )
+  return (
+    <div className="mv-cost">
+      <p className="mv-head-cost"><strong>{label}:</strong> {costText(cost).replace(/ €/g, '\u00a0€')}.</p>
+      {open ? body : <details className="mv-more"><summary>O que entra nesta conta e o que fica fora</summary>{body}</details>}
+    </div>
+  )
+}
 
 export const dur = (min: number) => {
   const m = Math.max(0, Math.round(min))

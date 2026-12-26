@@ -1,65 +1,57 @@
 import { Link } from 'react-router-dom'
-import { Section } from './Section'
-import { Credit, Icon } from './ui'
-import { trails, trailsOf } from '../data/trails'
-import { asset, photoById, placeUrl } from '../lib'
-import './trails.css'
+import type { Photo, Trail } from '../data/types'
+import { placeUrl } from '../places'
+import { Figure, Fold, FoldList, Sources } from './SeeList'
+import { Icon } from './ui'
 
 const tipos = { linear: 'Linear (só ida)', circular: 'Circular', 'ida-e-volta': 'Ida e volta' }
 const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 })
 const missing = <span className="trail-missing">não informado</span>
+const km = (t: Trail) => (t.distanciaKm === null ? null : `${nf.format(t.distanciaKm)} km`)
 
-/** Seção "Trilhas" da ficha. Não aparece se a ficha não tiver trilhas. */
-export function TrailList({ place }: { place: string }) {
-  const list = trailsOf(place)
-  if (!list.length) return null
+/** Uma trilha, com a mesma mecânica das atrações: fechada, o nome e uma linha de resumo; aberta, tudo. */
+function TrailItem({ t, photo, id, link }: { t: Trail; photo?: Photo; id?: string; link?: boolean }) {
+  const facts = [
+    ['Distância', km(t)],
+    ['Duração', t.duracao],
+    ['Desnível (subida)', t.desnivelM === null ? null : `${nf.format(t.desnivelM)} m`],
+    ['Dificuldade', t.dificuldade],
+    ['Tipo', tipos[t.tipo]],
+  ] as const
+  const short = [km(t), t.duracao, t.dificuldade && `dificuldade ${t.dificuldade}`].filter(Boolean).join(' · ')
   return (
-    <Section id="trilhas" title="Trilhas">
-      <p className="fine">Dados consultados nas fontes em dezembro de 2026. O que a fonte não informa aparece como não informado. Confirme o estado dos caminhos e a previsão do tempo antes de sair.</p>
-      <ul className="trail-list">
-        {list.map(t => {
-          const photo = t.photo ? photoById(t.photo) : undefined
-          const facts = [
-            ['Distância', t.distanciaKm === null ? null : `${nf.format(t.distanciaKm)} km`],
-            ['Duração', t.duracao],
-            ['Desnível (subida)', t.desnivelM === null ? null : `${nf.format(t.desnivelM)} m`],
-            ['Dificuldade', t.dificuldade],
-            ['Tipo', tipos[t.tipo]],
-          ] as const
-          return (
-            <li key={t.id} id={`trilha-${t.id}`} className="trail">
-              {photo && (
-                <figure>
-                  <img src={asset(`${photo.file}.jpg`)} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
-                  <figcaption>{photo.caption}. <Credit photo={photo} /></figcaption>
-                </figure>
-              )}
-              <div className="trail-text">
-                <h3>{t.nome}</h3>
-                <dl className="trail-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v ?? missing}</dd></div>)}</dl>
-                <p className="trail-path"><strong>De:</strong> {t.de}<br /><strong>Até:</strong> {t.ate}</p>
-                <p className="trail-summary">{t.resumo}</p>
-                <p><strong>Sinalização:</strong> {t.sinalizacao ?? missing}</p>
-                <p><strong>Quando ir e cuidados:</strong> {t.quando ?? missing}</p>
-                <p><strong>Como chegar ao início:</strong> {t.comoChegar ?? missing}</p>
-                <p className="actions"><a className="btn btn-quiet" href={t.infoUrl} target="_blank" rel="noreferrer">Onde se informar<Icon name="out" /></a></p>
-                <p className="trail-sources">{t.sources.length > 1 ? 'Fontes' : 'Fonte'}: {t.sources.map((s, n) => <span key={n}>{n > 0 && '; '}<a href={s.url} target="_blank" rel="noreferrer">{s.name}</a></span>)}</p>
-              </div>
-            </li>
-          )
-        })}
-      </ul>
-    </Section>
+    <Fold id={id} photo={photo} more={photo ? 'Ver foto e detalhes' : 'Ver detalhes'} line={<><strong>{t.nome}</strong>{short || tipos[t.tipo]}</>}>
+      {photo && <Figure photo={photo} sizes="(min-width: 900px) 56rem, 100vw" />}
+      <dl className="trail-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v ?? missing}</dd></div>)}</dl>
+      <p><strong>De:</strong> {t.de}<br /><strong>Até:</strong> {t.ate}</p>
+      <p>{t.resumo}</p>
+      <p><strong>Sinalização:</strong> {t.sinalizacao ?? missing}</p>
+      <p><strong>Quando ir e cuidados:</strong> {t.quando ?? missing}</p>
+      <p><strong>Como chegar ao início:</strong> {t.comoChegar ?? missing}</p>
+      <p className="actions">
+        <a className="btn btn-quiet" href={t.infoUrl} target="_blank" rel="noreferrer">Onde se informar<Icon name="out" /></a>
+        {link && <Link className="btn btn-quiet" to={`${placeUrl(t.place)}#trilha-${t.id}`}>Ver na página do lugar</Link>}
+      </p>
+      <Sources list={t.sources} />
+    </Fold>
   )
 }
 
-/** Ligações curtas para as trilhas citadas num roteiro ou passeio. */
-export function TrailLinks({ ids }: { ids: string[] }) {
-  const list = ids.flatMap(id => trails.filter(t => t.id === id))
-  if (!list.length) return null
-  return (
-    <p className="trail-links">
-      <strong>Detalhes da trilha:</strong> {list.map((t, n) => <span key={t.id}>{n > 0 && '; '}<Link to={`${placeUrl(t.place)}#trilha-${t.id}`}>{t.nome}</Link></span>)}
-    </p>
-  )
-}
+type Props = { trails: Trail[]; photos: Photo[] }
+const photoOf = (photos: Photo[], t: Trail) => photos.find(p => p.id === t.photo)
+
+/** Conteúdo da seção "Trilhas" das fichas. */
+export const TrailList = ({ trails, photos }: Props) => (
+  <>
+    <p className="fine">Dados consultados nas fontes em dezembro de 2026. O que a fonte não informa aparece como não informado. Confirme o estado dos caminhos e a previsão do tempo antes de sair.</p>
+    <FoldList count={trails.length}>{trails.map(t => <TrailItem key={t.id} t={t} photo={photoOf(photos, t)} id={`trilha-${t.id}`} />)}</FoldList>
+  </>
+)
+
+/** Trilhas citadas num passo da programação de um passeio ou roteiro. */
+export const StepTrails = ({ trails, photos }: Props) => trails.length > 0 && (
+  <div className="step-trails">
+    <p>{trails.length > 1 ? 'Trilhas desta parada' : 'Trilha desta parada'}</p>
+    <ul className="see-list">{trails.map(t => <TrailItem key={t.id} t={t} photo={photoOf(photos, t)} link />)}</ul>
+  </div>
+)

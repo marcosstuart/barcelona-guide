@@ -5,6 +5,7 @@ import { Ficha, around } from '../components/Ficha'
 import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
 import type { MapBlockProps } from '../components/MapBlock'
 import type { Line } from '../components/MapView'
+import { linkFirst } from '../components/Linked'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Timeline } from '../components/Timeline'
@@ -17,13 +18,14 @@ import { beyondRoutes } from '../data/beyond-routes'
 import legsJson from '../data/beyond-routes-lines.json'
 import { calendar } from '../data/calendar'
 import { access, dayTrips } from '../data/day-trips'
+import { useStory } from '../data/ficha'
 import { trips } from '../data/trips'
 import { tasteAt } from '../food'
-import { findPlace, formatDistance, found, heroOf, matches, useSaved, useTitle } from '../lib'
+import { formatDistance, found, heroOf, matches, useSaved, useTitle } from '../lib'
+import { findPlace } from '../places'
 import { inCategory } from '../region'
 import { outingCard, routeCard, routeLevel, stopsOf, tripCard } from '../trip-cards'
-import { NotFound } from './Extras'
-import { Taste } from './Food'
+import { NotFound } from './NotFound'
 
 const legs = legsJson as unknown as Record<string, { from: number; to: number; m: number; line: [number, number][] }[]>
 const catalonia = { to: '/catalunha', label: 'Catalunha' }
@@ -58,6 +60,7 @@ export default function Beyond() {
       </PageHeader>
       <div className="wrap">
         {bar}
+        <h2 className="sr">Lista de lugares</h2>
         <Cards items={list.map(b => placeCard(b))} />
         <section className="grp" aria-labelledby="h-cat">
           <h2 id="h-cat">O que você está a fim de fazer?</h2>
@@ -99,6 +102,7 @@ function Category({ c }: { c: (typeof regionCategories)[number] }) {
       </PageHeader>
       <div className="wrap">
         {bar}
+        <h2 className="sr">Lista de lugares</h2>
         <Cards items={list.map(b => placeCard(b))} />
         <nav className="grp others" aria-label="Outras categorias">
           <h2>Outras categorias</h2>
@@ -152,6 +156,7 @@ export function RegionRoutes() {
       </PageHeader>
       <div className="wrap">
         <FilterBar q={f.q} onQ={f.onQ} noCar={noCar} fav={favs} count={list.length} noun={['roteiro', 'roteiros']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+        <h2 className="sr">Lista de roteiros</h2>
         <Cards items={list.map(routeCard)} />
       </div>
     </>
@@ -161,9 +166,11 @@ export function RegionRoutes() {
 export function RegionRoute() {
   const { n = '' } = useParams()
   const r = beyondRoutes.find(x => String(x.n) === n)
-  useTitle(r?.title)
+  const story = useStory(`rota:${n}`)
+  useTitle(r && `${r.title}, roteiro na Catalunha`)
   if (!r) return <NotFound />
   let count = 0
+  const texts = linkFirst(r.steps, story?.links)
   const pins: MapBlockProps['pins'] = r.stops.map((s, i) => ({ key: String(i), name: s.name, note: [s.day && `Dia ${s.day}`, s.note].filter(Boolean).join(', ') || undefined, label: s.note ? '+' : r.mode === 'escolha' ? '•' : String(++count), lat: s.lat, lng: s.lng, tone: s.note ? 'option' : 'main' }))
   const route = legs[r.n] ?? []
   const lines: Line[] = route.map(l => ({ points: l.line }))
@@ -183,6 +190,7 @@ export function RegionRoute() {
         crumbs: [catalonia, { to: '/catalunha/rotas', label: 'Roteiros na Catalunha' }],
         actions: { id: `rota/${r.n}`, title: r.title, trip: trip ? { to: trip, kind: 'itinerario' } : undefined },
       }}
+      story={story}
       summary={[r.profile ?? `${r.mode === 'escolha' ? 'À escolha' : 'Na ordem'}: ${places.map(p => p.name.split(' — ')[0]).join(', ')}.`]}
       info={{
         custo: [{ text: ticketLong(r.places), state: 'estimado' }],
@@ -194,14 +202,14 @@ export function RegionRoute() {
         title: 'Programação',
         content: (
           <>
-            <Timeline items={r.steps.map((s, i) => ({ key: s, at: <Block8>{r.mode === 'escolha' ? '•' : i + 1}</Block8>, text: s }))} />
+            <Timeline items={r.steps.map((s, i) => ({ key: s, at: <Block8>{r.mode === 'escolha' ? '•' : i + 1}</Block8>, text: texts[i] }))} />
             <p className="fine">Proposta editorial, sem horários. Para uma programação com horários, veja os <Link to="/passeios">passeios</Link>. {total > 0 && 'As distâncias vêm do OpenStreetMap e não incluem a viagem a partir de Barcelona. '}Confirme transportes, estradas e horários de abertura na véspera.</p>
           </>
         ),
       }}
       arrive={ids.length > 0 && <TransportList ids={ids} />}
       map={{ label: `Mapa do roteiro: ${r.title}`, pins, lines, legend, fitZoom: r.stops.length > 1 ? 15 : 12, labelZoom: r.mode === 'pe' ? 15 : 9, seeOn: `/catalunha/mapa?lugar=${r.places[0]}` }}
-      taste={<Taste {...tasteAt(r.places)} />}
+      taste={tasteAt(r.places)}
       places={places.map(p => placeCard(p))}
       routes={[...dayTrips.filter(t => t.place && r.places.includes(t.place)).slice(0, 2).map(outingCard), ...trips.filter(t => stopsOf(t).some(s => r.places.includes(s))).slice(0, 2).map(tripCard)]}
       prev={{ to: `/catalunha/rotas/${prev.n}`, name: prev.title }}

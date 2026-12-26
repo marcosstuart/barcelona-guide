@@ -351,8 +351,8 @@ export const beyondRoutes: BeyondRoute[] = [
       },
       {
         "name": "Santa Pau",
-        "lat": 42.1538,
-        "lng": 2.5832
+        "lat": 42.1447,
+        "lng": 2.5711
       },
       {
         "name": "Vulcão Croscat",
@@ -389,8 +389,8 @@ export const beyondRoutes: BeyondRoute[] = [
     "stops": [
       {
         "name": "La Molina",
-        "lat": 42.3445,
-        "lng": 1.9558
+        "lat": 42.3367,
+        "lng": 1.9403
       },
       {
         "name": "Masella",

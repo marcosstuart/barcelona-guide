@@ -76,7 +76,7 @@
       "text": [
         "O fabricante de chocolate Antoni Amatller comprou o prédio, de 1875, e em 1898 encarregou Josep Puig i Cadafalch de reformá-lo. O arquiteto deu à casa um ar de palácio gótico urbano, misturando elementos catalães com um frontão escalonado de inspiração holandesa.",
         "A fachada é coberta de esgrafitos, a técnica de riscar o reboco para criar desenhos, muito catalã, e o remate em degraus leva cerâmica colorida. As esculturas principais são de Eusebi Arnau, e os ferros, de Esteve Andorrà.",
-        "Em 1942, Teresa, filha de Amatller, criou no andar principal o Institut Amatller d'Art Hispànic, seguindo a vontade do pai, e ele funciona ali até hoje."
+        "Em 1942, Teresa, filha de Amatller, criou no andar principal o Institut Amatller d'Art Hispànic, seguindo a vontade do pai, e ele funciona ali até hoje. A visita ao interior é paga e separada; veja preços e horários no site oficial."
       ],
       "look": [
         "O relevo de São Jorge matando o dragão, junto à entrada.",
@@ -84,6 +84,10 @@
         "A sacada de ferro forjado do andar principal."
       ],
       "sources": [
+        {
+          "name": "Casa Amatller (oficial)",
+          "url": "https://amatller.org/en/"
+        },
         {
           "name": "Wikipédia em catalão: Casa Amatller",
           "url": "https://ca.wikipedia.org/wiki/Casa_Amatller"

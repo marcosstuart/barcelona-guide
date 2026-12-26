@@ -1,6 +1,8 @@
+import { useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Credit, Icon, Rich } from './ui'
 import type { Photo, Sight } from '../data/types'
-import { asset, photoById } from '../lib'
+import { asset } from '../lib'
+import { seeId } from '../slug'
 
 /** Nome em destaque: o de "Nome: frase", o do detalhe, ou o próprio item quando é curto. */
 const Line = ({ text, name }: { text: string; name?: string }) => {
@@ -11,60 +13,84 @@ const Line = ({ text, name }: { text: string; name?: string }) => {
   return bare.length <= 90 ? <strong><Rich text={bare} /></strong> : <Rich text={text} />
 }
 const NoPhoto = () => <span className="sight-thumb sight-nophoto" aria-hidden="true"><Icon name="pin" /></span>
+const dot = (s: string) => (/[.!?…]$/.test(s) ? s : `${s}.`)
 
-const SightPhoto = ({ photo, size }: { photo: Photo; size: 'thumb' | 'full' }) => {
-  const thumb = size === 'thumb'
-  const width = thumb ? 400 : photo.width
+const Thumb = ({ photo }: { photo: Photo }) => (
+  <img className="sight-thumb" src={asset(`${photo.file}-400.jpg`)} width={400} height={Math.round(photo.height * 400 / photo.width)} alt="" loading="lazy" decoding="async" />
+)
+export const Figure = ({ photo, sizes }: { photo: Photo; sizes: string }) => (
+  <figure>
+    <img className="sight-photo" src={asset(`${photo.file}.jpg`)} srcSet={photo.width > 400 ? `${asset(`${photo.file}-400.jpg`)} 400w, ${asset(`${photo.file}.jpg`)} ${photo.width}w` : undefined} sizes={sizes}
+      width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+    <figcaption>{dot(photo.caption)} <Credit photo={photo} /></figcaption>
+  </figure>
+)
+export const Sources = ({ list }: { list: { name: string; url: string }[] }) => list.length > 0 && (
+  <p className="sight-sources">{list.length > 1 ? 'Fontes' : 'Fonte'}: {list.map((s, n) => <span key={n}>{n > 0 && '; '}<a href={s.url} target="_blank" rel="noreferrer">{s.name}</a></span>)}</p>
+)
+
+/** Item recolhido, que abre no clique, no toque ou no teclado: atrações e trilhas. */
+export const Fold = ({ id, photo, line, more = 'Ver detalhes', children }: { id?: string; photo?: Photo; line: ReactNode; more?: string; children: ReactNode }) => (
+  <li className="sight" id={id}>
+    <details>
+      <summary>
+        {photo ? <Thumb photo={photo} /> : <NoPhoto />}
+        <span>{line}<span className="sight-more"><span className="when-closed">{more}</span><span className="when-open">Fechar</span></span></span>
+      </summary>
+      <div className="sight-body">{children}</div>
+    </details>
+  </li>
+)
+
+/** Abre ou recolhe todos os itens de uma lista. */
+export function OpenAll({ list }: { list: RefObject<HTMLElement | null> }) {
+  const [all, setAll] = useState(false)
+  const toggle = () => { list.current?.querySelectorAll('details').forEach(d => { d.open = !all }); setAll(!all) }
+  return <p className="fold-all"><button type="button" onClick={toggle}>{all ? 'Recolher todos' : 'Abrir todos'}</button></p>
+}
+
+/** Lista de itens recolhidos; a partir de quatro, com um botão para abrir ou recolher todos. */
+export function FoldList({ count, children }: { count: number; children: ReactNode }) {
+  const list = useRef<HTMLUListElement>(null)
   return (
-    <img
-      className={thumb ? 'sight-thumb' : 'sight-photo'}
-      src={asset(`${photo.file}${thumb ? '-400' : ''}.jpg`)}
-      width={width}
-      height={Math.round(photo.height * width / photo.width)}
-      alt={thumb ? '' : photo.alt}
-      loading="lazy"
-      decoding="async"
-    />
+    <>
+      {count > 3 && <OpenAll list={list} />}
+      <ul className="see-list" ref={list}>{children}</ul>
+    </>
   )
 }
 
-function SightItem({ line, sight }: { line: string; sight: Sight }) {
-  const photo = sight.photo ? photoById(sight.photo) : undefined
+function SightItem({ line, sight, photoOf, level }: { line: string; sight: Sight; photoOf: (id?: string | null) => Photo | undefined; level: 3 | 4 }) {
+  const photo = photoOf(sight.photo), n = sight.highlights?.length ?? 0
+  const H = `h${level}` as 'h3' | 'h4', Sub = `h${level + 1}` as 'h4' | 'h5'
   return (
-    <li className="sight">
-      <details>
-        <summary>
-          {photo ? <SightPhoto photo={photo} size="thumb" /> : <NoPhoto />}
-          <span><Line text={line} name={sight.name} /><span className="sight-more" /></span>
-        </summary>
-        <div className="sight-body">
-          {photo && <figure><SightPhoto photo={photo} size="full" /><figcaption>{photo.caption}. <Credit photo={photo} /></figcaption></figure>}
-          {sight.text.map(p => <p key={p}>{p}</p>)}
-          {!!sight.look?.length && <><h4>Repare em</h4><ul className="sight-look">{sight.look.map(t => <li key={t}>{t}</li>)}</ul></>}
-          {!!sight.highlights?.length && <><h4>Imperdíveis</h4><ul className="sight-highlights">{sight.highlights.map(h => {
-            const hp = h.photo ? photoById(h.photo) : undefined
-            return <li key={h.name}>
-              {hp && <figure><SightPhoto photo={hp} size="full" /><figcaption>{hp.caption}. <Credit photo={hp} /></figcaption></figure>}
-              <h5>{h.name}</h5>
-              {h.text.map(p => <p key={p}>{p}</p>)}
-            </li>
-          })}</ul></>}
-          {sight.sources.length > 0 && <p className="sight-sources">{sight.sources.length > 1 ? 'Fontes' : 'Fonte'}: {sight.sources.map((s, n) => <span key={n}>{n > 0 && '; '}<a href={s.url} target="_blank" rel="noreferrer">{s.name}</a></span>)}</p>}
-        </div>
-      </details>
-    </li>
+    <Fold id={seeId(sight.name)} photo={photo} line={<Line text={line} name={sight.name} />} more={`Ver ${photo ? 'foto e ' : ''}detalhes${n ? ` e ${n} ${n === 1 ? 'imperdível' : 'imperdíveis'}` : ''}`}>
+      {photo && <Figure photo={photo} sizes="(min-width: 900px) 56rem, 100vw" />}
+      {sight.text.map(p => <p key={p}>{p}</p>)}
+      {!!sight.look?.length && <><H>Repare em</H><ul className="sight-look">{sight.look.map(t => <li key={t}>{t}</li>)}</ul></>}
+      {n > 0 && <><H>Imperdíveis</H><ul className="sight-highlights">{sight.highlights!.map(h => {
+        const hp = photoOf(h.photo)
+        return (
+          <li key={h.name} className={hp ? 'has-photo' : undefined}>
+            {hp && <Figure photo={hp} sizes="(min-width: 600px) 260px, 100vw" />}
+            <div><Sub>{h.name}</Sub>{h.text.map(p => <p key={p}>{p}</p>)}</div>
+          </li>
+        )
+      })}</ul></>}
+      <Sources list={sight.sources} />
+    </Fold>
   )
 }
 
-/** `items` pode ser só um grupo de `see`; o índice do detalhe conta-se sempre sobre `see` inteiro. */
-export function SeeList({ items, see, sights }: { items: string[]; see: string[]; sights: Sight[] }) {
-  const of = (s: string) => sights.find(x => x.see === see.indexOf(s))
+/** `items` pode ser só um grupo da lista da ficha; `from` diz em que posição da lista inteira ele começa. */
+export function SeeList({ items, from = 0, sights = [], photos = [], level = 3 }: { items: string[]; from?: number; sights?: Sight[]; photos?: Photo[]; /** nível dos títulos dentro de cada item */ level?: 3 | 4 }) {
+  const photoOf = (id?: string | null) => (id ? photos.find(p => p.id === id) : undefined)
+  const rows = items.map((s, i) => ({ s, sight: sights.find(x => x.see === from + i) }))
   return (
-    <ul className="see-list">
-      {items.map(s => {
-        const sight = of(s)
-        return sight ? <SightItem key={s} line={s} sight={sight} /> : <li key={s} className="sight"><div className="sight-row"><NoPhoto /><span><Line text={s} /></span></div></li>
-      })}
-    </ul>
+    <FoldList count={rows.filter(r => r.sight).length}>
+      {rows.map(({ s, sight }) => (sight
+        ? <SightItem key={s} line={s} sight={sight} photoOf={photoOf} level={level} />
+        : <li key={s} className="sight"><div className="sight-row"><NoPhoto /><span><Line text={s} /></span></div></li>))}
+    </FoldList>
   )
 }

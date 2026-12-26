@@ -11,8 +11,9 @@ import { dishes, foodRegions } from '../src/data/food.ts'
 import { calendar } from '../src/data/calendar.ts'
 import { beyondRoutes } from '../src/data/beyond-routes.ts'
 import { itineraries } from '../src/data/itineraries.ts'
+import { seeId } from '../src/slug.ts'
 import { areas, intro, organiseIntro, tips } from '../src/data/practical-tips.ts'
-import type { Block, Photo, Place, SightFile, Trail } from '../src/data/types.ts'
+import type { Block, Photo, Place, SightFile, Story, Trail } from '../src/data/types.ts'
 
 const root = join(import.meta.dirname, '..')
 const errors: string[] = []
@@ -194,7 +195,7 @@ for (const photo of photos) {
   photoIds.add(photo.id)
   for (const key of ['author', 'license', 'source', 'alt'] as const)
     if (!String(photo[key] ?? '').trim()) fail(`Fotografia "${photo.id}": o campo ${key} está vazio.`)
-  for (const suffix of ['.jpg', photo.role === 'sight' ? '-400.jpg' : '-800.jpg'])
+  for (const suffix of ['.jpg', '-400.jpg', ...(photo.role === 'sight' ? [] : ['-800.jpg'])])
     if (!photo.file || !existsSync(join(root, 'public', photo.file + suffix)))
       fail(`Fotografia "${photo.id}": falta o ficheiro public/${photo.file}${suffix}.`)
 }
@@ -342,6 +343,9 @@ itineraries.forEach((it, i) => {
   }
 }
 
+// 8b. A ficha conta a posição de cada item pela ordem dos grupos
+for (const b of beyond) if (b.seeGroups && JSON.stringify(b.seeGroups.flatMap((g) => g.items)) !== JSON.stringify(b.see)) fail(`"${b.id}": seeGroups tem de ter os mesmos itens de see, na mesma ordem.`)
+
 // 9. Detalhes de "O que ver" (src/data/sights/<ficha>.json)
 {
   const dir = join(root, 'src/data/sights')
@@ -355,6 +359,7 @@ itineraries.forEach((it, i) => {
       const where = `sights/${name}, "${s.name}"`
       if (!Number.isInteger(s.see) || s.see < 0 || s.see >= place.see.length) fail(`${where}: índice see inválido (${s.see}).`)
       if (used.has(s.see)) fail(`${where}: índice see repetido (${s.see}).`)
+      if (file.items.some((o) => o !== s && seeId(o.name) === seeId(s.name))) fail(`${where}: outro item da ficha dá a mesma âncora (${seeId(s.name)}).`)
       used.add(s.see)
       for (const h of s.highlights ?? []) { if (!h.name || !h.text?.length) fail(`${where}: imperdível sem nome ou sem texto.`); if (h.photo && !photos.some((p) => p.id === h.photo && p.role === 'sight' && p.place === file.place)) fail(`${where}: a fotografia "${h.photo}" do imperdível "${h.name}" não existe em photos-sights.json.`) }
       if (s.photo && !photos.some((p) => p.id === s.photo && p.role === 'sight' && p.place === file.place)) fail(`${where}: a fotografia "${s.photo}" não existe em photos-sights.json.`)
@@ -378,6 +383,66 @@ itineraries.forEach((it, i) => {
     if (!t.sources?.length || t.sources.some((s) => !s.name || !/^https?:\/\//.test(s.url))) fail(`${where}: precisa de ao menos uma fonte com nome e endereço.`)
     if (!/^https?:\/\//.test(t.infoUrl ?? '')) fail(`${where}: falta infoUrl.`)
     if (!t.nome || !t.de || !t.ate || !t.resumo) fail(`${where}: nome, de, ate e resumo são obrigatórios.`)
+  }
+}
+
+// 11. "Por que este roteiro", história e links (src/data/stories.json)
+{
+  const list = JSON.parse(readFileSync(join(root, 'src/data/stories.json'), 'utf8')) as Record<string, Story>
+  const { traditions } = await import('../src/data/traditions.ts')
+  const known: Record<string, string[]> = { passeio: dayTrips.map((t) => t.id), roteiro: trips.map((t) => t.id), dias: itineraries.map((d) => String(d.day)), rota: beyondRoutes.map((r) => String(r.n)) }
+  const routes = new Set(['/', '/lugares', '/mapa', '/passeios', '/roteiros', '/tres-dias', '/catalunha', '/catalunha/mapa', '/catalunha/rotas', '/catalunha/calendario', '/comida', '/comida/pratos', '/comida/regioes', '/comida/despensa', '/tradicoes', '/dicas', '/minha-viagem',
+    ...attractions.map((a) => `/lugar/${a.id}`), ...beyond.map((b) => `/catalunha/${b.id}`), ...regionCategories.map((c) => `/catalunha/categoria/${c.id}`), ...traditions.map((t) => `/tradicoes/${t.id}`),
+    ...known.passeio.map((x) => `/passeios/${x}`), ...known.roteiro.map((x) => `/roteiros/${x}`), ...known.dias.map((x) => `/tres-dias/${x}`), ...known.rota.map((x) => `/catalunha/rotas/${x}`)])
+  const sections = ['por-que', 'historia', 'informacoes', 'o-que-ver', 'programacao', 'paradas', 'trilhas', 'fotos', 'como-chegar', 'dicas', 'mapa', 'o-que-provar', 'lugares', 'roteiros', 'fontes']
+  const trails = JSON.parse(readFileSync(join(root, 'src/data/trails.json'), 'utf8')) as Trail[]
+  const anchors = (path: string) => {
+    if (path === '/comida/pratos') return [...dishes.map((d) => d.id)]
+    if (path === '/comida/regioes') return foodRegions.map((r) => r.id)
+    const id = path.match(/^\/(?:lugar|catalunha)\/([^/]+)$/)?.[1], file = join(root, `src/data/sights/${id}.json`)
+    return [...sections, ...(id && existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as SightFile).items.map((s) => seeId(s.name)) : []), ...trails.filter((t) => t.place === id).map((t) => `trilha-${t.id}`)]
+  }
+  const blank = (x?: string[]) => !!x && (!Array.isArray(x) || x.some((t) => typeof t !== 'string' || !t.trim()))
+  for (const [key, s] of Object.entries(list)) {
+    const where = `stories.json, "${key}"`, [kind, id] = key.split(':')
+    if (!known[kind]?.includes(id)) fail(`${where}: a chave não corresponde a nenhum passeio, roteiro, dia ou rota.`)
+    if (!s.why?.length || blank(s.why) || blank(s.history) || blank(s.curiosities)) fail(`${where}: "why" é obrigatório e nenhum texto pode estar vazio.`)
+    if (!Array.isArray(s.sources) || s.sources.some((x) => !x.name || !/^https?:\/\//.test(x.url))) fail(`${where}: fontes sem nome ou sem endereço.`)
+    for (const l of s.links ?? []) {
+      if (!l.label?.trim() || (!l.to && !l.href)) fail(`${where}: link sem nome ou sem destino.`)
+      if (l.href && !/^https?:\/\//.test(l.href)) fail(`${where}, "${l.label}": endereço oficial inválido.`)
+      if (!l.to) continue
+      const [path, hash] = l.to.split('#')
+      if (!routes.has(path)) fail(`${where}, "${l.label}": a página "${path}" não existe.`)
+      else if (hash && !anchors(path).includes(hash)) fail(`${where}, "${l.label}": "${path}" não tem a âncora "#${hash}".`)
+    }
+  }
+}
+
+// 12. Preços do planejador: modos de visita e atrações pagas dentro de lugares de acesso livre (src/data/paid-inside.json)
+{
+  type Paid = { nome?: string; lugar?: string; adulto?: number | null; fonte?: string; porData?: { de: string; ate?: string; adulto: number }[] }
+  const read = <T>(f: string): T => JSON.parse(readFileSync(join(root, `src/data/${f}`), 'utf8'))
+  const modes = read<Record<string, { modo: string; preco: Paid & { fonte?: string | null } }>>('visit-modes.json')
+  const known = new Set(read<{ lugares: { id: string }[] }>('planner.json').lugares.map((p) => p.id))
+  const price = (where: string, p: Paid) => {
+    for (const n of [p.adulto, ...(p.porData ?? []).map((x) => x.adulto)]) if (n !== null && !(typeof n === 'number' && n > 0)) fail(`${where}: preço tem de ser maior que zero, ou null se não houver preço confirmado.`)
+    if (typeof p.adulto === 'number' && !/^https:\/\//.test(p.fonte ?? '')) fail(`${where}: preço sem fonte.`)
+  }
+  for (const [id, m] of Object.entries(modes)) {
+    if (!known.has(id)) fail(`visit-modes.json: "${id}" não existe no planejador.`)
+    if (!(m.preco as { gratis?: boolean }).gratis) price(`visit-modes.json, ${id}`, { ...m.preco, fonte: m.preco.fonte ?? undefined })
+  }
+  for (const [id, list] of Object.entries(read<Record<string, Paid[]>>('paid-inside.json'))) {
+    if (!known.has(id)) fail(`paid-inside.json: "${id}" não existe no planejador.`)
+    if (modes[id]?.modo !== 'livre') fail(`paid-inside.json: "${id}" não é de acesso livre; o ingresso já está em visit-modes.json.`)
+    if (new Set(list.map((x) => x.nome)).size !== list.length) fail(`paid-inside.json, ${id}: atração repetida.`)
+    for (const x of list) {
+      const where = `paid-inside.json, ${id}, "${x.nome}"`
+      if (!x.nome) fail(`${where}: falta o nome.`)
+      if (x.lugar ? !known.has(x.lugar) : false) fail(`${where}: "${x.lugar}" não existe no planejador.`)
+      if (!x.lugar) price(where, x)
+    }
   }
 }
 

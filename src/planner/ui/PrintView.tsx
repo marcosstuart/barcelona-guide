@@ -1,6 +1,6 @@
-import { costText } from '../engine'
+import { costText, optionPrice } from '../engine'
 import type { Plan, Trip } from '../types'
-import { Legend, StateMark, Warns, dur, howName, legExtra, longDate, placeName } from './common'
+import { CostBox, Legend, StateMark, Warns, dur, howName, legExtra, longDate, placeName } from './common'
 
 /** Versão para papel: todos os dias, sem controles. Escondida na tela. */
 export default function PrintView({ trip, plan, summary, end }: { trip: Trip; plan: Plan; summary: string; end: string }) {
@@ -8,14 +8,14 @@ export default function PrintView({ trip, plan, summary, end }: { trip: Trip; pl
     <div className="mv-print">
       <h1>{trip.name}</h1>
       <p>{longDate(trip.date)}{end !== trip.date && ` a ${longDate(end)}`}. {summary}.</p>
-      <p><strong>Custo da viagem (só ingressos, por adulto):</strong> {costText(plan.cost)}.</p>
+      <CostBox label="Ingressos da viagem" cost={plan.cost} days={plan.days} open />
       <Legend />
       <Warns list={plan.warns} />
       {plan.days.map(d => (
         <section key={d.i} className="mv-print-day">
           <h2>Dia {d.i + 1}: {d.label}</h2>
           <p>Saída de {d.from.nome}. {d.i === plan.days.length - 1 ? 'Destino final' : 'Pernoite'}: {d.to.nome}.</p>
-          <p><strong>Custo do dia (só ingressos, por adulto):</strong> {costText(d.cost)}.</p>
+          <p><strong>Ingressos do dia:</strong> {costText(d.cost)}.</p>
           <Warns list={d.warns.filter(w => !w.stop)} />
           {!trip.days[d.i]?.stops.length && <p>Dia sem paradas.</p>}
           <ol>
@@ -29,6 +29,7 @@ export default function PrintView({ trip, plan, summary, end }: { trip: Trip; pl
                       <p><strong>{r.place.nome}</strong>, {dur(r.min)} <StateMark state={r.state} />{r.fora && ' · só por fora'}{r.fixed && ' · hora marcada'}{r.status && ` · ${r.status}`}</p>
                       <p>{r.open.text} <StateMark state={r.open.state} /></p>
                       <p>Ingresso: {r.cost.text}{!r.fora && r.place.preco.fonte ? ` (fonte: ${r.place.preco.fonte})` : ''}</p>
+                      {!!r.options?.length && <p>Opcionais pagos, fora da conta: {r.options.map(o => `${o.nome} (${optionPrice(o.eur)}${o.aberto ? `; ${o.aberto}` : ''})`).join('; ')}</p>}
                       {r.booking && <p>Reserva: {r.booking}</p>}
                       <Warns list={d.warns.filter(w => w.stop === r.stop.k)} />
                     </>

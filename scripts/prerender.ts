@@ -1,6 +1,11 @@
-/** Depois de "vite build": cria um HTML por rota para o GitHub Pages responder 200 a ligações diretas. */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+/**
+ * Depois de "vite build": cria um HTML por rota, já com o texto da página, para o GitHub Pages responder 200 a ligações
+ * diretas e o conteúdo aparecer antes de o JavaScript carregar.
+ */
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { build } from 'vite'
 import { attractions } from '../src/data/attractions.ts'
 import { beyond, regionCategories } from '../src/data/beyond.ts'
 import { traditions } from '../src/data/traditions.ts'
@@ -60,7 +65,7 @@ const pages: Page[] = [
   page('passeios', 'Passeios', 'Passeios de ida e volta a partir de Barcelona, com programação, transporte e alternativa para a chuva.'),
   ...dayTrips.map((t) => {
     const hero = photos.find((f) => f.id === t.cover || (f.place === t.cover && f.role === 'hero'))
-    return { ...page(`passeios/${t.id}`, t.title, summary(t.summary)), image: hero && `${hero.file}.jpg`, alt: hero?.alt }
+    return { ...page(`passeios/${t.id}`, `${t.title}, passeio de um dia`, summary(t.summary)), image: hero && `${hero.file}.jpg`, alt: hero?.alt }
   }),
   page('roteiros', 'Roteiros', 'De um fim de semana a sete dias: Barcelona, mar, montanha, festas e comida, com partida e chegada a casa.'),
   ...trips.map((t) => {
@@ -83,7 +88,7 @@ const pages: Page[] = [
   ...(beyond.length
     ? [page('catalunha', 'Catalunha', 'Vinte destinos, dez festas e tradições e nove roteiros na Catalunha.'), page('catalunha/mapa', 'Mapa da Catalunha', 'Destinos e festas da Catalunha no mapa.'), page('catalunha/calendario', 'Calendário de festas', 'As festas da Catalunha, de janeiro a dezembro, com datas habituais.'), page('catalunha/rotas', 'Roteiros na Catalunha', 'Nove propostas de roteiros a partir de Barcelona, com mapa, duração e transporte.'),
         ...regionCategories.map((c) => page(`catalunha/categoria/${c.id}`, c.title, `${c.title}: ${beyond.filter((b) => b.categories.includes(c.id)).map((b) => b.name.split(' — ')[0]).join(', ')}.`)),
-        ...beyondRoutes.map((r) => page(`catalunha/rotas/${r.n}`, r.title, `${r.duration}. ${r.transport}. ${r.steps[0]}`)),
+        ...beyondRoutes.map((r) => page(`catalunha/rotas/${r.n}`, `${r.title}, roteiro na Catalunha`, `${r.duration}. ${r.transport}. ${r.steps[0]}`)),
         ...beyond.map((b) => placePage('catalunha', b))]
     : []),
 ]
@@ -93,7 +98,52 @@ if (!existsSync(join(dist, 'images/og.jpg'))) console.warn('Aviso: falta public/
 /** Endereço público de uma rota; com barra final, como o GitHub Pages a serve. */
 const url = (route: string) => `${site}/${route ? route + '/' : ''}`
 
-function render(p: Page) {
+/* O mesmo aplicativo, compilado para correr aqui. */
+const serverDir = join(root, 'node_modules/.prerender')
+await build({ root, logLevel: 'warn', build: { ssr: 'src/entry-server.tsx', outDir: serverDir, emptyOutDir: true, manifest: false, copyPublicDir: false } })
+const app = (await import(`${pathToFileURL(join(serverDir, 'entry-server.js')).href}?${Date.now()}`)) as { render: (path: string) => Promise<string> }
+
+/* Arquivos de que cada página precisa, segundo o manifesto do Vite. */
+type Chunk = { file: string; css?: string[]; imports?: string[]; assets?: string[] }
+const manifestFile = join(dist, '.vite/manifest.json')
+const manifest = JSON.parse(readFileSync(manifestFile, 'utf8')) as Record<string, Chunk>
+const base = /<script type="module"[^>]* src="(.*?)assets\//.exec(shell)?.[1] ?? '/'
+const sources: [RegExp, string][] = [
+  [/^$/, 'Home'], [/^lugares$/, 'Explore'], [/^(catalunha\/)?mapa$/, 'MapPage'], [/^tres-dias/, 'Days'], [/^lugar\//, 'PlacePage'], [/^chegar$/, 'Arrive'], [/^passeios/, 'DayTrips'], [/^roteiros/, 'Trips'],
+  [/^minha-viagem$/, 'MyTrips'], [/^minha-viagem\//, 'MyTrip'], [/^comida/, 'Food'], [/^tradicoes/, 'Traditions'], [/^dicas$/, 'Tips'], [/^creditos$/, 'Credits'], [/^catalunha($|\/(categoria|rotas|calendario))/, 'Beyond'], [/^catalunha\//, 'PlacePage'],
+]
+function links(route: string) {
+  const js = new Set<string>(), css = new Set<string>()
+  const walk = (key: string) => {
+    const c = manifest[key]
+    if (!c) throw new Error(`Prerender: "${key}" não está no manifesto do Vite.`)
+    if (js.has(c.file)) return
+    js.add(c.file)
+    c.css?.forEach((f) => css.add(f))
+    c.imports?.forEach(walk)
+  }
+  const source = sources.find(([re]) => re.test(route))
+  if (!source) throw new Error(`Prerender: falta dizer que página atende "${route}".`)
+  walk(`src/pages/${source[1]}.tsx`)
+  if (source[1] === 'PlacePage') {
+    const key = Object.keys(manifest).find((k) => k.endsWith(`virtual:ficha/${route.split('/')[1]}`))
+    if (key) walk(key)
+  }
+  const [area, id, sub] = route.split('/')
+  const story = area === 'passeios' ? `passeio-${id}` : area === 'roteiros' ? `roteiro-${id}` : area === 'tres-dias' ? `dias-${id ?? 1}` : id === 'rotas' && sub ? `rota-${sub}` : ''
+  const key = story && Object.keys(manifest).find((k) => k.endsWith(`virtual:historia/${story}`))
+  if (key) walk(key)
+  const fonts = Object.values(manifest).flatMap((c) => c.assets ?? []).concat(Object.values(manifest).map((c) => c.file)).filter((f) => /(bodoni-moda-latin-opsz|instrument-sans-latin-wght)-normal-/.test(f))
+  return [
+    ...[...new Set(fonts)].map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}${f}" />`),
+    ...[...css].filter((f) => !shell.includes(f)).map((f) => `<link rel="stylesheet" crossorigin href="${base}${f}" />`),
+    ...[...js].filter((f) => !shell.includes(f)).map((f) => `<link rel="modulepreload" fetchpriority="low" crossorigin href="${base}${f}" />`),
+  ]
+}
+/** Páginas que dependem do que está no aparelho (o planejador) ou que não devem ter o texto no HTML (o endereço de casa). */
+const clientOnly = /^(minha-viagem|chegar)/
+
+async function render(p: Page) {
   const image = site ? `${site}/${p.image ?? 'images/og.jpg'}` : ''
   const meta = (attr: 'name' | 'property', key: string, value: string) => `<meta ${attr}="${key}" content="${escape(value)}" />`
   const head = [
@@ -117,11 +167,17 @@ function render(p: Page) {
     meta('name', 'twitter:description', p.description),
     image && meta('name', 'twitter:image', image),
   ].filter(Boolean)
-  const noscript = `<noscript><h1>${escape(p.title)}</h1><p>${escape(p.description)}</p></noscript>`
-  // Funções em replace: o texto pode conter "$".
-  return shell
+  let body = clientOnly.test(p.route) ? '' : await app.render(p.route)
+  // O React põe os pedidos antecipados de imagem no começo do texto; o lugar deles é o <head>.
+  const early = body.match(/^(?:<link [^>]*>)+/)?.[0] ?? ''
+  body = body.slice(early.length)
+  const extra = [early, ...links(p.route)].filter(Boolean).join('\n    ')
+  const noscript = body ? '<noscript><p>Os mapas, os filtros e o planejador precisam de JavaScript.</p></noscript>' : `<noscript><h1>${escape(p.title)}</h1><p>${escape(p.description)}</p><p>Esta página precisa de JavaScript.</p></noscript>`
+  // Funções em replace: o texto pode conter "$". A foto de capa vem antes do JavaScript, que só torna a página interativa.
+  return (body ? shell.replace('<script type="module"', '<script type="module" fetchpriority="low"') : shell)
     .replace(META, () => `<!--meta-->\n    ${head.join('\n    ')}\n    <!--/meta-->`)
-    .replace('</body>', () => `${noscript}\n  </body>`)
+    .replace('</head>', () => `  ${extra}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>\n    ${noscript}`)
 }
 
 function write(file: string, content: string) {
@@ -130,7 +186,7 @@ function write(file: string, content: string) {
   writeFileSync(path, content)
 }
 
-for (const p of pages) write(join(p.route, 'index.html'), render(p))
+for (const p of pages) write(join(p.route, 'index.html'), await render(p))
 write('404.html', shell)
 write('.nojekyll', '')
 write('robots.txt', `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}/sitemap.xml\n` : ''}`)
@@ -142,4 +198,5 @@ if (site)
       .map((p) => `  <url><loc>${escape(url(p.route))}</loc></url>`)
       .join('\n')}\n</urlset>\n`,
   )
+rmSync(join(dist, '.vite'), { recursive: true, force: true })
 console.log(`Prerender: ${pages.length} páginas${site ? '' : ' (sem SITE_URL: sem canonical, og:image nem sitemap)'}.`)

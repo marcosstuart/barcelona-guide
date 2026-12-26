@@ -1,5 +1,5 @@
+import type { ReactNode } from 'react'
 import transportJson from '../data/practical/transport.json'
-import linesJson from '../data/trips-lines.json'
 import type { TransitOption } from '../data/types'
 import { Notice } from './Notice'
 import type { InfoFact } from './PracticalInfo'
@@ -11,10 +11,6 @@ type Fact = string | { text: string; source?: string; validity?: string; timetab
 type Transport = { mode?: Fact; from?: Fact; duration?: Fact; changes?: Fact; frequency?: Fact; lastReturn?: Fact; price?: Fact; local?: Fact; parking?: Fact; visit?: Fact; pending?: string[]; options?: TransitOption[] }
 const transport = transportJson as unknown as Record<string, Transport>
 export const hasTransport = (id: string) => !!transport[id]
-
-export const roads = linesJson as unknown as Record<string, { m: number; min: number; line: [number, number][] }>
-const roadTime = (min: number) => { const r = Math.round(min / 5) * 5, h = Math.floor(r / 60), m = r % 60; return h ? `${h} h${m ? ` ${String(m).padStart(2, '0')}` : ''}` : `${m} min` }
-export const roadText = (key: string) => { const r = roads[key]; return r && `cerca de ${Math.round(r.m / 1000)} km e ${roadTime(r.min)} ao volante, sem trânsito nem paradas` }
 
 /** Chaves de transport.json para as fichas cujo id não é o mesmo. */
 export const transitIds = (id: string) => ({
@@ -51,8 +47,15 @@ export function TransportInfo({ id }: { id: string }) {
     </>
   )
 }
+/** Um destino entre vários: recolhido, abre no clique. */
+export const Point = ({ title, children }: { title: string; children: ReactNode }) => (
+  <details className="point">
+    <summary><h3>{title}</h3><span className="sight-more"><span className="when-closed">Ver como chegar</span><span className="when-open">Fechar</span></span></summary>
+    {children}
+  </details>
+)
 /** Um ou mais destinos, com o nome de cada um quando são vários. */
-export const TransportList = ({ ids }: { ids: string[] }) => <>{ids.filter(hasTransport).map((k, _, all) => <div key={k} className="point">{all.length > 1 && <h3>{names[k] ?? k}</h3>}<TransportInfo id={k} /></div>)}</>
+export const TransportList = ({ ids }: { ids: string[] }) => <>{ids.filter(hasTransport).map((k, _, all) => all.length > 1 ? <Point key={k} title={names[k] ?? k}><TransportInfo id={k} /></Point> : <TransportInfo key={k} id={k} />)}</>
 
 /** Passagem e ingresso guardados com o transporte, para a linha "Custo". */
 export const fareFacts = (ids: string[], tickets: boolean): InfoFact[] => ids.filter(hasTransport).flatMap((k, _, all) => {

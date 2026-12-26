@@ -1,26 +1,29 @@
-import { Suspense, lazy } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { dayCard, placeCard } from '../cards'
+import { cityCard, dayCard } from '../city-cards'
 import { Cards } from '../components/Card'
+import LazyMap from '../components/LazyMap'
 import { Credit, Icon, Picture } from '../components/ui'
 import { attractions } from '../data/attractions'
 import { itineraries } from '../data/itineraries'
 import { intro } from '../data/practical-tips'
-import { findPlace, heroOf, photoById, useTitle } from '../lib'
+import { asset, heroOf, photoById, useTitle } from '../lib'
 
 const iconic = ['sagrada-familia', 'casa-batllo', 'palau-de-la-musica', 'park-guell', 'barri-gotic', 'santa-maria-del-mar']
 
-const MapView = lazy(() => import('../components/MapView'))
 const pins = attractions.map(a => ({ key: a.id, name: a.name, label: String(a.n), lat: a.lat, lng: a.lng }))
 
 export default function Home() {
-  useTitle()
+  useTitle('')
   const navigate = useNavigate()
   const cover = photoById('home')
   return (
     <>
       <section className="cover">
-        <Picture photo={cover} sizes="100vw" eager className="cover-photo" />
+        {/* No celular em pé, a capa inteira ficaria ampliada e sem nitidez: usa um recorte vertical da mesma foto. */}
+        <picture>
+          <source media="(max-aspect-ratio: 3/4)" srcSet={asset('images/home-retrato.jpg')} width={874} height={1121} />
+          <Picture photo={cover} sizes="100vw" eager className="cover-photo" />
+        </picture>
         <div className="cover-text">
           <h1>Barcelona</h1>
           <p className="cover-sub">Um guia ilustrado da cidade</p>
@@ -60,7 +63,7 @@ export default function Home() {
 
       <section className="wrap home-sec" aria-labelledby="h-icones">
         <h2 id="h-icones">Para começar a sonhar</h2>
-        <Cards items={iconic.map(id => placeCard(findPlace(id)!))} big />
+        <Cards items={iconic.map(id => cityCard(attractions.find(a => a.id === id)!))} big />
         <p className="actions"><Link className="btn btn-quiet" to="/lugares">Ver todos os lugares</Link></p>
       </section>
 
@@ -71,7 +74,7 @@ export default function Home() {
             <p>Das ruelas do Gòtic ao alto do Tibidabo: veja o que fica perto do quê e abra cada lugar a partir do seu ponto.</p>
             <Link className="btn btn-light" to="/mapa"><Icon name="map" />Ver no mapa</Link>
           </div>
-          <div className="home-map"><Suspense fallback={null}><MapView label="Mapa de Barcelona com os 22 lugares do guia" pins={pins} cluster preview fitZoom={13} focusZoom={15} onSelect={id => navigate(`/mapa?lugar=${id}`)} /></Suspense></div>
+          <div className="home-map"><LazyMap label="Mapa de Barcelona com os 22 lugares do guia" pins={pins} cluster preview fitZoom={13} focusZoom={15} onSelect={id => navigate(`/mapa?lugar=${id}`)} /></div>
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
-import { dayCard, placeCard, shortName } from '../cards'
+import { placeCard, shortName } from '../cards'
+import { dayCard } from '../city-cards'
 import { Ficha, Prose, around } from '../components/Ficha'
 import { googleMaps } from '../components/MapBlock'
 import { Notice } from '../components/Notice'
@@ -17,21 +18,21 @@ import { beyondRoutes } from '../data/beyond-routes'
 import { categories } from '../data/categories'
 import { access, dayTripOf } from '../data/day-trips'
 import { itineraries } from '../data/itineraries'
+import { useFichaData } from '../data/ficha'
 import cityJson from '../data/practical/city.json'
-import { sightsOf } from '../data/sights'
 import { trips } from '../data/trips'
 import type { Attraction, Place, TransitOption } from '../data/types'
-import { findPlace, galleryOf, heroOf, placeUrl, useTitle } from '../lib'
+import { galleryOf, heroOf, useTitle } from '../lib'
+import { findPlace, placeUrl } from '../places'
 import { carLabel, categoryOf, isFestival, verifiedOf, type Fact } from '../region'
 import { outingCard, routeCard, stopsOf, tripCard } from '../trip-cards'
-import { NotFound } from './Extras'
-import { Taste } from './Food'
+import { NotFound } from './NotFound'
 import { tasteAt } from '../food'
 
 type City = { price: Fact; hours: Fact; metro: Fact; booking: Fact; stops?: TransitOption[]; visit: string; notes: { text: string; source: string | null }[]; pending: string[]; website?: string | null }
 const city = cityJson as unknown as Record<string, City>
 
-const checked = (f: Fact | undefined, label?: string) => f && { label, text: f.text, source: f.source, state: 'confirmado' as const }
+const checked = (f: Fact | undefined, label?: string) => f && { label, text: f.text, source: f.source, state: f.state ?? ('confirmado' as const) }
 
 function cityInfo(place: Attraction): Info {
   const c = city[place.id], mode = modeOf(place.id)
@@ -68,6 +69,7 @@ function awayInfo(place: BeyondPlace): Info {
 export default function PlacePage() {
   const { id = '' } = useParams()
   const place = findPlace(id)
+  const { sights, trails, photos } = useFichaData(id)
   useTitle(place?.name)
   if (!place) return <NotFound />
 
@@ -78,12 +80,10 @@ export default function PlacePage() {
   const group = away && categoryOf(away)
   const cat = inCity && categories.find(c => c.id === inCity.category)
   const points = separatePoints[id]
-  const sights = sightsOf(id)
   const c = city[id], v = verifiedOf(id)
   const trip = addToTrip([id])
   const steps = c?.stops ? <TransitSteps options={c.stops} /> : c?.metro && <p>{c.metro.text} <a className="src" href={c.metro.source} target="_blank" rel="noreferrer">Fonte</a></p>
   const ids = transitIds(id).filter(hasTransport)
-  const tasted = tasteAt([id])
 
   return (
     <Ficha key={id}
@@ -97,12 +97,12 @@ export default function PlacePage() {
       summary={place.description}
       info={inCity ? cityInfo(inCity) : awayInfo(away!)}
       body={{
-        title: 'O que ver ou fazer',
+        title: 'O que ver ou fazer', count: place.see.length,
         content: away?.seeGroups
-          ? away.seeGroups.map(g => <section key={g.title} className="see-group"><h3>{g.title}</h3><SeeList items={g.items} see={place.see} sights={sights} /></section>)
-          : <SeeList items={place.see} see={place.see} sights={sights} />,
+          ? away.seeGroups.map((g, n, all) => <section key={g.title} className="see-group"><h3>{g.title}</h3><SeeList items={g.items} from={all.slice(0, n).reduce((sum, x) => sum + x.items.length, 0)} sights={sights} photos={photos} level={4} /></section>)
+          : <SeeList items={place.see} sights={sights} photos={photos} />,
       }}
-      trails={<TrailList place={id} />}
+      trails={trails.length > 0 && { count: trails.length, content: <TrailList trails={trails} photos={photos} /> }}
       gallery={galleryOf(id)}
       arrive={inCity ? steps : (v?.transport || away!.glance.transport || ids.length || points) && (
         <>
@@ -136,7 +136,7 @@ export default function PlacePage() {
         seeOn: `${inCity ? '/mapa' : '/catalunha/mapa'}?lugar=${id}`,
       }}
       history={<Prose text={place.history} />}
-      taste={<Taste {...tasted} />}
+      taste={tasteAt([id])}
       places={place.nearby.map(findPlace).filter(p => !!p).map(p => placeCard(p, place.nearbyNote?.[p.id]))}
       routes={[
         ...itineraries.filter(d => d.stops.some(s => s.placeId === id)).map(dayCard),

@@ -680,6 +680,7 @@
   "delta-de-lebre": {
     "mode": "carro (ou Hife / trem até L'Aldea)",
     "from": "Barcelona",
+    "changes": "De transporte público: trem R16 até L'Aldea e ônibus HIFE L1602. A tabela oficial do ônibus que está publicada valeu até 1/12/2026 (vencida): confirme o horário vigente antes de ir.",
     "local": "Deltebre e Sant Carles de la Ràpita (40.61781, 0.59001) são bases distintas.",
     "class": 3,
     "why": "Território extenso e disperso; mesmo com ônibus Hife ou trem, o carro é o que permite ver o delta.",
@@ -710,7 +711,7 @@
     "from": "Barcelona, Estació de França",
     "visit": {
       "text": "Gran Festa de la Calçotada: 31/01/2027.",
-      "source": "https://www.diarimes.com/ca/camp-tarragona/alt-camp/261020/45-gran-festa-calcotada-presenta-imatge-l-edicio-2027_239132.html"
+      "source": "https://www.diarimes.com/ca/camp-tarragona/alt-camp/261020/45a-gran-festa-calcotada-presenta-imatge-l-edicio-2027_239132.html"
     },
     "class": 2,
     "why": "Há trem R13, mas com poucas alternativas; confirmar no fim de semana da festa.",
@@ -827,7 +828,7 @@
       "text": "Cerca de 1 h 05 até Monistrol, mais uns 15 min de trem de cremalheira.",
       "source": "https://www.fgc.cat/wp-content/uploads/2026/01/R5_Manresa_LA.pdf"
     },
-    "changes": "Baldeação em Monistrol de Montserrat (trem de cremalheira) ou no Aeri",
+    "changes": "Baldeação em Monistrol de Montserrat (trem de cremalheira) ou no Aeri. Revisão anual de 2027: Aeri fechado de 11/1 a 4/2; funicular de Sant Joan de 11/1 a 12/2; funicular da Santa Cova de 8/1 a 19/3 (a operadora diz que ele está parado até novo aviso). Nesse período, suba de cremalheira.",
     "frequency": {
       "text": "R5 cerca de uma vez por hora; trem de cremalheira 2 por hora na baixa temporada.",
       "source": "https://turistren.cat/en/trains/montserrat-rack-railway-and-funiculars/"
@@ -838,7 +839,7 @@
       "unclearDate": "2026-12-25"
     },
     "price": {
-      "text": "Trem de cremalheira: 9 € ida / 15 € ida e volta (adulto); FGC à parte.",
+      "text": "Trem de cremalheira: 9,35 € ida / 15,55 € ida e volta (adulto, preço de 2027); FGC à parte.",
       "source": "https://turistren.cat/en/trains/montserrat-rack-railway-and-funiculars/"
     },
     "local": "O trem de cremalheira deixa ao lado do mosteiro.",
@@ -867,7 +868,7 @@
       },
       {
         "from": "Plaça Espanya (FGC)",
-        "line": "FGC R5 (sentido Manresa) + teleférico Aeri de Montserrat",
+        "line": "FGC R5 (sentido Manresa) + teleférico Aeri de Montserrat (fechado de 11/1 a 4/2/2027)",
         "via": "Desça em Aeri de Montserrat: o teleférico fica a poucos passos",
         "to": "Estação de cima do teleférico (Aeri)",
         "lastLeg": "Subida de cerca de 5 min até o mosteiro",
@@ -896,9 +897,9 @@
       "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=79300&ID=s&SF=5"
     },
     "lastReturn": {
-      "text": "25 dez. (feriado): AVANT 19h52 (41 min) e regional 21h23 (chega 22h52). Dias úteis: regional R11 às 21h19 (horário de jul. 2026). Confirmar na data.",
+      "text": "Sábado 26/12/2026: último regional 21h23 (chega 22h52) e último de alta velocidade 19h27 (chega 20h09). Dias úteis: regional R11 às 21h19 (horário de jul. 2026). Confirmar na data.",
       "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=79300&D=BARCE&ID=s&SF=5",
-      "unclearDate": "2026-12-25"
+      "timetable": "2026-12-26"
     },
     "price": {
       "text": "Ida: regional a partir de 8,95 €; AVANT 17,40 €; AVE a partir de 36,50 €. Ida e volta não confirmada.",
@@ -946,13 +947,13 @@
     },
     "changes": "Direto; em Vilafant há ônibus de conexão ao centro",
     "frequency": {
-      "text": "14 partidas para Vilafant em 25 dez.",
+      "text": "Várias partidas de alta velocidade por dia para Vilafant, além do regional R11 até Figueres.",
       "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=BARCE&D=04307&ID=s&SF=5"
     },
     "lastReturn": {
-      "text": "De Vilafant: AVANT 19h35 (25 dez.). Regional R11 de Figueres: por volta das 20h46 em dias úteis e 20h49 no fim de semana.",
+      "text": "Sábado 26/12/2026: último de alta velocidade de Vilafant 19h10 (chega 20h09). Regional R11 de Figueres: por volta das 20h46 em dias úteis e 20h49 no fim de semana. Confirmar na data.",
       "source": "https://horarios.renfe.com/HIRRenfeWeb/buscar.do?O=04307&D=BARCE&ID=s&SF=5",
-      "unclearDate": "2026-12-25"
+      "timetable": "2026-12-26"
     },
     "price": {
       "text": "Ida: AVANT 22,40 €; AVE a partir de 41,60 €.",

@@ -2,7 +2,7 @@
  * Minha viagem: exportação da programação (texto para e-mail e arquivo de calendário .ics).
  * Funções puras, menos downloadIcs. `url` é o link compartilhável da viagem (shareUrl em store.ts).
  */
-import { costText, euro } from './engine.ts'
+import { costDetail, costOutside, costText, euro, optionPrice, placeOf } from './engine.ts'
 import type { Plan, PlanDay, Row, Trip, Warn } from './types'
 
 type Leg = Extract<Row, { type: 'leg' }>
@@ -40,9 +40,12 @@ const legName = (r: Leg) => {
 const legTime = (r: Leg) =>
   r.how === 'desconhecido' || r.state === 'desconhecido' ? `tempo desconhecido (o plano reserva pelo menos ${dur(r.min)})` : `${dur(r.min)}${r.state === 'estimado' ? ', estimado' : ''}`
 const legLine = (r: Leg) => `${legName(r)}: ${r.from} → ${r.to}, ${legTime(r)}`
+/** No transporte público, também a linha, onde descer e a partida. */
+const legFull = (r: Leg) => `${legLine(r)}${r.how === 'transporte' ? `. ${r.text}` : ''}`
 const visitTime = (r: Visit) => (r.state === 'desconhecido' ? `duração não consta no guia (o plano reserva ${dur(r.min)})` : dur(r.min))
 
-const ticketShort = (r: Visit) => (r.cost.eur === null ? 'preço não consta' : r.cost.eur ? `a partir de ${euro(r.cost.eur)}` : 'grátis')
+const ticketShort = (r: Visit) => (r.cost.eur === null ? 'pago, sem preço confirmado' : r.cost.eur ? `a partir de ${euro(r.cost.eur)}` : 'grátis')
+const optionLine = (r: Visit) => (r.options?.length ? `Opcionais pagos, fora da conta: ${r.options.map(o => `${o.nome} (${optionPrice(o.eur)}${o.fechado ? ', fechado neste dia' : ''})`).join('; ')}` : '')
 const outside = (r: Visit) => (r.fora ? ' (só por fora)' : '')
 
 const title = (trip: Trip) => {
@@ -56,15 +59,17 @@ const title = (trip: Trip) => {
 
 function dayFull(plan: Plan, d: PlanDay): string[] {
   const out = [`DIA ${d.i + 1} · ${dayDate(d.date)}`, sleepLine(plan, d)]
-  if (d.cost.eur || d.cost.unknown) out.push(`Ingressos do dia: ${costText(d.cost)}`)
+  if (d.cost.eur || d.cost.unknown || d.cost.options) out.push(`Ingressos do dia: ${costText(d.cost)}`)
   for (const w of important(d.warns.filter(w => !w.stop))) out.push(`! Atenção: ${w.text}`)
   if (!d.rows.some(r => r.type === 'visit')) out.push('Sem paradas marcadas.')
   for (const r of d.rows) {
-    if (r.type === 'leg') out.push(`${r.start} ${legLine(r)}`)
+    if (r.type === 'leg') out.push(`${r.start} ${legFull(r)}`)
     else if (r.type === 'lunch') out.push(`${r.start} Almoço (${dur(r.min)})`)
     else if (r.type === 'visit') {
       if (r.status === 'pulado') { out.push(`(pulada) ${r.place.nome}`); continue }
       out.push(`${r.start} ${r.place.nome}${outside(r)}, ${visitTime(r)}${r.fixed ? ' (hora marcada)' : ''}${r.fora ? '' : ` · ${ticketShort(r)}`}`)
+      if (optionLine(r)) out.push(`   ${optionLine(r)}`)
+      if (r.booking?.startsWith('Reserva') && !r.fixed) out.push(`   ${r.booking}`)
       for (const w of important(d.warns.filter(w => w.stop === r.stop.k))) out.push(`   ! Atenção: ${w.text}`)
     }
   }
@@ -72,7 +77,16 @@ function dayFull(plan: Plan, d: PlanDay): string[] {
 }
 const liveVisits = (d: PlanDay) => d.rows.filter((r): r is Visit => r.type === 'visit' && r.status !== 'pulado')
 
-const costLine = (plan: Plan) => `Ingressos: ${costText(plan.cost)} (sem transporte nem comida)`
+const costLine = (plan: Plan) => `Ingressos: ${costText(plan.cost)}. ${costOutside}`
+/** O que entra na conta e o que ficou fora, item a item. */
+const costLines = (plan: Plan) => {
+  const c = costDetail(plan.days)
+  return [
+    c.included.length ? `Na conta: ${c.included.map(x => `${x.nome} ${euro(x.eur)}`).join('; ')}.` : '',
+    c.unknown.length ? `Pagos, sem preço confirmado: ${c.unknown.join('; ')}.` : '',
+    c.options.length ? `Opcionais pagos, fora da conta: ${c.options.map(x => `${x.nome} (${optionPrice(x.eur)})`).join('; ')}.` : '',
+  ].filter(Boolean)
+}
 const compose = (trip: Trip, plan: Plan, url: string, body: string[], note = ESTIMATE) =>
   [...title(trip), costLine(plan), '', ...body, 'Abrir a viagem no guia:', url, '', note].join('\n')
 
@@ -81,27 +95,11 @@ export const tripText = (trip: Trip, plan: Plan, url: string) =>
   compose(trip, plan, url, [
     ...important(plan.warns).flatMap(w => [`! Atenção: ${w.text}`, '']),
     ...plan.days.flatMap(d => [...dayFull(plan, d), '']),
+    ...(costLines(plan).length ? ['CUSTO DOS INGRESSOS', ...costLines(plan), ''] : []),
+    ...(trip.out.length ? ['FICOU DE FORA', ...trip.out.map(o => `${placeOf(o.p).nome}: ${o.why}`), ''] : []),
   ])
 
 // ───────── e-mail ─────────
-
-const b64url = (s: string) => {
-  let bin = ''
-  new TextEncoder().encode(s).forEach(b => (bin += String.fromCharCode(b)))
-  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
-}
-/**
- * Link equivalente e mais curto: tira o identificador, as chaves das paradas, a lista do que ficou de fora
- * e os valores que são o padrão (quem lê o link os repõe).
- */
-export function shortUrl(trip: Trip, url: string) {
-  const { id: _i, done: _d, edited: _e, out: _o, ...rest } = structuredClone(trip)
-  const t: Record<string, any> = rest
-  const defaults = { from: 'barcelona', to: 'barcelona', mode: 'carro', pace: 'equilibrado', start: '09:00', lunch: true }
-  for (const [k, v] of Object.entries(defaults)) if (t[k] === v) delete t[k]
-  t.days = trip.days.map(({ sleep, stops, ...d }) => ({ ...d, ...(sleep === 'barcelona' ? {} : { sleep }), stops: stops.map(({ k: _k, ...s }) => s) }))
-  return `${url.split('#')[0]}#d=${b64url(JSON.stringify(t))}`
-}
 
 export type MailLevel = 'completa' | 'compacta' | 'resumo' | 'link'
 const href = (subject: string, body: string) => `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`
@@ -115,23 +113,19 @@ export function mailDraft(trip: Trip, plan: Plan, url: string): { href: string; 
     ...(important(d.warns).length ? [`! ${important(d.warns).length} aviso(s) importante(s): veja no link`] : []),
     '',
   ]), 'Versão resumida. Horários estimados são estimativas.')
-  const summary = (link: string) => compose(trip, plan, link, [
+  const summary = () => compose(trip, plan, url, [
     ...plan.days.map(d => `Dia ${d.i + 1} (${tinyDate(d.date)}): ${liveVisits(d).map(r => r.place.nome + outside(r)).join(', ') || 'livre'}`),
     '',
   ], 'Resumo; horários no link. São estimativas.')
 
-  const tries: [MailLevel, () => string][] = [['completa', () => tripText(trip, plan, url)], ['compacta', compact], ['resumo', () => summary(url)]]
+  const tries: [MailLevel, () => string][] = [['completa', () => tripText(trip, plan, url)], ['compacta', compact], ['resumo', summary]]
   for (const [level, body] of tries) {
     const h = href(subject, body())
     if (h.length <= MAILTO_MAX) return { href: h, level, hasLink: true }
   }
-  // Viagens longas: o próprio link completo ocupa quase tudo. Usa o link curto.
-  const short = shortUrl(trip, url)
-  const linkOnly = (note: string) => href(subject, [...title(trip), costLine(plan), '', short, '', note].join('\n'))
-  for (const h of [href(subject, summary(short)), linkOnly('A programação não coube aqui: abra o link. Horários são estimativas.'), linkOnly('Horários no link; são estimativas.')])
-    if (h.length <= MAILTO_MAX) return { href: h, level: h.includes(encodeURIComponent('Dia 1 (')) ? 'resumo' : 'link', hasLink: true }
-  const bare = href(subject.slice(0, 60), `${short}\nHorários são estimativas.`)
-  if (bare.length <= MAILTO_MAX) return { href: bare, level: 'link', hasLink: true }
+  const linkOnly = (note: string) => href(subject, [...title(trip), `Ingressos: ${costText(plan.cost)}.`, '', url, '', note].join('\n'))
+  for (const h of [linkOnly('A programação não coube aqui: abra o link. Horários são estimativas.'), href(subject.slice(0, 60), `${url}\nHorários são estimativas.`)])
+    if (h.length <= MAILTO_MAX) return { href: h, level: 'link', hasLink: true }
   return { href: href(subject.slice(0, 60), [...title(trip), '', 'O link desta viagem é grande demais para este e-mail: use o botão Compartilhar no guia.'].join('\n')), level: 'link', hasLink: false }
 }
 export const mailtoUrl = (trip: Trip, plan: Plan, url: string) => mailDraft(trip, plan, url).href
@@ -174,7 +168,7 @@ export function tripIcs(trip: Trip, plan: Plan, url: string, now = new Date()): 
     let uid = `${trip.id}-${key}`
     for (let n = 2; uids.has(uid); n++) uid = `${trip.id}-${key}-${n}`
     uids.add(uid)
-    events.push('BEGIN:VEVENT', `UID:${uid}@barcelona-city-guide`, `DTSTAMP:${stamp}`, ...lines, 'END:VEVENT')
+    events.push('BEGIN:VEVENT', `UID:${uid}@barcelona-city-guide`, `DTSTAMP:${stamp}`, `SEQUENCE:${Math.floor(now.getTime() / 60000)}`, ...lines, 'END:VEVENT')
   }
 
   for (const d of plan.days) {
@@ -216,6 +210,7 @@ export function tripIcs(trip: Trip, plan: Plan, url: string, now = new Date()): 
           ...(r.fixed ? ['Hora marcada por você.'] : ['Hora estimada pelo guia.']),
           `Duração: ${visitTime(r)}${r.fora ? ', só por fora' : ''}.`,
           `Ingresso: ${r.cost.text}.`,
+          ...(optionLine(r) ? [`${optionLine(r)}.`] : []),
           ...arrive.map(l => `Como chegar: ${legLine(l)}.`),
           ...(r.open.state === 'desconhecido' ? ['Horário de abertura desconhecido: confirme antes de ir.'] : [r.open.text]),
           ...(r.booking ? [r.booking.startsWith('Reserva') ? r.booking : `Reserva: ${r.booking}`] : []),

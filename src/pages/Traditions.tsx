@@ -8,8 +8,9 @@ import { SeeList } from '../components/SeeList'
 import { Icon } from '../components/ui'
 import { beyond } from '../data/beyond'
 import { traditionGroups, traditions, traditionsIntro, type Tradition } from '../data/traditions'
-import { findPlace, found, photoById, useSaved, useTitle } from '../lib'
-import { NotFound } from './Extras'
+import { found, photoById, useSaved, useTitle } from '../lib'
+import { findPlace } from '../places'
+import { NotFound } from './NotFound'
 
 const photoOf = (id: string, n = 1) => photoById(`tradicao-${id}${n > 1 ? `-${n}` : ''}`)
 const byId = (id: string) => traditions.find(t => t.id === id)
@@ -51,7 +52,7 @@ export default function Traditions() {
         ))}
         <section className="grp" aria-labelledby="h-festas">
           <h2 id="h-festas">Onde ver tudo junto</h2>
-          <p>As festas com ficha própria no guia. Em quase todas há castells, gegants e correfoc no mesmo fim de semana.</p>
+          <p>As festas com ficha própria no guia. Em várias delas dá para ver castells, gegants ou correfocs; em outras, o centro é outro (livros e rosas, fogueiras, presépios).</p>
           <Cards items={festivals.map(p => placeCard(p))} row />
         </section>
       </div>
@@ -83,11 +84,11 @@ export function TraditionPage() {
         reserva: [t.reserva && { text: t.reserva }],
       }}
       body={{
-        title: 'O que ver ou fazer',
+        title: 'O que ver ou fazer', count: t.ver.length,
         content: (
           <>
-            <SeeList items={t.ver} see={t.ver} sights={[]} />
-            {t.onde.length > 0 && <><h3>Onde ver</h3><SeeList items={t.onde.map(o => (o.nota ? `${o.lugar}: ${o.nota}` : o.lugar))} see={[]} sights={[]} /></>}
+            <SeeList items={t.ver} />
+            {t.onde.length > 0 && <><h3>Onde ver</h3><SeeList items={t.onde.map(o => (o.nota ? `${o.lugar}: ${o.nota}` : o.lugar))} /></>}
             {t.comoFunciona.length > 0 && <><h3>Como funciona</h3><Prose text={t.comoFunciona} /></>}
           </>
         ),

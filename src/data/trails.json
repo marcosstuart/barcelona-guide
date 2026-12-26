@@ -13,7 +13,7 @@
     "sinalizacao": null,
     "resumo": "O caminho sinalizado passa por agulhas de rocha, cruza o torrente de Santa Maria e sobe até a capela de Sant Jeroni. Dali se chega ao cume, onde uma mesa de orientação identifica a paisagem. A volta pode ser pelo mesmo caminho ou descendo pelo antigo caminho em direção ao mosteiro.",
     "quando": "Há risco de queda de pedras. Tenha cuidado redobrado em dias frios de inverno, com neblina ou chuva, e nos dias quentes de verão.",
-    "comoChegar": "Trem FGC R5 desde Barcelona (Plaça Espanya) e depois teleférico ou trem de cremalheira até o mosteiro. Do mosteiro, suba pelo funicular de Sant Joan.",
+    "comoChegar": "Trem FGC R5 desde Barcelona (Plaça Espanya) e depois teleférico ou trem de cremalheira até o mosteiro. Do mosteiro, suba pelo funicular de Sant Joan (parado de 11/1 a 12/2/2027 para revisão).",
     "photo": "sight-trails-sant-jeroni",
     "sources": [
       {
@@ -91,9 +91,9 @@
     "desnivelM": null,
     "dificuldade": null,
     "sinalizacao": null,
-    "resumo": "Caminho panorâmico ao longo do Rosário Monumental, um conjunto de quinze grupos escultóricos modernistas. A volta termina numa subida íngreme. Os 55 minutos são a caminhada de ida e volta a partir da estação de baixo do funicular.",
-    "quando": "Confirme no dia se o funicular está funcionando.",
-    "comoChegar": "Trem FGC R5 desde Barcelona (Plaça Espanya) e depois teleférico ou trem de cremalheira até o mosteiro. Do mosteiro, desça pelo funicular da Santa Cova.",
+    "resumo": "Caminho panorâmico ao longo do Rosário Monumental, um conjunto de quinze grupos escultóricos modernistas. A volta termina numa subida íngreme. Os 55 minutos são a caminhada de ida e volta a partir da estação de baixo do funicular; a pé desde o mosteiro, conte mais tempo.",
+    "quando": "O funicular está fora de serviço até novo aviso (dezembro de 2026); confira se voltou.",
+    "comoChegar": "Trem FGC R5 desde Barcelona (Plaça Espanya) e depois teleférico ou trem de cremalheira até o mosteiro. Do mosteiro, desça pelo funicular da Santa Cova (fora de serviço em dezembro de 2026; sem ele, o trecho até o começo do caminho se faz a pé, com descida e subida íngremes).",
     "photo": "sight-trails-santa-cova",
     "sources": [
       {
@@ -314,22 +314,22 @@
     "tipo": "circular",
     "de": "Farol do Cap de Creus",
     "ate": "Farol do Cap de Creus",
-    "distanciaKm": null,
-    "duracao": "1 h 30",
-    "desnivelM": null,
-    "dificuldade": "moderada",
+    "distanciaKm": 2.1,
+    "duracao": "45 min",
+    "desnivelM": 100,
+    "dificuldade": "fácil",
     "sinalizacao": "Itinerário 15",
-    "resumo": "O percurso curto entre as rochas do cabo, saindo do farol. A volta completa leva cerca de 1 h 30; há opções menores até a ponta (50 min) ou até a Cova de s’Infern (40 min), ambas ida e volta.",
+    "resumo": "O percurso curto entre as rochas do cabo, saindo do farol. Volta curta que passa pela Cova de s’Infern; o parque a classifica como fácil, mas há trechos muito pedregosos.",
     "quando": "Cabo muito exposto ao vento: com tramontana forte, adie.",
     "comoChegar": "De Cadaqués há uma única estrada até o cabo; quando o acesso de carro está restrito, há ônibus de traslado.",
     "photo": "sight-trails-punta-cap-de-creus",
     "sources": [
       {
-        "name": "Turismo de Cadaqués",
-        "url": "https://www.visitcadaques.org/?lang=cat&sec=natura&sub=senderisme"
+        "name": "Parque Natural do Cap de Creus, folheto do itinerário 15",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/15.PNCC-PUNTA-CAP-CREUS-cat.pdf"
       }
     ],
-    "infoUrl": "https://www.visitcadaques.org/?lang=cat&sec=natura&sub=senderisme"
+    "infoUrl": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/cap_de_creus/gaudeix-parc/equipaments-i-itineraris/itineraris-terrestres/15.PNCC-PUNTA-CAP-CREUS-cat.pdf"
   },
   {
     "id": "calella-sant-sebastia",
@@ -397,7 +397,7 @@
     "sinalizacao": null,
     "resumo": "Liga Sa Riera à Platja del Racó passando pela pequena enseada da Illa Roja. Os trechos de escada são a única dificuldade. Distância e tempo são de ida e volta.",
     "quando": null,
-    "comoChegar": "Sem trem direto: trem até Flaçà, ônibus até Palafrugell e outro até Begur (Moventis Sarfa).",
+    "comoChegar": "Ônibus direto da Estació del Nord até Begur (Moventis Sarfa, linha 1, cerca de 2 h 35, poucas partidas por dia). Alternativa: trem até Flaçà, ônibus até Palafrugell e outro até Begur.",
     "photo": null,
     "sources": [
       {
@@ -425,7 +425,7 @@
     "sinalizacao": null,
     "resumo": "O trecho mais central da costa de Begur, entre duas enseadas. Sa Tuna conserva antigas casas de pescadores. Distância e tempo são de ida e volta, e há escadas.",
     "quando": null,
-    "comoChegar": "Sem trem direto: trem até Flaçà, ônibus até Palafrugell e outro até Begur (Moventis Sarfa).",
+    "comoChegar": "Ônibus direto da Estació del Nord até Begur (Moventis Sarfa, linha 1, cerca de 2 h 35, poucas partidas por dia). Alternativa: trem até Flaçà, ônibus até Palafrugell e outro até Begur.",
     "photo": "sight-trails-aiguafreda-sa-tuna",
     "sources": [
       {
@@ -449,7 +449,7 @@
     "sinalizacao": null,
     "resumo": "Passa pelas enseadas de Fornells até a Platja Fonda, que fica bem abaixo do caminho: para chegar à areia há uma descida grande. Distância e tempo são de ida e volta.",
     "quando": null,
-    "comoChegar": "Sem trem direto: trem até Flaçà, ônibus até Palafrugell e outro até Begur (Moventis Sarfa).",
+    "comoChegar": "Ônibus direto da Estació del Nord até Begur (Moventis Sarfa, linha 1, cerca de 2 h 35, poucas partidas por dia). Alternativa: trem até Flaçà, ônibus até Palafrugell e outro até Begur.",
     "photo": "sight-trails-aiguablava-fornells",
     "sources": [
       {
@@ -615,7 +615,7 @@
     "desnivelM": null,
     "dificuldade": null,
     "sinalizacao": "Placas redondas azuis",
-    "resumo": "Circuito curtinho a partir do estacionamento, marcado com placas redondas azuis. São cerca de 40 minutos para ir e outros tantos para voltar.",
+    "resumo": "Caminhada curtinha a partir do estacionamento, marcado com placas redondas azuis. São cerca de 40 minutos para ir e outros tantos para voltar.",
     "quando": null,
     "comoChegar": null,
     "photo": null,

@@ -63,7 +63,7 @@ await fs.mkdir(`${root}public/images/${trad ? 'traditions' : 'attractions'}`, { 
 
 const fileOf = (p) => (p.id === 'home' ? 'images/home' : trad ? `images/traditions/${p.id.replace('tradicao-', '')}` : `images/attractions/${p.id}`)
 const done = (p) => !force && previous.get(p.id)?.title === p.title.replace(/^File:/, '') &&
-  existsSync(`${root}public/${fileOf(p)}.jpg`) && existsSync(`${root}public/${fileOf(p)}-800.jpg`)
+  existsSync(`${root}public/${fileOf(p)}.jpg`) && existsSync(`${root}public/${fileOf(p)}-800.jpg`) && existsSync(`${root}public/${fileOf(p)}-400.jpg`)
 const todo = picks.filter((p) => !done(p))
 const meta = new Map([
   ...(await info(todo.filter((p) => p.id !== 'home').map((p) => p.title), 1920)),
@@ -88,6 +88,7 @@ for (const pick of picks) {
   const home = id === 'home'
   const large = await write(source, `${root}public/${file}.jpg`, home ? 2400 : 1600, 74)
   await write(source, `${root}public/${file}-800.jpg`, 800, 70)
+  await write(source, `${root}public/${file}-400.jpg`, 400, 74)
   if (home) {
     await sharp(source).rotate().resize(1200, 630, { fit: 'cover' })
       .jpeg({ quality: 76, mozjpeg: true }).toFile(`${root}public/images/og.jpg`)

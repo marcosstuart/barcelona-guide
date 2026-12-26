@@ -23,7 +23,7 @@ const here: Record<string, { dishes?: string[]; region?: string }> = {
 }
 export const dishSeasons: Record<string, SeasonId[]> = {
   'calcots-e-a-calcotada': ['inverno'], xato: ['inverno'], 'escudella-i-carn-dolla': ['inverno'], 'faves-a-la-catalana': ['primavera'],
-  'carxofes-a-la-brasa': ['inverno'], 'panellets-e-castanhas': ['outono'], 'coca-de-sant-joan': ['verao'],
+  'carxofes-a-la-brasa': ['outono', 'inverno', 'primavera'], 'panellets-e-castanhas': ['outono'], 'coca-de-sant-joan': ['verao'],
 }
 export const tasteAt = (ids: string[], seasons: SeasonId[] = []) => {
   const found = ids.map(id => here[id]).filter(Boolean)

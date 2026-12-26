@@ -17,12 +17,12 @@ export type CardData = {
 }
 
 /** Cartão único do guia. Em listas (`Cards`), vira linha no celular; `row` mantém a linha em todas as larguras. */
-export function Card({ to, title, kicker, text, photo, facts, id, row }: CardData & { row?: boolean }) {
+export function Card({ to, title, kicker, text, photo, facts, id, row, big }: CardData & { row?: boolean; big?: boolean }) {
   const seen = useSaved().seen.includes(id)
   return (
     <li className={`card${row ? ' card-row' : ''}`}>
       <div className="card-photo">
-        <Picture photo={photo} sizes={row ? '(min-width: 900px) 220px, 34vw' : '(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw'} />
+        <Picture photo={photo} sizes={row ? '180px' : `(min-width: 1100px) 33vw, (min-width: 600px) 50vw, ${big ? '100vw' : '180px'}`} />
         <Heart id={id} name={title} />
       </div>
       <div className="card-text">
@@ -36,5 +36,5 @@ export function Card({ to, title, kicker, text, photo, facts, id, row }: CardDat
 }
 
 export const Cards = ({ items, row, big }: { items: CardData[]; row?: boolean; /** cartão grande também no celular */ big?: boolean }) => (
-  <ul className={row ? 'rows' : `cards${big ? ' cards-big' : ''}`}>{items.map(c => <Card key={c.to} {...c} row={row} />)}</ul>
+  <ul className={row ? 'rows' : `cards${big ? ' cards-big' : ''}`}>{items.map(c => <Card key={c.to} {...c} row={row} big={big} />)}</ul>
 )

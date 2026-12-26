@@ -1,22 +1,25 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { dayVisits, placeCard } from '../cards'
+import { placeCard } from '../cards'
+import { dayVisits } from '../city-cards'
 import { Ficha, around } from '../components/Ficha'
 import type { MapBlockProps } from '../components/MapBlock'
 import type { Line } from '../components/MapView'
+import { linkFirst } from '../components/Linked'
 import { Notice } from '../components/Notice'
 import { Timeline } from '../components/Timeline'
 import { Block8, Icon } from '../components/ui'
 import { addToTrip, ticketLong } from '../cost'
 import { access } from '../data/day-trips'
+import { useStory } from '../data/ficha'
 import { itineraries, type Itinerary, type Stop } from '../data/itineraries'
 import routes from '../data/routes.json'
 import { trips } from '../data/trips'
 import { tasteAt } from '../food'
-import { findPlace, formatDistance, photoById, placeUrl, useTitle } from '../lib'
+import { formatDistance, photoById, useTitle } from '../lib'
+import { findPlace, placeUrl } from '../places'
 import { stopsOf, tripCard } from '../trip-cards'
-import { NotFound } from './Extras'
-import { Taste } from './Food'
+import { NotFound } from './NotFound'
 
 const walks = routes as unknown as Record<string, { m: number; line: [number, number][] }>
 const kinds = { principal: '', opcional: 'Opcional', alternativa: 'Alternativa' }
@@ -39,10 +42,12 @@ function lines(d: Itinerary): Line[] {
 }
 
 export default function Days() {
-  const { day = '1' } = useParams()
+  const { day: asked } = useParams()
+  const day = asked ?? '1'
   const d = itineraries.find(x => String(x.day) === day)
+  const story = useStory(`dias:${day}`)
   const [ask, setAsk] = useState<{ key: string } | null>(null)
-  useTitle(d ? `Dia ${d.day}: ${d.title}` : undefined)
+  useTitle(!d ? undefined : !asked ? 'Barcelona em três dias' : `Dia ${d.day}: ${d.title}`)
   if (!d) return <NotFound />
 
   const tags = labels(d.stops)
@@ -55,6 +60,7 @@ export default function Days() {
   const { prev, next } = around(itineraries, itineraries.indexOf(d))
   const ids = [...new Set(d.stops.map(s => s.placeId))]
   const firstExtra = d.stops.findIndex((s, i) => s.kind !== 'principal' && d.stops.slice(i).every(x => x.kind !== 'principal'))
+  const texts = linkFirst(d.stops.map(s => s.text), story?.links)
   const item = (s: Stop, i: number) => {
     const key = `${d.day}-${i}`, walk = walks[key], before = d.stops[i - 1]
     return {
@@ -62,7 +68,7 @@ export default function Days() {
       at: <button type="button" className="tl-n" aria-label={`Mostrar ${s.name} no mapa`} onClick={() => show(key)}><Block8 colour={s.kind === 'principal' ? undefined : 'var(--sea)'}>{tags[i]}</Block8></button>,
       leg: s.leg && `${s.leg.mode === 'pe' ? `A pé${walk ? `, cerca de ${formatDistance(walk.m)}` : ''}` : 'De transporte'}${before?.kind === 'opcional' ? ` a partir de ${before.name}` : ''}${s.leg.note ? `. ${s.leg.note}` : ''}`,
       title: <Link to={placeUrl(s.placeId)}>{s.name}</Link>,
-      text: s.text,
+      text: texts[i],
       meta: [kinds[s.kind], `Duração: ${s.time}`, visits[s.visit]].filter(Boolean).join(' · '),
       photo: photoById(s.photoId),
       extra: s.pause && <p className="tl-pause"><Icon name="cup" /><span><strong>{s.pause.label}.</strong> {s.pause.text}</span></p>,
@@ -84,7 +90,7 @@ export default function Days() {
           </nav>
         </div>
       }
-      summary={[d.description]}
+      summary={[d.description]} story={story}
       info={{
         custo: [{ text: ticketLong([...dayVisits(d), ...d.stops.filter(s => s.visit === 'exterior').map(s => ({ id: s.placeId, out: true }))]), state: 'estimado' }],
         duracao: [{ text: `${d.duration}.`, state: 'recomendacao' }, { label: 'A pé, entre as paradas', text: `cerca de ${formatDistance(walked)}.`, state: 'estimado' }],
@@ -106,7 +112,7 @@ export default function Days() {
         label: `Mapa do dia ${d.day}`, pins, lines: lines(d), ask, seeOn: '/mapa',
         legend: [{ kind: 'walk', text: 'A pé' }, { kind: 'ride', text: 'Transporte, traçado aproximado' }, { kind: 'opt', text: 'Opcional' }],
       }}
-      taste={<Taste {...tasteAt(ids)} />}
+      taste={tasteAt(ids)}
       places={ids.map(findPlace).filter(p => !!p).map(p => placeCard(p))}
       routes={trips.filter(t => t.kinds.includes('cidade') && stopsOf(t).some(s => ids.includes(s))).slice(0, 4).map(tripCard)}
       prev={{ to: `/tres-dias/${prev.day}`, name: `Dia ${prev.day}: ${prev.title}` }}

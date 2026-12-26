@@ -12,7 +12,7 @@ const jobs = trips.flatMap((t) => t.days.map((d, i) => {
   const from = i && t.days[i - 1].sleep ? zones[t.days[i - 1].sleep!] : centre
   return { key: `${t.id}-${i + 1}`, drive: d.drive, points: [from, ...d.stops.map((s) => places.get(s)!), ...(d.spots ?? []), d.sleep ? zones[d.sleep] : centre] }
 })).filter((j) => j.drive)
-for (const t of dayTrips) jobs.push({ key: `dia-${t.id}`, drive: true, points: [centre, ...t.stops.filter((s) => !s.rail), centre] })
+for (const t of dayTrips) jobs.push({ key: `dia-${t.id}`, drive: true, points: [centre, ...(t.pinOrder?.map((i) => t.stops[i]) ?? t.stops).filter((s) => !s.rail), centre] })
 const out: Record<string, { m: number; min: number; line: [number, number][] }> = {}
 for (const { key, points } of jobs) {
   const res = await fetch(`https://routing.openstreetmap.de/routed-car/route/v1/driving/${points.map((p) => `${p.lng},${p.lat}`).join(';')}?overview=simplified&geometries=geojson`, { headers: { 'User-Agent': 'city-guide-routes/1.0' }, signal: AbortSignal.timeout(10000) })

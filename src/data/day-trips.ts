@@ -18,6 +18,8 @@ export type DayTrip = {
   /** Ficha principal, se existir */
   place?: string
   stops: Spot[]
+  /** Ordem das paradas no mapa, quando a programação não segue a ordem de `stops` */
+  pinOrder?: number[]
   access: Access
   /** Duração total, de porta a porta */
   total: 'meio dia' | 'dia inteiro' | 'dia longo'
@@ -45,7 +47,7 @@ export const dayTrips: DayTrip[] = [
       ['15:00', 'Praia no verão; calçadão à beira-mar no resto do ano.', '2 h'],
       ['17:30', 'Última volta junto à igreja e trem de volta para casa.'],
     ]),
-    book: 'Mesa no fim de semana. Palau de Maricel, se você quiser a visita guiada.', rain: 'Cau Ferrat e Maricel enchem uma manhã. Sem isso, deixe para outro dia.', kids: 'Muito bom: praia de areia e quase tudo plano.',
+    book: 'Mesa no fim de semana. A visita guiada ao Palau de Maricel só acontece aos domingos (em julho e agosto, às terças e quartas).', rain: 'Cau Ferrat e Maricel enchem uma manhã. Sem isso, deixe para outro dia.', kids: 'Muito bom: praia de areia e quase tudo plano.',
     care: 'Em meio dia também dá para fazer: corte os museus e almoce já em Barcelona.',
   },
   {
@@ -61,7 +63,7 @@ export const dayTrips: DayTrip[] = [
       ['16:45', 'Descida e trem de volta para casa.'],
     ]),
     book: 'Acesso à basílica e à imagem, e passagem combinada de transporte. Confirme se a Escolania canta nesse dia.', rain: 'Basílica e museu. Com neblina não há vistas: vale a pena adiar.', kids: 'Bom: teleférico e trem de cremalheira são metade da festa.',
-    care: 'O trem se divide em dois ramais e a parada muda conforme você use o Aeri ou o trem de cremalheira. Escolha antes de sair.',
+    care: 'O trem se divide em dois ramais e a parada muda conforme você use o Aeri ou o trem de cremalheira. Escolha antes de sair. No começo de 2027 há revisão: Aeri fechado de 11/1 a 4/2 e funicular de Sant Joan de 11/1 a 12/2.',
   },
   {
     id: 'girona', title: 'Girona', cover: 'girona', place: 'girona', access: 1, total: 'dia inteiro', there: '5–6 h', seasons: [],
@@ -90,7 +92,7 @@ export const dayTrips: DayTrip[] = [
       ['16:30', 'Trem de volta para casa.'],
     ]),
     book: 'Teatro-Museu Dalí, sempre. Compre-o antes do trem.', rain: 'O melhor destino para chuva: o museu é todo interior.', kids: 'Dalí costuma agradar a crianças curiosas. Fora do museu há pouco para elas.',
-    care: 'Não tente juntar Cadaqués no mesmo dia. Para isso há o roteiro «Na terra de Dalí».',
+    care: 'Fora de julho e agosto, o Teatro-Museu fecha às segundas-feiras. Não tente juntar Cadaqués no mesmo dia: para isso há o roteiro «Na terra de Dalí».',
   },
   {
     id: 'tarragona', title: 'Tarragona romana', cover: 'tarragona', place: 'tarragona', access: 1, total: 'dia inteiro', there: '5–6 h', seasons: [],
@@ -105,7 +107,7 @@ export const dayTrips: DayTrip[] = [
       ['17:00', 'Trem de volta para casa.'],
     ]),
     book: 'Só em fins de semana de festa e em setembro, durante Santa Tecla.', rain: 'Circo e Catedral têm partes cobertas; o anfiteatro não.', kids: 'Bom para quem gosta de gladiadores. Há praia bem ao lado.',
-    care: 'O trem de alta velocidade para em Camp de Tarragona, longe do centro. Para este passeio, escolha o regional.',
+    care: 'Os monumentos romanos fecham às segundas-feiras (salvo feriados) e, no inverno, aos domingos só abrem de manhã até o começo da tarde. O trem de alta velocidade para em Camp de Tarragona, longe do centro: para este passeio, escolha o regional.',
   },
   {
     id: 'portaventura', title: 'PortAventura', cover: 'portaventura', place: 'portaventura', access: 2, total: 'dia longo', there: '7–9 h', seasons: ['primavera', 'verao', 'outono'],
@@ -145,11 +147,11 @@ export const dayTrips: DayTrip[] = [
       ['10:15', 'Mosteiro de Poblet.', '1 h 30'],
       ['12:15', 'Montblanc: Plaça Major e Santa Maria.', '1 h'],
       ['13:30', 'Almoço em Montblanc.', '1 h 30'],
-      ['15:15', 'Passeio pelas muralhas.', '1 h 15'],
+      ['15:15', 'Volta pelas muralhas, por fora; o passeio por cima delas, se estiver aberto nesse dia.', '1 h 15'],
       ['16:45', 'Volta para casa.'],
     ]),
     book: 'Visita guiada de Montblanc. O ingresso conjunto da Rota do Cister só compensa se você for a mais mosteiros.', rain: 'Poblet funciona bem com chuva; as muralhas não.', kids: 'A lenda do dragão ajuda. Poblet pede silêncio.',
-    care: 'Sem carro, faça só Montblanc. Em dezembro de 2026 não havia trens até lá: um ônibus fazia o último trecho, com poucos horários.',
+    care: 'Em janeiro e fevereiro, o passeio sobre a muralha só abre de quinta a sábado (com intervalo à tarde) e na manhã de domingos e feriados. Sem carro, faça só Montblanc. Em dezembro de 2026 não havia trens até lá: um ônibus fazia o último trecho, com poucos horários.',
   },
   {
     id: 'santes-creus', info: ['santes-creus', 'valls'], title: 'Santes Creus e Valls', cover: 'mosteiros', place: 'mosteiros', access: 3, total: 'dia inteiro', there: '4–5 h', seasons: [],
@@ -226,7 +228,7 @@ export const dayTrips: DayTrip[] = [
   },
   {
     id: 'la-molina', title: 'Um dia de neve em La Molina', cover: 'la-molina-masella', place: 'la-molina-masella', access: 3, total: 'dia longo', there: '5 h', seasons: ['inverno'],
-    stops: [{ name: 'La Molina', lat: 42.3445, lng: 1.9558 }],
+    stops: [{ name: 'La Molina', lat: 42.3367, lng: 1.9403 }],
     summary: 'Esqui ou trenó e volta no mesmo dia, para quem não se importa de madrugar.',
     plan: p('exigente', [
       ['06:45', 'Saída de casa. De carro são cerca de duas horas sem trânsito nem neve.'],
@@ -249,8 +251,8 @@ export const dayTrips: DayTrip[] = [
       ['11:15', 'Volta pela colônia: casas de operários, escola e fábrica.', '45 min'],
       ['12:15', 'Trem de volta para casa, a tempo do almoço.'],
     ]),
-    book: 'Ingresso da cripta, pela internet.', rain: 'A cripta é interior. A volta pela colônia fica para o fim.', kids: 'Curto e fácil.',
-    care: 'No fim de semana fecha às 15h: vá de manhã.',
+    book: 'Ingresso da cripta, pela internet (10 € com audioguia; 15,80 € combinado com o trem).', rain: 'A cripta é interior. A volta pela colônia fica para o fim.', kids: 'Curto e fácil.',
+    care: 'De segunda a sexta abre das 10h às 17h; sábados, domingos e feriados, até as 15h (vá de manhã). Fecha em 1 e 6 de janeiro, 25 e 26 de dezembro, Domingo de Ramos e Sexta-feira Santa.',
   },
   {
     id: 'penedes', info: ['sant-sadurni'], title: 'Cava em Sant Sadurní d’Anoia', cover: 'passeio-penedes', access: 1, total: 'dia inteiro', there: '4–5 h', seasons: [],
@@ -264,7 +266,7 @@ export const dayTrips: DayTrip[] = [
       ['17:00', 'Trem de volta para casa.'],
     ]),
     book: 'Visita à vinícola, sempre com hora marcada. Muitas não recebem no domingo à tarde.', rain: 'Ideal: as caves são subterrâneas.', kids: 'Pouco indicado.',
-    care: 'Entre a estação e algumas vinícolas há dois a três quilômetros. Escolha uma a que se chegue a pé.',
+    care: 'Algumas vinícolas ficam a poucos minutos da estação e outras a um bom trecho: confira a distância antes de reservar, para chegar a pé.',
   },
   {
     id: 'vic', title: 'Vic em dia de mercado', cover: 'passeio-vic', access: 1, total: 'dia inteiro', there: '4 h', seasons: [],
@@ -272,29 +274,30 @@ export const dayTrips: DayTrip[] = [
     summary: 'Uma das praças mais bonitas da Catalunha, um templo romano e embutidos com fama merecida.',
     plan: p('leve', [
       ['09:20', 'Ônibus direto para Vic a partir de Fabra i Puig (1 h 05, a cada 20 minutos enquanto durarem as obras da R3).'],
-      ['10:45', 'Plaça Major e mercado, nos dias em que há.', '1 h'],
+      ['10:45', 'Plaça Major e o mercado, às terças e aos sábados.', '1 h'],
       ['11:45', 'Templo romano e Catedral.', '1 h'],
       ['13:00', 'Almoço, com llonganissa de Vic.', '1 h 30'],
-      ['14:45', 'Museu de arte medieval ou ruas do centro.', '1 h 15'],
+      ['14:45', 'Museu de arte medieval (MEV, 8,50 € em dezembro de 2026) ou ruas do centro.', '1 h 15'],
       ['16:15', 'Ônibus direto de volta para casa. Há partidas até as 22h.'],
     ]),
     book: 'Nada, fora dos dias de grandes feiras.', rain: 'O museu episcopal é um dos melhores de arte românica.', kids: 'O mercado sim, o museu depende.',
-    care: 'Enquanto durarem as obras da R3, o trajeto é feito de ônibus até La Garriga e depois de trem. O fim está previsto para o primeiro trimestre de 2027.',
+    care: 'O museu fecha às segundas-feiras. O trem (R3) está em obras, com ônibus substituto; o fim está previsto para o primeiro trimestre de 2027.',
   },
   {
     id: 'cardona', title: 'Cardona: castelo e montanha de sal', cover: 'passeio-cardona', access: 3, total: 'dia inteiro', there: '4–5 h', seasons: [],
-    stops: [{ name: 'Castelo de Cardona', lat: 41.9145, lng: 1.6845 }, { name: 'Parque Cultural da Montanha de Sal', lat: 41.9083, lng: 1.6722 }],
+    // A programação começa pela montanha de sal; a ordem de `stops` é usada pelo planejador.
+    stops: [{ name: 'Castelo de Cardona', lat: 41.9145, lng: 1.6845 }, { name: 'Parque Cultural da Montanha de Sal', lat: 41.9053, lng: 1.6731 }], pinOrder: [1, 0],
     summary: 'Uma fortaleza no alto e galerias de sal por baixo. Diferente de tudo o resto neste guia.',
     plan: p('normal', [
       ['08:45', 'Saída de casa, de carro.'],
-      ['10:30', 'Montanha de sal, em visita guiada.', '1 h 15'],
-      ['12:15', 'Centro medieval.', '45 min'],
+      ['10:15', 'Castelo (6 €) e igreja de Sant Vicenç.', '1 h'],
+      ['11:30', 'Montanha de sal, em visita guiada (adulto 12,75 €). Ajuste o dia ao horário que você reservar.', '1 h 15'],
       ['13:15', 'Almoço em Cardona.', '1 h 30'],
-      ['15:00', 'Castelo e igreja de Sant Vicenç.', '1 h 15'],
-      ['16:30', 'Volta para casa.'],
+      ['15:00', 'Centro medieval.', '1 h'],
+      ['16:15', 'Volta para casa.'],
     ]),
     book: 'Visita à montanha de sal, com hora marcada.', rain: 'A mina é coberta e o castelo também tem interior.', kids: 'Muito bom: castelo e mina.',
-    care: 'Dentro da mina está fresco. Leve um casaco, mesmo no verão.',
+    care: 'O castelo e a montanha de sal não abrem às segundas-feiras (salvo feriados). Aos domingos e feriados, o castelo fecha às 15h, e a bilheteria meia hora antes. Dentro da mina está fresco: leve um casaco, mesmo no verão.',
   },
 ]
 

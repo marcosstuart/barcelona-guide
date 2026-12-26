@@ -1,4 +1,5 @@
-import { Suspense, lazy, useState } from 'react'
+import { useState } from 'react'
+import LazyMap from '../components/LazyMap'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { TransitSteps } from '../components/TransitSteps'
@@ -6,7 +7,6 @@ import { Icon } from '../components/ui'
 import { busStop, home } from '../data/home'
 import { useTitle } from '../lib'
 
-const MapView = lazy(() => import('../components/MapView'))
 const dest = encodeURIComponent(home.street)
 const Src = ({ href }: { href: string }) => <a href={href} target="_blank" rel="noreferrer">Fonte</a>
 
@@ -58,9 +58,7 @@ export default function Arrive() {
           <p><strong>Na volta para o aeroporto</strong>, o Aerobús não pega passageiros em Plaça Universitat. Pegue o ônibus em Plaça Catalunya ou no Carrer Sepúlveda. <Src href="https://aerobusbarcelona.es/en/faqs/" /></p>
         </div>
         <div className="where-map">
-          <Suspense fallback={null}>
-            <MapView label="Mapa: do ponto do Aerobús até em casa" fitZoom={17} labelZoom={15} pins={[{ key: 'bus', name: 'Ponto do Aerobús', label: '1', lat: busStop.lat, lng: busStop.lng }, { key: 'home', name: 'Casa', label: '2', lat: home.lat, lng: home.lng }]} />
-          </Suspense>
+          <LazyMap label="Mapa: do ponto do Aerobús até em casa" fitZoom={17} labelZoom={15} pins={[{ key: 'bus', name: 'Ponto do Aerobús', label: '1', lat: busStop.lat, lng: busStop.lng }, { key: 'home', name: 'Casa', label: '2', lat: home.lat, lng: home.lng }]} />
         </div>
       </section>
 
