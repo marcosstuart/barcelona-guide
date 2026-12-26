@@ -121,7 +121,7 @@
 .btn:active, .chip:active, .fb-open:active { opacity: .75; }
 /* Área de toque: links no meio do texto ganham altura de toque sem mexer na linha (o preenchimento vertical de um elemento em linha não empurra nada). */
 @media (max-width: 1023px) {
-  main p > a:not(.btn), main dd > a:not(.btn), main small > a, main li > a:not(.btn):not([class]), .info-fact > a, .credit a { padding-block: 13px; margin-block: -13px; }
+  main p > a:not(.btn), main dd > a:not(.btn), main small > a, .items li > a:not(.btn), .tips-page li > a:not(.btn), .sight-look li > a:not(.btn), .info-fact > a, .credit a { padding-block: 13px; margin-block: -13px; }
   .crumbs a, .ph-bar .back { min-height: 44px; display: inline-flex; align-items: center; }
   .seen-row p a { padding-block: 11px; margin-block: -7px; }
 }
