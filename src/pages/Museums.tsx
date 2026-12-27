@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useDataFilters } from '../components/data-filters'
 import { FilterBar, options, useFilters } from '../components/FilterBar'
 import { MapBlock, googleMaps } from '../components/MapBlock'
 import { PageHeader } from '../components/PageHeader'
@@ -77,9 +78,10 @@ export default function Museums() {
   const { search } = useLocation()
   const navigate = useNavigate()
   const [ask, setAsk] = useState<{ key: string } | null>(null)
-  const type = f.get('tipo'), sunday = f.flag('domingo'), kids = f.flag('criancas'), left = f.flag('falta'), byZone = f.flag('bairro')
+  const type = f.get('tipo'), sunday = f.flag('domingo'), left = f.flag('falta'), byZone = f.flag('bairro')
   const { seen } = useSaved()
-  const list = museums.filter(m => (!type || m.type === type) && (!sunday.on || m.free.firstSunday) && (!kids.on || m.kids) && (!left.on || !seen.includes(`museu/${m.id}`)) && found(f.q, text(m)))
+  const data = useDataFilters(f, ['gratis', 'ate15', 'criancas'], true, { gratis: 'Sempre grátis' })
+  const { list, missing } = data.apply(museums, m => `museu/${m.id}`, m => (!type || m.type === type) && (!sunday.on || m.free.firstSunday) && (!left.on || !seen.includes(`museu/${m.id}`)) && found(f.q, text(m)))
   const n = (m: Museum) => museums.indexOf(m) + 1
   const toMap = (key: string) => { setAsk({ key }); navigate({ search, hash: 'mapa' }) }
   // Limpar tira os filtros e a busca, mas mantém a ordem escolhida.
@@ -94,7 +96,8 @@ export default function Museums() {
       <Paged parts={parts}>
       <div className="wrap">
       <MainList id="museus" title="Os museus" bar={<FilterBar q={f.q} onQ={f.onQ} categories={f.pick('tipo', options(museumTypes))}
-          toggles={[{ label: 'Grátis no 1.º domingo', ...sunday }, { label: 'Bom com crianças (sugestão)', ...kids }, { label: 'Ainda não vi', ...left }]}
+          duration={data.duration} note={missing}
+          toggles={[data.toggles[0], { label: 'Grátis no 1.º domingo', ...sunday }, ...data.toggles.slice(1), { label: 'Ainda não vi', ...left }]}
           order={{ value: byZone.on ? 'bairro' : 'tema', onChange: v => { if ((v === 'bairro') !== byZone.on) byZone.toggle() }, options: [{ value: 'tema', label: 'Por tema' }, { value: 'bairro', label: 'Por bairro' }] }}
           count={list.length} noun={['museu', 'museus']} clear={clear} />}>
         {byZone.on ? museumZones.map(z => ({ z, some: list.filter(m => m.zone === z.id) })).filter(g => g.some.length > 0).map(({ z, some }) => (

@@ -73,11 +73,13 @@
   .fb-selects .fb-label { margin: 0; }
 }
 .fb-panel .chips { width: auto; flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
-.fb-panel .chip { min-height: 40px; padding: 6px 12px; font-size: .9375rem; }
+.fb-panel .chip { min-height: 44px; padding: 6px 12px; font-size: .9375rem; }
 .fb-end { display: flex; justify-content: flex-end; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
 .fb-end .btn { min-height: 44px; padding-block: 8px; }
 .fb-on { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.fb-on button { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 40px; padding: 6px 10px 6px 12px; border: 1px solid var(--clay); border-radius: var(--r); background: var(--clay-tint); color: var(--clay-dark); font-size: .9375rem; font-weight: 550; line-height: 1.25; text-align: left; }
+.fb-on button { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 44px; padding: 6px 10px 6px 12px; border: 1px solid var(--clay); border-radius: var(--r); background: var(--clay-tint); color: var(--clay-dark); font-size: .9375rem; font-weight: 550; line-height: 1.25; text-align: left; }
+.fb-on .fb-clear { border-color: transparent; background: none; text-decoration: underline; text-underline-offset: .2em; }
+.empty .fb-on { margin-bottom: 14px; }
 .fb-on .icon { width: 16px; height: 16px; }
 .fb .count { margin-top: 14px; }
 

@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { placeCard } from '../cards'
 import { Cards } from '../components/Card'
 import { Ficha, around } from '../components/Ficha'
+import { useDataFilters } from '../components/data-filters'
 import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
 import { DayRoute, KmlDownload } from '../components/GoogleMaps'
 import { Notice } from '../components/Notice'
@@ -29,7 +30,8 @@ export default function DayTrips() {
   const f = useFilters()
   const { fav } = useSaved()
   const when = f.get('epoca') as SeasonId | '', size = f.get('duracao'), favs = f.flag('favoritos')
-  const list = dayTrips.filter(t => f.byCar(t.access) && (!when || !t.seasons.length || t.seasons.includes(when)) && (!size || t.total === size)
+  const data = useDataFilters(f, ['gratis', 'ate15', 'criancas', 'coberto'])
+  const { list, missing } = data.apply(dayTrips, t => `passeio/${t.id}`, t => f.byCar(t.access) && (!when || !t.seasons.length || t.seasons.includes(when)) && (!size || t.total === size)
     && (!favs.on || fav.includes(`passeio/${t.id}`)) && f.hit(`/passeios/${t.id}`, t.title, t.summary, ...t.stops.map(s => s.name)))
   return (
     <>
@@ -38,7 +40,7 @@ export default function DayTrips() {
       </PageHeader>
       <Paged parts={[{ id: 'passeios', title: 'Os passeios' }, { id: 'noite', title: 'Melhor com uma noite fora' }, { id: 'niveis', title: 'Sem carro?' }]}>
       <div className="wrap">
-        <MainList id="passeios" title="Lista de passeios" bar={<FilterBar q={f.q} onQ={f.onQ} duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} fav={favs} count={list.length} noun={['passeio', 'passeios']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />}>
+        <MainList id="passeios" title="Lista de passeios" bar={<FilterBar q={f.q} onQ={f.onQ} duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} toggles={data.toggles} fav={favs} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} count={list.length} noun={['passeio', 'passeios']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />}>
           <Cards items={list.map(outingCard)} />
         </MainList>
 
