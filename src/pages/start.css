@@ -105,3 +105,5 @@
 .agenda-group span { display: block; }
 .agenda-group .agenda-facts { margin-top: -6px; color: var(--soft); font-size: .9375rem; }
 .agenda > .fine { margin-top: 16px; }
+.agenda-page > .day-block { margin-top: 20px; }
+.agenda-page > .actions { margin-top: 24px; }

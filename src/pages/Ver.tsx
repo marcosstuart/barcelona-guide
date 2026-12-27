@@ -41,7 +41,7 @@ export default function Ver() {
             </Link></li>
           ))}
         </ul>
-        <Shortcuts links={[{ to: '/hoje', icon: 'sun', label: 'Hoje', name: 'O que fazer hoje' }, { to: '/perto', icon: 'pin', label: 'Perto' }]} />
+        <Shortcuts links={[{ to: '/hoje', icon: 'sun', label: 'Hoje', name: 'O que fazer hoje' }, { to: '/agenda', icon: 'sun', label: 'Agenda', name: 'Agenda da cidade' }, { to: '/perto', icon: 'pin', label: 'Perto' }]} />
       </div>
     </>
   )

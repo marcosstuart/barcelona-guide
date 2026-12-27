@@ -59,6 +59,7 @@ const pages: Page[] = [
   page('ver', 'O que ver', 'Por onde começar: Barcelona, museus, passeios e destinos fora da cidade, e festas.'),
   page('fora', 'Fora de Barcelona', 'Passeios de um dia e destinos na Catalunha, com ou sem carro.'),
   { ...page('hoje', 'O que fazer hoje', 'O que está aberto, o que é grátis e o que acontece hoje em Barcelona.'), hidden: true },
+  { ...page('agenda', 'Agenda da cidade', 'Feiras, festas, música e outras atividades com data marcada em Barcelona: hoje, no fim de semana ou no dia que você escolher.'), hidden: true },
   { ...page('perto', 'Perto', 'Os lugares do guia, do mais perto ao mais longe.'), hidden: true },
   page('lugares', 'Barcelona, 22 lugares', 'Os 22 lugares do guia de Barcelona, por categoria e por tema.'),
   page('mapa', 'Mapa', 'Os lugares do guia no mapa de Barcelona.'),
@@ -124,7 +125,7 @@ const manifestFile = join(dist, '.vite/manifest.json')
 const manifest = JSON.parse(readFileSync(manifestFile, 'utf8')) as Record<string, Chunk>
 const base = /<script type="module"[^>]* src="(.*?)assets\//.exec(shell)?.[1] ?? '/'
 const sources: [RegExp, string][] = [
-  [/^$/, 'Home'], [/^(ver|fora)$/, 'Ver'], [/^(hoje|perto)$/, 'Today'], [/^favoritos$/, 'Favorites'], [/^lugares$/, 'Explore'], [/^(catalunha\/)?mapa$/, 'MapPage'], [/^tres-dias/, 'Days'], [/^lugar\//, 'PlacePage'], [/^chegar$/, 'Arrive'], [/^passeios/, 'DayTrips'], [/^roteiros/, 'Trips'],
+  [/^$/, 'Home'], [/^(ver|fora)$/, 'Ver'], [/^(hoje|agenda|perto)$/, 'Today'], [/^favoritos$/, 'Favorites'], [/^lugares$/, 'Explore'], [/^(catalunha\/)?mapa$/, 'MapPage'], [/^tres-dias/, 'Days'], [/^lugar\//, 'PlacePage'], [/^chegar$/, 'Arrive'], [/^passeios/, 'DayTrips'], [/^roteiros/, 'Trips'],
   [/^minha-viagem$/, 'MyTrips'], [/^minha-viagem\//, 'MyTrip'], [/^comida/, 'Food'], [/^museus$/, 'Museums'], [/^ja-vi$/, 'Seen'], [/^festas/, 'Traditions'], [/^dicas$/, 'Tips'], [/^buscar$/, 'Search'], [/^creditos$/, 'Credits'], [/^catalunha($|\/(categoria|rotas|calendario))/, 'Beyond'], [/^catalunha\//, 'PlacePage'],
 ]
 function links(route: string) {
@@ -156,7 +157,7 @@ function links(route: string) {
   ]
 }
 /** Páginas que dependem do que está no aparelho (o planejador) ou que não devem ter o texto no HTML (o endereço de casa e as distâncias a partir dela). */
-const clientOnly = /^(minha-viagem|chegar|hoje|perto)/
+const clientOnly = /^(minha-viagem|chegar|hoje|agenda|perto)/
 
 async function render(p: Page) {
   const image = site ? `${site}/${p.image ?? 'images/og.jpg'}` : ''

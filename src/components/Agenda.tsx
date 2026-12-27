@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { addDays, agenda, byType, eventsOn, lastDay, weekendOf, whenText } from '../agenda'
-import { dayTitle } from '../today'
+import { dayTitle, momentOf } from '../today'
 
 type View = 'hoje' | 'fds' | 'data'
 const br = (iso: string) => iso.split('-').reverse().join('/')
@@ -41,4 +41,10 @@ export function Agenda({ today }: { today: string }) {
       <p className="fine">Atualizada em {br(agenda.updated)}{last > today && `, com atividades até ${br(last)}`}. {sources.length > 0 && `Pistas: ${sources.join(', ')}. `}Os textos são do guia; cada título leva à página oficial.</p>
     </section>
   )
+}
+
+/** A agenda na página própria: a data de Barcelona, lida no navegador. */
+export default function AgendaToday() {
+  const [today] = useState(() => momentOf(new Date()).date)
+  return <Agenda today={today} />
 }

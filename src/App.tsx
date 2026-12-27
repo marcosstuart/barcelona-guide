@@ -32,7 +32,7 @@ const Seen = lazy(() => import('./pages/Seen'))
 const verPage = () => import('./pages/Ver')
 const Ver = lazy(verPage), Away = page(verPage, 'Away')
 const todayPage = () => import('./pages/Today')
-const Today = lazy(todayPage), Near = page(todayPage, 'Near')
+const Today = lazy(todayPage), Near = page(todayPage, 'Near'), AgendaPage = page(todayPage, 'AgendaPage')
 const Favorites = lazy(() => import('./pages/Favorites'))
 const MapPage = lazy(() => import('./pages/MapPage'))
 const MyTrips = lazy(() => import('./pages/MyTrips'))
@@ -41,7 +41,7 @@ const MyTrip = lazy(() => import('./pages/MyTrip'))
 /** A barra: embaixo no celular, no topo em telas largas. `has`: as páginas de dentro, que também a acendem. */
 const nav: { to: string; label: string; icon: IconName; has: RegExp }[] = [
   { to: '/', label: 'Início', icon: 'home', has: /^\/$/ },
-  { to: '/ver', label: 'O que ver', icon: 'grid', has: /^\/(ver|hoje|perto|lugares|lugar|museus|fora|passeios|catalunha|festas|tradicoes)(\/|$)/ },
+  { to: '/ver', label: 'O que ver', icon: 'grid', has: /^\/(ver|hoje|agenda|perto|lugares|lugar|museus|fora|passeios|catalunha|festas|tradicoes)(\/|$)/ },
   { to: '/mapa', label: 'Mapa', icon: 'map', has: /^\/(catalunha\/)?mapa$/ },
   { to: '/comida', label: 'Comer', icon: 'cup', has: /^\/(comida|comer)(\/|$)/ },
   { to: '/minha-viagem', label: 'Minha viagem', icon: 'trip', has: /^\/(minha-viagem|roteiros|tres-dias|favoritos|ja-vi)(\/|$)/ },
@@ -93,6 +93,7 @@ export default function App() {
               <Route path="/ver" element={<Ver />} />
               <Route path="/fora" element={<Away />} />
               <Route path="/hoje" element={<Today />} />
+              <Route path="/agenda" element={<AgendaPage />} />
               <Route path="/perto" element={<Near />} />
               <Route path="/lugares" element={<Explore />} />
               <Route path="/mapa" element={<MapPage key="city" scope="city" />} />

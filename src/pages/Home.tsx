@@ -55,7 +55,7 @@ export default function Home() {
           <p>O guia de Barcelona para os amigos que ficam aqui em casa.</p>
           <ul>
             <Go to="/chegar" icon="home" title="Chegar em casa" text="Do aeroporto até a porta" />
-            <Go to="/hoje" icon="sun" title="O que fazer hoje" text="O que está aberto, grátis e perto" />
+            <Go to="/hoje" icon="sun" title="O que fazer hoje" text="O que está aberto, grátis, perto e a agenda da cidade" />
             {trip ? <Go to={trip.to} icon="trip" title={`Sua viagem: ${trip.name}`} text={trip.note} /> : <Go to="/tres-dias" icon="days" title="Três dias prontos" text="É só seguir, ou mudar" />}
             <Go to="/comida" icon="cup" title="Onde comer" text="O que provar e onde" />
           </ul>
