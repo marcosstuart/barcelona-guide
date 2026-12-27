@@ -1,6 +1,6 @@
 /** Minha viagem: viagens guardadas só neste dispositivo, e o código de partilha por link. */
 import { useSyncExternalStore } from 'react'
-import { WHY, endpointOk, isDate, isPlace as okPlace, isTime, bases, routeById } from './engine.ts'
+import { WHY, endpointOk, isDate, isPlace as okPlace, isTime, bases, routeById, settle } from './engine.ts'
 import type { Trip } from './types'
 
 const KEY = 'barcelona-guide-viagens'
@@ -75,7 +75,7 @@ export function clean(v: any): Trip | null {
     ...(endpointOk(d?.de) ? { de: d.de } : {}),
     ...(endpointOk(d?.ate) ? { ate: d.ate } : {}),
     ...(d?.fixa ? { fixa: true } : {}),
-    ...(Array.isArray(d?.mud?.antes) && typeof d.mud.txt === 'string' && d.mud.antes.every((k: unknown) => typeof k === 'string') ? { mud: { antes: d.mud.antes.slice(0, 100), txt: d.mud.txt.slice(0, 300) } } : {}),
+    ...(d?.pedida ? { pedida: true } : {}),
     ...(Array.isArray(d?.choice) ? { choice: d.choice.filter(okPlace) } : {}),
     stops: (Array.isArray(d?.stops) ? d.stops : []).filter((s: any) => s && okPlace(s.p)).slice(0, 100).map((s: any, j: number) => {
       // O link não leva as chaves: saem da posição, para o mesmo link dar sempre os mesmos eventos de calendário.
@@ -90,15 +90,19 @@ export function clean(v: any): Trip | null {
         ...(Number.isFinite(s.rmin) && s.rmin > 0 ? { rmin: Math.round(s.rmin) } : {}),
         ...(s.fora === true ? { fora: true } : {}),
         ...(isTime(s.rat) ? { rat: s.rat } : {}),
+        ...(isTime(s.rat0) ? { rat0: s.rat0 } : {}),
         ...(okStep(s.rs) ? { rs: s.rs } : {}),
         ...(whole(s.de, v.days.length) ? { de: s.de } : {}),
       }
     }),
   }))
+  // a ordem da pessoa: a guardada na viagem ou, nas salvas pela versão anterior, a de cada dia
+  const keys = (x: any): string[] | undefined => (Array.isArray(x) && x.every((k: unknown) => typeof k === 'string') ? x.slice(0, 100) : undefined)
+  const old = v.days.some((d: any) => keys(d?.mud?.antes)), minha: string[][] | undefined = Array.isArray(v.minha) ? days.map((_: unknown, i: number) => keys(v.minha[i]) ?? []) : old ? days.map((d: any, i: number) => keys(v.days[i]?.mud?.antes) ?? d.stops.map((s: any) => s.k)) : undefined
   const done: Trip['done'] = {}
   if (v.done && typeof v.done === 'object') for (const [k, s] of Object.entries(v.done)) if (seen.has(k) && (s === 'feito' || s === 'pulado')) done[k] = s
   const id = typeof v.id === 'string' && /^[a-z0-9]{4,16}$/.test(v.id) ? v.id : newId(), antes = v.antes ? clean({ ...v.antes, id, antes: undefined }) : null
-  return {
+  return settle({
     v: 1,
     id,
     name: typeof v.name === 'string' && v.name.trim() ? v.name.trim().slice(0, 80) : 'Minha viagem',
@@ -113,13 +117,14 @@ export function clean(v: any): Trip | null {
     ...(v.ordem === 'minha' || v.ordem === 'rota' || v.ordem === 'conflito' ? { ordem: v.ordem } : {}),
     ...(whole(v.people, 21) && v.people > 1 ? { people: v.people } : {}),
     days,
+    ...(minha ? { minha } : {}),
     out: (Array.isArray(v.out) ? v.out : []).filter((o: any, n: number, l: any[]) => o && okPlace(o.p) && l.findIndex(x => x?.p === o.p) === n).slice(0, 100).map((o: any) => ({ p: o.p, why: String(o.why ?? '').slice(0, 200), ...(Number.isFinite(o.min) && o.min >= 5 && o.min <= 1440 ? { min: Math.round(o.min) } : {}), ...(isTime(o.at) ? { at: o.at } : {}), ...(Number.isFinite(o.rmin) && o.rmin > 0 ? { rmin: Math.round(o.rmin) } : {}), ...(o.fora === true ? { fora: true } : {}), ...(o.lock ? { lock: true } : {}), ...(isTime(o.rat) ? { rat: o.rat } : {}), ...(okStep(o.rs) ? { rs: o.rs } : {}), ...(whole(o.d, v.days.length) ? { d: o.d, j: whole(o.j, 100) ? o.j : 0 } : {}) })),
     done,
     ...(typeof v.src === 'string' ? { src: v.src.slice(0, 60) } : {}),
     edited: Number.isFinite(v.edited) ? v.edited : Date.now(),
     ...(v.semrev ? { semrev: true } : {}),
     ...(antes ? { antes } : {}),
-  }
+  })
 }
 
 const b64 = (bytes: Uint8Array) => { let s = ''; bytes.forEach(b => (s += String.fromCharCode(b))); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') }
@@ -173,7 +178,7 @@ export const decodeTrip = (code: string): Trip | null => {
     const v = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(unb64(code)))
     const t = clean({ ...(Array.isArray(v) ? (v[0] === 2 ? expand(v) : null) : v), id: newId(), done: {}, antes: undefined })
     // a explicação de uma troca de ordem é de quem a viu: o link leva a ordem, não a nota
-    t?.days.forEach(d => { delete d.mud })
+    if (t) { delete t.minha; settle(t) }
     return t
   } catch { return null }
 }

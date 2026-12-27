@@ -4,7 +4,7 @@ import { DayRoute } from '../../components/GoogleMaps'
 import { Notice } from '../../components/Notice'
 import { TransitSteps } from '../../components/TransitSteps'
 import { Block8, Icon } from '../../components/ui'
-import { addDay, addStop, autoMinutes, bases, closedOn, dayAdvice, dropAct, fixes, freeOrder, keepOrder, museumPlaces, orderNote, places, isTime, mark, moveStop, moveToDay, optionPrice, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
+import { addDay, addStop, autoMinutes, bases, closedOn, dayAdvice, dropAct, fixes, freeOrder, keepOrder, museumPlaces, orderNote, places, isTime, mark, moveStop, moveToDay, optionPrice, orderMode, orderNotes, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
 import { mapDay } from '../export'
 import { QuietMark } from '../../components/StateMark'
 import type { PlanDay, State, Trip } from '../types'
@@ -274,10 +274,10 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
     } catch { return { list: [], order: false } }
   }, [trip, i, readOnly, past, props.hoje])
   const reorder = () => {
-    let same = false, left: ReturnType<typeof fixes> = [], note = ''
-    apply(t => { const r = organise(t, i, props.hoje); same = r === t; left = fixes(r, i, props.hoje); note = orderNote(r, i) ?? ''; return r }, () => {
+    let same = false, keeps = false, left: ReturnType<typeof fixes> = [], note = ''
+    apply(t => { const r = organise(t, i, props.hoje); same = r === t; keeps = same && !!orderNote(t, i); left = fixes(r, i, props.hoje); note = orderNote(r, i) ?? ''; return r }, () => {
       const how = left.map(f => f.actions[0].label).join('; ')
-      return `${same ? (left.length ? `A ordem não resolve os horários do dia ${i + 1}.` : `Nada mudou: nenhuma outra ordem resolve os horários do dia ${i + 1}, sem mexer no que você marcou ou bloqueou.`) : `Dia ${i + 1}: ${note || 'mudei a ordem para os horários fecharem.'}`}${how ? ` ${same ? 'O que resolve' : 'Ainda falta'}: ${how}. Os botões estão na linha de cada parada.` : ''}`
+      return `${keeps && !left.length ? `Dia ${i + 1}: a ordem já é a menor mudança que resolve os horários de agora.` : same ? (left.length ? `A ordem não resolve os horários do dia ${i + 1}.` : `Nada mudou: nenhuma outra ordem resolve os horários do dia ${i + 1}, sem mexer no que você marcou ou bloqueou.`) : `Dia ${i + 1}: ${note || 'voltou à sua ordem, que não tem conflito de horário.'}`}${how ? ` ${same ? 'O que resolve' : 'Ainda falta'}: ${how}. Os botões estão na linha de cada parada.` : ''}`
     })
   }
   const inTrip = new Set(trip.days.flatMap(d => d.stops.map(s => s.p)))
@@ -296,7 +296,9 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
   const atStops = day.warns.filter(w => w.stop && w.level === 'atencao' && visits.some(v => v.stop.k === w.stop))
   const tight = visits.filter(v => !v.status && nofitOf(day, v.stop.k).length), told = new Set(tight.flatMap(v => nofitOf(day, v.stop.k)))
   const elsewhere = day.warns.filter(w => !told.has(w)).filter(w => !w.stop || !visits.some(v => v.stop.k === w.stop))
-  const useful = usefulBases(trip), advice = dayAdvice(trip, i), moved = orderNote(trip, i)
+  const useful = usefulBases(trip), advice = dayAdvice(trip, i)
+  // a parada que mudou de dia é explicada nos dois: de onde saiu e aonde chegou
+  const moved = useMemo(() => orderNotes(trip).filter(x => x.day === i || x.from === i), [trip, i]), byRoute = orderMode(trip) === 'rota' && !raw.pedida
   // partida e chegada do dia: só quando o dia começa ou acaba em Barcelona, onde o guia tem os trajetos
   const fromHome = (i ? trip.days[i - 1].sleep : trip.from) === 'barcelona', toHome = (last ? trip.to : raw.sleep) === 'barcelona'
   const points = useMemo(() => [...places, ...museumPlaces].filter(p => p.bcn).sort((a, b) => a.nome.localeCompare(b.nome, 'pt')), [])
@@ -335,14 +337,14 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
             <p className="fine">O percurso e os horários do dia contam a partir destes pontos. Para um hotel, uma estação ou um restaurante, escolha o lugar do guia mais perto. O guia não guarda endereços digitados.</p>
           </details>
         )}
-        {moved && (
+        {moved.length > 0 && (
           <div className="notice notice-dica mv-moved" role="status">
-            <strong>Mudei a ordem deste dia.</strong> {moved}
-            {!readOnly && <span className="actions"><button type="button" className="btn" onClick={() => apply(t => keepOrder(t, i), `Dia ${i + 1}: voltou à sua ordem. O planejador não muda mais a ordem deste dia; os avisos de horário aparecem em cada parada.`)}>Manter minha ordem</button></span>}
+            <strong>{byRoute ? 'Mudei a ordem para encurtar o percurso.' : moved.every(x => x.day === i && x.from === i) ? 'Mudei a ordem deste dia.' : 'Mudei paradas de dia.'}</strong>{moved.length === 1 ? ` ${moved[0].txt}` : <ul>{moved.map(x => <li key={x.k}>{x.txt}</li>)}</ul>}
+            {!readOnly && <span className="actions"><button type="button" className="btn" onClick={() => apply(t => keepOrder(t), 'A viagem voltou à sua ordem, e o planejador não a muda mais sozinho. Os avisos de horário aparecem em cada parada.')}>Manter minha ordem</button></span>}
           </div>
         )}
         {raw.fixa && !readOnly && (
-          <p className="fine mv-kept">Você escolheu manter a sua ordem neste dia. <button type="button" className="mv-link" onClick={() => apply(t => freeOrder(t, i), `Dia ${i + 1}: o planejador voltou a poder ajustar a ordem.`)}>Deixar o planejador ajustar</button></p>
+          <p className="fine mv-kept">Você escolheu manter a sua ordem. <button type="button" className="mv-link" onClick={() => apply(t => freeOrder(t, props.hoje), 'O planejador voltou a poder ajustar a ordem.')}>Deixar o planejador ajustar</button></p>
         )}
         <dl className="mv-totals">
           <div><dt>Visitas</dt><dd>{dur(day.visitMin)}</dd></div>

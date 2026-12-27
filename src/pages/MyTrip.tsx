@@ -4,7 +4,7 @@ import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Icon } from '../components/ui'
 import { useTitle } from '../lib'
-import { costText, dayChanges, downgrade, fewerDays, forget, isoDate, lastDate, mark, organise, outdated, patchTrip, plan, progress, putOff, restore, today, upgrade } from '../planner/engine'
+import { costText, dayChanges, downgrade, fewerDays, forget, isoDate, lastDate, mark, orderMode, organise, outdated, patchTrip, plan, progress, putOff, restore, today, upgrade } from '../planner/engine'
 import { decodeTrip, saveTrip, tripUrl, useTrip } from '../planner/store'
 import type { Plan, Trip } from '../planner/types'
 import DayView, { PutOff, postponeStop, stopDomId } from '../planner/ui/DayView'
@@ -104,7 +104,9 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
       setChanges(null)
       setHistory(h => [...h.slice(-19), before])
       setError('')
-      setStatus(typeof msg === 'function' ? msg() : msg ?? '', true)
+      // um ajuste pode fazer o conflito desaparecer, ou pedir outra mudança: diz o que aconteceu com a ordem
+      const seq = (t: Trip) => t.days.flatMap(d => d.stops.map(s => s.k)).join(), again = typeof msg === 'string' && before.minha && next.ordem === before.ordem && seq(next) !== seq(before) && !next.days.some((d, i) => d.fixa && !before.days[i]?.fixa)
+      setStatus(typeof msg === 'function' ? msg() : (msg ?? '') + (again ? (next.minha ? ' A ordem foi ajustada de novo: o motivo está no alto do dia.' : seq(next) === before.minha!.flat().join() ? ' A ordem voltou a ser a sua: o conflito que pedia a mudança já não existe.' : '') : ''), true)
       return true
     } catch (e) {
       console.warn(e)
@@ -155,11 +157,14 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
 
   const reorganise = () => {
     const before = current.current
-    let same = false
-    if (!apply(t => { const r = organise(t, undefined, hoje); same = r === t; return r }, () => same ? 'Nada mudou: o guia não encontrou uma distribuição melhor do que esta, mantendo as bases, a sua ordem e o que você bloqueou ou marcou.' : 'Mudei paradas de dia. O que mudou e por quê está no alto da página.')) return
+    let same = false, ch: ReturnType<typeof dayChanges> | null = null
+    if (!apply(t => { const r = organise(t, undefined, hoje); same = r === t; ch = same ? null : dayChanges(t, r); return r }, () => {
+      if (same) return before.minha ? 'Nada mudou: com os ajustes de agora, a ordem já é a menor mudança que resolve. O motivo está no alto do dia.' : `Nada mudou: o guia não encontrou uma distribuição melhor do que esta, mantendo ${orderMode(before) === 'minha' ? 'a sua ordem, ' : ''}as bases e o que você bloqueou ou marcou. Se uma parada não cabe, o aviso e as saídas estão na linha dela.`
+      return `${ch!.back ? 'A viagem voltou à sua ordem.' : ch!.moved.length ? 'Mudei paradas de dia.' : ch!.order.length ? 'Mudei a ordem de paradas.' : 'Refiz a distribuição da viagem.'} O que mudou e por quê está no alto da página.`
+    })) return
     setStale('')
     if (same) return
-    setChanges(dayChanges(before, current.current))
+    setChanges(ch)
     setTimeout(() => { const el = document.getElementById('mv-changes'); el?.focus({ preventScroll: true }); el?.scrollIntoView({ block: 'center' }) }, 50)
   }
   const toNew = () => {
@@ -258,13 +263,13 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
             )}
           </ExportActions>
           {link && <label className="mv-field mv-linkbox"><span>Link da viagem</span><input readOnly value={link} onFocus={e => e.target.select()} /></label>}
-          {!readOnly && <div id="mv-settings" hidden={!settings}><p className="fine" id="mv-organise-help">Reorganizar pode passar paradas de um dia para outro, para tudo caber, e diz depois o que mudou. Paradas e dias bloqueados, durações e horas marcadas ficam como estão, e o que já foi feito também. O que você muda de dia ou de ordem fica onde pôs.{(trip.src || trip.days.some(d => d.ms)) && ' As bases de dormida e a sequência do roteiro são mantidas.'}{started && !over && ' Os dias que já passaram não mudam.'}</p>{settings && <Settings trip={trip} apply={apply} onChange={setStale} />}
+          {!readOnly && <div id="mv-settings" hidden={!settings}><p className="fine" id="mv-organise-help">Reorganizar pode passar paradas de um dia para outro, para tudo caber, e diz depois o que mudou.{orderMode(trip) === 'minha' && ' A sequência é sempre a sua: só muda onde um dia acaba e o outro começa.'} Paradas e dias bloqueados, durações e horas marcadas ficam como estão, e o que já foi feito também. O que você muda de dia ou de ordem fica onde pôs.{(trip.src || trip.days.some(d => d.ms)) && ' As bases de dormida e a sequência do roteiro são mantidas.'}{started && !over && ' Os dias que já passaram não mudam.'}</p>{settings && <Settings trip={trip} apply={apply} onChange={setStale} />}
             {trip.antes && <div className="mv-version"><p>Esta viagem foi atualizada para a versão corrigida do roteiro. Se voltar à anterior, sai também o que você mudou depois.</p><button type="button" className="btn btn-quiet" onClick={() => apply(downgrade, 'A viagem voltou à versão anterior.')}><Icon name="undo" />Voltar à versão anterior</button></div>}
             {trip.semrev && outdated(trip) && <div className="mv-version"><p>Há uma versão corrigida deste roteiro, com os tempos de visita revistos.</p><button type="button" className="btn btn-quiet" onClick={toNew}>Atualizar para a versão corrigida do roteiro</button></div>}
           </div>}
           {!readOnly && stale && !over && (
             <div className="mv-stale" role="status">
-              <Notice title={`Você mudou ${stale}.`}>Os horários já foram recalculados, mas as paradas continuam nos mesmos dias. <span className="actions"><button type="button" className="btn" onClick={reorganise}>Reorganizar agora</button><button type="button" className="btn btn-quiet" onClick={() => setStale('')}>Deixar como está</button></span></Notice>
+              <Notice title={`Você mudou ${stale}.`}>Os horários já foram recalculados. Reorganizar reparte de novo as paradas com este ajuste. <span className="actions"><button type="button" className="btn" onClick={reorganise}>Reorganizar agora</button><button type="button" className="btn btn-quiet" onClick={() => setStale('')}>Deixar como está</button></span></Notice>
             </div>
           )}
           {!readOnly && !trip.semrev && !over && outdated(trip) && (
@@ -275,7 +280,8 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
               <p><strong>{changes.moved.length ? 'O que mudou de dia, e por quê' : 'O que mudou, e por quê'}</strong></p>
               <ul>
                 {changes.moved.map(m => <li key={`${m.from}-${m.to}-${m.why}`}>Do dia {m.from + 1} para o dia {m.to + 1}: {m.p.map(placeName).join(', ')}, {m.why}.</li>)}
-                {changes.order.map(o => <li key={`o${o.day}`}>Dia {o.day + 1}: {o.txt}</li>)}
+                {changes.back && <li>A ordem voltou a ser a sua: o motivo da mudança já não existe.</li>}
+                {changes.order.map(o => <li key={o.txt}>Dia {o.day + 1}: {o.txt}</li>)}
                 {changes.out.length > 0 && <li>Ficou de fora: {changes.out.map(placeName).join(', ')}. O motivo está no fim da página.</li>}
               </ul>
               <p className="actions"><button type="button" className="btn btn-quiet" onClick={undo}><Icon name="undo" />Desfazer</button><button type="button" className="btn btn-quiet" onClick={() => setChanges(null)}>Fechar</button></p>

@@ -30,7 +30,7 @@ const modeOfRoute = (carro: string): Mode => (carro === 'sim' || carro === 'reco
 
 
 const starts: [Start, string, string][] = [
-  ['livre', 'Escolher lugares', 'Você marca o que quer ver e o guia distribui pelos dias.'],
+  ['livre', 'Escolher lugares', 'Você marca o que quer ver e o guia reparte pelos dias, na ordem em que marcou.'],
   ['roteiro', 'Partir de um roteiro ou passeio', 'Copie um já pronto e mude o que quiser.'],
   ['branco', 'Viagem em branco', 'Só os dias. Os lugares entram depois.'],
 ]

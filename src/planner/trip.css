@@ -243,6 +243,8 @@
 .mv-ends-fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 4px 0 8px; }
 .mv-moved { margin-top: 12px; }
 .mv-moved .actions { display: block; margin-top: 10px; }
+.mv-moved ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.mv-moved li + li { margin-top: 6px; }
 .mv-kept { margin-top: 12px; }
 .mv-order { border: 0; padding: 0; margin: 0; min-width: 0; grid-column: 1 / -1; display: grid; gap: 4px; }
 .mv-order legend { padding: 0; font-size: .875rem; color: var(--soft); margin-bottom: 4px; }
