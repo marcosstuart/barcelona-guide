@@ -18,6 +18,8 @@ export type ActionsProps = {
 export type PageHeaderProps = {
   title: ReactNode
   sub?: ReactNode
+  /** Nota pública de visitantes, com fonte e data */
+  rating?: ReactNode
   /** Do nível mais alto ao mais próximo. Sem trilha: página de primeiro nível do menu. */
   crumbs?: Crumb[]
   /** Sempre voltar a este endereço, em vez de recuar no histórico */
@@ -42,7 +44,7 @@ export function Actions({ id, title, trip, maps, anchor }: ActionsProps) {
 }
 
 /** Cabeçalho único: voltar e trilha, foto de capa, título, subtítulo, crédito e ações. */
-export function PageHeader({ title, sub, crumbs, backTo, photo, cover, actions, children }: PageHeaderProps) {
+export function PageHeader({ title, sub, rating, crumbs, backTo, photo, cover, actions, children }: PageHeaderProps) {
   const navigate = useNavigate()
   const { key } = useLocation()
   const up = backTo ?? crumbs?.at(-1)?.to ?? '/'
@@ -61,6 +63,7 @@ export function PageHeader({ title, sub, crumbs, backTo, photo, cover, actions, 
       <div className="wrap ph-head">
         <h1>{title}</h1>
         {sub && <p className="ph-sub">{sub}</p>}
+        {rating && <p className="ph-rating">{rating}</p>}
         {photo && <Credit photo={photo} />}
         {actions && <Actions {...actions} />}
         {children}

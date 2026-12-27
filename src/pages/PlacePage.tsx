@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import { Stars } from '../ratings'
 import { placeCard, shortName } from '../cards'
 import { dayCard } from '../city-cards'
 import { Ficha, Prose, around } from '../components/Ficha'
@@ -93,6 +94,7 @@ export default function PlacePage() {
       header={{
         title: place.name,
         photo: heroOf(id),
+        rating: <Stars id={id} />,
         sub: cat ? cat.title : away && [group?.title, away.region, away.km && `cerca de ${away.km} km de Barcelona por estrada${driveTime(plannerIds(id)[0] ?? id) ? ` (cerca de ${driveTime(plannerIds(id)[0] ?? id)} de carro, só a ida)` : ''}`].filter(Boolean).join(' · '),
         crumbs: cat ? [{ to: '/lugares', label: 'Barcelona' }, { to: `/lugares?categoria=${cat.id}`, label: cat.short }] : [{ to: '/catalunha', label: 'Catalunha' }, { to: `/catalunha/categoria/${group!.id}`, label: group!.title }],
         actions: { id, title: place.name, maps: points || (away && isFestival(away)) ? undefined : googleMaps(place), trip: trip ? { to: trip, kind: 'lugar' } : undefined },
