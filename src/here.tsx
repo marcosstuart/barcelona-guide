@@ -4,6 +4,10 @@ import type { Point } from './near'
 
 type State = 'parado' | 'explica' | 'procura' | 'negado' | 'erro' | 'ok'
 
+/** A última posição dada, só na memória enquanto o site está aberto: serve à ordem "Mais perto primeiro" das listas. */
+let last: Point | null = null
+export const lastHere = () => last
+
 /** A posição de quem lê: pedida só depois do toque em "Usar agora" e mantida só enquanto a página está aberta. */
 export function useHere() {
   const [state, setState] = useState<State>('parado')
@@ -12,12 +16,12 @@ export function useHere() {
     if (!('geolocation' in navigator)) return setState('erro')
     setState('procura')
     navigator.geolocation.getCurrentPosition(
-      p => { setAt({ lat: p.coords.latitude, lng: p.coords.longitude }); setState('ok') },
-      e => { setAt(null); setState(e.code === e.PERMISSION_DENIED ? 'negado' : 'erro') },
+      p => { last = { lat: p.coords.latitude, lng: p.coords.longitude }; setAt(last); setState('ok') },
+      e => { last = null; setAt(null); setState(e.code === e.PERMISSION_DENIED ? 'negado' : 'erro') },
       { enableHighAccuracy: true, timeout: 12_000, maximumAge: 60_000 },
     )
   }
-  return { at, state, ask, explain: () => setState('explica'), close: () => setState(at ? 'ok' : 'parado'), forget: () => { setAt(null); setState('parado') } }
+  return { at, state, ask, explain: () => setState('explica'), close: () => setState(at ? 'ok' : 'parado'), forget: () => { last = null; setAt(null); setState('parado') } }
 }
 export type Here = ReturnType<typeof useHere>
 

@@ -9,7 +9,7 @@ import { Block8, Icon, Picture } from '../../components/ui'
 import { museumPhoto } from '../../data/museums'
 import { glue, heroOf, setSeen, useSaved, useTitle } from '../../lib'
 import ExportActions from '../ExportActions'
-import { costText, dayAdvice, lastDate, orderNotes, outdated, plan } from '../engine'
+import { costText, dayAdvice, lastDate, modeSummary, orderNotes, outdated, plan, usedMode } from '../engine'
 import { mapDay } from '../export'
 import { saveTrip, tripUrl } from '../store'
 import type { Plan, PlanDay, Trip } from '../types'
@@ -137,7 +137,7 @@ export default function UseView({ trip }: { trip: Trip }) {
   if (!p) return <PageHeader title={trip.name} backTo="/minha-viagem"><p>Não conseguimos calcular os horários desta viagem agora. Ela continua salva; recarregue a página.</p></PageHeader>
 
   const end = safe(() => lastDate(trip), p.days.at(-1)?.date ?? trip.date), stops = countStops(trip)
-  const summary = `${trip.days.length} ${trip.days.length === 1 ? 'dia' : 'dias'}, ${stops} ${stops === 1 ? 'parada' : 'paradas'}, ${trip.mode === 'carro' ? 'de carro' : 'de transporte público'}`
+  const summary = `${trip.days.length} ${trip.days.length === 1 ? 'dia' : 'dias'}, ${stops} ${stops === 1 ? 'parada' : 'paradas'}, ${modeSummary(trip)}`
   const d = day >= 0 ? p.days[day] : undefined
   // o lugar que acabou de entrar pode sair com um toque, enquanto nada mais mudou na viagem
   const before: Trip | undefined = state?.antes?.id === trip.id && state.edited === trip.edited ? state.antes : undefined
@@ -174,7 +174,7 @@ export default function UseView({ trip }: { trip: Trip }) {
                 <section key={day} className="mv-day" aria-labelledby="mvu-title">
                   <header className="mv-day-head">
                     <h2 id="mvu-title" tabIndex={-1}>{d.label}</h2>
-                    <p className="mv-sub">{td?.day === day ? 'Hoje, dia' : 'Dia'} {day + 1} de {trip.days.length}. Saída de {inText(d.from)}. {day === trip.days.length - 1 ? 'Termina em' : 'Dorme em'} {inText(d.to)}.</p>
+                    <p className="mv-sub">{td?.day === day ? 'Hoje, dia' : 'Dia'} {day + 1} de {trip.days.length}. Saída de {d.de ? d.de.nome : inText(d.from)}. {day === trip.days.length - 1 ? 'Termina em' : 'Dorme em'} {inText(d.to)}.{d.ate && ` Chegada do dia em ${d.ate.nome}.`}{d.mode !== trip.mode && ` Neste dia, ${d.mode === 'carro' ? 'de carro' : 'de transporte público'}.`}</p>
                     <DayRoute day={mapDay(trip, d)} of={`dia ${day + 1}`} label="Abrir este dia no Google Maps" fold />
                     {td?.day === day && !next && visitsOf(d).length > 0 && <Notice>Não falta nenhuma parada por hoje.</Notice>}
                     {advice && <Notice kind="dica" title="Conselho do roteiro">{advice}</Notice>}
@@ -187,13 +187,13 @@ export default function UseView({ trip }: { trip: Trip }) {
                       : r.type === 'visit' ? <Stop key={r.stop.k} row={r} n={++n} day={d} edit={edit} now={next?.stop.k === r.stop.k ? (td!.now ? 'Agora' : 'A seguir') : undefined} />
                       : <li key={`x${x}`} className="mvu-leg"><p>{r.type === 'act' ? <><strong>{r.start}</strong> · {r.text}</> : <><strong>{r.start}</strong> · {r.type === 'lunch' ? 'Almoço' : 'Tempo livre'}, {dur(r.min)}{r.text && r.text !== 'Tempo livre' && <small>{r.text}</small>}</>}</p></li>)}
                   </ol>
-                  <CostBox label="Ingressos do dia" cost={d.cost} days={[d]} people={trip.people} />
+                  <CostBox label="Ingressos do dia" cost={d.cost} days={[d]} people={trip.people} kids={trip.kids} />
                 </section>
               ) : (
                 <section aria-label="Visão geral">
                   {general.map(w => <Notice key={w.text} kind="atencao">{w.text}</Notice>)}
                   <Overview days={p.days} goDay={goDay} warns={false} />
-                  <CostBox label="Ingressos da viagem" cost={p.cost} days={p.days} mode={trip.mode} people={trip.people} />
+                  <CostBox label="Ingressos da viagem" cost={p.cost} days={p.days} mode={usedMode(trip)} people={trip.people} kids={trip.kids} />
                   {trip.out.length > 0 && <><h3>Ficou de fora</h3><ul>{trip.out.map(o => <li key={o.p}><strong>{placeName(o.p)}</strong>: {o.why}</li>)}</ul><p>Para repor, toque em {edit}.</p></>}
                 </section>
               )}

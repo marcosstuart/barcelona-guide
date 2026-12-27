@@ -258,3 +258,18 @@
 .mv-order-opt input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--clay); }
 .mv-order-opt span { display: grid; gap: 2px; min-width: 0; }
 .mv-order-opt small { color: var(--soft); font-size: .875rem; line-height: 1.4; }
+
+/* Comparar com a versão anterior: antes e agora lado a lado; no celular, um abaixo do outro */
+.mv-compare { margin: 12px 0 16px; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--sand); }
+.mv-compare h2 { margin: 0 0 6px; font-size: 1.25rem; }
+.mv-compare h3 { margin: 14px 0 4px; font-size: 1rem; }
+.mv-compare h4 { margin: 0 0 4px; font-size: .875rem; color: var(--soft); font-weight: 600; }
+.mv-compare-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+.mv-compare ol { margin: 0; padding-left: 22px; }
+.mv-compare li { padding-block: 3px; }
+.mv-compare-moved { font-weight: 600; }
+.mv-compare-moved small { font-weight: 400; color: var(--clay); }
+@media (max-width: 560px) { .mv-compare-cols { grid-template-columns: 1fr; } }
+.mv-settings-note, .mv-settings .mv-states-line { grid-column: 1 / -1; margin: 0; }
+.mv-states-line { margin: 8px 0 0; }
+@media print { .mv-compare { display: none; } }

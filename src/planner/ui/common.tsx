@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useEffect, useRef, useState, type InputHTMLAttributes } from 'react'
 import { Notice } from '../../components/Notice'
-import { StateMark, stateName } from '../../components/StateMark'
+import '../../components/state-mark.css'
 import { baseOf, costDetail, costOutside, costText, euro, groupText, optionPrice, placeOf } from '../engine'
 import type { Cost, Mode, PlanDay, Row, State, Trip, Warn } from '../types'
 
@@ -11,13 +11,22 @@ const stateHelp: Record<State, string> = {
   confirmado: 'vem de fonte verificável', estimado: 'foi calculado', recomendacao: 'orientação nossa',
   desconhecido: 'não temos o dado; confira', ajustado: 'você escolheu',
 }
-export { StateMark, stateName }
+/** Os quatro estados de um dado, sempre com estes nomes no planejador; "ajustado" é a escolha de quem viaja, não um estado do dado. */
+export const stateName: Record<State, string> = { confirmado: 'Confirmado', estimado: 'Estimado', recomendacao: 'Recomendação do guia', desconhecido: 'Desconhecido', ajustado: 'Ajustado por você' }
+/** Estado de um dado: sempre texto e forma. */
+export const StateMark = ({ state }: { state: State }) => <span className={`mv-st mv-st-${state}`}><i aria-hidden="true" />{stateName[state] ?? state}</span>
+/** Na linha do dia, o que é seguro leva só o sinal (com o nome para leitor de tela); a palavra fica para o que é estimado ou desconhecido. */
+export const QuietMark = ({ state }: { state: State }) => (state === 'estimado' || state === 'desconhecido' ? <StateMark state={state} /> : (
+  <span className={`mv-st mv-st-${state} mv-quiet`} title={stateName[state]}><i aria-hidden="true" /><span className="sr">({stateName[state]})</span></span>
+))
 const calm = (s: State) => s === 'confirmado' || s === 'recomendacao'
 export const Legend = () => (
   <ul className="mv-legend" aria-label="Legenda dos estados">
     {(Object.keys(stateName) as State[]).map(s => <li key={s}>{calm(s) ? <span className={`mv-st mv-st-${s} mv-quiet`}><i aria-hidden="true" />{stateName[s]}</span> : <StateMark state={s} />} <span>{stateHelp[s]}</span></li>)}
   </ul>
 )
+/** A legenda numa linha, para os lugares discretos. */
+export const StatesLine = () => <p className="fine mv-states-line">Estados dos dados: <strong>Confirmado</strong> vem de fonte verificável; <strong>Estimado</strong> foi calculado; <strong>Recomendação do guia</strong> é orientação nossa; <strong>Desconhecido</strong>: não temos o dado, confira.</p>
 
 export const byLevel = (w: Warn[]) => [...w].sort((a, b) => Number(a.level !== 'atencao') - Number(b.level !== 'atencao'))
 export const Warns = ({ list }: { list: Warn[] }) => list.length ? (
@@ -29,7 +38,7 @@ export const Warns = ({ list }: { list: Warn[] }) => list.length ? (
 ) : null
 
 /** Total por adulto, com o que entra na conta e o que ficou de fora. `open`: tudo à vista, para o papel. */
-export function CostBox({ label, cost, days, mode, people, open, extra }: { label: string; cost: Cost; days: PlanDay[]; mode?: Mode; people?: number; open?: boolean; /** Controle que pertence à conta (número de adultos): vai para dentro do detalhe */ extra?: ReactNode }) {
+export function CostBox({ label, cost, days, mode, people, kids, open, extra }: { label: string; cost: Cost; days: PlanDay[]; mode?: Mode | 'misto'; people?: number; kids?: number; open?: boolean; /** Controle que pertence à conta (número de adultos): vai para dentro do detalhe */ extra?: ReactNode }) {
   const c = costDetail(days)
   const body = (
     <dl className="mv-cost-list">
@@ -41,9 +50,9 @@ export function CostBox({ label, cost, days, mode, people, open, extra }: { labe
   return (
     <div className="mv-cost">
       <p className="mv-head-cost"><strong>{label}:</strong> {costText(cost).replace(/ €/g, '\u00a0€')}.</p>
-      {groupText(cost, people) && <p className="mv-sub">{groupText(cost, people).replace(/ €/g, '\u00a0€')}</p>}
+      {groupText(cost, people, kids) && <p className="mv-sub">{groupText(cost, people, kids).replace(/ €/g, '\u00a0€')}</p>}
       {mode && <p className="mv-sub">{costOutside(mode)}</p>}
-      {(open || c.included.length + c.unknown.length + c.options.length === 0) ? <>{open && body}{extra}</> : <details className="mv-more"><summary>Quais ingressos entram nesta conta{extra ? ' e para quantos adultos' : ''}</summary>{body}{extra}</details>}
+      {(open || c.included.length + c.unknown.length + c.options.length === 0) ? <>{open && body}{extra}</> : <details className="mv-more"><summary>Quais ingressos entram nesta conta{extra ? ' e para quantas pessoas' : ''}</summary>{body}{extra}</details>}
     </div>
   )
 }

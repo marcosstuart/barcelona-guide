@@ -1,4 +1,4 @@
-import { costText, dayAdvice, optionPrice } from '../engine'
+import { KID_PRICE, costText, dayAdvice, optionPrice, usedMode } from '../engine'
 import { dayLinks, linkText, modeName } from '../../gmaps'
 import { lunchLine, mapDay } from '../export'
 import type { Plan, Trip } from '../types'
@@ -10,13 +10,13 @@ export default function PrintView({ trip, plan, summary, end }: { trip: Trip; pl
     <div className="mv-print">
       <h1>{trip.name}</h1>
       <p>{dateRange(trip.date, end)}. {summary}.</p>
-      <CostBox label="Ingressos da viagem" cost={plan.cost} days={plan.days} mode={trip.mode} people={trip.people} open />
+      <CostBox label="Ingressos da viagem" cost={plan.cost} days={plan.days} mode={usedMode(trip)} people={trip.people} kids={trip.kids} open />
       <Legend />
       <Warns list={plan.warns} />
       {plan.days.map(d => { const route = mapDay(trip, d), links = dayLinks(route); return (
         <section key={d.i} className="mv-print-day">
           <h2>Dia {d.i + 1}: {d.label}</h2>
-          <p>Saída de {inText(d.from)}. {d.i === plan.days.length - 1 ? 'Destino final' : 'Pernoite'}: {baseLabel(d.to)}.</p>
+          <p>Saída de {d.de ? d.de.nome : inText(d.from)}. {d.i === plan.days.length - 1 ? 'Destino final' : 'Pernoite'}: {baseLabel(d.to)}.{d.ate && ` Chegada do dia em ${d.ate.nome}.`}{d.mode !== trip.mode && ` Transporte deste dia: ${d.mode === 'carro' ? 'carro' : 'transporte público'}.`}</p>
           <p><strong>Ingressos do dia:</strong> {costText(d.cost)}.</p>
           {links.length > 0 && <p><strong>Abrir no Google Maps:</strong> {links.map((l, i) => <span key={l.href}>{i > 0 && '; '}<a href={l.href}>{links.length > 1 ? linkText(l, i, route) : `rota do dia, ${modeName[l.mode]}`}</a></span>)}.</p>}
           {dayAdvice(trip, d.i) && <p><strong>Conselho do roteiro:</strong> {dayAdvice(trip, d.i)}</p>}
@@ -33,7 +33,7 @@ export default function PrintView({ trip, plan, summary, end }: { trip: Trip; pl
                       <p><strong>{r.place.nome}</strong>{r.status !== 'pulado' && `, ${dur(r.min)}`} <StateMark state={r.state} />{r.fora && ' · só por fora'}{r.fixed && ' · hora marcada'}{r.status && ` · ${r.status}`}</p>
                       {r.status !== 'pulado' && <>
                       <p>{r.open.text} <StateMark state={r.open.state} /></p>
-                      <p>Ingresso: {r.cost.text}{!r.fora && r.place.preco.fonte ? ` (fonte: ${r.place.preco.fonte})` : ''}</p>
+                      <p>Ingresso: {r.cost.text}{!r.fora && r.place.preco.fonte ? ` (fonte: ${r.place.preco.fonte})` : ''}{!r.fora && <> <StateMark state={r.cost.state} /></>}{!!trip.kids && !r.fora && r.cost.eur !== 0 && ` ${KID_PRICE}`}</p>
                       {!!r.options?.length && <p>Opcionais pagos, fora da conta: {r.options.map(o => `${o.nome} (${optionPrice(o.eur)}${o.aberto ? `; ${o.aberto}` : ''})`).join('; ')}</p>}
                       {r.booking && <p>Reserva: {r.booking.replace(/^Reserva (\S)/, (_, c: string) => c)}</p>}
                       {r.roteiro && <p>No roteiro: {r.roteiro}</p>}

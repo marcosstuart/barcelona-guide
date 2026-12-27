@@ -8,12 +8,13 @@ import { Icon, Picture } from '../components/ui'
 import { access, type Access } from '../data/day-trips'
 import { museumPhoto } from '../data/museums'
 import { heroOf, normalise, useTitle } from '../lib'
-import { activeTrip, addStop, bases, closedOn, createTrip, fromRoute, isDate, isoDate as iso, lastDate, museumPlaces, places, startRoutes as routes, ticket } from '../planner/engine'
+import { activeTrip, addStop, bases, closedOn, createTrip, fromRoute, isDate, isoDate as iso, lastDate, museumPlaces, places, startRoutes as routes, stations, ticket } from '../planner/engine'
 import { ActiveTripBanner } from '../planner/ActiveTripBanner'
 import { baseLabel, dateRange, shortDate } from '../planner/ui/common'
 import StoreNotice from '../planner/ui/StoreNotice'
 import { deleteTrip, duplicateTrip, saveTrip, tripUrl, useTrips } from '../planner/store'
 import { getPending, setPending, usePending } from '../planner/pending'
+import { byInterest, interests, matches } from '../planner/interests'
 import { namesOf, noPending, withAsked } from '../planner/use'
 import type { Mode, Pace, PPlace, Trip } from '../planner/types'
 import '../planner/home.css'
@@ -26,6 +27,7 @@ const MAX_DAYS = 21
 const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d) }
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 const insideAndOut = places.filter(p => p.modo === 'ambos').map(p => p.id)
+const allPlaces: PPlace[] = [...places, ...museumPlaces].sort((a, b) => a.nome.localeCompare(b.nome, 'pt'))
 const modeOfRoute = (carro: string): Mode => (carro === 'sim' || carro === 'recomendado' ? 'carro' : 'tp')
 
 
@@ -232,6 +234,9 @@ function NewTripForm() {
   const picked = asked.ids, setPicked = (ids: string[]) => setPending({ ids, days: asked.days })
   useEffect(() => { if (asked.days) setDays(asked.days) }, [asked.days])
   const [outside, setOutside] = useState<string[]>([])
+  // partida e chegada fora de casa: um lugar do guia; os de Barcelona só substituem a casa
+  const [de, setDe] = useState(''), [ate, setAte] = useState('')
+  const endOk = (id: string, base: string) => !!id && (base === 'barcelona' || !(allPlaces.find(p => p.id === id) ?? stations.find(p => p.id === id))?.bcn)
   const [error, setError] = useState('')
   const top = useRef<HTMLElement>(null)
   const route = routes.find(r => r.id === routeId)
@@ -264,7 +269,7 @@ function NewTripForm() {
     try {
       const trip = start === 'roteiro'
         ? fromRoute(routeId, { date, mode, pace })
-        : createTrip({ date, days, from, to, mode, pace, places: start === 'livre' ? picked : [], fora: outside })
+        : createTrip({ date, days, from, to, mode, pace, places: start === 'livre' ? picked : [], fora: outside, ...(endOk(de, from) ? { de } : {}), ...(endOk(ate, to) ? { ate } : {}) })
       // Duas viagens com o mesmo nome confundem a lista: a segunda ganha número.
       const names = new Set(trips.map(t => t.name))
       if (names.has(trip.name)) { let n = 2; while (names.has(`${trip.name} (${n})`)) n++; trip.name = `${trip.name} (${n})` }
@@ -314,6 +319,22 @@ function NewTripForm() {
                     <select value={value} onChange={e => set(e.target.value)}>{bases.map(b => <option key={b.id} value={b.id}>{baseLabel(b)}</option>)}</select>
                   </label>
                 ))}
+                <details className="mv-ends mv-ends-new">
+                  <summary>Sair ou chegar em outro ponto (estação, hotel, restaurante)</summary>
+                  <div className="mv-inputs">
+                    {([['Ponto de partida do primeiro dia', de, setDe, from], ['Ponto de chegada do último dia', ate, setAte, to]] as const).map(([label, value, set, base]) => (
+                      <label key={label} className="mv-input select">{label}
+                        <select value={endOk(value, base) ? value : ''} onChange={e => set(e.target.value)}>
+                          <option value="">{baseLabel(bases.find(b => b.id === base)!)}</option>
+                          {base === 'barcelona' && <optgroup label="Lugares do guia em Barcelona">{allPlaces.filter(p => p.bcn).map(p => <option key={p.id} value={p.id}>{p.nome}</option>)}</optgroup>}
+                          {base === 'barcelona' && <optgroup label="Estações">{stations.map(p => <option key={p.id} value={p.id}>{p.nome}</option>)}</optgroup>}
+                          <optgroup label="Lugares do guia pela Catalunha">{allPlaces.filter(p => !p.bcn).map(p => <option key={p.id} value={p.id}>{p.nome}</option>)}</optgroup>
+                        </select>
+                      </label>
+                    ))}
+                  </div>
+                  <p className="fine">Entram os lugares do guia e três estações de Barcelona (Sants, França e Passeig de Gràcia). Endereço digitado e aeroporto não entram: para um hotel ou um restaurante, escolha o lugar do guia mais perto; para o aeroporto, veja a página “Do aeroporto a casa”. Depois, cada dia pode ter a sua partida, a sua chegada e o seu transporte.</p>
+                </details>
               </div>
             )}
             <Choice name="mv-mode" legend="Transporte" options={modes} value={mode} onChange={setMode} />
@@ -322,7 +343,7 @@ function NewTripForm() {
 
           {start === 'livre' && (
             <Step title="4. Lugares">
-              <PlacePicker picked={picked} mode={mode} outside={outside} setOutside={setOutside} toggle={id => { setPicked(picked.includes(id) ? picked.filter(x => x !== id) : [...picked, id]); setError('') }} clear={() => setPicked([])} />
+              <PlacePicker picked={picked} mode={mode} outside={outside} setOutside={setOutside} toggle={id => { setPicked(picked.includes(id) ? picked.filter(x => x !== id) : [...picked, id]); setError('') }} pickMany={ids => { setPicked([...new Set([...picked, ...ids])]); setError('') }} clear={() => setPicked([])} />
             </Step>
           )}
         </ol>
@@ -371,15 +392,31 @@ function RoutePicker({ value, onChange }: { value: string; onChange: (id: string
   )
 }
 
-function PlacePicker({ picked, mode, outside, setOutside, toggle, clear }: { picked: string[]; mode: Mode; outside: string[]; setOutside: Dispatch<SetStateAction<string[]>>; toggle: (id: string) => void; clear: () => void }) {
+function PlacePicker({ picked, mode, outside, setOutside, toggle, pickMany, clear }: { picked: string[]; mode: Mode; outside: string[]; setOutside: Dispatch<SetStateAction<string[]>>; toggle: (id: string) => void; pickMany: (ids: string[]) => void; clear: () => void }) {
+  // interesses de quem viaja: servem para ordenar e destacar a lista; a escolha dos lugares continua a ser da pessoa
+  const [liked, setLiked] = useState<string[]>([])
+  const fitting = liked.length ? allPlaces.filter(p => matches(p.id, liked)) : [], toMark = fitting.filter(p => !picked.includes(p.id))
   const see = (id: string, out: boolean) => setOutside(v => (out ? [...new Set([...v, id])] : v.filter(x => x !== id)))
   const [q, setQ] = useState('')
   const term = normalise(q.trim())
   const [only, setOnly] = useState<'todos' | 'bcn' | 'museus' | 'fora' | 'meus'>('todos')
   const list = [...places, ...museumPlaces].filter(p => normalise(`${p.nome} ${p.mun ?? ''}`).includes(term) && (only === 'todos' || (only === 'meus' ? picked.includes(p.id) : only === 'museus' ? !!p.museu : !p.museu && p.bcn === (only === 'bcn'))))
-  const groups: [string, PPlace[]][] = [['Em Barcelona', list.filter(p => p.bcn && !p.museu)], ['Museus de Barcelona', list.filter(p => p.museu)], ['Pela Catalunha', list.filter(p => !p.bcn)]]
+  const groups: [string, PPlace[]][] = ([['Em Barcelona', list.filter(p => p.bcn && !p.museu)], ['Museus de Barcelona', list.filter(p => p.museu)], ['Pela Catalunha', list.filter(p => !p.bcn)]] as [string, PPlace[]][]).map(([title, items]) => [title, byInterest(items, liked)])
   return (
     <>
+      <fieldset className="mvh-field mv-interests">
+        <legend>Seus interesses (opcional)</legend>
+        <div className="mv-filter">
+          {interests.map(i => <button key={i.id} type="button" className="chip" aria-pressed={liked.includes(i.id)} onClick={() => setLiked(v => (v.includes(i.id) ? v.filter(x => x !== i.id) : [...v, i.id]))}>{i.title}</button>)}
+        </div>
+        {liked.length > 0 && (
+          <div className="mv-fit">
+            <p aria-live="polite">{plural(fitting.length, 'lugar combina', 'lugares combinam')}: aparecem primeiro, com a marca “combina”.</p>
+            <button type="button" className="btn btn-quiet" disabled={!toMark.length} onClick={() => pickMany(toMark.map(p => p.id))}>Marcar os que combinam</button>
+          </div>
+        )}
+        <p className="fine">Vale para os lugares que o guia classificou por tema (os de Barcelona e os museus). Os outros continuam na lista, sem marca. Você pode desmarcar qualquer um.</p>
+      </fieldset>
       <label className="mv-allout">
         <input type="checkbox" checked={insideAndOut.every(id => outside.includes(id))} onChange={e => setOutside(e.target.checked ? insideAndOut : [])} />
         <span>Ver edifícios só por fora (mais rápido e sem ingresso)</span>
@@ -404,7 +441,7 @@ function PlacePicker({ picked, mode, outside, setOutside, toggle, clear }: { pic
                     <label className="mv-item">
                       <input type="checkbox" checked={picked.includes(p.id)} onChange={() => toggle(p.id)} />
                       {photo ? <span className="mv-thumb" aria-hidden="true"><Picture photo={photo} sizes="56px" /></span> : <span className="mv-thumb" aria-hidden="true" />}
-                      <span><strong>{p.nome.split(' — ')[0]}</strong><small>{p.modo === 'ambos' && outside.includes(p.id) ? 'grátis (só por fora)' : ticket(p.id).text}</small>{mode === 'tp' && p.acesso !== null && p.acesso >= 3 && <small className="mv-car">{access[p.acesso as Access]}</small>}</span>
+                      <span><strong>{p.nome.split(' — ')[0]}</strong>{matches(p.id, liked) && <small className="mv-fits">combina</small>}<small>{p.modo === 'ambos' && outside.includes(p.id) ? 'grátis (só por fora)' : ticket(p.id).text}</small>{mode === 'tp' && p.acesso !== null && p.acesso >= 3 && <small className="mv-car">{access[p.acesso as Access]}</small>}</span>
                     </label>
                     {p.modo === 'ambos' && picked.includes(p.id) && (
                       <div className="mv-mode mv-mode-pick" role="group" aria-label={`Como ver ${p.nome}`}>

@@ -6,6 +6,7 @@ import { Block8, Icon, Picture } from '../components/ui'
 import { attractions } from '../data/attractions'
 import { beyond, regionCategories } from '../data/beyond'
 import { categories } from '../data/categories'
+import { home } from '../data/home'
 import { AskHere, HereButton, useHere } from '../here'
 import { googleMaps } from '../components/MapBlock'
 import { found, heroOf, placeText, useTitle } from '../lib'
@@ -28,6 +29,7 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
   const pins = useMemo(() => places.map(a => ({ key: a.id, name: a.name, label: String(a.n), lat: a.lat, lng: a.lng, colour: sections.find(s => s.id === a.section)?.colour })), [places, sections])
   const place = places.find(a => a.id === selected)
   const [open, setOpen] = useState(false)
+  const [atHome, setAtHome] = useState(false)
   const [q, setQ] = useState('')
   const { index } = useIndex(!!q.trim())
   const [recentre, setRecentre] = useState(0)
@@ -37,6 +39,7 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
   const listEl = useRef<HTMLDivElement>(null)
 
   const select = (id: string | null) => {
+    setAtHome(false)
     setParams(p => { id ? p.set('lugar', id) : p.delete('lugar'); return p }, { replace: true })
     setOpen(false)
   }
@@ -53,7 +56,7 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
   return (
     <div className="mapper">
       <h1 className="sr">{title}</h1>
-      <LazyMap auto key={cat} label={title} focusZoom={focus} labelZoom={label} pins={pins} cluster selected={selected} onSelect={select} recentre={recentre} me={here.at} bottomInset={mobile ? 236 : 0} />
+      <LazyMap auto key={cat} label={title} focusZoom={focus} labelZoom={label} pins={pins} cluster selected={selected} onSelect={select} recentre={recentre} me={here.at} home={scope === 'city' ? home : undefined} onHome={() => { select(null); setAtHome(true) }} bottomInset={mobile ? 236 : 0} />
       <div className="map-tools">
         <div>
           <button type="button" onClick={() => { select(null); setRecentre(n => n + 1) }}><Icon name="map" />Ver tudo</button>
@@ -68,7 +71,15 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
           onClick={() => { if (!drag.current?.moved) setOpen(o => !o); drag.current = null }} onPointerCancel={() => { drag.current = null }}>
           <span />
         </button>
-        {place && !open ? (
+        {atHome && !open ? (
+          <div className="mini mini-home" aria-live="polite">
+            <div>
+              <h2>Casa</h2>
+              <p className="mini-links"><Link className="btn" to="/chegar">Como chegar</Link></p>
+            </div>
+            <button type="button" className="mini-close" aria-label="Fechar" onClick={() => setAtHome(false)}><Icon name="close" /></button>
+          </div>
+        ) : place && !open ? (
           <div className="mini" aria-live="polite">
             <Picture photo={heroOf(place.id)} sizes="400px" eager />
             <div>
@@ -78,13 +89,13 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
               <p className="mini-links">
                 <Link className="btn" to={placeUrl(place.id)}>Abrir ficha</Link>
                 <a className="btn btn-quiet" href={googleMaps(place)} target="_blank" rel="noreferrer">Abrir no Google Maps</a>
-                <a href={`https://maps.apple.com/?daddr=${place.lat},${place.lng}`} target="_blank" rel="noreferrer">Abrir no Apple Maps</a>
+                <a className="btn btn-quiet" href={`https://maps.apple.com/?daddr=${place.lat},${place.lng}`} target="_blank" rel="noreferrer">Abrir no Apple Maps</a>
               </p>
             </div>
             <button type="button" className="mini-close" aria-label="Fechar" onClick={() => select(null)}><Icon name="close" /></button>
           </div>
         ) : null}
-        <div className={`map-list ${place && !open ? 'map-list-behind' : ''}`} ref={listEl}>
+        <div className={`map-list ${(place || atHome) && !open ? 'map-list-behind' : ''}`} ref={listEl}>
           <nav className="scope" aria-label="Área do mapa">
             <Link to="/mapa" aria-current={scope === 'city' ? 'page' : undefined}>Barcelona</Link>
             <Link to="/catalunha/mapa" aria-current={scope === 'beyond' ? 'page' : undefined}>Catalunha</Link>

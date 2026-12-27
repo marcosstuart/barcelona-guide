@@ -2,7 +2,7 @@
  * Minha viagem: exportação da programação (texto, corpo do e-mail e arquivo de calendário .ics). O PDF está em pdf.ts.
  * Funções puras. `url` é o link compartilhável da viagem (shareUrl em store.ts).
  */
-import { costDetail, costOutside, costText, dayAdvice, euro, groupText, optionPrice, placeOf } from './engine.ts'
+import { KID_PRICE, costDetail, costOutside, costText, dayAdvice, euro, groupText, modeSummary, optionPrice, placeOf, usedMode } from './engine.ts'
 import { centre, dayLines, textFile, type MapDay, type MapPoint } from '../gmaps.ts'
 import type { Plan, PlanDay, Row, Trip, Warn } from './types'
 
@@ -13,6 +13,12 @@ export type Visit = Extract<Row, { type: 'visit' }>
 export const MAILTO_MAX = 1999
 const TZ = 'Europe/Madrid'
 export const ESTIMATE = 'Os horários estimados são só estimativas: confirme aberturas, reservas e transportes antes de ir.'
+/** Os quatro estados de um dado, com as mesmas palavras da tela. */
+export const STATES = 'Estados dos dados: Confirmado (vem de fonte verificável), Estimado (foi calculado), Recomendação do guia (orientação nossa), Desconhecido (não temos o dado; confira).'
+/** O transporte de um dia, quando não é o da viagem. */
+export const dayModeLine = (trip: Trip, d: PlanDay) => (d.mode && d.mode !== trip.mode ? `Transporte deste dia: ${d.mode === 'carro' ? 'carro' : 'transporte público'}` : '')
+/** Na linha de um ingresso pago, quando a viagem leva crianças. */
+export const kidLine = (trip: Trip, r: Visit) => (trip.kids && !r.fora && r.cost.eur !== 0 ? KID_PRICE : '')
 
 export const dur = (min: number) => {
   const m = Math.max(0, Math.round(min))
@@ -36,14 +42,13 @@ const dateRange = (a: string, b: string) => {
 }
 
 const paceName = { rapido: 'ritmo rápido', equilibrado: 'ritmo equilibrado', tranquilo: 'ritmo tranquilo' }
-const modeName = { carro: 'de carro', tp: 'de transporte público' }
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 /** As duas linhas abaixo do título: datas e resumo. */
 export const tripHead = (trip: Trip) => ({
   dates: dateRange(trip.date, plusDays(trip.date, trip.days.length - 1)),
   summary: [
     count(trip.days.length, 'dia', 'dias'), count(trip.days.reduce((n, d) => n + d.stops.length, 0), 'parada', 'paradas'),
-    modeName[trip.mode], paceName[trip.pace], `saída às ${clock(trip.start)}`,
+    modeSummary(trip), paceName[trip.pace], `saída às ${clock(trip.start)}`,
   ].join(' · '),
 })
 export const important = (list: Warn[]) => list.filter(w => w.level === 'atencao')
@@ -61,7 +66,7 @@ export const legName = (r: Leg) => {
 export const legTime = (r: Leg) =>
   r.how === 'desconhecido' || r.state === 'desconhecido' ? `tempo desconhecido (o plano reserva pelo menos ${dur(r.min)})` : `${dur(r.min)}${r.state === 'estimado' ? ', estimado' : ''}`
 const legLine = (r: Leg) => `${legName(r)}: ${r.from} → ${r.to}, ${legTime(r)}`
-export const visitTime = (r: Visit) => (r.state === 'desconhecido' ? `duração não consta no guia (o plano reserva ${dur(r.min)})` : dur(r.min))
+export const visitTime = (r: Visit) => (r.state === 'desconhecido' ? `duração desconhecida (o plano reserva ${dur(r.min)})` : dur(r.min))
 
 export const optionLine = (r: Visit) => (r.options?.length ? `Opcionais pagos, fora da conta: ${r.options.map(o => `${o.nome} (${optionPrice(o.eur)}${o.fechado ? ', fechado neste dia' : ''})`).join('; ')}` : '')
 export const outside = (r: Visit) => (r.fora ? ' (só por fora)' : '')
@@ -79,9 +84,10 @@ export function mapDay(trip: Trip, d: PlanDay): MapDay {
   const base = (b: PlanDay['from']): MapPoint => (b.id === 'barcelona' ? centre : { name: b.nome, lat: b.lat, lng: b.lng })
   const outside = d.rows.filter((r): r is Leg => r.type === 'leg' && !!r.fora)
   // Numa viagem de carro, o motor pode preferir o trem num dia
-  const by = trip.mode === 'carro' && (outside.some(r => r.how === 'carro') || !outside.some(r => r.how === 'transporte')) ? 'driving' : 'transit'
+  const by = (d.mode ?? trip.mode) === 'carro' && (outside.some(r => r.how === 'carro') || !outside.some(r => r.how === 'transporte')) ? 'driving' : 'transit'
   return {
-    title: dayDate(d.date), by, from: base(d.from), to: base(d.to),
+    // com partida ou chegada escolhida, a rota do dia começa e acaba nesse lugar do guia
+    title: dayDate(d.date), by, from: d.de ? { name: d.de.nome, lat: d.de.lat, lng: d.de.lng } : base(d.from), to: d.ate ? { name: d.ate.nome, lat: d.ate.lat, lng: d.ate.lng } : base(d.to),
     stops: liveVisits(d).map(({ place: p, start, min, state, fora }) => {
       const station = by === 'driving' && p.via ? placeOf(p.via) : undefined
       return {
@@ -104,6 +110,7 @@ export const adviceLine = (trip: Trip, d: PlanDay) => { const a = dayAdvice(trip
 /** Um dia em blocos separados por uma linha em branco: cabeçalho e, depois, cada parada com o deslocamento que leva a ela. */
 function dayFull(trip: Trip, plan: Plan, d: PlanDay, maps: boolean): string[] {
   const out = [`DIA ${d.i + 1} · ${dayDate(d.date)}`, sleepLine(plan, d)]
+  if (dayModeLine(trip, d)) out.push(dayModeLine(trip, d))
   if (d.cost.eur || d.cost.unknown || d.cost.options) out.push(`Ingressos do dia: ${costText(d.cost)}`)
   if (maps) out.push(...dayLines(mapDay(trip, d)))
   if (adviceLine(trip, d)) out.push(clock(adviceLine(trip, d)))
@@ -122,6 +129,7 @@ function dayFull(trip: Trip, plan: Plan, d: PlanDay, maps: boolean): string[] {
     else {
       out.push(at(r.start, `${r.place.nome}${outside(r)}, ${visitTime(r)}${r.fixed ? ' (hora marcada)' : ''}${r.status === 'feito' ? ' (feito)' : ''}`))
       if (!r.fora) out.push(below(`Ingresso: ${r.cost.text}`))
+      if (kidLine(trip, r)) out.push(below(kidLine(trip, r)))
       if (optionLine(r)) out.push(below(optionLine(r)))
       if (r.booking?.startsWith('Reserva') && !r.fixed) out.push(below(r.booking))
       for (const w of important(d.warns.filter(w => w.stop === r.stop.k))) out.push(below(`! Atenção: ${w.text}`))
@@ -131,7 +139,7 @@ function dayFull(trip: Trip, plan: Plan, d: PlanDay, maps: boolean): string[] {
 }
 export const liveVisits = (d: PlanDay) => d.rows.filter((r): r is Visit => r.type === 'visit' && r.status !== 'pulado')
 
-export const costLine = (trip: Trip, plan: Plan) => [`Ingressos: ${costText(plan.cost)}.`, groupText(plan.cost, trip.people), costOutside(trip.mode)].filter(Boolean).join(' ')
+export const costLine = (trip: Trip, plan: Plan) => [`Ingressos: ${costText(plan.cost)}.`, groupText(plan.cost, trip.people, trip.kids), costOutside(usedMode(trip))].filter(Boolean).join(' ')
 /** O que entra na conta e o que ficou fora, item a item. */
 export const costLines = (plan: Plan) => {
   const c = costDetail(plan.days)
@@ -153,7 +161,7 @@ export const tripText = (trip: Trip, plan: Plan, url: string, maps = true) => {
     ...(list.length ? ['CUSTO DOS INGRESSOS', ...list, ''] : []),
     ...(trip.out.length ? ['FICOU DE FORA', ...trip.out.map(o => clock(`${placeOf(o.p).nome}: ${o.why}`)), ''] : []),
     'VIAGEM NO GUIA', url, '',
-    ESTIMATE,
+    ESTIMATE, STATES,
   ].join('\n')
 }
 

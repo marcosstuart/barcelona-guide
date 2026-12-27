@@ -4,13 +4,12 @@ import { DayRoute } from '../../components/GoogleMaps'
 import { Notice } from '../../components/Notice'
 import { TransitSteps } from '../../components/TransitSteps'
 import { Block8, Icon } from '../../components/ui'
-import { addDay, addStop, autoMinutes, bases, closedOn, dayAdvice, dropAct, fixes, freeOrder, keepOrder, museumPlaces, orderNote, places, isTime, mark, moveStop, moveToDay, optionPrice, orderMode, orderNotes, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
+import { KID_PRICE, addDay, addStop, autoMinutes, bases, closedOn, dayAdvice, dropAct, fixes, freeOrder, keepOrder, museumPlaces, orderNote, places, stations, isTime, mark, moveStop, moveToDay, optionPrice, orderMode, orderNotes, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
 import { glue } from '../../lib'
 import { mapDay } from '../export'
-import { QuietMark } from '../../components/StateMark'
-import type { PlanDay, State, Trip } from '../types'
+import type { Mode, PlanDay, State, Trip } from '../types'
 import AddPlace from './AddPlace'
-import { CostBox, Draft, Moves, StateMark, Warns, baseLabel, baseName, inText, dur, shortDate, howName, legExtra, placeName, visitsOf, type Apply, type LegRow, type VisitRow } from './common'
+import { CostBox, Draft, Moves, QuietMark, StateMark, StatesLine, Warns, baseLabel, baseName, inText, dur, shortDate, howName, legExtra, placeName, visitsOf, type Apply, type LegRow, type VisitRow } from './common'
 
 /** Na linha do dia, o que é seguro leva só o sinal; a palavra fica para o que é estimado, desconhecido ou mudado por você. */
 const Mark = ({ state }: { state: State }) => (state === 'ajustado' ? <StateMark state={state} /> : <QuietMark state={state} />)
@@ -60,6 +59,7 @@ export function Leg({ row }: { row: LegRow }) {
             <TransitSteps options={row.opcoes} />
             {row.detail && <p>{row.detail}</p>}
             {row.alt && <p>{row.alt}</p>}
+            <StatesLine />
           </details>
         )}
       </div>
@@ -137,7 +137,7 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
         <p className="mv-line">{fora ? 'Parada' : 'Visita'} de {dur(row.min)} <Mark state={row.state} /></p>
         {row.why && <p className="mv-sub">{row.why}</p>}
         <p className="mv-line mv-open">{row.open.text} <Mark state={row.open.state} /></p>
-        <Price place={place} cost={row.cost} fora={fora} options={row.options ?? []} />
+        <Price place={place} cost={row.cost} fora={fora} options={row.options ?? []} kids={trip.kids} />
         {row.booking && <p className="mv-line"><strong>Reserva:</strong> {row.booking.replace(/^Reserva (\S)/, (_, c: string) => c)}</p>}
         <Warns list={day.warns.filter(w => w.stop === k && !nofit.includes(w))} />
         </>}
@@ -183,7 +183,7 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
 }
 
 /** Selo de custo de uma parada, com a frase do guia e a fonte. */
-function Price({ place, cost, fora, options }: { place: VisitRow['place']; cost: VisitRow['cost']; fora: boolean; options: NonNullable<VisitRow['options']> }) {
+function Price({ place, cost, fora, options, kids }: { place: VisitRow['place']; cost: VisitRow['cost']; fora: boolean; options: NonNullable<VisitRow['options']>; kids?: number }) {
   const { texto, fonte } = place.preco
   return (
     <div className="mv-price">
@@ -191,8 +191,10 @@ function Price({ place, cost, fora, options }: { place: VisitRow['place']; cost:
         <span className={`mv-tag ${cost.eur ? 'mv-tag-paid' : cost.eur === null ? 'mv-tag-unknown' : ''}`}>
           {fora && cost.eur === 0 ? 'grátis (só por fora)' : cost.text}
         </span>
+        {!fora && <Mark state={cost.state} />}
         {!fora && (cost.fonte ?? fonte) && <a href={cost.fonte ?? fonte!} target="_blank" rel="noreferrer">Fonte do preço</a>}
       </p>
+      {!!kids && !fora && cost.eur !== 0 && <p className="mv-sub">{KID_PRICE}</p>}
       {/* onde a entrada é livre, a lista das atrações de dentro já traz cada preço na data */}
       {!fora && texto && !(place.modo === 'livre' && options.length) && <p className="mv-sub">{texto}</p>}
       {options.length > 0 && (
@@ -300,17 +302,24 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
   const useful = usefulBases(trip), advice = dayAdvice(trip, i)
   // a parada que mudou de dia é explicada nos dois: de onde saiu e aonde chegou
   const moved = useMemo(() => orderNotes(trip).filter(x => x.day === i || x.from === i), [trip, i]), byRoute = orderMode(trip) === 'rota' && !raw.pedida
-  // partida e chegada do dia: só quando o dia começa ou acaba em Barcelona, onde o guia tem os trajetos
-  const fromHome = (i ? trip.days[i - 1].sleep : trip.from) === 'barcelona', toHome = (last ? trip.to : raw.sleep) === 'barcelona'
-  const points = useMemo(() => [...places, ...museumPlaces].filter(p => p.bcn).sort((a, b) => a.nome.localeCompare(b.nome, 'pt')), [])
-  const point = (key: 'de' | 'ate', label: string, home: string) => (
-    <label className="mv-field"><span>{label}</span>
-      <select value={raw[key] ?? ''} onChange={e => apply(t => patchDay(t, i, { [key]: e.target.value || undefined }), `${label} do dia ${i + 1}: ${e.target.value ? placeName(e.target.value) : home}. Os horários foram recalculados.`)}>
-        <option value="">{home}</option>
-        <optgroup label="Perto de um lugar do guia">{points.map(p => <option key={p.id} value={p.id}>{p.nome}</option>)}</optgroup>
-      </select>
-    </label>
-  )
+  // partida e chegada do dia: qualquer lugar do guia. Os de Barcelona só substituem a casa, por isso só aparecem num dia que começa (ou acaba) em Barcelona.
+  const fromBase = i ? trip.days[i - 1].sleep : trip.from, toBase = last ? trip.to : raw.sleep
+  const points = useMemo(() => [...places, ...museumPlaces].sort((a, b) => a.nome.localeCompare(b.nome, 'pt')), [])
+  const point = (key: 'de' | 'ate', label: string, base: string) => {
+    // no primeiro e no último dia, o ponto escolhido para a viagem (em Ajustes) vale enquanto o dia não tiver o seu
+    const whole = (key === 'de' ? i === 0 : last) ? trip[key] : undefined, home = whole && (base === 'barcelona' || !(points.find(p => p.id === whole) ?? stations.find(p => p.id === whole))?.bcn) ? `${placeName(whole)} (o da viagem)` : baseName(base)
+    return (
+      <label className="mv-field"><span>{label}</span>
+        <select value={raw[key] ?? ''} onChange={e => apply(t => patchDay(t, i, { [key]: e.target.value || undefined }), `${label} do dia ${i + 1}: ${e.target.value ? placeName(e.target.value) : home}. Os horários foram recalculados.`)}>
+          <option value="">{home}</option>
+          {base === 'barcelona' && <optgroup label="Lugares do guia em Barcelona">{points.filter(p => p.bcn).map(p => <option key={p.id} value={p.id}>{p.nome}</option>)}</optgroup>}
+          {base === 'barcelona' && <optgroup label="Estações">{stations.map(p => <option key={p.id} value={p.id}>{p.nome}</option>)}</optgroup>}
+          <optgroup label="Lugares do guia pela Catalunha">{points.filter(p => !p.bcn).map(p => <option key={p.id} value={p.id}>{p.nome}</option>)}</optgroup>
+        </select>
+      </label>
+    )
+  }
+  const modeName = (m: Mode) => (m === 'carro' ? 'Carro' : 'Transporte público')
   let n = 0
   return (
     <section className="mv-day" aria-labelledby="mv-day-title">
@@ -328,16 +337,23 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
             </select>
           </label>
         )}
-        {!readOnly && (fromHome || toHome) && (
+        {!readOnly && (
           <details className="mv-ends">
-            <summary>Partida e chegada deste dia</summary>
+            <summary>Partida, chegada e transporte deste dia</summary>
             <div className="mv-ends-fields">
-              {fromHome && point('de', 'Partida', 'Casa, em Barcelona')}
-              {toHome && point('ate', 'Chegada', 'Casa, em Barcelona')}
+              {point('de', 'Partida', fromBase)}
+              {point('ate', 'Chegada', toBase)}
+              <label className="mv-field"><span>Transporte</span>
+                <select value={raw.modo ?? ''} onChange={e => apply(t => patchDay(t, i, { modo: (e.target.value || undefined) as Mode | undefined }), `Transporte do dia ${i + 1}: ${e.target.value ? modeName(e.target.value as Mode).toLowerCase() : `o da viagem (${modeName(trip.mode).toLowerCase()})`}. Os trechos e os avisos foram recalculados.`)}>
+                  <option value="">O da viagem ({modeName(trip.mode).toLowerCase()})</option>
+                  <option value="carro">Carro</option><option value="tp">Transporte público</option>
+                </select>
+              </label>
             </div>
-            <p className="fine">O percurso e os horários do dia contam a partir destes pontos. Para um hotel, uma estação ou um restaurante, escolha o lugar do guia mais perto. O guia não guarda endereços digitados.</p>
+            <p className="fine">O percurso e os horários do dia contam a partir destes pontos, com este transporte. Entram os lugares do guia e três estações de Barcelona (Sants, França e Passeig de Gràcia). Endereço digitado e aeroporto não entram: para um hotel ou um restaurante, escolha o lugar do guia mais perto; para o aeroporto, veja a página “Do aeroporto a casa”.</p>
           </details>
         )}
+        {readOnly && day.mode !== trip.mode && <p className="mv-line"><strong>Transporte deste dia:</strong> {modeName(day.mode).toLowerCase()}</p>}
         {moved.length > 0 && (
           <div className="notice notice-dica mv-moved" role="status">
             <strong>{byRoute ? 'Mudei a ordem para encurtar o percurso.' : moved.every(x => x.day === i && x.from === i) ? 'Mudei a ordem deste dia.' : 'Mudei paradas de dia.'}</strong> <Moves list={moved} />
@@ -353,7 +369,7 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
           <div><dt>Tempo livre</dt><dd>{dur(day.freeMin)}</dd></div>
           <div><dt>Horário</dt><dd>{visits.length || legMin ? `${day.start}–${day.end}` : '—'}</dd></div>
         </dl>
-        <CostBox label="Ingressos do dia" cost={day.cost} days={[day]} people={trip.people} />
+        <CostBox label="Ingressos do dia" cost={day.cost} days={[day]} people={trip.people} kids={trip.kids} />
         {advice && <Notice kind="dica" title="Conselho do roteiro">{advice}</Notice>}
         <Warns list={elsewhere} />
         {tight.length > 0 && (

@@ -4,7 +4,8 @@ import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Icon } from '../components/ui'
 import { glue, useTitle } from '../lib'
-import { costText, dayChanges, downgrade, fewerDays, forget, isoDate, lastDate, mark, orderMode, organise, outdated, patchTrip, plan, progress, putOff, restore, today, upgrade } from '../planner/engine'
+import { costText, dayChanges, downgrade, fewerDays, forget, isoDate, lastDate, mark, modeSummary, orderMode, organise, outdated, patchTrip, plan, progress, putOff, restore, today, upgrade, usedMode } from '../planner/engine'
+import { compareTrips, markText } from '../planner/compare'
 import { decodeTrip, saveTrip, tripUrl, useTrip } from '../planner/store'
 import type { Plan, Trip } from '../planner/types'
 import DayView, { PutOff, postponeStop, stopDomId } from '../planner/ui/DayView'
@@ -84,6 +85,11 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
   /** O que o último “Reorganizar” mudou de dia; e o ajuste que pede para reorganizar */
   const [changes, setChanges] = useState<ReturnType<typeof dayChanges> | null>(null)
   const [stale, setStale] = useState('')
+  /** “Comparar com a versão anterior”: a viagem de antes da última alteração (a que o “Desfazer” repõe) ao lado da de agora */
+  const [comparing, setComparing] = useState(false)
+  const versus = useMemo(() => { const before = history.at(-1); return before ? safe(() => compareTrips(before, trip), null) : null }, [history, trip])
+  const canCompare = !!versus?.some(d => d.changed)
+  const compare = () => { setComparing(true); setTimeout(() => { const el = document.getElementById('mv-compare'); el?.focus({ preventScroll: true }); el?.scrollIntoView({ block: 'start' }) }, 50) }
   const current = useRef(trip)
   current.current = trip
   const focusId = useRef<string | null>(null)
@@ -191,7 +197,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
   const end = safe(() => lastDate(trip), p.days.at(-1)?.date ?? trip.date)
   const stops = countStops(trip)
   const nDays = `${trip.days.length} ${trip.days.length === 1 ? 'dia' : 'dias'}`
-  const summary = `${nDays}, ${stops} ${stops === 1 ? 'parada' : 'paradas'}, ${trip.mode === 'carro' ? 'de carro' : 'de transporte público'}, ${paceName[trip.pace]}`
+  const summary = `${nDays}, ${stops} ${stops === 1 ? 'parada' : 'paradas'}, ${modeSummary(trip)}, ${paceName[trip.pace]}`
   const planDay = day >= 0 ? p.days[day] : undefined
   const done = progress(trip)
   const next = td?.next, nextKey = next?.stop.k
@@ -245,20 +251,27 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
           {!readOnly && (started || done.feito + done.pulado > 0) && done.total > 0 && (
             <p className="mv-progress"><progress aria-label="Paradas feitas" max={done.total} value={done.feito} /> {done.feito} de {done.total} {done.total === 1 ? 'parada feita' : 'paradas feitas'}{done.pulado > 0 && `, ${done.pulado} ${done.pulado === 1 ? 'pulada' : 'puladas'}`}</p>
           )}
-          <CostBox label="Ingressos da viagem" cost={p.cost} days={p.days} mode={trip.mode} people={trip.people} extra={!readOnly && (
+          <CostBox label="Ingressos da viagem" cost={p.cost} days={p.days} mode={usedMode(trip)} people={trip.people} kids={trip.kids} extra={!readOnly && (<>
             <label className="mv-field mv-people"><span>Adultos</span>
               <select value={trip.people ?? 1} onChange={e => { const people = Number(e.target.value); apply(t => patchTrip(t, { people }), `Conta de ingressos para ${people} ${people === 1 ? 'adulto' : 'adultos'}.`) }}>
                 {Array.from({ length: Math.max(8, trip.people ?? 1) }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
               </select>
               {(trip.people ?? 1) > 1 && !p.cost.eur && <small>Nenhum ingresso com preço entra na conta: o total não muda com o número de adultos.</small>}
             </label>
-          )} />
+            <label className="mv-field mv-people"><span>Crianças</span>
+              <select value={trip.kids ?? 0} onChange={e => { const kids = Number(e.target.value); apply(t => patchTrip(t, { kids }), kids ? `${kids} ${kids === 1 ? 'criança' : 'crianças'} na viagem. O guia não tem preço de criança: o total continua a ser só dos adultos.` : 'Viagem sem crianças.') }}>
+                {Array.from({ length: Math.max(9, (trip.kids ?? 0) + 1) }, (_, i) => <option key={i} value={i}>{i}</option>)}
+              </select>
+              <small>O guia só tem preço de adulto. Nos ingressos pagos, o preço de criança não é informado e fica fora do total.</small>
+            </label>
+          </>)} />
           <ExportActions quiet={!readOnly} trip={trip} plan={p} readOnly={readOnly} say={say} share={share}>
             {!readOnly && (
               <>
                 <button type="button" className="btn btn-quiet" aria-expanded={settings} aria-controls="mv-settings" onClick={() => setSettings(!settings)}><Icon name="sliders" />Ajustes</button>
                 <button type="button" className="btn btn-quiet" disabled={over} onClick={reorganise} aria-describedby="mv-organise-help">Reorganizar tudo</button>
                 <button type="button" className="btn btn-quiet" disabled={!history.length} onClick={undo}><Icon name="undo" />Desfazer</button>
+                {canCompare && <button type="button" className="btn btn-quiet" aria-expanded={comparing} aria-controls="mv-compare" onClick={() => (comparing ? setComparing(false) : compare())}>Comparar com a versão anterior</button>}
               </>
             )}
           </ExportActions>
@@ -284,7 +297,29 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
                 {changes.order.map(o => <li key={o.txt}>Dia {o.day + 1}: {o.txt}</li>)}
                 {changes.out.length > 0 && <li>Ficou de fora: {changes.out.map(placeName).join(', ')}. O motivo está no fim da página.</li>}
               </ul>
-              <p className="actions"><button type="button" className="btn btn-quiet" onClick={undo}><Icon name="undo" />Desfazer</button><button type="button" className="btn btn-quiet" onClick={() => setChanges(null)}>Fechar</button></p>
+              <p className="actions"><button type="button" className="btn btn-quiet" onClick={undo}><Icon name="undo" />Desfazer</button>{canCompare && <button type="button" className="btn btn-quiet" onClick={compare}>Comparar com a versão anterior</button>}<button type="button" className="btn btn-quiet" onClick={() => setChanges(null)}>Fechar</button></p>
+            </section>
+          )}
+          {comparing && canCompare && versus && (
+            <section id="mv-compare" className="mv-compare" tabIndex={-1} aria-labelledby="mv-compare-title">
+              <h2 id="mv-compare-title">Antes e agora</h2>
+              <p className="fine">A viagem como estava antes da última alteração e como está agora. É só para ler: para voltar à versão anterior, use “Desfazer”.</p>
+              {versus.map(d => (
+                <div key={d.i} className="mv-compare-day">
+                  <h3>Dia {d.i + 1}</h3>
+                  {!d.changed ? <p className="fine">Sem mudança.</p> : (
+                    <div className="mv-compare-cols">
+                      {([['antes', 'Antes', d.before], ['agora', 'Agora', d.after]] as const).map(([side, title, list]) => (
+                        <div key={side}>
+                          <h4>{title}</h4>
+                          {list.length ? <ol>{list.map(s => <li key={s.k} className={s.mark === 'igual' ? undefined : 'mv-compare-moved'}>{s.nome}{markText(s, side) && <small> ({markText(s, side)})</small>}</li>)}</ol> : <p className="fine">Sem paradas.</p>}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+              <p className="actions"><button type="button" className="btn btn-quiet" onClick={undo}><Icon name="undo" />Desfazer</button><button type="button" className="btn btn-quiet" onClick={() => setComparing(false)}>Fechar a comparação</button></p>
             </section>
           )}
         </div>

@@ -41,6 +41,8 @@ const paths = {
   unlock: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 6.800-1.200',
 }
 export type IconName = keyof typeof paths
+/** O desenho de um ícone, para o que se monta fora do React (marcadores do mapa). */
+export const iconPath = (name: IconName) => paths[name]
 export const Icon = ({ name }: { name: IconName }) => (
   <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name]} /></svg>
 )

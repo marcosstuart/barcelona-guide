@@ -2,8 +2,9 @@ import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { home } from '../data/home'
 import { AskHere, HereButton, useHere, type Here } from '../here'
-import { howFar, nearPlaces, straight, type NearPlace } from '../near'
+import { FAR, howFar, nearPlaces, straight, type NearPlace } from '../near'
 import { Cards, type CardData } from './Card'
+import { Icon } from './ui'
 import { Group, Paged } from './Paged'
 
 const filters: { id: string; label: string; keep: (p: NearPlace) => boolean; /** o guia não tem o dado */ unknown?: (p: NearPlace) => boolean; note?: string }[] = [
@@ -13,8 +14,6 @@ const filters: { id: string; label: string; keep: (p: NearPlace) => boolean; /**
   { id: 'coberto', label: 'Coberto, para chuva', keep: p => p.covered, unknown: p => !p.covered, note: 'Para chuva: os museus e as paradas do roteiro Quando chove.' },
 ]
 const lengths = [{ id: '60', label: 'Até 1 h' }, { id: '120', label: 'Até 2 h' }, { id: '240', label: 'Até meio dia' }]
-/** Mais longe que isto do lugar mais próximo, a pessoa não está em Barcelona. */
-const FAR = 30_000
 
 /** Os lugares por ordem de distância, e as escolhas do endereço da página: as mesmas para os blocos do dia e para a lista completa. */
 export function useNear(here: Here) {
@@ -77,6 +76,9 @@ export function FirstCards({ list, first }: { list: CardData[]; first: number })
 const bands = [{ id: 'ate-15', title: 'Até 15 minutos a pé', to: 15 }, { id: 'ate-30', title: 'De 15 a 30 minutos a pé', to: 30 }, { id: 'longe', title: 'Mais longe', to: Infinity }]
 const bandOf = (m: number) => bands.find(b => Math.round(m / 75) <= b.to)!.id
 
+/** Buscas genéricas, sem endereço nem coordenadas no link: o Google Maps procura em volta de quem toca. */
+const services = [['Farmácia', 'farmácia'], ['Supermercado', 'supermercado'], ['Caixa eletrônico', 'caixa eletrônico'], ['Pronto-socorro ou hospital', 'pronto-socorro hospital'], ['Estação de metrô', 'estação de metrô']]
+
 /** Todos os lugares e museus de Barcelona, do mais perto ao mais longe, em faixas. */
 export default function NearSections() {
   const near = useNear(useHere())
@@ -86,7 +88,7 @@ export default function NearSections() {
   // Outra escolha, outra lista: volta às primeiras.
   const choice = `${on.map(f => f.id)}/${size}/${from}`
   return (
-    <Paged parts={[{ id: 'escolhas', title: 'De onde e o quê' }, ...groups.map(g => ({ id: g.id, title: `${g.title} (${g.list.length})` })), { id: 'mais', title: 'Veja também' }]}>
+    <Paged parts={[{ id: 'escolhas', title: 'De onde e o quê' }, ...groups.map(g => ({ id: g.id, title: `${g.title} (${g.list.length})` })), { id: 'servicos', title: 'Serviços por perto' }, { id: 'mais', title: 'Veja também' }]}>
       <div className="wrap today near">
         <section id="escolhas" tabIndex={-1} aria-label="De onde e o quê">
           <DistanceFrom near={near} hint />
@@ -100,6 +102,10 @@ export default function NearSections() {
             <FirstCards first={6} list={g.list.map(p => ({ ...p.card, kicker: `${howFar(p.m)} ${from} · ${p.card.kicker}`.replace(/^c/, 'C') }))} />
           </Group>
         ))}
+        <Group id="servicos" title="Serviços por perto">
+          <p>O guia não lista esses serviços: o Google Maps procura perto de onde você está.</p>
+          <p className="actions">{services.map(([label, query]) => <a key={query} className="btn btn-quiet" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`} target="_blank" rel="noreferrer" aria-label={`Procurar ${label.toLowerCase()} no Google Maps`}><Icon name="out" />{label}</a>)}</p>
+        </Group>
         <Group id="mais" title="Veja também">
           <p>Veja o horário na ficha antes de sair.</p>
           <p className="actions"><Link className="btn btn-quiet" to="/hoje">O que está aberto hoje</Link><Link className="btn btn-quiet" to="/mapa">Ver no mapa</Link><Link className="btn btn-quiet" to="/fora">Sair de Barcelona</Link></p>

@@ -75,3 +75,12 @@
 .mv-two p { margin: 0 0 12px; }
 @media (min-width: 700px) { .mv-two { grid-template-columns: 1fr 1fr; } }
 .mv-two h3 { margin: 0 0 6px; }
+
+/* Interesses de quem viaja e partida fora de casa, no formulário de nova viagem */
+.mv-interests { margin-bottom: 16px; }
+.mv-interests .mv-filter { margin-top: 4px; }
+.mv-fit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 10px 0 4px; }
+.mv-fit p { margin: 0; flex: 1 1 220px; }
+.mv-fit .btn { flex: none; }
+.mv-item small.mv-fits { display: inline-block; width: fit-content; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--clay); color: var(--clay); font-weight: 600; }
+.mv-ends-new { grid-column: 1 / -1; }

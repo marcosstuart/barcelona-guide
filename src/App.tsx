@@ -3,6 +3,7 @@ import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { BackToTop } from './components/BackToTop'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { Icon, type IconName } from './components/Icon'
+import { MoreMenu } from './components/MoreMenu'
 import './components/shell.css'
 import './components/layout.css'
 import { useOpenForPrint, useScroll } from './scroll'
@@ -85,6 +86,7 @@ export default function App() {
           ))}
         </nav>
         <Link to="/buscar" className="find" aria-current={path === '/buscar' ? 'page' : undefined}><Icon name="search" /><span>Buscar</span></Link>
+        <MoreMenu />
       </header>
       <main id="conteudo" tabIndex={-1}>
         <ErrorBoundary page={pathname}>

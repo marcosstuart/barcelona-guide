@@ -1166,8 +1166,10 @@ group('ordem', () => {
   check('o link leva só ids de lugares do guia, nunca um endereço', /^[a-z0-9-]+$/.test(ends.days[0].de!) && !/carrer|calle|rua |\d{5}/i.test(new TextDecoder().decode(Uint8Array.from(atob(encodeTrip(ends).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))))
   const cleared = e.patchDay(ends, 0, { de: undefined, ate: undefined })
   check('partida e chegada: dá para voltar à casa', cleared.days[0].de === undefined && cleared.days[0].ate === undefined && e.plan(cleared).days[0].de === undefined && legs(cleared) === legs(fast))
-  check('partida: lugar fora de Barcelona, inexistente ou texto livre não é aceito', e.patchDay(fast, 0, { de: 'montserrat' }).days[0].de === undefined && e.patchDay(fast, 0, { ate: 'nao-existe' }).days[0].ate === undefined && e.patchDay(fast, 0, { de: 'Carrer de Exemplo 1' }).days[0].de === undefined)
-  check('partida: valor inválido vindo de fora é ignorado', clean({ ...JSON.parse(JSON.stringify(fast)), days: [{ ...fast.days[0], de: 'montserrat', ate: 42 }] })!.days[0].de === undefined)
+  // desde o pedido "partida e chegada fora de casa", qualquer lugar do guia serve; o que o guia não conhece continua de fora
+  check('partida: lugar inexistente ou texto livre não é aceito', e.patchDay(fast, 0, { ate: 'nao-existe' }).days[0].ate === undefined && e.patchDay(fast, 0, { de: 'Carrer de Exemplo 1' }).days[0].de === undefined)
+  check('partida: lugar do guia fora de Barcelona é aceito', e.patchDay(fast, 0, { de: 'montserrat' }).days[0].de === 'montserrat')
+  check('partida: valor inválido vindo de fora é ignorado', (c => c.days[0].de === undefined && c.days[0].ate === undefined)(clean({ ...JSON.parse(JSON.stringify(fast)), days: [{ ...fast.days[0], de: 'nao-existe', ate: 42 }] })!))
   check('mapa de casa: a ponta de casa nunca leva coordenadas', !/origin=/.test(e.mapsUrl('base:barcelona', 'sagrada-familia', 'a-pe')))
 
   // ── compatibilidade histórica: links e viagem salva gerados com o código de antes destas mudanças (etiqueta producao-2026-12-27-antes-planejador) ──

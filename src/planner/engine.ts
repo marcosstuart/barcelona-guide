@@ -6,6 +6,7 @@
  */
 import raw from '../data/planner.json' with { type: 'json' }
 import paidRaw from '../data/paid-inside.json' with { type: 'json' }
+import stationsRaw from './stations.json' with { type: 'json' }
 import type { TransitOption } from '../data/types'
 import { itineraries } from '../data/itineraries.ts'
 import { museumInside, museumPlaces } from './museums.ts'
@@ -44,7 +45,14 @@ export const routeById = (id: string | undefined) => (id ? routeMap.get(id) : un
 /** Regras de acesso de carro por época, registradas nas fichas. */
 const access: { lugar: string; sempre?: true; traslado?: string; desde: string; ano: number; de: string; ate: string; das: string; as: string; texto: string }[] = D.acessos
 const placeMap = new Map([...places, ...museumPlaces].map(p => [p.id, p])), baseMap = new Map(bases.map(b => [b.id, b]))
-export const placeOf = (id: string): PPlace => placeMap.get(id)!
+/** Estações de Barcelona que servem só de ponto de partida ou de chegada (src/planner/stations.json, coordenadas do OpenStreetMap). Não são lugares a visitar: ficam fora de `places`, de `isPlace` e das paradas. */
+export const stations: PPlace[] = stationsRaw.estacoes.map(x => ({
+  id: x.id, nome: x.nome, lat: x.lat, lng: x.lng, bcn: true, dest: 'barcelona', tipo: 'estacao', area: false, url: '', foto: null, vis: null, visEst: 'desconhecido', ab: { est: 'desconhecido' }, res: null,
+  mun: 'Barcelona', acesso: null, pernoite: null, combina: [], modo: 'livre', fora: null, preco: { adulto: null, gratis: true, texto: null, fonte: null, est: 'desconhecido' },
+}))
+const stationMap = new Map(stations.map(p => [p.id, p]))
+export const isStation = (id: unknown): id is string => typeof id === 'string' && stationMap.has(id)
+export const placeOf = (id: string): PPlace => placeMap.get(id) ?? stationMap.get(id)!
 /** O planejador conhece este lugar? */
 export const isPlace = (id: unknown): id is string => typeof id === 'string' && placeMap.has(id)
 export const baseOf = (id: string): PBase => baseMap.get(id) ?? baseMap.get('barcelona')!
@@ -81,8 +89,20 @@ const clone = ({ antes, ...t }: Trip): Trip => ({ ...structuredClone(t), ...(ant
 const baseKey = (id: string) => `base:${id}`
 const HOME = 'base:barcelona'
 const isBase = (k: string) => k.startsWith('base:')
-/** Serve de partida ou chegada de um dia: um lugar do guia dentro de Barcelona. */
-export const endpointOk = (k: unknown): k is string => typeof k === 'string' && !!placeMap.get(k)?.bcn
+/** Serve de partida ou chegada (de um dia ou da viagem): qualquer lugar do guia com coordenadas, ou uma das estações. */
+export const endpointOk = (k: unknown): k is string => typeof k === 'string' && Number.isFinite((placeMap.get(k) ?? stationMap.get(k))?.lat) && Number.isFinite((placeMap.get(k) ?? stationMap.get(k))?.lng)
+/** O ponto escolhido vale neste dia? Um lugar de Barcelona só substitui a casa; um de fora vale com qualquer base. */
+const endpointAt = (k: unknown, base: string): k is string => endpointOk(k) && (base === HOME || !placeOf(k).bcn)
+/** Transporte que vale no dia `i`: o do dia, se houver, ou o da viagem. */
+export const modeOfDay = (t: Pick<Trip, 'mode' | 'days'>, i: number): Mode => t.days[i]?.modo ?? t.mode
+/** Os dias em que o transporte não é o da viagem (índices). */
+export const otherModeDays = (t: Pick<Trip, 'mode' | 'days'>) => t.days.flatMap((d, i) => (d.modo && d.modo !== t.mode ? [i] : []))
+const MODE_NAME: Record<Mode, string> = { carro: 'de carro', tp: 'de transporte público' }
+/** "de carro", ou "de transporte público (de carro nos dias 2 e 3)" quando há dias com outro transporte. */
+export const modeSummary = (t: Pick<Trip, 'mode' | 'days'>) => {
+  const n = otherModeDays(t).map(i => i + 1)
+  return n.length ? `${MODE_NAME[t.mode]} (${MODE_NAME[t.mode === 'carro' ? 'tp' : 'carro']} ${onDays(n)})` : MODE_NAME[t.mode]
+}
 const nameOf = (k: string) => (isBase(k) ? baseOf(k.slice(5)).nome : placeOf(k).nome)
 /** Nome de quem lê o trajeto: em Barcelona parte-se de casa. */
 const placeLabel = (k: string) => (k === 'base:barcelona' ? 'Casa, em Barcelona' : nameOf(k))
@@ -97,8 +117,8 @@ export const lastDate = (t: Trip) => plus(t.date, t.days.length - 1)
 
 const carIdx = new Map<string, number>(D.carro.nos.map((k: string, i: number) => [k, i]))
 const walkIdx = new Map<string, number>(D.ape.nos.map((k: string, i: number) => [k, i]))
-/** Os museus não estão nas tabelas de tempos: de carro, para fora da cidade, conta o lugar do guia mais perto. */
-const nearest = new Map(museumPlaces.map(m => [m.id, places.filter(p => p.bcn && carIdx.has(p.id)).sort((a, b) => air(a, m) - air(b, m))[0].id]))
+/** Os museus e as estações não estão nas tabelas de tempos: de carro, para fora da cidade, conta o lugar do guia mais perto. */
+const nearest = new Map([...museumPlaces, ...stations].map(m => [m.id, places.filter(p => p.bcn && carIdx.has(p.id)).sort((a, b) => air(a, m) - air(b, m))[0].id]))
 const carNode = (k: string) => (isBase(k) ? k : nearest.get(k) ?? placeOf(k).via ?? k)
 /** Minutos de carro, sem trânsito */
 const car = (a: string, b: string): number => D.carro.min[carIdx.get(carNode(a))!]?.[carIdx.get(carNode(b))!] ?? 0
@@ -152,7 +172,7 @@ const priceOn = (x: { adulto: number | null; porData?: ByDate[] }, date?: string
 export const ticket = (id: string, fora = false, date?: string): { eur: number | null; state: State; text: string } => {
   const p = placeOf(id)
   if (fora && p.modo === 'ambos') return { eur: 0, state: 'recomendacao', text: 'grátis' }
-  if (p.preco.gratis) return { eur: 0, state: 'confirmado', text: paidInside[id] ? 'entrada livre, com atrações pagas dentro' : 'grátis' }
+  if (p.preco.gratis) return { eur: 0, state: p.preco.est === 'confirmado' ? 'confirmado' : 'estimado', text: paidInside[id] ? 'entrada livre, com atrações pagas dentro' : 'grátis' }
   const eur = priceOn(p.preco, date)
   if (eur === null) return { eur: null, state: 'desconhecido', text: 'pago, sem preço confirmado' }
   return { eur, state: p.preco.est === 'estimado' ? 'estimado' : 'confirmado', text: `a partir de ${euro(eur)} por adulto` }
@@ -171,7 +191,16 @@ const noCost: Cost = { eur: 0, unknown: 0, options: 0 }
 const sumCost = (list: Cost[]): Cost => list.reduce((a, c) => ({ eur: Math.round((a.eur + c.eur) * 100) / 100, unknown: a.unknown + c.unknown, options: a.options + c.options }), noCost)
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 /** O total para todos, quando a viagem tem mais de um adulto. */
-export const groupText = ({ eur }: Cost, people = 1) => (eur && people > 1 ? `Para ${people} adultos: a partir de ${euro(Math.round(eur * people * 100) / 100)}. Crianças não entram na conta: veja os descontos em cada site.` : '')
+export const groupText = ({ eur, unknown }: Cost, people = 1, kids = 0) => {
+  if (!kids) return eur && people > 1 ? `Para ${people} adultos: a partir de ${euro(Math.round(eur * people * 100) / 100)}. Crianças não entram na conta: veja os descontos em cada site.` : ''
+  const who = count(kids, 'criança', 'crianças')
+  // o guia só tem preço de adulto: nos ingressos pagos, a criança fica fora do total, e a frase diz isso
+  if (!eur && !unknown) return `${who}: nos lugares desta conta não há ingresso a pagar.`
+  const adults = eur ? `Para ${count(people, 'adulto', 'adultos')}: a partir de ${euro(Math.round(eur * people * 100) / 100)}. ` : ''
+  return `${adults}${who}: preço de criança não informado nos ingressos pagos. O total é só dos adultos, e fica incompleto: veja o preço de criança em cada site.`
+}
+/** Na linha de um lugar pago, quando a viagem tem crianças. */
+export const KID_PRICE = 'Preço de criança não informado: fora do total.'
 /** Total por adulto em palavras. O que não tem preço e o que é opcional aparece sempre como fora da conta, nunca como zero. */
 export const costText = ({ eur, unknown, options }: Cost) => {
   // o que não tem preço nunca apaga o que se sabe: fica ao lado do total
@@ -193,7 +222,9 @@ export const costDetail = (days: PlanDay[]): CostDetail => {
 }
 /** Preço de uma atração opcional em palavras. */
 export const optionPrice = (eur: number | null) => (eur === null ? 'sem preço confirmado' : `a partir de ${euro(eur)}`)
-export const costOutside = (mode: Mode) => `Fora da conta: ${mode === 'carro' ? 'combustível, pedágio, estacionamento' : 'passagens'}, comida e dormidas.`
+export const costOutside = (mode: Mode | 'misto') => `Fora da conta: ${mode === 'misto' ? 'combustível, pedágio, estacionamento, passagens' : mode === 'carro' ? 'combustível, pedágio, estacionamento' : 'passagens'}, comida e dormidas.`
+/** O transporte da viagem para a frase acima: "misto" quando há dias de carro e dias de transporte público. */
+export const usedMode = (t: Pick<Trip, 'mode' | 'days'>): Mode | 'misto' => (otherModeDays(t).length ? 'misto' : t.mode)
 
 // ───────── abertura ─────────
 type Open = { kind: 'livre' | 'desconhecido' | 'fechado' | 'aberto'; windows: [number, number, number?][]; text: string; state: State; /** Por que está fechado: dia da semana, data ou época */ why?: 'semana' | 'data' | 'epoca'; /** Horário publicado para outro período: serve só de referência */ ref?: true; /** Fecha ao anoitecer: a hora de fechar é aproximada */ dusk?: true; /** O horário deste dia é uma exceção sem hora publicada */ note?: true }
@@ -449,10 +480,13 @@ const ownsInside = (t: Trip, s: Stop, chave?: string) => {
   const cited = chave ? same.find(x => plain(stopStep(t, x)?.x ?? '').includes(chave)) : undefined
   return (cited ?? same[0]).k === s.k
 }
-const planDay = (trip: Trip, i: number): PlanDay => {
-  const day = trip.days[i], date = plus(trip.date, i), from0 = baseKey(i ? trip.days[i - 1].sleep : trip.from), to0 = baseKey(i === trip.days.length - 1 ? trip.to : day.sleep)
-  // partida e chegada escolhidas para o dia: só valem em Barcelona, onde o guia tem os trajetos
-  const from = from0 === HOME && endpointOk(day.de) ? day.de! : from0, to = to0 === HOME && endpointOk(day.ate) ? day.ate! : to0
+const planDay = (trip0: Trip, i: number): PlanDay => {
+  // o transporte escolhido para o dia vale para tudo o que se calcula nele
+  const day = trip0.days[i], mode = day.modo ?? trip0.mode, trip = mode === trip0.mode ? trip0 : { ...trip0, mode }
+  const date = plus(trip.date, i), from0 = baseKey(i ? trip.days[i - 1].sleep : trip.from), to0 = baseKey(i === trip.days.length - 1 ? trip.to : day.sleep)
+  // partida e chegada escolhidas: as do dia ou, no primeiro e no último, as da viagem. Os tempos saem das mesmas tabelas dos outros trechos.
+  const de = endpointAt(day.de, from0) ? day.de : i === 0 && endpointAt(trip.de, from0) ? trip.de : undefined, ate = endpointAt(day.ate, to0) ? day.ate : i === trip.days.length - 1 && endpointAt(trip.ate, to0) ? trip.ate : undefined
+  const from = de ?? from0, to = ate ?? to0
   const rows: Row[] = [], warns: Warn[] = []
   const start = mm(trip.start), inTrip = new Set(trip.days.flatMap(d => d.stops.map(s => s.p)))
   /** Parada a que o caminho leva (na volta, a última do dia): é na linha dela que se diz que o trecho não dá */
@@ -663,11 +697,23 @@ const planDay = (trip: Trip, i: number): PlanDay => {
   const f = posOf(from0), g = posOf(to0), pt = (k: string) => { const x = posOf(k); return { id: k, nome: x.nome, lat: x.lat, lng: x.lng } }
   const paid = rows.flatMap(r => (r.type === 'visit' && r.status !== 'pulado' ? [{ eur: r.cost.eur ?? 0, unknown: r.cost.eur === null ? 1 : 0, options: r.options?.length ?? 0 }] : []))
   // o que já foi feito não precisa de aviso
-  return { i, date, label: label(date), from: { id: from0.slice(5), nome: f.nome, lat: f.lat, lng: f.lng }, to: { id: to0.slice(5), nome: g.nome, lat: g.lat, lng: g.lng }, ...(from !== from0 ? { de: pt(from) } : {}), ...(to !== to0 ? { ate: pt(to) } : {}), rows, start: rows[0]?.start ?? hh(start), end: hh(end), warns: warns.filter(w => !(w.stop && trip.done[w.stop] === 'feito')), driveMin: drive, walkMin: walked, visitMin: visited, freeMin: free, holidays: hol, cost: sumCost(paid) }
+  return { i, date, label: label(date), from: { id: from0.slice(5), nome: f.nome, lat: f.lat, lng: f.lng }, to: { id: to0.slice(5), nome: g.nome, lat: g.lat, lng: g.lng }, ...(from !== from0 ? { de: pt(from) } : {}), ...(to !== to0 ? { ate: pt(to) } : {}), rows, start: rows[0]?.start ?? hh(start), end: hh(end), warns: warns.filter(w => !(w.stop && trip.done[w.stop] === 'feito')), driveMin: drive, mode, walkMin: walked, visitMin: visited, freeMin: free, holidays: hol, cost: sumCost(paid) }
 }
 
+/** O aviso de muito tempo ao volante com o limite que a pessoa escolheu. Só muda o que se mostra: a distribuição das paradas usa sempre o aviso do guia. */
+const driveLimit = (trip: Trip, d: PlanDay): PlanDay => {
+  const L = trip.volante
+  if (L === undefined) return d
+  const rest = d.warns.filter(w => w.kind !== 'conducao')
+  if (!L || d.driveMin <= L) return { ...d, warns: rest }
+  const strong = d.driveMin > LONG_DRIVE ? d.warns.find(w => w.kind === 'conducao') : undefined
+  return { ...d, warns: [...rest, { kind: 'conducao', level: 'atencao', text: strong ? `${strong.text} Passa do limite que você escolheu, de ${dur(L)}.` : `São ${dur(d.driveMin)} ao volante neste dia, sem contar trânsito nem paradas. Passa do limite que você escolheu, de ${dur(L)}.` }] }
+}
+/** Limites que se oferecem em Ajustes, em minutos; 0 é "sem aviso". Sem escolha, vale o aviso do guia, a partir de 4 h. */
+export const DRIVE_LIMITS = [150, 210, 270, 0] as const
+export const DRIVE_DEFAULT = 240
 export const plan = (trip: Trip): Plan => {
-  const days = trip.days.map((_, i) => planDay(trip, i)), warns: Warn[] = []
+  const days = trip.days.map((_, i) => driveLimit(trip, planDay(trip, i))), warns: Warn[] = []
   const years = new Set(days.map(d => d.date.slice(0, 4)))
   if ([...years].some(y => +y !== D.feriados.ano)) warns.push({ kind: 'feriado', level: 'info', text: `O calendário oficial de feriados do guia só cobre ${D.feriados.ano}. Nas outras datas, o plano só avisa dos feriados habituais; feriados locais e mudanças ficam de fora. Confira por sua conta.` })
   const route = routeById(trip.src)
@@ -675,7 +721,7 @@ export const plan = (trip: Trip): Plan => {
   else if (route?.epoca?.length && !days.some(d => route.epoca!.includes(seasonOf(d.date)))) warns.push({ kind: 'sazonal', level: 'info', text: `“${route.nome}” foi pensado para outra época. ${route.quando ?? `Melhor em: ${route.epoca.map(x => SEASON_NAME[x]).join(', ')}.`}` })
   if (days.some(d => d.rows.some(r => r.type === 'leg' && r.how === 'transporte' && r.fora)) && lastDate(trip) > plus(consulted, 45)) warns.push({ kind: 'vigencia', level: 'info', text: `As horas e os tempos de ônibus e trem foram consultados em ${br(consulted)}. Confirme com o operador na semana da viagem.` })
   if (!trip.days.some(d => d.stops.length)) warns.push({ kind: 'vazio', level: 'info', text: 'A viagem ainda não tem paradas. Acrescente lugares a cada dia.' })
-  if (trip.mode === 'tp') { const hard = [...new Set(trip.days.flatMap(d => d.stops).map(s => placeOf(s.p)).filter(p => (p.acesso ?? 0) >= 3).map(p => p.nome))]; if (hard.length) warns.push({ kind: 'transporte', level: 'atencao', text: `Difícil ou inviável sem carro, segundo o guia: ${hard.join(', ')}.` }) }
+  { const hard = [...new Set(trip.days.flatMap((d, i) => (modeOfDay(trip, i) === 'tp' ? d.stops : [])).map(s => placeOf(s.p)).filter(p => (p.acesso ?? 0) >= 3).map(p => p.nome))]; if (hard.length) warns.push({ kind: 'transporte', level: 'atencao', text: `Difícil ou inviável sem carro, segundo o guia: ${hard.join(', ')}.` }) }
   let unknown = 0, estimated = 0
   for (const d of days) for (const r of d.rows) if (r.type === 'leg' || r.type === 'visit') {
     const st = [r.state, ...(r.type === 'visit' ? [r.open.state] : [])]
@@ -1091,7 +1137,7 @@ const tidy = (t0: Trip, open: number, daysFirst = false): Trip => {
   })
   const ends = (i: number) => `${i ? t.days[i - 1].sleep : t.from}>${i === t.days.length - 1 ? t.to : t.days[i].sleep}`
   const loose = (i: number) => movable(i) && !holds(t, i) && !t.days[i].stops.some(s => s.lock || (s.at && !isOutside(s)) || t.done[s.k])
-  const swap = (a: number, b: number) => { const { sleep: sa, ms: ma, ...x } = t.days[a], { sleep: sb, ms: mb, ...y } = t.days[b]; t.days[a] = { ...y, sleep: sa, ...(ma ? { ms: ma } : {}) }; t.days[b] = { ...x, sleep: sb, ...(mb ? { ms: mb } : {}) }; const u = t.minha!; [u[a], u[b]] = [u[b], u[a]] }
+  const swap = (a: number, b: number) => { const { sleep: sa, ms: ma, modo: va, ...x } = t.days[a], { sleep: sb, ms: mb, modo: vb, ...y } = t.days[b]; t.days[a] = { ...y, sleep: sa, ...(ma ? { ms: ma } : {}), ...(va ? { modo: va } : {}) }; t.days[b] = { ...x, sleep: sb, ...(mb ? { ms: mb } : {}), ...(vb ? { modo: vb } : {}) }; const u = t.minha!; [u[a], u[b]] = [u[b], u[a]] }
   if (daysFirst) {
     // a melhor troca de cada vez, até nenhuma evitar mais uma porta fechada
     for (let guard = t.days.length; guard > 0; guard--) {
@@ -1218,7 +1264,7 @@ export const dayChanges = (a: Trip, b: Trip): { moved: { from: number; to: numbe
 /** A mesma viagem em menos dias, se tudo couber sem criar avisos graves; senão, null. */
 const CLOSING = ['fecha-cedo', 'dentro-fecha', 'dentro-horario', 'dentro-fechado', 'fechado', 'ultima-volta']
 export const fewerDays = (t0: Trip): Trip | null => {
-  if (t0.src || t0.days.length < 2 || Object.keys(t0.done).length || t0.days.some(d => d.lock || d.ms || d.stops.some(s => s.lock || s.at))) return null
+  if (t0.src || t0.days.length < 2 || Object.keys(t0.done).length || t0.days.some(d => d.lock || d.ms || d.modo || d.de || d.ate || d.stops.some(s => s.lock || s.at))) return null
   const p = plan(t0).days, all = mine(t0).days.flatMap(d => d.stops)
   if (!all.length || !p.some(d => !d.rows.length || mm(d.end) < 900)) return null
   const grave = (d: PlanDay[]) => d.reduce((n, x) => n + x.warns.filter(w => w.level === 'atencao' && PENALTY[w.kind]).length, 0), had = grave(p)
@@ -1238,7 +1284,7 @@ export const fewerDays = (t0: Trip): Trip | null => {
 
 // ───────── criação ─────────
 const blank = (o: NewTrip): Trip => withDays({
-  v: 1, id: uid(), name: o.name?.trim() || `Viagem de ${o.date.slice(8)}/${o.date.slice(5, 7)}`, date: o.date, from: o.from, to: o.to, mode: o.mode, pace: o.pace, start: o.start ?? '09:00', lunch: o.lunch ?? true, ...(o.ordem ? { ordem: o.ordem } : {}),
+  v: 1, id: uid(), name: o.name?.trim() || `Viagem de ${o.date.slice(8)}/${o.date.slice(5, 7)}`, date: o.date, from: o.from, to: o.to, mode: o.mode, pace: o.pace, start: o.start ?? '09:00', lunch: o.lunch ?? true, ...(o.ordem ? { ordem: o.ordem } : {}), ...(endpointOk(o.de) ? { de: o.de } : {}), ...(endpointOk(o.ate) ? { ate: o.ate } : {}),
   days: [], out: [], done: {}, edited: Date.now(),
 })
 const withDays = (t: Trip, n?: number): Trip => { const len = Math.max(1, Math.min(21, Math.round(Number(n)) || 1)); t.days = Array.from({ length: len }, (_, i) => ({ sleep: i === len - 1 ? t.to : 'barcelona', stops: [] as Stop[] })); return t }
@@ -1420,12 +1466,13 @@ export const setOrder = (t0: Trip, mode: OrderMode, hoje?: string): Trip => {
   for (const d of t.days) { delete d.fixa; delete d.pedida }
   return adjust(t, open)
 }
-export const patchDay = (t0: Trip, i: number, p: Partial<Pick<Day, 'sleep' | 'lock' | 'de' | 'ate'>>): Trip => {
+export const patchDay = (t0: Trip, i: number, p: Partial<Pick<Day, 'sleep' | 'lock' | 'de' | 'ate' | 'modo'>>): Trip => {
   const t = clone(t0), d = t.days[i] as Day & { ms?: true }
   if (!d) return t0
   if (p.sleep !== undefined && baseMap.has(p.sleep)) { d.sleep = p.sleep; d.ms = true; if (i === t.days.length - 1) t.to = p.sleep }
   if ('lock' in p) { if (p.lock) d.lock = true; else delete d.lock }
   for (const key of ['de', 'ate'] as const) if (key in p) { if (endpointOk(p[key])) d[key] = p[key]; else delete d[key] }
+  if ('modo' in p) { if (p.modo === 'carro' || p.modo === 'tp') d.modo = p.modo; else delete d.modo }
   return review(t)
 }
 /** Mantém certos os índices de dia guardados nas paradas quando um dia entra ou sai. */
@@ -1452,7 +1499,7 @@ export const removeDay = (t0: Trip, i: number): Trip => {
   t.days[t.days.length - 1].sleep = t.to
   return review(t)
 }
-export const patchTrip = (t0: Trip, p: Partial<Pick<Trip, 'name' | 'date' | 'from' | 'to' | 'mode' | 'pace' | 'start' | 'lunch' | 'walk' | 'people'>>, hoje?: string): Trip => {
+export const patchTrip = (t0: Trip, p: Partial<Pick<Trip, 'name' | 'date' | 'from' | 'to' | 'mode' | 'pace' | 'start' | 'lunch' | 'walk' | 'people' | 'kids' | 'volante' | 'de' | 'ate'>>, hoje?: string): Trip => {
   const t = { ...clone(t0), ...p }
   if (!isDate(t.date)) t.date = t0.date
   if (!isTime(t.start)) t.start = t0.start
@@ -1460,11 +1507,14 @@ export const patchTrip = (t0: Trip, p: Partial<Pick<Trip, 'name' | 'date' | 'fro
   if (!baseMap.has(t.to)) t.to = t0.to
   if (!t.walk) delete t.walk
   if (!t.people || t.people < 2) delete t.people
+  if (!(Number.isInteger(t.kids) && t.kids! > 0 && t.kids! <= 20)) delete t.kids
+  if (!(Number.isInteger(t.volante) && t.volante! >= 0 && t.volante! <= 720)) delete t.volante
+  for (const key of ['de', 'ate'] as const) if (!endpointOk(t[key])) delete t[key]
   // quem escolhe outra hora de sair deixa de seguir a do roteiro
   if (p.start !== undefined && t.start !== t0.start) for (const d of t.days) delete d.prog
   t.days[t.days.length - 1].sleep = t.to
   // só o nome ou o número de pessoas não mexe nos horários
-  return Object.keys(p).every(k => k === 'name' || k === 'people') ? t : review(t, firstOpen(t, hoje))
+  return Object.keys(p).every(k => k === 'name' || k === 'people' || k === 'kids' || k === 'volante') ? t : review(t, firstOpen(t, hoje))
 }
 export const mark = (t0: Trip, k: string, s: 'feito' | 'pulado' | null): Trip => { const t = clone(t0); if (s) t.done[k] = s; else delete t.done[k]; return t }
 /** Repõe o que ficou de fora, com os ajustes que tinha. Sem dia, só entra onde couber. */
@@ -1487,7 +1537,8 @@ export const progress = (t: Trip) => { const all = t.days.flatMap(d => d.stops),
 // ───────── sugestões e acompanhamento ─────────
 export const suggest = (t: Trip, day?: number): { p: string; why: string }[] => {
   const used = new Set([...t.days.flatMap(d => d.stops.map(s => s.p)), ...t.out.map(o => o.p)])
-  const ok = (p: PPlace) => !used.has(p.id) && !(day !== undefined && day < t.days.length && openOn(p, plus(t.date, day)).kind === 'fechado') && (t.mode === 'carro' || p.bcn || (p.acesso ?? 4) <= 2)
+  const mode = day !== undefined ? modeOfDay(t, day) : t.mode
+  const ok = (p: PPlace) => !used.has(p.id) && !(day !== undefined && day < t.days.length && openOn(p, plus(t.date, day)).kind === 'fechado') && (mode === 'carro' || p.bcn || (p.acesso ?? 4) <= 2)
   const out: { p: string; why: string; w: number }[] = []
   const d = day !== undefined ? t.days[day] : undefined
   const mine = (d ? d.stops : t.days.flatMap(x => x.stops)).map(s => placeOf(s.p))
@@ -1496,12 +1547,12 @@ export const suggest = (t: Trip, day?: number): { p: string; why: string }[] => 
     if (out.some(o => o.p === p.id)) continue
     const best = mine.map(m => ({ m, min: p.bcn && m.bcn ? walk(m.id, p.id) ?? 99 : !p.bcn && !m.bcn ? car(m.id, p.id) : 999 })).sort((a, b) => a.min - b.min)[0]
     if (best && p.bcn && best.min <= 20) out.push({ p: p.id, why: `A ${best.min} min a pé de ${best.m.nome}.`, w: best.min })
-    else if (best && !p.bcn && best.min <= 35 && t.mode === 'carro') out.push({ p: p.id, why: `A ${best.min} min de carro de ${best.m.nome}.`, w: best.min + 10 })
+    else if (best && !p.bcn && best.min <= 35 && mode === 'carro') out.push({ p: p.id, why: `A ${best.min} min de carro de ${best.m.nome}.`, w: best.min + 10 })
     else if (!p.bcn && mine.some(m => m.dest !== p.dest && (places.find(x => x.dest === m.dest)?.combina ?? []).includes(p.dest))) out.push({ p: p.id, why: `O guia combina com ${mine.find(m => (places.find(x => x.dest === m.dest)?.combina ?? []).includes(p.dest))!.nome}.`, w: 60 })
     else if (!mine.length) {
       const from = baseKey(day ? t.days[day - 1].sleep : t.from)
       if (inBcn(from) && p.bcn) out.push({ p: p.id, why: 'Em Barcelona, sem sair da cidade.', w: 200 + (walk('base:barcelona', p.id) ?? 0) })
-      else if (!p.bcn && car(from, p.id) <= 90) out.push({ p: p.id, why: t.mode === 'tp' ? 'Passeio fácil de transporte público.' : `A ${dur(car(from, p.id))} de carro de ${nameOf(from)}.`, w: 100 + car(from, p.id) })
+      else if (!p.bcn && car(from, p.id) <= 90) out.push({ p: p.id, why: mode === 'tp' ? 'Passeio fácil de transporte público.' : `A ${dur(car(from, p.id))} de carro de ${nameOf(from)}.`, w: 100 + car(from, p.id) })
     }
   }
   return out.sort((a, b) => a.w - b.w).slice(0, 6).map(({ p, why }) => ({ p, why }))

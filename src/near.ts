@@ -12,6 +12,8 @@ export type Point = { lat: number; lng: number }
 
 /** Metros em linha reta, com a mesma conta de scripts/build-walks.ts. */
 export const straight = (a: Point, b: Point) => Math.hypot((b.lat - a.lat) * 111320, (b.lng - a.lng) * 111320 * Math.cos((a.lat * Math.PI) / 180))
+/** Mais longe que isto do lugar mais próximo, a pessoa não está em Barcelona. */
+export const FAR = 30_000
 /** "cerca de 12 min a pé" até 3 km (75 m por minuto, como nos percursos do guia); mais longe, "cerca de 5,4 km". */
 export const howFar = (m: number) => (m <= 3000 ? `cerca de ${Math.max(1, Math.round(m / 75))} min a pé` : `cerca de ${(m / 1000).toFixed(1).replace('.', ',')} km`)
 

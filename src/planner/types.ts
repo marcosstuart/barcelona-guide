@@ -44,9 +44,11 @@ export type Day = {
   acts?: Act[]
   /** O dia segue as horas publicadas pelo roteiro, incluindo a de saída */
   prog?: true
-  /** Ponto de partida e de chegada do dia, quando não são a casa: id de um lugar do guia em Barcelona */
+  /** Ponto de partida e de chegada do dia, quando não são a casa nem a base: id de um lugar do guia. Um lugar de Barcelona só vale num dia que começa (ou acaba) em Barcelona. */
   de?: string
   ate?: string
+  /** Transporte só deste dia. Ausente: o da viagem. */
+  modo?: Mode
   /** A pessoa pediu para manter a ordem dela neste dia: o planejador não a muda sozinho */
   fixa?: true
   /** A pessoa pediu outra ordem para este dia, numa viagem em que o planejador não a mudaria sozinho */
@@ -84,6 +86,13 @@ export type Trip = {
   minha?: string[][]
   /** Quantos adultos pagam ingresso; 1 quando ausente */
   people?: number
+  /** Quantas crianças vão; 0 quando ausente. O guia não tem preço de criança: elas ficam fora do total dos ingressos pagos, e a conta diz isso. */
+  kids?: number
+  /** Limite de minutos ao volante por dia, para o aviso. 0: sem aviso. Ausente: o aviso do guia (a partir de 4 h). É só aviso: não muda a distribuição. */
+  volante?: number
+  /** Ponto de partida do primeiro dia e de chegada do último, quando não são a casa nem a base: id de um lugar do guia. O dia pode ter o seu próprio (Day.de, Day.ate). */
+  de?: string
+  ate?: string
   /** Data da última edição (ms) */
   edited: number
   /** A viagem como era antes de ser atualizada para a versão corrigida do roteiro: serve para voltar atrás */
@@ -184,6 +193,8 @@ export type PlanDay = {
   end: string
   warns: Warn[]
   driveMin: number
+  /** Transporte que vale neste dia: o do dia, se a pessoa escolheu um, ou o da viagem */
+  mode: Mode
   walkMin: number
   visitMin: number
   freeMin: number
@@ -199,4 +210,4 @@ export type Plan = {
   estimated: number
   cost: Cost
 }
-export type NewTrip = { name?: string; date: string; days: number; from: string; to: string; mode: Mode; pace: Pace; places: string[]; start?: string; lunch?: boolean; fora?: string[]; ordem?: OrderMode }
+export type NewTrip = { name?: string; date: string; days: number; from: string; to: string; mode: Mode; pace: Pace; places: string[]; start?: string; lunch?: boolean; fora?: string[]; ordem?: OrderMode; /** Ponto de partida do primeiro dia e de chegada do último, se não forem a casa nem a base */ de?: string; ate?: string }

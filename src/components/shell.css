@@ -9,6 +9,29 @@
 @media (min-width: 1024px) { .top nav { margin-left: auto; } .top nav a { white-space: nowrap; } .top .find { margin-left: 32px; } }
 @media (max-width: 1023px) { .top .find { margin-left: auto; } .brand-name { font-size: 1.2rem; } }
 
+/* "Mais": ao lado de Buscar. No celular o painel vai do topo até a barra de baixo; no computador, um menu sob o botão. */
+.more { display: flex; margin-left: 20px; }
+.more-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 500; }
+.more-btn[aria-expanded='true'] { color: var(--clay); }
+.more-back { position: fixed; inset: var(--top) 0 var(--tabbar); background: rgb(32 36 42 / .35); }
+.more-panel { position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - var(--top) - var(--tabbar)); overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 14px 16px; padding: 16px var(--gut) 20px; background: var(--paper); border-bottom: 1px solid var(--line-strong); box-shadow: 0 8px 24px rgb(32 36 42 / .28); }
+.more-panel p { margin: 0 0 2px; font-size: .875rem; font-weight: 600; color: var(--soft); }
+.more-panel ul { margin: 0; padding: 0; list-style: none; }
+.more-panel a { display: flex; align-items: center; min-height: 44px; line-height: 1.25; text-decoration: none; }
+.more-panel a[aria-current] { color: var(--clay-dark); font-weight: 650; text-decoration: underline; text-underline-offset: .25em; }
+@media (min-width: 1024px) {
+  .more-back { background: none; }
+  .more-panel { left: auto; right: var(--gut); width: 480px; border: 1px solid var(--line-strong); border-radius: 0 0 10px 10px; padding: 18px 22px; }
+}
+@media (max-width: 1023px) { .more { margin-left: 12px; } }
+/* Telas estreitas: Buscar só com o ícone; Mais mantém o nome até 360 px, para não se confundir com "Nesta página". */
+@media (max-width: 479px) {
+  .top .find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .more { margin-left: 4px; }
+}
+@media (max-width: 359px) { .brand-name { font-size: 1.05rem; } .brand { gap: 8px; } .more-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+@media print { .more { display: none; } }
+
 /* Voltar ao topo: no canto, encostado à barra de baixo (celular) ou na margem (telas largas). */
 .to-top { right: 0; bottom: var(--tabbar); width: 44px; height: 44px; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; box-shadow: none; }
 @media (min-width: 1024px) { .to-top { right: 4px; bottom: 16px; width: 40px; border: 1px solid var(--line-strong); border-radius: var(--r); } }

@@ -1,0 +1,10 @@
+{
+  "nota": "Estações de Barcelona que servem de ponto de partida ou de chegada no planejador. Não são lugares a visitar: não têm ficha, horário nem preço, e não entram como parada.",
+  "fonte": "OpenStreetMap (openstreetmap.org), © colaboradores do OpenStreetMap, licença ODbL",
+  "consultadoEm": "2026-12-27",
+  "estacoes": [
+    { "id": "estacao-sants", "nome": "Estació de Sants", "lat": 41.37901, "lng": 2.13996, "osm": "way 36306316" },
+    { "id": "estacao-franca", "nome": "Estació de França", "lat": 41.38413, "lng": 2.18635, "osm": "way 306085430" },
+    { "id": "estacao-passeig-de-gracia", "nome": "Passeig de Gràcia (estação de trem)", "lat": 41.39159, "lng": 2.16535, "osm": "node 13326746926" }
+  ]
+}

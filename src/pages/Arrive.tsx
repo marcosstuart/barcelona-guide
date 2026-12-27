@@ -20,7 +20,7 @@ export default function Arrive() {
       <PageHeader title="Do aeroporto a casa" crumbs={[{ to: '/', label: 'Início' }]}>
         <p className="lead">Há duas formas simples: o ônibus, que para a cinco minutos a pé, ou um carro até a porta.</p>
       </PageHeader>
-      <Paged parts={[{ id: 'endereco', title: 'O endereço' }, { id: 'onibus', title: 'De ônibus' }, { id: 'taxi', title: 'De táxi ou Uber' }]}>
+      <Paged parts={[{ id: 'endereco', title: 'O endereço' }, { id: 'onibus', title: 'De ônibus' }, { id: 'taxi', title: 'De táxi ou Uber' }, { id: 'telefones', title: 'Telefones úteis' }]}>
       <div className="wrap">
         <section id="endereco" tabIndex={-1} className="home-address" aria-labelledby="h-morada">
           <h2 id="h-morada">O endereço</h2>
@@ -89,6 +89,15 @@ export default function Arrive() {
             <p>O preço aparece antes de você confirmar e sobe quando há muita demanda. Compare com a Cabify e a Bolt, que também atendem no aeroporto. <Src href="https://www.barcelona.com/transportation/barcelona-airport-bcn/taxi" /></p>
           </section>
         </div>
+      </section></div>
+      <div className="wrap"><section id="telefones" tabIndex={-1} className="grp" aria-labelledby="h-tel">
+        <h2 id="h-tel">Telefones úteis</h2>
+        <dl className="glance">
+          <div><dt>Emergências</dt><dd><a href="tel:112">112</a>: polícia, bombeiros e ambulância</dd></div>
+          <div><dt>Saúde</dt><dd><a href="tel:061">061</a>: urgências médicas (CatSalut Respon)</dd></div>
+          <div><dt>Prefeitura</dt><dd><a href="tel:010">010</a>: informações da cidade (pode ser cobrada)</dd></div>
+        </dl>
+        <p className="fine">Em perigo ou acidente, ligue sempre para o 112. <Src href="https://www.barcelona.cat/en/living-in-bcn/useful-phone-numbers" /></p>
       </section></div>
       <div className="wrap"><p className="fine">Consultado em dezembro de 2026. As tarifas de táxi são as de 2026 e podem mudar em janeiro. Confirme antes de viajar.</p></div>
       </Paged>

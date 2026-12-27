@@ -1,4 +1,4 @@
-# Barcelona — The City Guide
+# Guia de Barcelona e Catalunha
 
 Guia de Barcelona em português: 22 lugares a visitar, mapa, três dias passo a passo, roteiros de dois a sete dias, gastronomia, dicas práticas e uma segunda área com escapadas, festas e rotas na Catalunha. É um site estático (Vite, React e TypeScript) publicado no GitHub Pages.
 
@@ -42,7 +42,7 @@ Em `/minha-viagem` o visitante monta a própria viagem com os lugares do guia: e
 | `src/planner/types.ts`, `store.ts` | Tipos, armazenamento local e código de partilha |
 | `src/pages/MyTrips.tsx`, `MyTrip.tsx` | Página de entrada e editor da viagem |
 | `src/data/planner.json` | Dados do planejador (tempos de percurso, horários estruturados, ligações de transporte, feriados de 2027) |
-| `src/planner/engine.test.ts` | Testes do motor: `node src/planner/engine.test.ts` |
+| `src/planner/*.test.ts`, `src/*.test.ts` | Testes: cada arquivo roda com `node <arquivo>` |
 
 `planner.json` é gerado: não o edite à mão. Cada dado tem um estado — confirmado (com fonte), estimado (calculado), recomendação do guia ou desconhecido — e o planejador mostra esse estado em vez de preencher lacunas.
 
@@ -91,22 +91,32 @@ O texto original está em `content/gastronomia-catala.md`. Para o alterar, edite
 
 ## Publicar no GitHub Pages
 
-O site é servido a partir do branch `gh-pages`, que contém só a versão gerada. O código fica em `main`.
+O site é servido a partir do branch `gh-pages`, que contém só a versão gerada. O código fica em `main`. A publicação é manual: não há automação no GitHub (o arquivo de automação pedido no início do projeto foi recusado pelo GitHub porque o login deste computador não tem a permissão `workflow`).
 
-Depois de qualquer alteração:
+Depois de qualquer alteração, faça o commit em `main` e rode:
 
 ```sh
-git add . && git commit -m "Descrição da mudança" && git push
 sh scripts/publicar.sh
 ```
 
-O script gera o site, confere o conteúdo e envia a versão pronta. A página atualiza em um ou dois minutos.
+O script:
+
+1. para se houver mudança sem commit;
+2. etiqueta o código e o site que estão no ar (`producao-AAAA-MM-DD-…` e `site-AAAA-MM-DD-…`), para poder voltar atrás;
+3. gera o site, confere o conteúdo e roda todos os testes (`src/**/*.test.ts`); se algum falhar, não publica;
+4. envia `main` e o site gerado, sem envio forçado.
+
+A página atualiza em um ou dois minutos. Confira no ar que o arquivo `assets/index-….js` do site publicado é o de `dist/index.html`.
+
+Antes de uma publicação grande, rode também a varredura das páginas: suba o site gerado com `BASE_PATH="/barcelona-guide/" npx vite preview --port 5232 --strictPort` e rode `node scripts/check-pages.mjs` (165 páginas em cinco tamanhos de tela) e `node scripts/check-external.mjs` (chamadas externas).
+
+Para voltar a uma versão anterior, publique de novo a partir da etiqueta `producao-…` desejada. Nunca use envio forçado.
 
 ### Domínio próprio (passo manual)
 
 1. No seu fornecedor de domínio, configure o DNS para o GitHub Pages (para um subdomínio, um registro `CNAME` para `<usuário>.github.io`).
 2. Em **Settings → Pages → Custom domain**, indique o domínio e ative **Enforce HTTPS** quando ficar disponível.
-3. Rode `sh scripts/publicar.sh` de novo, para os endereços do site serem atualizados.
+3. Ajuste `BASE_PATH` e `SITE_URL` em `scripts/publicar.sh` para o domínio novo e rode-o de novo.
 
 ## Créditos
 

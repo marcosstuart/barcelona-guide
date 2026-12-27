@@ -3,6 +3,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.markercluster'
 import 'leaflet.markercluster/dist/MarkerCluster.css'
+import { iconPath } from './Icon'
 
 export type Pin = { key: string; name: string; label: string; lat: number; lng: number; tone?: 'main' | 'option'; colour?: string }
 export type Line = { points: [number, number][]; dashed?: boolean }
@@ -31,6 +32,9 @@ type Props = {
   spread?: boolean
   /** Onde a pessoa está, se ela pediu */
   me?: { lat: number; lng: number } | null
+  /** O marcador "Casa", fora do agrupamento e da lista */
+  home?: { lat: number; lng: number }
+  onHome?: () => void
   label: string
 }
 
@@ -62,12 +66,14 @@ const icon = (p: Pin, on: boolean, off?: L.Point) =>
     html: `<span class="pin ${p.tone === 'option' ? 'pin-option' : ''} ${on ? 'pin-on' : ''}"${p.colour && !on ? ` style="background:${p.colour}"` : ''}>${p.label}</span>`,
   })
 
-export default function MapView({ pins, lines, selected, onSelect, cluster, bottomInset = 0, recentre = 0, focusZoom = 15, fitZoom = 15, labelZoom = 16, preview, fitAll, spread, me, label }: Props) {
+export default function MapView({ pins, lines, selected, onSelect, cluster, bottomInset = 0, recentre = 0, focusZoom = 15, fitZoom = 15, labelZoom = 16, preview, fitAll, spread, me, home, onHome, label }: Props) {
   const el = useRef<HTMLDivElement>(null)
   const map = useRef<L.Map | null>(null)
   const markers = useRef(new Map<string, L.Marker>())
   const select = useRef(onSelect)
   select.current = onSelect
+  const goHome = useRef(onHome)
+  goHome.current = onHome
   const inset = useRef(bottomInset)
   inset.current = bottomInset
   const ready = useRef(false)
@@ -102,7 +108,7 @@ export default function MapView({ pins, lines, selected, onSelect, cluster, bott
     names.forEach(x => { x.n.style.visibility = ''; x.n.style.marginLeft = x.n.style.marginTop = '' })
     if (!box.classList.contains('map-labels')) return
     const dots = pins.flatMap(p => { const n = markers.current.get(p.key)?.getElement()?.querySelector('.pin'); return n?.isConnected ? [{ key: p.key, r: n.getBoundingClientRect() }] : [] })
-    box.querySelectorAll('.pin-cluster').forEach(n => dots.push({ key: '', r: n.getBoundingClientRect() }))
+    box.querySelectorAll('.pin-home, .pin-cluster').forEach(n => dots.push({ key: '', r: n.getBoundingClientRect() }))
     const edge = box.getBoundingClientRect()
     const hit = (a: DOMRect, b: DOMRect) => a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2
     const kept: DOMRect[] = []
@@ -147,6 +153,8 @@ export default function MapView({ pins, lines, selected, onSelect, cluster, bott
       const mk = L.marker([p.lat, p.lng], { icon: icon(p, false), alt: p.name, title: '', keyboard: true })
       mk.bindTooltip(p.name, { direction: 'right', offset: [20, 0], permanent: true, className: 'pin-name' })
       mk.on('click', () => select.current?.(p.key))
+      // O Leaflet não transforma Enter em clique.
+      mk.on('keypress', e => { if ((e as L.LeafletKeyboardEvent).originalEvent.key === 'Enter') select.current?.(p.key) })
       mk.on('add', () => { const n = mk.getElement(); n?.setAttribute('aria-label', p.name) })
       markers.current.set(p.key, mk)
       target.addLayer(mk)
@@ -181,6 +189,20 @@ export default function MapView({ pins, lines, selected, onSelect, cluster, bott
     // O mapa é recriado quando muda o conjunto de pontos (o componente recebe uma key).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  useEffect(() => {
+    const m = map.current
+    if (!m || !home) return
+    const mk = L.marker([home.lat, home.lng], {
+      icon: L.divIcon({ className: '', iconSize: [40, 40], html: `<span class="pin-home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${iconPath('home')}" /></svg></span>` }),
+      alt: 'Casa', title: 'Casa', keyboard: true, zIndexOffset: 500,
+    }).on('click', () => goHome.current?.())
+      .on('keypress', e => { if ((e as L.LeafletKeyboardEvent).originalEvent.key === 'Enter') goHome.current?.() })
+      .addTo(m)
+    mk.getElement()?.setAttribute('aria-label', 'Casa')
+    requestAnimationFrame(tidy)
+    return () => { mk.remove() }
+  }, [home]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { if (recentre) { moved.current = false; fit(true) } }, [recentre]) // eslint-disable-line react-hooks/exhaustive-deps
 
