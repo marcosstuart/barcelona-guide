@@ -29,6 +29,8 @@ type Props = {
   fitAll?: boolean
   /** Percurso com pontos muito próximos: marcadores menores, afastados uns dos outros, com um ponto preto no lugar exato */
   spread?: boolean
+  /** Onde a pessoa está, se ela pediu */
+  me?: { lat: number; lng: number } | null
   label: string
 }
 
@@ -60,7 +62,7 @@ const icon = (p: Pin, on: boolean, off?: L.Point) =>
     html: `<span class="pin ${p.tone === 'option' ? 'pin-option' : ''} ${on ? 'pin-on' : ''}"${p.colour && !on ? ` style="background:${p.colour}"` : ''}>${p.label}</span>`,
   })
 
-export default function MapView({ pins, lines, selected, onSelect, cluster, bottomInset = 0, recentre = 0, focusZoom = 15, fitZoom = 15, labelZoom = 16, preview, fitAll, spread, label }: Props) {
+export default function MapView({ pins, lines, selected, onSelect, cluster, bottomInset = 0, recentre = 0, focusZoom = 15, fitZoom = 15, labelZoom = 16, preview, fitAll, spread, me, label }: Props) {
   const el = useRef<HTMLDivElement>(null)
   const map = useRef<L.Map | null>(null)
   const markers = useRef(new Map<string, L.Marker>())
@@ -79,7 +81,8 @@ export default function MapView({ pins, lines, selected, onSelect, cluster, bott
   const fit = (animate: boolean) => {
     if (!map.current || !pins.length) return
     map.current.fitBounds(L.latLngBounds(pins.filter(p => fitAll || p.tone !== 'option').map(p => [p.lat, p.lng])), {
-      paddingTopLeft: [36, 48], paddingBottomRight: [spread || cluster === 'page' ? 76 : 36, 36 + inset.current], maxZoom: fitZoom, animate: animate && !still && !spread,
+      // No mapa de tela cheia há botões no alto.
+      paddingTopLeft: [36, cluster === true && !preview ? 84 : 48], paddingBottomRight: [spread || cluster === 'page' ? 76 : 36, 36 + inset.current], maxZoom: fitZoom, animate: animate && !still && !spread,
     })
     // Afastar os marcadores pode empurrar algum para fora: recua até caberem todos, longe dos botões de zoom.
     const m = map.current, size = m.getSize()
@@ -91,20 +94,27 @@ export default function MapView({ pins, lines, selected, onSelect, cluster, bott
     for (let n = 0; n < 12 && out(); n++) m.setZoom(m.getZoom() - .25, { animate: false })
   }
 
-  /** Esconde os nomes que cairiam sobre outro nome ou outro marcador; o do ponto escolhido vem primeiro. */
+  /** Esconde os nomes que cairiam sobre outro nome, outro marcador ou fora do mapa; o do ponto escolhido vem primeiro. */
   const tidy = () => {
     const box = el.current
-    if (!box || cluster === true) return
-    const names = pins.flatMap(p => { const n = markers.current.get(p.key)?.getTooltip()?.getElement(); return n ? [{ key: p.key, n }] : [] })
-    names.forEach(x => { x.n.style.visibility = '' })
+    if (!box) return
+    const names = pins.flatMap(p => { const n = markers.current.get(p.key)?.getTooltip()?.getElement(); return n?.isConnected ? [{ key: p.key, n }] : [] })
+    names.forEach(x => { x.n.style.visibility = ''; x.n.style.marginLeft = x.n.style.marginTop = '' })
     if (!box.classList.contains('map-labels')) return
-    const dots = pins.flatMap(p => { const n = markers.current.get(p.key)?.getElement()?.querySelector('.pin'); return n ? [{ key: p.key, r: n.getBoundingClientRect() }] : [] })
+    const dots = pins.flatMap(p => { const n = markers.current.get(p.key)?.getElement()?.querySelector('.pin'); return n?.isConnected ? [{ key: p.key, r: n.getBoundingClientRect() }] : [] })
+    box.querySelectorAll('.pin-cluster').forEach(n => dots.push({ key: '', r: n.getBoundingClientRect() }))
+    const edge = box.getBoundingClientRect()
     const hit = (a: DOMRect, b: DOMRect) => a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2
     const kept: DOMRect[] = []
     names.sort((a, b) => Number(b.key === chosen.current) - Number(a.key === chosen.current)).forEach(({ key, n }) => {
-      const r = n.getBoundingClientRect(), first = key === chosen.current
-      if (!first && (kept.some(k => hit(k, r)) || dots.some(d => d.key !== key && hit(d.r, r)))) n.style.visibility = 'hidden'
-      else kept.push(r)
+      const first = key === chosen.current
+      const bad = (r: DOMRect) => r.right > edge.right || r.left < edge.left || kept.some(k => hit(k, r)) || dots.some(d => d.key !== key && hit(d.r, r))
+      // À direita do ponto; sem espaço, à esquerda ou embaixo.
+      const w = n.offsetWidth
+      const free = [[0, 0], [-w - 46, 0], [-w / 2 - 23, 34]].find(([x, y]) => { n.style.marginLeft = x ? `${x}px` : ''; n.style.marginTop = y ? `${y - n.offsetHeight / 2 + 12}px` : ''; return !bad(n.getBoundingClientRect()) })
+      if (!free) { n.style.marginLeft = n.style.marginTop = ''; if (!first) { n.style.visibility = 'hidden'; return } }
+      const r = n.getBoundingClientRect()
+      kept.push(r)
     })
   }
 
@@ -129,7 +139,7 @@ export default function MapView({ pins, lines, selected, onSelect, cluster, bott
     lines?.forEach(l => L.polyline(l.points, { color: l.dashed ? '#1d5673' : '#b4472a', weight: l.dashed ? 2.5 : 4, opacity: l.dashed ? 0.7 : 0.9, dashArray: l.dashed ? '2 9' : undefined }).addTo(m))
     const target: L.LayerGroup = cluster
       ? L.markerClusterGroup({
-          maxClusterRadius: 44, disableClusteringAtZoom: focusZoom, showCoverageOnHover: false, animate: false,
+          maxClusterRadius: cluster === true && !preview ? 56 : 44, disableClusteringAtZoom: focusZoom, showCoverageOnHover: false, animate: false,
           iconCreateFunction: c => L.divIcon({ className: '', iconSize: [84, 40], html: `<span class="pin-cluster">${c.getChildCount()} lugares</span>` }),
         })
       : L.layerGroup()
@@ -193,6 +203,16 @@ export default function MapView({ pins, lines, selected, onSelect, cluster, bott
     const c = m.unproject(m.project([p.lat, p.lng], z).add([0, inset.current / 2]), z)
     m.setView(c, z, { animate: !still && !first })
   }, [selected]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const m = map.current
+    if (!m || !me) return
+    const dot = L.circleMarker([me.lat, me.lng], { radius: 9, weight: 3, color: '#fff', fillColor: '#174a63', fillOpacity: 1 }).bindTooltip('Você está aqui', { permanent: true, direction: 'top', offset: [0, -8], className: 'pin-name pin-me' }).addTo(m)
+    moved.current = true
+    const z = Math.max(m.getZoom(), focusZoom - 1)
+    m.setView(m.unproject(m.project([me.lat, me.lng], z).add([0, inset.current / 2]), z), z, { animate: !still })
+    return () => { dot.remove() }
+  }, [me]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return <div ref={el} className="map" role="region" aria-label={label} />
 }

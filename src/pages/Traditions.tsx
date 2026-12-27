@@ -21,12 +21,14 @@ const parts = (name: string) => { const m = name.match(/^(.+?) \((.+)\)$/); retu
 const reach = (t: Tradition) => (t.alcance === 'toda a Catalunha' ? 'toda a Catalunha' : t.alcance)
 const costTag = (t: Tradition) => (!t.custo ? undefined : /gr[aá]tu?i/i.test(t.custo) && !/^Em 20/.test(t.custo) ? 'Grátis na rua' : /€/.test(t.custo) ? 'Ingressos pagos' : 'Preço varia')
 const card = (t: Tradition): CardData => ({
-  to: `/tradicoes/${t.id}`, title: parts(t.name).title, kicker: parts(t.name).gloss || undefined, text: t.resumo, photo: photoOf(t.id), id: `tradicao/${t.id}`,
+  to: `/festas/${t.id}`, title: parts(t.name).title, kicker: parts(t.name).gloss || undefined, text: t.resumo, photo: photoOf(t.id), id: `tradicao/${t.id}`,
   facts: [costTag(t), t.alcance === 'toda a Catalunha' ? 'Toda a Catalunha' : `Tradição ${t.alcance}`],
 })
 
+const ver = { to: '/ver', label: 'O que ver' }
+
 export default function Traditions() {
-  useTitle('Tradições')
+  useTitle('Festas')
   const f = useFilters()
   const { fav } = useSaved()
   const favs = f.flag('favoritos'), group = f.get('grupo')
@@ -35,13 +37,13 @@ export default function Traditions() {
   const count = groups.reduce((n, g) => n + g.list.length, 0)
   return (
     <>
-      <PageHeader cover title="Tradições" sub="O que a Catalunha celebra, e onde e quando você pode ver" photo={photoOf('castells')}>
+      <PageHeader cover title="Festas" sub="O que a Catalunha celebra, e onde e quando você pode ver" crumbs={[ver]} photo={photoOf('castells')}>
         <Intro text={traditionsIntro} />
         <Shortcuts links={[{ to: '/catalunha/calendario', icon: 'dates', label: 'Calendário de festas' }, { to: '/catalunha/categoria/festas', icon: 'peaks', label: 'Festas na Catalunha' }]} />
       </PageHeader>
       <Paged parts={[...groups.filter(g => g.list.length > 0).map(g => ({ id: g.id, title: g.title })), { id: 'festas', title: 'Onde ver tudo junto' }]}>
       <div className="wrap">
-        <FilterBar q={f.q} onQ={f.onQ} fav={favs} categories={f.pick('grupo', traditionGroups.map(g => ({ value: g.id, label: g.title })))} count={count} noun={['tradição', 'tradições']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+        <FilterBar q={f.q} onQ={f.onQ} fav={favs} categories={f.pick('grupo', traditionGroups.map(g => ({ value: g.id, label: g.title })))} count={count} noun={['festa ou tradição', 'festas e tradições']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
         {groups.map(g => g.list.length > 0 && (
           <Group key={g.id} id={g.id} title={g.title}>
             <p>{g.lead}</p>
@@ -71,10 +73,11 @@ export function TraditionPage() {
     <Ficha key={t.id}
       header={{
         title, sub: [gloss, `tradição ${t.alcance === 'toda a Catalunha' ? 'de toda a Catalunha' : reach(t)}`].filter(Boolean).join(' · ').replace(/^./, c => c.toUpperCase()), photo: photoOf(t.id),
-        crumbs: [{ to: '/tradicoes', label: 'Tradições' }],
+        crumbs: [{ to: '/festas', label: 'Festas' }],
         actions: { id: `tradicao/${t.id}`, title },
       }}
-      summary={[t.resumo, ...(t.alcanceNota ? [/[.!?]$/.test(t.alcanceNota) ? t.alcanceNota : `${t.alcanceNota}.`] : []), ...t.descricao]}
+      summary={[t.resumo, ...(t.alcanceNota ? [/[.!?]$/.test(t.alcanceNota) ? t.alcanceNota : `${t.alcanceNota}.`] : [])]}
+      about={{ title: 'Como é', text: t.descricao }}
       info={{
         festival: true,
         custo: [t.custo && { text: t.custo }],
@@ -101,8 +104,8 @@ export function TraditionPage() {
       )}
       places={places.map(p => placeCard(p))}
       sources={t.fontes.map(f => ({ url: f.url, name: f.titulo }))}
-      prev={{ to: `/tradicoes/${prev.id}`, name: shortName(parts(prev.name).title) }}
-      next={{ to: `/tradicoes/${next.id}`, name: shortName(parts(next.name).title) }}
+      prev={{ to: `/festas/${prev.id}`, name: shortName(parts(prev.name).title) }}
+      next={{ to: `/festas/${next.id}`, name: shortName(parts(next.name).title) }}
     />
   )
 }

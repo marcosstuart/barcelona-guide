@@ -10,6 +10,8 @@ export type ActionsProps = {
   title: string
   /** "Acrescentar à minha viagem" (lugar) ou "Adaptar em Minha viagem" (itinerário) */
   trip?: { to: string; kind: 'lugar' | 'itinerario' }
+  /** Endereço do lugar no Google Maps */
+  maps?: string
   /** Âncora a compartilhar, quando o item não tem página própria */
   anchor?: string
 }
@@ -28,11 +30,12 @@ export type PageHeaderProps = {
 }
 
 /** Linha de ações, igual em todas as fichas. */
-export function Actions({ id, title, trip, anchor }: ActionsProps) {
+export function Actions({ id, title, trip, maps, anchor }: ActionsProps) {
   return (
     <div className="acts">
       <SaveButtons id={id} name={title} />
       <ShareButton title={title} anchor={anchor} />
+      {maps && <a className="btn btn-quiet acts-maps" href={maps} target="_blank" rel="noreferrer"><Icon name="out" />Abrir no Google Maps</a>}
       {trip && <Link className="btn" to={trip.to}><Icon name={trip.kind === 'lugar' ? 'plus' : 'trip'} />{trip.kind === 'lugar' ? 'Acrescentar à minha viagem' : 'Adaptar em Minha viagem'}</Link>}
     </div>
   )

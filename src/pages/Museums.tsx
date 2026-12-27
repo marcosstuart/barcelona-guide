@@ -88,7 +88,7 @@ export default function Museums() {
   const parts = [{ id: 'museus', title: 'Os museus' }, ...(list.length ? [{ id: 'mapa', title: 'Mapa' }] : []), { id: 'gratis', title: 'Quando é grátis' }, { id: 'monumentos', title: 'Gaudí e monumentos' }]
   return (
     <article className="ficha">
-      <PageHeader cover title="Museus de Barcelona" sub="Arte, história, ciência, mar, design, música e programas com crianças" photo={heroOf('placa-espanya-mnac')}>
+      <PageHeader cover title="Museus de Barcelona" crumbs={[{ to: '/ver', label: 'O que ver' }]} sub="Arte, história, ciência, mar, design, música e programas com crianças" photo={heroOf('placa-espanya-mnac')}>
         <p className="lead">Uma seleção de {museums.length} museus e centros de exposição, do Picasso ao museu do Barça. Toque em um nome para ver o que há lá dentro, quanto custa e quando abre. Preços e horários foram consultados em {consulted}, em pleno inverno: no verão alguns horários mudam.</p>
       </PageHeader>
       <Paged parts={parts}>

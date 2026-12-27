@@ -94,8 +94,8 @@ export default function PlacePage() {
         title: place.name,
         photo: heroOf(id),
         sub: cat ? cat.title : away && [group?.title, away.region, away.km && `cerca de ${away.km} km de Barcelona por estrada${driveTime(plannerIds(id)[0] ?? id) ? ` (cerca de ${driveTime(plannerIds(id)[0] ?? id)} de carro, só a ida)` : ''}`].filter(Boolean).join(' · '),
-        crumbs: cat ? [{ to: '/lugares', label: 'Lugares' }, { to: `/lugares?categoria=${cat.id}`, label: cat.short }] : [{ to: '/catalunha', label: 'Catalunha' }, { to: `/catalunha/categoria/${group!.id}`, label: group!.title }],
-        actions: { id, title: place.name, trip: trip ? { to: trip, kind: 'lugar' } : undefined },
+        crumbs: cat ? [{ to: '/lugares', label: 'Barcelona' }, { to: `/lugares?categoria=${cat.id}`, label: cat.short }] : [{ to: '/catalunha', label: 'Catalunha' }, { to: `/catalunha/categoria/${group!.id}`, label: group!.title }],
+        actions: { id, title: place.name, maps: points || (away && isFestival(away)) ? undefined : googleMaps(place), trip: trip ? { to: trip, kind: 'lugar' } : undefined },
       }}
       summary={place.description}
       info={inCity ? cityInfo(inCity) : awayInfo(away!)}

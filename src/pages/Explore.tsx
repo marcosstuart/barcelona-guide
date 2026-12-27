@@ -10,7 +10,7 @@ import { categories, themes } from '../data/categories'
 import { heroOf, placeText, useSaved, useTitle } from '../lib'
 
 export default function Explore() {
-  useTitle('Lugares')
+  useTitle('Barcelona')
   const f = useFilters()
   const { fav, seen } = useSaved()
   const cat = f.get('categoria'), theme = f.get('tema'), favs = f.flag('favoritos')
@@ -27,7 +27,7 @@ export default function Explore() {
 
   return (
     <>
-      <PageHeader cover title="Lugares" sub="22 lugares em Barcelona" photo={heroOf('park-guell')}>
+      <PageHeader cover title="Barcelona" sub="22 lugares para ver" crumbs={[{ to: '/ver', label: 'O que ver' }]} photo={heroOf('park-guell')}>
         <p className="lead">Uma pequena colônia romana, uma capital medieval, uma cidade modernista. Escolha por onde começar.</p>
         <Shortcuts links={[{ to: '/museus', icon: 'museum', label: 'Museus de Barcelona' }]} />
       </PageHeader>

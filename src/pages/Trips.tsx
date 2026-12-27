@@ -34,7 +34,7 @@ import { roadText, roads } from '../roads'
 import { NotFound } from './NotFound'
 
 export default function Trips() {
-  useTitle('Roteiros')
+  useTitle('Roteiros prontos')
   const f = useFilters()
   const { fav } = useSaved()
   const size = f.get('dias'), when = f.get('epoca') as SeasonId | '', kind = f.get('tema') as KindId | ''
@@ -50,8 +50,9 @@ export default function Trips() {
   const groups = lengths.map(l => ({ ...l, items: [...(l.id === '3-dias' && classic ? [three] : []), ...list.filter(t => lengthOf(t).id === l.id).map(tripCard)] })).filter(g => g.items.length > 0)
   return (
     <>
-      <PageHeader cover title="Roteiros" sub="De um fim de semana a sete dias" photo={heroOf('cadaques')}>
-        <p className="lead">De um fim de semana a uma semana inteira. A base é aqui em casa, em Barcelona; quando compensa dormir fora, dizemos em que zona.</p>
+      <PageHeader cover title="Roteiros prontos" sub="De um fim de semana a sete dias" crumbs={[{ to: '/minha-viagem', label: 'Minha viagem' }]} photo={heroOf('cadaques')}>
+        <p className="lead">Um roteiro vem pronto: é só seguir. Se quiser mudar dias ou lugares, abra o roteiro e toque em “Adaptar em Minha viagem”, ou <Link to="/minha-viagem#nova-viagem">monte a sua viagem do zero</Link>.</p>
+        <p>De um fim de semana a uma semana inteira. A base é aqui em casa, em Barcelona; quando compensa dormir fora, dizemos em que zona.</p>
       </PageHeader>
       <Paged parts={[...groups.map(g => ({ id: g.id, title: g.title })), ideas.length > 0 && { id: 'ideias', title: 'Sem horários' }]}>
       <div className="wrap">

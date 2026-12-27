@@ -15,7 +15,7 @@ import { dishSeasons } from '../food'
 import { found, photoById, useSaved, useTitle } from '../lib'
 import type { Hit } from '../search-index'
 
-const food = { to: '/comida', label: 'Comida' }
+const food = { to: '/comida', label: 'Comer' }
 const entryText = (e: FoodEntry) => [e.name, ...e.notes, ...e.facts.flatMap(f => [f.label, f.text, ...f.list.map(i => `${i.name} ${i.text}`)])].join(' ')
 
 function Entry({ e }: { e: FoodEntry }) {
@@ -57,10 +57,10 @@ function useFood(bySeason = false) {
 }
 
 /** O que mais fala da busca nesta seção, fora da lista filtrada. */
-const Also = ({ list }: { list: Hit[] }) => list.length > 0 && <Group id="tambem" title="Também em Comida"><Hits list={list} /></Group>
+const Also = ({ list }: { list: Hit[] }) => list.length > 0 && <Group id="tambem" title="Também em Comer"><Hits list={list} /></Group>
 
 export default function Food() {
-  useTitle('Comida')
+  useTitle('Comer')
   // O mês só se sabe no aparelho de quem lê, não ao gerar a página.
   const [now, setNow] = useState(-1)
   useEffect(() => setNow(new Date().getMonth()), [])
@@ -68,7 +68,8 @@ export default function Food() {
   const list = keep(dishes), also = others(list.map(d => `/comida/pratos#${d.id}`))
   return (
     <>
-      <PageHeader cover title="Comida" sub="O que comer, beber e provar na Catalunha" photo={photoById('comida-calcots') ?? photoOf('pa-amb-tomaquet')}>
+      <PageHeader cover title="Comer" sub="O que comer, beber e provar na Catalunha" photo={photoById('comida-calcots') ?? photoOf('pa-amb-tomaquet')}>
+        <p className="lead">Toque em um prato para saber o que é e onde provar.</p>
         <Intro text={foodIntro} />
         <Shortcuts links={[
           { to: '/comida/pratos', icon: 'cup', label: 'Pratos e doces' },
@@ -76,7 +77,7 @@ export default function Food() {
           { to: '/comida/regioes', icon: 'pin', label: 'Por região', name: 'Especialidades por região' },
         ]} />
       </PageHeader>
-      <Paged parts={[{ id: 'pratos', title: 'Os pratos' }, also.length > 0 && { id: 'tambem', title: 'Também em Comida' }, { id: 'regioes', title: 'Por região' }, { id: 'calendario', title: 'Calendário' }, { id: 'primeira', title: 'Primeira visita' }, { id: 'experiencias', title: 'Experiências' }]}>
+      <Paged parts={[{ id: 'pratos', title: 'Os pratos' }, also.length > 0 && { id: 'tambem', title: 'Também em Comer' }, { id: 'regioes', title: 'Por região' }, { id: 'calendario', title: 'Calendário' }, { id: 'primeira', title: 'Primeira visita' }, { id: 'experiencias', title: 'Experiências' }]}>
       <div className="wrap">
         <MainList id="pratos" title="Lista de pratos" bar={bar(list.length + also.length, also.length ? ['resultado', 'resultados'] : ['prato', 'pratos'])}><Cards items={list.map(dishCard)} /></MainList>
         <Also list={also} />

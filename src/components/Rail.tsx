@@ -1,18 +1,15 @@
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { Icon } from './Icon'
 
 export type Part = { id: string; title: string }
 
 /** Barra das seções, sempre à esquerda. No computador é uma lista que acompanha a rolagem;
- *  no celular, um traço fino por seção que, ao toque, abre a mesma lista. */
-export function Rail({ parts, quiet }: { parts: Part[]; quiet?: boolean }) {
+ *  no celular, o botão "Nesta página", numa faixa própria sob o topo, que abre a mesma lista. */
+export function Rail({ parts }: { parts: Part[] }) {
   const { search } = useLocation()
   const [now, setNow] = useState(0)
   const [open, setOpen] = useState(false)
-  /** Antes de a pessoa chegar ao conteúdo (ainda no cabeçalho ou na foto) a barra do celular fica oculta. */
-  const [idle, setIdle] = useState(true)
-  /** Na primeira vez, um rótulo diz para que servem os traços. */
-  const [hint, setHint] = useState(false)
   const panel = useId()
   const nav = useRef<HTMLElement>(null), button = useRef<HTMLButtonElement>(null), list = useRef<HTMLUListElement>(null)
   /** Seção escolhida na barra: vale até a pessoa rolar, mesmo que seja curta demais para chegar ao alto. */
@@ -24,8 +21,6 @@ export function Rail({ parts, quiet }: { parts: Part[]; quiet?: boolean }) {
     let frame = 0
     const check = () => {
       frame = 0
-      const box = nav.current?.closest('.paged')
-      setIdle(!!box && box.getBoundingClientRect().top > innerHeight * .5)
       if (held.current && all.includes(held.current)) return setNow(all.indexOf(held.current))
       const line = innerHeight * .35
       // No fim da página vale a última seção, mesmo que curta demais para chegar ao alto.
@@ -64,23 +59,13 @@ export function Rail({ parts, quiet }: { parts: Part[]; quiet?: boolean }) {
     return () => { removeEventListener('pointerdown', out); removeEventListener('keydown', esc) }
   }, [open])
 
-  useEffect(() => {
-    if (idle) return
-    try { if (localStorage.getItem('rail-hint')) return } catch { return }
-    setHint(true)
-    const t = setTimeout(() => { setHint(false); try { localStorage.setItem('rail-hint', '1') } catch { /* sem armazenamento: só não lembra */ } }, 6000)
-    return () => clearTimeout(t)
-  }, [idle, parts.length])
-
   if (!parts.length) return null
   const at = Math.min(now, parts.length - 1)
   return (
-    <nav className={`rail${open ? ' rail-open' : ''}${idle && !open ? ' rail-idle' : ''}`} aria-label="Seções da página" ref={nav} style={{ '--n': parts.length } as CSSProperties}>
-      <button type="button" className="rail-strip" ref={button} aria-expanded={open} aria-controls={panel} aria-label={`Seções da página. Agora: ${parts[at].title}`} onClick={() => { setOpen(!open); setHint(false) }}>
-        <svg className="rail-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" /></svg>
-        {parts.map((p, n) => <i key={p.id} className={n === at ? 'rail-now' : undefined} />)}
+    <nav className={open ? 'rail rail-open' : 'rail'} aria-label="Seções da página" ref={nav}>
+      <button type="button" className="rail-open-btn" ref={button} aria-expanded={open} aria-controls={panel} onClick={() => setOpen(!open)}>
+        <Icon name="list" /><strong>Nesta página</strong><span className="rail-at">{parts[at].title}</span><Icon name="down" />
       </button>
-      {hint && !quiet && !open && <span className="rail-hint" aria-hidden="true">Seções</span>}
       <ul id={panel} className="rail-list" ref={list}>
         {parts.map((p, n) => (
           <li key={p.id}><Link to={{ search, hash: p.id }} aria-current={n === at ? 'location' : undefined} onClick={() => { held.current = p.id; setNow(n); setOpen(false) }}>{p.title}</Link></li>

@@ -14,16 +14,18 @@ export type CardData = {
   facts: (string | false | undefined | null)[]
   /** Chave de favorito */
   id: string
+  /** Sem coração: os museus só se marcam como vistos */
+  still?: true
 }
 
 /** Cartão único do guia. Em listas (`Cards`), vira linha no celular; `row` mantém a linha em todas as larguras. */
-export function Card({ to, title, kicker, text, photo, facts, id, row, big }: CardData & { row?: boolean; big?: boolean }) {
+export function Card({ to, title, kicker, text, photo, facts, id, still, row, big }: CardData & { row?: boolean; big?: boolean }) {
   const seen = useSaved().seen.includes(id)
   return (
     <li className={`card${row ? ' card-row' : ''}`}>
       <div className="card-photo">
         <Picture photo={photo} sizes={row ? '180px' : `(min-width: 1100px) 33vw, (min-width: 600px) 50vw, ${big ? '100vw' : '180px'}`} />
-        <Heart id={id} name={title} />
+        {!still && <Heart id={id} name={title} />}
       </div>
       <div className="card-text">
         <h3><Link to={to}>{title}</Link></h3>

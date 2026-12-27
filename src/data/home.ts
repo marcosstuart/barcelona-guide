@@ -1,4 +1,4 @@
-/** Morada de casa. Só é usada na página /chegar, que não entra no sitemap nem nos motores de busca. */
+/** Morada de casa. O endereço só aparece na página /chegar; as páginas /hoje e /perto usam as coordenadas para medir distâncias. Nenhuma delas entra no sitemap nem nos motores de busca. */
 export const home = {
   address: 'Carrer de la Diputació, 218, Piso 2, 08011 Barcelona',
   street: 'Carrer de la Diputació, 218, 08011 Barcelona',

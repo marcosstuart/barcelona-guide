@@ -56,7 +56,11 @@ const pages: Page[] = [
     title: BRAND,
     description: 'Um guia para os amigos que nos visitam: 22 lugares em Barcelona, três dias organizados e a Catalunha em volta.',
   },
-  page('lugares', 'Lugares', 'Os 22 lugares do guia de Barcelona, por categoria e por tema.'),
+  page('ver', 'O que ver', 'Por onde começar: Barcelona, museus, passeios e destinos fora da cidade, e festas.'),
+  page('fora', 'Fora de Barcelona', 'Passeios de um dia e destinos na Catalunha, com ou sem carro.'),
+  { ...page('hoje', 'O que fazer hoje', 'Lugares e museus de Barcelona por distância, preço e tempo de visita.'), hidden: true },
+  { ...page('perto', 'Perto', 'Os lugares do guia, do mais perto ao mais longe.'), hidden: true },
+  page('lugares', 'Barcelona, 22 lugares', 'Os 22 lugares do guia de Barcelona, por categoria e por tema.'),
   page('mapa', 'Mapa', 'Os lugares do guia no mapa de Barcelona.'),
   page('tres-dias', 'Barcelona em três dias', 'Três dias prontos para conhecer o centro histórico, o Modernismo e Montjuïc.'),
   ...itineraries.map((it) => page(`tres-dias/${it.day}`, `Dia ${it.day}: ${it.title}`, summary(it.description))),
@@ -67,7 +71,7 @@ const pages: Page[] = [
     const hero = photos.find((f) => f.id === t.cover || (f.place === t.cover && f.role === 'hero'))
     return { ...page(`passeios/${t.id}`, `${t.title}, passeio de um dia`, summary(t.summary)), image: hero && `${hero.file}.jpg`, alt: hero?.alt }
   }),
-  page('roteiros', 'Roteiros', 'De um fim de semana a sete dias: Barcelona, mar, montanha, festas e comida, com partida e chegada a casa.'),
+  page('roteiros', 'Roteiros prontos', 'De um fim de semana a sete dias: Barcelona, mar, montanha, festas e comida, com partida e chegada a casa.'),
   ...trips.map((t) => {
     const hero = photos.find((f) => f.id === t.cover || (f.place === t.cover && f.role === 'hero'))
     return { ...page(`roteiros/${t.id}`, t.title, summary(`${t.days.length} dias. ${t.summary}`)), image: hero && `${hero.file}.jpg`, alt: hero?.alt }
@@ -75,15 +79,17 @@ const pages: Page[] = [
   page('minha-viagem', 'Minha viagem', 'Monte a sua viagem com os lugares do guia, guarde no seu aparelho e compartilhe por link.'),
   { ...page('minha-viagem/viagem', 'Sua viagem', 'Uma viagem montada com os lugares do guia, dia a dia.'), hidden: true },
   page('museus', 'Museus de Barcelona', 'Os museus de Barcelona: o que ver, preços, horários, dias de entrada gratuita e mapa.'),
+  // A página de favoritos entra aqui assim que existir.
+  ...(existsSync(join(root, 'src/pages/Favorites.tsx')) ? [page('favoritos', 'Favoritos', 'Os lugares, passeios, roteiros e pratos que você marcou neste aparelho.')] : []),
   page('ja-vi', 'Já vi', 'Tudo o que o guia tem para ver e provar, para marcar no aparelho e saber o que falta.'),
-  page('comida', 'Comida', 'O que comer, beber e provar na Catalunha, por época e por região.'),
+  page('comida', 'Comer', 'O que comer, beber e provar na Catalunha, por época e por região.'),
   page('comida/pratos', 'Pratos e doces', 'Do pa amb tomàquet aos calçots, mais os doces tradicionais: o que é, onde provar e quando.'),
   page('comida/regioes', 'Especialidades por região', 'O que provar na Costa Brava, em Girona, Tarragona, no Delta do Ebro, em Lleida e nos Pireneus.'),
   page('comida/despensa', 'Produtos e bebidas', 'Produtos locais, cava, vinhos, vermute e ratafia.'),
-  page('tradicoes', 'Tradições', 'Castells, gegants, correfocs, sardana, Tió de Nadal: o que a Catalunha celebra, de onde vem e onde ver.'),
+  page('festas', 'Festas', 'Castells, gegants, correfocs, sardana, Tió de Nadal: o que a Catalunha celebra, de onde vem e onde ver.'),
   ...traditions.map((t) => {
     const hero = photos.find((f) => f.id === `tradicao-${t.id}`)
-    return { ...page(`tradicoes/${t.id}`, t.name, t.resumo), image: hero && `${hero.file}.jpg`, alt: hero?.alt }
+    return { ...page(`festas/${t.id}`, t.name, t.resumo), image: hero && `${hero.file}.jpg`, alt: hero?.alt }
   }),
   { ...page('buscar', 'Buscar', 'Busca em lugares, passeios, roteiros, trilhas, festas, comida e tradições do guia.'), hidden: true },
   page('dicas', 'Dicas práticas', 'Como organizar as visitas, reservas, transportes, segurança e gastronomia em Barcelona.'),
@@ -94,6 +100,12 @@ const pages: Page[] = [
         ...beyondRoutes.map((r) => page(`catalunha/rotas/${r.n}`, `${r.title}, roteiro na Catalunha`, `${r.duration}. ${r.transport}. ${r.steps[0]}`)),
         ...beyond.map((b) => placePage('catalunha', b))]
     : []),
+]
+
+/** Endereços antigos ou alternativos: [de, para]. O aplicativo leva os filtros e a âncora (Moved, em App.tsx); sem JavaScript, a própria página redireciona. */
+const moved: [string, string][] = [
+  ['comer', 'comida'], ...['pratos', 'regioes', 'despensa'].map((x): [string, string] => [`comer/${x}`, `comida/${x}`]),
+  ['tradicoes', 'festas'], ...traditions.map((t): [string, string] => [`tradicoes/${t.id}`, `festas/${t.id}`]),
 ]
 
 if (!existsSync(join(dist, 'images/og.jpg'))) console.warn('Aviso: falta public/images/og.jpg (imagem de partilha).')
@@ -112,8 +124,8 @@ const manifestFile = join(dist, '.vite/manifest.json')
 const manifest = JSON.parse(readFileSync(manifestFile, 'utf8')) as Record<string, Chunk>
 const base = /<script type="module"[^>]* src="(.*?)assets\//.exec(shell)?.[1] ?? '/'
 const sources: [RegExp, string][] = [
-  [/^$/, 'Home'], [/^lugares$/, 'Explore'], [/^(catalunha\/)?mapa$/, 'MapPage'], [/^tres-dias/, 'Days'], [/^lugar\//, 'PlacePage'], [/^chegar$/, 'Arrive'], [/^passeios/, 'DayTrips'], [/^roteiros/, 'Trips'],
-  [/^minha-viagem$/, 'MyTrips'], [/^minha-viagem\//, 'MyTrip'], [/^comida/, 'Food'], [/^museus$/, 'Museums'], [/^ja-vi$/, 'Seen'], [/^tradicoes/, 'Traditions'], [/^dicas$/, 'Tips'], [/^buscar$/, 'Search'], [/^creditos$/, 'Credits'], [/^catalunha($|\/(categoria|rotas|calendario))/, 'Beyond'], [/^catalunha\//, 'PlacePage'],
+  [/^$/, 'Home'], [/^(ver|fora)$/, 'Ver'], [/^(hoje|perto)$/, 'Today'], [/^favoritos$/, 'Favorites'], [/^lugares$/, 'Explore'], [/^(catalunha\/)?mapa$/, 'MapPage'], [/^tres-dias/, 'Days'], [/^lugar\//, 'PlacePage'], [/^chegar$/, 'Arrive'], [/^passeios/, 'DayTrips'], [/^roteiros/, 'Trips'],
+  [/^minha-viagem$/, 'MyTrips'], [/^minha-viagem\//, 'MyTrip'], [/^comida/, 'Food'], [/^museus$/, 'Museums'], [/^ja-vi$/, 'Seen'], [/^festas/, 'Traditions'], [/^dicas$/, 'Tips'], [/^buscar$/, 'Search'], [/^creditos$/, 'Credits'], [/^catalunha($|\/(categoria|rotas|calendario))/, 'Beyond'], [/^catalunha\//, 'PlacePage'],
 ]
 function links(route: string) {
   const js = new Set<string>(), css = new Set<string>()
@@ -143,8 +155,8 @@ function links(route: string) {
     ...[...js].filter((f) => !shell.includes(f)).map((f) => `<link rel="modulepreload" fetchpriority="low" crossorigin href="${base}${f}" />`),
   ]
 }
-/** Páginas que dependem do que está no aparelho (o planejador) ou que não devem ter o texto no HTML (o endereço de casa). */
-const clientOnly = /^(minha-viagem|chegar)/
+/** Páginas que dependem do que está no aparelho (o planejador) ou que não devem ter o texto no HTML (o endereço de casa e as distâncias a partir dela). */
+const clientOnly = /^(minha-viagem|chegar|hoje|perto)/
 
 async function render(p: Page) {
   const image = site ? `${site}/${p.image ?? 'images/og.jpg'}` : ''
@@ -190,6 +202,10 @@ function write(file: string, content: string) {
 }
 
 for (const p of pages) write(join(p.route, 'index.html'), await render(p))
+for (const [from, to] of moved) {
+  const head = `<title>${BRAND}</title>\n    <meta name="robots" content="noindex" />${site ? `\n    <link rel="canonical" href="${escape(url(to))}" />` : ''}\n    <noscript><meta http-equiv="refresh" content="0; url=${base}${to}/" /></noscript>`
+  write(join(from, 'index.html'), shell.replace(META, () => `<!--meta-->\n    ${head}\n    <!--/meta-->`))
+}
 write('404.html', shell)
 write('.nojekyll', '')
 write('robots.txt', `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}/sitemap.xml\n` : ''}`)
@@ -202,4 +218,4 @@ if (site)
       .join('\n')}\n</urlset>\n`,
   )
 rmSync(join(dist, '.vite'), { recursive: true, force: true })
-console.log(`Prerender: ${pages.length} páginas${site ? '' : ' (sem SITE_URL: sem canonical, og:image nem sitemap)'}.`)
+console.log(`Prerender: ${pages.length} páginas e ${moved.length} endereços antigos${site ? '' : ' (sem SITE_URL: sem canonical, og:image nem sitemap)'}.`)

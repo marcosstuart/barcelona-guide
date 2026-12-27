@@ -31,6 +31,7 @@ import { carLevel, outingCard, routeCard, routeLevel, stopsOf, tripCard } from '
 import { NotFound } from './NotFound'
 
 const legs = legsJson as unknown as Record<string, { from: number; to: number; m: number; line: [number, number][] }[]>
+const away = { to: '/fora', label: 'Fora de Barcelona' }
 const catalonia = { to: '/catalunha', label: 'Catalunha' }
 const stays = { 'meio-dia': 'Meio dia', dia: 'Dia inteiro', 'fim-de-semana': 'Fim de semana' }
 /** Filtros iguais em toda a Catalunha e em cada categoria. */
@@ -53,7 +54,7 @@ export default function Beyond() {
   const { list, bar } = usePlaceFilter(beyond, true)
   return (
     <>
-      <PageHeader cover title="Catalunha" sub="Além de Barcelona" photo={heroOf('tossa-de-mar')}>
+      <PageHeader cover title="Catalunha" sub="Além de Barcelona" crumbs={[away]} photo={heroOf('tossa-de-mar')}>
         <p className="lead">Vinte destinos, dez festas e tradições e nove roteiros, da Costa Brava aos Pireneus.</p>
         <Shortcuts links={[
           { to: '/catalunha/mapa', icon: 'map', label: 'Mapa', name: 'Mapa da Catalunha' },
@@ -98,7 +99,7 @@ function Category({ c }: { c: (typeof regionCategories)[number] }) {
         {c.id === 'festas' && festivalsIntro.map(p => <p key={p} className="read">{p}</p>)}
         <Shortcuts links={[
           { to: `/catalunha/mapa?categoria=${c.id}`, icon: 'map', label: 'Ver no mapa' },
-          ...(c.id === 'festas' ? [{ to: '/catalunha/calendario', icon: 'dates', label: 'Calendário', name: 'Calendário de festas' }, { to: '/tradicoes', icon: 'flame', label: 'Tradições' }] satisfies Shortcut[] : []),
+          ...(c.id === 'festas' ? [{ to: '/catalunha/calendario', icon: 'dates', label: 'Calendário', name: 'Calendário de festas' }, { to: '/festas', icon: 'flame', label: 'Festas', name: 'Todas as festas' }] satisfies Shortcut[] : []),
         ]} />
       </PageHeader>
       <Paged parts={[{ id: 'lugares', title: 'Os lugares' }, { id: 'categorias', title: 'Outras categorias' }]}>
@@ -139,7 +140,7 @@ export function Calendar() {
             </li>
           ))}
         </ol>
-        <Notice title="Em qualquer época do ano"><Link to="/catalunha/tradicoes">castells, gegants, capgrossos e correfocs</Link> aparecem em muitas destas festas. Cada uma tem ficha própria em <Link to="/tradicoes">Tradições</Link>.</Notice>
+        <Notice title="Em qualquer época do ano"><Link to="/catalunha/tradicoes">castells, gegants, capgrossos e correfocs</Link> aparecem em muitas destas festas. Cada uma tem ficha própria em <Link to="/festas">Festas</Link>.</Notice>
       </div>
       </Paged>
     </>

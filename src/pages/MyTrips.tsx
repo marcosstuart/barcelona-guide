@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Paged } from '../components/Paged'
+import { Shortcuts } from '../components/Shortcuts'
 import { Icon, Picture } from '../components/ui'
 import { access, type Access } from '../data/day-trips'
 import { heroOf, normalise, useTitle } from '../lib'
@@ -42,7 +43,9 @@ export default function MyTrips() {
   return (
     <>
       <PageHeader title="Minha viagem">
-        <p className="lead">Monte a sua viagem com os lugares do guia. Ela fica salva só neste aparelho, e você pode compartilhar por link.</p>
+        <p className="lead">Um roteiro pronto é só seguir. Aqui você monta a sua viagem: escolhe os lugares, ou copia um roteiro e muda o que quiser.</p>
+        <p>Ela fica salva só neste aparelho, e você pode compartilhar por link.</p>
+        <Shortcuts links={[{ to: '/roteiros', icon: 'days', label: 'Roteiros prontos' }, { to: '/favoritos', icon: 'heart', label: 'Favoritos' }, { to: '/ja-vi', icon: 'check', label: 'Já vi' }]} />
       </PageHeader>
       <Paged parts={[{ id: 'suas-viagens', title: 'Suas viagens' }, { id: 'nova-viagem', title: 'Nova viagem' }]}>
       <div className="wrap mv">
@@ -192,6 +195,8 @@ function NewTripForm() {
   const [error, setError] = useState('')
   const top = useRef<HTMLElement>(null)
   const route = routes.find(r => r.id === routeId)
+  /** O botão só aparece quando há o que montar */
+  const ready = start === 'branco' || (start === 'roteiro' ? !!route : picked.length > 0)
 
   const pickRoute = (id: string) => {
     setRouteId(id)
@@ -283,7 +288,7 @@ function NewTripForm() {
         <div className="mv-submit">
           <p className="mvh-error" role="alert">{error}</p>
           {start === 'livre' && <p className="mv-total" aria-live="polite">{plural(picked.length, 'lugar', 'lugares')}</p>}
-          <button type="submit" className="btn">Montar viagem</button>
+          {ready ? <button type="submit" className="btn">Montar viagem</button> : <p className="fine">{start === 'roteiro' ? 'Escolha um roteiro para continuar.' : 'Escolha pelo menos um lugar para continuar.'}</p>}
         </div>
       </form>
     </section>

@@ -15,7 +15,7 @@ export default function Credits() {
   const groups = [
     { id: 'barcelona', title: 'Barcelona', order: ['home', ...attractions.map(a => a.id)] },
     { id: 'catalunha', title: 'Catalunha', order: beyond.map(b => b.id) },
-    { id: 'temas', title: 'Comida, tradições, passeios, trilhas e museus', short: 'Por tema', order: ['comida', 'tradicao', 'passeio', 'trails', 'museus'] },
+    { id: 'temas', title: 'Comida, festas, passeios, trilhas e museus', short: 'Por tema', order: ['comida', 'tradicao', 'passeio', 'trails', 'museus'] },
   ]
   return (
     <>
@@ -31,7 +31,7 @@ export default function Credits() {
         const list = all.filter(p => p.place === id)
         return list.length > 0 && (
           <details key={id}>
-            <summary><h3>{id === 'home' ? 'Capa' : id === 'comida' ? 'Comida' : id === 'tradicao' ? 'Tradições' : id === 'passeio' ? 'Passeios' : id === 'trails' ? 'Trilhas' : id === 'museus' ? 'Museus' : findPlace(id)?.name}</h3><span>{list.length} {list.length === 1 ? 'foto' : 'fotos'}</span></summary>
+            <summary><h3>{id === 'home' ? 'Capa' : id === 'comida' ? 'Comida' : id === 'tradicao' ? 'Festas' : id === 'passeio' ? 'Passeios' : id === 'trails' ? 'Trilhas' : id === 'museus' ? 'Museus' : findPlace(id)?.name}</h3><span>{list.length} {list.length === 1 ? 'foto' : 'fotos'}</span></summary>
             <ul>{list.map(p => (
               <li key={p.id}><a href={p.source} target="_blank" rel="noreferrer">{p.title}</a>, de {p.author}. {p.licenseUrl ? <a href={p.licenseUrl} target="_blank" rel="noreferrer">{p.license}</a> : p.license}</li>
             ))}</ul>

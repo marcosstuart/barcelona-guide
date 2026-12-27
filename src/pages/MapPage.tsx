@@ -6,18 +6,20 @@ import { Block8, Icon, Picture } from '../components/ui'
 import { attractions } from '../data/attractions'
 import { beyond, regionCategories } from '../data/beyond'
 import { categories } from '../data/categories'
+import { AskHere, HereButton, useHere } from '../here'
+import { googleMaps } from '../components/MapBlock'
 import { found, heroOf, placeText, useTitle } from '../lib'
 import { placeUrl } from '../places'
 
 const scopes = {
-  city: { title: 'Mapa de Barcelona com os 22 lugares', places: attractions.map(a => ({ ...a, section: a.category as string })), sections: categories.map(c => ({ id: c.id as string, short: c.short, colour: undefined as string | undefined })), reset: 'Centrar na cidade', focus: 15, label: 16 },
-  beyond: { title: 'Mapa da Catalunha com destinos e festas', places: beyond.map(b => ({ ...b, section: b.categories[0] as string })), sections: regionCategories.map(c => ({ id: c.id as string, short: c.title, colour: c.colour })), reset: 'Ver toda a região', focus: 13, label: 11 },
+  city: { title: 'Mapa de Barcelona com os 22 lugares', places: attractions.map(a => ({ ...a, section: a.category as string })), sections: categories.map(c => ({ id: c.id as string, short: c.short, colour: undefined as string | undefined })), focus: 15, label: 11 },
+  beyond: { title: 'Mapa da Catalunha com destinos e festas', places: beyond.map(b => ({ ...b, section: b.categories[0] as string })), sections: regionCategories.map(c => ({ id: c.id as string, short: c.title, colour: c.colour })), focus: 13, label: 7 },
 }
 
 const onResize = (cb: () => void) => { addEventListener('resize', cb); return () => removeEventListener('resize', cb) }
 
 export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
-  const { title, places: all, sections, reset, focus, label } = scopes[scope]
+  const { title, places: all, sections, focus, label } = scopes[scope]
   useTitle(scope === 'city' ? 'Mapa' : 'Mapa da Catalunha')
   const [params, setParams] = useSearchParams()
   const selected = params.get('lugar')
@@ -29,6 +31,7 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
   const [q, setQ] = useState('')
   const { index } = useIndex(!!q.trim())
   const [recentre, setRecentre] = useState(0)
+  const here = useHere()
   const mobile = useSyncExternalStore(onResize, () => matchMedia('(max-width: 1023px) and (min-height: 501px)').matches, () => false)
   const drag = useRef<{ y: number; moved: boolean } | null>(null)
   const listEl = useRef<HTMLDivElement>(null)
@@ -50,8 +53,14 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
   return (
     <div className="mapper">
       <h1 className="sr">{title}</h1>
-      <LazyMap key={cat} label={title} focusZoom={focus} labelZoom={label} pins={pins} cluster selected={selected} onSelect={select} recentre={recentre} bottomInset={mobile ? 236 : 0} />
-      <button type="button" className="recentre" onClick={() => { select(null); setRecentre(n => n + 1) }}><Icon name="centre" />{reset}</button>
+      <LazyMap key={cat} label={title} focusZoom={focus} labelZoom={label} pins={pins} cluster selected={selected} onSelect={select} recentre={recentre} me={here.at} bottomInset={mobile ? 236 : 0} />
+      <div className="map-tools">
+        <div>
+          <button type="button" onClick={() => { select(null); setRecentre(n => n + 1) }}><Icon name="map" />Ver tudo</button>
+          <HereButton here={here} label="Onde estou" />
+        </div>
+        <AskHere here={here} keep="O mapa continua como estava." note="Ao centrar, o mapa carrega as imagens da região em volta." />
+      </div>
 
       <div className={`sheet ${open ? 'sheet-open' : ''}`}>
         <button type="button" className="handle" aria-expanded={open} aria-label={open ? 'Recolher a lista' : 'Abrir a lista de lugares'}
@@ -68,8 +77,8 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
               <p className="mini-text">{place.description[0]}</p></div>
               <p className="mini-links">
                 <Link className="btn" to={placeUrl(place.id)}>Abrir ficha</Link>
-                <a href={`https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`} target="_blank" rel="noreferrer" aria-label="Direções no Google Maps">Google Maps</a>
-                <a href={`https://maps.apple.com/?daddr=${place.lat},${place.lng}`} target="_blank" rel="noreferrer" aria-label="Direções no Apple Maps">Apple Maps</a>
+                <a className="btn btn-quiet" href={googleMaps(place)} target="_blank" rel="noreferrer">Abrir no Google Maps</a>
+                <a href={`https://maps.apple.com/?daddr=${place.lat},${place.lng}`} target="_blank" rel="noreferrer">Abrir no Apple Maps</a>
               </p>
             </div>
             <button type="button" className="mini-close" aria-label="Fechar" onClick={() => select(null)}><Icon name="close" /></button>
@@ -90,6 +99,7 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
                 <ul>{items.map(a => (
                   <li key={a.id}>
                     <button type="button" aria-current={a.id === selected || undefined} onClick={() => select(a.id)}><Block8 colour={c.colour}>{a.n}</Block8>{a.name}</button>
+                    <a href={googleMaps(a)} target="_blank" rel="noreferrer" aria-label={`Abrir ${a.name} no Google Maps`}><Icon name="out" /></a>
                   </li>
                 ))}</ul>
               </section>

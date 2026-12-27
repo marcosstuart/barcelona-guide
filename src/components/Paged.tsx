@@ -3,10 +3,10 @@ import { Rail, type Part } from './Rail'
 
 /** Miolo de todas as páginas com seções, abaixo do cabeçalho: a barra das seções à esquerda e o conteúdo.
  *  `parts` segue a ordem da página; o que é falso (seção vazia ou filtrada) não entra. */
-export function Paged({ parts, children, quiet }: { parts: (Part | false | 0 | '' | null | undefined)[]; children: ReactNode; /** sem o rótulo de apresentação da barra (resultados da busca) */ quiet?: boolean }) {
+export function Paged({ parts, children }: { parts: (Part | false | 0 | '' | null | undefined)[]; children: ReactNode }) {
   return (
     <div className="paged">
-      <div className="paged-side"><Rail parts={parts.filter((p): p is Part => !!p)} quiet={quiet} /></div>
+      <div className="paged-side"><Rail parts={parts.filter((p): p is Part => !!p)} /></div>
       <div className="paged-in">{children}</div>
     </div>
   )
