@@ -28,7 +28,7 @@
 .see-list summary .fine { display: block; }
 /* Museus: quadro "Quando é grátis" com alvos confortáveis para o dedo. */
 .free-names { display: flex; flex-wrap: wrap; gap: 0 20px; }
-.free-names a { display: inline-flex; align-items: center; min-height: 40px; }
+.free-names a { display: inline-flex; align-items: center; min-height: 44px; }
 .info dd > ul.free-names { list-style: none; padding: 0; }
 .info dd > ul.free-names li { padding: 0; }
 .museum-tip .mv-st { margin-left: 6px; }

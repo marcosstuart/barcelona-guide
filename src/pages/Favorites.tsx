@@ -33,21 +33,21 @@ export default function Favorites() {
   const groups = favouritesOf([...start.fav, ...fav])
   return (
     <>
-      <PageHeader title="Favoritos" sub={groups.length > 0 ? 'O que você guardou para não esquecer' : undefined} crumbs={[{ to: '/', label: 'Início' }]}>
-        {groups.length > 0 && <p className="fine saved-intro">Ficam só neste aparelho. Para marcar por onde já passou, use <Link to="/ja-vi">Já vi</Link>.</p>}
+      <PageHeader title="Favoritos" sub={groups.length > 0 ? 'O que você guardou para não esquecer' : undefined} crumbs={[{ to: '/minha-viagem', label: 'Minha viagem' }]}>
+        {groups.length > 0 ? <p className="fine saved-intro">Ficam só neste aparelho. Para marcar por onde já passou, use <Link to="/ja-vi">Já vi</Link>.</p> : (
+          <>
+            <p className="lead">Toque no coração <Icon name="heart" /> de um lugar, passeio ou prato: ele fica guardado aqui, para achar depressa e pôr na viagem.</p>
+            <p className="actions"><Link className="btn" to="/lugares">Ver lugares de Barcelona</Link><Link className="btn btn-quiet" to="/passeios">Ver passeios</Link></p>
+          </>
+        )}
       </PageHeader>
       <p className="sr" role="status">{said}</p>
-      {groups.length > 0 ? (
+      {groups.length > 0 && (
         <Paged parts={groups.map(g => ({ id: g.id, title: g.title }))}>
           <div className="wrap favs">
             {groups.map(g => <Group key={g.id} id={g.id} title={g.title}><ul className="saved-list">{g.items.map(i => <Row key={i.id} i={i} on={fav.includes(i.id)} say={setSaid} />)}</ul></Group>)}
           </div>
         </Paged>
-      ) : (
-        <div className="wrap favs">
-          <p className="lead">Toque no coração <Icon name="heart" /> de um lugar, passeio ou prato: ele fica guardado aqui, para achar depressa e pôr na viagem.</p>
-          <p className="actions"><Link className="btn" to="/lugares">Ver lugares de Barcelona</Link><Link className="btn btn-quiet" to="/passeios">Ver passeios</Link></p>
-        </div>
       )}
     </>
   )

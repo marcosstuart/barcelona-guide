@@ -40,7 +40,7 @@ const MyTrip = lazy(() => import('./pages/MyTrip'))
 
 /** A barra: embaixo no celular, no topo em telas largas. `has`: as páginas de dentro, que também a acendem. */
 const nav: { to: string; label: string; icon: IconName; has: RegExp }[] = [
-  { to: '/', label: 'Início', icon: 'home', has: /^\/$/ },
+  { to: '/', label: 'Início', icon: 'home', has: /^\/(chegar|dicas|creditos)?$/ },
   { to: '/ver', label: 'O que ver', icon: 'grid', has: /^\/(ver|hoje|agenda|perto|lugares|lugar|museus|fora|passeios|catalunha|festas|tradicoes)(\/|$)/ },
   { to: '/mapa', label: 'Mapa', icon: 'map', has: /^\/(catalunha\/)?mapa$/ },
   { to: '/comida', label: 'Comer', icon: 'cup', has: /^\/(comida|comer)(\/|$)/ },
@@ -68,7 +68,8 @@ export default function App() {
   const isDays = pathname.startsWith('/tres-dias')
   const path = pathname.replace(/\/+$/, '') || '/'
   // O mapa da Catalunha é do Mapa, não de O que ver.
-  const section = (/\/mapa$/.test(path) ? nav.find(n => n.icon === 'map') : nav.find(n => n.has.test(path)))?.to
+  // A busca acende a lupa; um endereço que não existe acende Início, que é para onde o "Voltar" leva.
+  const section = path === '/buscar' ? undefined : ((/\/mapa$/.test(path) ? nav.find(n => n.icon === 'map') : nav.find(n => n.has.test(path))) ?? nav[0]).to
   // Ao alternar entre dias não se salta para o topo.
   useScroll(isDays ? 'days' : pathname.replace(/\/+$/, ''))
   useOpenForPrint()

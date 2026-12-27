@@ -47,9 +47,7 @@
 .mv-warns .notice { margin: 0; }
 
 .mv-key { margin: 8px 0 16px; }
-.mv-key summary, .mv-more summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: .9375rem; font-weight: 550; }
-.mv-key summary::before, .mv-more summary::before { content: '+'; width: 12px; color: var(--clay); }
-.mv-key[open] summary::before, .mv-more[open] > summary::before { content: '–'; }
+.mv-key > summary, .mv-more > summary { font-size: .9375rem; }
 .mv-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: .875rem; color: var(--soft); }
 .mv-legend .mv-st { color: var(--ink); }
 
@@ -242,7 +240,6 @@
 
 /* Partida e chegada do dia, e a nota de mudança de ordem */
 .mv-ends { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
-.mv-ends > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
 .mv-ends-fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 4px 0 8px; }
 .mv-moved { margin-top: 12px; }
 .mv-moved .actions { display: block; margin-top: 10px; }

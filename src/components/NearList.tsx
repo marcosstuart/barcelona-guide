@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { home } from '../data/home'
-import { AskHere, HereButton, type Here } from '../here'
+import { AskHere, HereButton, useHere, type Here } from '../here'
 import { howFar, nearPlaces, straight, type NearPlace } from '../near'
-import { Cards } from './Card'
+import { Cards, type CardData } from './Card'
+import { Group, Paged } from './Paged'
 
 const filters: { id: string; label: string; keep: (p: NearPlace) => boolean; /** o guia não tem o dado */ unknown?: (p: NearPlace) => boolean; note?: string }[] = [
   { id: 'gratis', label: 'Grátis', keep: p => p.free, unknown: p => !p.free && p.adult === undefined },
@@ -12,7 +13,6 @@ const filters: { id: string; label: string; keep: (p: NearPlace) => boolean; /**
   { id: 'coberto', label: 'Coberto, para chuva', keep: p => p.covered, unknown: p => !p.covered, note: 'Para chuva: os museus e as paradas do roteiro Quando chove.' },
 ]
 const lengths = [{ id: '60', label: 'Até 1 h' }, { id: '120', label: 'Até 2 h' }, { id: '240', label: 'Até meio dia' }]
-const step = 12
 /** Mais longe que isto do lugar mais próximo, a pessoa não está em Barcelona. */
 const FAR = 30_000
 
@@ -61,22 +61,50 @@ export const Choices = ({ near: { on, size, change } }: { near: Nearby }) => (
 )
 export const NothingFits = ({ near, children }: { near: Nearby; children: string }) => <div className="empty"><p>{children}</p><button type="button" className="btn" onClick={near.clear}>Limpar escolhas</button></div>
 
-/** Todos os lugares e museus de Barcelona, do mais perto ao mais longe. */
-export function NearList({ near, hint }: { near: Nearby; hint?: boolean }) {
-  const { sorted, keep, lacks, active, notes, from, on, size } = near
-  // Outra escolha, outra lista: volta às primeiras.
-  const choice = `${on.map(f => f.id)}/${size}`
-  const [more, setMore] = useState({ choice, shown: step }), shown = more.choice === choice ? more.shown : step
-  const list = sorted.filter(keep), unknown = active ? sorted.filter(lacks).length : 0
+/** Os primeiros cartões, e o resto num toque. */
+export function FirstCards({ list, first }: { list: CardData[]; first: number }) {
+  const [all, setAll] = useState(false)
+  const rest = list.length - first
   return (
     <>
-      <DistanceFrom near={near} hint={hint} />
-      <Choices near={near} />
-      <p className="count" aria-live="polite">{list.length} {list.length === 1 ? 'lugar' : 'lugares'}, do mais perto ao mais longe {from}{unknown > 0 && ` · ${unknown} sem essa informação no guia ficaram de fora`}</p>
-      <p className="fine">Distância aproximada, medida em linha reta. Andando pelas ruas, é um pouco mais. {notes}</p>
-      {list.length ? <Cards row items={list.slice(0, shown).map(p => ({ ...p.card, kicker: `${howFar(p.m)} ${from} · ${p.card.kicker}`.replace(/^c/, 'C') }))} /> : <NothingFits near={near}>Nenhum lugar junta todas estas escolhas.</NothingFits>}
-      {list.length > shown && <p className="actions"><button type="button" className="btn btn-quiet" onClick={() => setMore({ choice, shown: shown + step })}>Mostrar mais {Math.min(step, list.length - shown)}</button></p>}
-      <p className="today-more">Veja o horário na ficha antes de sair. Também dá para olhar <Link to="/mapa">no mapa</Link>, <Link to="/catalunha/calendario">as festas do mês</Link> ou <Link to="/fora">sair de Barcelona</Link>.</p>
+      <Cards row items={all ? list : list.slice(0, first)} />
+      {rest > 0 && <p className="actions"><button type="button" className="btn btn-quiet" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Mostrar menos' : `Mostrar mais ${rest}`}</button></p>}
     </>
+  )
+}
+
+/** Faixas de distância, em minutos a pé, com a conta de howFar. */
+const bands = [{ id: 'ate-15', title: 'Até 15 minutos a pé', to: 15 }, { id: 'ate-30', title: 'De 15 a 30 minutos a pé', to: 30 }, { id: 'longe', title: 'Mais longe', to: Infinity }]
+const bandOf = (m: number) => bands.find(b => Math.round(m / 75) <= b.to)!.id
+
+/** Todos os lugares e museus de Barcelona, do mais perto ao mais longe, em faixas. */
+export default function NearSections() {
+  const near = useNear(useHere())
+  const { sorted, keep, lacks, active, notes, from, on, size } = near
+  const list = sorted.filter(keep), unknown = active ? sorted.filter(lacks).length : 0
+  const groups = bands.map(b => ({ ...b, list: list.filter(p => bandOf(p.m) === b.id) })).filter(b => b.list.length > 0)
+  // Outra escolha, outra lista: volta às primeiras.
+  const choice = `${on.map(f => f.id)}/${size}/${from}`
+  return (
+    <Paged parts={[{ id: 'escolhas', title: 'De onde e o quê' }, ...groups.map(g => ({ id: g.id, title: `${g.title} (${g.list.length})` })), { id: 'mais', title: 'Veja também' }]}>
+      <div className="wrap today">
+        <section id="escolhas" tabIndex={-1} aria-label="De onde e o quê">
+          <DistanceFrom near={near} hint />
+          <Choices near={near} />
+          <p className="count" aria-live="polite">{list.length} {list.length === 1 ? 'lugar' : 'lugares'}, do mais perto ao mais longe {from}{unknown > 0 && ` · ${unknown} sem essa informação no guia ficaram de fora`}</p>
+          <p className="fine">Distância aproximada, medida em linha reta. Andando pelas ruas, é um pouco mais. {notes}</p>
+          {!list.length && <NothingFits near={near}>Nenhum lugar junta todas estas escolhas.</NothingFits>}
+        </section>
+        {groups.map(g => (
+          <Group key={`${g.id}/${choice}`} id={g.id} title={g.title}>
+            <FirstCards first={6} list={g.list.map(p => ({ ...p.card, kicker: `${howFar(p.m)} ${from} · ${p.card.kicker}`.replace(/^c/, 'C') }))} />
+          </Group>
+        ))}
+        <Group id="mais" title="Veja também">
+          <p>Veja o horário na ficha antes de sair.</p>
+          <p className="actions"><Link className="btn btn-quiet" to="/hoje">O que está aberto hoje</Link><Link className="btn btn-quiet" to="/mapa">Ver no mapa</Link><Link className="btn btn-quiet" to="/fora">Sair de Barcelona</Link></p>
+        </Group>
+      </div>
+    </Paged>
   )
 }

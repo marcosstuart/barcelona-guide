@@ -3,8 +3,8 @@ import { placeCard } from '../cards'
 import { Cards } from '../components/Card'
 import { FilterBar, useFilters } from '../components/FilterBar'
 import { PageHeader } from '../components/PageHeader'
-import { Group, Paged } from '../components/Paged'
-import { Shortcuts } from '../components/Shortcuts'
+import { Group, MainList, Paged } from '../components/Paged'
+import { Go, Shortcuts } from '../components/Shortcuts'
 import { Icon, Picture } from '../components/ui'
 import { accessOf } from '../data/access'
 import { attractions } from '../data/attractions'
@@ -22,7 +22,7 @@ const doors = [
   { to: '/lugares', title: 'Barcelona', text: `${attractions.length} lugares: a Sagrada Família, os bairros antigos, os parques e as vistas.`, photo: heroOf('sagrada-familia') },
   { to: '/museus', title: 'Museus', text: `${museums.length} museus: o que há lá dentro, quanto custa e quando é grátis.`, photo: heroOf('placa-espanya-mnac') },
   { to: '/fora', title: 'Fora de Barcelona', text: `${dayTrips.length} passeios de um dia e ${places.length} destinos na Catalunha: praia, vilas e montanha.`, photo: heroOf('montserrat') },
-  { to: '/festas', title: 'Festas', text: 'Torres humanas, gigantes, diabos com fogo: o que se celebra, onde e quando ver.', photo: photoById('tradicao-castells') },
+  { to: '/festas', title: 'Festas', text: 'As festas do ano, com data e lugar, e o que você vê nelas: torres humanas, gigantes, diabos com fogo.', photo: photoById('tradicao-castells') },
 ]
 
 /** O que ver: a porta de entrada das quatro listas. */
@@ -31,7 +31,9 @@ export default function Ver() {
   return (
     <>
       <PageHeader title="O que ver"><p className="lead">Escolha por onde começar.</p></PageHeader>
+      <Paged parts={[{ id: 'listas', title: 'Por onde começar' }, { id: 'agora', title: 'Para hoje' }, { id: 'planejar', title: 'Mapas e roteiros' }]}>
       <div className="wrap">
+        <MainList id="listas" title="Por onde começar" bar={null}>
         <ul className="doors">
           {doors.map((d, n) => (
             <li key={d.to}><Link to={d.to}>
@@ -41,8 +43,23 @@ export default function Ver() {
             </Link></li>
           ))}
         </ul>
-        <Shortcuts links={[{ to: '/hoje', icon: 'sun', label: 'Hoje', name: 'O que fazer hoje' }, { to: '/agenda', icon: 'sun', label: 'Agenda', name: 'Agenda da cidade' }, { to: '/perto', icon: 'pin', label: 'Perto' }]} />
+        </MainList>
+        <Group id="agora" title="Para hoje">
+          <ul className="goes">
+            <Go to="/hoje" icon="sun" title="O que fazer hoje" text="O que está aberto agora, o que é grátis e o que fecha hoje" />
+            <Go to="/agenda" icon="later" title="Agenda da cidade" text="Feiras, festas e música com data marcada" />
+            <Go to="/perto" icon="pin" title="Perto" text="Do mais perto ao mais longe, de casa ou de onde você está" />
+          </ul>
+        </Group>
+        <Group id="planejar" title="Mapas e roteiros">
+          <ul className="goes">
+            <Go to="/mapa" icon="map" title="Mapa de Barcelona" text={`Os ${attractions.length} lugares, e o que fica perto do quê`} />
+            <Go to="/catalunha/mapa" icon="map" title="Mapa da Catalunha" text="Praias, vilas, montanhas e mosteiros" />
+            <Go to="/roteiros" icon="days" title="Roteiros prontos" text="Já organizados, dia a dia" />
+          </ul>
+        </Group>
       </div>
+      </Paged>
     </>
   )
 }

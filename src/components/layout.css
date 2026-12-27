@@ -19,13 +19,37 @@
   .rail-list a[aria-current] { border-color: var(--clay); background: var(--clay-tint); }
 }
 
-/* Computador: coluna própria, que fica à vista enquanto a página rola. */
-@media (min-width: 1024px) {
-  .paged { --side: clamp(24px, 3vw, 52px); display: grid; grid-template-columns: clamp(164px, 15vw, 216px) minmax(0, 1fr); max-width: 1400px; margin-inline: auto; padding-left: var(--gut); }
-  .paged .wrap { max-width: none; padding-left: var(--side); }
+/* A barra vem antes de tudo, já na primeira tela. No HTML ela segue o cabeçalho; aqui, `.paged` some e as suas duas partes
+   passam a ser irmãs do cabeçalho, para a barra subir (celular) ou correr ao lado dele (computador) e continuar presa até o fim da página. */
+@media screen and (max-width: 1023px) {
+  :is(main, .ficha):has(> .paged > .paged-side > .rail) { display: flex; flex-direction: column; }
+  :is(main, .ficha):has(> .paged > .paged-side > .rail) > * { flex: none; width: 100%; }
+  :is(main, .ficha) > .paged:has(> .paged-side > .rail) { display: contents; }
+  .paged > .paged-side { order: -1; border-top: 0; }
+  .paged > * { flex: none; width: 100%; }
+}
+
+/* Computador: coluna própria à esquerda, ao lado do título, que fica à vista enquanto a página rola. */
+@media screen and (min-width: 1024px) {
+  :is(main, .ficha):has(> .paged > .paged-side > .rail) {
+    --side: clamp(24px, 3vw, 52px); --rail: clamp(164px, 15vw, 216px);
+    display: grid; grid-template-columns: [all] max(var(--gut), calc((100% - 1400px) / 2 + var(--gut))) [side] var(--rail) [body] minmax(0, calc(1400px - var(--gut) - var(--rail))) minmax(0, 1fr) [end];
+  }
+  :is(main, .ficha):has(> .paged > .paged-side > .rail) > * { grid-column: body; grid-row: 4; min-width: 0; }
+  :is(main, .ficha):has(> .paged > .paged-side > .rail) > .start { grid-column: body; grid-row: 1; }
+  :is(main, .ficha):has(> .paged > .paged-side > .rail) > .cover-credit { grid-column: body; grid-row: 2; width: 100%; }
+  .start ~ .paged > .paged-side { grid-row: 1 / 6; }
+  :is(main, .ficha):has(> .paged > .paged-side > .rail) > .ph { display: contents; }
+  :is(main, .ficha):has(> .paged > .paged-side > .rail) > .ph > .ph-bar { grid-column: all / end; grid-row: 1; width: 100%; }
+  :is(main, .ficha):has(> .paged > .paged-side > .rail) > .ph > .ph-photo { grid-column: all / end; grid-row: 2; }
+  :is(main, .ficha):has(> .paged > .paged-side > .rail) > .ph > .ph-head { grid-column: body; grid-row: 3; min-width: 0; padding-bottom: 28px; }
+  :is(main, .ficha) > .paged:has(> .paged-side > .rail) { display: contents; }
+  .paged > .paged-side { grid-column: side; grid-row: 3 / 6; }
+  .paged > .paged-in { grid-column: body; grid-row: 5; }
+  :is(main, .ficha):has(> .paged > .paged-side > .rail) :is(.paged-in .wrap, .ph-head, .day-tabs) { width: auto; max-width: none; margin-inline: 0; padding-left: var(--side); }
   .paged .sec-in::before { left: var(--side); }
   .paged .sec-band { border-radius: var(--r); }
-  .rail { position: sticky; top: calc(var(--top) + 24px); margin: 28px 0 0; }
+  .rail { position: sticky; top: calc(var(--top) + 24px); margin: clamp(28px, 3vw, 44px) 0 0; }
   .rail-open-btn { display: none; }
   .rail-list { display: block; max-height: calc(100vh - var(--top) - 48px); border-left: 1px solid var(--line); }
   .rail-list a { min-height: 38px; padding: 7px 8px 7px 15px; border-left: 3px solid transparent; color: var(--soft); font-size: .9375rem; }
@@ -88,13 +112,16 @@
 /* Dicas: listas com filete, dentro das seções comuns */
 .tips-page .sec-body li { padding-block: 7px; border-top: 1px solid var(--line); }
 .tips-page .areas { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
-.credits summary h3 { font-size: 1.3rem; }
+.credits summary h3 { font-size: 1.3rem; line-height: 1.2; }
+.credits summary { padding-block: 10px; }
 .credits .grp > details:first-of-type { margin-top: 18px; }
 
-@media print { .paged { display: block; padding: 0; } .paged-side, .fb-row, .fb-on, .fb-panel, .shortcuts { display: none; } }
+@media print { .paged-side, .fb-row, .fb-on, .fb-panel, .shortcuts { display: none; } }
 
 /* ───────── Acabamento da revisão de design ───────── */
 /* Crédito da foto: à direita, logo abaixo da imagem, fora do caminho da leitura. */
+@media screen and (min-width: 1024px) { .ph-head { position: relative; } .ph-head > .credit { position: absolute; top: 0; right: var(--gut); } }
+.ph-head > p:not([class]) { margin: 12px 0 0; max-width: 42em; }
 @media (max-width: 1023px) {
   .ph-head { display: flex; flex-direction: column; }
   .ph-head > .credit { order: -1; align-self: flex-end; margin: -16px 0 8px; }
@@ -116,12 +143,17 @@
   .crumbs a, .ph-bar .back { min-height: 44px; display: inline-flex; align-items: center; }
   .seen-row p a { padding-block: 11px; margin-block: -7px; }
 }
-/* Introdução que continua no toque. */
-.intro-more summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; color: var(--clay-dark); font-weight: 550; list-style: none; }
-.intro-more summary::-webkit-details-marker { display: none; }
-.intro-more summary::before { content: '+'; width: 12px; }
-.intro-more[open] summary::before { content: '–'; }
-.intro-more[open] summary { color: var(--soft); }
+/* Blocos que abrem no toque: sempre a mesma seta, que vira para cima quando aberto. */
+.fold > summary, .intro-more > summary, .info-more > summary, .mv-more > summary, .mv-key > summary, .mv-ends > summary { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; min-height: 44px; color: var(--clay-dark); font-weight: 600; text-decoration: none; list-style: none; cursor: pointer; }
+main summary { list-style: none; }
+main summary::-webkit-details-marker { display: none; }
+:is(.fold, .intro-more, .info-more, .mv-more, .mv-key, .mv-ends, .link-days details, .credits details) > summary::after, .sight-more::after, .seen-group summary .fine::after {
+  content: ''; flex: none; display: inline-block; width: 16px; height: 16px; background: var(--clay);
+  -webkit-mask: var(--chevron) center / contain no-repeat; mask: var(--chevron) center / contain no-repeat;
+}
+:root { --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E"); }
+details[open] > summary:is(.fold *, .intro-more *, .info-more *, .mv-more *, .mv-key *, .mv-ends *, .link-days *, .credits *)::after, details[open] > summary .sight-more::after, .seen-group details[open] summary .fine::after { transform: rotate(180deg); }
+.sight-more::after, .seen-group summary .fine::after { margin-left: 8px; vertical-align: -3px; }
 @media print { .intro-more > * { display: block; } }
 
 /* ───────── Segunda rodada de design ───────── */
@@ -142,3 +174,8 @@
   .tl-photo .tl-pause { margin-right: -94px; }
   .gmaps .btn { padding-inline: 14px; font-size: .9375rem; }
 }
+
+/* Festas: o que se vê em cada uma, e em que festas se vê cada elemento. */
+:is(.cards, .rows):has(.card-more) .card-sum { -webkit-line-clamp: 6; }
+.card .card-more { font-size: .9375rem; line-height: 1.45; }
+.card-more strong { font-weight: 600; }

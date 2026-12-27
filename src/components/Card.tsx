@@ -12,6 +12,8 @@ export type CardData = {
   photo?: Photo
   /** "Custo · Duração · Carro", nesta ordem (nas festas, a data no lugar da duração) */
   facts: (string | false | undefined | null)[]
+  /** Linha com rótulo, por inteiro: nas festas, o que se vê nela; nos elementos, em que festas */
+  more?: { label: string; text: string } | false
   /** Chave de favorito */
   id: string
   /** Sem coração: os museus só se marcam como vistos */
@@ -19,7 +21,7 @@ export type CardData = {
 }
 
 /** Cartão único do guia. Em listas (`Cards`), vira linha no celular; `row` mantém a linha em todas as larguras. */
-export function Card({ to, title, kicker, text, photo, facts, id, still, row, big }: CardData & { row?: boolean; big?: boolean }) {
+export function Card({ to, title, kicker, text, photo, facts, more, id, still, row, big }: CardData & { row?: boolean; big?: boolean }) {
   const seen = useSaved().seen.includes(id)
   return (
     <li className={`card${row ? ' card-row' : ''}`}>
@@ -31,6 +33,7 @@ export function Card({ to, title, kicker, text, photo, facts, id, still, row, bi
         <h3><Link to={to}>{title}</Link></h3>
         {kicker && <p className="card-kicker">{kicker}</p>}
         <p className="card-sum">{text}</p>
+        {more && <p className="card-more"><strong>{more.label}:</strong> {more.text}</p>}
         <p className="card-facts">{[...facts, seen && seenWord(id)].filter(Boolean).join('\u00a0· ').replace(/ €/g, '\u00a0€')}</p>
       </div>
     </li>

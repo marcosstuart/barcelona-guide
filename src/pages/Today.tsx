@@ -1,47 +1,42 @@
 import { Suspense, lazy } from 'react'
-import { Link } from 'react-router-dom'
-import { NearList, useNear } from '../components/NearList'
 import { PageHeader } from '../components/PageHeader'
-import { useHere } from '../here'
 import { useTitle } from '../lib'
 import './start.css'
 
 /** À parte: traz o motor e os horários do planejador, que "Perto" não usa. */
 const DayBlocks = lazy(() => import('../components/DayBlocks'))
-const AgendaToday = lazy(() => import('../components/Agenda'))
+const AgendaSections = lazy(() => import('../components/Agenda'))
+const NearSections = lazy(() => import('../components/NearList'))
+const ver = [{ to: '/ver', label: 'O que ver' }]
+const Wait = ({ children }: { children: string }) => <p className="loading" role="status">{children}</p>
 
-/** O HTML publicado desta página não traz conteúdo (scripts/prerender.ts): a data, a hora e as distâncias só existem no navegador. */
+/* O HTML publicado destas páginas não traz conteúdo (scripts/prerender.ts): a data, a hora e as distâncias só existem no navegador.
+   Por isso os blocos, e a barra das seções que os lista, montam-se só ali. */
 export default function Today() {
   useTitle('O que fazer hoje')
   return (
     <>
-      <PageHeader title="O que fazer hoje" crumbs={[{ to: '/', label: 'Início' }]} />
-      <div className="wrap today">
-        <Suspense fallback={<p className="loading" role="status">Vendo o que está aberto hoje…</p>}><DayBlocks /></Suspense>
-      </div>
+      <PageHeader title="O que fazer hoje" crumbs={ver} />
+      <Suspense fallback={<Wait>Vendo o que está aberto hoje…</Wait>}><DayBlocks /></Suspense>
     </>
   )
 }
-/** A agenda da cidade em página própria; a mesma lista aparece em "O que fazer hoje". */
+/** A agenda da cidade em página própria; a mesma lista aparece, recolhida, em "O que fazer hoje". */
 export function AgendaPage() {
   useTitle('Agenda da cidade')
   return (
     <>
-      <PageHeader title="Agenda" crumbs={[{ to: '/', label: 'Início' }]}><p className="lead">O que acontece em Barcelona: hoje, no fim de semana ou no dia que você escolher.</p></PageHeader>
-      <div className="wrap today agenda-page">
-        <Suspense fallback={<p className="loading" role="status">Abrindo a agenda…</p>}><AgendaToday /></Suspense>
-        <p className="actions"><Link className="btn btn-quiet" to="/hoje">O que está aberto hoje</Link></p>
-      </div>
+      <PageHeader title="Agenda da cidade" crumbs={ver}><p className="lead">Feiras, festas, música e outras atividades com data marcada, hoje, no fim de semana ou no dia que você escolher.</p></PageHeader>
+      <Suspense fallback={<Wait>Abrindo a agenda…</Wait>}><AgendaSections /></Suspense>
     </>
   )
 }
 export function Near() {
   useTitle('Perto')
-  const near = useNear(useHere())
   return (
     <>
-      <PageHeader title="Perto" crumbs={[{ to: '/', label: 'Início' }]}><p className="lead">O que há por perto, de casa ou de onde você está agora.</p></PageHeader>
-      <div className="wrap today"><NearList near={near} hint /></div>
+      <PageHeader title="Perto" crumbs={ver}><p className="lead">O que há por perto, de casa ou de onde você está agora.</p></PageHeader>
+      <Suspense fallback={<Wait>Medindo as distâncias…</Wait>}><NearSections /></Suspense>
     </>
   )
 }

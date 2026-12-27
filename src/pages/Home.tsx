@@ -4,7 +4,8 @@ import { cityCard, dayCard, threeDaysCard } from '../city-cards'
 import { Cards } from '../components/Card'
 import LazyMap from '../components/LazyMap'
 import { Paged } from '../components/Paged'
-import { Credit, Icon, Picture, type IconName } from '../components/ui'
+import { Go } from '../components/Shortcuts'
+import { Credit, Icon, Picture } from '../components/ui'
 import { attractions } from '../data/attractions'
 import { itineraries } from '../data/itineraries'
 import { intro } from '../data/practical-tips'
@@ -25,10 +26,6 @@ const parts = [
   { id: 'prontos', title: 'Roteiros prontos' }, { id: 'ola', title: 'Sobre este guia' }, { id: 'dias', title: 'Em três dias' }, { id: 'viagem', title: 'Minha viagem' }, { id: 'icones', title: 'Para começar a sonhar' }, { id: 'no-mapa', title: 'No mapa' },
   { id: 'passeios', title: 'Passeios' }, { id: 'museus', title: 'Museus' }, { id: 'catalunha', title: 'Catalunha' }, { id: 'comida', title: 'Comer' }, { id: 'festas', title: 'Festas' }, { id: 'dicas', title: 'Dicas práticas' },
 ]
-
-const Go = ({ to, icon, title, text }: { to: string; icon: IconName; title: string; text: string }) => (
-  <li><Link to={to}><Icon name={icon} /><span><strong>{title}</strong><small>{text}</small></span></Link></li>
-)
 
 export default function Home() {
   useTitle('')
@@ -53,9 +50,9 @@ export default function Home() {
         <div className="start-in">
           <h1>Oi, a casa é sua</h1>
           <p>O guia de Barcelona para os amigos que ficam aqui em casa.</p>
-          <ul>
+          <ul className="goes">
             <Go to="/chegar" icon="home" title="Chegar em casa" text="Do aeroporto até a porta" />
-            <Go to="/hoje" icon="sun" title="O que fazer hoje" text="O que está aberto, grátis, perto e a agenda da cidade" />
+            <Go to="/hoje" icon="sun" title="O que fazer hoje" text="Aberto agora, grátis e agenda" />
             {trip ? <Go to={trip.to} icon="trip" title={`Sua viagem: ${trip.name}`} text={trip.note} /> : <Go to="/tres-dias" icon="days" title="Três dias prontos" text="É só seguir, ou mudar" />}
             <Go to="/comida" icon="cup" title="Onde comer" text="O que provar e onde" />
           </ul>
@@ -157,7 +154,7 @@ export default function Home() {
         <Picture photo={photoById('tradicao-castells')} sizes="(min-width: 900px) 60vw, 100vw" />
         <div>
           <h2 id="h-trad">Festas</h2>
-          <p>Torres humanas, gigantes que dançam, diabos com fogo e um tronco que dá presentes: o que a Catalunha celebra, de onde vem e onde ver.</p>
+          <p>As festas do ano, com data e lugar, e o que você vê nelas: torres humanas, gigantes que dançam, diabos com fogo e um tronco que dá presentes.</p>
           <Link className="btn btn-quiet" to="/festas">Ver as festas</Link>
         </div>
       </section>

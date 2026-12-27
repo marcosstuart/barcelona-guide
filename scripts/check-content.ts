@@ -11,6 +11,7 @@ import { tripPlans } from '../src/data/trip-plans.ts'
 import { trips, zones, lengths } from '../src/data/trips.ts'
 import { dishes, foodRegions } from '../src/data/food.ts'
 import { calendar } from '../src/data/calendar.ts'
+import { festaOf } from '../src/data/festas.ts'
 import { beyondRoutes } from '../src/data/beyond-routes.ts'
 import { itineraries } from '../src/data/itineraries.ts'
 import { nameWords, sameSight, seeId, slug } from '../src/slug.ts'
@@ -209,7 +210,7 @@ for (const p of places)
 if (regionCategories.length !== 8) fail(`Deviam existir 8 categorias regionais; existem ${regionCategories.length}.`)
 for (const c of regionCategories) if (!beyond.some((b) => b.categories.includes(c.id))) fail(`Categoria vazia: "${c.id}".`)
 if (calendar.length !== 12) fail('O calendário tem de ter 12 meses.')
-for (const m of calendar) for (const e of m.entries) if (!beyond.some((b) => b.id === e.id)) fail(`Calendário, ${m.month}: id desconhecido "${e.id}".`)
+for (const m of calendar) for (const e of m.entries) if (!festaOf(e.id)) fail(`Calendário, ${m.month}: id desconhecido "${e.id}".`)
 {
   const dir = join(root, 'src/data/verified')
   const verified = Object.assign({}, ...(existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')) : []).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8'))))
@@ -330,12 +331,10 @@ itineraries.forEach((it, i) => {
 
 // 8. Tradições: fichas completas, com fontes, fotografia e ligações válidas
 {
-  const { traditions, traditionGroups } = await import('../src/data/traditions.ts')
+  const { traditions } = await import('../src/data/traditions.ts')
   const ids = new Set(traditions.map((t) => t.id))
   if (ids.size !== traditions.length) fail('Tradições: há ids repetidos.')
-  for (const g of traditionGroups) for (const id of g.ids) if (!ids.has(id)) fail(`Tradições: o grupo "${g.id}" aponta para a ficha inexistente "${id}".`)
   for (const t of traditions) {
-    if (!traditionGroups.some((g) => g.ids.includes(t.id))) fail(`Tradição "${t.id}": não está em nenhum grupo.`)
     if (!t.name || !t.resumo || t.resumo.length > 170) fail(`Tradição "${t.id}": nome ou resumo em falta, ou resumo longo demais.`)
     if (t.descricao.length < 1 || t.historia.length < 3 || t.comoFunciona.length < 1 || t.ver.length < 3 || t.onde.length < 1 || t.quando.length < 1 || t.visitante.length < 1)
       fail(`Tradição "${t.id}": ficha incompleta (a história precisa de pelo menos 3 parágrafos).`)

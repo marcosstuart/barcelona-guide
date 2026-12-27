@@ -9,7 +9,7 @@ import { dayTrips } from './data/day-trips'
 import { dishes } from './data/food'
 import { itineraries } from './data/itineraries'
 import { museumPhoto, museums } from './data/museums'
-import { traditions } from './data/traditions'
+import { elements, festaKey, festaUrl, festas, shortTraditions } from './data/festas'
 import { trips } from './data/trips'
 import type { Photo } from './data/types'
 import { foodPhoto } from './food'
@@ -29,11 +29,9 @@ const museumList: Item[] = museums.map(m => ({ id: `museu/${m.id}`, name: short(
 const outing = (t: (typeof dayTrips)[number]): Item => { const c = outingCard(t); return { id: c.id, name: c.title, to: c.to, note: `Passeio de um dia · ${totals[t.total]}`, photo: c.photo } }
 const placeItem = (b: (typeof beyond)[number]): Item => ({ id: b.id, name: short(b.name), to: `/catalunha/${b.id}`, note: festival(b) ? b.glance.season ?? b.region : b.region, photo: heroOf(b.id) })
 const away: Item[] = beyond.filter(b => !festival(b)).map(placeItem)
-const feasts: Item[] = [
-  // A ficha "tradicoes" só reúne as tradições, que já vêm uma a uma.
-  ...beyond.filter(b => festival(b) && b.id !== 'tradicoes').map(placeItem),
-  ...traditions.map(t => ({ id: `tradicao/${t.id}`, name: t.name, to: `/tradicoes/${t.id}`, note: 'Tradição', photo: photoById(`tradicao-${t.id}`) })),
-]
+/** Como em /festas: de um lado as festas, do outro o que se vê nelas. A ficha "tradicoes" só reúne os elementos, que já vêm um a um. */
+const feasts: Item[] = festas.map(f => ({ id: festaKey(f), name: f.name, to: festaUrl(f), note: f.when, photo: f.kind === 'lugar' ? heroOf(f.id) : photoById(`tradicao-${f.id}`) }))
+const sights: Item[] = elements.map(id => ({ id: `tradicao/${id}`, name: shortTraditions.find(t => t.id === id)!.name, to: `/festas/${id}`, note: 'O que se vê nas festas', photo: photoById(`tradicao-${id}`) }))
 const food: Item[] = dishes.map(d => ({ id: `prato/${d.id}`, name: short(d.name), to: `/comida/pratos#${d.id}`, note: d.group === 'barcelona' ? 'O ano todo' : 'De época', photo: photoById(`comida-${foodPhoto[d.id]}`) }))
 
 /** Seções de "Já vi". Um passeio e o destino a que ele vai são um lugar só: aparece o destino, uma vez. */
@@ -41,7 +39,8 @@ export const seenGroups: SeenGroup[] = [
   { id: 'barcelona', title: 'Barcelona', verb: 'Já vi', items: city },
   { id: 'museus', title: 'Museus', verb: 'Já vi', items: museumList },
   { id: 'fora', title: 'Fora de Barcelona', verb: 'Já vi', items: [...away, ...dayTrips.filter(t => !samePlace[`passeio/${t.id}`]).map(outing)] },
-  { id: 'festas', title: 'Festas e tradições', verb: 'Já vi', items: feasts },
+  { id: 'festas', title: 'Festas', verb: 'Já vi', items: feasts },
+  { id: 'elementos', title: 'O que se vê nas festas', verb: 'Já vi', items: sights },
   { id: 'pratos', title: 'Pratos para provar', verb: 'Já provei', items: food },
 ]
 
@@ -78,7 +77,8 @@ const favGroups: FavGroup[] = [
     ...trips.map(t => { const c = tripCard(t); return { id: c.id, name: c.title, to: c.to, note: `Roteiro · ${t.days.length} dias`, photo: c.photo, trip: copy(t.id) } }),
     ...beyondRoutes.map(r => { const c = routeCard(r), to = addToTrip(r.places, Math.max(...r.stops.map(s => s.day ?? 1))); return { id: c.id, name: c.title, to: c.to, note: c.kicker!, photo: c.photo, ...(to && { trip: { to, kind: 'itinerario' as const } }) } }),
   ] },
-  { id: 'festas', title: 'Festas e tradições', items: [...beyond.filter(festival).map(b => withPlace(placeItem(b))), ...feasts.filter(i => i.id.startsWith('tradicao/'))] },
+  { id: 'festas', title: 'Festas', items: feasts.map(i => (i.id.startsWith('tradicao/') ? i : withPlace(i))) },
+  { id: 'elementos', title: 'O que se vê nas festas', items: [...beyond.filter(b => b.id === 'tradicoes').map(placeItem), ...sights] },
   { id: 'pratos', title: 'Pratos para provar', items: food },
 ]
 /** Os favoritos por tipo, sem os grupos vazios. Uma chave que o guia já não tem fica guardada, mas não aparece. */

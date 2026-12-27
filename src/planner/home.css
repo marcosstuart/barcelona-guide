@@ -1,4 +1,5 @@
 /* Minha viagem: página de entrada. */
+.mv-status:empty { display: none; }
 .mv-section { scroll-margin-top: calc(var(--top) + 8px); }
 .mv-status { margin: 6px 0; min-height: 1.4em; }
 

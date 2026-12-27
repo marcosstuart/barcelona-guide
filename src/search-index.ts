@@ -10,6 +10,7 @@ import { museumTypes, museums } from './data/museums'
 import cityJson from './data/practical/city.json'
 import { areas, tips } from './data/practical-tips'
 import storiesJson from './data/stories.json'
+import { isElement } from './data/festas'
 import { traditions } from './data/traditions'
 import { tripPlans } from './data/trip-plans'
 import { kinds, seasons, trips } from './data/trips'
@@ -62,7 +63,7 @@ const docs: Doc[] = [
   ...items(experiences, 'Experiência', '/comida'),
   { group: 'Comida', title: 'Os sabores que não devem faltar em uma primeira visita', to: '/comida#h-primeira', lines: strings(firstTastes) },
   { group: 'Comida', title: 'Calendário gastronômico', to: '/comida#h-calendario', lines: foodCalendar.months.map(m => `${m.month}: ${m.text}`) },
-  ...traditions.map((t): Doc => ({ group: 'Tradições', title: t.name, to: `/tradicoes/${t.id}`, lines: strings(t) })),
+  ...traditions.map((t): Doc => ({ group: 'Tradições', title: t.name, sub: isElement(t.id) ? 'O que se vê nas festas' : 'Festa', to: `/festas/${t.id}`, lines: strings(t) })),
   ...[...tips, { title: 'Como organizar as visitas', blocks: areas }].map((t): Doc => ({ group: 'Dicas', title: t.title, sub: 'Dicas práticas', to: '/dicas', lines: strings(t.blocks) })),
   { group: 'Dicas', title: 'Do aeroporto a casa', to: '/chegar', lines: ['Aerobús, ônibus, táxi ou Uber do aeroporto de Barcelona até o centro.'] },
 ]

@@ -132,7 +132,7 @@ const dish = `prato/${dishes[0].id}`
 same('sem favoritos, sem grupos', g.favouritesOf([]), [])
 same('chave que o guia já não tem não aparece', g.favouritesOf(['nao-existe-mais']), [])
 const fav = g.favouritesOf([dish, 'gracia', 'girona', 'passeio/girona', 'tradicao/castells', 'roteiro/cidade-e-mar', 'rota/1', 'tres-dias/2'])
-same('grupos na ordem do guia', fav.map(x => [x.id, x.items.length]), [['barcelona', 1], ['fora', 2], ['roteiros', 3], ['festas', 1], ['pratos', 1]])
+same('grupos na ordem do guia', fav.map(x => [x.id, x.items.length]), [['barcelona', 1], ['fora', 2], ['roteiros', 3], ['elementos', 1], ['pratos', 1]])
 const find = (id: string) => g.favouritesOf([id])[0]?.items[0]
 same('lugar entra na viagem', find('gracia')?.trip, { to: '/minha-viagem?lugar=gracia', kind: 'lugar' })
 same('passeio vira viagem', find('passeio/girona')?.trip, { to: '/minha-viagem?roteiro=girona', kind: 'itinerario' })

@@ -20,6 +20,8 @@ export type FichaProps = {
   header: PageHeaderProps
   /** Entre o cabeçalho e o resumo: escolha do dia, em "Três dias" */
   tabs?: ReactNode
+  /** Festas e elementos das festas: o que liga uns aos outros, antes de "O que ver ou fazer" */
+  linked?: { id: string; title: string; cards: CardData[] }[]
   /** O primeiro parágrafo sai em destaque */
   summary: string[]
   /** Texto longo de apresentação: vem depois do que é prático */
@@ -55,7 +57,7 @@ export const Prose = ({ text }: { text: string[] }) => <div className="prose">{t
 const hasPast = (s: Story) => !!(s.history?.length || s.curiosities?.length)
 
 /** Modelo único de ficha. A ordem das seções vive só aqui, com o prático primeiro (preço, horário, como chegar) e a história depois: o que não tem dado não aparece, e nenhuma seção muda de nome. */
-export function Ficha({ header, tabs, summary, about, history, story, days, kind = 'roteiro', info, body, trails, gallery, arrive, tips, map, walk, taste, places, routes: allRoutes, sources, prev, next }: FichaProps) {
+export function Ficha({ header, tabs, linked = [], summary, about, history, story, days, kind = 'roteiro', info, body, trails, gallery, arrive, tips, map, walk, taste, places, routes: allRoutes, sources, prev, next }: FichaProps) {
   // Um passeio e uma ideia de roteiro podem ter o mesmo nome ("Figueres e Dalí"): fica o primeiro, mais completo.
   const routes = allRoutes?.filter((r, n) => allRoutes.findIndex(x => x.title === r.title) === n)
   const stops = story?.links?.length ? days ? linksByDay(story.links, days) : [{ title: '', links: uniqueLinks(story.links) }] : []
@@ -64,6 +66,7 @@ export function Ficha({ header, tabs, summary, about, history, story, days, kind
     arrive && { id: 'como-chegar', title: 'Como chegar', content: arrive },
     tips && { id: 'dicas', title: 'Dicas', content: tips },
     about?.text.length && { id: 'sobre', title: about.title, content: <Prose text={about.text} /> },
+    ...linked.filter(l => l.cards.length > 0).map(l => ({ id: l.id, title: l.title, count: l.cards.length, content: <Cards items={l.cards} row /> })),
     { id: body.title === 'Programação' ? 'programacao' : 'o-que-ver', title: body.title, count: body.count, content: body.content },
     walk && { id: 'mapa', title: walk.title, content: walk.content },
     map && !walk && { id: 'mapa', title: 'Mapa', whole: <MapBlock {...map} /> },

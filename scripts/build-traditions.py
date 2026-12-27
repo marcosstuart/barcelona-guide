@@ -15,5 +15,7 @@ for path in sys.argv[1:]:
             picks.append({'id': f"tradicao-{f['id']}" + (f'-{i + 1}' if i else ''), 'place': 'tradicao',
                           'role': 'gallery' if i else 'hero', 'title': p['title'], 'alt': p['alt'], 'caption': p['caption']})
 json.dump(fichas, open(root / 'src/data/traditions.json', 'w'), ensure_ascii=False, indent=2)
+# O bastante para um cartão: as fichas de lugares e o calendário não carregam os textos inteiros.
+json.dump([{k: f[k] for k in ('id', 'name', 'alcance', 'resumo', 'custo')} for f in fichas], open(root / 'src/data/traditions-short.json', 'w'), ensure_ascii=False, indent=2)
 json.dump(picks, open(root / 'scripts/tradition-picks.json', 'w'), ensure_ascii=False, indent=2)
 print(len(fichas), 'fichas,', len(picks), 'fotografias pedidas')

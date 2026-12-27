@@ -29,6 +29,8 @@ import { galleryOf, heroOf, useTitle } from '../lib'
 import { findPlace, placeUrl } from '../places'
 import { carLabel, categoryOf, isFestival, verifiedOf, type Fact } from '../region'
 import { outingCard, routeCard, stopsOf, tripCard } from '../trip-cards'
+import { linkedOf, neighbours } from '../festa-cards'
+import { festaOf } from '../data/festas'
 import { NotFound } from './NotFound'
 import { tasteAt } from '../food'
 
@@ -79,7 +81,9 @@ export default function PlacePage() {
   const inCity = attractions.find(a => a.id === id)
   const away = beyond.find(b => b.id === id)
   const list: Place[] = inCity ? attractions : beyond
-  const { prev, next } = around(list, list.findIndex(a => a.id === id))
+  const feast = festaOf(id), isFeast = !!away && isFestival(away), linked = linkedOf(id)
+  const near = around(list, list.findIndex(a => a.id === id))
+  const { prev, next } = feast ? neighbours(id) : { prev: { to: placeUrl(near.prev.id), name: near.prev.name }, next: { to: placeUrl(near.next.id), name: near.next.name } }
   const group = away && categoryOf(away)
   const cat = inCity && categories.find(c => c.id === inCity.category)
   const points = separatePoints[id]
@@ -92,15 +96,16 @@ export default function PlacePage() {
   return (
     <Ficha key={id}
       header={{
-        title: place.name,
+        title: feast?.name ?? place.name,
         photo: heroOf(id),
         rating: <Stars id={id} />,
-        sub: cat ? cat.title : away && [group?.title, away.region, away.km && `cerca de ${away.km} km de Barcelona por estrada${driveTime(plannerIds(id)[0] ?? id) ? ` (cerca de ${driveTime(plannerIds(id)[0] ?? id)} de carro, só a ida)` : ''}`].filter(Boolean).join(' · '),
-        crumbs: cat ? [{ to: '/lugares', label: 'Barcelona' }, { to: `/lugares?categoria=${cat.id}`, label: cat.short }] : [{ to: '/catalunha', label: 'Catalunha' }, { to: `/catalunha/categoria/${group!.id}`, label: group!.title }],
+        sub: cat ? cat.title : isFeast ? feast ? `Festa · ${feast.where} · ${feast.when[0].toLowerCase()}${feast.when.slice(1)}` : 'O que você vê nas festas' : away && [group?.title, away.region, away.km && `cerca de ${away.km} km de Barcelona por estrada${driveTime(plannerIds(id)[0] ?? id) ? ` (cerca de ${driveTime(plannerIds(id)[0] ?? id)} de carro, só a ida)` : ''}`].filter(Boolean).join(' · '),
+        crumbs: cat ? [{ to: '/lugares', label: 'Barcelona' }, { to: `/lugares?categoria=${cat.id}`, label: cat.short }] : isFeast ? [{ to: '/ver', label: 'O que ver' }, { to: '/festas', label: 'Festas' }] : [{ to: '/catalunha', label: 'Catalunha' }, { to: `/catalunha/categoria/${group!.id}`, label: group!.title }],
         actions: { id, title: place.name, maps: points || (away && isFestival(away)) ? undefined : googleMaps(place), trip: trip ? { to: trip, kind: 'lugar' } : undefined },
       }}
       summary={place.description}
       info={inCity ? cityInfo(inCity) : awayInfo(away!)}
+      linked={linked}
       body={{
         title: 'O que ver ou fazer', count: place.see.length + extras.length,
         content: away?.seeGroups
@@ -146,15 +151,15 @@ export default function PlacePage() {
       }}
       history={<Prose text={place.history} />}
       taste={tasteAt([id])}
-      places={place.nearby.map(findPlace).filter(p => !!p).map(p => placeCard(p, place.nearbyNote?.[p.id]))}
+      places={place.nearby.filter(n => !linked.some(l => l.cards.some(c => c.id === n))).map(findPlace).filter(p => !!p).map(p => placeCard(p, place.nearbyNote?.[p.id]))}
       routes={[
         ...itineraries.filter(d => d.stops.some(s => s.placeId === id)).map(dayCard),
         ...dayTripOf(id).map(outingCard),
         ...trips.filter(t => stopsOf(t).includes(id)).slice(0, 3).map(tripCard),
         ...beyondRoutes.filter(r => r.places.includes(id)).map(routeCard),
       ]}
-      prev={{ to: placeUrl(prev.id), name: prev.name }}
-      next={{ to: placeUrl(next.id), name: next.name }}
+      prev={prev}
+      next={next}
     />
   )
 }

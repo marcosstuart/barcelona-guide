@@ -64,7 +64,7 @@ export function Rail({ parts }: { parts: Part[] }) {
   return (
     <nav className={open ? 'rail rail-open' : 'rail'} aria-label="Seções da página" ref={nav}>
       <button type="button" className="rail-open-btn" ref={button} aria-expanded={open} aria-controls={panel} onClick={() => setOpen(!open)}>
-        <Icon name="list" /><strong>Nesta página</strong><span className="rail-at">{parts[at].title}</span><Icon name="down" />
+        <Icon name="list" /><strong>Nesta página</strong><span className="rail-at">{parts[at].title}</span><Icon name="chevron" />
       </button>
       <ul id={panel} className="rail-list" ref={list}>
         {parts.map((p, n) => (

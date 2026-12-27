@@ -4,10 +4,10 @@
 .wk-sum { margin: 0 0 4px; }
 .wk-ends { margin: 0 0 14px; color: var(--soft); }
 .wk-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; min-height: 48px; margin: 0; padding: 4px 12px; background: var(--sand); border-radius: 0 0 var(--r) var(--r); font-size: .9375rem; }
-.wk-pick a { display: inline-flex; align-items: center; min-height: 40px; }
+.wk-pick a { display: inline-flex; align-items: center; min-height: 44px; }
 .wk .mb-map { border-end-start-radius: 0; border-end-end-radius: 0; }
 .wk-list .mb-links { flex-wrap: wrap; gap: 0 18px; }
-.wk-list .mb-links a { display: inline-flex; align-items: center; min-height: 40px; padding-block: 0; }
+.wk-list .mb-links a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
 .wk-list button { padding-block: 6px; }
 @media (max-width: 599px) { .wk-list .mb-links { gap: 0 10px; } }
 .wk .block8 { flex: none; }

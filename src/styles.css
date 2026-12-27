@@ -150,8 +150,7 @@ figure { margin: 0; }
 .credits summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; cursor: pointer; list-style: none; }
 .credits summary::-webkit-details-marker { display: none; }
 .credits summary span { color: var(--soft); font-size: .9375rem; white-space: nowrap; }
-.credits summary span::after { content: '+'; display: inline-block; width: 1em; margin-left: 10px; color: var(--clay); font-size: 1.25rem; font-weight: 600; text-align: center; }
-.credits details[open] summary span::after { content: '−'; }
+.credits summary span { margin-left: auto; }
 .credits ul { padding-bottom: 20px; }
 .credits li { font-size: .9375rem; padding-block: 4px; overflow-wrap: anywhere; }
 
@@ -322,14 +321,14 @@ details[open] > summary .when-open { display: inline; }
 .place-links li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 20px; padding-block: 8px; border-top: 1px solid var(--line); }
 .place-links li:first-child { border-top: 0; }
 .place-links div { flex: 1 1 150px; font-weight: 600; }
-.place-links a { display: inline-block; padding-block: 9px; }
+.place-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .place-links li > a { font-size: .9375rem; }
 .place-links p { margin: 0 0 6px; color: var(--soft); font-size: .9375rem; font-weight: 400; }
 
 .link-days > li { border-top: 1px solid var(--line); }
 .link-days > li:first-child { border-top: 0; }
-.link-days summary { display: flex; flex-wrap: nowrap; align-items: baseline; justify-content: space-between; gap: 2px 20px; min-height: 44px; padding-block: 11px; cursor: pointer; }
-.link-days summary span { flex: none; color: var(--clay-dark); font-size: .875rem; font-weight: 600; text-decoration: none; }
+.link-days summary { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 2px 20px; min-height: 44px; padding-block: 11px; cursor: pointer; }
+.link-days summary span { flex: none; margin-left: auto; color: var(--clay-dark); font-size: .875rem; font-weight: 600; text-decoration: none; }
 .link-days .place-links { padding: 0 0 12px 14px; }
 
 /* Voltar ao início */
@@ -446,7 +445,7 @@ details[open] > summary .when-open { display: inline; }
 .info dd, .facts-dl dd { margin: 0; overflow-wrap: anywhere; }
 .info-fact + .info-fact { margin-top: 8px; }
 .info-label { font-weight: 550; }
-.info-more summary { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; font-weight: 600; color: var(--clay-dark); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.info-more summary { font-size: .9375rem; }
 .info-more ul, .info dd > ul { list-style: disc; padding-left: 1.1em; }
 .info-more li, .info dd > ul li { padding-block: 3px; }
 .info-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
@@ -511,7 +510,7 @@ details.point[open] { padding-bottom: 20px; }
 .mb-list button { display: flex; align-items: center; gap: 14px; flex: 1 1 220px; min-height: 44px; padding: 0; border: 0; background: none; text-align: left; font-weight: 550; }
 .mb-list small { display: block; font-size: .875rem; font-weight: 400; color: var(--soft); }
 .mb-links { display: flex; gap: 18px; font-size: .9375rem; }
-.mb-links a { padding-block: 10px; }
+.mb-links a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Google Maps: rota do dia e arquivo KML */
 .gmaps { margin: 18px 0; }

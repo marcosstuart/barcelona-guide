@@ -11,6 +11,11 @@ export const Intro = ({ text }: { text: string[] }) => (
   </>
 )
 
+/** Uma entrada grande: ícone, nome e uma linha que diz o que há lá. Em listas `.goes`. */
+export const Go = ({ to, icon, title, text }: { to: string; icon: IconName; title: string; text: string }) => (
+  <li><Link to={to}><Icon name={icon} /><span><strong>{title}</strong><small>{text}</small></span></Link></li>
+)
+
 /** Atalhos do cabeçalho: uma linha compacta de ícone e nome. */
 export const Shortcuts = ({ links }: { links: Shortcut[] }) => (
   <ul className="shortcuts">{links.map(l => <li key={l.to}><Link to={l.to} aria-label={l.name}><Icon name={l.icon} />{l.name && <span className="sc-long">{l.name}</span>}<span className={l.name && 'sc-short'}>{l.label}</span></Link></li>)}</ul>

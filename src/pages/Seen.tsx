@@ -57,7 +57,7 @@ export default function Seen() {
   const [three, ...others] = guideRoutes
   return (
     <>
-      <PageHeader title="Já vi" sub="Marque o que já conhece. Nada some: dá para desfazer quando quiser" crumbs={[{ to: '/', label: 'Início' }]}>
+      <PageHeader title="Já vi" sub="Marque o que já conhece. Nada some: dá para desfazer quando quiser" crumbs={[{ to: '/minha-viagem', label: 'Minha viagem' }]}>
         <p className="fine saved-intro">As marcações ficam só neste aparelho e são as mesmas do botão “Já vi” das fichas. O que você quer guardar para depois está em <Link to="/favoritos">Favoritos</Link>.</p>
       </PageHeader>
       <Paged parts={parts}>
