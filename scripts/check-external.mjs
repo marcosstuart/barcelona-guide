@@ -3,14 +3,14 @@
  * (só se rola a página até o fim, para o que carrega ao aparecer). Só as duas páginas de mapa podem pedir imagens.
  *
  * Antes: npm run build && npx vite preview --port 5242 --strictPort
- * Uso:   node scripts/check-external.mjs [endereço, padrão http://localhost:5242/barcelona-guide/]
+ * Uso:   node scripts/check-external.mjs [endereço, padrão http://localhost:5232/barcelona-guide/]
  */
 import { spawn } from 'node:child_process'
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 
-const root = process.argv[2] ?? 'http://localhost:5242/barcelona-guide/'
+const root = process.argv[2] ?? 'http://localhost:5232/barcelona-guide/'
 const dist = join(import.meta.dirname, '..', 'dist')
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const mapPages = /^(mapa|catalunha\/mapa)$/
