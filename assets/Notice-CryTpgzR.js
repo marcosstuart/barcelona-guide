@@ -1,0 +1,1 @@
+import{i}from"./index-p8DuG1ge.js";var t=i(),n={dica:`Dica`,atencao:`Atenção`,confirmar:`Por confirmar`},r=({kind:i=`dica`,title:r,children:e})=>{let a=r??n[i];return t.jsxs(`div`,{className:`notice notice-${i}`,children:[t.jsxs(`strong`,{children:[a,/[.?!:]$/.test(a)?``:`:`]}),` `,e]})};export{r as t};
