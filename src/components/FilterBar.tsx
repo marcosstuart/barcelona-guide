@@ -98,16 +98,18 @@ export function FilterBar({ q, onQ, onFocus, duration, season, theme, car, fav, 
           </div>
         </div>
       )}
-      {!open && active.length > 0 && (
+      {!open && active.length > 0 && count > 0 && (
         <div className="fb-on" role="group" aria-label="Filtros ativos">
           {active.map(a => <button type="button" key={a.label} aria-label={`Tirar o filtro ${a.label}`} onClick={() => { a.off(); button.current?.focus() }}>{a.label}<Icon name="close" /></button>)}
+          <button type="button" className="fb-clear" onClick={() => { clear(); button.current?.focus() }}>Limpar filtros</button>
         </div>
       )}
       <p className="count" aria-live="polite">{count} {noun[count === 1 ? 0 : 1]}{note && ` · ${note}`}</p>
       {q.trim() && <p className="fine also"><Link to={`/buscar?q=${encodeURIComponent(q.trim())}`}>Buscar “{q.trim()}” no guia inteiro</Link></p>}
       {count === 0 && (
         <div className="empty">
-          <p>{empty ?? 'Nada corresponde a estes filtros.'}</p>
+          <p>{empty ?? (active.length + (q.trim() ? 1 : 0) > 1 ? `Nenhum resultado junta ${new Intl.ListFormat('pt-BR').format([...active.map(a => `“${a.label}”`), ...(q.trim() ? [`a busca “${q.trim()}”`] : [])])}. Tire um deles para ver mais:` : 'Nada corresponde a este filtro nesta lista.')}</p>
+          {active.length > 0 && <div className="fb-on">{active.map(a => <button type="button" key={a.label} aria-label={`Tirar o filtro ${a.label}`} onClick={() => { a.off(); button.current?.focus() }}>{a.label}<Icon name="close" /></button>)}</div>}
           <button type="button" className="btn" onClick={clear}>Limpar filtros</button>
         </div>
       )}
@@ -151,8 +153,8 @@ export function useFilters() {
   return {
     get, set, on,
     q, onQ: (v: string) => { if (v !== inUrl) sent.current = v; setQ(v); set('q', v) }, index,
-    /** O cartão corresponde à busca: pelos textos dados ou por qualquer texto da página `to`, incluídos os itens dela. */
-    hit: (to: string, ...texts: (string | undefined)[]) => found(q, ...texts) || !!index?.inPage(to, q),
+    /** O cartão corresponde à busca: pelo nome (o primeiro texto) ou por qualquer texto da página `to`, incluídos os itens dela. Sem o índice, pelos textos dados. */
+    hit: (to: string, ...texts: (string | undefined)[]) => (index?.has(to) ? !q.trim() || found(q, texts[0]) || index.inPage(to, q) : found(q, ...texts)),
     /** Prático ou só possível sem carro. Endereços antigos usam ?semcarro=1. */
     car: { value: get('acesso') || (on('semcarro') ? '1' : ''), onChange: (v: string) => change(p => { p.delete('semcarro'); v ? p.set('acesso', v) : p.delete('acesso') }), options: levels } satisfies Choice,
     byCar: (level: Access) => { const v = get('acesso') || (on('semcarro') ? '1' : ''); return !v || (v === '3' ? level >= 3 : String(level) === v) },

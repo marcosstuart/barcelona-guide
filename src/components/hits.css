@@ -11,9 +11,16 @@
 .finder .search { display: block; max-width: 40rem; }
 .finder .search input { min-height: 54px; font-size: 1.0625rem; }
 .finder .search .icon { top: 17px; }
-.finder section { margin-top: clamp(48px, 6vw, 88px); padding-top: 22px; border-top: 3px solid var(--ink); }
+.finder-lists { max-width: 40rem; margin-top: 14px; }
+.finder-lists ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.finder-lists a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--clay); border-radius: var(--r); background: var(--clay-tint); color: var(--clay-dark); font-weight: 550; line-height: 1.25; text-decoration: none; }
+.finder-lists .icon { flex: none; width: 18px; height: 18px; }
+.finder .count + .fine { margin-top: 4px; }
+.finder-cited { margin-top: clamp(32px, 4vw, 56px); padding-top: 14px; border-top: 3px solid var(--ink); }
+.finder-cited h2 button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.finder-cited h2 button span { margin-left: auto; color: var(--clay); }
 .finder h2 small { font: 500 1rem var(--text); color: var(--soft); }
 .finder section > .btn { margin-top: 10px; }
 .finder-ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.finder > .fine { margin-top: 36px; }
+.finder > .finder-end { margin-top: 36px; }
 .also { margin-top: 14px; }

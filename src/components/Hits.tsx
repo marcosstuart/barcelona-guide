@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import type { Hit } from '../search-index'
 import './hits.css'
 
-/** Resultados de busca: nome, onde está e o trecho que fala do que se buscou. */
+/** Resultados de busca: nome, o que é e onde está, e o trecho que fala do que se buscou. */
 export const Hits = ({ list }: { list: Hit[] }) => (
   <ul className="hits">{list.map((h, n) => (
     <li key={h.to + n}><Link to={h.to} data-hit>

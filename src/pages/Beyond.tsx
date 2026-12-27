@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { placeCard } from '../cards'
 import { Card, Cards } from '../components/Card'
 import { Ficha, around } from '../components/Ficha'
+import { useDataFilters } from '../components/data-filters'
 import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
 import type { MapBlockProps } from '../components/MapBlock'
 import type { Line } from '../components/MapView'
@@ -39,11 +40,12 @@ function usePlaceFilter(all: BeyondPlace[], byCategory: boolean) {
   const f = useFilters()
   const { fav } = useSaved()
   const cat = byCategory ? f.get('categoria') : '', stay = f.get('tempo'), favs = f.flag('favoritos')
-  const list = all.filter(b =>
-    f.hit(`/catalunha/${b.id}`, ...placeText(b)) && (!cat || b.categories.some(c => c === cat)) && (!stay || b.stays?.some(s => s === stay)) &&
+  const data = useDataFilters(f, ['gratis', 'ate15', 'criancas', 'coberto'])
+  const { list, missing } = data.apply(all, b => b.id, b =>
+    f.hit(`/catalunha/${b.id}`, ...placeText(b)) && (!cat || b.categories.some(c => c === cat)) && (!stay || !!b.stays?.some(s => s === stay)) &&
     f.byCar(accessOf[b.id]) && (!favs.on || fav.includes(b.id)))
   const bar = (
-    <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('tempo', options(stays))} car={f.car} fav={favs} categories={byCategory ? f.pick('categoria', regionCategories.map(c => ({ value: c.id, label: c.title }))) : undefined}
+    <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('tempo', options(stays))} car={f.car} toggles={data.toggles} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} fav={favs} categories={byCategory ? f.pick('categoria', regionCategories.map(c => ({ value: c.id, label: c.title }))) : undefined}
       count={list.length} noun={['lugar', 'lugares']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
   )
   return { list, bar }
