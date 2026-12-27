@@ -1,0 +1,1 @@
+import{r}from"./index-B603NN5X.js";var t=r(),n=({id:r,title:n,band:e,children:i})=>t.jsx(`section`,{id:r,tabIndex:-1,className:`sec${e?` sec-band`:``}`,"aria-labelledby":`h-${r}`,children:t.jsxs(`div`,{className:`wrap sec-in`,children:[t.jsx(`h2`,{id:`h-${r}`,children:n}),t.jsx(`div`,{className:`sec-body`,children:i})]})});export{n as t};
