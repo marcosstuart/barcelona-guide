@@ -4,7 +4,7 @@ import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Icon } from '../components/ui'
 import { useTitle } from '../lib'
-import { costText, fewerDays, forget, isoDate, lastDate, mark, organise, patchTrip, plan, progress, putOff, restore, today } from '../planner/engine'
+import { costText, dayChanges, downgrade, fewerDays, forget, isoDate, lastDate, mark, organise, outdated, patchTrip, plan, progress, putOff, restore, today, upgrade } from '../planner/engine'
 import { decodeTrip, saveTrip, shareUrl, tripUrl, useTrip } from '../planner/store'
 import type { Plan, Trip } from '../planner/types'
 import DayView, { PutOff, postponeStop, stopDomId } from '../planner/ui/DayView'
@@ -103,6 +103,9 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
   const [error, setError] = useState('')
   const [history, setHistory] = useState<Trip[]>(() => { const t = prior(state, trip); return t ? [t] : [] })
   const [link, setLink] = useState('')
+  /** O que o último “Reorganizar” mudou de dia; e o ajuste que pede para reorganizar */
+  const [changes, setChanges] = useState<ReturnType<typeof dayChanges> | null>(null)
+  const [stale, setStale] = useState('')
   const current = useRef(trip)
   current.current = trip
   const focusId = useRef<string | null>(null)
@@ -121,6 +124,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
       // nada mudou: não grava nem gasta um “Desfazer”
       if (next === before) { setError(''); setStatus(typeof msg === 'function' ? msg() : msg ?? ''); return true }
       current.current = saveTrip(next)
+      setChanges(null)
       setHistory(h => [...h.slice(-19), before])
       setError('')
       setStatus(typeof msg === 'function' ? msg() : msg ?? '', true)
@@ -135,6 +139,8 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
     const before = history.at(-1)
     if (!before) return
     current.current = saveTrip(before)
+    setChanges(null)
+    setStale('')
     setHistory(history.slice(0, -1))
     setError('')
     setStatus('Última alteração desfeita.')
@@ -176,6 +182,19 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
     // Só centraliza se o dia não couber inteiro a partir do começo, para não cortar “Visão geral” à toa.
     if (box && on) box.scrollLeft = on.offsetLeft + on.offsetWidth <= box.clientWidth ? 0 : on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2
   }, [day, trip.days])
+
+  const reorganise = () => {
+    const before = current.current
+    let same = false
+    if (!apply(t => { const r = organise(t, undefined, hoje); same = r === t; return r }, () => same ? 'Nada mudou: o guia não encontrou uma ordem melhor do que esta, mantendo as bases e o que você bloqueou ou marcou.' : 'Viagem reorganizada.')) return
+    setStale('')
+    if (same) return
+    setChanges(dayChanges(before, current.current))
+    setTimeout(() => { const el = document.getElementById('mv-changes'); el?.focus({ preventScroll: true }); el?.scrollIntoView({ block: 'center' }) }, 50)
+  }
+  const toNew = () => {
+    if (apply(t => upgrade(t, hoje), 'Viagem atualizada. A versão anterior está guardada em Ajustes, se quiser voltar.')) goDay(td ? td.day : 0)
+  }
 
   const share = async () => {
     setLink('')
@@ -274,17 +293,34 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
             {!readOnly && (
               <>
                 <button type="button" className="btn btn-quiet" aria-expanded={settings} aria-controls="mv-settings" onClick={() => setSettings(!settings)}><Icon name="sliders" />Ajustes</button>
-                <button type="button" className="btn btn-quiet" disabled={over} onClick={() => {
-                  const before = new Set(current.current.out.map(o => o.p))
-                  let left: string[] = [], same = false
-                  apply(t => { const r = organise(t, undefined, hoje); same = r === t; left = r.out.filter(o => !before.has(o.p)).map(o => placeName(o.p)); return r }, () => same ? 'Nada mudou: o guia não encontrou uma ordem melhor do que esta, mantendo as bases e o que você bloqueou ou marcou.' : `Viagem reorganizada.${left.length ? ` Ficou de fora: ${left.join(', ')}. O motivo está no fim da página.` : ''}`)
-                }} aria-describedby="mv-organise-help">Reorganizar tudo</button>
+                <button type="button" className="btn btn-quiet" disabled={over} onClick={reorganise} aria-describedby="mv-organise-help">Reorganizar tudo</button>
                 <button type="button" className="btn btn-quiet" disabled={!history.length} onClick={undo}><Icon name="undo" />Desfazer</button>
               </>
             )}
           </ExportActions>
           {link && <label className="mv-field mv-linkbox"><span>Link da viagem</span><input readOnly value={link} onFocus={e => e.target.select()} /></label>}
-          {!readOnly && <div id="mv-settings" hidden={!settings}><p className="fine" id="mv-organise-help">Ao reorganizar, paradas e dias bloqueados, durações e horas marcadas ficam como estão, e o que já foi feito também. O que você muda de dia ou de ordem fica onde pôs.{(trip.src || trip.days.some(d => d.ms)) && ' As bases de dormida e a sequência do roteiro são mantidas.'}{started && !over && ' Os dias que já passaram não mudam.'}</p>{settings && <Settings trip={trip} apply={apply} />}</div>}
+          {!readOnly && <div id="mv-settings" hidden={!settings}><p className="fine" id="mv-organise-help">Reorganizar pode passar paradas de um dia para outro, para tudo caber, e diz depois o que mudou. Paradas e dias bloqueados, durações e horas marcadas ficam como estão, e o que já foi feito também. O que você muda de dia ou de ordem fica onde pôs.{(trip.src || trip.days.some(d => d.ms)) && ' As bases de dormida e a sequência do roteiro são mantidas.'}{started && !over && ' Os dias que já passaram não mudam.'}</p>{settings && <Settings trip={trip} apply={apply} onChange={setStale} />}
+            {trip.antes && <div className="mv-version"><p>Esta viagem foi atualizada para a versão corrigida do roteiro. Se voltar à anterior, sai também o que você mudou depois.</p><button type="button" className="btn btn-quiet" onClick={() => apply(downgrade, 'A viagem voltou à versão anterior.')}><Icon name="undo" />Voltar à versão anterior</button></div>}
+            {trip.semrev && outdated(trip) && <div className="mv-version"><p>Há uma versão corrigida deste roteiro, com os tempos de visita revistos.</p><button type="button" className="btn btn-quiet" onClick={toNew}>Atualizar para a versão corrigida do roteiro</button></div>}
+          </div>}
+          {!readOnly && stale && !over && (
+            <div className="mv-stale" role="status">
+              <Notice title={`Você mudou ${stale}.`}>Os horários já foram recalculados, mas as paradas continuam nos mesmos dias. <span className="actions"><button type="button" className="btn" onClick={reorganise}>Reorganizar agora</button><button type="button" className="btn btn-quiet" onClick={() => setStale('')}>Deixar como está</button></span></Notice>
+            </div>
+          )}
+          {!readOnly && !trip.semrev && !over && outdated(trip) && (
+            <Notice title="Este roteiro foi corrigido.">Você copiou “Barcelona em três dias” antes da correção. A versão nova traz o tempo certo de cada visita e diz o que ver só por fora, para o dia caber. O que você mudou à mão fica como está, e dá para voltar atrás. <span className="actions"><button type="button" className="btn" onClick={toNew}>Atualizar para a versão corrigida do roteiro</button><button type="button" className="btn btn-quiet" onClick={() => apply(t => ({ ...t, semrev: true }), 'Tudo bem: a viagem fica como está. A atualização continua em Ajustes.')}>Agora não</button></span></Notice>
+          )}
+          {changes && (
+            <section id="mv-changes" className="mv-changes" tabIndex={-1} aria-label="O que mudou">
+              <p><strong>{changes.moved.length ? 'O que mudou de dia' : changes.out.length ? 'O que mudou' : 'Só mudou a ordem dentro dos dias.'}</strong></p>
+              <ul>
+                {changes.moved.map(m => <li key={`${m.from}-${m.to}`}>Do dia {m.from + 1} para o dia {m.to + 1}: {m.p.map(placeName).join(', ')}.</li>)}
+                {changes.out.length > 0 && <li>Ficou de fora: {changes.out.map(placeName).join(', ')}. O motivo está no fim da página.</li>}
+              </ul>
+              <p className="actions"><button type="button" className="btn btn-quiet" onClick={undo}><Icon name="undo" />Desfazer</button><button type="button" className="btn btn-quiet" onClick={() => setChanges(null)}>Fechar</button></p>
+            </section>
+          )}
         </div>
 
         <div className="mv-toast" aria-live="polite" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>

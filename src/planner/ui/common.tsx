@@ -80,7 +80,7 @@ export const baseLabel = (b: { id: string; nome: string }) => (b.id === 'barcelo
 export const inText = (b: { id: string; nome: string }) => baseLabel(b).replace(/^Casa/, 'casa')
 export const baseName = (id: string) => { try { if (id === 'barcelona') return HOME; return baseOf(id)?.nome ?? id } catch { return id } }
 
-export const howName = { 'a-pe': 'A pé', carro: 'De carro', transporte: 'Transporte público', desconhecido: 'Deslocamento' } as const
+export const howName = { 'a-pe': 'A pé', carro: 'De carro', transporte: 'Transporte público', desconhecido: 'Trecho sem ligação conhecida' } as const
 export type LegRow = Extract<Row, { type: 'leg' }>
 /** O que o texto do trecho acrescenta ao título (que já diz o meio e o tempo). */
 export const legExtra = (r: LegRow) => (r.text ?? '').replace(`${howName[r.how]}, ${dur(r.min)}`, '').replace(/^ · /, '')

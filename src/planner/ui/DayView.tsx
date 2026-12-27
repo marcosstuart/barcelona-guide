@@ -4,12 +4,12 @@ import { DayRoute } from '../../components/GoogleMaps'
 import { Notice } from '../../components/Notice'
 import { TransitSteps } from '../../components/TransitSteps'
 import { Block8, Icon } from '../../components/ui'
-import { addDay, addStop, autoMinutes, bases, dayAdvice, dropAct, fixes, isTime, mark, moveStop, optionPrice, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
+import { addDay, addStop, autoMinutes, bases, closedOn, dayAdvice, dropAct, fixes, isTime, mark, moveStop, moveToDay, optionPrice, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
 import { mapDay } from '../export'
 import { QuietMark } from '../../components/StateMark'
 import type { PlanDay, State, Trip } from '../types'
 import AddPlace from './AddPlace'
-import { CostBox, Draft, StateMark, Warns, baseLabel, baseName, inText, dur, howName, legExtra, placeName, visitsOf, type Apply, type LegRow, type VisitRow } from './common'
+import { CostBox, Draft, StateMark, Warns, baseLabel, baseName, inText, dur, shortDate, howName, legExtra, placeName, visitsOf, type Apply, type LegRow, type VisitRow } from './common'
 
 /** Na linha do dia, o que é seguro leva só o sinal; a palavra fica para o que é estimado, desconhecido ou mudado por você. */
 const Mark = ({ state }: { state: State }) => (state === 'ajustado' ? <StateMark state={state} /> : <QuietMark state={state} />)
@@ -20,6 +20,25 @@ export const stopDomId = (k: string) => `mv-stop-${k}`
 export const postponeStop = (apply: Apply, k: string, name: string) => {
   let to = -1
   return apply(t => { const next = postpone(t, k); to = next.days.findIndex(d => d.stops.some(s => s.k === k)); return next }, () => (to >= 0 ? `${name}: parada adiada para o dia ${to + 1}.` : `${name} não coube nos dias seguintes: está em “Ficou de fora”.`))
+}
+
+type Fix = ReturnType<typeof fixes>[number]
+/** Os avisos que dizem, na linha da parada, que ela não cabe assim. O do dia inteiro só aparece quando não há outro mais direto. */
+const nofitOf = (day: PlanDay, k: string) => { const all = day.warns.filter(w => w.nofit && (w.stop ?? w.para) === k), own = all.filter(w => w.kind !== 'dia-longo'); return own.length ? own : all }
+
+/** Passar para outro dia: uma lista do próprio aparelho, sem arrastar. O último item cria um dia novo no fim. */
+function MoveDay({ trip, day, stop, name, apply, refocus }: Pick<Common, 'trip' | 'apply' | 'refocus'> & { day: PlanDay; stop: VisitRow['stop']; name: string }) {
+  const shift = (i: number) => { const d = new Date(`${day.date}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + i - day.i); return shortDate(d.toISOString().slice(0, 10)) }
+  return (
+    <select className="mv-moveday" aria-label={`Passar ${name} para outro dia`} value="" onChange={e => {
+      const to = Number(e.target.value)
+      if (apply(t => moveToDay(t, stop.k, to), `${name} foi para o dia ${to + 1}${to === trip.days.length ? ', criado agora' : ''}. Fica nele mesmo se você reorganizar.${stop.at ? ` Confira a hora marcada (${stop.at}).` : ''}`)) refocus(neighbour(trip, day.i, stop.k))
+    }}>
+      <option value="" disabled>Outro dia…</option>
+      {trip.days.map((_, i) => i !== day.i && <option key={i} value={i}>Dia {i + 1} · {shift(i)}{closedOn(trip, stop, i) ? ' (fechado)' : ''}</option>)}
+      {trip.days.length < 21 && <option value={trip.days.length}>Num dia novo, no fim</option>}
+    </select>
+  )
 }
 
 type Common = { trip: Trip; apply: Apply; readOnly: boolean; live: boolean; refocus: (id: string) => void }
@@ -50,7 +69,7 @@ export function Leg({ row }: { row: LegRow }) {
 /** Parada que ocupa o lugar desta depois que ela sai do dia, ou a lista das que saíram: o foco fica por perto e a tela não salta. */
 const neighbour = (trip: Trip, i: number, k: string) => { const s = trip.days[i].stops, j = s.findIndex(x => x.k === k), n = s[j + 1]; return n ? stopDomId(n.k) : 'mv-putoff' }
 
-function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus }: Common & { row: VisitRow; n: number; index: number; count: number; day: PlanDay }) {
+function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus, fix }: Common & { fix?: Fix; row: VisitRow; n: number; index: number; count: number; day: PlanDay }) {
   const { stop, place } = row
   const k = stop.k
   const move = (to: number, btn: string) => {
@@ -73,6 +92,8 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
       </button>
     )
   }
+  const remove = () => { if (apply(t => removeStop(t, k), `${place.nome} saiu do dia. Está em “Ficou de fora”, se quiser repor.`)) refocus(neighbour(trip, day.i, k)) }
+  const nofit = nofitOf(day, k), mover = !readOnly && row.status !== 'feito' && <MoveDay trip={trip} day={day} stop={stop} name={place.nome} apply={apply} refocus={refocus} />
   const toggle = (s: 'feito' | 'pulado') => apply(t => mark(t, k, row.status === s ? null : s), row.status === s ? 'Marca retirada.' : `${place.nome}: ${s}.`)
   const tracking = !readOnly && (
     <div className="mv-track" role="group" aria-label={`Acompanhamento de ${place.nome}`}>
@@ -94,6 +115,19 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
             {stop.lock && <span className="mv-badge"><Icon name="lock" />Bloqueada</span>}
           </p>
         )}
+        {nofit.length > 0 && (
+          <div className="mv-nofit">
+            {nofit.map(w => <p key={w.nofit}><strong>{w.nofit!.slice(0, w.nofit!.indexOf(':') + 1)}</strong>{w.nofit!.slice(w.nofit!.indexOf(':') + 1)}</p>)}
+            {!readOnly && (
+              <div className="mv-nofit-do" role="group" aria-label={`O que fazer com ${place.nome}`}>
+                {fix?.actions.filter(() => !fix.last).map(a => <button key={a.label} type="button" className="btn" onClick={() => { if (apply(() => a.trip, a.done)) refocus(a.trip.days[day.i]?.stops.some(s => s.k === k) ? stopDomId(k) : neighbour(trip, day.i, k)) }}>{a.label.replace(`${place.nome} `, '')}</button>)}
+                {row.fixed && <button type="button" className="btn btn-quiet" onClick={() => apply(t => patchStop(t, k, { at: undefined }), `Hora marcada de ${place.nome} retirada.`)}>Tirar a hora marcada</button>}
+                {mover}
+                <button type="button" className="btn btn-quiet" aria-label={`Tirar ${place.nome} do dia`} onClick={remove}><Icon name="trash" />Tirar</button>
+              </div>
+            )}
+          </div>
+        )}
         {row.roteiro && row.status !== 'pulado' && <p className="mv-sub">No roteiro: {row.roteiro}</p>}
         {row.status === 'pulado' ? <p className="mv-sub">Você pulou esta parada: ela não conta no horário nem nos ingressos.</p> : <>
         {place.modo === 'ambos' && !readOnly && (
@@ -104,24 +138,17 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
         <p className="mv-line mv-open">{row.open.text} <Mark state={row.open.state} /></p>
         <Price place={place} cost={row.cost} fora={fora} options={row.options ?? []} />
         {row.booking && <p className="mv-line"><strong>Reserva:</strong> {row.booking.replace(/^Reserva (\S)/, (_, c: string) => c)}</p>}
-        <Warns list={day.warns.filter(w => w.stop === k)} />
+        <Warns list={day.warns.filter(w => w.stop === k && !nofit.includes(w))} />
         </>}
         {!readOnly && (live ? tracking : <details className="mv-more"><summary>Acompanhamento</summary>{tracking}</details>)}
         {!readOnly && (
           <div className="mv-controls">
             <button type="button" id={`mv-up-${k}`} className="mv-ico" aria-label={`Subir ${place.nome}`} disabled={index === 0} onClick={() => move(index - 1, 'up')}><Icon name="up" /></button>
             <button type="button" id={`mv-down-${k}`} className="mv-ico" aria-label={`Descer ${place.nome}`} disabled={index === count - 1} onClick={() => move(index + 1, 'down')}><Icon name="down" /></button>
+            {!nofit.length && mover}
             <details className="mv-edit">
               <summary aria-label={`Editar ${place.nome}`}><Icon name="edit" />Editar</summary>
               <div className="mv-edit-in">
-                <label className="mv-field"><span>Dia</span>
-                  <select value={day.i} onChange={e => {
-                    const to = Number(e.target.value)
-                    if (apply(t => moveStop(t, k, to, t.days[to].stops.length, true), `${place.nome} foi para o dia ${to + 1}. Fica nele mesmo se você reorganizar a viagem.`)) refocus(neighbour(trip, day.i, k))
-                  }}>
-                    {trip.days.map((_, i) => <option key={i} value={i}>Dia {i + 1}</option>)}
-                  </select>
-                </label>
                 <div className="mv-field">
                   <label htmlFor={`mv-min-${k}`}>Duração (min)</label>
                   <div className="mv-step">
@@ -143,7 +170,7 @@ function Visit({ row, n, index, count, day, trip, apply, readOnly, live, refocus
                   <button type="button" className="chip" aria-pressed={!!stop.lock} onClick={() => apply(t => patchStop(t, k, { lock: stop.lock ? undefined : true }), stop.lock ? 'Parada desbloqueada.' : 'Parada bloqueada: reorganizar não a muda de dia.')}>
                     <Icon name={stop.lock ? 'lock' : 'unlock'} />{stop.lock ? 'Bloqueada' : 'Bloquear'}
                   </button>
-                  <button type="button" className="btn btn-quiet" onClick={() => { if (apply(t => removeStop(t, k), `${place.nome} saiu do dia. Está em “Ficou de fora”, se quiser repor.`)) refocus(neighbour(trip, day.i, k)) }}><Icon name="trash" />Remover</button>
+                  <button type="button" className="btn btn-quiet" onClick={remove}><Icon name="trash" />Remover</button>
                 </div>
               </div>
             </details>
@@ -240,23 +267,24 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
   const trouble = useMemo(() => {
     if (readOnly || past) return { list: [], order: false }
     try {
-      const list = fixes(trip, i), r = list.length ? organise(trip, i, props.hoje) : trip, order = r !== trip
+      const list = fixes(trip, i, props.hoje), r = list.length ? organise(trip, i, props.hoje) : trip, order = r !== trip
       // não propõe tirar o que a nova ordem resolve
-      const still = order ? fixes(r, i) : list
+      const still = order ? fixes(r, i, props.hoje) : list
       return { list: list.map(f => (f.last && !still.some(x => x.k === f.k) ? { ...f, actions: [] } : f)), order }
     } catch { return { list: [], order: false } }
   }, [trip, i, readOnly, past, props.hoje])
   const reorder = () => {
     let same = false, left: ReturnType<typeof fixes> = []
-    apply(t => { const r = organise(t, i, props.hoje); same = r === t; left = fixes(r, i); return r }, () => {
+    apply(t => { const r = organise(t, i, props.hoje); same = r === t; left = fixes(r, i, props.hoje); return r }, () => {
       const how = left.map(f => f.actions[0].label).join('; ')
-      return `${same ? (left.length ? `A ordem não resolve os horários do dia ${i + 1}.` : `Nada mudou: nenhuma outra ordem melhora o dia ${i + 1} o bastante, sem mexer no que você marcou ou bloqueou.`) : `Dia ${i + 1} reorganizado.`}${how ? ` ${same ? 'O que resolve' : 'Ainda falta'}: ${how}. Os botões estão em “Para caber nos horários”.` : ''}`
+      return `${same ? (left.length ? `A ordem não resolve os horários do dia ${i + 1}.` : `Nada mudou: nenhuma outra ordem melhora o dia ${i + 1} o bastante, sem mexer no que você marcou ou bloqueou.`) : `Dia ${i + 1} reorganizado.`}${how ? ` ${same ? 'O que resolve' : 'Ainda falta'}: ${how}. Os botões estão na linha de cada parada.` : ''}`
     })
   }
   const inTrip = new Set(trip.days.flatMap(d => d.stops.map(s => s.p)))
   let tips: { p: string; why: string }[] = []
   if (!readOnly) { try { tips = suggest(trip, i).slice(0, 5) } catch { /* sem sugestões */ } }
   const choice = (raw.choice ?? []).filter(p => !inTrip.has(p))
+  const jump = (k: string) => document.getElementById(stopDomId(k))?.focus()
   // O botão usado some depois da alteração: o foco vai para a parada nova ou para o título do dia.
   const toTitle = () => props.refocus('mv-day-title')
   const add = (p: string) => {
@@ -266,7 +294,8 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
     setAdding(false)
   }
   const atStops = day.warns.filter(w => w.stop && w.level === 'atencao' && visits.some(v => v.stop.k === w.stop))
-  const elsewhere = day.warns.filter(w => !w.stop || !visits.some(v => v.stop.k === w.stop))
+  const tight = visits.filter(v => !v.status && nofitOf(day, v.stop.k).length), told = new Set(tight.flatMap(v => nofitOf(day, v.stop.k)))
+  const elsewhere = day.warns.filter(w => !told.has(w)).filter(w => !w.stop || !visits.some(v => v.stop.k === w.stop))
   const useful = usefulBases(trip), advice = dayAdvice(trip, i)
   let n = 0
   return (
@@ -274,6 +303,7 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
       <header className="mv-day-head">
         <h2 id="mv-day-title" tabIndex={-1}>{day.label}</h2>
         <p className="mv-sub">Dia {i + 1} de {trip.days.length}. Saída de {inText(day.from)}.</p>
+        <DayRoute day={mapDay(trip, day)} of={`dia ${i + 1}`} label="Abrir este dia no Google Maps" fold />
         {readOnly || last ? (
           <p className="mv-line"><strong>{last ? 'Destino final:' : 'Onde se dorme:'}</strong> {baseLabel(day.to)}</p>
         ) : (
@@ -293,22 +323,17 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
         <CostBox label="Ingressos do dia" cost={day.cost} days={[day]} people={trip.people} />
         {advice && <Notice kind="dica" title="Conselho do roteiro">{advice}</Notice>}
         <Warns list={elsewhere} />
-        {trouble.list.length > 0 && (
+        {tight.length > 0 && (
           <section className="mv-fixes" aria-labelledby="mv-fixes-title">
-            <h3 id="mv-fixes-title">Para caber nos horários</h3>
+            <h3 id="mv-fixes-title">{tight.length === 1 ? '1 parada não cabe' : `${tight.length} paradas não cabem`} neste dia</h3>
+            <p>{readOnly ? 'O motivo está na linha de cada uma: ' : 'O motivo e o que fazer estão na linha de cada uma: '}{tight.map(v => <button key={v.stop.k} type="button" className="mv-link" onClick={() => jump(v.stop.k)}>{v.place.nome}</button>)}</p>
             {trouble.order && <p><button type="button" className="btn btn-quiet" onClick={reorder}>Mudar a ordem do dia</button></p>}
-            {trouble.list.map(f => (
-              <div key={f.k + f.text}>
-                <p>{f.text}</p>
-                {f.actions.length > 0 && <p className="actions">{f.actions.map(a => <button key={a.label} type="button" className="btn btn-quiet" onClick={() => { if (apply(() => a.trip, a.done)) toTitle() }}>{a.label}</button>)}</p>}
-              </div>
-            ))}
           </section>
         )}
-        {atStops.length > 0 && (
+        {atStops.some(w => !told.has(w)) && (
           <p className="mv-atstops"><strong>Atenção nas paradas:</strong>{' '}
-            {visits.filter(v => atStops.some(w => w.stop === v.stop.k)).map(v => (
-              <button key={v.stop.k} type="button" className="mv-link" onClick={() => document.getElementById(stopDomId(v.stop.k))?.focus()}>{v.place.nome}</button>
+            {visits.filter(v => atStops.some(w => w.stop === v.stop.k && !told.has(w))).map(v => (
+              <button key={v.stop.k} type="button" className="mv-link" onClick={() => jump(v.stop.k)}>{v.place.nome}</button>
             ))}
           </p>
         )}
@@ -324,7 +349,7 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
             if (r.type === 'leg') return <Leg key={`leg-${x}`} row={r} />
             if (r.type === 'visit') {
               const index = raw.stops.findIndex(s => s.k === r.stop.k)
-              return <Visit key={r.stop.k} {...props} row={r} n={++n} index={index} count={raw.stops.length} />
+              return <Visit key={r.stop.k} {...props} row={r} n={++n} index={index} count={raw.stops.length} fix={trouble.list.find(f => f.k === r.stop.k)} />
             }
             if (r.type === 'act') return (
               <li key={`act-${r.act.d}-${r.act.n}`} className="mv-row mv-act">
@@ -348,7 +373,6 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
         </ol>
       )}
 
-      <DayRoute day={mapDay(trip, day)} of={`dia ${i + 1}`} />
       {!readOnly && <PutOff trip={trip} i={i} apply={apply} goDay={goDay} />}
 
       {!readOnly && (

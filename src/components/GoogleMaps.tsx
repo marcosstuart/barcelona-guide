@@ -2,24 +2,30 @@ import { dayLinks, dayNote, downloadKml, linkText, mapStops, modeName, type MapD
 import { Icon } from './Icon'
 
 /** "Abrir no Google Maps" de um dia: um botão, ou um por trecho quando a rota não cabe num link só. Sem paradas com coordenada, nada. */
-export function DayRoute({ day, of }: { day: MapDay; /** De que dia se trata, para leitores de tela */ of: string }) {
+export function DayRoute({ day, of, label = 'Abrir no Google Maps', fold }: { day: MapDay; /** De que dia se trata, para leitores de tela */ of: string; label?: string; /** Recolhe os trechos quando são vários */ fold?: boolean }) {
   const links = dayLinks(day)
   if (!links.length) return null
   const note = dayNote(day, links), n = mapStops(day).filter(s => !s.extra).length
   const one = links.length === 1 ? links[0] : undefined
-  return (
-    <div className="gmaps" role="group" aria-label={`Google Maps: ${of}`}>
-      {!one && <p className="gmaps-t"><Icon name="out" />Abrir no Google Maps</p>}
+  const body = (
+    <>
       <ul className="gmaps-links">
         {links.map((l, i) => (
           <li key={l.href}>
             <a className="btn btn-quiet" href={l.href} target="_blank" rel="noopener noreferrer">
-              {one ? <><Icon name="out" />Abrir no Google Maps</> : linkText(l, i, day)}<span className="sr"> ({one ? `${of}, ${modeName[l.mode]}, ` : ''}abre em nova aba)</span>
+              {one ? <><Icon name="out" />{label}</> : linkText(l, i, day)}<span className="sr"> ({one ? `${of}, ${modeName[l.mode]}, ` : ''}abre em nova aba)</span>
             </a>
           </li>
         ))}
       </ul>
       {(one || note) && <p className="fine">{one && `Rota ${modeName[one.mode].replace('transporte', 'de transporte')}, ${n} ${n === 1 ? 'parada' : 'paradas'}.`} {note}</p>}
+    </>
+  )
+  return (
+    <div className="gmaps" role="group" aria-label={`Google Maps: ${of}`}>
+      {!one && fold
+        ? <details className="gmaps-fold"><summary className="btn btn-quiet"><Icon name="out" />{label} ({links.length} partes)</summary>{body}</details>
+        : <>{!one && <p className="gmaps-t"><Icon name="out" />{label}</p>}{body}</>}
     </div>
   )
 }

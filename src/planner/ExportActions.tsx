@@ -106,7 +106,7 @@ export default function ExportActions({ trip, plan, readOnly, say, share, childr
     const draft = mailDraft(trip, plan, url, attached)
     // um de cada vez: downloads seguidos demais se cancelam em alguns navegadores
     for (const f of files) { saveBlob(f); await wait(400) }
-    setNote({ title: 'Falta anexar os arquivos.', text: `${files.length === 1 ? 'O arquivo foi baixado' : `Os ${files.length} arquivos foram baixados`} (${files.map(f => f.name).join(', ')}). Este navegador não os põe no e-mail sozinho: anexe-os à mensagem antes de enviar.${draft.level === 'horas' ? '' : ' O texto do e-mail vai resumido; a programação completa está no PDF.'}`, mail: draft.href })
+    setNote({ title: 'Falta anexar os arquivos.', text: `${files.length === 1 ? 'O arquivo foi baixado' : `Os ${files.length} arquivos foram baixados`} (${files.map(f => f.name).join(', ')}). Este navegador não os põe no e-mail sozinho: anexe-os à mensagem antes de enviar.${draft.level === 'tudo' || draft.level === 'horas' ? '' : ' O texto do e-mail vai resumido; a programação completa está no PDF.'}`, mail: draft.href })
     window.location.href = draft.href
   })
   const savePdf = () => run(async ({ pdf }, ready) => {
@@ -164,16 +164,16 @@ export default function ExportActions({ trip, plan, readOnly, say, share, childr
           {option('mail', 'Enviar por e-mail', hasMap ? 'Com o PDF, o mapa e o calendário' : 'Com o PDF da viagem', email)}
           {option('download', 'Baixar PDF', 'A programação completa, para ler ou imprimir', savePdf)}
           {option('calendar', 'Adicionar ao calendário', 'Um evento por parada (arquivo ICS)', calendar)}
-          {hasMap && option('map', 'Baixar para o Google Maps', 'Todas as paradas num mapa (arquivo KML)', maps, { 'aria-describedby': 'mv-kml' })}
           {option('copy', 'Copiar texto', 'Para colar numa mensagem ou nota', copy)}
           {option('print', 'Imprimir', 'Direto na impressora', () => window.print(), { className: 'mv-send-print' })}
+          {hasMap && option('map', 'Arquivo para o computador', 'Todas as paradas no Google My Maps (KML). No celular, use “Abrir este dia no Google Maps”, no alto de cada dia', maps, { 'aria-describedby': 'mv-kml' })}
         </ul>
         <div role="status" ref={noteBox}>
           {busy && <p className="mv-sub">Preparando os arquivos…</p>}
           {note && <Notice kind={note.bad ? 'atencao' : 'dica'} title={note.title}>{note.text}{note.mail && <> Se o e-mail não abriu, <a href={note.mail}>abra-o por aqui</a>.</>}</Notice>}
         </div>
         {manual && <label className="mv-field mv-linkbox mv-manual"><span>Programação em texto</span><textarea readOnly rows={8} value={manual} onFocus={e => e.target.select()} /></label>}
-        {hasMap && <details className="mv-more mv-kml-how"><summary>Como pôr no Google Maps</summary><KmlHelp id="mv-kml" /></details>}
+        {hasMap && <details className="mv-more mv-kml-how"><summary>Como usar o arquivo para o computador</summary><KmlHelp id="mv-kml" /></details>}
       </div>
     </>
   )

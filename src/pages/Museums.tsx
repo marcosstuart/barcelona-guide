@@ -8,6 +8,7 @@ import { Section } from '../components/Section'
 import { Figure, Fold, FoldList, Sources } from '../components/SeeList'
 import { QuietMark, StateLegend, StateMark } from '../components/StateMark'
 import { Icon } from '../components/ui'
+import { museumPlaceId } from '../data/museum-place'
 import { consulted, museumPhoto, museumTypes, museumZones, museums, type Museum } from '../data/museums'
 import { found, heroOf, setSeen, useSaved, useTitle } from '../lib'
 
@@ -61,6 +62,7 @@ function Item({ m, n, onMap, level = 3 }: { m: Museum; n: number; onMap: () => v
       {m.guide?.map(g => <p key={g.to}>Este museu entra na ficha <Link to={g.to}>{g.label}</Link> do guia.</p>)}
       <p className="actions">
         <button type="button" className="btn btn-quiet" aria-pressed={seen} onClick={() => setSeen([`museu/${m.id}`], !seen)}><Icon name="check" />Já vi</button>
+        <Link className="btn btn-quiet" to={`/minha-viagem?lugar=${museumPlaceId(m.id)}`} aria-label={`Pôr ${m.name} na minha viagem`}><Icon name="plus" />Pôr na minha viagem</Link>
         <a className="btn btn-quiet" href={googleMaps(m)} target="_blank" rel="noreferrer" aria-label={`Abrir ${m.name} no Google Maps`}><Icon name="out" />Abrir no Google Maps</a>
         <a className="btn btn-quiet" href={m.website} target="_blank" rel="noreferrer" aria-label={`Site oficial: ${m.name}`}><Icon name="out" />Site oficial</a>
         <button type="button" className="btn btn-quiet" onClick={onMap}><Icon name="pin" />Ver no mapa abaixo</button>

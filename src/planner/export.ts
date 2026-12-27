@@ -2,7 +2,7 @@
  * Minha viagem: exportação da programação (texto, corpo do e-mail e arquivo de calendário .ics). O PDF está em pdf.ts.
  * Funções puras. `url` é o link compartilhável da viagem (shareUrl em store.ts).
  */
-import { costDetail, costOutside, costText, euro, groupText, optionPrice, placeOf } from './engine.ts'
+import { costDetail, costOutside, costText, dayAdvice, euro, groupText, optionPrice, placeOf } from './engine.ts'
 import { centre, dayLines, textFile, type MapDay, type MapPoint } from '../gmaps.ts'
 import type { Plan, PlanDay, Row, Trip, Warn } from './types'
 
@@ -53,7 +53,7 @@ export const sleepLine = (plan: Plan, d: PlanDay) => `${isLast(plan, d) ? 'Desti
 export const legName = (r: Leg) => {
   if (r.how === 'carro') return 'Carro'
   if (r.how === 'a-pe') return 'A pé'
-  if (r.how === 'desconhecido') return 'Deslocamento'
+  if (r.how === 'desconhecido') return 'Trecho sem ligação conhecida'
   // só a linha usada: depois do ponto vem onde descer, que pode citar outras
   return /\btrem\b|\bAVE\b|Rodalies|FGC|Avant/i.test(r.text.split(' · ')[0]) ? 'Trem' : 'Transporte público'
 }
@@ -98,11 +98,15 @@ const PAD = ' '.repeat(7)
 const at = (hour: string, text: string) => `${clock(hour).padEnd(PAD.length)}${clock(text)}`
 const below = (text: string) => `${PAD}${clock(text)}`
 
+/** O conselho que o roteiro de origem dá para o dia, se houver. */
+export const adviceLine = (trip: Trip, d: PlanDay) => { const a = dayAdvice(trip, d.i); return a ? `Conselho do roteiro: ${a}` : '' }
+
 /** Um dia em blocos separados por uma linha em branco: cabeçalho e, depois, cada parada com o deslocamento que leva a ela. */
 function dayFull(trip: Trip, plan: Plan, d: PlanDay, maps: boolean): string[] {
   const out = [`DIA ${d.i + 1} · ${dayDate(d.date)}`, sleepLine(plan, d)]
   if (d.cost.eur || d.cost.unknown || d.cost.options) out.push(`Ingressos do dia: ${costText(d.cost)}`)
   if (maps) out.push(...dayLines(mapDay(trip, d)))
+  if (adviceLine(trip, d)) out.push(clock(adviceLine(trip, d)))
   for (const w of important(d.warns.filter(w => !w.stop))) out.push(clock(`! Atenção: ${w.text}`))
   if (!d.rows.some(r => r.type === 'visit')) out.push('Sem paradas marcadas.')
   // o deslocamento abre o bloco da parada a que leva
@@ -157,18 +161,18 @@ export const tripText = (trip: Trip, plan: Plan, url: string, maps = true) => {
 
 /** Os arquivos que vão com o e-mail. Uma viagem sem paradas não tem mapa nem, às vezes, calendário. */
 export type Attached = { kml: boolean; ics: boolean }
-/** Quanto da programação coube no corpo: paradas com hora, só os nomes, ou só o link. O PDF leva sempre tudo. */
-export type MailLevel = 'horas' | 'nomes' | 'link'
+/** Quanto da programação coube no corpo: paradas com hora e o conselho de cada dia, só as paradas com hora, só os nomes, ou só o link. O PDF leva sempre tudo. */
+export type MailLevel = 'tudo' | 'horas' | 'nomes' | 'link'
 
 /** Corpo curto do e-mail, em texto simples: a formatação e os detalhes ficam no PDF. */
-export function mailBody(trip: Trip, plan: Plan, url: string, files: Attached = { kml: true, ics: true }, level: MailLevel = 'horas'): string {
+export function mailBody(trip: Trip, plan: Plan, url: string, files: Attached = { kml: true, ics: true }, level: MailLevel = 'tudo'): string {
   const days = plan.days.flatMap(d => {
     const visits = liveVisits(d), names = visits.map(r => r.place.nome + outside(r))
     if (level === 'nomes') return [`Dia ${d.i + 1} (${tinyDate(d.date)}): ${names.join(', ') || 'livre'}`]
     return [
       `DIA ${d.i + 1} · ${fmt(d.date, { weekday: 'long', day: 'numeric', month: 'long' })}`,
       ...(visits.length ? visits.map((r, i) => `${clock(r.start)} · ${names[i]}`) : ['Sem paradas marcadas']),
-      sleepLine(plan, d), '',
+      sleepLine(plan, d), ...(level === 'tudo' && adviceLine(trip, d) ? [clock(adviceLine(trip, d))] : []), '',
     ]
   })
   return [
@@ -185,7 +189,7 @@ export function mailBody(trip: Trip, plan: Plan, url: string, files: Attached = 
 /** Endereço mailto sem destinatário, para quando o navegador não envia arquivos. Não leva anexos. */
 export function mailDraft(trip: Trip, plan: Plan, url: string, files?: Attached): { href: string; level: MailLevel; hasLink: boolean } {
   const href = (subject: string, body: string) => `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`
-  for (const level of ['horas', 'nomes', 'link'] as const) {
+  for (const level of ['tudo', 'horas', 'nomes', 'link'] as const) {
     const h = href(trip.name, mailBody(trip, plan, url, files, level))
     if (h.length <= MAILTO_MAX) return { href: h, level, hasLink: true }
   }

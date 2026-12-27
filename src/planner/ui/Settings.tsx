@@ -2,8 +2,9 @@ import { bases, isDate, isTime, patchTrip } from '../engine'
 import type { Mode, Pace, Trip } from '../types'
 import { Draft, baseLabel, type Apply } from './common'
 
-export default function Settings({ trip, apply }: { trip: Trip; apply: Apply }) {
-  const set = (p: Parameters<typeof patchTrip>[1]) => apply(t => patchTrip(t, p), 'Ajuste salvo. Os horários foram recalculados.')
+export default function Settings({ trip, apply, onChange }: { trip: Trip; apply: Apply; /** Mudou algo que pode deixar paradas fora do lugar */ onChange: (what: string) => void }) {
+  const names: Partial<Record<string, string>> = { pace: 'o ritmo', date: 'as datas', start: 'a hora de sair', mode: 'o transporte', from: 'a partida', to: 'a chegada', lunch: 'a pausa do almoço', walk: 'o modo de andar na cidade' }
+  const set = (p: Parameters<typeof patchTrip>[1]) => { if (apply(t => patchTrip(t, p), 'Ajuste salvo. Os horários foram recalculados.')) onChange(names[Object.keys(p)[0]] ?? 'os ajustes') }
   const base = (label: string, key: 'from' | 'to') => (
     <label className="mv-field">
       <span>{label}</span>

@@ -8,10 +8,12 @@ import raw from '../data/planner.json' with { type: 'json' }
 import paidRaw from '../data/paid-inside.json' with { type: 'json' }
 import type { TransitOption } from '../data/types'
 import { itineraries } from '../data/itineraries.ts'
+import { museumInside, museumPlaces } from './museums.ts'
 import type { Cost, CostDetail, Day, Hours, HoursRule, Mode, NewTrip, PBase, PPlace, PRoute, PaidOption, Pace, Plan, PlanDay, RouteStep, Row, State, Stop, Trip, Warn } from './types'
 
 const D = raw as any
 export const places: PPlace[] = D.lugares
+export { museumPlaces }
 export const bases: PBase[] = D.bases
 export const routes: PRoute[] = D.roteiros
 /** Atrações pagas dentro de lugares de acesso livre (src/data/paid-inside.json). */
@@ -41,8 +43,10 @@ const routeMap = new Map(startRoutes.map(r => [r.id, r]))
 export const routeById = (id: string | undefined) => (id ? routeMap.get(id) : undefined)
 /** Regras de acesso de carro por época, registradas nas fichas. */
 const access: { lugar: string; sempre?: true; traslado?: string; desde: string; ano: number; de: string; ate: string; das: string; as: string; texto: string }[] = D.acessos
-const placeMap = new Map(places.map(p => [p.id, p])), baseMap = new Map(bases.map(b => [b.id, b]))
+const placeMap = new Map([...places, ...museumPlaces].map(p => [p.id, p])), baseMap = new Map(bases.map(b => [b.id, b]))
 export const placeOf = (id: string): PPlace => placeMap.get(id)!
+/** O planejador conhece este lugar? */
+export const isPlace = (id: unknown): id is string => typeof id === 'string' && placeMap.has(id)
 export const baseOf = (id: string): PBase => baseMap.get(id) ?? baseMap.get('barcelona')!
 
 // ───────── utilitários ─────────
@@ -72,7 +76,8 @@ const dow = (date: string) => new Date(date + 'T12:00:00Z').getUTCDay()
 const br = (d: string) => d.split('-').reverse().join('/')
 const label = (date: string) => new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(date + 'T12:00:00Z'))
 const uid = () => Math.random().toString(36).slice(2, 10)
-const clone = (t: Trip): Trip => structuredClone(t)
+/** A versão guardada para desfazer nunca muda: passa adiante sem ser copiada. */
+const clone = ({ antes, ...t }: Trip): Trip => ({ ...structuredClone(t), ...(antes ? { antes } : {}) })
 const baseKey = (id: string) => `base:${id}`
 const HOME = 'base:barcelona'
 const isBase = (k: string) => k.startsWith('base:')
@@ -90,11 +95,15 @@ export const lastDate = (t: Trip) => plus(t.date, t.days.length - 1)
 
 const carIdx = new Map<string, number>(D.carro.nos.map((k: string, i: number) => [k, i]))
 const walkIdx = new Map<string, number>(D.ape.nos.map((k: string, i: number) => [k, i]))
-const carNode = (k: string) => (isBase(k) ? k : placeOf(k).via ?? k)
+/** Os museus não estão nas tabelas de tempos: de carro, para fora da cidade, conta o lugar do guia mais perto. */
+const nearest = new Map(museumPlaces.map(m => [m.id, places.filter(p => p.bcn && carIdx.has(p.id)).sort((a, b) => air(a, m) - air(b, m))[0].id]))
+const carNode = (k: string) => (isBase(k) ? k : nearest.get(k) ?? placeOf(k).via ?? k)
 /** Minutos de carro, sem trânsito */
 const car = (a: string, b: string): number => D.carro.min[carIdx.get(carNode(a))!]?.[carIdx.get(carNode(b))!] ?? 0
 const carKm = (a: string, b: string): number => D.carro.km[carIdx.get(carNode(a))!]?.[carIdx.get(carNode(b))!] ?? 0
 const walk = (a: string, b: string): number | null => { const i = walkIdx.get(a), j = walkIdx.get(b); return i === undefined || j === undefined ? null : D.ape.min[i][j] }
+/** A pé dentro de Barcelona: a tabela ou, para os museus, a linha reta com mais 30% por causa das ruas. */
+const onFoot = (a: string, b: string) => walk(a, b) ?? Math.max(1, Math.round(air(posOf(a), posOf(b)) * 1.3 * 13))
 const season = (md: string, de?: string, ate?: string) => (!de || !ate ? true : de <= ate ? md >= de && md <= ate : md >= de || md <= ate)
 
 // ───────── duração da visita ─────────
@@ -144,11 +153,11 @@ export const ticket = (id: string, fora = false, date?: string): { eur: number |
   if (p.preco.gratis) return { eur: 0, state: 'confirmado', text: paidInside[id] ? 'entrada livre, com atrações pagas dentro' : 'grátis' }
   const eur = priceOn(p.preco, date)
   if (eur === null) return { eur: null, state: 'desconhecido', text: 'pago, sem preço confirmado' }
-  return { eur, state: 'confirmado', text: `a partir de ${euro(eur)} por adulto` }
+  return { eur, state: p.preco.est === 'estimado' ? 'estimado' : 'confirmado', text: `a partir de ${euro(eur)} por adulto` }
 }
 /** Atrações pagas dentro de um lugar de acesso livre, com o preço e a abertura na data. `skip`: lugares que já são paradas da viagem. */
 const paidAt = (id: string, date: string, skip: Set<string>): PaidOption[] =>
-  (paidInside[id] ?? []).filter(x => !x.lugar || !skip.has(x.lugar)).map(x => {
+  (paidInside[id] ?? []).filter(x => !(x.lugar && skip.has(x.lugar)) && !skip.has(museumInside[x.nome])).map(x => {
     const p = placeOf(id), mine = p.dentro?.find(d => d.nome === x.nome), hor = mine?.horario ?? x.horario
     const own = x.lugar ? placeOf(x.lugar) : undefined, hours = hor ? openHours({ ...hor, est: 'confirmado' }, 'so-entrar', date, p.mun) : own ? openOn(own, date) : undefined
     return {
@@ -193,7 +202,7 @@ const dusk = (date: string) => {
   const m = +date.slice(5, 7), last = plus(`${date.slice(0, 7)}-31`, -dow(`${date.slice(0, 7)}-31`))
   return mm(m === 3 && date >= last ? DUSK_MARCH : m === 10 && date >= last ? DUSK_OCTOBER : DUSK[m - 1])
 }
-const inDates = (datas: string[] | undefined, date: string) => !!datas?.some(x => x === date || x === date.slice(5) || (x === 'sexta-feira-santa' && date === plus(easter(+date.slice(0, 4)), -2)))
+const inDates = (datas: string[] | undefined, date: string) => !!datas?.some(x => x === date || x === date.slice(5) || (x === 'sexta-feira-santa' && date === plus(easter(+date.slice(0, 4)), -2)) || (x === 'segunda-de-pascoa' && date === plus(easter(+date.slice(0, 4)), 1)) || (x === 'segunda-de-pentecostes' && date === plus(easter(+date.slice(0, 4)), 50)))
 const ruleHits = (r: HoursRule, date: string, wd: number) => (r.datas ? inDates(r.datas, date) : season(date.slice(5), r.de, r.ate) && (!r.dias || r.dias.includes(wd)))
 /** A regra fala desta época do ano, mesmo que não deste dia? Fora dela, não se sabe se abre. */
 const ruleCovers = (r: HoursRule, date: string) => {
@@ -233,6 +242,7 @@ const readHours = (ab: Hours, modo: PPlace['modo'], date: string, mun?: string):
   if (e?.fechado) return { kind: 'fechado', windows: [], text: `${who}fechado neste dia.`.replace(/^f/, 'F'), state: ab.est, why: 'data' }
   if (e?.nota && tm(e.abre) === null) return { kind: 'desconhecido', windows: [], text: `${who}${e.nota} Confirme antes de ir.`, state: 'desconhecido', note: true }
   if (!main.length) return modo === 'livre' && names.length ? { kind: 'livre', windows: [], text: [free, parts && parts + '.'].filter(Boolean).join(' '), state: ab.est } : { kind: 'desconhecido', windows: [], text: 'Horário não registrado no guia: confirme antes de ir.', state: 'desconhecido' }
+  if (ab.fechaFeriados && !e && isHoliday(date, mun)) return { kind: 'fechado', windows: [], text: 'Fechado nos feriados.', state: ab.est, why: 'data' }
   if (closedDay(p => !p || p === only)) return { kind: 'fechado', windows: [], text: `${who}fechado ${WEEKDAYS[dow(date)]}.`.replace(/^f/, 'F'), state: ab.est, why: 'semana' }
   const today = main.filter(r => ruleHits(r, date, wdOf(only)) && tm(r.abre) !== null)
   const w: Open['windows'] = tm(e?.abre) !== null ? [[mm(e!.abre!), tm(e!.fecha) ?? 1439]] : today.map(r => [mm(r.abre!), tm(r.fecha) ?? (r.fecha === 'anoitecer' ? dusk(date) : 1439), lastIn(r)] as [number, number, number?]).sort((a, b) => a[0] - b[0])
@@ -284,6 +294,10 @@ const holidaysOn = (date: string, muns: Set<string | undefined>): { names: strin
 const isHoliday = (date: string, mun = 'Barcelona') => holidaysOn(date, new Set([mun])).names.length > 0
 
 // ───────── deslocamentos ─────────
+const say = (h: string) => `${+h.slice(0, 2)}h${h.slice(3) === '00' ? '' : h.slice(3)}`
+/** O que se diz na linha de uma parada impossível: o problema, a consequência e o que fazer. */
+const noFit = (what: string, fix = 'Passe para outro dia ou tire.') => `Não cabe: ${what}. ${fix}`
+const CHANGE = 'Mude a hora, passe para outro dia ou tire.'
 type Leg = { min: number; how: 'a-pe' | 'carro' | 'transporte' | 'desconhecido'; state: State; text: string; detail?: string; alt?: string; km?: number; /** Hora em que o trecho começa, quando depende de uma partida */ depart?: number; /** Última hora a que se pode sair do lugar e ainda pegar a volta conhecida */ last?: number; opcoes?: TransitOption[]; warns: Warn[] }
 /** Minutos reservados entre Barcelona e a estação ou parada de saída (ou da chegada até a cidade). Estimativa do guia. */
 const ACCESS = 30
@@ -304,7 +318,7 @@ const leg = (a: string, b: string, t: number, trip: Trip, date: string, first = 
   if (a === b) return null
   const A = nameOf(a), B = nameOf(b), wd = dow(date)
   if (inBcn(a) && inBcn(b)) {
-    const w = walk(a, b) ?? Math.round(carKm(a, b) * 13)
+    const w = onFoot(a, b), straight = walk(a, b) === null
     const u = D.urbano.find((x: any) => x.de === a && x.para === b)
     if (u && w > 25 && !trip.walk) {
       const total = u.antes + u.veic + u.depois + 5
@@ -314,17 +328,17 @@ const leg = (a: string, b: string, t: number, trip: Trip, date: string, first = 
     if (!u && w > 30 && !trip.walk) {
       // Sem pesquisa para este par: estimativa calibrada nos trajetos pesquisados na TMB (porta a porta ≈ 12 min + 30% do tempo a pé).
       const est = r5(12 + w * 0.3)
-      const near = (k: string) => (isBase(k) ? undefined : placeOf(k).est)?.map(x => `${x.em} (${x.l[0].toLowerCase()}${x.l.slice(1)})`).join(' ou '), on = near(a), off = near(b)
+      const near = (k: string) => (isBase(k) ? undefined : placeOf(k).est)?.map(x => `${x.em} (${x.l[0].toLowerCase()}${x.l.slice(1)})`).join(' ou '), on = near(a), off = near(b), metro = isBase(b) ? undefined : placeOf(b).metro
       return { min: est, how: 'transporte', state: 'estimado', text: `Metrô ou ônibus, cerca de ${dur(est)}${off ? ` · desça em ${off}` : on ? ` · embarque em ${on}` : ''}`, alt: `A pé seriam ${dur(w)}.`, warns: [],
-        detail: `${on ? `Estação perto da saída: ${on}. ` : ''}${off ? `Estação perto da chegada: ${off}. ` : ''}` + 'Veja a baldeação no mapa. Este trajeto não foi pesquisado um a um. O tempo é uma estimativa do guia, calibrada nos 13 trajetos de Barcelona consultados no planejador da TMB; pode variar uns 10 min. ' }
+        detail: `${on ? `Estação perto da saída: ${on}. ` : ''}${off ? `Estação perto da chegada: ${off}. ` : ''}` + `${metro ? `Metrô do museu: ${metro} ` : ''}Veja a baldeação no mapa. ` + 'Este trajeto não foi pesquisado um a um. O tempo é uma estimativa do guia, calibrada nos 13 trajetos de Barcelona consultados no planejador da TMB; pode variar uns 10 min. ' }
     }
     const warns: Warn[] = []
-    return { min: w, how: 'a-pe', state: 'estimado', text: `A pé, ${dur(w)}`, detail: `Tempo calculado sobre o mapa${a === HOME || b === HOME ? ', contado da Plaça de Catalunya, no centro: de onde você dorme pode mudar' : ''}; não conta semáforos nem paradas.`, alt: u && w > 25 ? `De ${u.linhas.join(' + ')}: cerca de ${dur(u.antes + u.veic + u.depois + 5)}.` : undefined, warns }
+    return { min: w, how: 'a-pe', state: 'estimado', text: `A pé, ${dur(w)}`, detail: `${straight ? 'Estimativa pela distância em linha reta, com 30% a mais por causa das ruas' : 'Tempo calculado sobre o mapa'}${a === HOME || b === HOME ? ', contado da Plaça de Catalunya, no centro: de onde você dorme pode mudar' : ''}; não conta semáforos nem paradas.`, alt: u && w > 25 ? `De ${u.linhas.join(' + ')}: cerca de ${dur(u.antes + u.veic + u.depois + 5)}.` : undefined, warns }
   }
   const x = D.extra.find((e: any) => e.de === a && e.para === b && (e.sempre || trip.mode === 'tp'))
   if (x) {
     const hs: number[] = (x.partidas ?? []).map(mm), next = hs.find(h => h >= t)
-    const warns: Warn[] = hs.length && next === undefined ? [{ kind: 'ultima-volta', level: 'atencao', text: `${A} → ${B}: a última partida conhecida é às ${hh(hs[hs.length - 1])}; por este plano você só estaria livre às ${hh(t)}.` }] : []
+    const warns: Warn[] = hs.length && next === undefined ? [{ kind: 'ultima-volta', level: 'atencao', nofit: noFit(`a última partida conhecida para ${B} é às ${say(hh(hs[hs.length - 1]))}, e você só estaria livre às ${say(hh(t))}. Ficaria sem transporte`), text: `${A} → ${B}: a última partida conhecida é às ${hh(hs[hs.length - 1])}; por este plano você só estaria livre às ${hh(t)}.` }] : []
     if (x.ate && t > mm(x.ate)) warns.push({ kind: trip.mode === 'tp' ? 'ultima-volta' : 'transporte', level: trip.mode === 'tp' ? 'atencao' : 'info', text: `${A}: para voltar a Barcelona de trem no mesmo dia, a descida tem de ser até as ${x.ate} (baixa temporada); por este plano seria às ${hh(t)}. As horas das descidas seguintes não estão no guia.` })
     if (x.vig?.de && (date < x.vig.de || date > (x.vig.ate ?? plus(x.vig.de, 150)))) warns.push({ kind: 'vigencia', level: 'info', text: `${A} → ${B}: as horas são do inverno de 2026–27${x.vig.ate ? '' : ', sem data de fim publicada'}. Para a sua data, confirme com o operador.` })
     const last = hs.length ? hs[hs.length - 1] : x.ate && trip.mode === 'tp' ? mm(x.ate) : undefined
@@ -339,7 +353,7 @@ const leg = (a: string, b: string, t: number, trip: Trip, date: string, first = 
   }
   // transporte público
   const unknown = (why: string): Leg => ({ min: c, how: 'desconhecido', state: 'desconhecido', km, text: `Sem ligação de transporte público conhecida (de carro: ${dur(c)})`, detail: `${why} O plano conta o tempo de carro como mínimo; o tempo real será maior.`,
-    warns: [{ kind: 'sem-ligacao', level: 'atencao', text: `${A} → ${B}: ${why} Sem carro, o dia não dá para fazer assim: mude o lugar de dia, tire-o ou vá de carro. Os horários seguintes contam só o tempo de carro (${dur(c)}) e servem apenas de referência.` }] })
+    warns: [{ kind: 'sem-ligacao', level: 'atencao', nofit: noFit(`o guia não conhece ônibus nem trem entre ${A} e ${B}. Sem carro, você não conseguiria fazer este caminho`), text: `${A} → ${B}: ${why} Sem carro, o dia não dá para fazer assim: mude o lugar de dia, tire-o ou vá de carro. Os horários seguintes contam só o tempo de carro (${dur(c)}) e servem apenas de referência.` }] })
   /** Há ônibus ou trem, mas o guia não tem a duração. */
   const untimed = (modo: string, opcoes?: TransitOption[]): Leg => ({ min: c, how: 'transporte', state: 'desconhecido', km, opcoes, text: `${cap1(modo)} · tempo de viagem não confirmado (de carro: ${dur(c)})`, detail: 'O guia indica este transporte, mas não tem o tempo de viagem. O plano conta o tempo de carro como mínimo; o real será maior.',
     warns: [{ kind: 'trecho-desconhecido', level: 'atencao', text: `${A} → ${B}: há ${modo}, mas o tempo de viagem não está no guia. Os horários seguintes do dia contam só o tempo de carro (${dur(c)}), como mínimo. Veja o horário no operador.` }] })
@@ -380,7 +394,7 @@ const leg = (a: string, b: string, t: number, trip: Trip, date: string, first = 
         const early = first && t < 720 ? hs.filter(x => x < t + ACCESS && x >= t + ACCESS - 60).at(-1) : undefined
         if (early !== undefined && (next === undefined || next - t > 90)) { next = early; warns.push({ kind: 'saida-antecipada', level: 'info', text: `Para pegar a partida das ${hh(early)} para ${B}, o plano sai às ${hh(early - ACCESS)}, antes da sua hora de saída.` }) }
         if (next !== undefined) { base.depart = next - ACCESS; base.text += ` · partida ${hh(next)}` }
-        else warns.push({ kind: 'sem-partida', level: 'atencao', text: hs.length ? `${B}: não há partida conhecida depois das ${hh(t)} neste dia (última: ${hh(hs[hs.length - 1])}).` : `${B}: o horário do guia não tem partidas neste dia da semana.` })
+        else warns.push({ kind: 'sem-partida', level: 'atencao', nofit: noFit(hs.length ? `a última partida conhecida para ${B} é às ${say(hh(hs[hs.length - 1]))}, e você só estaria livre às ${say(hh(t))}` : `neste dia da semana o guia não tem partidas para ${B}`), text: hs.length ? `${B}: não há partida conhecida depois das ${hh(t)} neste dia (última: ${hh(hs[hs.length - 1])}).` : `${B}: o horário do guia não tem partidas neste dia da semana.` })
       }
     } else {
       // um horário que só vale para uma data não serve para as outras: aparece como referência datada
@@ -396,7 +410,7 @@ const leg = (a: string, b: string, t: number, trip: Trip, date: string, first = 
         const list = [...by.values()].sort((x, y) => mm(x.hora) - mm(y.hora)), first = list[0], end = list[list.length - 1], last = mm(first.hora) + less - foot, late = mm(end.hora) + less - foot
         const old = l.vig?.length && !later && !l.vig.some((v: any) => date >= v.de && date <= v.ate) ? `, no horário que valeu até ${br(l.vig[l.vig.length - 1].ate)}` : ''
         base.last = last
-        if (t > late) warns.push({ kind: 'ultima-volta', level: 'atencao', text: `${A}: a última volta conhecida${old} sai às ${hh(late)}, de ${what(end)}${when(end)}, e por este plano você só estaria livre às ${hh(t)}. Encurte o dia ou durma fora.` })
+        if (t > late) warns.push({ kind: 'ultima-volta', level: 'atencao', nofit: noFit(`a última volta conhecida sai às ${say(hh(late))}, e você só estaria livre às ${say(hh(t))}. Ficaria sem transporte para voltar`), text: `${A}: a última volta conhecida${old} sai às ${hh(late)}, de ${what(end)}${when(end)}, e por este plano você só estaria livre às ${hh(t)}. Encurte o dia ou durma fora.` })
         else if (t > last) warns.push({ kind: 'ultima-volta', level: 'atencao', text: `${A}: o último serviço de ${what(first)}${when(first)} conhecido sai às ${hh(last)} e por este plano você só estaria livre às ${hh(t)}. O guia registra ainda ${what(end)} às ${hh(late)}${when(end)}: confirme se serve para a volta.` })
         else base.text += ` · última volta ${hh(mm(first.hora) + less)}, de ${what(first)}${when(first)}${old || basis}${foot ? `; saia de ${A} até as ${hh(last)}` : ''}`
       } else warns.push({ kind: 'transporte', level: 'info', text: `${A}: a hora da última volta não está no guia. Confirme antes de ir.` })
@@ -413,6 +427,8 @@ const leg = (a: string, b: string, t: number, trip: Trip, date: string, first = 
 
 // ───────── plano de um dia ─────────
 const LUNCH: Record<Pace, number> = { rapido: 45, equilibrado: 75, tranquilo: 90 }
+/** Hora a partir da qual o dia passa do limite: 21h30 */
+const LATE = 1290
 /** Avisos que tornam a parada impossível nesse dia: ao distribuir, ela procura outro dia ou fica de fora. */
 const IMPOSSIBLE = ['fechado', 'ultima-volta', 'sem-partida']
 const WEEKDAYS = ['aos domingos', 'às segundas-feiras', 'às terças-feiras', 'às quartas-feiras', 'às quintas-feiras', 'às sextas-feiras', 'aos sábados']
@@ -430,11 +446,12 @@ const ownsInside = (t: Trip, s: Stop, chave?: string) => {
   const cited = chave ? same.find(x => plain(stopStep(t, x)?.x ?? '').includes(chave)) : undefined
   return (cited ?? same[0]).k === s.k
 }
-const say = (h: string) => `${+h.slice(0, 2)}h${h.slice(3) === '00' ? '' : h.slice(3)}`
 const planDay = (trip: Trip, i: number): PlanDay => {
   const day = trip.days[i], date = plus(trip.date, i), from = baseKey(i ? trip.days[i - 1].sleep : trip.from), to = baseKey(i === trip.days.length - 1 ? trip.to : day.sleep)
   const rows: Row[] = [], warns: Warn[] = []
   const start = mm(trip.start), inTrip = new Set(trip.days.flatMap(d => d.stops.map(s => s.p)))
+  /** Parada a que o caminho leva (na volta, a última do dia): é na linha dela que se diz que o trecho não dá */
+  let aim: string | undefined
   let t = start, cur = from, lunched = !trip.lunch, drive = 0, walked = 0, visited = 0, free = 0, note: string | undefined, leaving = false
   const acts = (day.acts ?? []).map(a => ({ ...a, s: stepOf(trip, a.d, a.n)! })).filter(a => a.s && (trip.lunch || !(a.s.t === 'p' && MEAL.test(a.s.x)))).sort((a, b) => mm(a.s.h) - mm(b.s.h) || a.n - b.n)
   const paced = (m: number) => (trip.pace === 'equilibrado' ? m : r5(m * FACTOR[trip.pace]))
@@ -484,7 +501,7 @@ const planDay = (trip: Trip, i: number): PlanDay => {
     if (l.depart !== undefined) gap(l.depart, 'Até a partida')
     rows.push({ type: 'leg', start: hh(t), end: hh(t + l.min), min: l.min, how: l.how, state: l.state, from: placeLabel(cur), to: placeLabel(dest), text: l.text, detail: l.detail, alt: l.alt, km: l.km, opcoes: l.opcoes, fora: inBcn(cur) && inBcn(dest) ? undefined : true, mapa: mapsUrl(cur, dest, l.how), nota: note })
     note = undefined
-    warns.push(...l.warns)
+    warns.push(...l.warns.map(w => (w.nofit && aim ? { ...w, para: aim } : w)))
     drive += byCar
     if (l.how === 'a-pe') walked += l.min
     t += l.min; cur = dest
@@ -512,15 +529,16 @@ const planDay = (trip: Trip, i: number): PlanDay => {
   const active = day.stops.filter(s => trip.done[s.k] !== 'pulado')
   /** Onde o roteiro propõe almoçar, se a parada for uma dessas */
   const mealAt = (s: Stop) => routeStops(s, trip).find(x => x.almoco)?.almoco
-  let shuttle = false
+  let shuttle = false, over: string | undefined
   for (const s of day.stops) {
+    aim = trip.done[s.k] ? undefined : s.k
     const p = placeOf(s.p), status = trip.done[s.k], fora = isOutside(s), step = stopStep(trip, s)
     // Só por fora: horário de abertura, reserva e hora marcada do ingresso não se aplicam.
     const at_ = fora ? undefined : s.at, listed = fora ? [] : paidAt(s.p, date, inTrip).filter(o => ownsInside(trip, s, p.dentro?.find(x => x.nome === o.nome)?.chave))
     // a atração principal que a programação publicada visita com hora é ingresso do plano, não opcional
     const m_ = s.rs?.split('.').map(Number), chief = m_ && routeMap.get(trip.src ?? '')?.dias[m_[0]]?.paradas.some(x => x.p === s.p && x.entra) ? listed.find(o => o.eur && !o.fechado && paidInside[s.p]?.some(x => x.principal && x.nome === o.nome)) : undefined
     const cost = chief ? { eur: chief.eur, state: 'confirmado' as State, text: `${chief.nome}: a partir de ${euro(chief.eur!)} por adulto`, nome: chief.nome, fonte: chief.fonte } : ticket(s.p, fora, date), options = listed.filter(o => o !== chief)
-    const inside = fora ? [] : (p.dentro ?? []).filter(x => ownsInside(trip, s, x.chave)), main = inside.find(x => x.principal)
+    const inside = fora ? [] : (p.dentro ?? []).filter(x => !inTrip.has(museumInside[x.nome]) && ownsInside(trip, s, x.chave)), main = inside.find(x => x.principal)
     const o: Open = fora ? { kind: 'livre', windows: [], text: 'Só por fora: o horário de abertura não se aplica.', state: 'recomendacao' } : openOn(p, date, inside)
     const res = fora ? undefined : p.res && (p.res.tipo === 'obrigatoria' || p.res.tipo === 'recomendada') ? { tipo: p.res.tipo, detalhe: p.res.detalhe, de: '' } : main?.res && openHours({ ...main.horario, est: 'confirmado' }, 'so-entrar', date, p.mun).kind !== 'fechado' ? { ...main.res, de: main.curto } : undefined
     const book = fora ? undefined : res ? `Reserva ${NEED[res.tipo]}${res.de ? ` (${res.de})` : ''}.${res.detalhe ? ' ' + res.detalhe : ''}` : p.res?.detalhe
@@ -554,26 +572,26 @@ const planDay = (trip: Trip, i: number): PlanDay => {
     let min = v.min, why = v.why, begin = Math.max(t, rat ?? 0), until = rat !== undefined && begin > t ? 'Tempo livre' : ''
     if (at_) {
       const at = mm(at_)
-      if (t > at + 5) warns.push({ kind: 'hora-marcada', level: 'atencao', stop: s.k, text: `${p.nome}: a hora marcada é ${s.at}, mas por este plano você chega às ${hh(t)}. Saia mais cedo ou tire algo antes.` })
+      if (t > at + 5) warns.push({ kind: 'hora-marcada', level: 'atencao', stop: s.k, nofit: noFit(`a hora marcada é ${say(s.at!)} e você só chegaria às ${say(hh(t))}`, CHANGE), text: `${p.nome}: a hora marcada é ${s.at}, mas por este plano você chega às ${hh(t)}. Saia mais cedo ou tire algo antes.` })
       begin = Math.max(t, at)
     }
     if (o.kind === 'fechado') {
       const others = trip.days.map((_, j) => j).filter(j => j !== i && openOn(p, plus(trip.date, j)).kind !== 'fechado').map(j => j + 1)
-      warns.push({ kind: 'fechado', level: 'atencao', stop: s.k, text: `${p.nome}: ${o.text.replace(/\.$/, '')} (${label(date)}).${others.length ? ` Pelo horário do guia, abre ${onDays(others)} da viagem.` : ''}${p.modo === 'ambos' ? ' Também dá para ver só por fora.' : ''}` })
+      warns.push({ kind: 'fechado', level: 'atencao', stop: s.k, nofit: noFit(`neste dia está fechado (${o.text.replace(/^.*?: /, '').replace(/\.? ?$/, '').replace(/^./, c => c.toLowerCase()).split('. ')[0]})`, `Passe para outro dia${p.modo === 'ambos' ? ', veja só por fora' : ''} ou tire.`), text: `${p.nome}: ${o.text.replace(/\.$/, '')} (${label(date)}).${others.length ? ` Pelo horário do guia, abre ${onDays(others)} da viagem.` : ''}${p.modo === 'ambos' ? ' Também dá para ver só por fora.' : ''}` })
     } else if (o.kind === 'aberto') {
       const w = o.windows.find(x => (x[2] ?? x[1] - 15) >= begin) ?? o.windows[o.windows.length - 1]
       if (begin < w[0]) {
-        if (s.at) warns.push({ kind: 'abre-depois', level: 'atencao', stop: s.k, text: `${p.nome}: a hora marcada (${s.at}) é antes da abertura do guia (${hh(w[0])}). Confirme.` })
+        if (s.at) warns.push({ kind: 'abre-depois', level: 'atencao', stop: s.k, nofit: noFit(`a hora marcada é ${say(s.at)} e só abre às ${say(hh(w[0]))}`, CHANGE), text: `${p.nome}: a hora marcada (${s.at}) é antes da abertura do guia (${hh(w[0])}). Confirme.` })
         else { begin = w[0]; until = `Até ${p.nome} abrir` }
       }
-      if (w[2] !== undefined && begin > w[2] && begin < w[1]) warns.push({ kind: 'fechado', level: 'atencao', stop: s.k, text: `${p.nome}: você chega às ${hh(begin)} e a última entrada é às ${hh(w[2])}.` })
-      else if (begin >= w[1]) warns.push({ kind: 'fechado', level: 'atencao', stop: s.k, text: `${p.nome}: você chega às ${hh(begin)} e ${o.dusk ? `fecha ao anoitecer, por volta das ${hh(w[1])} (hora aproximada)` : `o guia indica que fecha às ${hh(w[1])}`}.` })
+      if (w[2] !== undefined && begin > w[2] && begin < w[1]) warns.push({ kind: 'fechado', level: 'atencao', stop: s.k, nofit: noFit(`você chegaria às ${say(hh(begin))} e a última entrada é às ${say(hh(w[2]))}`, CHANGE), text: `${p.nome}: você chega às ${hh(begin)} e a última entrada é às ${hh(w[2])}.` })
+      else if (begin >= w[1]) warns.push({ kind: 'fechado', level: 'atencao', stop: s.k, nofit: noFit(`você chegaria às ${say(hh(begin))} e fecha ${o.dusk ? 'ao anoitecer, por volta das' : 'às'} ${say(hh(w[1]))}`, CHANGE), text: `${p.nome}: você chega às ${hh(begin)} e ${o.dusk ? `fecha ao anoitecer, por volta das ${hh(w[1])} (hora aproximada)` : `o guia indica que fecha às ${hh(w[1])}`}.` })
       else if (begin + min > w[1]) {
         if (!s.min && trip.pace === 'tranquilo' && w[1] - begin >= v.base) { min = Math.max(v.base, Math.floor((w[1] - begin) / 5) * 5); why += ` Limitado a ${dur(min)} porque fecha às ${hh(w[1])}.` }
-        else warns.push({ kind: 'fecha-cedo', level: 'atencao', stop: s.k, text: `${p.nome}: a visita iria até ${hh(begin + min)}, mas fecha ${o.dusk ? `ao anoitecer, por volta das ${hh(w[1])} (hora aproximada)` : `às ${hh(w[1])}`}. Sobram ${dur(w[1] - begin)}.` })
+        else warns.push({ kind: 'fecha-cedo', level: 'atencao', stop: s.k, nofit: `Não cabe inteira: a visita iria até as ${say(hh(begin + min))} e fecha ${o.dusk ? 'ao anoitecer, por volta das' : 'às'} ${say(hh(w[1]))}. Você teria só ${dur(w[1] - begin)}. Encurte, mude a hora ou passe para outro dia.`, text: `${p.nome}: a visita iria até ${hh(begin + min)}, mas fecha ${o.dusk ? `ao anoitecer, por volta das ${hh(w[1])} (hora aproximada)` : `às ${hh(w[1])}`}. Sobram ${dur(w[1] - begin)}.` })
       }
       if (o.ref) warns.push({ kind: 'referencia', level: 'info', stop: s.k, text: `${p.nome}: ${o.text}` })
-    } else if (o.kind === 'desconhecido') warns.push({ kind: 'horario-desconhecido', level: 'info', stop: s.k, text: `${p.nome}: ${o.ref ? o.text : 'o guia não tem horário de abertura para esta data. Confirme antes de ir.'}` })
+    } else if (o.kind === 'desconhecido') warns.push({ kind: 'horario-desconhecido', level: 'info', stop: s.k, text: `${p.nome}: ${o.ref ? o.text : `horário a confirmar. O guia não tem horário de abertura para esta data. Confirme antes de ir.${p.ab.nota ? ` ${p.ab.nota}` : ''}`}` })
     else for (const x of inside) {
       // o lugar é de passeio livre, mas a atração por que se vai tem porta: o plano espera até 1 h pela abertura e avisa do resto
       const h = openHours({ ...x.horario, est: 'confirmado' }, 'so-entrar', date, p.mun), big = !!x.principal, cap = x.curto[0].toUpperCase() + x.curto.slice(1)
@@ -610,7 +628,9 @@ const planDay = (trip: Trip, i: number): PlanDay => {
     if (!lunched && step?.t === 'p' && MEAL.test(step.x)) { lunched = true; why += ' É também a pausa para o lanche.' }
     rows.push({ type: 'visit', options, start: hh(begin), end: hh(begin + min), min, state: v.state, why, stop: s, place: p, open: { state: o.state, text: o.text }, booking: book, fixed: !!at_ || undefined, status, fora, cost, roteiro })
     visited += min; t = begin + min
+    if (t > LATE && !status && !at_) over ??= s.k
   }
+  aim = active.findLast(s => !trip.done[s.k])?.k
   flush(Infinity, viaOf(cur) ?? to)
   // o almoço depois da última parada não pode fazer perder a volta
   const home = viaOf(cur) ?? to, lastBack = cur === home ? undefined : leg(cur, home, t, trip, date)?.last
@@ -619,9 +639,11 @@ const planDay = (trip: Trip, i: number): PlanDay => {
   const end = t
   if (active.length && end < 1080) { rows.push({ type: 'free', start: hh(end), end: '18:00', min: 1080 - end, text: `${end < 780 ? 'Resto do dia livre' : end < 960 ? 'Tarde livre' : 'Fim de tarde livre'} em ${nameOf(to)}` }); free += 1080 - end }
   if (!active.length && !rows.some(r => r.type === 'act')) warns.push({ kind: 'vazio', level: 'info', text: day.choice?.length ? 'O roteiro original deixa este dia à escolha.' : 'Dia sem paradas: dia livre, ou acrescente um lugar.' })
-  if (end >= 1440) warns.push({ kind: 'dia-longo', level: 'atencao', text: `Este dia não é viável: passa da meia-noite e só termina às ${hh(end)} de outro dia. Tire uma parada, encurte visitas ou durma mais perto.` })
-  else if (end > 1290 && day.prog && rows.some(r => (r.type === 'act' || (r.type === 'visit' && r.stop.rat)) && mm(r.end) > 1200)) warns.push({ kind: 'dia-longo', level: 'info', text: `O programa deste dia vai até a noite: termina às ${hh(end)}.` })
-  else if (end > 1290) warns.push({ kind: 'dia-longo', level: 'atencao', text: `O dia termina às ${hh(end)}. Considere tirar uma parada, encurtar visitas ou dormir mais perto.` })
+  const blame = over ?? active.findLast(s => !trip.done[s.k] && !(s.at && !isOutside(s)))?.k
+  const long = blame ? { para: blame, nofit: noFit(`com esta parada, o dia só termina às ${say(hh(end))}${end >= 1440 ? ' da madrugada seguinte' : ''}, tarde demais`, 'Passe para outro dia, encurte uma visita ou tire.') } : {}
+  if (end >= 1440) warns.push({ kind: 'dia-longo', level: 'atencao', ...long, text: `Este dia não é viável: passa da meia-noite e só termina às ${hh(end)} de outro dia. Tire uma parada, encurte visitas ou durma mais perto.` })
+  else if (end > LATE && day.prog && rows.some(r => (r.type === 'act' || (r.type === 'visit' && r.stop.rat)) && mm(r.end) > 1200)) warns.push({ kind: 'dia-longo', level: 'info', text: `O programa deste dia vai até a noite: termina às ${hh(end)}.` })
+  else if (end > LATE) warns.push({ kind: 'dia-longo', level: 'atencao', ...long, text: `O dia termina às ${hh(end)}. Considere tirar uma parada, encurtar visitas ou dormir mais perto.` })
   else if (end > 1200) warns.push({ kind: 'dia-cheio', level: 'info', text: `É um dia cheio: termina às ${hh(end)}. Para ter folga, tire uma parada ou encurte uma visita.` })
   if (drive > LONG_DRIVE) {
     const many = day.stops.length > 1, one = trip.days.length === 1
@@ -717,13 +739,14 @@ const leave = (t: Trip, s: Stop, why: string, d?: number, j?: number) => { t.out
 const firstOpen = (t: Trip, hoje?: string) => (hoje && hoje > t.date ? Math.round((Date.parse(hoje) - Date.parse(t.date)) / 864e5) : 0)
 
 /** Tira dos dias `slots` as paradas soltas que caem num dia impossível (fechado, sem volta, sem ligação, além da meia-noite), com o motivo de cada uma. Muda `trip`. */
-const evict = (trip: Trip, slots: number[], stays: (s: Stop) => boolean): [Stop, string][] => {
+const evict = (trip: Trip, slots: number[], stays: (s: Stop) => boolean, onlyShut = false): [Stop, string][] => {
   const out: [Stop, string][] = []
   for (const i of slots) for (let guard = trip.days[i].stops.length; guard > 0; guard--) {
     const d = planDay(trip, i), loose = trip.days[i].stops.filter(s => !stays(s)), shut = d.warns.find(w => w.kind === 'fechado' && loose.some(s => s.k === w.stop))
     const lost = d.warns.some(w => w.kind === 'ultima-volta' || w.kind === 'sem-partida'), over = d.warns.some(w => w.kind === 'dia-longo' && /não é viável/.test(w.text))
     let why: string = shut ? W_CLOSED : lost ? W_RETURN : W_FAR
     let bad = shut ? loose.find(s => s.k === shut.stop) : lost || over ? loose.filter(s => !inBcn(s.p)).at(-1) ?? (over ? loose.at(-1) : undefined) : undefined
+    if (onlyShut && !shut) break
     if (!bad) {
       // sem ligação: sai a parada cuja falta liga mais trechos
       const cut = (stops: Stop[]) => planDay({ ...trip, days: trip.days.map((x, j) => (j === i ? { ...x, stops } : x)) }, i).warns.filter(w => w.kind === 'sem-ligacao').length, now = d.warns.filter(w => w.kind === 'sem-ligacao').length
@@ -912,14 +935,15 @@ const tidy = (t0: Trip, open: number, daysFirst = false): Trip => {
  * Se nada do que experimenta for melhor do que está, devolve a mesma viagem.
  */
 /** Quando nenhuma ordem resolve: o que está errado no dia e as saídas concretas, cada uma já experimentada. */
-export const fixes = (t0: Trip, i: number): { text: string; actions: { label: string; done: string; trip: Trip }[]; /** parada com o problema */ k: string; /** só resta tirar */ last?: true }[] => {
-  const bad = ['fecha-cedo', 'dentro-fecha', 'dentro-horario', 'fechado', 'dentro-fechado'], day = t0.days[i]
+export const fixes = (t0: Trip, i: number, hoje?: string): { text: string; actions: { label: string; done: string; trip: Trip }[]; /** parada com o problema */ k: string; /** só resta tirar */ last?: true }[] => {
+  const bad = ['fecha-cedo', 'dentro-fecha', 'dentro-horario', 'fechado', 'dentro-fechado'], day = t0.days[i], open = firstOpen(t0, hoje)
   if (!day || day.lock) return []
   const weigh = (t: Trip) => t.days.reduce((n, _, j) => n + planDay(t, j).warns.reduce((s, w) => s + (w.level === 'atencao' ? PENALTY[w.kind] ?? 0 : 0), 0), 0)
-  const now = planDay(t0, i), was = weigh(t0), out: ReturnType<typeof fixes> = []
+  const now = planDay(t0, i), was = weigh(t0), out: ReturnType<typeof fixes> = [], done = new Set<string>()
   for (const w of now.warns) {
-    const s = day.stops.find(x => x.k === w.stop)
-    if (!s || !bad.includes(w.kind) || t0.done[s.k] || out.length > 1) continue
+    const s = day.stops.find(x => x.k === (w.stop ?? w.para))
+    if (!s || !(bad.includes(w.kind) || w.nofit) || t0.done[s.k] || done.has(s.k) || out.length > 3) continue
+    done.add(s.k)
     const nome = placeOf(s.p).nome, row = now.rows.find(r => r.type === 'visit' && r.stop.k === s.k), actions: (typeof out)[number]['actions'] = []
     if (row && (w.kind === 'fecha-cedo' || w.kind === 'dentro-fecha')) for (let m = Math.floor((row.min - 1) / 5) * 5; m >= 30; m -= 5) {
       const t = patchStop(t0, s.k, { min: m })
@@ -927,15 +951,63 @@ export const fixes = (t0: Trip, i: number): { text: string; actions: { label: st
       if (weigh(t) < was) actions.push({ label: `Encurtar ${nome} para ${dur(m)}`, done: `${nome}: agora ${dur(m)}.`, trip: t })
       break
     }
-    if (i < t0.days.length - 1) {
-      const t = postpone(t0, s.k), j = t.days.findIndex(d => d.stops.some(x => x.k === s.k))
-      if (j > i && weigh(t) < was) actions.push({ label: `Adiar ${nome} para o dia ${j + 1}`, done: `${nome}: parada adiada para o dia ${j + 1}.`, trip: t })
-    }
+    // o dia em que melhor cabe, já experimentado: só se propõe se ali a parada não ficar com outro problema
+    const best = t0.days.flatMap((d, j) => {
+      if (j === i || j < open || d.lock) return []
+      const t = moveToDay(t0, s.k, j), n = weigh(t)
+      return n < was && !planDay(t, j).warns.some(x => (x.stop ?? x.para) === s.k && (x.nofit || bad.includes(x.kind))) ? [{ j, t, n }] : []
+    }).sort((x, y) => x.n - y.n || Math.abs(x.j - i) - Math.abs(y.j - i))[0]
+    if (best) actions.push({ label: `${best.j > i ? 'Adiar' : 'Adiantar'} ${nome} para o dia ${best.j + 1}`, done: `${nome} foi para o dia ${best.j + 1}.`, trip: best.t })
     const last = !actions.length
     if (last) actions.push({ label: `Tirar ${nome} do dia`, done: `${nome} saiu do dia. Está em “Ficou de fora”, se quiser repor.`, trip: removeStop(t0, s.k) })
-    out.push({ text: w.text, actions, k: s.k, ...(last && { last }) })
+    out.push({ text: w.nofit ?? w.text, actions, k: s.k, ...(last && { last }) })
   }
   return out
+}
+/** Avisos que fazem procurar outro dia para uma parada. */
+const TROUBLE = new Set(['fechado', 'fecha-cedo', 'abre-depois', 'hora-marcada', 'ultima-volta', 'sem-partida', 'sem-ligacao', 'dia-longo', 'dentro-fechado', 'dentro-horario', 'dentro-fecha', 'horario-tarde'])
+/** Quanto a viagem tem de melhorar para valer a pena mudar uma parada de dia. */
+const MOVE_GAIN = 60
+const loose = (t: Trip) => (s: Stop) => !(s.lock || (s.at && !isOutside(s)) || t.done[s.k])
+/** Passa a parada para outro dia, no melhor lugar da ordem. */
+const relocate = (t0: Trip, k: string, day: number): Trip => {
+  const t = clone(t0), f = find(t, k)!
+  t.days[f.i].stops.splice(f.j, 1)
+  delete f.s.rat; delete f.s.de
+  t.days[day].stops.splice(bestSpot(t, day, f.s).j, 0, f.s)
+  return t
+}
+/** Muda paradas de um dia para outro, uma de cada vez (ou troca duas), enquanto isso resolver o que não cabe. Dias, bases de dormida e o que a pessoa fixou ficam. */
+const spread = (t0: Trip, open: number): Trip => {
+  let t = t0
+  const free = (i: number) => i >= open && !t0.days[i].lock, can = loose(t0)
+  for (let guard = 0; guard < 8; guard++) {
+    const q = quality(t, open)
+    let best: { t: Trip; q: number } | undefined
+    const consider = (x: Trip) => { const n = quality(x, open); if (n <= q - MOVE_GAIN && (!best || n < best.q)) best = { t: x, q: n } }
+    const sick = t.days.flatMap((_, i) => { const w = free(i) ? planDay(t, i).warns.filter(x => x.level === 'atencao' && TROUBLE.has(x.kind)) : []; return w.length ? [{ i, keys: new Set(w.map(x => x.stop ?? x.para)) }] : [] })
+    // num roteiro publicado, só entre dias com a mesma base de partida e de chegada: o circuito fica
+    const ends = (i: number) => `${i ? t.days[i - 1].sleep : t.from}>${i === t.days.length - 1 ? t.to : t.days[i].sleep}`
+    const others = (i: number) => t.days.map((_, j) => j).filter(j => j !== i && free(j) && (!t.src || ends(i) === ends(j)))
+    for (const { i } of sick) for (const s of t.days[i].stops.filter(can)) for (const j of others(i)) consider(relocate(t, s.k, j))
+    if (!best) for (const { i, keys } of sick) for (const s of t.days[i].stops.filter(x => can(x) && keys.has(x.k))) for (const j of others(i)) for (const r of t.days[j].stops.filter(can)) consider(relocate(relocate(t, s.k, j), r.k, i))
+    if (!best) break
+    t = best.t
+  }
+  return t
+}
+/** O que continua fechado à hora da visita sai do dia: vai para outro onde caiba ou para "Ficou de fora", com o motivo. */
+const dropShut = (t0: Trip, open: number): Trip => {
+  const slots = t0.days.map((_, i) => i).filter(i => i >= open && !t0.days[i].lock)
+  // num circuito com dormidas fora, os outros dias com a mesma base já foram tentados: não se leva a parada para outra região
+  const away = !!t0.src && t0.days.some(d => d.sleep !== 'barcelona')
+  let t = t0
+  for (let guard = 0; guard < 4; guard++) {
+    const x = clone(t), gone = evict(x, slots, s => !loose(t0)(s), true)
+    if (!gone.length) break
+    if (away) { gone.forEach(([s, why]) => leave(x, s, why)); t = x } else t = resettle(x, gone, open)
+  }
+  return t
 }
 export const organise = (t0: Trip, only?: number, hoje?: string): Trip => {
   const open = firstOpen(t0, hoje)
@@ -946,9 +1018,22 @@ export const organise = (t0: Trip, only?: number, hoje?: string): Trip => {
     if (t.days[only].prog && quality(t, only, only + 1) > quality(t0, only, only + 1) - 30) return t0
     return t.days[only].stops.every((s, j) => s.k === t0.days[only].stops[j].k) ? t0 : t
   }
-  const options = [tidy(t0, open), ...(t0.src ? [tidy(t0, open, true)] : t0.days.some(d => d.ms) ? [] : [repack(t0, hoje)])]
+  const base = [tidy(t0, open), ...(t0.src ? [tidy(t0, open, true)] : t0.days.some(d => d.ms) ? [] : [repack(t0, hoje)])]
+  const options = [...base, ...base.map(t => spread(t, open))].map(t => dropShut(t, open))
   const best = options.map(t => ({ t, q: quality(t, open) })).sort((a, b) => a.q - b.q)[0]
   return best.q <= quality(t0, open) - 5 ? best.t : t0
+}
+/** O que mudou de dia ou saiu da viagem entre duas versões dela, para dizer a quem reorganizou. */
+export const dayChanges = (a: Trip, b: Trip): { moved: { from: number; to: number; p: string[] }[]; out: string[] } => {
+  const moved: { from: number; to: number; p: string[] }[] = []
+  a.days.forEach((d, from) => d.stops.forEach(s => {
+    const to = b.days.findIndex(x => x.stops.some(y => y.k === s.k))
+    if (to < 0 || to === from) return
+    const same = moved.find(m => m.from === from && m.to === to)
+    if (same) same.p.push(s.p); else moved.push({ from, to, p: [s.p] })
+  }))
+  const had = new Set(a.out.map(o => o.p))
+  return { moved, out: b.out.filter(o => !had.has(o.p)).map(o => o.p) }
 }
 /** A mesma viagem em menos dias, se tudo couber sem criar avisos graves; senão, null. */
 const CLOSING = ['fecha-cedo', 'dentro-fecha', 'dentro-horario', 'dentro-fechado', 'fechado', 'ultima-volta']
@@ -1009,6 +1094,45 @@ export const dayAdvice = (t: Trip, i: number): string | undefined => {
   return best?.n && best.n * 2 >= mine.length ? best.d.conselho : undefined
 }
 
+// ───────── viagens antigas do roteiro da casa ─────────
+/** Copiada do roteiro de três dias antes de ele levar os seus tempos e o que se vê só por fora? As novas guardam o tempo do roteiro em cada parada (`rmin`); as antigas, em nenhuma. */
+export const outdated = (t: Trip): boolean => {
+  if (t.src !== houseRoute.id) return false
+  const of = new Set(houseRoute.dias.flatMap(d => d.paradas.map(x => x.p))), all = [...t.days.flatMap(d => d.stops), ...t.out]
+  return !all.some(s => s.rmin) && t.days.flatMap(d => d.stops).filter(s => of.has(s.p)).length >= 3
+}
+/** Ninguém mexeu à mão: sem tempos, horas, bloqueios nem marcas, e cada dia só com paradas de um dia do roteiro. */
+const untouched = (t: Trip) => {
+  const used = new Set<number>()
+  return !Object.keys(t.done).length && t.days.every(d => {
+    if (d.lock || d.ms || d.stops.some(s => s.lock || s.min || s.at || s.fora || s.de !== undefined)) return false
+    if (!d.stops.length) return true
+    const i = houseRoute.dias.findIndex((r, n) => !used.has(n) && d.stops.every(s => r.paradas.some(x => x.p === s.p)))
+    used.add(i)
+    return i >= 0
+  })
+}
+/**
+ * Atualiza uma viagem antiga para a versão corrigida do roteiro, guardando em `antes` a que estava. Dá às paradas do roteiro o tempo publicado e o "só por fora".
+ * Numa viagem em que ninguém mexeu, os dias e a ordem também se ajustam às datas, como numa nova. Nas outras, dias, ordem e tudo o que foi escolhido à mão ficam.
+ */
+export const upgrade = (t0: Trip, hoje?: string): Trip => {
+  if (!outdated(t0)) return t0
+  const { antes: _old, semrev: _no, ...before } = t0, asIs = untouched(t0), t = clone(t0), route = houseRoute.dias.flatMap(d => d.paradas)
+  for (const s of [...t.days.flatMap(d => d.stops), ...t.out]) {
+    const x = route.find(r => r.p === s.p)
+    if (!x?.min) continue
+    s.rmin = x.min
+    // quem marcou hora, duração ou "feito" escolheu entrar: fica como está
+    if (x.fora && !s.min && !s.at && !('k' in s && t.done[s.k])) s.fora = true
+  }
+  delete t.semrev
+  const open = firstOpen(t, hoje), next = asIs ? dropShut(tidy(t, open, true), open) : t
+  return { ...next, antes: structuredClone(before) }
+}
+/** Volta à viagem como estava antes da atualização. */
+export const downgrade = (t: Trip): Trip => (t.antes ? { ...structuredClone(t.antes), id: t.id, semrev: true } : t)
+
 // ───────── edições ─────────
 const find = (t: Trip, k: string) => { for (let i = 0; i < t.days.length; i++) { const j = t.days[i].stops.findIndex(s => s.k === k); if (j >= 0) return { i, j, s: t.days[i].stops[j] } } return null }
 const bestSpot = (t: Trip, i: number, s: Stop) => {
@@ -1027,9 +1151,10 @@ function insert(t0: Trip, s: Stop, day?: number, open = 0): Trip {
   const t = clone(t0), place = s.p
   t.out = t.out.filter(o => o.p !== place)
   if (day !== undefined && t.days[day]) { t.days[day].stops.splice(bestSpot(t, day, s).j, 0, s); return t }
+  const shutBefore = (x: Trip, i: number) => new Set(planDay(x, i).warns.filter(w => w.kind === 'fechado').map(w => w.stop))
   const nolink = (x: Trip, i: number) => planDay(x, i).warns.filter(w => w.kind === 'sem-ligacao').length
   const tried = t.days.map((d, i) => (d.lock || i < open ? null : { i, ...bestSpot(t, i, s), base: score(t, i) })).filter((x): x is NonNullable<typeof x> => !!x)
-    .map(o => { const stops = t.days[o.i].stops.slice(); stops.splice(o.j, 0, s); const tt = { ...t, days: t.days.map((d, x) => (x === o.i ? { ...d, stops } : d)) }; return { ...o, cut: nolink(tt, o.i) > nolink(t, o.i), ok: fits(tt, o.i) && !planDay(tt, o.i).warns.some(w => (w.kind === 'fechado' && w.stop === s.k) || w.kind === 'sem-partida') } })
+    .map(o => { const stops = t.days[o.i].stops.slice(); stops.splice(o.j, 0, s); const tt = { ...t, days: t.days.map((d, x) => (x === o.i ? { ...d, stops } : d)) }; return { ...o, cut: nolink(tt, o.i) > nolink(t, o.i), ok: fits(tt, o.i) && !planDay(tt, o.i).warns.some(w => (w.kind === 'fechado' && !shutBefore(t, o.i).has(w.stop)) || w.kind === 'sem-partida') } })
   const options = tried.filter(o => o.ok).sort((a, b) => a.score - a.base - (b.score - b.base))
   // se nem sozinha se chega lá, o motivo é a ligação, não a falta de espaço
   if (!options.length) { leave(t, s, tried.length && tried.every(o => o.cut) && nolink({ ...t, from: 'barcelona', to: 'barcelona', days: [{ sleep: 'barcelona', stops: [s] }] }, 0) ? W_NOLINK : W_NOFIT); return t }
@@ -1049,6 +1174,16 @@ export const moveStop = (t0: Trip, k: string, day: number, index: number, fix = 
   if (fix) { f.s.lock = true; if (day === f.i) t.days[day].stops.slice(Math.min(f.j, to), Math.max(f.j, to) + 1).forEach(s => { s.lock = true }) }
   return t
 }
+/** Passa a parada para outro dia, no melhor lugar da ordem dele, e deixa-a presa a esse dia. `day` igual ao número de dias: num dia novo, no fim. */
+export const moveToDay = (t0: Trip, k: string, day: number): Trip => {
+  const f = find(t0, k), base = day === t0.days.length ? addDay(t0) : t0
+  if (!f || f.i === day || !base.days[day]) return t0
+  const t = relocate(base, k, day)
+  find(t, k)!.s.lock = true
+  return t
+}
+/** Este lugar está fechado, pelo horário do guia, no dia `i` da viagem? */
+export const closedOn = (t: Trip, s: Stop, i: number) => !isOutside(s) && openOn(placeOf(s.p), plus(t.date, i)).kind === 'fechado'
 /** Adia: encaixa a parada no melhor dos dias seguintes; se não couber em nenhum, fica de fora com o motivo. */
 export const postpone = (t0: Trip, k: string): Trip => {
   const f = find(t0, k)
