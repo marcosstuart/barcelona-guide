@@ -53,7 +53,7 @@ export default function MapPage({ scope }: { scope: keyof typeof scopes }) {
   return (
     <div className="mapper">
       <h1 className="sr">{title}</h1>
-      <LazyMap key={cat} label={title} focusZoom={focus} labelZoom={label} pins={pins} cluster selected={selected} onSelect={select} recentre={recentre} me={here.at} bottomInset={mobile ? 236 : 0} />
+      <LazyMap auto key={cat} label={title} focusZoom={focus} labelZoom={label} pins={pins} cluster selected={selected} onSelect={select} recentre={recentre} me={here.at} bottomInset={mobile ? 236 : 0} />
       <div className="map-tools">
         <div>
           <button type="button" onClick={() => { select(null); setRecentre(n => n + 1) }}><Icon name="map" />Ver tudo</button>

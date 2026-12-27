@@ -1,6 +1,6 @@
 /** Testes da nota do guia. Executar: node src/ratings.test.ts */
 import { readFileSync } from 'node:fs'
-import { MIN_TEXT, guideRatings, unrated } from '../scripts/build-ratings.ts'
+import { MIN_TEXT, guideRatings, withoutRating as unrated } from '../scripts/build-ratings.ts'
 import { ratingFact, ratings } from './ratings.ts'
 import { attractions } from './data/attractions.ts'
 import { beyond } from './data/beyond.ts'
@@ -31,11 +31,19 @@ ok(beyond.filter(x => x.categories.includes('festas')).every(x => !a[x.id] && no
 ok(none.every(u => !a[u.id] && u.why.length > 5), 'quem fica sem nota tem motivo e não aparece nas notas')
 ok(Object.keys(a).length + none.length === known.size, 'todo lugar ou tem nota calculada ou tem motivo para não ter', [Object.keys(a).length, none.length, known.size])
 ok(ratingFact('nao-existe') === undefined, 'lugar sem nota não mostra nada')
+// nenhum critério acionado = nenhuma estrela
+const plain = none.filter(u => u.why === 'nenhum critério foi acionado')
+ok(plain.every(u => !a[u.id] && !ratings[u.id] && ratingFact(u.id) === undefined), 'lugar sem critério acionado não tem estrela')
+ok(['museu/mnac', 'museu/macba'].every(id => !ratings[id]), 'museu só com o ponto de partida não tem estrela', ['museu/mnac', 'museu/macba'].filter(id => ratings[id]))
+ok(ratings['museu/muhba']?.stars === 5 && ratings['museu/picasso']?.stars === 4, 'quem tem critério mantém a mesma nota', [ratings['museu/muhba'], ratings['museu/picasso']])
+ok(file('./components/Stars.tsx').includes('Não é avaliação de visitantes'), 'há explicação visível do que é a nota')
+const kinds = (l: string[]) => ({ atracoes: l.filter(id => attractions.some(x => x.id === id)).length, fora: l.filter(id => beyond.some(x => x.id === id && !x.categories.includes('festas'))).length, museus: l.filter(id => id.startsWith('museu/')).length })
+console.log('com estrela', kinds(Object.keys(a)), 'sem estrela', kinds(none.map(u => u.id)), 'por falta de critério', kinds(plain.map(u => u.id)))
 // identificação: sempre "nota do guia", nunca aparência de avaliação pública
 ok(/^Nota do guia ★ \d,\d$/.test(ratingFact('sagrada-familia') ?? ''), 'nos cartões a nota vem com o nome "Nota do guia"', ratingFact('sagrada-familia'))
 const stars = file('./components/Stars.tsx')
 ok(stars.includes('· nota do guia') && stars.includes('Nota do guia:'), 'nas fichas a nota vem escrita como "nota do guia", também para leitores de tela')
-for (const f of ['./components/Stars.tsx', './ratings.ts', './cards.ts', './city-cards.ts']) ok(!/avaliaç(ão|ões) de|\bvisitantes deram|\breviews?\b|\(\d+ (avalia|opini|votos)|Google|Tripadvisor/i.test(file(f).replace(/Não é nota de visitantes\.|para não parecer nota de visitantes\./g, '')), `sem número de avaliações nem menção a avaliações públicas: ${f}`)
+for (const f of ['./components/Stars.tsx', './ratings.ts', './cards.ts', './city-cards.ts']) ok(!/avaliaç(ão|ões) de|\bvisitantes deram|\breviews?\b|\(\d+ (avalia|opini|votos)|Google|Tripadvisor/i.test(file(f).replace(/Não é nota de visitantes\.|Não é avaliação de visitantes\.|para não parecer nota de visitantes\./g, '')), `sem número de avaliações nem menção a avaliações públicas: ${f}`)
 
 console.log(`${n - bad}/${n} verificações passaram`)
 if (bad) process.exit(1)

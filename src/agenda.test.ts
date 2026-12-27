@@ -1,5 +1,6 @@
-import { STALE_DAYS, daysSince, isStale, addDays, agenda, agendaTypes, byType, emptyText, eventsOn, factsOf, happensOn, lastDay, liveEvents, weekendOf, whenText, type AgendaEvent } from './agenda.ts'
+import { badgeOf, openOn, statusOn, timeText, STALE_DAYS, daysSince, isStale, addDays, agenda, agendaTypes, byType, emptyText, eventsOn, factsOf, happensOn, lastDay, liveEvents, weekendOf, whenText, type AgendaEvent } from './agenda.ts'
 import { momentOf } from './today.ts'
+import { readFileSync } from 'node:fs'
 
 let n = 0, bad = 0
 const eq = (got: unknown, want: unknown, what: string) => { n++; if (JSON.stringify(got) !== JSON.stringify(want)) { bad++; console.error(`✗ ${what}: ${JSON.stringify(got)} ≠ ${JSON.stringify(want)}`) } }
@@ -78,6 +79,27 @@ eq(agenda.events.every(e => /^https:\/\//.test(e.url) && !/instagram|facebook|ti
 eq(agenda.events.every(e => !/emprego|patrocin|cupom/i.test(`${e.title} ${e.text}`)), true, 'sem anúncio nem vaga de emprego')
 eq(agenda.events.every(e => !e.price || !/^\s*$/.test(e.price)), true, 'preço: ou tem valor, ou o campo não existe')
 eq(/^\d{4}-\d{2}-\d{2}$/.test(agenda.updated), true, 'data de atualização presente')
+
+// ── situação: lotado, inscrições encerradas, cancelado ──
+const s = ev('s', '2027-01-02', '2027-01-14', { dates: ['2027-01-02', '2027-01-09', '2027-01-14'], sessions: [{ date: '2027-01-02', time: '16h–19h' }, { date: '2027-01-09', time: '17h', status: 'lotado' }, { date: '2027-01-14', time: '18h' }] })
+eq([statusOn(s, '2027-01-09'), openOn(s, '2027-01-09'), openOn(s, '2027-01-02')], ['lotado', false, true], 'a sessão lotada não está disponível')
+eq(eventsOn([s], ['2027-01-09'], true).length, 0, 'em "Hoje", a lotada não é sugerida')
+eq(eventsOn([s], ['2027-01-09']).length, 1, 'em outro dia, aparece com rótulo')
+eq(badgeOf(s, ['2027-01-09']), 'lotado', 'rótulo de lotado')
+eq(badgeOf(s, ['2027-01-02']), undefined, 'dia com vaga: sem rótulo')
+eq(whenText(s, '2027-01-01'), '2 de jan e 14 de jan (9 de jan: lotado)', 'a data lotada não é oferecida')
+eq(timeText(s, '2027-01-02', ['2027-01-02']), '16h–19h', 'um dia só: o horário dele')
+eq(timeText(s, '2027-01-03'), '9 de jan: 17h; 14 de jan: 18h', 'sem dia escolhido: horários dia a dia')
+const off = ev('o', '2027-01-02', '2027-01-02', { status: 'cancelado' })
+eq([eventsOn([off], ['2027-01-02'], true).length, badgeOf(off, ['2027-01-02'])], [0, 'cancelado'], 'cancelado: fora de hoje e rotulado')
+eq(factsOf(ev('n', '2027-01-02', '2027-01-02', { checked: null }), '2027-01-02').at(-1), 'não conferido na página oficial', 'página que recusou acesso aparece como não conferida')
+// ── registros reais ──
+const by = (id: string) => agenda.events.find(e => e.id === id)!
+eq(agenda.events.every(e => e.checked === null || (/^\d{4}-\d{2}-\d{2}$/.test(e.checked?.date ?? '') && /^https:\/\//.test(e.checked?.url ?? ''))), true, 'cada registro guarda data e página da conferência')
+eq([openOn(by('nadal-palau-robert'), '2027-01-09'), timeText(by('nadal-palau-robert'), '2027-01-02', ['2027-01-02'])], [false, '16h–19h'], 'Palau Robert: 9/1 lotado, horários oficiais')
+eq(/14,90 €/.test(by('llums-sant-pau').price ?? ''), true, 'Sant Pau: preço oficial')
+eq(/^público geral 50 €.*sócios 30 €/.test(by('alianca-cap-dany').price ?? ''), true, 'Aliança: público geral separado dos sócios')
+eq(/segundas e quintas/i.test(readFileSync(new URL('./components/Agenda.tsx', import.meta.url), 'utf8')), false, 'sem promessa de dias fixos de conferência')
 
 console.log(`${n - bad}/${n} verificações passaram`)
 if (bad) process.exit(1)

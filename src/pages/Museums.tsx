@@ -47,7 +47,7 @@ function Item({ m, n, onMap, level = 3 }: { m: Museum; n: number; onMap: () => v
   return (
     <Fold id={m.id} photo={photo} line={<><strong>{n}. {m.name}</strong><span className="fine">{museumTypes[m.type]} · {m.area}{m.closed && ` · ${m.closed}`}{seen && ' · Já vi'}</span></>}>
       {photo && <Figure photo={photo} sizes="(min-width: 900px) 56rem, 100vw" />}
-      {ratings[`museu/${m.id}`] && <p><Stars id={`museu/${m.id}`} /></p>}
+      {ratings[`museu/${m.id}`] && <p><Stars id={`museu/${m.id}`} explain /></p>}
       {m.text.map(p => <p key={p}>{p}</p>)}
       <p className="museum-tip">{m.tip} <StateMark state="recomendacao" /></p>
       <H>Não perca</H>

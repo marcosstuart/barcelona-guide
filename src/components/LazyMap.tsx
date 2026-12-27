@@ -10,14 +10,24 @@ class MapGuard extends Component<{ children: ReactNode }, { failed: boolean }> {
 
 const wait = <p className="map-wait" role="status">Carregando o mapa…</p>
 
-/** O mapa e a biblioteca de mapas só carregam quando ele está prestes a aparecer na tela. */
-export default function LazyMap(props: ComponentProps<typeof MapView>) {
+/**
+ * O mapa e a biblioteca de mapas só carregam a pedido: pelo botão "Ver mapa" ou por um toque que peça um ponto.
+ * Antes disso, nenhuma imagem é pedida ao OpenStreetMap. `auto` é só das páginas de mapa, que existem para mostrá-lo.
+ */
+export default function LazyMap({ auto, ...props }: ComponentProps<typeof MapView> & { auto?: boolean }) {
   const el = useRef<HTMLDivElement>(null)
-  const [near, setNear] = useState(false)
-  useEffect(() => {
-    const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { setNear(true); io.disconnect() } }, { rootMargin: '500px' })
-    io.observe(el.current!)
-    return () => io.disconnect()
-  }, [])
-  return <div ref={el} className="map-slot">{!near ? wait : <MapGuard><Suspense fallback={wait}><MapView {...props} /></Suspense></MapGuard>}</div>
+  const [asked, setAsked] = useState(false)
+  const wanted = props.selected != null || !!props.recentre
+  useEffect(() => { if (auto || wanted) setAsked(true) }, [auto, wanted])
+  return (
+    <div ref={el} className="map-slot" tabIndex={-1}>
+      {asked ? <MapGuard><Suspense fallback={wait}><MapView {...props} /></Suspense></MapGuard> : auto ? wait : (
+        <div className="map-ask">
+          <p>{props.label}</p>
+          <button type="button" className="btn" onClick={() => { setAsked(true); el.current?.focus({ preventScroll: true }) }}>Ver mapa</button>
+          <p className="fine">As imagens vêm do OpenStreetMap, só depois do toque.</p>
+        </div>
+      )}
+    </div>
+  )
 }

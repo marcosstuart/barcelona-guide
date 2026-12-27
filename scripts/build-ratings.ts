@@ -12,6 +12,7 @@
  *   + museus: o guia diz que vale para quase todo mundo ou que é a escolha mais segura, +1;
  *     faz uma ressalva (preço, depende da exposição em cartaz, visita curta), −0,5
  * As festas não recebem nota: são datas, não lugares.
+ * Lugar em que nenhum critério acima é acionado fica sem nota: 3,5 é só o ponto de partida, não uma avaliação.
  * Lugar com menos de 100 caracteres de texto próprio também fica sem nota: não há base para avaliar, e nada é inventado.
  * A nota é opinião do guia. Não usa nem imita avaliações de visitantes, e não vem do Google Maps, do Tripadvisor, do Michelin nem de redes sociais.
  */
@@ -41,25 +42,31 @@ export function unrated(): { id: string; why: string }[] {
     ...museums.filter((m) => `${m.text.join(' ')} ${m.tip}`.length < MIN_TEXT).map((m) => ({ id: `museu/${m.id}`, why: 'texto curto demais para sustentar uma nota' })),
   ]
 }
+/** Todos os sem nota: os de cima e aqueles em que nenhum critério foi acionado. */
+export function withoutRating(): { id: string; why: string }[] {
+  const first = unrated(), seen = new Set(first.map((u) => u.id))
+  return [...first, ...Object.entries(rate()).filter(([id, r]) => !seen.has(id) && !r.terms.some(Boolean)).map(([id]) => ({ id, why: 'nenhum critério foi acionado' }))]
+}
 export function guideRatings(): Record<string, { stars: number }> {
-  const all = rate(), skip = new Set(unrated().map((u) => u.id))
+  const all = Object.fromEntries(Object.entries(rate()).filter(([, r]) => r.terms.some(Boolean)).map(([id, r]) => [id, { stars: clamp(3.5 + r.terms.reduce((a, b) => a + b, 0)) }])), skip = new Set(unrated().map((u) => u.id))
   return Object.fromEntries(Object.entries(all).filter(([id]) => !skip.has(id)))
 }
-function rate(): Record<string, { stars: number }> {
-  const out: Record<string, { stars: number }> = {}
+/** Para cada lugar, o quanto cada critério soma ou tira (zero: não acionado). */
+function rate(): Record<string, { terms: number[] }> {
+  const out: Record<string, { terms: number[] }> = {}
   const stops = itineraries.flatMap((i) => i.stops)
   for (const a of attractions) {
     const text = a.description.join(' ')
     const mine = stops.filter((s) => s.placeId === a.id)
-    out[a.id] = { stars: clamp(3.5 + praised(text) + (a.category === 'icones' ? 0.5 : 0) + (mine.some((s) => s.kind === 'principal') ? 0.5 : mine.length ? 0 : -0.5) - (narrow.test(text) ? 0.5 : 0)) }
+    out[a.id] = { terms: [praised(text), a.category === 'icones' ? 0.5 : 0, mine.some((s) => s.kind === 'principal') ? 0.5 : mine.length ? 0 : -0.5, narrow.test(text) ? -0.5 : 0] }
   }
   for (const b of beyond) {
     if (b.categories.includes('festas')) continue
     const text = b.description.join(' ')
-    out[b.id] = { stars: clamp(3.5 + praised(text) + (dayTrips.some((t) => t.place === b.id) ? 0.5 : 0) + (/Patrimônio Mundial/.test(JSON.stringify(b)) ? 0.5 : 0) - (narrow.test(text) ? 0.5 : 0)) }
+    out[b.id] = { terms: [praised(text), dayTrips.some((t) => t.place === b.id) ? 0.5 : 0, /Patrimônio Mundial/.test(JSON.stringify(b)) ? 0.5 : 0, narrow.test(text) ? -0.5 : 0] }
   }
   const { museums } = JSON.parse(readFileSync(join(root, 'src/data/museums.json'), 'utf8')) as { museums: { id: string; text: string[]; tip: string }[] }
-  for (const m of museums) out[`museu/${m.id}`] = { stars: clamp(3.5 + praised(`${m.text.join(' ')} ${m.tip}`) + (wide.test(m.tip) ? 1 : 0) - (caveat.test(m.tip) ? 0.5 : 0)) }
+  for (const m of museums) out[`museu/${m.id}`] = { terms: [praised(`${m.text.join(' ')} ${m.tip}`), wide.test(m.tip) ? 1 : 0, caveat.test(m.tip) ? -0.5 : 0] }
   return out
 }
 

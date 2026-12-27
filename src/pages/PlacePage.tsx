@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { Stars } from '../components/Stars'
+import { ratings } from '../ratings'
 import { placeCard, shortName } from '../cards'
 import { dayCard } from '../city-cards'
 import { Ficha, Prose, around } from '../components/Ficha'
@@ -98,7 +99,7 @@ export default function PlacePage() {
       header={{
         title: feast?.name ?? place.name,
         photo: heroOf(id),
-        rating: <Stars id={id} />,
+        rating: ratings[id] && <Stars id={id} explain />,
         sub: cat ? cat.title : isFeast ? feast ? `Festa · ${feast.where} · ${feast.when[0].toLowerCase()}${feast.when.slice(1)}` : 'O que você vê nas festas' : away && [group?.title, away.region, away.km && `cerca de ${away.km} km de Barcelona por estrada${driveTime(plannerIds(id)[0] ?? id) ? ` (cerca de ${driveTime(plannerIds(id)[0] ?? id)} de carro, só a ida)` : ''}`].filter(Boolean).join(' · '),
         crumbs: cat ? [{ to: '/lugares', label: 'Barcelona' }, { to: `/lugares?categoria=${cat.id}`, label: cat.short }] : isFeast ? [{ to: '/ver', label: 'O que ver' }, { to: '/festas', label: 'Festas' }] : [{ to: '/catalunha', label: 'Catalunha' }, { to: `/catalunha/categoria/${group!.id}`, label: group!.title }],
         actions: { id, title: place.name, maps: points || (away && isFestival(away)) ? undefined : googleMaps(place), trip: trip ? { to: trip, kind: 'lugar' } : undefined },

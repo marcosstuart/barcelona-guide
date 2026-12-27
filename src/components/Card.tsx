@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Photo } from '../data/types'
 import { useSaved } from '../lib'
+import { RatingNote } from './Stars'
 import { Heart, Picture, seenWord } from './ui'
 
 export type CardData = {
@@ -34,12 +35,15 @@ export function Card({ to, title, kicker, text, photo, facts, more, id, still, r
         {kicker && <p className="card-kicker">{kicker}</p>}
         <p className="card-sum">{text}</p>
         {more && <p className="card-more"><strong>{more.label}:</strong> {more.text}</p>}
-        <p className="card-facts">{[...facts, seen && seenWord(id)].filter(Boolean).join('\u00a0· ').replace(/ €/g, '\u00a0€')}</p>
+        {[...facts, seen && seenWord(id)].some(Boolean) && <p className="card-facts">{[...facts, seen && seenWord(id)].filter(Boolean).join('\u00a0· ').replace(/ €/g, '\u00a0€')}</p>}
       </div>
     </li>
   )
 }
 
 export const Cards = ({ items, row, big }: { items: CardData[]; row?: boolean; /** cartão grande também no celular */ big?: boolean }) => (
-  <ul className={row ? 'rows' : `cards${big ? ' cards-big' : ''}`}>{items.map(c => <Card key={c.to} {...c} row={row} big={big} />)}</ul>
+  <>
+    <ul className={row ? 'rows' : `cards${big ? ' cards-big' : ''}`}>{items.map(c => <Card key={c.to} {...c} row={row} big={big} />)}</ul>
+    {items.some(c => c.facts.some(f => f && f.startsWith('Nota do guia'))) && <p><RatingNote /></p>}
+  </>
 )

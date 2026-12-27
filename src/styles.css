@@ -617,6 +617,10 @@ details.point[open] { padding-bottom: 20px; }
 
 /* Nota do guia */
 .rating { display: inline; }
+.rating-note { display: block; margin: 6px 0 0; }
+/* A explicação aparece uma vez: no primeiro grupo de cartões com nota. */
+.grp:has(.rating-note) ~ .grp p:has(> .rating-note) { display: none; }
+.agenda-list .agenda-status { display: block; width: fit-content; margin-bottom: 8px; padding: 1px 8px; border-radius: 4px; background: var(--ink); color: var(--paper, #fff); font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; }
 .rating-stars { display: inline-block; position: relative; width: 5em; height: 1em; margin-right: 6px; vertical-align: -0.12em; background: var(--line-strong); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z'/%3E%3C/svg%3E") 0 0 / 1em 1em repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z'/%3E%3C/svg%3E") 0 0 / 1em 1em repeat-x; }
 .rating-stars > span { position: absolute; inset: 0 auto 0 0; background: var(--clay); }
 .ph-rating { margin: 6px 0 0; }
