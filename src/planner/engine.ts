@@ -257,7 +257,7 @@ const readHours = (ab: Hours, modo: PPlace['modo'], date: string, mun?: string):
   }
   return { kind: 'aberto', windows: w, text: `${who}${who ? 'aberto' : 'Aberto'} ${w.map(say).join(' e ')}${e ? ' (horário especial deste dia)' : ''}.${parts ? ` ${parts}.` : ''}`, state: ab.est, ...(dark ? { dusk: true as const } : {}) }
 }
-const openOn = (p: PPlace, date: string, inside = p.dentro): Open => {
+export const openOn = (p: PPlace, date: string, inside = p.dentro): Open => {
   if (p.ab.livre && !inside?.length) return { kind: 'livre', windows: [], text: 'Espaço público, de acesso livre.', state: 'estimado' }
   // a rua não fecha, mas as atrações de dentro têm porta: cada uma com o horário deste dia
   if (p.modo === 'livre' && inside?.length) {
@@ -281,7 +281,7 @@ const USUAL: Record<string, string> = {
   '11-01': 'Todos os Santos', '12-06': 'Dia da Constituição', '12-08': 'Imaculada Conceição', '12-25': 'Natal', '12-26': 'Sant Esteve',
 }
 /** Feriados de uma data. Fora do ano com calendário oficial no guia, devolve os que costumam ser feriado, marcados como tal. */
-const holidaysOn = (date: string, muns: Set<string | undefined>): { names: string[]; usual: boolean } => {
+export const holidaysOn = (date: string, muns: Set<string | undefined>): { names: string[]; usual: boolean } => {
   if (+date.slice(0, 4) === D.feriados.ano) return { usual: false, names: (D.feriados.dias as any[]).filter(f => f.d === date && (!f.mun || muns.has(f.mun))).map(f => (f.mun ? `${f.n.replace(/ \(.*/, '')} em ${f.mun}` : f.n)) }
   const e = easter(+date.slice(0, 4)), names: string[] = []
   if (USUAL[date.slice(5)]) names.push(USUAL[date.slice(5)])

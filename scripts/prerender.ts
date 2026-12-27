@@ -58,7 +58,7 @@ const pages: Page[] = [
   },
   page('ver', 'O que ver', 'Por onde começar: Barcelona, museus, passeios e destinos fora da cidade, e festas.'),
   page('fora', 'Fora de Barcelona', 'Passeios de um dia e destinos na Catalunha, com ou sem carro.'),
-  { ...page('hoje', 'O que fazer hoje', 'Lugares e museus de Barcelona por distância, preço e tempo de visita.'), hidden: true },
+  { ...page('hoje', 'O que fazer hoje', 'O que está aberto, o que é grátis e o que acontece hoje em Barcelona.'), hidden: true },
   { ...page('perto', 'Perto', 'Os lugares do guia, do mais perto ao mais longe.'), hidden: true },
   page('lugares', 'Barcelona, 22 lugares', 'Os 22 lugares do guia de Barcelona, por categoria e por tema.'),
   page('mapa', 'Mapa', 'Os lugares do guia no mapa de Barcelona.'),
