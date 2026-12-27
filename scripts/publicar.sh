@@ -29,6 +29,7 @@ done
 # 3. Enviar o código e o site gerado, sem forçar.
 push push -q origin main
 TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
 push clone -q --depth 1 --branch gh-pages "$URL" "$TMP/site"
 rsync -a --delete --exclude .git dist/ "$TMP/site/"
 cd "$TMP/site"
