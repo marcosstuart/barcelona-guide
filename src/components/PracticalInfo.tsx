@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { State } from '../planner/types'
+import { glue } from '../lib'
 import { Notice } from './Notice'
 import { Section } from './Section'
 import { QuietMark, StateLegend } from './StateMark'
@@ -24,9 +25,10 @@ export const pendingText = (list: string[]) =>
 
 /** Um horário por época em cada linha, quando o texto traz vários. */
 const Long = ({ text }: { text: ReactNode }) => {
-  if (typeof text !== 'string' || text.length < 260) return <>{text}</>
+  if (typeof text !== 'string') return <>{text}</>
+  if (text.length < 260) return <>{glue(text)}</>
   const parts = text.split(/(?<=[.)])\s+(?=\p{Lu}[\p{L}-]+)/u)
-  return parts.length < 4 ? <>{text}</> : <ul>{parts.map(p => <li key={p}>{p}</li>)}</ul>
+  return parts.length < 4 ? <>{glue(text)}</> : <ul>{parts.map(p => <li key={p}>{glue(p)}</li>)}</ul>
 }
 
 /** Bloco prático único: mesmos rótulos e mesma ordem em todas as fichas. Linha sem dado não aparece. */

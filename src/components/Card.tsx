@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { Photo } from '../data/types'
-import { useSaved } from '../lib'
+import { glue, useSaved } from '../lib'
 import { RatingNote } from './Stars'
 import { Heart, Picture, seenWord } from './ui'
 
@@ -32,10 +32,10 @@ export function Card({ to, title, kicker, text, photo, facts, more, id, still, r
       </div>
       <div className="card-text">
         <h3><Link to={to}>{title}</Link></h3>
-        {kicker && <p className="card-kicker">{kicker}</p>}
+        {kicker && <p className="card-kicker">{glue(kicker)}</p>}
         <p className="card-sum">{text}</p>
         {more && <p className="card-more"><strong>{more.label}:</strong> {more.text}</p>}
-        {[...facts, seen && seenWord(id)].some(Boolean) && <p className="card-facts">{[...facts, seen && seenWord(id)].filter(Boolean).join('\u00a0· ').replace(/ €/g, '\u00a0€')}</p>}
+        {[...facts, seen && seenWord(id)].some(Boolean) && <p className="card-facts">{[...facts, seen && seenWord(id)].filter(Boolean).map(f => glue(String(f))).join('\u00a0· ')}</p>}
       </div>
     </li>
   )

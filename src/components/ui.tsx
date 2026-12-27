@@ -72,7 +72,7 @@ export function SaveButtons({ id, name }: { id: string; name: string }) {
   return (
     <>
       <button className="btn btn-quiet" {...props}><Icon name="heart" />Favorito</button>{note}
-      <button type="button" className="btn btn-quiet" aria-pressed={seen.includes(id)} aria-label={`${seenWord(id)}: ${name}`} onClick={() => toggleSaved('seen', id)}><Icon name="check" />{seenWord(id)}{seen.includes(id) && <span className="fine"> · marcado</span>}</button>
+      <button type="button" className="btn btn-quiet" aria-pressed={seen.includes(id)} aria-label={`${seenWord(id)}: ${name}`} onClick={() => toggleSaved('seen', id)}><Icon name="check" />{seenWord(id)}{seen.includes(id) && <span className="fine acts-on"> · marcado</span>}</button>
     </>
   )
 }

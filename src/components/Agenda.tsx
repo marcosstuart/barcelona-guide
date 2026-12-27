@@ -2,6 +2,8 @@ import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { addDays, agenda, badgeOf, byType, daysSince, emptyText, eventsOn, factsOf, isStale, lastDay, liveEvents, weekendOf, type AgendaEvent } from '../agenda'
 import { dayTitle, momentOf } from '../today'
+import { glue } from '../lib'
+import { Notice } from './Notice'
 import { Group, Paged } from './Paged'
 
 type View = 'hoje' | 'fds' | 'data'
@@ -22,7 +24,7 @@ function useAgenda(today: string) {
     view, groups, dates,
     choose: (
       <>
-        {stale && <p className="agenda-stale" role="note"><strong>Esta lista pode estar desatualizada.</strong> A última conferência foi em {br(checked)}, há {daysSince(checked, today)} dias. Confirme cada atividade na página oficial antes de sair.</p>}
+        {stale && <Notice kind="atencao" title="Esta lista pode estar desatualizada.">A última conferência foi em {br(checked)}, há {daysSince(checked, today)} dias. Confirme cada atividade na página oficial antes de sair.</Notice>}
         <div className="today-from agenda-tabs" role="group" aria-label="Quando">{tab('hoje', 'Hoje')}{tab('fds', 'Fim de semana')}{tab('data', 'Outro dia')}</div>
         {view === 'data' && (
           <p className="agenda-pick"><label htmlFor="agenda-dia">Escolha o dia</label>
@@ -32,7 +34,7 @@ function useAgenda(today: string) {
         {!count && <p className="actions"><a className="btn btn-quiet" href="https://www.barcelona.cat/agenda" target="_blank" rel="noreferrer">Abrir a agenda oficial da cidade</a></p>}
       </>
     ),
-    about: <>Lista feita à mão pelo guia, não em tempo real, Última conferência nas páginas oficiais: {br(checked)}; passados 7 dias sem outra, a página avisa{last > today && `; há atividades anotadas até ${br(last)}`}. Horários, preços e lotação podem mudar: confirme na página oficial antes de sair. {sources.length > 0 && `Pistas: ${sources.join(', ')}. `}Os textos são do guia; cada título leva à página oficial.</> as ReactNode,
+    about: <>Lista feita à mão pelo guia, não em tempo real. Última conferência nas páginas oficiais: {br(checked)}; passados 7 dias sem outra, a página avisa{last > today && `; há atividades anotadas até ${br(last)}`}. Horários, preços e lotação podem mudar: confirme na página oficial antes de sair. {sources.length > 0 && `Pistas: ${sources.join(', ')}. `}Os textos são do guia; cada título leva à página oficial.</> as ReactNode,
   }
 }
 
@@ -41,7 +43,7 @@ const Events = ({ list, today, dates }: { list: AgendaEvent[]; today: string; da
     <li key={e.id}>
       <a href={e.url} target="_blank" rel="noreferrer">{e.title}</a>
       {badgeOf(e, dates) && <strong className="agenda-status">{badgeOf(e, dates)}</strong>}
-      <span className="agenda-facts">{factsOf(e, today, dates).join(' · ')}</span>
+      <span className="agenda-facts">{glue(factsOf(e, today, dates).join(' · '))}</span>
       <span>{e.text}</span>
     </li>
   ))}</ul>

@@ -87,7 +87,7 @@ export default function NearSections() {
   const choice = `${on.map(f => f.id)}/${size}/${from}`
   return (
     <Paged parts={[{ id: 'escolhas', title: 'De onde e o quê' }, ...groups.map(g => ({ id: g.id, title: `${g.title} (${g.list.length})` })), { id: 'mais', title: 'Veja também' }]}>
-      <div className="wrap today">
+      <div className="wrap today near">
         <section id="escolhas" tabIndex={-1} aria-label="De onde e o quê">
           <DistanceFrom near={near} hint />
           <Choices near={near} />

@@ -6,6 +6,9 @@ import photosTrad from './data/photos-traditions.json'
 import photosDay from './data/photos-daytrips.json'
 import type { Photo, Place } from './data/types'
 
+/** Não separa, na quebra de linha, um número da sua unidade ("1 h 30", "16 €", "1–2 h") nem deixa o ponto que separa dois dados no começo da linha. */
+export const glue = (text: string) => text.replace(/(\d) (?=(?:€|h|min|km|m|dias?|paradas?)(?![\p{L}\d]))/gu, '$1\u00a0').replace(/(\d\u00a0h) (?=\d\d(?!\d))/g, '$1\u00a0').replace(/(\d)–(?=\d)/g, '$1–\u2060').replace(/ · /g, '\u00a0· ')
+
 /** Fotos das páginas. As de "O que ver" (photos-sights.json) vêm com a ficha: ver data/ficha.ts. */
 export const photos = [...photosJson, ...photosBeyond, ...photosFood, ...photosDay, ...photosTrad] as Photo[]
 export const asset = (p: string) => import.meta.env.BASE_URL + p

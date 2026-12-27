@@ -1,18 +1,22 @@
 /**
- * Percorre todas as páginas publicadas (dist) num Chrome sem janela, em 375×812 e 1280×800, e acusa o que quebra o uso:
+ * Percorre todas as páginas publicadas (dist) num Chrome sem janela, em cinco tamanhos (375×812, 390×844, 430×932, 1280×800 e 1440×900), e acusa o que quebra o uso:
  * rolagem lateral, página com seções sem a barra, "Nesta página" fora da primeira tela, item do menu apagado, títulos fora de ordem,
- * toque pequeno, botão sem nome, erro no console e item da barra que leva a um título escondido.
+ * toque pequeno, botão sem nome, erro no console, item da barra que leva a um título escondido,
+ * título cortado com reticências, elemento que sai da tela, imagem quebrada ou deformada e link interno (página ou trecho) que não existe.
  *
  * Antes: npm run build && npx vite preview --port 5232 --strictPort
- * Uso:   node scripts/check-pages.mjs [endereço, padrão http://localhost:5232/barcelona-guide/] [só estas rotas, separadas por vírgula]
+ * Uso:   node scripts/check-pages.mjs [endereço, padrão http://localhost:5232/barcelona-guide/] [só estas rotas, separadas por vírgula; vazio para todas] [só estes tamanhos, ex.: 390x844,1440x900]
+ *
+ * Uma viagem ou favoritos salvos: ESTADO=arquivo.json (o localStorage, chave e texto) e a rota com ?id=…
  */
 import { spawn } from 'node:child_process'
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 
 const root = process.argv[2] ?? 'http://localhost:5232/barcelona-guide/'
-const only = process.argv[3]?.split(',')
+const only = process.argv[3] ? process.argv[3].split(',') : undefined
+const sizes = (process.argv[4] ?? '375x812,390x844,430x932,1280x800,1440x900').split(',').map(s => s.split('x').map(Number))
 const dist = join(import.meta.dirname, '..', 'dist')
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 /** Ferramentas, não páginas de leitura: sem barra das seções. */
@@ -41,7 +45,8 @@ const run = async fn => { const r = await send('Runtime.evaluate', { expression:
 
 /** Corre dentro da página. */
 const inspect = async () => {
-  const out = [], W = innerWidth, H = innerHeight, phone = W < 1024
+  // Não innerWidth: no celular emulado ele cresce com o que transborda, e o defeito some.
+  const out = [], W = document.documentElement.clientWidth, H = document.documentElement.clientHeight, phone = W < 1024
   const pause = ms => new Promise(r => setTimeout(r, ms))
   const box = e => e.getBoundingClientRect()
   const seen = e => e.checkVisibility({ visibilityProperty: true }) && (() => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 })()
@@ -68,10 +73,13 @@ const inspect = async () => {
       if (side.top < title.bottom && side.bottom > title.top) out.push('"Nesta página" sobre o título')
     } else if (box(rail).left > W / 3) out.push('a barra não está à esquerda')
     for (const a of links) {
-      const id = decodeURIComponent(a.hash.slice(1)), target = document.getElementById(id)
+      const id = decodeURIComponent(a.hash.slice(1))
+      let target = document.getElementById(id)
       if (!target) { out.push(`a barra aponta para "${id}", que não existe`); continue }
       a.click()
       await pause(phone ? 60 : 40)
+      // Tocar na barra pode trocar a seção por outra (Nova viagem abre o formulário).
+      if (!target.isConnected) target = document.getElementById(id)
       // No celular, um prato ou uma região abre com a foto: vale o começo do cartão.
       const first = target.querySelector('h2, h3, summary'), head = !first || target.matches('.dish') ? target : first, top = box(head).height > 1 ? box(head).top : box(target).top
       const roof = phone ? box(document.querySelector('.paged-side')).bottom : box(document.querySelector('.top')).bottom
@@ -97,26 +105,64 @@ const inspect = async () => {
       if (r.height < 43.5) small.add(`${label(b)} (${Math.round(r.width)}×${Math.round(r.height)})`)
     }
     if (small.size) out.push(`toque com menos de 44 px: ${[...small].slice(0, 5).join('; ')}${small.size > 5 ? ` e mais ${small.size - 5}` : ''}`)
-    const edge = [...main.querySelectorAll('p, h1, h2, h3, li, dt, dd, button, summary')].find(e => seen(e) && e.innerText?.trim() && !e.closest('.sr, .leaflet-container, .chips, .sheet, .map-tools') && (box(e).left < 12 || box(e).right > W + 1))
+    const edge = [...main.querySelectorAll('p, h1, h2, h3, li, dt, dd, button, summary')].find(e => seen(e) && e.innerText?.trim() && !e.closest('.sr, .leaflet-container, .chips, .mv-tabs, .sheet, .map-tools') && (box(e).left < 12 || box(e).right > W + 1))
     if (edge) out.push(`colado na borda ou cortado: ${edge.tagName} "${label(edge)}"`)
   }
+
+  // Título cortado com reticências (uma linha ou várias).
+  const cut = [...document.querySelectorAll('main :is(h1, h2, h3, h4, h5, .goes strong, .door-text strong, summary strong), .top a, .foot a')].filter(e => {
+    if (!seen(e)) return false
+    const s = getComputedStyle(e)
+    return (s.textOverflow === 'ellipsis' && e.scrollWidth > e.clientWidth + 1) || (s.webkitLineClamp !== 'none' && e.scrollHeight > e.clientHeight + 1)
+  })
+  if (cut.length) out.push(`título cortado: ${cut.slice(0, 3).map(label).join('; ')}${cut.length > 3 ? ` e mais ${cut.length - 3}` : ''}`)
+
+  // Sai da tela, fora do que rola de lado por desenho e do mapa.
+  const rolls = e => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX)) return true; return false }
+  const off = [...document.querySelectorAll('body *')].find(e => (box(e).right > W + 1 || box(e).left < -1) && seen(e) && !e.closest('.leaflet-container, .sr, .skip, svg') && !rolls(e))
+  if (off) out.push(`sai da tela: ${off.tagName}.${off.className} "${label(off)}"`)
+
+  // Imagens: carrega todas (também as de baixo) e compara a proporção natural com a caixa.
+  const imgs = [...main.querySelectorAll('img')].filter(i => !i.closest('.leaflet-container'))
+  imgs.forEach(i => { i.loading = 'eager' })
+  await Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), pause(8000)])
+  const broken = imgs.filter(i => i.complete && !i.naturalWidth)
+  if (broken.length) out.push(`imagem quebrada: ${broken.slice(0, 3).map(i => i.currentSrc.split('/').pop()).join('; ')}`)
+  const bent = imgs.filter(i => i.naturalWidth && seen(i) && getComputedStyle(i).objectFit === 'fill' && Math.abs(box(i).width / box(i).height / (i.naturalWidth / i.naturalHeight) - 1) > .06)
+  if (bent.length) out.push(`imagem deformada: ${bent.slice(0, 3).map(i => i.currentSrc.split('/').pop()).join('; ')}`)
   return out
 }
 
+/** Endereços internos citados na página e os trechos (id) que ela tem. */
+const gather = () => ({ ids: [...document.querySelectorAll('[id]')].map(e => e.id), links: [...document.querySelectorAll('a[href]')].filter(a => a.origin === location.origin).map(a => decodeURIComponent(a.pathname) + decodeURIComponent(a.hash)) })
+const ids = new Map(), cited = new Map()
+
 let bad = 0
 await send('Page.enable'); await send('Runtime.enable')
-for (const [width, height] of [[375, 812], [1280, 800]]) {
+if (process.env.ESTADO) await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (location.origin === ${JSON.stringify(new URL(root).origin)}) for (const [k, v] of Object.entries(${readFileSync(process.env.ESTADO, 'utf8')})) localStorage.setItem(k, v)` })
+for (const [width, height] of sizes) {
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 1024 })
   for (const route of routes) {
     errors = []
-    await send('Page.navigate', { url: root + (route && `${route}/`) })
+    await send('Page.navigate', { url: root + (route && route.replace(/\/?(\?|$)/, '/$1')) })
     // Espera a página montar: o título e, nas que só existem no navegador, o conteúdo.
     for (let i = 0; i < 60; i++) { await new Promise(r => setTimeout(r, 100)); if (i > 2 && await run(() => document.readyState === 'complete' && !!document.querySelector('main h1') && !document.querySelector('main .loading') && Object.keys(document.querySelector('#root').firstElementChild ?? {}).some(k => k.startsWith('__react')))) break }
-    const out = [...await run(tools.test(route) ? inspect.toString().replace('if (sections >= 2 && !rail)', 'if (false)') : inspect), ...errors.map(e => `erro: ${e}`)]
+    const out = [...await run(tools.test(route.split('?')[0]) ? inspect.toString().replace('if (sections >= 2 && !rail)', 'if (false)') : inspect), ...errors.map(e => `erro: ${e}`)]
+    if (!ids.has(route)) { const g = await run(gather); ids.set(route, new Set(g.ids)); for (const l of g.links) if (!cited.has(l)) cited.set(l, route) }
     if (out.length) { bad += out.length; console.log(`${width}  /${route}`); out.forEach(o => console.log(`      ${o}`)) }
   }
 }
-console.log(`${routes.length} páginas em 375×812 e 1280×800: ${bad} ${bad === 1 ? 'ocorrência' : 'ocorrências'}.`)
+// Links internos: a página existe em dist e, se foi visitada, tem o trecho pedido.
+const base = new URL(root).pathname
+let links = 0
+for (const [link, from] of cited) {
+  const [path, hash] = link.split('#')
+  const to = path.slice(base.length).replace(/\/$/, ''), file = join(dist, to)
+  links++
+  const why = !path.startsWith(base) ? 'fora do site' : !(existsSync(join(file, 'index.html')) || (to && existsSync(file) && statSync(file).isFile())) ? 'página que não existe' : hash && !hash.includes('=') && ids.has(to) && !ids.get(to).has(hash) ? 'trecho que não existe' : ''
+  if (why) { bad++; console.log(`link  /${from} → ${link}: ${why}`) }
+}
+console.log(`${routes.length} páginas em ${sizes.map(s => s.join('×')).join(', ')}; ${links} links internos: ${bad} ${bad === 1 ? 'ocorrência' : 'ocorrências'}.`)
 ws.close()
 await new Promise(ok => { chrome.once('exit', ok); chrome.kill() })
 rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })

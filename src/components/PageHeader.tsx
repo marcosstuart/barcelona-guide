@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { Photo } from '../data/types'
+import { glue } from '../lib'
 import { Credit, Icon, Picture, SaveButtons, ShareButton } from './ui'
 
 export type Crumb = { to: string; label: string }
@@ -31,14 +32,14 @@ export type PageHeaderProps = {
   children?: ReactNode
 }
 
-/** Linha de ações, igual em todas as fichas. */
+/** Linha de ações, igual em todas as fichas. A principal vem primeiro, para caber na primeira tela do celular. */
 export function Actions({ id, title, trip, maps, anchor }: ActionsProps) {
   return (
     <div className="acts">
+      {trip && <Link className="btn" to={trip.to}><Icon name={trip.kind === 'lugar' ? 'plus' : 'trip'} />{trip.kind === 'lugar' ? 'Acrescentar à minha viagem' : 'Adaptar em Minha viagem'}</Link>}
       <SaveButtons id={id} name={title} />
       <ShareButton title={title} anchor={anchor} />
       {maps && <a className="btn btn-quiet acts-maps" href={maps} target="_blank" rel="noreferrer"><Icon name="out" />Abrir no Google Maps</a>}
-      {trip && <Link className="btn" to={trip.to}><Icon name={trip.kind === 'lugar' ? 'plus' : 'trip'} />{trip.kind === 'lugar' ? 'Acrescentar à minha viagem' : 'Adaptar em Minha viagem'}</Link>}
     </div>
   )
 }
@@ -62,7 +63,7 @@ export function PageHeader({ title, sub, rating, crumbs, backTo, photo, cover, a
       {photo && <figure className="ph-photo"><Picture photo={photo} sizes="100vw" eager /></figure>}
       <div className="wrap ph-head">
         <h1>{title}</h1>
-        {sub && <p className="ph-sub">{sub}</p>}
+        {sub && <p className="ph-sub">{typeof sub === 'string' ? glue(sub) : sub}</p>}
         {rating && <p className="ph-rating">{rating}</p>}
         {photo && <Credit photo={photo} />}
         {actions && <Actions {...actions} />}

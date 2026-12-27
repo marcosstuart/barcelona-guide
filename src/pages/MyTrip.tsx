@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Icon } from '../components/ui'
-import { useTitle } from '../lib'
+import { glue, useTitle } from '../lib'
 import { costText, dayChanges, downgrade, fewerDays, forget, isoDate, lastDate, mark, orderMode, organise, outdated, patchTrip, plan, progress, putOff, restore, today, upgrade } from '../planner/engine'
 import { decodeTrip, saveTrip, tripUrl, useTrip } from '../planner/store'
 import type { Plan, Trip } from '../planner/types'
@@ -207,7 +207,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
     <div className="mv mve">
       <div className="mv-screen">
         <PageHeader title={readOnly ? trip.name : <Name trip={trip} apply={apply} />} crumbs={crumbs} backTo="/minha-viagem"
-          sub={<>{dateRange(trip.date, end)} · {summary}</>}>
+          sub={glue(`${dateRange(trip.date, end)} · ${summary}`)}>
           {readOnly && <Notice title="Viagem compartilhada.">Salve para poder editar. <span className="actions"><button type="button" className="btn" onClick={keep}>Salvar nas minhas viagens</button></span></Notice>}
           {!readOnly && <p className="mv-editing"><button type="button" className="btn" onClick={finish}><Icon name="check" />Concluir</button> <span>Você está editando. Cada mudança é salva na hora.</span></p>}
         </PageHeader>
@@ -253,7 +253,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
               {(trip.people ?? 1) > 1 && !p.cost.eur && <small>Nenhum ingresso com preço entra na conta: o total não muda com o número de adultos.</small>}
             </label>
           )} />
-          <ExportActions trip={trip} plan={p} readOnly={readOnly} say={say} share={share}>
+          <ExportActions quiet={!readOnly} trip={trip} plan={p} readOnly={readOnly} say={say} share={share}>
             {!readOnly && (
               <>
                 <button type="button" className="btn btn-quiet" aria-expanded={settings} aria-controls="mv-settings" onClick={() => setSettings(!settings)}><Icon name="sliders" />Ajustes</button>

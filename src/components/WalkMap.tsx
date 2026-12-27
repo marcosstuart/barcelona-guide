@@ -75,7 +75,7 @@ function PartMap({ part, fora = [], car, place, day, itemsOf }: { part: Part; fo
   )
 }
 
-/** Mapa e percurso das fichas que se percorrem na rua. Os dados vêm com a ficha; o mapa só carrega ao chegar perto da tela. */
+/** Mapa e percurso das fichas que se percorrem na rua. Os dados vêm com a ficha; o mapa só carrega a pedido. */
 export function WalkMap({ walk, place, url, sights, extras, seeOn }: Props) {
   const car = walk.modo === 'carro', many = walk.partes.length > 1
   const itemsOf = (p: WalkPoint): Item[] => {

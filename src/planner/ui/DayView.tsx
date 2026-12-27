@@ -5,11 +5,12 @@ import { Notice } from '../../components/Notice'
 import { TransitSteps } from '../../components/TransitSteps'
 import { Block8, Icon } from '../../components/ui'
 import { addDay, addStop, autoMinutes, bases, closedOn, dayAdvice, dropAct, fixes, freeOrder, keepOrder, museumPlaces, orderNote, places, isTime, mark, moveStop, moveToDay, optionPrice, orderMode, orderNotes, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
+import { glue } from '../../lib'
 import { mapDay } from '../export'
 import { QuietMark } from '../../components/StateMark'
 import type { PlanDay, State, Trip } from '../types'
 import AddPlace from './AddPlace'
-import { CostBox, Draft, StateMark, Warns, baseLabel, baseName, inText, dur, shortDate, howName, legExtra, placeName, visitsOf, type Apply, type LegRow, type VisitRow } from './common'
+import { CostBox, Draft, Moves, StateMark, Warns, baseLabel, baseName, inText, dur, shortDate, howName, legExtra, placeName, visitsOf, type Apply, type LegRow, type VisitRow } from './common'
 
 /** Na linha do dia, o que é seguro leva só o sinal; a palavra fica para o que é estimado, desconhecido ou mudado por você. */
 const Mark = ({ state }: { state: State }) => (state === 'ajustado' ? <StateMark state={state} /> : <QuietMark state={state} />)
@@ -50,7 +51,7 @@ export function Leg({ row }: { row: LegRow }) {
       <div className="mv-body">
         <p className="mv-line"><strong>{row.how === 'desconhecido' ? 'Trecho sem ligação conhecida' : `${howName[row.how] ?? 'Deslocamento'}, ${dur(row.min)}`}</strong> <Mark state={row.state} /></p>
         <p className="mv-sub">{row.from} → {row.to}</p>
-        {legExtra(row) && <p className="mv-sub">{legExtra(row)}</p>}
+        {legExtra(row) && <p className="mv-sub">{glue(legExtra(row))}</p>}
         {row.nota && <p className="mv-sub">No roteiro: {row.nota}</p>}
         <p className="mv-maplink"><a href={row.mapa} target="_blank" rel="noreferrer">Abrir no mapa<span className="sr">: {row.from} até {row.to}</span></a></p>
         {(row.detail || row.alt) && (
@@ -339,7 +340,7 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
         )}
         {moved.length > 0 && (
           <div className="notice notice-dica mv-moved" role="status">
-            <strong>{byRoute ? 'Mudei a ordem para encurtar o percurso.' : moved.every(x => x.day === i && x.from === i) ? 'Mudei a ordem deste dia.' : 'Mudei paradas de dia.'}</strong>{moved.length === 1 ? ` ${moved[0].txt}` : <ul>{moved.map(x => <li key={x.k}>{x.txt}</li>)}</ul>}
+            <strong>{byRoute ? 'Mudei a ordem para encurtar o percurso.' : moved.every(x => x.day === i && x.from === i) ? 'Mudei a ordem deste dia.' : 'Mudei paradas de dia.'}</strong> <Moves list={moved} />
             {!readOnly && <span className="actions"><button type="button" className="btn" onClick={() => apply(t => keepOrder(t), 'A viagem voltou à sua ordem, e o planejador não a muda mais sozinho. Os avisos de horário aparecem em cada parada.')}>Manter minha ordem</button></span>}
           </div>
         )}

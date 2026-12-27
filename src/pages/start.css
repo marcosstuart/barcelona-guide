@@ -52,8 +52,9 @@
 .today-from { display: grid; grid-template-columns: 1fr 1fr; max-width: 420px; border: 1px solid var(--line-strong); border-radius: var(--r); overflow: hidden; }
 .today-from button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px; border: 0; background: var(--field); font-weight: 550; }
 .today-from button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.today-from button + button { border-left: 1px solid var(--line-strong); }
 .today-from button:focus-visible { outline-offset: -4px; }
-.today-from + .fine { margin: 10px 0 0; }
+.today-from ~ .fine { margin: 10px 0 0; }
 .today .here-box { max-width: 560px; margin-top: 10px; }
 .today > .fine { margin: 8px 0 0; }
 .today-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -69,7 +70,8 @@
 .today .grp { margin-top: 40px; padding-top: 18px; }
 .today .grp h2 { font-size: 1.6rem; }
 .today .grp .rows { margin-top: 14px; }
-.today .card-sum { font-weight: 550; -webkit-line-clamp: 4; }
+/* Em "hoje", a linha diz o que está aberto agora; em "Perto" é o resumo do lugar, como nas outras listas. */
+.today:not(.near) .card-sum { font-weight: 550; -webkit-line-clamp: 4; }
 .today .today-from { margin-top: 14px; }
 .today > section:first-child { margin-top: 0; }
 .day-trip { margin-top: 28px; }
@@ -106,4 +108,3 @@
 .agenda-list .agenda-facts { margin-top: -6px; color: var(--soft); font-size: .9375rem; }
 .grp > .fine { margin-top: 16px; }
 
-.agenda-stale { border: 1px solid var(--clay); border-left-width: 4px; padding: 12px 14px; border-radius: 6px; margin: 12px 0; }

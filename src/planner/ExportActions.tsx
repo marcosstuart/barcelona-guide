@@ -36,8 +36,8 @@ const wait = (ms: number) => new Promise(done => setTimeout(done, ms))
 const INSIDE_APP = { title: 'Abra no Safari.', bad: true as const, text: 'Este navegador não deixa salvar nem enviar arquivos. Copie o link da viagem em “Compartilhar o link”, abra-o no Safari e tente de novo por lá.' }
 const FAILED = { title: 'Não foi possível criar os arquivos.', bad: true as const, text: 'Confira a internet e tente de novo.' }
 
-export default function ExportActions({ trip, plan, readOnly, say, share, children }: {
-  trip: Trip; plan: Plan; readOnly: boolean; /** Mostra o resultado no aviso da página */ say: (text: string) => void; share: () => void
+export default function ExportActions({ trip, plan, readOnly, say, share, quiet, children }: {
+  trip: Trip; plan: Plan; readOnly: boolean; /** Mostra o resultado no aviso da página */ say: (text: string) => void; share: () => void; /** Botão secundário: na edição, o principal é "Concluir" */ quiet?: boolean
   /** Os outros botões da fileira */
   children?: ReactNode
 }) {
@@ -154,7 +154,7 @@ export default function ExportActions({ trip, plan, readOnly, say, share, childr
   return (
     <>
       <div className="mv-actions">
-        <button ref={toggle} type="button" className="btn" aria-expanded={open} aria-controls="mv-send" onClick={() => setOpen(!open)}><Icon name="share" />Enviar ou baixar</button>
+        <button ref={toggle} type="button" className={quiet ? 'btn btn-quiet' : 'btn'} aria-expanded={open} aria-controls="mv-send" onClick={() => setOpen(!open)}><Icon name="share" />Enviar ou baixar</button>
         {children}
       </div>
       <div id="mv-send" className="mv-send" role="group" aria-label="Enviar ou baixar a viagem" hidden={!open}

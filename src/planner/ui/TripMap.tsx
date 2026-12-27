@@ -1,18 +1,10 @@
-import { Component, Suspense, lazy, type ReactNode } from 'react'
+import LazyMap from '../../components/LazyMap'
 import type { Line, Pin } from '../../components/MapView'
 import type { PlanDay } from '../types'
 import { dayColours } from '../../gmaps'
 import { visitsOf } from './common'
 
-const MapView = lazy(() => import('../../components/MapView'))
-
 export { dayColours }
-
-class MapGuard extends Component<{ children: ReactNode }, { bad: boolean }> {
-  state = { bad: false }
-  static getDerivedStateFromError() { return { bad: true } }
-  render() { return this.state.bad ? <p className="fine">Não foi possível mostrar o mapa. Sem internet ele não carrega; a programação ao lado continua valendo.</p> : this.props.children }
-}
 
 /** Marcadores que cairiam uns sobre os outros viram um só ("3·4"); a base some quando está em cima de uma parada. */
 const tidy = (pins: Pin[]) => {
@@ -51,11 +43,7 @@ export default function TripMap({ days, day, selected, onSelect }: { days: PlanD
   return (
     <div className="mv-map">
       <div className="mv-map-box">
-        <MapGuard key={key}>
-          <Suspense fallback={<p className="loading">Carregando o mapa…</p>}>
-            <MapView key={key} label={day ? `Mapa do dia ${day.i + 1}` : 'Mapa da viagem'} pins={shown} lines={lines} selected={on} onSelect={onSelect} fitAll labelZoom={16} />
-          </Suspense>
-        </MapGuard>
+        <LazyMap redraw={key} label={day ? `Mapa do dia ${day.i + 1}` : 'Mapa da viagem'} pins={shown} lines={lines} selected={on} onSelect={onSelect} fitAll labelZoom={16} />
       </div>
       <p className="mv-map-note">{day ? `Números na ordem das visitas; S é a saída, D é onde se dorme${hidden.length ? ` (aqui, junto da parada ${hidden[0].at.label.replace(/·/g, ' e ')})` : ''}. Linhas retas, só para orientar.` : 'O número e a cor indicam o dia.'}</p>
     </div>

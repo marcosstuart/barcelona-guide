@@ -18,7 +18,8 @@
 .finder .count + .fine { margin-top: 4px; }
 .finder-cited { margin-top: clamp(32px, 4vw, 56px); padding-top: 14px; border-top: 3px solid var(--ink); }
 .finder-cited h2 button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.finder-cited h2 button span { margin-left: auto; color: var(--clay); }
+.finder-cited h2 button .icon { margin-left: auto; width: 20px; height: 20px; color: var(--clay); }
+.finder-cited h2 button[aria-expanded='true'] .icon { transform: rotate(180deg); }
 .finder h2 small { font: 500 1rem var(--text); color: var(--soft); }
 .finder section > .btn { margin-top: 10px; }
 .finder-ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }

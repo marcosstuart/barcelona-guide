@@ -8,6 +8,8 @@
 .mv-st-desconhecido i { width: 14px; height: 14px; border: 1px dotted var(--ink); font: 700 11px/12px var(--text); font-style: normal; text-align: center; color: var(--ink); }
 .mv-st-desconhecido i::before { content: '?'; }
 .mv-st-ajustado i { width: 0; height: 0; border: 6px solid transparent; border-top: 0; border-bottom: 11px solid var(--clay); }
+/* Nas fichas já há um espaço antes: sem recuo quando o sinal cai na linha de baixo. */
+:is(.info-fact, .wk-sum) > .mv-st:not(.mv-quiet) { margin-left: 0; }
 /* Versão discreta das fichas: a palavra só aparece na legenda e no que é estimado. */
 .mv-quiet { gap: 6px; font-weight: 400; }
 .mv-quiet.mv-st-confirmado i { width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--sea); }

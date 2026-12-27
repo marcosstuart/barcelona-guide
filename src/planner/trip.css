@@ -133,7 +133,7 @@
 .mv-nofit-do { display: flex; flex-wrap: wrap; gap: 8px; }
 .mv-nofit-do .btn { min-height: 44px; }
 .mv-moveday { min-height: 44px; max-width: 100%; width: 128px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--field); color: var(--ink); font-size: 1rem; }
-.mv-changes, .mv-version { margin: 12px 0 16px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: var(--r); }
+.mv-changes, .mv-version { margin: 12px 0 16px; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--sand); }
 .mv-changes p, .mv-version p { margin: 0 0 8px; }
 .mv-changes li { padding-block: 4px; }
 .mv-day-head .gmaps { margin: 12px 0; }
@@ -213,7 +213,7 @@
 
 /* Ações da viagem: alturas iguais; no celular, "Enviar ou baixar" ocupa a linha. As ações de gerir o dia vêm depois da lista. */
 .mv-actions .btn { min-height: 48px; }
-@media (max-width: 599px) { .mv-actions > .btn:first-child { flex: 1 0 100%; } }
+@media (max-width: 599px) { .mv-actions > .btn:first-child, .mv-actions > .btn:nth-child(2):last-child { flex: 1 0 100%; } }
 .mv-day-manage { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
 .mv-kml-how { margin-top: 8px; }
 .mv-more .mv-people { margin-top: 12px; }
@@ -227,6 +227,8 @@
 .mvu-body { padding: 14px 16px 16px; overflow-wrap: anywhere; }
 .mvu-body h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
 .mvu-body h3 .block8 { flex: none; }
+.mvu-body h3 { margin: -5px 0 0; }
+.mvu-body h3 a { padding-block: 11px; }
 .mvu-body p { margin: 0 0 8px; }
 .mvu-when { font-weight: 650; color: var(--sea); }
 .mvu-time { font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
@@ -238,6 +240,9 @@
 .mvu-leg small { display: block; color: var(--soft); }
 .mv-editing { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 12px 0 0; }
 
+/* Na linha da parada, uma nota é só uma observação: sem caixa, para o que pede atenção se destacar. */
+.mv-row .notice-dica { padding: 0 0 0 12px; border: 0; border-left: 3px solid var(--line-strong); border-radius: 0; background: none; font-size: .9375rem; }
+
 /* Partida e chegada do dia, e a nota de mudança de ordem */
 .mv-ends { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
 .mv-ends-fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 4px 0 8px; }
@@ -245,6 +250,7 @@
 .mv-moved .actions { display: block; margin-top: 10px; }
 .mv-moved ul { margin: 6px 0 0; padding: 0; list-style: none; }
 .mv-moved li + li { margin-top: 6px; }
+.mv-moved ul + .mv-moved-back { display: block; margin-top: 8px; }
 .mv-kept { margin-top: 12px; }
 .mv-order { border: 0; padding: 0; margin: 0; min-width: 0; grid-column: 1 / -1; display: grid; gap: 4px; }
 .mv-order legend { padding: 0; font-size: .875rem; color: var(--soft); margin-bottom: 4px; }

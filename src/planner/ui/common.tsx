@@ -84,6 +84,8 @@ export const howName = { 'a-pe': 'A pé', carro: 'De carro', transporte: 'Transp
 export type LegRow = Extract<Row, { type: 'leg' }>
 /** O que o texto do trecho acrescenta ao título (que já diz o meio e o tempo). */
 export const legExtra = (r: LegRow) => (r.text ?? '').replace(`${howName[r.how]}, ${dur(r.min)}`, '').replace(/^ · /, '')
+/** As frases que explicam a mudança de ordem: uma corre no texto, várias viram lista. Igual na leitura e na edição. */
+export const Moves = ({ list }: { list: { k: string; txt: string }[] }) => (list.length === 1 ? <>{list[0].txt}</> : <ul>{list.map(x => <li key={x.k}>{x.txt}</li>)}</ul>)
 export type VisitRow = Extract<Row, { type: 'visit' }>
 export const visitsOf = (d: PlanDay) => d.rows.filter((r): r is VisitRow => r.type === 'visit')
 export const countStops = (t: Trip) => t.days.reduce((n, d) => n + d.stops.length, 0)

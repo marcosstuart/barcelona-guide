@@ -7,7 +7,7 @@ import { Notice } from '../../components/Notice'
 import { PageHeader } from '../../components/PageHeader'
 import { Block8, Icon, Picture } from '../../components/ui'
 import { museumPhoto } from '../../data/museums'
-import { heroOf, setSeen, useSaved, useTitle } from '../../lib'
+import { glue, heroOf, setSeen, useSaved, useTitle } from '../../lib'
 import ExportActions from '../ExportActions'
 import { costText, dayAdvice, lastDate, orderNotes, outdated, plan } from '../engine'
 import { mapDay } from '../export'
@@ -17,7 +17,7 @@ import { seenId, todayFor } from '../use'
 import PrintView from './PrintView'
 import StoreNotice from './StoreNotice'
 import TripMap, { dayColours } from './TripMap'
-import { CostBox, countStops, dateRange, dur, howName, inText, legExtra, placeName, shortDate, visitsOf, type LegRow, type VisitRow } from './common'
+import { CostBox, Moves, countStops, dateRange, dur, howName, inText, legExtra, placeName, shortDate, visitsOf, type LegRow, type VisitRow } from './common'
 import { safe, sessionKey, useNow, useOnline, useShare } from './hooks'
 
 /** Viagens abertas desde que a página carregou: ao voltar de uma ficha, fica o dia em que se estava; ao abrir ou recarregar, é o de hoje. */
@@ -73,7 +73,7 @@ const Leg = ({ row }: { row: LegRow }) => {
   return (
     <li className="mvu-leg">
       <Icon name="arrow" />
-      <p>{row.how === 'desconhecido' ? 'Trecho sem ligação conhecida: confira antes de sair' : alone ? more : `${howName[row.how]}, ${row.state === 'estimado' ? 'cerca de ' : ''}${dur(row.min)}`}{more && !alone && <small>{more}</small>}</p>
+      <p>{row.how === 'desconhecido' ? 'Trecho sem ligação conhecida: confira antes de sair' : alone ? glue(more) : `${howName[row.how]}, ${row.state === 'estimado' ? 'cerca de ' : ''}${dur(row.min)}`}{more && !alone && <small>{glue(more)}</small>}</p>
     </li>
   )
 }
@@ -178,7 +178,7 @@ export default function UseView({ trip }: { trip: Trip }) {
                     <DayRoute day={mapDay(trip, d)} of={`dia ${day + 1}`} label="Abrir este dia no Google Maps" fold />
                     {td?.day === day && !next && visitsOf(d).length > 0 && <Notice>Não falta nenhuma parada por hoje.</Notice>}
                     {advice && <Notice kind="dica" title="Conselho do roteiro">{advice}</Notice>}
-                    {moved.length > 0 && <Notice kind="dica" title="A ordem mudou.">{moved.map(x => x.txt).join(' ')} Para voltar à sua, toque em {edit}.</Notice>}
+                    {moved.length > 0 && <div className="mv-moved"><Notice kind="dica" title={moved.every(x => x.day === d.i && x.from === d.i) ? 'A ordem deste dia mudou.' : 'Há paradas que mudaram de dia.'}><Moves list={moved} /> <span className="mv-moved-back">Para voltar à sua ordem, toque em {edit}.</span></Notice></div>}
                     {general.map(w => <Notice key={w.text} kind="atencao">{w.text}</Notice>)}
                   </header>
                   {!d.rows.length && <Notice title="Este dia ainda está vazio.">Para pôr lugares, toque em {edit}.</Notice>}

@@ -14,11 +14,36 @@
 @media (min-width: 1024px) { .to-top { right: 4px; bottom: 16px; width: 40px; border: 1px solid var(--line-strong); border-radius: var(--r); } }
 
 /* Mapa a carregar */
-.map-ask { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; padding: 16px; text-align: center; background: #e9e1d2; }
+.map-ask { color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; padding: 16px; text-align: center; background: #e9e1d2; }
 .map-ask p { margin: 0; }
 .map-ask .btn { min-height: 44px; }
 .map-wait { display: grid; place-items: center; width: 100%; height: 100%; margin: 0; background: #e9e1d2; color: var(--soft); }
 .map.map-loading::before { content: 'Carregando o mapa…'; position: absolute; z-index: 450; left: 50%; top: 50%; padding: 6px 12px; border-radius: var(--r); background: var(--paper); color: var(--soft); font-size: .875rem; transform: translate(-50%, -50%); pointer-events: none; }
+
+/* Antes de abrir o mapa: um convite baixo, sem os controles e a legenda do que ainda não está na tela. */
+:is(.mb-map, .where-map, .home-map, .mv-map-box):has(.map-ask) { height: 208px; }
+.mb-map:has(.map-ask) ~ :is(.mb-all, .wk-pick, .legend), .mv-map-box:has(.map-ask) ~ .mv-map-note { display: none; }
+.wk .mb-map:has(.map-ask) { border-radius: var(--r); }
+.sea .map-ask p { max-width: none; font-size: 1rem; }
+.sea .map-ask .fine { font-size: .875rem; }
+/* No celular, a folha cobre o pé do mapa: o crédito do OpenStreetMap sobe para continuar à vista. */
+@media (max-width: 1023px) and (min-height: 501px) { .mapper .leaflet-bottom { bottom: 236px; } }
+
+/* A lista de regiões repete a barra das seções. */
+.paged .jump-parts { display: none; }
+/* Lista que já abre com o filete da seção: o primeiro item não traz outro. */
+.grp > h2.sr + .dish { margin-top: 0; padding-top: 14px; border-top: 0; }
+/* Quatro cartões: quatro colunas, sem um sozinho na segunda linha. */
+@media (min-width: 1240px) { .cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* "antecipadamente" não cabia na coluna dos títulos. */
+@media (min-width: 1240px) { .tips-page .sec-in { grid-template-columns: minmax(0, 1.3fr) minmax(0, 2.4fr); } }
+/* Calendário: resumos por inteiro em todos os meses, e não só nos que trazem "Você vê". */
+.cal .card-sum { -webkit-line-clamp: 6; }
+/* Trilha comprida: termina em reticências, não num corte seco. */
+@media (max-width: 599px) {
+  .crumbs > span:last-child a { display: block; min-height: 0; padding-block: 0; line-height: 44px; }
+  .acts-on { display: none; }
+}
 
 /* Itens compridos: a primeira frase resume. */
 .sight-body p.sight-key { font: 550 1.125rem/1.5 var(--text); }

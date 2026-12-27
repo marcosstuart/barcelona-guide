@@ -61,7 +61,7 @@ export default function Search() {
       {cited.length > 0 && (
         <section aria-labelledby="h-citado" className="finder-cited">
           <h2 id="h-citado">{main.length > 0
-            ? <button type="button" aria-expanded={open} aria-controls="citado" onClick={() => setCites(!cites)}>Também citado em <small>{cited.length}</small><span aria-hidden="true">{open ? '−' : '+'}</span></button>
+            ? <button type="button" aria-expanded={open} aria-controls="citado" onClick={() => setCites(!cites)}>Também citado em <small>{cited.length}</small><Icon name="chevron" /></button>
             : <>Citado em <small>{cited.length}</small></>}</h2>
           <div id="citado" hidden={!open}>{open && <Hits list={cited} />}</div>
         </section>
