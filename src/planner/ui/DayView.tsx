@@ -274,10 +274,10 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
     } catch { return { list: [], order: false } }
   }, [trip, i, readOnly, past, props.hoje])
   const reorder = () => {
-    let same = false, left: ReturnType<typeof fixes> = []
-    apply(t => { const r = organise(t, i, props.hoje); same = r === t; left = fixes(r, i, props.hoje); return r }, () => {
+    let same = false, left: ReturnType<typeof fixes> = [], note = ''
+    apply(t => { const r = organise(t, i, props.hoje); same = r === t; left = fixes(r, i, props.hoje); note = orderNote(r, i) ?? ''; return r }, () => {
       const how = left.map(f => f.actions[0].label).join('; ')
-      return `${same ? (left.length ? `A ordem não resolve os horários do dia ${i + 1}.` : `Nada mudou: nenhuma outra ordem melhora o dia ${i + 1} o bastante, sem mexer no que você marcou ou bloqueou.`) : `Dia ${i + 1} reorganizado.`}${how ? ` ${same ? 'O que resolve' : 'Ainda falta'}: ${how}. Os botões estão na linha de cada parada.` : ''}`
+      return `${same ? (left.length ? `A ordem não resolve os horários do dia ${i + 1}.` : `Nada mudou: nenhuma outra ordem resolve os horários do dia ${i + 1}, sem mexer no que você marcou ou bloqueou.`) : `Dia ${i + 1}: ${note || 'mudei a ordem para os horários fecharem.'}`}${how ? ` ${same ? 'O que resolve' : 'Ainda falta'}: ${how}. Os botões estão na linha de cada parada.` : ''}`
     })
   }
   const inTrip = new Set(trip.days.flatMap(d => d.stops.map(s => s.p)))

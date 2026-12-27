@@ -23,6 +23,8 @@ export type AgendaEvent = {
   from: string; to: string
   /** Quando não é todos os dias do período: os dias certos */
   dates?: string[]
+  /** Dias do período em que não acontece (fechado) */
+  except?: string[]
   time?: string; place: string; price?: string
   /** Uma ou duas frases, com palavras do guia */
   text: string
@@ -31,13 +33,19 @@ export type AgendaEvent = {
   /** Newsletter de onde veio a pista */
   source: string
 }
-export const agenda = agendaJson as { updated: string; events: AgendaEvent[] }
+/** updated: última vez que a lista mudou. checked: última vez que as atividades foram conferidas nas páginas oficiais, com ou sem mudança. */
+export const agenda = agendaJson as { updated: string; checked?: string; events: AgendaEvent[] }
+
+/** A lista é conferida às segundas e quintas. Passados mais de STALE_DAYS dias sem conferência, a página avisa. */
+export const STALE_DAYS = 7
+export const daysSince = (date: string, today: string) => Math.round((new Date(`${today}T12:00:00Z`).getTime() - new Date(`${date}T12:00:00Z`).getTime()) / 864e5)
+export const isStale = (checked: string, today: string) => daysSince(checked, today) > STALE_DAYS
 
 const noon = (date: string) => new Date(`${date}T12:00:00Z`)
 export const addDays = (date: string, n: number) => new Date(noon(date).getTime() + n * 864e5).toISOString().slice(0, 10)
 const short = (date: string) => new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(noon(date)).replace('.', '')
 
-export const happensOn = (e: AgendaEvent, date: string) => (e.dates ? e.dates.includes(date) : e.from <= date && date <= e.to)
+export const happensOn = (e: AgendaEvent, date: string) => !e.except?.includes(date) && (e.dates ? e.dates.includes(date) : e.from <= date && date <= e.to)
 
 /** O fim de semana que vale para esta data: sábado e domingo; num domingo, só o próprio dia. */
 export function weekendOf(date: string): string[] {
@@ -56,11 +64,24 @@ export const byType = (events: AgendaEvent[]) =>
 
 /** "só hoje", "só em 31 dez", "29 dez e 5 jan", "até 6 jan", "de 2 a 5 jan" — visto a partir de `today`. */
 export function whenText(e: AgendaEvent, today: string): string {
-  if (e.dates) { const left = e.dates.filter(d => d >= today); return left.map(d => (d === today ? 'hoje' : short(d))).join(' e ') }
+  const list = (l: string[]) => l.map(d => (d === today ? 'hoje' : short(d))).join(', ').replace(/, ([^,]*)$/, ' e $1')
+  if (e.dates) return list(e.dates.filter(d => d >= today))
   if (e.from === e.to) return e.from === today ? 'só hoje' : `só em ${short(e.from)}`
   if (e.to === today) return 'último dia hoje'
-  return e.from > today ? `de ${short(e.from)} a ${short(e.to)}` : `até ${short(e.to)}`
+  const off = (e.except ?? []).filter(d => d >= today && d <= e.to)
+  return `${e.from > today ? `de ${short(e.from)} a ${short(e.to)}` : `até ${short(e.to)}`}${off.length ? `, menos ${list(off)}` : ''}`
 }
+
+/** A linha de fatos de uma atividade. O que a página oficial não diz aparece como "não informado", nunca como suposição. */
+export const factsOf = (e: AgendaEvent, today: string): string[] => [whenText(e, today), e.time ?? 'horário não informado', e.place, e.price ?? 'preço não informado']
+
+/** As atividades que ainda não venceram, vistas de `today`. */
+export const liveEvents = (events: AgendaEvent[], today: string) => events.filter(e => e.to >= today && (!e.dates || e.dates.some(d => d >= today)))
+
+/** O que dizer quando não há nada para mostrar: sem atividades anotadas no período, ou sem nenhuma na agenda. */
+export const emptyText = (label: string, anyLive: boolean) => anyLive
+  ? `O guia não tem nenhuma atividade anotada ${label}. Isso não quer dizer que a cidade esteja parada: veja a programação oficial em barcelona.cat/agenda ou escolha outro dia.`
+  : 'O guia não tem nenhuma atividade anotada para os próximos dias. A lista é feita à mão e pode estar atrasada: veja a programação oficial em barcelona.cat/agenda.'
 
 /** Os dias, a partir de hoje, em que ainda há alguma coisa anotada. */
 export const lastDay = (events: AgendaEvent[]) => events.reduce((m, e) => (e.to > m ? e.to : m), '')

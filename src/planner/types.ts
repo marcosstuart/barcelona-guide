@@ -50,7 +50,7 @@ export type Day = {
   /** O planejador mudou a ordem: como era (chaves das paradas) e o motivo, numa frase */
   mud?: { antes: string[]; txt: string }
 }
-/** Como o planejador trata a ordem das paradas: só muda por conflito real (padrão), nunca muda, ou procura o percurso mais curto. */
+/** Como o planejador trata a ordem das paradas. minha (padrão): nunca muda. rota: não muda a ordem, e cada trecho vai pelo meio mais rápido. conflito: muda só para evitar um conflito real, pela menor troca. */
 export type OrderMode = 'conflito' | 'minha' | 'rota'
 export type Trip = {
   v: 1
@@ -76,8 +76,8 @@ export type Trip = {
   done: Record<string, 'feito' | 'pulado'>
   /** Roteiro publicado de onde partiu, se houver */
   src?: string
-  /** Preferência de ordem; ausente = só muda por conflito real */
-  ordem?: 'minha' | 'rota'
+  /** Preferência de ordem. Ausente: "minha" (ou "conflito", numa viagem nascida de um roteiro do guia) */
+  ordem?: OrderMode
   /** Quantos adultos pagam ingresso; 1 quando ausente */
   people?: number
   /** Data da última edição (ms) */

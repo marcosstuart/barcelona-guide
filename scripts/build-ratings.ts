@@ -12,6 +12,8 @@
  *   + museus: o guia diz que vale para quase todo mundo ou que é a escolha mais segura, +1;
  *     faz uma ressalva (preço, depende da exposição em cartaz, visita curta), −0,5
  * As festas não recebem nota: são datas, não lugares.
+ * Lugar com menos de 100 caracteres de texto próprio também fica sem nota: não há base para avaliar, e nada é inventado.
+ * A nota é opinião do guia. Não usa nem imita avaliações de visitantes, e não vem do Google Maps, do Tripadvisor, do Michelin nem de redes sociais.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -28,7 +30,22 @@ const wide = /quase todo mundo|escolha mais segura/i
 const clamp = (n: number) => Math.min(5, Math.max(3, n))
 const praised = (text: string) => { const n = text.match(praise)?.length ?? 0; return n >= 3 ? 1 : n ? 0.5 : 0 }
 
+/** Texto mínimo para sustentar uma nota */
+export const MIN_TEXT = 100
+/** Quem fica sem nota, e por quê */
+export function unrated(): { id: string; why: string }[] {
+  const { museums } = JSON.parse(readFileSync(join(root, 'src/data/museums.json'), 'utf8')) as { museums: { id: string; text: string[]; tip: string }[] }
+  return [
+    ...beyond.filter((b) => b.categories.includes('festas')).map((b) => ({ id: b.id, why: 'é uma festa: data, não lugar' })),
+    ...[...attractions, ...beyond.filter((b) => !b.categories.includes('festas'))].filter((p) => p.description.join(' ').length < MIN_TEXT).map((p) => ({ id: p.id, why: 'texto curto demais para sustentar uma nota' })),
+    ...museums.filter((m) => `${m.text.join(' ')} ${m.tip}`.length < MIN_TEXT).map((m) => ({ id: `museu/${m.id}`, why: 'texto curto demais para sustentar uma nota' })),
+  ]
+}
 export function guideRatings(): Record<string, { stars: number }> {
+  const all = rate(), skip = new Set(unrated().map((u) => u.id))
+  return Object.fromEntries(Object.entries(all).filter(([id]) => !skip.has(id)))
+}
+function rate(): Record<string, { stars: number }> {
   const out: Record<string, { stars: number }> = {}
   const stops = itineraries.flatMap((i) => i.stops)
   for (const a of attractions) {

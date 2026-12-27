@@ -322,8 +322,9 @@ const leg = (a: string, b: string, t: number, trip: Trip, date: string, first = 
   if (inBcn(a) && inBcn(b)) {
     const w = onFoot(a, b), straight = walk(a, b) === null
     const u = D.urbano.find((x: any) => x.de === a && x.para === b)
-    if (u && w > 25 && !trip.walk) {
-      const total = u.antes + u.veic + u.depois + 5
+    // no modo "otimizar o percurso", cada trecho vai pelo meio mais rápido dos dois; nos outros, a pé até 25 min
+    const total = u ? u.antes + u.veic + u.depois + 5 : 0
+    if (u && !trip.walk && (orderMode(trip) === 'rota' ? total < w : w > 25)) {
       return { min: total, how: 'transporte', state: 'estimado', opcoes: [{ from: u.saida, line: u.linhas.join(' + '), to: u.desce, source: { line: u.fonte } }], text: `${u.linhas.join(' + ')}, desça em ${u.desce}, cerca de ${dur(total)}`, alt: `A pé seriam ${dur(w)}.`, warns: [],
         detail: `${u.descricao} No veículo: ${u.veic} min (planejador da TMB, dia útil). A pé até a parada e depois dela: ${u.antes + u.depois} min, estimados. Mais 5 min de espera, estimados${u.freq ? ` (${u.freq})` : ''}. Fim de semana, feriados e verão não verificados. Consultado em ${br(u.em)}.` }
     }
@@ -697,24 +698,30 @@ const REAL = new Set(['fechado', 'fecha-cedo', 'abre-depois', 'horario-tarde', '
 /** Conflitos reais de um dia: porta fechada, visita que passa do horário, hora marcada ou volta perdida, dia que não cabe. */
 const conflictsOf = (trip: Trip, i: number) => planDay(trip, i).warns.filter(w => w.level === 'atencao' && REAL.has(w.kind))
 const conflictCost = (trip: Trip, i: number) => conflictsOf(trip, i).reduce((n, w) => n + (PENALTY[w.kind] ?? 0), 0)
-export const orderMode = (t: Pick<Trip, 'ordem'>): OrderMode => t.ordem ?? 'conflito'
-const legsOf = (trip: Trip, i: number) => planDay(trip, i).rows.reduce((n, r) => n + (r.type === 'leg' ? r.min : 0), 0)
+/** Preferência de ordem da viagem. Sem escolha guardada: a ordem da pessoa fica sempre; numa viagem nascida de um roteiro do guia, a ordem publicada só cede a um conflito real. */
+export const orderMode = (t: Pick<Trip, 'ordem' | 'src'>): OrderMode => t.ordem ?? (t.src ? 'conflito' : 'minha')
+/** O planejador não mexe sozinho na ordem deste dia. */
+const holds = (t: Trip, i: number) => orderMode(t) !== 'conflito' || !!t.days[i]?.fixa
 const gender = (nome: string) => (/^(La |Basílica|Barceloneta|Gràcia$|Plaça|Sagrada|Casa |Fundació|Catedral)/.test(nome) ? 'a' : /^Bunkers/.test(nome) ? 'os' : /^(Montjuïc|Tibidabo|CaixaForum|CosmoCaixa)/.test(nome) ? '' : 'o')
 const article = (nome: string) => `${gender(nome)} ${nome}`.trim()
 const antesDe = (nome: string) => `antes d${gender(nome) || 'e'} ${nome}`
 /** Frase que explica a troca de ordem: o que passou para antes de quê, e o conflito que a ordem da pessoa tinha. */
-const whyMoved = (trip: Trip, i: number, before: Stop[], mode: OrderMode): string => {
+const whyMoved = (trip: Trip, i: number, before: Stop[]): string => {
   const now = trip.days[i].stops, was: Trip = { ...trip, days: trip.days.map((d, x) => (x === i ? { ...d, stops: before } : d)) }
   const ahead = (s: Stop) => { const n = now.indexOf(s), b = before.indexOf(s); return now.slice(n + 1).find(x => before.indexOf(x) >= 0 && before.indexOf(x) < b) }
-  const bad = conflictsOf(was, i), solved = bad.filter(w => !conflictsOf(trip, i).some(x => x.kind === w.kind && x.stop === w.stop))
-  const w = solved.find(x => { const s = now.find(y => y.k === x.stop); return s && ahead(s) }) ?? solved[0]
-  if (w) {
-    const reason = w.text.replace(/^[^:]+: /, '').split('. ')[0].replace(/\.$/, '').replace(/^./, c => c.toLowerCase())
+  const left = conflictsOf(trip, i), solved = conflictsOf(was, i).filter(w => !left.some(x => x.kind === w.kind && x.stop === w.stop))
+  const whose = trip.src ? 'na ordem do roteiro' : 'na sua ordem'
+  const reason = (w: Warn) => w.text.replace(/^[^:]+: /, '').split('. ')[0].replace(/\.$/, '').replace(/^./, c => c.toLowerCase())
+  // uma frase por parada que passou para antes de outra, cada uma com o conflito que a ordem da pessoa tinha
+  const said = new Set<string>(), lines: string[] = []
+  for (const w of solved) {
     const s = now.find(y => y.k === w.stop), b = s && ahead(s)
-    return s && b ? `Pus ${article(placeOf(s.p).nome)} ${antesDe(placeOf(b.p).nome)} porque, na sua ordem, ${reason}.` : `Mudei a ordem deste dia porque, na sua ordem, ${reason}.`
+    if (!s || !b || said.has(s.k)) continue
+    said.add(s.k)
+    lines.push(`Pus ${article(placeOf(s.p).nome)} ${antesDe(placeOf(b.p).nome)} porque, ${whose}, ${reason(w)}.`)
   }
-  const saved = legsOf(was, i) - legsOf(trip, i)
-  return mode === 'rota' && saved > 0 ? `Mudei a ordem deste dia para encurtar o percurso: ${dur(saved)} a menos em deslocamentos.` : 'Mudei a ordem deste dia para os horários fecharem melhor.'
+  if (lines.length) return lines.join(' ')
+  return solved[0] ? `Mudei a ordem deste dia porque, ${whose}, ${reason(solved[0])}.` : `Mudei a ordem deste dia porque, ${whose}, havia um conflito de horário.`
 }
 /** A ordem que a pessoa tinha, se a troca registada ainda vale para as paradas de hoje. */
 const userOrder = (d: Day): Stop[] | undefined => {
@@ -722,15 +729,15 @@ const userOrder = (d: Day): Stop[] | undefined => {
   if (!d.mud || d.mud.antes.length !== d.stops.length || !d.mud.antes.every(k => by.has(k)) || d.mud.antes.every((k, n) => d.stops[n].k === k)) return undefined
   return d.mud.antes.map(k => by.get(k)!)
 }
-const orderDay = (trip: Trip, i: number, keep = false, mode: OrderMode = trip.days[i].fixa ? 'minha' : orderMode(trip)) => {
-  if (mode === 'minha') return
+const orderDay = (trip: Trip, i: number, _keep = false, force = false) => {
+  if (!force && holds(trip, i)) return
   const first = userOrder(trip.days[i]) ?? trip.days[i].stops.slice()
-  arrange(trip, i, keep, mode)
+  arrange(trip, i)
   const d = trip.days[i]
   if (d.stops.every((s, n) => s === first[n]) || d.stops.length !== first.length) { delete d.mud; return }
-  d.mud = { antes: first.map(s => s.k), txt: whyMoved(trip, i, first, mode) }
+  d.mud = { antes: first.map(s => s.k), txt: whyMoved(trip, i, first) }
 }
-const arrange = (trip: Trip, i: number, keep: boolean, mode: OrderMode) => {
+const arrange = (trip: Trip, i: number) => {
   const all = trip.days[i].stops
   // o que já foi feito, e o que vinha antes disso, não muda; o que foi pulado guarda o lugar
   const done = all.reduce((n, s, j) => (trip.done[s.k] === 'feito' ? j : n), -1), still = (s: Stop, j: number) => j <= done || trip.done[s.k] === 'pulado'
@@ -738,7 +745,7 @@ const arrange = (trip: Trip, i: number, keep: boolean, mode: OrderMode) => {
   if (stops.length < 2) return
   const set = (order: Stop[]) => { let n = 0; trip.days[i].stops = all.map((s, j) => { if (still(s, j)) return s; const x = order[n]; if (x === stops[n++] || !x.rat) return x; const { rat: _rat, ...moved } = x; return moved }) }
   const okLocks = (order: Stop[]) => { const a = order.filter(s => s.lock), b = stops.filter(s => s.lock); return a.every((s, j) => s === b[j]) }
-  if (mode === 'conflito') {
+  {
     // a ordem da pessoa fica; só muda se isso tirar um conflito real, e pela menor mudança que o tire
     const c0 = conflictCost(trip, i)
     if (!c0) return
@@ -755,26 +762,7 @@ const arrange = (trip: Trip, i: number, keep: boolean, mode: OrderMode) => {
     if (stops.length <= 6) { const perm = (rest: Stop[], acc: Stop[]) => { if (!rest.length) return tryOrder(acc); rest.forEach((s, j) => perm([...rest.slice(0, j), ...rest.slice(j + 1)], [...acc, s])) }; perm(stops, []) }
     else for (let pass = 0; pass < 2; pass++) { const base = pick.slice(); for (let a = 0; a < base.length; a++) for (let b = 0; b < base.length; b++) if (a !== b) { const o = base.slice(), [x] = o.splice(a, 1); o.splice(b, 0, x); tryOrder(o) } }
     set(pick)
-    return
   }
-  const rank = new Map(keep ? (routeById(trip.src)?.dias ?? []).flatMap(d => d.paradas).map((x, n) => [x.p, n]) : [])
-  const turned = (order: Stop[]) => { if (!keep) return 0; const at = order.map(s => rank.get(s.p) ?? -1).filter(x => x >= 0); return at.reduce((n, x, a) => n + at.slice(a + 1).filter(y => y < x).length, 0) * 10 }
-  let best = stops.slice(), bestScore = score(trip, i) + turned(stops)
-  const consider = (order: Stop[]) => { if (!okLocks(order)) return; set(order); const sc = score(trip, i) + turned(order); if (sc < bestScore - 0.01) { best = order.slice(); bestScore = sc } }
-  if (stops.length <= 6) {
-    const perm = (rest: Stop[], acc: Stop[]) => { if (!rest.length) return consider(acc); rest.forEach((s, j) => perm([...rest.slice(0, j), ...rest.slice(j + 1)], [...acc, s])) }
-    perm(stops, [])
-  } else {
-    // vizinho mais próximo e depois trocas de pares
-    const from = baseKey(i ? trip.days[i - 1].sleep : trip.from), rest = stops.slice(), nn: Stop[] = []
-    let cur = from
-    while (rest.length) { rest.sort((a, b) => car(cur, a.p) - car(cur, b.p)); const s = rest.shift()!; nn.push(s); cur = s.p }
-    consider(nn)
-    for (let pass = 0; pass < 2; pass++) for (let a = 0; a < best.length; a++) for (let b = a + 1; b < best.length; b++) { const o = best.slice(); [o[a], o[b]] = [o[b], o[a]]; consider(o) }
-    // ou só uma parada mudada de lugar, com o resto na ordem do roteiro
-    if (keep) for (let pass = 0; pass < 2; pass++) for (let a = 0; a < best.length; a++) for (let b = 0; b < best.length; b++) if (a !== b) { const o = best.slice(), [x] = o.splice(a, 1); o.splice(b, 0, x); consider(o) }
-  }
-  set(best)
 }
 
 // ───────── distribuição pelos dias ─────────
@@ -802,7 +790,7 @@ const firstOpen = (t: Trip, hoje?: string) => (hoje && hoje > t.date ? Math.roun
 const evict = (trip: Trip, slots: number[], stays: (s: Stop) => boolean, onlyShut = false): [Stop, string][] => {
   const out: [Stop, string][] = []
   for (const i of slots) for (let guard = trip.days[i].stops.length; guard > 0; guard--) {
-    const d = planDay(trip, i), loose = trip.days[i].stops.filter(s => !stays(s)), strict = orderMode(trip) === 'minha' || !!trip.days[i].fixa
+    const d = planDay(trip, i), loose = trip.days[i].stops.filter(s => !stays(s)), strict = holds(trip, i)
     // quem pediu para manter a ordem fica com a parada e o aviso de horário; só sai o que está fechado o dia inteiro
     const shut = d.warns.find(w => w.kind === 'fechado' && loose.some(s => s.k === w.stop && (!strict || closedOn(trip, s, i))))
     const lost = d.warns.some(w => w.kind === 'ultima-volta' || w.kind === 'sem-partida'), over = d.warns.some(w => w.kind === 'dia-longo' && /não é viável/.test(w.text))
@@ -841,8 +829,8 @@ const repack = (t0: Trip, hoje?: string): Trip => {
   const kept = new Map<number, Stop[]>(slots.map(i => [i, trip.days[i].stops.filter(stays)]))
   const pool = slots.flatMap(i => trip.days[i].stops.filter(s => !stays(s)))
   const N = slots.length, last = trip.days.length - 1, tp = trip.mode === 'tp'
-  // fora do modo "percurso", cada dia guarda a ordem em que a pessoa pôs as paradas
-  const rank = new Map(pool.map((s, n) => [s.k, n])), asPut = (stops: Stop[]) => stops.slice().sort((a, b) => (rank.get(a.k) ?? -1) - (rank.get(b.k) ?? -1)), mine = (stops: Stop[]) => (orderMode(trip) === 'rota' ? stops : asPut(stops))
+  // cada dia guarda a ordem em que a pessoa pôs as paradas
+  const rank = new Map(pool.map((s, n) => [s.k, n])), asPut = (stops: Stop[]) => stops.slice().sort((a, b) => (rank.get(a.k) ?? -1) - (rank.get(b.k) ?? -1)), mine = asPut
   const probe = (stops: Stop[], from: string, sleep: string): Trip => ({ ...trip, from, to: sleep, days: [{ sleep, stops: mine(stops) }], done: {} })
   const ok = (stops: Stop[], from: string, sleep: string) => {
     const p = probe(stops, from, sleep)
@@ -1082,7 +1070,7 @@ export const organise = (t0: Trip, only?: number, hoje?: string): Trip => {
     const t = clone(t0)
     // é a pessoa que pede outra ordem para este dia: vale mesmo que ela tenha escolhido manter a dela
     delete t.days[only].fixa
-    orderDay(t, only, false, orderMode(t) === 'rota' ? 'rota' : 'conflito')
+    orderDay(t, only, false, true)
     if (t.days[only].prog && quality(t, only, only + 1) > quality(t0, only, only + 1) - 30) return t0
     return t.days[only].stops.every((s, j) => s.k === t0.days[only].stops[j].k) ? t0 : t
   }
@@ -1092,16 +1080,22 @@ export const organise = (t0: Trip, only?: number, hoje?: string): Trip => {
   return best.q <= quality(t0, open) - 5 ? best.t : t0
 }
 /** O que mudou de dia ou saiu da viagem entre duas versões dela, para dizer a quem reorganizou. */
-export const dayChanges = (a: Trip, b: Trip): { moved: { from: number; to: number; p: string[] }[]; out: string[] } => {
-  const moved: { from: number; to: number; p: string[] }[] = []
+export const dayChanges = (a: Trip, b: Trip): { moved: { from: number; to: number; p: string[]; why: string }[]; out: string[]; order: { day: number; txt: string }[] } => {
+  const moved: { from: number; to: number; p: string[]; why: string }[] = []
+  const legs = (t: Trip) => t.days.reduce((n, _, i) => n + planDay(t, i).rows.reduce((m, r) => m + (r.type === 'leg' ? r.min : 0), 0), 0), saved = legs(a) - legs(b)
+  // o motivo de cada mudança de dia: o conflito que a parada tinha no dia de origem ou, sem conflito, o que a viagem ganhou
+  const general = saved > 0 ? `para encurtar os deslocamentos da viagem (${dur(saved)} a menos)` : 'para os dias ficarem mais equilibrados'
   a.days.forEach((d, from) => d.stops.forEach(s => {
     const to = b.days.findIndex(x => x.stops.some(y => y.k === s.k))
     if (to < 0 || to === from) return
-    const same = moved.find(m => m.from === from && m.to === to)
-    if (same) same.p.push(s.p); else moved.push({ from, to, p: [s.p] })
+    const w = conflictsOf(a, from).find(x => x.stop === s.k) ?? conflictsOf(a, from).find(x => !x.stop)
+    const why = w ? `porque, no dia ${from + 1}, ${w.text.replace(/^[^:]+: /, '').split('. ')[0].replace(/\.$/, '').replace(/^./, c => c.toLowerCase())}` : general
+    const same = moved.find(m => m.from === from && m.to === to && m.why === why)
+    if (same) same.p.push(s.p); else moved.push({ from, to, p: [s.p], why })
   }))
   const had = new Set(a.out.map(o => o.p))
-  return { moved, out: b.out.filter(o => !had.has(o.p)).map(o => o.p) }
+  const order = b.days.flatMap((_, day) => { const txt = orderNote(b, day); return txt && txt !== orderNote(a, day) ? [{ day, txt }] : [] })
+  return { moved, out: b.out.filter(o => !had.has(o.p)).map(o => o.p), order }
 }
 /** A mesma viagem em menos dias, se tudo couber sem criar avisos graves; senão, null. */
 const CLOSING = ['fecha-cedo', 'dentro-fecha', 'dentro-horario', 'dentro-fechado', 'fechado', 'ultima-volta']
@@ -1125,7 +1119,7 @@ export const fewerDays = (t0: Trip): Trip | null => {
 
 // ───────── criação ─────────
 const blank = (o: NewTrip): Trip => withDays({
-  v: 1, id: uid(), name: o.name?.trim() || `Viagem de ${o.date.slice(8)}/${o.date.slice(5, 7)}`, date: o.date, from: o.from, to: o.to, mode: o.mode, pace: o.pace, start: o.start ?? '09:00', lunch: o.lunch ?? true, ...(o.ordem && o.ordem !== 'conflito' ? { ordem: o.ordem } : {}),
+  v: 1, id: uid(), name: o.name?.trim() || `Viagem de ${o.date.slice(8)}/${o.date.slice(5, 7)}`, date: o.date, from: o.from, to: o.to, mode: o.mode, pace: o.pace, start: o.start ?? '09:00', lunch: o.lunch ?? true, ...(o.ordem ? { ordem: o.ordem } : {}),
   days: [], out: [], done: {}, edited: Date.now(),
 })
 const withDays = (t: Trip, n?: number): Trip => { const len = Math.max(1, Math.min(21, Math.round(Number(n)) || 1)); t.days = Array.from({ length: len }, (_, i) => ({ sleep: i === len - 1 ? t.to : 'barcelona', stops: [] as Stop[] })); return t }
@@ -1206,12 +1200,12 @@ const find = (t: Trip, k: string) => { for (let i = 0; i < t.days.length; i++) {
 const bestSpot = (t: Trip, i: number, s: Stop) => {
   let best = 0, bs = Infinity, bc = Infinity
   const after = t.days[i].stops.reduce((n, x, j) => (t.done[x.k] === 'feito' ? j + 1 : n), 0)
-  // fora do modo "percurso", a parada nova entra no fim do dia, a não ser que outro lugar na ordem evite um conflito real
-  const route = orderMode(t) === 'rota' && !t.days[i].fixa, fixed = orderMode(t) === 'minha' || !!t.days[i].fixa
+  // a parada nova entra no fim do dia; só no modo "conflito" pode entrar antes, se isso evitar um conflito real
+  const fixed = holds(t, i)
   for (let j = fixed ? t.days[i].stops.length : after; j <= t.days[i].stops.length; j++) {
     const stops = t.days[i].stops.slice(); stops.splice(j, 0, s)
-    const tt = { ...t, days: t.days.map((d, x) => (x === i ? { ...d, stops } : d)) }, sc = score(tt, i), c = route ? 0 : conflictCost(tt, i)
-    if (route ? sc < bs - 0.01 : c <= bc) { bs = sc; bc = c; best = j }
+    const tt = { ...t, days: t.days.map((d, x) => (x === i ? { ...d, stops } : d)) }, sc = score(tt, i), c = conflictCost(tt, i)
+    if (c <= bc) { bs = sc; bc = c; best = j }
   }
   return { j: best, score: bs }
 }
@@ -1288,17 +1282,17 @@ export const keepOrder = (t0: Trip, i: number): Trip => {
 export const freeOrder = (t0: Trip, i: number): Trip => {
   if (!t0.days[i]?.fixa) return t0
   const t = clone(t0); delete t.days[i].fixa
-  if (!t.days[i].lock) orderDay(t, i)
+  if (!t.days[i].lock) orderDay(t, i, false, true)
   return t
 }
 /** Muda a preferência de ordem da viagem e aplica-a aos dias abertos. */
 export const setOrder = (t0: Trip, mode: OrderMode, hoje?: string): Trip => {
   const t = clone(t0), open = firstOpen(t, hoje)
-  if (mode === 'conflito') delete t.ordem; else t.ordem = mode
+  t.ordem = mode
   t.days.forEach((d, i) => {
     delete d.fixa
     if (i < open || d.lock) return
-    if (mode === 'minha') { const was = userOrder(d); if (was) d.stops = was; delete d.mud } else orderDay(t, i)
+    if (mode === 'conflito') orderDay(t, i); else { const was = userOrder(d); if (was) d.stops = was; delete d.mud }
   })
   return t
 }

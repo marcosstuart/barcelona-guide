@@ -247,3 +247,9 @@
 .mv-moved { margin-top: 12px; }
 .mv-moved .actions { display: block; margin-top: 10px; }
 .mv-kept { margin-top: 12px; }
+.mv-order { border: 0; padding: 0; margin: 0; min-width: 0; grid-column: 1 / -1; display: grid; gap: 4px; }
+.mv-order legend { padding: 0; font-size: .875rem; color: var(--soft); margin-bottom: 4px; }
+.mv-order-opt { display: flex; gap: 12px; align-items: flex-start; min-height: 46px; padding: 8px 0; cursor: pointer; }
+.mv-order-opt input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--clay); }
+.mv-order-opt span { display: grid; gap: 2px; min-width: 0; }
+.mv-order-opt small { color: var(--soft); font-size: .875rem; line-height: 1.4; }

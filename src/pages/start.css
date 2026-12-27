@@ -107,3 +107,5 @@
 .agenda > .fine { margin-top: 16px; }
 .agenda-page > .day-block { margin-top: 20px; }
 .agenda-page > .actions { margin-top: 24px; }
+
+.agenda-stale { border: 1px solid var(--clay); border-left-width: 4px; padding: 12px 14px; border-radius: 6px; margin: 12px 0; }

@@ -156,7 +156,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
   const reorganise = () => {
     const before = current.current
     let same = false
-    if (!apply(t => { const r = organise(t, undefined, hoje); same = r === t; return r }, () => same ? 'Nada mudou: o guia não encontrou uma ordem melhor do que esta, mantendo as bases e o que você bloqueou ou marcou.' : 'Viagem reorganizada.')) return
+    if (!apply(t => { const r = organise(t, undefined, hoje); same = r === t; return r }, () => same ? 'Nada mudou: o guia não encontrou uma distribuição melhor do que esta, mantendo as bases, a sua ordem e o que você bloqueou ou marcou.' : 'Mudei paradas de dia. O que mudou e por quê está no alto da página.')) return
     setStale('')
     if (same) return
     setChanges(dayChanges(before, current.current))
@@ -272,9 +272,10 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
           )}
           {changes && (
             <section id="mv-changes" className="mv-changes" tabIndex={-1} aria-label="O que mudou">
-              <p><strong>{changes.moved.length ? 'O que mudou de dia' : changes.out.length ? 'O que mudou' : 'Só mudou a ordem dentro dos dias.'}</strong></p>
+              <p><strong>{changes.moved.length ? 'O que mudou de dia, e por quê' : 'O que mudou, e por quê'}</strong></p>
               <ul>
-                {changes.moved.map(m => <li key={`${m.from}-${m.to}`}>Do dia {m.from + 1} para o dia {m.to + 1}: {m.p.map(placeName).join(', ')}.</li>)}
+                {changes.moved.map(m => <li key={`${m.from}-${m.to}-${m.why}`}>Do dia {m.from + 1} para o dia {m.to + 1}: {m.p.map(placeName).join(', ')}, {m.why}.</li>)}
+                {changes.order.map(o => <li key={`o${o.day}`}>Dia {o.day + 1}: {o.txt}</li>)}
                 {changes.out.length > 0 && <li>Ficou de fora: {changes.out.map(placeName).join(', ')}. O motivo está no fim da página.</li>}
               </ul>
               <p className="actions"><button type="button" className="btn btn-quiet" onClick={undo}><Icon name="undo" />Desfazer</button><button type="button" className="btn btn-quiet" onClick={() => setChanges(null)}>Fechar</button></p>

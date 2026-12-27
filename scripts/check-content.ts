@@ -539,6 +539,8 @@ if (JSON.stringify(routeStops()) !== readFileSync(join(root, 'src/data/route-sto
     const iso = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v))
     const kinds = ['festas', 'feiras', 'musica', 'teatro', 'exposicoes', 'cinema', 'criancas', 'arlivre', 'comida']
     if (!iso(ag.updated)) fail('agenda.json: data de atualização inválida.')
+    const chk = (ag as { checked?: unknown }).checked
+    if (chk !== undefined && (!iso(chk) || chk < ag.updated)) fail('agenda.json: data de conferência inválida ou anterior à atualização.')
     const seenIds = new Set<string>()
     for (const e of ag.events) {
       const w = `agenda.json: "${e.id}"`
@@ -547,8 +549,11 @@ if (JSON.stringify(routeStops()) !== readFileSync(join(root, 'src/data/route-sto
       if (!kinds.includes(e.type as string)) fail(`${w}: tipo desconhecido "${e.type}".`)
       if (!iso(e.from) || !iso(e.to) || (e.from as string) > (e.to as string)) fail(`${w}: período inválido.`)
       if (e.dates && !(Array.isArray(e.dates) && e.dates.length && e.dates.every((d) => iso(d) && d >= (e.from as string) && d <= (e.to as string)))) fail(`${w}: dias fora do período.`)
+      if (e.except && !(Array.isArray(e.except) && e.except.every((d) => iso(d) && d >= (e.from as string) && d <= (e.to as string)))) fail(`${w}: dias de exceção fora do período.`)
+      for (const k of ['time', 'price']) if (k in e && (typeof e[k] !== 'string' || !(e[k] as string).trim())) fail(`${w}: "${k}" vazio; sem o dado, tire o campo.`)
+      if (/\b(vaga de emprego|patrocinad|cupom|desconto exclusivo)\b/i.test(`${e.title} ${e.text}`)) fail(`${w}: parece anúncio ou vaga.`)
       for (const k of ['title', 'place', 'text', 'source']) if (typeof e[k] !== 'string' || !(e[k] as string).trim()) fail(`${w}: falta "${k}".`)
-      if (typeof e.url !== 'string' || !/^https:\/\//.test(e.url) || /instagram|facebook|tiktok|twitter|x\.com|fever\.pxf/.test(e.url)) fail(`${w}: precisa de página oficial em https, sem rede social nem link de afiliado.`)
+      if (typeof e.url !== 'string' || !/^https:\/\//.test(e.url) || /instagram|facebook|tiktok|twitter|\/\/(www\.)?x\.com|fever\.pxf|[?&](utm_|aff|ref=|partner)/.test(e.url)) fail(`${w}: precisa de página oficial em https, sem rede social nem link de afiliado.`)
     }
   }
   // Nota do guia: calculada por critério fixo; o arquivo tem de ser o que o script produz hoje.

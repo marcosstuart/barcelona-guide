@@ -1,5 +1,6 @@
 {
  "updated": "2026-12-27",
+ "checked": "2026-12-27",
  "events": [
   {
    "id": "placa-de-nadal",
@@ -8,10 +9,10 @@
    "from": "2026-12-27",
    "to": "2026-12-30",
    "place": "Plaça de Catalunya",
-   "text": "Palco ao ar livre com circo, música, dança e teatro de bonecos, em vários horários ao longo do dia.",
+   "text": "Palco ao ar livre com circo, música, dança e teatro de bonecos.",
    "url": "https://www.barcelona.cat/nadal/es/navidad-en-plaza-catalunya",
    "source": "What's On Barcelona",
-   "price": "Grátis"
+   "time": "11h–14h e 17h–20h45"
   },
   {
    "id": "campanades-cap-dany",
@@ -20,7 +21,7 @@
    "from": "2026-12-31",
    "to": "2026-12-31",
    "place": "Avinguda de la Reina Maria Cristina, Montjuïc",
-   "text": "A virada oficial da cidade: cerca de vinte minutos de fogos, drones e música. Enche muito; chegue cedo.",
+   "text": "A virada oficial da cidade: cerca de vinte minutos de fogos, drones e música.",
    "url": "https://www.barcelona.cat/nadal/ca/campanades-de-cap-dany",
    "source": "What's On Barcelona",
    "time": "23h50",
@@ -46,10 +47,14 @@
    "from": "2026-12-27",
    "to": "2027-01-05",
    "place": "Plaça de Sant Jaume, Barri Gòtic",
-   "text": "O presépio da cidade, com cenas feitas à mão e inspiradas em paisagens e tradições catalãs.",
+   "text": "O presépio da cidade, com cenas tradicionais recriadas pela associação de presepistas e inspiradas na paisagem catalã.",
    "url": "https://guia.barcelona.cat/ca/detall/pessebre-tradicional-de-barcelona_99400746452.html",
    "source": "What's On Barcelona",
-   "price": "Grátis"
+   "price": "Grátis",
+   "time": "10h–20h",
+   "except": [
+    "2027-01-01"
+   ]
   },
   {
    "id": "nadal-sant-jaume",
@@ -58,34 +63,44 @@
    "from": "2026-12-27",
    "to": "2027-01-05",
    "place": "Plaça de Sant Jaume, Barri Gòtic",
-   "text": "Arte digital projetada na fachada da Prefeitura, ao anoitecer.",
+   "text": "“Postals de Nadal”: arte digital projetada nas fachadas da Prefeitura e da Generalitat, ao anoitecer.",
    "url": "https://guia.barcelona.cat/ca/detall/nadal-a-sant-jaume_1325111455.html",
    "source": "What's On Barcelona",
-   "price": "Grátis"
+   "price": "Grátis",
+   "time": "a partir das 18h30"
   },
   {
    "id": "llums-sant-pau",
    "title": "Els Llums de Sant Pau",
    "type": "festas",
    "from": "2026-12-27",
-   "to": "2027-01-10",
+   "to": "2027-01-17",
    "place": "Recinte Modernista de Sant Pau",
-   "text": "Percurso de luzes de Natal entre os pavilhões modernistas, com instalações interativas e pista de gelo.",
+   "text": "Percurso de luzes de Natal entre os pavilhões modernistas, com instalações interativas. A pista de gelo é paga à parte.",
    "url": "https://elsllumsdesantpau.com/en/",
    "source": "What's On Barcelona",
-   "price": "Pago"
+   "price": "Pago",
+   "except": [
+    "2026-12-31",
+    "2027-01-05"
+   ]
   },
   {
    "id": "nadal-palau-robert",
    "title": "Natal no Palau Robert",
    "type": "festas",
-   "from": "2026-12-27",
+   "from": "2027-01-02",
    "to": "2027-01-14",
    "place": "Palau Robert, Passeig de Gràcia",
-   "text": "Programa de Natal com concertos no jardim, cantos natalinos e oficinas para famílias.",
-   "url": "https://palaurobert.gencat.cat/ca/inici/",
+   "text": "Programação de Natal: oficina de construção para famílias (2/01), espetáculo infantil (9/01) e clube de leitura com inscrição (14/01). Confirme as vagas no site.",
+   "url": "https://palaurobert.gencat.cat/ca/detall/noticia/Activitats-de-nadal",
    "source": "What's On Barcelona",
-   "price": "Grátis"
+   "price": "Grátis",
+   "dates": [
+    "2027-01-02",
+    "2027-01-09",
+    "2027-01-14"
+   ]
   },
   {
    "id": "fira-reis-gran-via",
@@ -97,7 +112,8 @@
    "text": "Mais de 170 barracas de brinquedos, presentes feitos à mão, doces e churros, com espetáculos para famílias.",
    "url": "https://guia.barcelona.cat/ca/detall/fira-de-sant-tomas-i-reis-a-la-gran-via_99400017123.html",
    "source": "What's On Barcelona",
-   "price": "Entrada livre"
+   "price": "Entrada livre",
+   "time": "10h–21h"
   },
   {
    "id": "fira-artesans-gracia",
@@ -106,7 +122,7 @@
    "from": "2027-01-02",
    "to": "2027-01-05",
    "place": "Plaça del Diamant, Gràcia",
-   "text": "Feira pequena de bairro, com presentes e peças de artesãos e artistas locais.",
+   "text": "Feira organizada pela associação de artesãos e artistas de Gràcia.",
    "url": "https://ajuntament.barcelona.cat/comerc/es/actualidad/agenda/fira-d-artesans-de-nadal-i-reis-de-gracia-99400259757",
    "source": "What's On Barcelona",
    "price": "Entrada livre"
@@ -118,10 +134,11 @@
    "from": "2026-12-27",
    "to": "2027-01-05",
    "place": "Via Júlia, Nou Barris",
-   "text": "Feira de Natal tradicional, fora do circuito turístico: árvores, figuras de presépio, enfeites e artesanato.",
+   "text": "Feira de artesãos em Nou Barris, com atividades e oficinas infantis.",
    "url": "https://guia.barcelona.cat/en/detall/fira-de-nadal-de-via-julia_1303173352.html",
    "source": "What's On Barcelona",
-   "price": "Entrada livre"
+   "price": "Entrada livre",
+   "time": "10h–21h"
   },
   {
    "id": "nadal-al-port",
@@ -133,7 +150,7 @@
    "text": "Feira de Natal à beira do porto, com pista de gelo e espetáculos diários de luz e música.",
    "url": "https://www.portdebarcelona.cat/es/port-vell/nadal-al-port",
    "source": "What's On Barcelona",
-   "price": "Entrada livre; a pista de gelo é paga"
+   "time": "luzes e música às 18h30, 20h30 e 22h30"
   },
   {
    "id": "nadal-mnac",
@@ -144,7 +161,17 @@
    "place": "Museu Nacional d’Art de Catalunya, Montjuïc",
    "text": "Atividades de Natal para famílias: oficinas de arte, contação de histórias e teatro de bonecos.",
    "url": "https://www.museunacional.cat/en/christmas-mnac-2026",
-   "source": "What's On Barcelona"
+   "source": "What's On Barcelona",
+   "dates": [
+    "2026-12-27",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-02",
+    "2027-01-03"
+   ],
+   "time": "a partir das 10h; o fim varia conforme o dia",
+   "price": "6 €; grátis para menores de 3 anos"
   },
   {
    "id": "festival-infancia",
@@ -153,10 +180,10 @@
    "from": "2026-12-27",
    "to": "2026-12-31",
    "place": "Fira de Barcelona, Montjuïc",
-   "text": "Festival infantil com mais de 60 atividades, entre kart, ciência, cozinha e oficinas.",
+   "text": "Festival para famílias com crianças de até 12 anos, com oficinas, cozinha, experimentos de ciência, esportes e espetáculos.",
    "url": "https://festivalinfancia.com",
    "source": "What's On Barcelona",
-   "price": "Pago"
+   "price": "11 € por pessoa"
   },
   {
    "id": "jocs-ciencia",
@@ -172,7 +199,8 @@
    "dates": [
     "2026-12-29",
     "2027-01-05"
-   ]
+   ],
+   "time": "11h–14h"
   },
   {
    "id": "circ-raluy",
@@ -180,8 +208,8 @@
    "type": "teatro",
    "from": "2026-12-27",
    "to": "2027-03-14",
-   "place": "Port Vell",
-   "text": "Circo de lona com acrobacia, trapézio, mágica e humor. Veja os dias e as sessões no site.",
+   "place": "Moll de la Barceloneta, Port Vell",
+   "text": "Circo com acrobacia, trapézio, mágica e humor. Veja os dias, as sessões e a idade indicada no site.",
    "url": "https://circoraluy.com/gira/",
    "source": "What's On Barcelona",
    "price": "Pago"
@@ -193,7 +221,7 @@
    "from": "2026-12-27",
    "to": "2027-03-14",
    "place": "Vários espaços da cidade",
-   "text": "Exposições de arte digital sobre a relação entre arte, tecnologia e sociedade.",
+   "text": "Exposições e atividades de arte digital e tecnologia.",
    "url": "https://www.barcelona.cat/biennalartsdigitals/en",
    "source": "What's On Barcelona"
   },
@@ -208,7 +236,7 @@
    "url": "https://www.salarazzmatazz.com/agenda/31-12-2026-new-years-eve-razz-311226-main-room/",
    "source": "What's On Barcelona",
    "time": "a partir das 22h30",
-   "price": "Pago"
+   "price": "de 65 € a 85 €"
   },
   {
    "id": "poble-espanyol-cap-dany",
@@ -217,11 +245,11 @@
    "from": "2026-12-31",
    "to": "2026-12-31",
    "place": "Poble Espanyol, Montjuïc",
-   "text": "Festa em vários palcos, com sucessos das paradas, eletrônica e reggaeton.",
+   "text": "Festa em quatro áreas, com os sucessos mais conhecidos, contagem regressiva e uvas.",
    "url": "https://poble-espanyol.com/en/activity/new-years-eve-party/",
    "source": "What's On Barcelona",
    "time": "22h30–6h",
-   "price": "Pago"
+   "price": "a partir de 45 €"
   },
   {
    "id": "alianca-cap-dany",
@@ -230,11 +258,11 @@
    "from": "2026-12-31",
    "to": "2026-12-31",
    "place": "Casino l’Aliança, Poblenou",
-   "text": "Baile de Ano-Novo à moda antiga, com orquestra ao vivo.",
+   "text": "Baile de Ano-Novo com orquestra ao vivo.",
    "url": "https://casinoalianca.cat/gran-revetlla-de-cap-dany-2026/",
    "source": "What's On Barcelona",
    "time": "a partir das 23h30",
-   "price": "Pago"
+   "price": "de 30 € a 60 €"
   }
  ]
 }
