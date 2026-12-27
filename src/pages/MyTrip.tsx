@@ -5,14 +5,16 @@ import { PageHeader } from '../components/PageHeader'
 import { Icon } from '../components/ui'
 import { useTitle } from '../lib'
 import { costText, dayChanges, downgrade, fewerDays, forget, isoDate, lastDate, mark, organise, outdated, patchTrip, plan, progress, putOff, restore, today, upgrade } from '../planner/engine'
-import { decodeTrip, saveTrip, shareUrl, tripUrl, useTrip } from '../planner/store'
+import { decodeTrip, saveTrip, tripUrl, useTrip } from '../planner/store'
 import type { Plan, Trip } from '../planner/types'
 import DayView, { PutOff, postponeStop, stopDomId } from '../planner/ui/DayView'
-import ExportActions, { copyText } from '../planner/ExportActions'
+import ExportActions from '../planner/ExportActions'
 import StoreNotice from '../planner/ui/StoreNotice'
 import PrintView from '../planner/ui/PrintView'
 import Settings from '../planner/ui/Settings'
-import TripMap, { dayColours } from '../planner/ui/TripMap'
+import TripMap from '../planner/ui/TripMap'
+import UseView, { DayTabs, Overview } from '../planner/ui/UseView'
+import { safe, sessionKey, useNow, useOnline, useShare } from '../planner/ui/hooks'
 import { CostBox, Legend, Warns, countStops, dateRange, dur, longDate, placeName, shortDate, visitsOf, type Apply } from '../planner/ui/common'
 import '../planner/trip.css'
 import '../planner/mode.css'
@@ -52,42 +54,20 @@ export default function MyTrip() {
       ? <Problem title="Viagem não encontrada">Ela não está salva neste aparelho. Peça o link de compartilhamento a quem a criou ou escolha outra viagem.</Problem>
       : <Problem title="Link inválido">Este link de viagem está incompleto ou foi alterado. Peça um link novo.</Problem>
   }
-  return <Guard key={trip.id}><Editor trip={trip} readOnly={code !== null} /></Guard>
+  // A viagem salva abre para usar; editar é um passo à parte. A que chega por link continua só para leitura.
+  return <Guard key={trip.id}>{code === null && !params.has('editar') ? <UseView trip={trip} /> : <Editor trip={trip} readOnly={code !== null} />}</Guard>
 }
 
-/** A viagem como estava antes de a lista acrescentar um lugar: a navegação a traz, para o “Desfazer” já valer ao abrir. Só vale enquanto nada mais mudou nela. */
-const prior = (state: any, trip: Trip): Trip | undefined => (state?.antes?.id === trip.id && state.edited === trip.edited ? state.antes : undefined)
 const paceName = { rapido: 'ritmo rápido', equilibrado: 'ritmo equilibrado', tranquilo: 'ritmo tranquilo' }
-const sessionKey = (id: string) => `mv-dia-${id}`
-const safe = <T,>(fn: () => T, fallback: T) => { try { return fn() } catch (e) { console.warn(e); return fallback } }
-
-function useOnline() {
-  const [online, setOnline] = useState(() => navigator.onLine)
-  useEffect(() => {
-    const on = () => setOnline(navigator.onLine)
-    window.addEventListener('online', on)
-    window.addEventListener('offline', on)
-    return () => { window.removeEventListener('online', on); window.removeEventListener('offline', on) }
-  }, [])
-  return online
-}
-
-function useNow() {
-  const [now, setNow] = useState(() => new Date())
-  useEffect(() => {
-    const t = setInterval(() => setNow(new Date()), 60_000)
-    return () => clearInterval(t)
-  }, [])
-  return now
-}
-
 function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
   useTitle(trip.name)
   const navigate = useNavigate()
+  const { state } = useLocation()
   const now = useNow(), online = useOnline(), hoje = isoDate(now)
   const p = useMemo<Plan | null>(() => safe(() => plan(trip), null), [trip])
   const td = useMemo(() => safe(() => today(trip, now), null), [trip, now])
   const [picked, setPicked] = useState<number>(() => {
+    if (typeof state?.dia === 'number') return state.dia
     const saved = safe(() => sessionStorage.getItem(sessionKey(trip.id)), null)
     return td ? td.day : saved === null || readOnly ? 0 : Number(saved)
   })
@@ -95,21 +75,18 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
   const day = picked < 0 ? -1 : Math.min(picked, trip.days.length - 1)
   const [selected, setSelected] = useState<string | null>(null)
   const [settings, setSettings] = useState(false)
-  const { state } = useLocation()
-  const [status, setText] = useState<string>(typeof state?.aviso === 'string' ? state.aviso : '')
-  const [undoable, setUndoable] = useState(() => !!prior(state, trip))
+  const [status, setText] = useState('')
+  const [undoable, setUndoable] = useState(false)
   const setStatus = (text: string, undo = false) => { setText(text); setUndoable(undo) }
   const say = (text: string) => setStatus(text)
   const [error, setError] = useState('')
-  const [history, setHistory] = useState<Trip[]>(() => { const t = prior(state, trip); return t ? [t] : [] })
-  const [link, setLink] = useState('')
+  const [history, setHistory] = useState<Trip[]>([])
   /** O que o último “Reorganizar” mudou de dia; e o ajuste que pede para reorganizar */
   const [changes, setChanges] = useState<ReturnType<typeof dayChanges> | null>(null)
   const [stale, setStale] = useState('')
   const current = useRef(trip)
   current.current = trip
   const focusId = useRef<string | null>(null)
-  const tabs = useRef<HTMLDivElement>(null)
 
   const goDay = (i: number) => {
     setPicked(i)
@@ -176,13 +153,6 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
     return () => clearTimeout(timer)
   }, [trip, readOnly, hoje])
 
-  useEffect(() => {
-    const box = tabs.current
-    const on = box?.querySelector<HTMLElement>('[aria-current]')
-    // Só centraliza se o dia não couber inteiro a partir do começo, para não cortar “Visão geral” à toa.
-    if (box && on) box.scrollLeft = on.offsetLeft + on.offsetWidth <= box.clientWidth ? 0 : on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2
-  }, [day, trip.days])
-
   const reorganise = () => {
     const before = current.current
     let same = false
@@ -196,20 +166,8 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
     if (apply(t => upgrade(t, hoje), 'Viagem atualizada. A versão anterior está guardada em Ajustes, se quiser voltar.')) goDay(td ? td.day : 0)
   }
 
-  const share = async () => {
-    setLink('')
-    let url = ''
-    try {
-      url = shareUrl(current.current)
-      if (navigator.share) {
-        try { await navigator.share({ title: trip.name, url }); return } catch (e) { if ((e as Error).name === 'AbortError') return }
-      }
-      if (!await copyText(url)) throw new Error('sem cópia')
-      setStatus('Link copiado. Leva a viagem toda, menos o que você marcou como feito ou pulado. Quem abrir pode salvar uma cópia.')
-    } catch {
-      if (url) { setLink(url); setStatus('Copie o link abaixo.') } else setError('Não foi possível criar o link.')
-    }
-  }
+  const { link, share } = useShare(() => current.current, say, setError)
+  const finish = () => { navigate(tripUrl(trip.id), { replace: true, state: { dia: day } }); scrollTo(0, 0) }
   const keep = () => {
     try {
       const saved = saveTrip(trip)
@@ -246,6 +204,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
         <PageHeader title={readOnly ? trip.name : <Name trip={trip} apply={apply} />} crumbs={crumbs} backTo="/minha-viagem"
           sub={<>{dateRange(trip.date, end)} · {summary}</>}>
           {readOnly && <Notice title="Viagem compartilhada.">Salve para poder editar. <span className="actions"><button type="button" className="btn" onClick={keep}>Salvar nas minhas viagens</button></span></Notice>}
+          {!readOnly && <p className="mv-editing"><button type="button" className="btn" onClick={finish}><Icon name="check" />Concluir</button> <span>Você está editando. Cada mudança é salva na hora.</span></p>}
         </PageHeader>
         <div className="wrap">
         <StoreNotice />
@@ -343,15 +302,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
         )}
         <Warns list={p.warns} />
 
-        <nav className="mv-tabs" aria-label="Dias da viagem" ref={tabs}>
-          <button type="button" aria-current={day === -1 ? 'true' : undefined} onClick={() => goDay(-1)}>Visão geral</button>
-          {p.days.map(d => (
-            <button key={d.i} type="button" aria-current={day === d.i ? 'true' : undefined} onClick={() => goDay(d.i)}>
-              Dia {d.i + 1} · {shortDate(d.date)}
-              {trip.days[d.i]?.lock && <><Icon name="lock" /><span className="sr">bloqueado</span></>}
-            </button>
-          ))}
-        </nav>
+        <DayTabs trip={trip} days={p.days} day={day} goDay={goDay} />
 
         <div className="mv-grid">
           <div className="mv-main">
@@ -359,24 +310,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
               <DayView key={day} day={planDay} trip={trip} apply={apply} readOnly={readOnly} hoje={hoje} live={!!td} goDay={goDay} refocus={id => { focusId.current = id }} />
             ) : (
               <section id="mv-day-title" tabIndex={-1} aria-label="Visão geral">
-                <ol className="mv-overview">
-                  {p.days.map(d => {
-                    const v = visitsOf(d)
-                    return (
-                      <li key={d.i}>
-                        <button type="button" onClick={() => goDay(d.i)}>
-                          <span className="mv-dot" style={{ background: dayColours[d.i % dayColours.length] }}>{d.i + 1}</span>
-                          <span>
-                            <strong>{d.label}</strong>
-                            <small>{v.length ? `${d.start}–${d.end} · ${v.length} ${v.length === 1 ? 'parada' : 'paradas'}` : 'Sem paradas'} · {d.warns.length} {d.warns.length === 1 ? 'aviso' : 'avisos'}</small>
-                            {v.length > 0 && <small>{v.map(x => x.place.nome + (x.fora ? ' (só por fora)' : '')).join(', ')}</small>}
-                            {v.length > 0 && <small className="mv-day-cost">Ingressos: {costText(d.cost)}</small>}
-                          </span>
-                        </button>
-                      </li>
-                    )
-                  })}
-                </ol>
+                <Overview days={p.days} goDay={goDay} />
                 {!readOnly && p.days.filter(d => putOff(trip, d.i).length > 0).map(d => <PutOff key={d.i} trip={trip} i={d.i} apply={apply} goDay={goDay} of />)}
               </section>
             )}
@@ -413,6 +347,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
             </ul>
           </section>
         )}
+        {!readOnly && <p className="actions"><button type="button" className="btn" onClick={finish}><Icon name="check" />Concluir e ver a viagem</button></p>}
         </div>
       </div>
       <PrintView trip={trip} plan={p} summary={summary} end={end} />

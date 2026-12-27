@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type Dispatch, type FormEvent, type ReactNode, type SetStateAction } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Paged } from '../components/Paged'
@@ -8,11 +8,13 @@ import { Icon, Picture } from '../components/ui'
 import { access, type Access } from '../data/day-trips'
 import { museumPhoto } from '../data/museums'
 import { heroOf, normalise, useTitle } from '../lib'
-import { activeTrip, addStop, bases, createTrip, fromRoute, isDate, isPlace, isoDate as iso, lastDate, museumPlaces, placeOf, places, startRoutes as routes, ticket } from '../planner/engine'
+import { activeTrip, addStop, bases, closedOn, createTrip, fromRoute, isDate, isoDate as iso, lastDate, museumPlaces, places, startRoutes as routes, ticket } from '../planner/engine'
 import { ActiveTripBanner } from '../planner/ActiveTripBanner'
-import { baseLabel, dateRange } from '../planner/ui/common'
+import { baseLabel, dateRange, shortDate } from '../planner/ui/common'
 import StoreNotice from '../planner/ui/StoreNotice'
 import { deleteTrip, duplicateTrip, saveTrip, tripUrl, useTrips } from '../planner/store'
+import { getPending, setPending, usePending } from '../planner/pending'
+import { namesOf, noPending, withAsked } from '../planner/use'
 import type { Mode, Pace, PPlace, Trip } from '../planner/types'
 import '../planner/home.css'
 import '../planner/mode.css'
@@ -41,47 +43,54 @@ const paces: [Pace, string, string][] = [
 
 export default function MyTrips() {
   useTitle('Minha viagem')
+  useAsked()
+  const trips = useTrips(), none = !trips.length
   return (
     <>
       <PageHeader title="Minha viagem">
-        <p className="lead">Um roteiro pronto é só seguir. Aqui você monta a sua viagem: escolhe os lugares, ou copia um roteiro e muda o que quiser.</p>
-        <p>Ela fica salva só neste aparelho, e você pode compartilhar por link.</p>
+        {!none && <p className="lead">Um roteiro pronto é só seguir. Aqui você monta a sua viagem: escolhe os lugares, ou copia um roteiro e muda o que quiser.</p>}
+        <p className={none ? 'lead' : undefined}>{none ? 'A viagem que você montar' : 'Ela'} fica salva só neste aparelho, e você pode compartilhar por link.</p>
         <Shortcuts links={[{ to: '/roteiros', icon: 'days', label: 'Roteiros prontos' }, { to: '/favoritos', icon: 'heart', label: 'Favoritos' }, { to: '/ja-vi', icon: 'check', label: 'Já vi' }]} />
       </PageHeader>
       <Paged parts={[{ id: 'suas-viagens', title: 'Suas viagens' }, { id: 'nova-viagem', title: 'Nova viagem' }]}>
       <div className="wrap mv">
         <StoreNotice />
-        <ActiveTripBanner key={useTrips().map(t => t.id + t.date).join()} />
+        <ActiveTripBanner key={trips.map(t => t.id + t.date).join()} />
         <Saved />
-        <NewTripForm />
+        <NewTrip closed={!none} />
       </div>
       </Paged>
     </>
   )
 }
 
-/** Lugares pedidos por uma ficha: /minha-viagem?lugar=id ou ?lugar=id,id&dias=2 */
+/** Lugares pedidos por uma ficha (/minha-viagem?lugar=id ou ?lugar=id,id&dias=2): passam para a escolha pendente e saem do endereço, para não voltarem depois de usados. */
 function useAsked() {
-  const [params] = useSearchParams()
-  return { ids: (params.get('lugar') ?? '').split(',').filter(isPlace), days: Number(params.get('dias')) || 0 }
+  const [params, setParams] = useSearchParams()
+  const lugar = params.get('lugar'), dias = params.get('dias')
+  useEffect(() => {
+    if (lugar === null) return
+    setPending(withAsked(getPending(), lugar, dias))
+    setParams(p => { p.delete('lugar'); p.delete('dias'); return p }, { replace: true })
+  }, [lugar, dias])
 }
 /** O que se pediu e não coube: aparece ao abrir a viagem, para ninguém dar o lugar como incluído. */
 const leftOut = (t: Trip, ids: string[]) => {
   const out = ids.filter(id => t.out.some(o => o.p === id))
-  return out.length ? `Não coube na viagem: ${namesOf(out)}. Veja o motivo e escolha um dia em “Ficou de fora”, no fim da página.` : ''
+  return out.length ? `Não coube na viagem: ${namesOf(out)}. Para escolher um dia mesmo assim, toque em “Editar viagem” e procure “Ficou de fora”, no fim da página.` : ''
 }
-const namesOf = (ids: string[]) => ids.map(id => placeOf(id).nome.split(' — ')[0]).join(', ')
-
 function Saved() {
   const trips = useTrips()
   const navigate = useNavigate()
-  const { ids } = useAsked()
-  const add = (t: Trip) => {
+  const { ids } = usePending()
+  const add = (t: Trip, day?: number) => {
     const has = new Set(t.days.flatMap(d => d.stops.map(s => s.p)))
-    const next = ids.filter(id => !has.has(id)).reduce((x, id) => addStop(x, id, undefined, iso(new Date())), t)
+    const next = ids.filter(id => !has.has(id)).reduce((x, id) => addStop(x, id, day, iso(new Date())), t)
     const saved = next !== t ? saveTrip(next) : undefined
     const at = ids.flatMap(id => { const d = next.days.findIndex(x => x.stops.some(s => s.p === id)); return d < 0 ? [] : [`${namesOf([id])} ${has.has(id) ? 'já estava' : 'entrou'} no dia ${d + 1}.`] })
-    navigate(tripUrl(t.id), { state: { aviso: [...at, leftOut(next, ids)].filter(Boolean).join(' '), ...(saved && { antes: t, edited: saved.edited }) } })
+    const to = next.days.findIndex(x => x.stops.some(s => ids.includes(s.p)))
+    setPending(noPending)
+    navigate(tripUrl(t.id), { state: { ...(to >= 0 && { dia: to }), aviso: [...at, leftOut(next, ids)].filter(Boolean).join(' '), ...(saved && { antes: t, edited: saved.edited }) } })
   }
   const [asking, setAsking] = useState<string | null>(null)
   const [msg, setMsg] = useState('')
@@ -96,29 +105,42 @@ function Saved() {
       <h2 id="h-viagens" ref={heading} tabIndex={-1}>Suas viagens</h2>
       <p className="fine mv-status" aria-live="polite">{msg}</p>
       {ids.length > 0 && (
-        <Notice title="Acrescentar à minha viagem">
-          {namesOf(ids)}. {!trips.length && 'Monte a viagem no formulário abaixo: a escolha já está marcada.'}
-          {first && (
-            <span className="actions mvh-ask">
-              <button type="button" className="btn" onClick={() => add(first)}><Icon name="plus" />Acrescentar a “{first.name}”</button>
-              <a className="btn btn-quiet" href="#nova-viagem">Nova viagem</a>
-            </span>
-          )}
-          {trips.length > 1 && 'Ou escolha outra das viagens abaixo.'}
+        <Notice title={`Você escolheu: ${namesOf(ids)}.`}>
+          {first ? <>Pôr na viagem “{first.name}”? <PutIn trip={first} add={add} />{trips.length > 1 && 'Ou escolha outra das viagens abaixo.'}</>
+            : <span className="actions mvh-ask"><Link className="btn" to={{ hash: 'nova-viagem' }}>Montar viagem</Link></span>}
+          <button type="button" className="btn btn-quiet" onClick={() => setPending(noPending)}>Desistir da escolha</button>
         </Notice>
       )}
       {!trips.length ? (
-        <Notice title="Você ainda não tem nenhuma viagem."><a href="#nova-viagem">Comece a primeira aqui embaixo</a> ou parta de um dos <Link to="/roteiros">roteiros</Link>.</Notice>
+        <div className="mv-two">
+          <div><h3>Seguir um roteiro pronto</h3><p>Os dias e os lugares já vêm escolhidos: é só abrir e seguir.</p><Link className="btn" to="/roteiros"><Icon name="days" />Ver roteiros prontos</Link></div>
+          <div><h3>Montar a sua viagem</h3><p>Você escolhe os lugares e as datas, e o guia distribui tudo pelos dias.</p><Link className="btn" to={{ hash: 'nova-viagem' }}><Icon name="plus" />Montar a minha viagem</Link></div>
+        </div>
       ) : (
         <ul className="mv-trips">
-          {trips.map(t => <SavedTrip key={t.id} t={t} today={today} asking={asking === t.id} ask={v => setAsking(v ? t.id : null)} duplicate={() => duplicate(t)} remove={() => remove(t)} add={ids.length ? () => add(t) : undefined} />)}
+          {trips.map(t => <SavedTrip key={t.id} t={t} today={today} asking={asking === t.id} ask={v => setAsking(v ? t.id : null)} duplicate={() => duplicate(t)} remove={() => remove(t)} add={ids.length && t !== first ? add : undefined} />)}
         </ul>
       )}
     </section>
   )
 }
 
-function SavedTrip({ t, today, asking, ask, duplicate, remove, add }: { t: Trip; add?: () => void; today: string; asking: boolean; ask: (v: boolean) => void; duplicate: () => void; remove: () => void }) {
+type Put = (t: Trip, day?: number) => void
+/** Pôr o que se escolheu numa viagem: um toque para o melhor dia, ou o dia que a pessoa quiser. */
+const PutIn = ({ trip, add }: { trip: Trip; add: Put }) => {
+  const { ids } = usePending(), shut = (i: number) => ids.length === 1 && closedOn(trip, { k: '', p: ids[0] }, i)
+  return (
+  <span className="mv-put">
+    <button type="button" className="btn" aria-label={`Pôr na viagem ${trip.name}, no melhor dia`} onClick={() => add(trip)}><Icon name="plus" />Pôr no melhor dia</button>
+    <select className="mv-moveday" aria-label={`Escolher o dia da viagem ${trip.name}`} value="" onChange={e => add(trip, Number(e.target.value))}>
+      <option value="" disabled>Escolher o dia…</option>
+      {trip.days.map((_, i) => { const d = new Date(`${trip.date}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + i); return <option key={i} value={i}>Dia {i + 1} · {shortDate(d.toISOString().slice(0, 10))}{shut(i) ? ' (fechado)' : ''}</option> })}
+    </select>
+  </span>
+  )
+}
+
+function SavedTrip({ t, today, asking, ask, duplicate, remove, add }: { t: Trip; add?: Put; today: string; asking: boolean; ask: (v: boolean) => void; duplicate: () => void; remove: () => void }) {
   // Uma viagem estragada não pode derrubar a lista.
   let end = t.date
   try { end = lastDate(t) } catch { /* fica só o primeiro dia */ }
@@ -140,7 +162,7 @@ function SavedTrip({ t, today, asking, ask, duplicate, remove, add }: { t: Trip;
         </div>
       ) : (
         <div key="acoes" className="mvh-actions">
-          {add && <button type="button" className="btn" onClick={add}><Icon name="plus" />Acrescentar a esta viagem</button>}
+          {add && <PutIn trip={t} add={add} />}
           <button type="button" className="btn btn-quiet" onClick={duplicate} aria-label={`Duplicar ${t.name}`}>Duplicar</button>
           <button type="button" className="btn btn-quiet" ref={trigger} onClick={() => ask(true)} aria-label={`Apagar ${t.name}`}>Apagar</button>
         </div>
@@ -176,11 +198,26 @@ const Search = ({ label, value, onChange }: { label: string; value: string; onCh
   </label>
 )
 
+/** Com viagem salva, o formulário só abre a pedido: pelo botão, pelo índice da página ou por quem chega de um roteiro. */
+function NewTrip({ closed }: { closed: boolean }) {
+  const { hash } = useLocation(), [params] = useSearchParams()
+  const [open, setOpen] = useState(false)
+  const show = !closed || open || hash === '#nova-viagem' || params.has('roteiro')
+  // aberto uma vez, fica aberto: mexer no endereço não apaga o que já se preencheu
+  useEffect(() => { if (show) setOpen(true) }, [show])
+  return show ? <NewTripForm /> : (
+    <section className="grp mv-section mv-new" id="nova-viagem" tabIndex={-1} aria-labelledby="h-nova">
+      <h2 id="h-nova">Nova viagem</h2>
+      <p><button type="button" className="btn btn-quiet" onClick={() => setOpen(true)}><Icon name="plus" />Montar outra viagem</button></p>
+    </section>
+  )
+}
+
 function NewTripForm() {
   const navigate = useNavigate()
   const trips = useTrips()
   const [params] = useSearchParams()
-  const asked = useAsked()
+  const asked = usePending()
   const wanted = params.get('roteiro')
   const initial = routes.find(r => r.id === wanted)
   const [start, setStart] = useState<Start>(initial ? 'roteiro' : 'livre')
@@ -191,7 +228,9 @@ function NewTripForm() {
   const [to, setTo] = useState('barcelona')
   const [mode, setMode] = useState<Mode>(initial ? modeOfRoute(initial.carro) : 'tp')
   const [pace, setPace] = useState<Pace>('equilibrado')
-  const [picked, setPicked] = useState<string[]>(asked.ids)
+  // a escolha de lugares é a pendente: sair da página e voltar não a perde
+  const picked = asked.ids, setPicked = (ids: string[]) => setPending({ ids, days: asked.days })
+  useEffect(() => { if (asked.days) setDays(asked.days) }, [asked.days])
   const [outside, setOutside] = useState<string[]>([])
   const [error, setError] = useState('')
   const top = useRef<HTMLElement>(null)
@@ -230,9 +269,10 @@ function NewTripForm() {
       const names = new Set(trips.map(t => t.name))
       if (names.has(trip.name)) { let n = 2; while (names.has(`${trip.name} (${n})`)) n++; trip.name = `${trip.name} (${n})` }
       saveTrip(trip)
+      if (start === 'livre') setPending(noPending)
       // roteiro sem horas publicadas: a ordem já nasce ajustada à abertura dos lugares nestas datas
       const asPublished = start !== 'roteiro' || !route || trip.days.every((d, i) => d.stops.map(s => s.p).join() === route.dias[i].paradas.map(p => p.p).join())
-      navigate(tripUrl(trip.id), { state: { aviso: [asPublished ? '' : 'A ordem do roteiro foi ajustada aos horários de abertura nas suas datas.', leftOut(trip, trip.out.map(o => o.p))].filter(Boolean).join(' ') } })
+      navigate(tripUrl(trip.id), { state: { nova: true, aviso: [asPublished ? '' : 'A ordem do roteiro foi ajustada aos horários de abertura nas suas datas.', leftOut(trip, trip.out.map(o => o.p))].filter(Boolean).join(' ') } })
     } catch {
       setError('Não deu para montar a viagem. Confira as escolhas e tente de novo.')
     }
@@ -282,7 +322,7 @@ function NewTripForm() {
 
           {start === 'livre' && (
             <Step title="4. Lugares">
-              <PlacePicker picked={picked} mode={mode} outside={outside} setOutside={setOutside} toggle={id => { setPicked(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id])); setError('') }} clear={() => setPicked([])} />
+              <PlacePicker picked={picked} mode={mode} outside={outside} setOutside={setOutside} toggle={id => { setPicked(picked.includes(id) ? picked.filter(x => x !== id) : [...picked, id]); setError('') }} clear={() => setPicked([])} />
             </Step>
           )}
         </ol>

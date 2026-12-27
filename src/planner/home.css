@@ -62,3 +62,13 @@
 .mv-soon { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .mv-soon { align-content: end; }
 .mv-soon p { flex-basis: 100%; margin: 0; font-size: .9375rem; color: var(--soft); }
+
+/* Pôr o que se escolheu numa viagem, e os dois jeitos de começar */
+.mv-moveday { min-height: 44px; max-width: 100%; width: 128px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--field); color: var(--ink); font-size: 1rem; }
+.mv-put { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.mv-put .mv-moveday { width: 190px; }
+.mv-two { display: grid; gap: 14px; margin: 12px 0; }
+.mv-two > div { padding: 16px; border: 1px solid var(--line-strong); border-radius: var(--r); }
+.mv-two p { margin: 0 0 12px; }
+@media (min-width: 700px) { .mv-two { grid-template-columns: 1fr 1fr; } }
+.mv-two h3 { margin: 0 0 6px; }
