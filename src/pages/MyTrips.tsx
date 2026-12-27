@@ -6,8 +6,9 @@ import { Paged } from '../components/Paged'
 import { Shortcuts } from '../components/Shortcuts'
 import { Icon, Picture } from '../components/ui'
 import { access, type Access } from '../data/day-trips'
+import { museumPhoto } from '../data/museums'
 import { heroOf, normalise, useTitle } from '../lib'
-import { activeTrip, addStop, bases, createTrip, fromRoute, isDate, isoDate as iso, lastDate, places, startRoutes as routes, ticket } from '../planner/engine'
+import { activeTrip, addStop, bases, createTrip, fromRoute, isDate, isPlace, isoDate as iso, lastDate, museumPlaces, placeOf, places, startRoutes as routes, ticket } from '../planner/engine'
 import { ActiveTripBanner } from '../planner/ActiveTripBanner'
 import { baseLabel, dateRange } from '../planner/ui/common'
 import StoreNotice from '../planner/ui/StoreNotice'
@@ -62,14 +63,14 @@ export default function MyTrips() {
 /** Lugares pedidos por uma ficha: /minha-viagem?lugar=id ou ?lugar=id,id&dias=2 */
 function useAsked() {
   const [params] = useSearchParams()
-  return { ids: (params.get('lugar') ?? '').split(',').filter(id => places.some(p => p.id === id)), days: Number(params.get('dias')) || 0 }
+  return { ids: (params.get('lugar') ?? '').split(',').filter(isPlace), days: Number(params.get('dias')) || 0 }
 }
 /** O que se pediu e não coube: aparece ao abrir a viagem, para ninguém dar o lugar como incluído. */
 const leftOut = (t: Trip, ids: string[]) => {
   const out = ids.filter(id => t.out.some(o => o.p === id))
   return out.length ? `Não coube na viagem: ${namesOf(out)}. Veja o motivo e escolha um dia em “Ficou de fora”, no fim da página.` : ''
 }
-const namesOf = (ids: string[]) => ids.map(id => places.find(p => p.id === id)!.nome.split(' — ')[0]).join(', ')
+const namesOf = (ids: string[]) => ids.map(id => placeOf(id).nome.split(' — ')[0]).join(', ')
 
 function Saved() {
   const trips = useTrips()
@@ -334,9 +335,9 @@ function PlacePicker({ picked, mode, outside, setOutside, toggle, clear }: { pic
   const see = (id: string, out: boolean) => setOutside(v => (out ? [...new Set([...v, id])] : v.filter(x => x !== id)))
   const [q, setQ] = useState('')
   const term = normalise(q.trim())
-  const [only, setOnly] = useState<'todos' | 'bcn' | 'fora' | 'meus'>('todos')
-  const list = places.filter(p => normalise(`${p.nome} ${p.mun ?? ''}`).includes(term) && (only === 'todos' || (only === 'meus' ? picked.includes(p.id) : p.bcn === (only === 'bcn'))))
-  const groups: [string, PPlace[]][] = [['Em Barcelona', list.filter(p => p.bcn)], ['Pela Catalunha', list.filter(p => !p.bcn)]]
+  const [only, setOnly] = useState<'todos' | 'bcn' | 'museus' | 'fora' | 'meus'>('todos')
+  const list = [...places, ...museumPlaces].filter(p => normalise(`${p.nome} ${p.mun ?? ''}`).includes(term) && (only === 'todos' || (only === 'meus' ? picked.includes(p.id) : only === 'museus' ? !!p.museu : !p.museu && p.bcn === (only === 'bcn'))))
+  const groups: [string, PPlace[]][] = [['Em Barcelona', list.filter(p => p.bcn && !p.museu)], ['Museus de Barcelona', list.filter(p => p.museu)], ['Pela Catalunha', list.filter(p => !p.bcn)]]
   return (
     <>
       <label className="mv-allout">
@@ -345,7 +346,7 @@ function PlacePicker({ picked, mode, outside, setOutside, toggle, clear }: { pic
       </label>
       <Search label="Buscar um lugar" value={q} onChange={setQ} />
       <div className="mv-filter" role="group" aria-label="Mostrar">
-        {([['todos', 'Todos'], ['bcn', 'Barcelona'], ['fora', 'Catalunha'], ['meus', 'Escolhidos']] as const).map(([v, label]) => <button key={v} type="button" className="chip" aria-pressed={only === v} onClick={() => setOnly(v)}>{label}</button>)}
+        {([['todos', 'Todos'], ['bcn', 'Barcelona'], ['museus', 'Museus'], ['fora', 'Catalunha'], ['meus', 'Escolhidos']] as const).map(([v, label]) => <button key={v} type="button" className="chip" aria-pressed={only === v} onClick={() => setOnly(v)}>{label}</button>)}
       </div>
       <div className="mv-picked">
         <p aria-live="polite">{plural(picked.length, 'escolhido', 'escolhidos')}</p>
@@ -357,7 +358,7 @@ function PlacePicker({ picked, mode, outside, setOutside, toggle, clear }: { pic
             <legend>{title}</legend>
             <ul>
               {items.map(p => {
-                const photo = p.foto ? heroOf(p.foto) : undefined
+                const photo = p.museu ? museumPhoto(p.museu) : p.foto ? heroOf(p.foto) : undefined
                 return (
                   <li key={p.id}>
                     <label className="mv-item">

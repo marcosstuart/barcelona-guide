@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../../components/ui'
 import { normalise } from '../../lib'
-import { nearDay, places, ticket } from '../engine'
+import { museumPlaces, nearDay, places, ticket } from '../engine'
 import type { PPlace, Trip } from '../types'
 
 /** Nomes legíveis dos tipos guardados nos dados. */
@@ -18,11 +18,11 @@ export default function AddPlace({ trip, day, onPick, onClose }: { trip: Trip; d
   useEffect(() => { const d = ref.current; if (d && !d.open) { d.showModal(); d.querySelector('input')?.focus() } }, [])
   const where = new Map<string, number>()
   trip.days.forEach((d, i) => d.stops.forEach(s => { if (!where.has(s.p)) where.set(s.p, i + 1) }))
-  const found = places.filter(p => normalise(`${p.nome} ${tipoOf(p.tipo)} ${p.dest} ${p.mun ?? ''}`).includes(normalise(q.trim())))
+  const found = [...places, ...museumPlaces].filter(p => normalise(`${p.nome} ${tipoOf(p.tipo)} ${p.dest} ${p.mun ?? ''} ${p.id === 'placa-espanya-mnac' ? 'museu' : p.id === 'camp-nou' ? 'museu barça' : ''}`).includes(normalise(q.trim())))
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
   // sem busca, começa pelo que fica perto do dia
   const near = q.trim() ? [] : nearDay(trip, day)
-  const groups: [string, PPlace[]][] = [['Perto deste dia', near], ...(['Barcelona', 'Catalunha'] as const).map((name): [string, PPlace[]] => [name, found.filter(p => p.bcn === (name === 'Barcelona') && !near.includes(p))])]
+  const groups: [string, PPlace[]][] = [['Perto deste dia', near], ...(['Barcelona', 'Catalunha'] as const).map((name): [string, PPlace[]] => [name, found.filter(p => !p.museu && p.bcn === (name === 'Barcelona') && !near.includes(p))]), ['Museus de Barcelona', found.filter(p => p.museu)]]
   return (
     <dialog ref={ref} className="mv-sheet" aria-labelledby="mv-add-title" onClose={onClose} onClick={e => { if (e.target === ref.current) close() }}>
       <div className="mv-sheet-in">

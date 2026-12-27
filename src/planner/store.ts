@@ -1,6 +1,6 @@
 /** Minha viagem: viagens guardadas só neste dispositivo, e o código de partilha por link. */
 import { useSyncExternalStore } from 'react'
-import { WHY, isDate, isTime, places, bases, routeById } from './engine.ts'
+import { WHY, isDate, isPlace as okPlace, isTime, bases, routeById } from './engine.ts'
 import type { Trip } from './types'
 
 const KEY = 'barcelona-guide-viagens'
@@ -50,7 +50,10 @@ export const saveTrip = (t: Trip) => {
 export const deleteTrip = (id: string) => commit(all().filter(t => t.id !== id))
 export const duplicateTrip = (id: string) => {
   const t = getTrip(id)
-  return t && saveTrip({ ...structuredClone(t), id: newId(), name: `${t.name} (cópia)`, done: {} })
+  if (!t) return undefined
+  // a cópia nasce sem a versão anterior guardada: essa fica com a original
+  const { antes: _antes, ...copy } = structuredClone(t)
+  return saveTrip({ ...copy, id: newId(), name: `${t.name} (cópia)`, done: {} })
 }
 /** Caminho interno do editor de uma viagem guardada. */
 export const tripUrl = (id: string) => `/minha-viagem/viagem?id=${id}`
@@ -58,7 +61,6 @@ export const tripUrl = (id: string) => `/minha-viagem/viagem?id=${id}`
 /** Valida uma viagem vinda de fora (link ou armazenamento antigo). Devolve null se não servir; ignora o que não conhece. */
 export function clean(v: any): Trip | null {
   if (!v || v.v !== 1 || !Array.isArray(v.days) || !v.days.length || v.days.length > 21 || !isDate(v.date)) return null
-  const okPlace = (p: unknown) => typeof p === 'string' && (!places.length || places.some(x => x.id === p))
   const okBase = (b: unknown): b is string => typeof b === 'string' && (!bases.length || bases.some(x => x.id === b))
   const seen = new Set<string>(), whole = (x: any, max: number) => Number.isInteger(x) && x >= 0 && x < max
   // horas e textos do roteiro só valem enquanto o roteiro existir com esses passos
@@ -91,9 +93,10 @@ export function clean(v: any): Trip | null {
   }))
   const done: Trip['done'] = {}
   if (v.done && typeof v.done === 'object') for (const [k, s] of Object.entries(v.done)) if (seen.has(k) && (s === 'feito' || s === 'pulado')) done[k] = s
+  const id = typeof v.id === 'string' && /^[a-z0-9]{4,16}$/.test(v.id) ? v.id : newId(), antes = v.antes ? clean({ ...v.antes, id, antes: undefined }) : null
   return {
     v: 1,
-    id: typeof v.id === 'string' && /^[a-z0-9]{4,16}$/.test(v.id) ? v.id : newId(),
+    id,
     name: typeof v.name === 'string' && v.name.trim() ? v.name.trim().slice(0, 80) : 'Minha viagem',
     date: v.date,
     from: okBase(v.from) ? v.from : 'barcelona',
@@ -109,6 +112,8 @@ export function clean(v: any): Trip | null {
     done,
     ...(typeof v.src === 'string' ? { src: v.src.slice(0, 60) } : {}),
     edited: Number.isFinite(v.edited) ? v.edited : Date.now(),
+    ...(v.semrev ? { semrev: true } : {}),
+    ...(antes ? { antes } : {}),
   }
 }
 
@@ -158,7 +163,7 @@ const expand = (v: any[]) => ({
 export const decodeTrip = (code: string): Trip | null => {
   try {
     const v = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(unb64(code)))
-    return clean({ ...(Array.isArray(v) ? (v[0] === 2 ? expand(v) : null) : v), id: newId(), done: {} })
+    return clean({ ...(Array.isArray(v) ? (v[0] === 2 ? expand(v) : null) : v), id: newId(), done: {}, antes: undefined })
   } catch { return null }
 }
 /** Endereço completo para compartilhar. */

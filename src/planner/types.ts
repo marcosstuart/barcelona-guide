@@ -71,6 +71,10 @@ export type Trip = {
   people?: number
   /** Data da última edição (ms) */
   edited: number
+  /** A viagem como era antes de ser atualizada para a versão corrigida do roteiro: serve para voltar atrás */
+  antes?: Trip
+  /** A pessoa não quis (ou desfez) a atualização: não se oferece de novo no alto da página */
+  semrev?: true
 }
 
 export type PPlace = {
@@ -97,7 +101,9 @@ export type PPlace = {
   modo: 'ambos' | 'so-entrar' | 'livre'
   fora: { min: number; nota: string } | null
   /** Preço de adulto mais baixo citado no guia; adulto null = o guia não tem número */
-  preco: { adulto: number | null; porData?: { de: string; ate?: string; adulto: number }[]; gratis: boolean; texto: string | null; fonte: string | null; est: 'confirmado' | 'desconhecido' }
+  preco: { adulto: number | null; porData?: { de: string; ate?: string; adulto: number }[]; gratis: boolean; texto: string | null; fonte: string | null; est: 'confirmado' | 'estimado' | 'desconhecido' }
+  /** Museu da página Museus (id em museums.json) e o metrô que ela indica */
+  museu?: string; metro?: string
 }
 export type HoursRule = { parte?: string; de?: string; ate?: string; datas?: string[]; dias?: number[]; abre?: string; fecha?: string | null; ultimaEntrada?: string; ultimaEntradaMinAntes?: number }
 /** `principal`: é por ela que se vai ao lugar. `chave`: palavra que a identifica no texto de um roteiro. */
@@ -107,6 +113,8 @@ export type Hours = {
   fechaNosDias?: (number | { parte?: string; dias: number[]; excetoFeriados?: boolean })[]
   /** Épocas do ano em que não abre, "MM-DD" */
   fechado?: { de: string; ate: string }[]; fonte?: string
+  /** Fecha em todos os feriados */
+  fechaFeriados?: true
   /** Feriados seguem o horário de domingo: tudo, ou só as partes listadas */
   feriadosComoDomingo?: true | string[]; feriadosReligiosos?: true | string[]
   /** Período em que o horário foi publicado ("AAAA-MM-DD"). Fora dele, vale só como referência. */
@@ -134,6 +142,10 @@ export type Warn = {
   text: string
   /** Chave da parada a que se refere, se houver */
   stop?: string
+  /** Parada em cuja linha o aviso aparece, quando não é dela mas do caminho ou do dia */
+  para?: string
+  /** A parada não dá para fazer assim: o problema e a consequência, em palavras simples */
+  nofit?: string
 }
 export type Row =
   | { type: 'leg'; start: string; end: string; min: number; how: 'a-pe' | 'carro' | 'transporte' | 'desconhecido'; state: State; from: string; to: string; text: string; detail?: string; km?: number; alt?: string; opcoes?: import('../data/types').TransitOption[]; /** Entra ou sai de Barcelona, ou corre fora dela */ fora?: true; /** Trajeto no Google Maps */ mapa: string; /** Texto do roteiro para este deslocamento */ nota?: string }

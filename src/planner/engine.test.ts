@@ -589,13 +589,15 @@ group('H', () => {
     for (const x of e.routes) for (const mode of MODES) for (const date of ['2026-12-25', '2027-07-12']) {
       const a = e.fromRoute(x.id, { date, mode }), b = e.organise(a), tag = `${x.id} ${mode} ${date}`
       check('I1: as dormidas do roteiro ficam', stay(a) === stay(b), tag)
-      check('I1: nenhum lugar sai', stopsOf(a).map(s => s.k).sort().join() === stopsOf(b).map(s => s.k).sort().join() && b.out.length === a.out.length, tag)
+      // só sai o que está fechado à hora da visita e não cabe em nenhum outro dia, com o motivo
+      const gone = stopsOf(a).filter(s => !stopsOf(b).some(z => z.k === s.k)), shut = new Set(e.plan(a).days.flatMap(d => d.warns).filter(w => w.kind === 'fechado').map(w => w.stop))
+      check('I1: nenhum lugar sai, a não ser o que está fechado', gone.every(s => shut.has(s.k) && b.out.some(o => o.p === s.p && /^Fechado|ligação de transporte/.test(o.why))) && b.out.length === a.out.length + gone.length, tag)
       check('I1: nunca mais avisos graves', grave(b) <= grave(a), `${tag}: ${grave(a)} → ${grave(b)}`)
       check('I1: nunca mais estrada, sem ganhar em avisos', grave(b) < grave(a) || e.plan(b).days.reduce((n, d) => n + d.driveMin, 0) <= e.plan(a).days.reduce((n, d) => n + d.driveMin, 0) + 5, tag)
       check('I1: segunda vez não muda mais', e.organise(b) === b || grave(e.organise(b)) <= grave(b), tag)
       // dia mudado: só entre dias com a mesma base de partida e chegada
       const ends = (q: Trip, i: number) => `${i ? q.days[i - 1].sleep : q.from}>${q.days[i].sleep}`, dayOf = (q: Trip, k: string) => q.days.findIndex(d => d.stops.some(s => s.k === k))
-      check('I1: só troca dias com as mesmas bases', stopsOf(a).every(s => { const i = dayOf(a, s.k), j = dayOf(b, s.k); return i === j || ends(a, i) === ends(a, j) }), tag)
+      check('I1: só troca dias com as mesmas bases', stopsOf(a).every(s => { const i = dayOf(a, s.k), j = dayOf(b, s.k); return i === j || j < 0 || ends(a, i) === ends(a, j) }), tag)
     }
     const locked = e.patchDay(e.fromRoute('primeiro-fim-de-semana', { date: '2026-12-25', mode: 'tp' }), 0, { lock: true })
     check('I1: dia bloqueado fica igual', J(e.organise(locked).days[0]) === J(locked.days[0]))
@@ -921,6 +923,110 @@ group('H', () => {
     for (const t of [old, saved]) { invariants('viagem antiga', t, e.plan(t)); check('P1.6: ninguém entra ou sai por fora sem pedir', stopsOf(t).every(s => !s.fora)) }
     const r = e.organise(saved), bad = (q: Trip) => e.plan(q).days.flatMap(d => d.warns).filter(w => SHUT.includes(w.kind)).length
     check('P1.6: reorganizar a antiga melhora e não perde nada', bad(r) < bad(saved) && stopsOf(r).length + r.out.length === 17, [bad(saved), bad(r)])
+  })
+}
+
+// ───── rodada 3: não cabe, reorganizar entre dias, viagens antigas, museus ─────
+{
+  const HOUSE = 'barcelona-em-tres-dias', all = (t: Trip) => [...stopsOf(t).map(s => s.p), ...t.out.map(o => o.p)].sort().join()
+  const row = (t: Trip, k: string) => e.plan(t).days.flatMap(d => d.warns).filter(w => (w.stop ?? w.para) === k && w.nofit).map(w => w.nofit!)
+  const shutLoose = (t: Trip) => e.plan(t).days.flatMap(d => d.warns).filter(w => w.kind === 'fechado' && stopsOf(t).some(s => s.k === w.stop && !s.lock && !s.at && !t.done[s.k]))
+
+  group('R3.1 não cabe, na linha da parada', () => {
+    const one = (p: string, o: Parameters<typeof manual>[1], at?: string) => { const t = manual([[p]], { mode: 'tp', ...o }); return row(at ? e.patchStop(t, 's0', { at }) : t, 's0') }
+    const says = (name: string, list: string[], re: RegExp) => check(`R3.1: ${name}`, list.length > 0 && re.test(list[0]) && /tire|outro dia/.test(list[0]) && !/\d:\d\d/.test(list[0]), list)
+    says('fechado o dia todo', one('camp-nou', { date: '2027-12-25' }), /^Não cabe: neste dia está fechado/)
+    says('depois de fechar', one('sagrada-familia', { date: '2027-03-10', start: '19:30' }), /^Não cabe: você chegaria às 19h\d* e fecha às 19h\. Mude a hora/)
+    says('depois da última entrada', one('sant-pau', { date: '2027-03-10' }, '16:45'), /^Não cabe: você chegaria às 16h45 e a última entrada é às 16h30/)
+    says('antes de abrir', one('sagrada-familia', { date: '2027-03-10', start: '07:00' }, '08:00'), /^Não cabe: a hora marcada é 8h e só abre às 9h/)
+    says('hora marcada perdida', one('sagrada-familia', { date: '2027-03-10', start: '12:00' }, '10:00'), /^Não cabe: a hora marcada é 10h e você só chegaria às 12h/)
+    says('sem ligação posta à mão', one('santa-pau', {}), /^Não cabe: o guia não conhece ônibus nem trem entre Barcelona e/)
+    const long = manual([['sagrada-familia', 'park-guell', 'gracia', 'barceloneta', 'tibidabo', 'montjuic', 'el-born', 'barri-gotic']], { mode: 'tp' }), w = e.plan(long).days[0].warns.find(x => x.kind === 'dia-longo')!
+    check('R3.1: dia que passa do limite aponta a parada que o faz passar', !!w.para && /o dia só termina às/.test(w.nofit!) && mm(visits(e.plan(long).days[0]).find(v => v.stop.k === w.para)!.end) !== 0, w)
+    check('R3.1: dia bom não tem nada', !row(manual([['gracia']], { mode: 'tp' }), 's0').length)
+    const f = e.fixes(e.patchStop(manual([['sagrada-familia'], ['gracia']], { date: '2027-03-10', mode: 'tp', start: '12:00' }), 's0', { min: 600 }), 0)
+    check('R3.1: a saída proposta existe', f.length > 0 && f[0].actions.length > 0, f)
+  })
+  group('R3.2 mover à mão', () => {
+    const t = e.fromRoute(HOUSE, { date: '2027-05-11' }), before = J(t)
+    for (const s of stopsOf(t)) for (let d = 0; d <= t.days.length; d++) {
+      const x = e.moveToDay(t, s.k, d), from = t.days.findIndex(q => q.stops.includes(s))
+      if (d === from) { check('R3.2: mesmo dia não muda', x === t); continue }
+      check('R3.2: nenhuma parada perdida ao mover', all(x) === all(t) && x.days[d].stops.some(q => q.k === s.k && q.lock) && new Set(stopsOf(x).map(q => q.k)).size === stopsOf(t).length, `${s.p} → ${d + 1}`)
+      check('R3.2: só o dia de destino novo é criado', x.days.length === (d === t.days.length ? 4 : 3))
+    }
+    check('R3.2: a original não muda', J(t) === before)
+    const at = e.moveToDay(e.patchStop(t, t.days[0].stops[0].k, { min: 33, at: '12:00' }), t.days[0].stops[0].k, 1), s = at.days[1].stops.find(q => q.k === t.days[0].stops[0].k)!
+    check('R3.2: leva a duração e a hora marcada', s.min === 33 && s.at === '12:00', s)
+    check('R3.2: chave ou dia que não existem', e.moveToDay(t, 'zz', 1) === t && e.moveToDay(t, t.days[0].stops[0].k, 9) === t)
+  })
+  group('R3.2b reorganizar entre dias', () => {
+    // o Picasso e a Sagrada nas mãos do calendário: segunda-feira fechada
+    const t = e.addStop(e.fromRoute(HOUSE, { date: '2027-05-15' }), 'museu-picasso', 2), k = t.days[2].stops.find(s => s.p === 'museu-picasso')!.k
+    check('R3.2: segunda-feira, o museu está fechado', row(t, k).length === 1, row(t, k))
+    const r = e.organise(t), c = e.dayChanges(t, r)
+    check('R3.2: passa para outro dia e di-lo', c.moved.some(m => m.from === 2 && m.p.includes('museu-picasso')) || c.out.includes('museu-picasso'), c)
+    check('R3.2: nada fechado no fim, nada perdido', !shutLoose(r).length && all(r) === all(t), [shutLoose(r).map(w => w.text), all(r)])
+    // muitas viagens cheias, com coisas fixadas
+    const city = [...e.places.filter(p => p.bcn).map(p => p.id), ...e.museumPlaces.map(p => p.id)]
+    for (let n = 0; n < 30; n++) {
+      const days = Array.from({ length: 2 + (n % 3) }, () => [] as string[]), left = city.slice()
+      for (const d of days) for (let q = 1 + Math.floor(rnd() * 5); q > 0; q--) d.push(left.splice(Math.floor(rnd() * left.length), 1)[0])
+      let x = { ...manual(days, { date: plusDays('2027-01-04', n * 11), mode: 'tp', pace: pick(PACES) }), ...(n % 2 ? { src: HOUSE } : {}) }
+      const fix = pick(stopsOf(x)), hour = pick(stopsOf(x))
+      x = e.patchStop(x, fix.k, { lock: true })
+      if (hour.k !== fix.k) x = e.patchStop(x, hour.k, { at: '12:00' })
+      const was = J(x), y = e.organise(x), tag = `${n} ${x.date} ${J(days)}`, dayOf = (q: Trip, key: string) => q.days.findIndex(d => d.stops.some(s => s.k === key)), ch = e.dayChanges(x, y)
+      check('R3.2: reorganizar nunca deixa visita com lugar fechado', !shutLoose(y).length, `${tag} ${shutLoose(y).map(w => w.text)}`)
+      check('R3.2: nenhuma parada perdida', all(x) === all(y), tag)
+      check('R3.2: o que foi fixado fica no dia', [fix, hour].every(s => dayOf(x, s.k) === dayOf(y, s.k)), tag)
+      check('R3.2: não muda a original', J(x) === was)
+      check('R3.2: conta todas as mudanças de dia', ch.moved.reduce((a, m) => a + m.p.length, 0) === stopsOf(x).filter(s => dayOf(y, s.k) >= 0 && dayOf(x, s.k) !== dayOf(y, s.k)).length, tag)
+    }
+    // mudar o ritmo depois de criar: reorganizar volta a fazer caber
+    for (const date of ['2026-12-28', '2027-05-10']) { const slow = e.patchTrip(e.fromRoute(HOUSE, { date }), { pace: 'tranquilo' }), z = e.organise(slow); check('R3.2: ritmo mudado e reorganizado, nada fechado nem perdido', !shutLoose(z).length && all(z) === all(slow), date) }
+  })
+  group('R3.4 viagens antigas', () => {
+    const old = (date: string): Trip => { const t = e.fromRoute(HOUSE, { date }); return { ...t, out: [], days: e.houseRoute.dias.map((d, i) => ({ sleep: 'barcelona', stops: d.paradas.map((x, n) => ({ k: `o${i}${n}`, p: x.p })) })) } }
+    for (const date of ['2026-12-27', '2026-12-28', '2027-05-10', '2027-05-15']) {
+      const o = clean(JSON.parse(J(old(date))))!, u = e.upgrade(o), fresh = e.fromRoute(HOUSE, { date })
+      check('R3.4: reconhece a antiga, e só a antiga', e.outdated(o) && !e.outdated(fresh) && !e.outdated(u) && !e.outdated(e.fromRoute('primeiro-fim-de-semana', { date })), date)
+      check('R3.4: em que ninguém mexeu, fica igual a uma nova', J(u.days.map(d => d.stops.map(s => [s.p, s.rmin, s.fora]))) === J(fresh.days.map(d => d.stops.map(s => [s.p, s.rmin, s.fora]))) && u.out.length === fresh.out.length, date)
+      check('R3.4: nada se perde', all(u) === all(o))
+      const saved = clean(JSON.parse(J(u)))!
+      check('R3.4: a versão anterior fica guardada com a viagem', J(saved.antes) === J(o), date)
+      const back = e.downgrade(e.patchTrip(saved, { pace: 'rapido' }))
+      check('R3.4: desfazer devolve a viagem de antes', J({ ...back, semrev: undefined }) === J(o) && back.semrev === true && !back.antes, date)
+      check('R3.4: quem desfez pode voltar a atualizar', e.outdated(back) && !e.upgrade(back).semrev)
+      check('R3.4: o link não leva a versão anterior', !decodeTrip(encodeTrip(u))!.antes && encodeTrip(u).length < 1500)
+    }
+    // mexida à mão: só os tempos e o "por fora"; dias, ordem e escolhas ficam
+    let m = old('2027-05-10')
+    m = e.patchStop(e.patchStop(e.moveStop(m, 'o00', 1, 0, true), 'o11', { min: 70 }), 'o10', { at: '10:00' })
+    m = e.mark(e.addStop(m, 'tibidabo', 2), 'o15', 'feito')
+    const u = e.upgrade(m), strip = (t: Trip) => J(t.days.map(d => ({ ...d, stops: d.stops.map(({ rmin: _r, fora: _f, ...s }) => s) })))
+    check('R3.4: editada à mão, dias, ordem, horas e bloqueios ficam', strip(u) === strip(m) && J(u.done) === J(m.done), strip(u))
+    const st = (k: string) => stopsOf(u).find(s => s.k === k)!
+    check('R3.4: quem escolheu a duração ou já visitou não passa a ver só por fora', !st('o11').fora && st('o11').min === 70 && !st('o15').fora, [st('o11'), st('o15')])
+    check('R3.4: o que a pessoa acrescentou não ganha tempo do roteiro', !stopsOf(u).find(s => s.p === 'tibidabo')!.rmin)
+    check('R3.4: atualizar duas vezes não faz nada', e.upgrade(u) === u)
+    check('R3.4: versão anterior estragada não impede de abrir', !!clean({ ...JSON.parse(J(u)), antes: { v: 7 } }) && !clean({ ...JSON.parse(J(u)), antes: { v: 7 } })!.antes)
+  })
+  group('R3.6 museus', () => {
+    check('R3.6: 22 museus novos; MNAC e Barça já são lugares', e.museumPlaces.length === 22 && e.isPlace('museu-picasso') && !e.isPlace('museu-mnac'), e.museumPlaces.length)
+    check('R3.6: todos com duração publicada', e.museumPlaces.every(p => p.vis && 'min' in p.vis && p.vis.min >= 30 && p.vis.max <= 180 && p.vis.min <= p.vis.max))
+    // cada hora das regras tem de estar escrita no texto do museu
+    const src = JSON.parse(readFileSync(new URL('../data/museums.json', import.meta.url), 'utf8')).museums as { id: string; hours: { text: string } }[]
+    for (const p of e.museumPlaces) for (const x of [...(p.ab.regras ?? []), ...(p.ab.excecoes ?? [])] as any[]) for (const h of [x.abre, x.fecha, x.ultimaEntrada]) if (h) check('R3.6: hora escrita na ficha do museu', src.find(q => q.id === p.museu)!.hours.text.includes(`${+h.slice(0, 2)}h${h.slice(3) === '00' ? '' : h.slice(3)}`), `${p.id} ${h}`)
+    const open = (p: string, date: string) => visits(e.plan(manual([[p]], { date, mode: 'tp' })).days[0])[0].open.text
+    check('R3.6: horários por dia', /10:00–14:00/.test(open('museu-picasso', '2026-12-31')) && /^Fechado/.test(open('museu-picasso', '2027-05-10')) && /09:00–21:00/.test(open('museu-picasso', '2027-05-13')) && /^Fechado/.test(open('museu-macba', '2027-05-11')) && /^Fechado/.test(open('museu-xocolata', '2027-03-29')) && /^Fechado/.test(open('museu-canframis', '2027-10-12')), [open('museu-picasso', '2026-12-31'), open('museu-canframis', '2027-10-12')])
+    const tap = e.plan(manual([['museu-tapies']], { date: '2027-05-11', mode: 'tp' })).days[0]
+    check('R3.6: em obras entra com horário a confirmar', tap.warns.some(w => w.kind === 'horario-desconhecido' && /horário a confirmar/.test(w.text) && /obras/.test(w.text)), tap.warns)
+    const mix = manual([['museu-cosmocaixa', 'gracia'], ['montserrat', 'museu-picasso', 'el-born']], { date: '2027-05-12', mode: 'tp' }), p = e.plan(mix)
+    invariants('museus', mix, p); invariants('museus de carro', { ...mix, mode: 'carro' }, e.plan({ ...mix, mode: 'carro' }))
+    check('R3.6: há caminho até o museu', legs(p.days[0]).length > 1 && legs(p.days[0]).every(l => l.min > 0 && l.state === 'estimado'), legs(p.days[0]))
+    check('R3.6: o bairro não volta a oferecer o museu que já está na viagem', !visits(p.days[1]).find(v => v.place.id === 'el-born')!.options!.some(o => o.nome === 'Museu Picasso'))
+    check('R3.6: o link leva museus', J(decodeTrip(encodeTrip(mix))!.days.map(d => d.stops.map(s => s.p))) === J(mix.days.map(d => d.stops.map(s => s.p))))
   })
 }
 

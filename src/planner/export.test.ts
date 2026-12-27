@@ -253,5 +253,20 @@ async function pages(file: File) {
   }
 }
 
+// ───── rodada 3: conselho do dia e trecho sem ligação ─────
+{
+  const t = e.fromRoute('barcelona-em-tres-dias', { date: '2027-05-11' }), p = e.plan(t), text = x.tripText(t, p, fullUrl(t)), flat = (v: string) => pdf.winAnsi(x.clock(v)).replace(/\s+/g, '')
+  const advice = t.days.map((_, i) => e.dayAdvice(t, i)!), body = x.mailBody(t, p, fullUrl(t)), doc = flat((await pages(await pdf.tripPdf(t, p, fullUrl(t)))).text.join(''))
+  check('conselho: no texto, no corpo do e-mail e no PDF, nos três dias', advice.length === 3 && advice.every(a => a && text.includes(`Conselho do roteiro: ${x.clock(a)}`) && body.includes(x.clock(a)) && doc.includes(flat(`Conselho do roteiro: ${a}`))))
+  check('conselho: cada um no seu dia', text.split(/\nDIA /).slice(1).every((d, i) => d.includes(x.clock(advice[i]))))
+  const lost = e.addStop(e.createTrip({ date: '2027-07-12', days: 1, from: 'barcelona', to: 'barcelona', mode: 'tp', pace: 'equilibrado', places: [] }), 'santa-pau', 0), lp = e.plan(lost)
+  const lt = x.tripText(lost, lp, fullUrl(lost)), ld = flat((await pages(await pdf.tripPdf(lost, lp, fullUrl(lost)))).text.join(''))
+  check('sem ligação: o texto e o PDF dizem-no', /Trecho sem ligação conhecida: /.test(lt) && !/Deslocamento/.test(lt) && ld.includes(flat('Trecho sem ligação conhecida:')) && !ld.includes('Deslocamento'), lt.slice(0, 400))
+  check('sem conselho, sem linha', !/Conselho/.test(lt))
+  const up = { ...t, antes: structuredClone(t) }
+  check('link: não leva a versão anterior guardada', s.encodeTrip(up) === s.encodeTrip(t))
+  checkAll('museus', e.createTrip({ date: '2027-05-11', days: 2, from: 'barcelona', to: 'barcelona', mode: 'tp', pace: 'equilibrado', places: ['museu-picasso', 'museu-cosmocaixa', 'museu-tapies', 'gracia'] }))
+}
+
 console.log(`${total - failed}/${total} verificações passaram`)
 process.exit(failed ? 1 : 0)

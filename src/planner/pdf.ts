@@ -4,7 +4,7 @@
  */
 import { dayLinks, linkText, modeName } from '../gmaps.ts'
 import { costText, placeOf } from './engine.ts'
-import { ESTIMATE, actLine, clock, costLine, costLines, dur, fileName, important, legName, legTime, liveVisits, lunchLine, mapDay, optionLine, sleepLine, tripHead, visitTime } from './export.ts'
+import { ESTIMATE, actLine, adviceLine, clock, costLine, costLines, dur, fileName, important, legName, legTime, liveVisits, lunchLine, mapDay, optionLine, sleepLine, tripHead, visitTime } from './export.ts'
 import type { Plan, PlanDay, Row, Trip } from './types'
 
 /* Medidas em pontos, numa folha A4 */
@@ -135,6 +135,7 @@ export async function tripPdf(trip: Trip, plan: Plan, url: string): Promise<File
       ...para(sleepLine(plan, d), styles.body),
       ...(d.cost.eur || d.cost.unknown || d.cost.options ? para(`Ingressos do dia: ${costText(d.cost)}`, styles.body) : []),
       ...links.flatMap((l, i) => para(links.length > 1 ? `Google Maps, ${linkText(l, i, route).replace(/^./, c => c.toLowerCase())}` : `Rota do dia no Google Maps (${modeName[l.mode]})`, styles.link, { href: l.href })),
+      ...(adviceLine(trip, d) ? [gap(3), ...para(adviceLine(trip, d), styles.body)] : []),
       ...alerts(important(d.warns.filter(w => !w.stop)).map(w => w.text)),
       ...(liveVisits(d).length ? [] : para('Sem paradas marcadas.', styles.body)),
       gap(10),
