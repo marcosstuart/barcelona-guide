@@ -7,6 +7,7 @@ import { howFar, type NearPlace } from '../near'
 import { placeUrl } from '../places'
 import { tripUrl, useTrips } from '../planner/store'
 import { blocksFor, dayNotes, dayTitle, momentOf, plannerId, tripToday, type Entry, type Item, type Moment } from '../today'
+import { Agenda } from './Agenda'
 import { Cards } from './Card'
 import { Choices, DistanceFrom, NearList, NothingFits, useNear } from './NearList'
 
@@ -82,6 +83,8 @@ export default function DayBlocks() {
           <p className="actions"><Link className="btn btn-light" to={tripUrl(trip.id)} state={{ dia: trip.day }}>Abrir o dia na viagem</Link></p>
         </Block>
       )}
+
+      <Agenda today={now.date} />
 
       <div className="day-tools">
         <DistanceFrom near={near} />

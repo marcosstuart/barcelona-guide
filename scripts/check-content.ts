@@ -533,6 +533,24 @@ if (JSON.stringify(routeStops()) !== readFileSync(join(root, 'src/data/route-sto
     for (const g of m.guide ?? []) if (!places.some((p) => g.to === `/lugar/${p.id}` || g.to === `/catalunha/${p.id}`)) fail(`${where}: ficha inexistente "${g.to}".`)
   }
   if (museums.find((m) => m.id === 'born')?.free.firstSunday) fail('museums.json: o El Born é grátis todos os dias; não entra em "Grátis no 1.º domingo".')
+  // Agenda da cidade: cada atividade com tipo conhecido, datas certas, lugar, texto e página oficial.
+  {
+    const ag = JSON.parse(readFileSync(join(root, 'src/data/agenda.json'), 'utf8')) as { updated: string; events: Record<string, unknown>[] }
+    const iso = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v))
+    const kinds = ['festas', 'feiras', 'musica', 'teatro', 'exposicoes', 'cinema', 'criancas', 'arlivre', 'comida']
+    if (!iso(ag.updated)) fail('agenda.json: data de atualização inválida.')
+    const seenIds = new Set<string>()
+    for (const e of ag.events) {
+      const w = `agenda.json: "${e.id}"`
+      if (typeof e.id !== 'string' || seenIds.has(e.id)) fail(`${w}: id ausente ou repetido.`)
+      seenIds.add(e.id as string)
+      if (!kinds.includes(e.type as string)) fail(`${w}: tipo desconhecido "${e.type}".`)
+      if (!iso(e.from) || !iso(e.to) || (e.from as string) > (e.to as string)) fail(`${w}: período inválido.`)
+      if (e.dates && !(Array.isArray(e.dates) && e.dates.length && e.dates.every((d) => iso(d) && d >= (e.from as string) && d <= (e.to as string)))) fail(`${w}: dias fora do período.`)
+      for (const k of ['title', 'place', 'text', 'source']) if (typeof e[k] !== 'string' || !(e[k] as string).trim()) fail(`${w}: falta "${k}".`)
+      if (typeof e.url !== 'string' || !/^https:\/\//.test(e.url) || /instagram|facebook|tiktok|twitter|x\.com|fever\.pxf/.test(e.url)) fail(`${w}: precisa de página oficial em https, sem rede social nem link de afiliado.`)
+    }
+  }
   // Nota do guia: calculada por critério fixo; o arquivo tem de ser o que o script produz hoje.
   if (JSON.stringify(guideRatings()) !== readFileSync(join(root, 'src/data/ratings.json'), 'utf8')) fail('ratings.json está desatualizado: execute node scripts/build-ratings.ts.')
   // O mesmo museu, o mesmo preço: museums.json e paid-inside.json.
