@@ -48,7 +48,7 @@ function List({ near }: { near?: boolean }) {
         {lengths.map(l => <button key={l.id} type="button" className="chip" aria-pressed={size === l.id} onClick={() => change('duracao', size === l.id ? '' : l.id)}>{l.label}</button>)}
       </div>
       <p className="count" aria-live="polite">{list.length} {list.length === 1 ? 'lugar' : 'lugares'}, do mais perto ao mais longe {mine ? 'de você' : 'de casa'}{unknown > 0 && ` · ${unknown} sem essa informação no guia ficaram de fora`}</p>
-      <p className="fine">Distância aproximada, em linha reta: pelas ruas, conte um pouco mais. {on.map(f => f.note).filter(Boolean).join(' ')}</p>
+      <p className="fine">Distância aproximada, medida em linha reta. Andando pelas ruas, é um pouco mais. {on.map(f => f.note).filter(Boolean).join(' ')}</p>
       {list.length ? <Cards row items={list.slice(0, shown).map(p => ({ ...p.card, kicker: `${howFar(p.m)} ${mine ? 'de você' : 'de casa'} · ${p.card.kicker}`.replace(/^c/, 'C') }))} /> : (
         <div className="empty"><p>Nenhum lugar junta todas estas escolhas.</p><button type="button" className="btn" onClick={() => setParams({}, { replace: true })}>Limpar escolhas</button></div>
       )}
