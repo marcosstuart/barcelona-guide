@@ -159,7 +159,7 @@ figure { margin: 0; }
   :root { --top: 54px; --tabbar: calc(62px + env(safe-area-inset-bottom)); }
   body { padding-bottom: var(--tabbar); }
   .top nav { position: fixed; z-index: 1100; inset: auto 0 0; height: var(--tabbar); padding-bottom: env(safe-area-inset-bottom); gap: 0; background: var(--paper); border-top: 1px solid var(--line); }
-  .top nav a { flex: 1; flex-direction: column; justify-content: center; gap: 3px; font-size: .8125rem; border: 0; color: var(--soft); }
+  .top nav a { flex: 1 1 auto; min-width: 0; flex-direction: column; justify-content: center; gap: 3px; font-size: .75rem; white-space: nowrap; border: 0; color: var(--soft); }
   .top nav a.active { color: var(--clay); }
   .top nav .icon { display: block; width: 23px; height: 23px; }
   .intro, .sea-in { grid-template-columns: minmax(0, 1fr); }
