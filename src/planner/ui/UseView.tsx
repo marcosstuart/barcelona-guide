@@ -9,7 +9,7 @@ import { Block8, Icon, Picture } from '../../components/ui'
 import { museumPhoto } from '../../data/museums'
 import { heroOf, setSeen, useSaved, useTitle } from '../../lib'
 import ExportActions from '../ExportActions'
-import { costText, dayAdvice, lastDate, outdated, plan } from '../engine'
+import { costText, dayAdvice, lastDate, orderNotes, outdated, plan } from '../engine'
 import { mapDay } from '../export'
 import { saveTrip, tripUrl } from '../store'
 import type { Plan, PlanDay, Trip } from '../types'
@@ -145,7 +145,7 @@ export default function UseView({ trip }: { trip: Trip }) {
   const next = td?.day === day ? td.next : undefined
   const general = d ? d.warns.filter(w => w.level === 'atencao' && !visitsOf(d).some(v => v.stop.k === (w.stop ?? w.para))) : p.warns.filter(w => w.level === 'atencao')
   const notes = d ? d.warns.filter(w => w.level !== 'atencao' && w.kind !== 'reserva') : p.warns.filter(w => w.level !== 'atencao')
-  const advice = d && dayAdvice(trip, d.i)
+  const advice = d && dayAdvice(trip, d.i), moved = d ? orderNotes(trip).filter(x => x.day === d.i || x.from === d.i) : []
   let n = 0
   return (
     <div className="mv mvu">
@@ -178,6 +178,7 @@ export default function UseView({ trip }: { trip: Trip }) {
                     <DayRoute day={mapDay(trip, d)} of={`dia ${day + 1}`} label="Abrir este dia no Google Maps" fold />
                     {td?.day === day && !next && visitsOf(d).length > 0 && <Notice>Não falta nenhuma parada por hoje.</Notice>}
                     {advice && <Notice kind="dica" title="Conselho do roteiro">{advice}</Notice>}
+                    {moved.length > 0 && <Notice kind="dica" title="A ordem mudou.">{moved.map(x => x.txt).join(' ')} Para voltar à sua, toque em {edit}.</Notice>}
                     {general.map(w => <Notice key={w.text} kind="atencao">{w.text}</Notice>)}
                   </header>
                   {!d.rows.length && <Notice title="Este dia ainda está vazio.">Para pôr lugares, toque em {edit}.</Notice>}

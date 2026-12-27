@@ -21,6 +21,8 @@ export type Stop = {
   fora?: boolean
   /** Hora que o roteiro de origem publica para esta parada: o plano não chega antes. Some quando a parada é mudada de lugar. */
   rat?: string
+  /** A mesma hora, guardada enquanto o planejador tiver a parada fora do lugar dela */
+  rat0?: string
   /** Passo do roteiro de origem de onde a parada veio, "dia.passo" */
   rs?: string
   /** Dia de onde foi adiada (índice) */
@@ -47,10 +49,10 @@ export type Day = {
   ate?: string
   /** A pessoa pediu para manter a ordem dela neste dia: o planejador não a muda sozinho */
   fixa?: true
-  /** O planejador mudou a ordem: como era (chaves das paradas) e o motivo, numa frase */
-  mud?: { antes: string[]; txt: string }
+  /** A pessoa pediu outra ordem para este dia, numa viagem em que o planejador não a mudaria sozinho */
+  pedida?: true
 }
-/** Como o planejador trata a ordem das paradas. minha (padrão): nunca muda. rota: não muda a ordem, e cada trecho vai pelo meio mais rápido. conflito: muda só para evitar um conflito real, pela menor troca. */
+/** Como o planejador trata a ordem das paradas, na viagem inteira. minha (padrão): nunca muda; os dias são trechos seguidos da lista. rota: muda se isso poupar deslocamento de verdade, sem criar conflito, e cada trecho vai pelo meio mais rápido. conflito: muda só para evitar um conflito real, pela menor troca. */
 export type OrderMode = 'conflito' | 'minha' | 'rota'
 export type Trip = {
   v: 1
@@ -78,6 +80,8 @@ export type Trip = {
   src?: string
   /** Preferência de ordem. Ausente: "minha" (ou "conflito", numa viagem nascida de um roteiro do guia) */
   ordem?: OrderMode
+  /** A sequência que a pessoa escolheu, dia a dia (chaves das paradas). Só existe enquanto o planejador a tiver mudado; as frases que explicam a mudança são calculadas a partir dela. */
+  minha?: string[][]
   /** Quantos adultos pagam ingresso; 1 quando ausente */
   people?: number
   /** Data da última edição (ms) */
