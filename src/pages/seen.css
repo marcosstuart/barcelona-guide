@@ -1,32 +1,28 @@
-/* Página "Já vi": listas de marcação com alvo de toque grande. */
+/* Página "Já vi": listas de marcação com alvo de toque grande. As linhas estão em components/saved-row.css. */
 .seen { max-width: 52rem; padding-bottom: 48px; }
 .seen section { scroll-margin-top: calc(var(--top) + 8px); }
-.seen-total { margin: 20px 0 8px; font-size: 1.25rem; }
-.seen-bar { display: block; width: 100%; max-width: 32rem; height: 8px; border: 0; border-radius: 4px; overflow: hidden; background: var(--line); appearance: none; }
+.seen-bar { display: block; width: 100%; height: 6px; border: 0; border-radius: 4px; overflow: hidden; background: var(--line); appearance: none; }
 .seen-bar::-webkit-progress-bar { background: var(--line); }
 .seen-bar::-webkit-progress-value { background: var(--clay); }
 .seen-bar::-moz-progress-bar { background: var(--clay); }
-.seen-list { margin: 12px 0 0; padding: 0; list-style: none; }
-.seen-row { display: flex; align-items: center; gap: 12px; padding-block: 8px; border-top: 1px solid var(--line); }
-.seen-row p { flex: 1; min-width: 0; margin: 0; line-height: 1.3; }
-.seen-row p a { display: block; padding-block: 4px; font-weight: 600; }
-.seen-row p span { display: block; }
-.seen-check { display: grid; place-items: center; flex: none; width: 48px; height: 56px; margin-left: -10px; cursor: pointer; }
+.seen h2 + .fine { margin-top: 10px; }
+.seen-check { display: grid; place-items: center; flex: none; width: 48px; height: 56px; margin-inline: -10px; cursor: pointer; }
 .seen-check input { width: 26px; height: 26px; margin: 0; accent-color: var(--clay); cursor: pointer; }
-.seen-thumb { flex: none; width: 56px; height: 56px; object-fit: cover; border-radius: var(--r); background: var(--sand); }
-.seen-done .seen-thumb { opacity: .55; }
-.seen-done p a { color: var(--soft); }
 .seen-show { align-items: center; margin-top: 40px; }
 .seen-group { margin-top: 40px; border-top: 3px solid var(--ink); }
-.seen h2 + .fine { margin-top: 10px; }
-.seen-bar + .fine { margin-top: 12px; }
-.seen-check { margin-right: -10px; }
-.seen-group summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 16px; padding-block: 16px 8px; cursor: pointer; list-style: none; }
+.seen #roteiros { margin-top: 16px; }
+.seen-group > h2 { padding-top: 16px; }
+.seen-group summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 16px; min-height: 44px; padding-block: 16px 8px; cursor: pointer; list-style: none; }
 .seen-group summary::-webkit-details-marker { display: none; }
 .seen-group summary h2 { margin: 0; }
 .seen-group summary .fine::after { content: '+'; display: inline-block; width: 1em; margin-left: 10px; color: var(--clay); font-size: 1.25rem; font-weight: 600; text-align: center; }
 .seen-group details[open] summary .fine::after { content: '−'; }
-.seen-group summary .seen-bar { grid-column: 1 / -1; max-width: none; height: 6px; }
+.seen-group summary .seen-bar { grid-column: 1 / -1; }
+.seen-routes { margin: 12px 0 0; padding: 0; list-style: none; }
+.seen-routes li { padding-block: 10px 14px; border-top: 1px solid var(--line); }
+.seen-routes p { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; margin: 0; line-height: 1.3; }
+.seen-routes p > a { padding-block: 11px; font-weight: 600; }
+.seen-routes .seen-marked { align-items: center; }
 .seen-clear { margin-top: 40px; }
 .seen-clear button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media print { .seen-show, .seen-clear { display: none; } }

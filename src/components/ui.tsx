@@ -1,7 +1,9 @@
 import { Fragment, useState, type ReactNode } from 'react'
 import type { Block, Photo } from '../data/types'
-import { asset, toggleSaved, useSaved } from '../lib'
+import { asset } from '../lib'
+import { setFav, toggleSaved, useSaved } from '../saved'
 import { Icon } from './Icon'
+import { useSavedNote } from './SavedNote'
 
 export { Icon, type IconName } from './Icon'
 
@@ -47,20 +49,29 @@ export const Blocks = ({ blocks }: { blocks: Block[] }) => (
 
 export const Block8 = ({ children, colour }: { children: ReactNode; colour?: string }) => <span className="block8" style={colour ? { background: colour } : undefined}>{children}</span>
 
+/** Guardar ou tirar um favorito, com a confirmação ao pé da tela. O nome diz o que o botão faz; `aria-pressed`, se já está guardado. */
+function useFav(id: string, name: string) {
+  const on = useSaved().fav.includes(id)
+  const [note, say] = useSavedNote()
+  const press = () => { setFav(id, !on); say(on ? 'Tirado dos favoritos.' : 'Guardado nos favoritos.') }
+  return { note, props: { type: 'button' as const, 'aria-pressed': on, 'aria-label': `Guardar nos favoritos: ${name}`, onClick: press } }
+}
+
 /** Só o coração, sobre a foto do cartão. */
 export function Heart({ id, name }: { id: string; name: string }) {
-  const f = useSaved().fav.includes(id)
-  return <button type="button" className="heart" aria-pressed={f} onClick={() => toggleSaved('fav', id)} aria-label={`Favorito: ${name}`}><Icon name="heart" /></button>
+  const { note, props } = useFav(id, name)
+  return <><button className="heart" title="Guardar nos favoritos" {...props}><Icon name="heart" /></button>{note}</>
 }
 
 /** A mesma marcação em todo o guia: "Já vi"; num prato, "Já provei". */
 export const seenWord = (id: string) => (id.startsWith('prato/') ? 'Já provei' : 'Já vi')
 
 export function SaveButtons({ id, name }: { id: string; name: string }) {
-  const { fav, seen } = useSaved()
+  const { seen } = useSaved()
+  const { note, props } = useFav(id, name)
   return (
     <>
-      <button type="button" className="btn btn-quiet" aria-pressed={fav.includes(id)} aria-label={`Favorito: ${name}`} onClick={() => toggleSaved('fav', id)}><Icon name="heart" />Favorito</button>
+      <button className="btn btn-quiet" {...props}><Icon name="heart" />Favorito</button>{note}
       <button type="button" className="btn btn-quiet" aria-pressed={seen.includes(id)} aria-label={`${seenWord(id)}: ${name}`} onClick={() => toggleSaved('seen', id)}><Icon name="check" />{seenWord(id)}</button>
     </>
   )

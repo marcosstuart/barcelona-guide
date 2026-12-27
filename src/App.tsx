@@ -29,6 +29,7 @@ const Search = lazy(() => import('./pages/Search'))
 const Museums = lazy(() => import('./pages/Museums'))
 const NotFound = page(() => import('./pages/NotFound'), 'NotFound')
 const Seen = lazy(() => import('./pages/Seen'))
+const Favorites = lazy(() => import('./pages/Favorites'))
 const MapPage = lazy(() => import('./pages/MapPage'))
 const MyTrips = lazy(() => import('./pages/MyTrips'))
 const MyTrip = lazy(() => import('./pages/MyTrip'))
@@ -98,6 +99,7 @@ export default function App() {
               <Route path="/minha-viagem/viagem" element={<MyTrip />} />
               <Route path="/museus" element={<Museums />} />
               <Route path="/ja-vi" element={<Seen />} />
+              <Route path="/favoritos" element={<Favorites />} />
               <Route path="/comida" element={<Food />} />
               <Route path="/comida/pratos" element={<Dishes />} />
               <Route path="/comida/regioes" element={<FoodRegions />} />
