@@ -1,0 +1,1 @@
+var e={mnac:`placa-espanya-mnac`,fcb:`camp-nou`},t=t=>e[t]??`museu-${t}`;export{t as n,e as t};

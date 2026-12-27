@@ -1,0 +1,1 @@
+var e={address:`Carrer de la Diputació, 218, Piso 2, 08011 Barcelona`,street:`Carrer de la Diputació, 218, 08011 Barcelona`,lat:41.38617,lng:2.16161},t={name:`Plaça Universitat, parada do Aerobús`,lat:41.38606,lng:2.16396};export{e as n,t};

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://marcosstuart.github.io/barcelona-guide/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/ver/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/fora/</loc></url>
   <url><loc>https://marcosstuart.github.io/barcelona-guide/lugares/</loc></url>
   <url><loc>https://marcosstuart.github.io/barcelona-guide/mapa/</loc></url>
   <url><loc>https://marcosstuart.github.io/barcelona-guide/tres-dias/</loc></url>
@@ -80,29 +82,30 @@
   <url><loc>https://marcosstuart.github.io/barcelona-guide/roteiros/volta-a-catalunha/</loc></url>
   <url><loc>https://marcosstuart.github.io/barcelona-guide/minha-viagem/</loc></url>
   <url><loc>https://marcosstuart.github.io/barcelona-guide/museus/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/favoritos/</loc></url>
   <url><loc>https://marcosstuart.github.io/barcelona-guide/ja-vi/</loc></url>
   <url><loc>https://marcosstuart.github.io/barcelona-guide/comida/</loc></url>
   <url><loc>https://marcosstuart.github.io/barcelona-guide/comida/pratos/</loc></url>
   <url><loc>https://marcosstuart.github.io/barcelona-guide/comida/regioes/</loc></url>
   <url><loc>https://marcosstuart.github.io/barcelona-guide/comida/despensa/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/castells/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/falcons/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/gegants-i-capgrossos/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/bestiari-festiu/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/correfocs-i-diables/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/focs-de-sant-joan/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/ball-de-bastons/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/sardana/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/havaneres/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/caramelles/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/pasqua/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/carnestoltes/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/tio-de-nadal/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/caganer-e-pessebre/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/pessebres-vivents-e-pastorets/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/reis/</loc></url>
-  <url><loc>https://marcosstuart.github.io/barcelona-guide/tradicoes/castanyada/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/castells/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/falcons/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/gegants-i-capgrossos/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/bestiari-festiu/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/correfocs-i-diables/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/focs-de-sant-joan/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/ball-de-bastons/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/sardana/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/havaneres/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/caramelles/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/pasqua/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/carnestoltes/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/tio-de-nadal/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/caganer-e-pessebre/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/pessebres-vivents-e-pastorets/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/reis/</loc></url>
+  <url><loc>https://marcosstuart.github.io/barcelona-guide/festas/castanyada/</loc></url>
   <url><loc>https://marcosstuart.github.io/barcelona-guide/dicas/</loc></url>
   <url><loc>https://marcosstuart.github.io/barcelona-guide/creditos/</loc></url>
   <url><loc>https://marcosstuart.github.io/barcelona-guide/catalunha/</loc></url>

@@ -1,0 +1,1 @@
+import{t}from"./attractions-BmAcc2J6.js";import{t as e}from"./beyond-gkVFJK7p.js";var n=new Map(t.map(t=>[t.id,t])),r=t=>n.get(t)??e.find(e=>e.id===t),i=t=>n.has(t)?`/lugar/${t}`:`/catalunha/${t}`;export{i as n,r as t};
