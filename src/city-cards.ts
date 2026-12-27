@@ -1,3 +1,4 @@
+import { ratingFact } from './ratings'
 import type { CardData } from './components/Card'
 import { access } from './data/day-trips'
 import { itineraries, type Itinerary } from './data/itineraries'
@@ -13,7 +14,7 @@ const visitTime = cityJson as unknown as Record<string, { visit: string }>
 export const cityCard = (a: Attraction, note?: string): CardData => ({
   to: `/lugar/${a.id}`, title: a.name, text: a.description[0], photo: heroOf(a.id), id: a.id,
   kicker: note ?? categories.find(c => c.id === a.category)!.short,
-  facts: [a.priceTag, visitTime[a.id]?.visit.split(';')[0], access[1]],
+  facts: [ratingFact(a.id), a.priceTag, visitTime[a.id]?.visit.split(';')[0], access[1]],
 })
 
 export const dayVisits = (d: Itinerary): Visit[] => {

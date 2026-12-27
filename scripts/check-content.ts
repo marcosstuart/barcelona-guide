@@ -1,5 +1,6 @@
 /** Verifica se os dados do site estão completos e fiéis a content/guia-original.md. Uso: npm run check */
 import { routeStops } from './build-route-stops.ts'
+import { guideRatings } from './build-ratings.ts'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { attractions } from '../src/data/attractions.ts'
@@ -532,6 +533,8 @@ if (JSON.stringify(routeStops()) !== readFileSync(join(root, 'src/data/route-sto
     for (const g of m.guide ?? []) if (!places.some((p) => g.to === `/lugar/${p.id}` || g.to === `/catalunha/${p.id}`)) fail(`${where}: ficha inexistente "${g.to}".`)
   }
   if (museums.find((m) => m.id === 'born')?.free.firstSunday) fail('museums.json: o El Born é grátis todos os dias; não entra em "Grátis no 1.º domingo".')
+  // Nota do guia: calculada por critério fixo; o arquivo tem de ser o que o script produz hoje.
+  if (JSON.stringify(guideRatings()) !== readFileSync(join(root, 'src/data/ratings.json'), 'utf8')) fail('ratings.json está desatualizado: execute node scripts/build-ratings.ts.')
   // O mesmo museu, o mesmo preço: museums.json e paid-inside.json.
   const inside = JSON.stringify(JSON.parse(readFileSync(join(root, 'src/data/paid-inside.json'), 'utf8')))
   for (const [id, name] of [['picasso', 'Museu Picasso'], ['miro', 'Fundació Joan Miró']]) {
