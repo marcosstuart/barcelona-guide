@@ -38,10 +38,10 @@ export default function TripMap({ days, day, selected, onSelect }: { days: PlanD
   if (day) {
     const visits = visitsOf(day)
     visits.forEach((v, i) => { if (ok(v.place) && v.status !== 'pulado') pins.push({ key: v.stop.k, name: v.place.nome, label: String(i + 1), lat: v.place.lat, lng: v.place.lng }) })
-    const same = day.from.id === day.to.id
-    if (ok(day.from)) pins.push({ key: 'base-from', name: `${same ? 'Saída e pernoite' : 'Saída'}: ${day.from.nome}`, label: same ? 'SD' : 'S', lat: day.from.lat, lng: day.from.lng, tone: 'option' })
-    if (!same && ok(day.to)) pins.push({ key: 'base-to', name: `Pernoite: ${day.to.nome}`, label: 'D', lat: day.to.lat, lng: day.to.lng, tone: 'option' })
-    if (visits.length) lines.push({ points: [day.from, ...visits.filter(v => v.status !== 'pulado').map(v => v.place), day.to].filter(ok).map(p => [p.lat, p.lng]), dashed: true })
+    const a = day.de ?? day.from, b = day.ate ?? day.to, same = a.id === b.id && !day.de && !day.ate
+    if (ok(a)) pins.push({ key: 'base-from', name: `${same ? 'Saída e pernoite' : 'Saída'}: ${a.nome}`, label: same ? 'SD' : 'S', lat: a.lat, lng: a.lng, tone: 'option' })
+    if (!same && ok(b)) pins.push({ key: 'base-to', name: `${day.ate ? 'Chegada' : 'Pernoite'}: ${b.nome}`, label: day.ate ? 'C' : 'D', lat: b.lat, lng: b.lng, tone: 'option' })
+    if (visits.length) lines.push({ points: [a, ...visits.filter(v => v.status !== 'pulado').map(v => v.place), b].filter(ok).map(p => [p.lat, p.lng]), dashed: true })
   } else {
     days.forEach(d => visitsOf(d).forEach(v => { if (ok(v.place)) pins.push({ key: v.stop.k, name: v.place.nome, label: String(d.i + 1), lat: v.place.lat, lng: v.place.lng, colour: dayColours[d.i % dayColours.length] }) }))
   }

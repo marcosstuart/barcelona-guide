@@ -42,7 +42,16 @@ export type Day = {
   acts?: Act[]
   /** O dia segue as horas publicadas pelo roteiro, incluindo a de saída */
   prog?: true
+  /** Ponto de partida e de chegada do dia, quando não são a casa: id de um lugar do guia em Barcelona */
+  de?: string
+  ate?: string
+  /** A pessoa pediu para manter a ordem dela neste dia: o planejador não a muda sozinho */
+  fixa?: true
+  /** O planejador mudou a ordem: como era (chaves das paradas) e o motivo, numa frase */
+  mud?: { antes: string[]; txt: string }
 }
+/** Como o planejador trata a ordem das paradas: só muda por conflito real (padrão), nunca muda, ou procura o percurso mais curto. */
+export type OrderMode = 'conflito' | 'minha' | 'rota'
 export type Trip = {
   v: 1
   id: string
@@ -67,6 +76,8 @@ export type Trip = {
   done: Record<string, 'feito' | 'pulado'>
   /** Roteiro publicado de onde partiu, se houver */
   src?: string
+  /** Preferência de ordem; ausente = só muda por conflito real */
+  ordem?: 'minha' | 'rota'
   /** Quantos adultos pagam ingresso; 1 quando ausente */
   people?: number
   /** Data da última edição (ms) */
@@ -161,6 +172,9 @@ export type PlanDay = {
   label: string
   from: { id: string; nome: string; lat: number; lng: number }
   to: { id: string; nome: string; lat: number; lng: number }
+  /** Ponto de partida e de chegada escolhidos para o dia, quando não são a base */
+  de?: { id: string; nome: string; lat: number; lng: number }
+  ate?: { id: string; nome: string; lat: number; lng: number }
   rows: Row[]
   start: string
   end: string
@@ -181,4 +195,4 @@ export type Plan = {
   estimated: number
   cost: Cost
 }
-export type NewTrip = { name?: string; date: string; days: number; from: string; to: string; mode: Mode; pace: Pace; places: string[]; start?: string; lunch?: boolean; fora?: string[] }
+export type NewTrip = { name?: string; date: string; days: number; from: string; to: string; mode: Mode; pace: Pace; places: string[]; start?: string; lunch?: boolean; fora?: string[]; ordem?: OrderMode }

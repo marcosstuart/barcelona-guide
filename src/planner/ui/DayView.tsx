@@ -4,7 +4,7 @@ import { DayRoute } from '../../components/GoogleMaps'
 import { Notice } from '../../components/Notice'
 import { TransitSteps } from '../../components/TransitSteps'
 import { Block8, Icon } from '../../components/ui'
-import { addDay, addStop, autoMinutes, bases, closedOn, dayAdvice, dropAct, fixes, isTime, mark, moveStop, moveToDay, optionPrice, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
+import { addDay, addStop, autoMinutes, bases, closedOn, dayAdvice, dropAct, fixes, freeOrder, keepOrder, museumPlaces, orderNote, places, isTime, mark, moveStop, moveToDay, optionPrice, organise, patchDay, patchStop, postpone, putOff, removeDay, removeStop, restore, suggest, ticket, usefulBases } from '../engine'
 import { mapDay } from '../export'
 import { QuietMark } from '../../components/StateMark'
 import type { PlanDay, State, Trip } from '../types'
@@ -296,13 +296,24 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
   const atStops = day.warns.filter(w => w.stop && w.level === 'atencao' && visits.some(v => v.stop.k === w.stop))
   const tight = visits.filter(v => !v.status && nofitOf(day, v.stop.k).length), told = new Set(tight.flatMap(v => nofitOf(day, v.stop.k)))
   const elsewhere = day.warns.filter(w => !told.has(w)).filter(w => !w.stop || !visits.some(v => v.stop.k === w.stop))
-  const useful = usefulBases(trip), advice = dayAdvice(trip, i)
+  const useful = usefulBases(trip), advice = dayAdvice(trip, i), moved = orderNote(trip, i)
+  // partida e chegada do dia: só quando o dia começa ou acaba em Barcelona, onde o guia tem os trajetos
+  const fromHome = (i ? trip.days[i - 1].sleep : trip.from) === 'barcelona', toHome = (last ? trip.to : raw.sleep) === 'barcelona'
+  const points = useMemo(() => [...places, ...museumPlaces].filter(p => p.bcn).sort((a, b) => a.nome.localeCompare(b.nome, 'pt')), [])
+  const point = (key: 'de' | 'ate', label: string, home: string) => (
+    <label className="mv-field"><span>{label}</span>
+      <select value={raw[key] ?? ''} onChange={e => apply(t => patchDay(t, i, { [key]: e.target.value || undefined }), `${label} do dia ${i + 1}: ${e.target.value ? placeName(e.target.value) : home}. Os horários foram recalculados.`)}>
+        <option value="">{home}</option>
+        <optgroup label="Perto de um lugar do guia">{points.map(p => <option key={p.id} value={p.id}>{p.nome}</option>)}</optgroup>
+      </select>
+    </label>
+  )
   let n = 0
   return (
     <section className="mv-day" aria-labelledby="mv-day-title">
       <header className="mv-day-head">
         <h2 id="mv-day-title" tabIndex={-1}>{day.label}</h2>
-        <p className="mv-sub">Dia {i + 1} de {trip.days.length}. Saída de {inText(day.from)}.</p>
+        <p className="mv-sub">Dia {i + 1} de {trip.days.length}. Saída de {day.de ? day.de.nome : inText(day.from)}{day.ate ? `, chegada em ${day.ate.nome}` : ''}.</p>
         <DayRoute day={mapDay(trip, day)} of={`dia ${i + 1}`} label="Abrir este dia no Google Maps" fold />
         {readOnly || last ? (
           <p className="mv-line"><strong>{last ? 'Destino final:' : 'Onde se dorme:'}</strong> {baseLabel(day.to)}</p>
@@ -313,6 +324,25 @@ export default function DayView(props: Common & { hoje: string; day: PlanDay; go
               <optgroup label="Outras bases">{bases.filter(b => !useful.includes(b.id)).map(b => <option key={b.id} value={b.id}>{b.nome}</option>)}</optgroup>
             </select>
           </label>
+        )}
+        {!readOnly && (fromHome || toHome) && (
+          <details className="mv-ends">
+            <summary>Partida e chegada deste dia</summary>
+            <div className="mv-ends-fields">
+              {fromHome && point('de', 'Partida', 'Casa, em Barcelona')}
+              {toHome && point('ate', 'Chegada', 'Casa, em Barcelona')}
+            </div>
+            <p className="fine">O percurso e os horários do dia contam a partir destes pontos. Para um hotel, uma estação ou um restaurante, escolha o lugar do guia mais perto. O guia não guarda endereços digitados.</p>
+          </details>
+        )}
+        {moved && (
+          <div className="notice notice-dica mv-moved" role="status">
+            <strong>Mudei a ordem deste dia.</strong> {moved}
+            {!readOnly && <span className="actions"><button type="button" className="btn" onClick={() => apply(t => keepOrder(t, i), `Dia ${i + 1}: voltou à sua ordem. O planejador não muda mais a ordem deste dia; os avisos de horário aparecem em cada parada.`)}>Manter minha ordem</button></span>}
+          </div>
+        )}
+        {raw.fixa && !readOnly && (
+          <p className="fine mv-kept">Você escolheu manter a sua ordem neste dia. <button type="button" className="mv-link" onClick={() => apply(t => freeOrder(t, i), `Dia ${i + 1}: o planejador voltou a poder ajustar a ordem.`)}>Deixar o planejador ajustar</button></p>
         )}
         <dl className="mv-totals">
           <div><dt>Visitas</dt><dd>{dur(day.visitMin)}</dd></div>

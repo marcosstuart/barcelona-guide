@@ -239,3 +239,11 @@
 .mvu-leg p { margin: 0; overflow-wrap: anywhere; }
 .mvu-leg small { display: block; color: var(--soft); }
 .mv-editing { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 12px 0 0; }
+
+/* Partida e chegada do dia, e a nota de mudança de ordem */
+.mv-ends { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+.mv-ends > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+.mv-ends-fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 4px 0 8px; }
+.mv-moved { margin-top: 12px; }
+.mv-moved .actions { display: block; margin-top: 10px; }
+.mv-kept { margin-top: 12px; }

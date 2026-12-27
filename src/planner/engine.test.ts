@@ -1039,6 +1039,117 @@ group('tempos', () => {
   check('tempo: plan() 7 dias < 20 ms', p < 20, p)
 })
 
+
+// ───────── ordem escolhida, conflito real, "Manter minha ordem", partida e chegada ─────────
+group('ordem', () => {
+  const EX = ['passeig-de-gracia', 'la-pedrera', 'sagrada-familia', 'palau-de-la-musica']
+  const ids = (t: Trip, i = 0) => t.days[i].stops.map(s => s.p)
+  const REALK = ['fechado', 'fecha-cedo', 'hora-marcada', 'ultima-volta', 'dia-longo']
+  const real = (t: Trip, i = 0) => e.plan(t).days[i].warns.filter(w => w.level === 'atencao' && REALK.includes(w.kind))
+  // dia de inverno (terça, 12/1/2027), de transporte público, saindo de casa às 9h
+  const mk = (pace: Pace, extra: Partial<NewTrip> = {}) => e.createTrip({ date: '2027-01-12', days: 1, from: 'barcelona', to: 'barcelona', mode: 'tp', pace, start: '09:00', places: EX, ...extra })
+
+  // exemplo do dono, ritmo rápido: a ordem dele é viável e fica como está
+  const fast = mk('rapido')
+  check('ordem: exemplo no ritmo rápido fica na ordem escolhida', J(ids(fast)) === J(EX), ids(fast))
+  check('ordem: exemplo no ritmo rápido não tem conflito real', real(fast).length === 0, real(fast))
+  check('ordem: sem mudança não há explicação', e.orderNote(fast, 0) === undefined)
+  check('ordem: nada fica de fora no exemplo', fast.out.length === 0, fast.out)
+  const palau = visits(e.plan(fast).days[0]).find(v => v.place.id === 'palau-de-la-musica')!
+  check('ordem: no ritmo rápido o Palau acaba antes das 15h30', mm(palau.end) <= 930, palau.end)
+  check('ordem: reorganizar o dia não mexe numa ordem viável', e.organise(fast, 0) === fast)
+  check('ordem: reorganizar tudo não mexe numa ordem viável', J(ids(e.organise(fast))) === J(EX), ids(e.organise(fast)))
+
+  // o caso que deu origem ao pedido: três paradas, ritmo equilibrado. A ordem cabia e não muda mais.
+  const three = e.createTrip({ date: '2027-01-12', days: 1, from: 'barcelona', to: 'barcelona', mode: 'tp', pace: 'equilibrado', start: '09:00', places: ['passeig-de-gracia', 'sagrada-familia', 'palau-de-la-musica'] })
+  check('ordem: três paradas viáveis ficam na ordem escolhida', J(ids(three)) === J(['passeig-de-gracia', 'sagrada-familia', 'palau-de-la-musica']), ids(three))
+  check('ordem: três paradas viáveis não têm conflito real', real(three).length === 0, real(three))
+
+  // exemplo no ritmo equilibrado: conflito real (o Palau já estaria fechado) → a menor mudança, com o motivo
+  const mid = mk('equilibrado'), noteMid = e.orderNote(mid, 0) ?? ''
+  check('ordem: conflito real muda só o necessário', J(ids(mid)) === J(['passeig-de-gracia', 'la-pedrera', 'palau-de-la-musica', 'sagrada-familia']), ids(mid))
+  check('ordem: depois da mudança não sobra conflito real', real(mid).length === 0, real(mid))
+  check('ordem: a explicação diz o que passou para antes de quê', noteMid.includes('Pus o Palau de la Música Catalana antes da Sagrada Família'), noteMid)
+  check('ordem: a explicação diz o motivo, com a hora de fechar', /porque, na sua ordem, .*15:30/.test(noteMid), noteMid)
+  check('ordem: a explicação é uma frase só', noteMid.endsWith('.') && noteMid.split('. ').length === 1, noteMid)
+
+  // "Manter minha ordem": volta a sequência original, com o aviso de horário, e o planejador não a desfaz
+  const kept = e.keepOrder(mid, 0)
+  check('manter: volta a ordem original', J(ids(kept)) === J(EX), ids(kept))
+  check('manter: o aviso de horário aparece no Palau', real(kept).some(w => w.kind === 'fechado' && /Palau/.test(w.text) && /15:30/.test(w.text)), real(kept))
+  check('manter: nada sai do dia', kept.out.length === 0 && kept.days[0].stops.length === 4)
+  check('manter: a explicação some', e.orderNote(kept, 0) === undefined)
+  check('manter: reorganizar tudo respeita a ordem mantida', J(ids(e.organise(kept))) === J(EX), ids(e.organise(kept)))
+  check('manter: sobrevive ao armazenamento', J(ids(clean(JSON.parse(JSON.stringify(kept)))!)) === J(EX) && clean(JSON.parse(JSON.stringify(kept)))!.days[0].fixa === true)
+  check('manter: sobrevive ao link', decodeTrip(encodeTrip(kept))?.days[0].fixa === true && J(ids(decodeTrip(encodeTrip(kept))!)) === J(EX))
+  check('manter: sem mudança registada não faz nada', e.keepOrder(fast, 0) === fast)
+  const freed = e.freeOrder(kept, 0)
+  check('manter: "deixar o planejador ajustar" volta a resolver o conflito', real(freed).length === 0 && !freed.days[0].fixa && !!e.orderNote(freed, 0), ids(freed))
+  check('manter: pedir outra ordem para o dia vale mesmo com a ordem mantida', real(e.organise(kept, 0)).length === 0, ids(e.organise(kept, 0)))
+  // a explicação guardada sobrevive ao armazenamento e some quando a pessoa mexe na ordem
+  check('ordem: a explicação sobrevive ao armazenamento', e.orderNote(clean(JSON.parse(JSON.stringify(mid)))!, 0) === noteMid)
+  check('ordem: mexer na ordem à mão apaga a explicação', e.orderNote(e.moveStop(mid, mid.days[0].stops[0].k, 0, 1, true), 0) === undefined)
+  check('ordem: tirar uma parada apaga a explicação', e.orderNote(e.removeStop(mid, mid.days[0].stops[0].k), 0) === undefined)
+
+  // ritmo tranquilo: o conflito é maior e a explicação continua certa
+  const slow = mk('tranquilo'), noteSlow = e.orderNote(slow, 0) ?? ''
+  check('ordem: ritmo tranquilo resolve o conflito', real(slow).length === 0 && slow.out.length === 0, [ids(slow), real(slow)])
+  check('ordem: ritmo tranquilo explica a mudança', /^Pus o Palau de la Música Catalana antes d/.test(noteSlow) && /15:30/.test(noteSlow), noteSlow)
+
+  // as três preferências
+  const mineT = mk('equilibrado', { ordem: 'minha' })
+  check('preferência "minha ordem, sempre": fica a ordem escolhida', J(ids(mineT)) === J(EX) && mineT.out.length === 0, [ids(mineT), mineT.out])
+  check('preferência "minha ordem, sempre": mostra o aviso de horário', real(mineT).some(w => /Palau/.test(w.text)), real(mineT))
+  check('preferência "minha ordem, sempre": não há explicação', e.orderNote(mineT, 0) === undefined)
+  const legs = (t: Trip) => e.plan(t).days[0].rows.reduce((n, r) => n + (r.type === 'leg' ? r.min : 0), 0)
+  // uma ordem em ziguezague pela cidade, sem conflito de horário: o padrão respeita-a, o modo "percurso" encurta-a
+  const ZIG = ['barceloneta', 'park-guell', 'barri-gotic', 'gracia'], zig = (ordem?: 'rota') => e.createTrip({ date: '2027-01-12', days: 1, from: 'barcelona', to: 'barcelona', mode: 'tp', pace: 'rapido', start: '09:00', places: ZIG, ordem })
+  const zigMine = zig(), routeT = zig('rota')
+  check('ordem: ziguezague sem conflito fica como a pessoa pôs', J(ids(zigMine)) === J(ZIG) && e.orderNote(zigMine, 0) === undefined, ids(zigMine))
+  check('preferência "percurso": encurta os deslocamentos', legs(routeT) < legs(zigMine), [legs(routeT), legs(zigMine)])
+  check('preferência "percurso": mantém os horários (sem conflito real)', real(routeT).length === 0, real(routeT))
+  check('preferência "percurso": explica a mudança', /encurtar o percurso: \d+ min a menos/.test(e.orderNote(routeT, 0) ?? ''), e.orderNote(routeT, 0))
+  check('preferência "percurso": "Manter minha ordem" também vale', J(ids(e.keepOrder(routeT, 0))) === J(ZIG), ids(e.keepOrder(routeT, 0)))
+  check('preferência padrão: só por conflito', e.orderMode(fast) === 'conflito' && fast.ordem === undefined)
+  const toMine = e.setOrder(mid, 'minha')
+  check('trocar para "minha ordem, sempre" repõe a ordem original', J(ids(toMine)) === J(EX) && toMine.ordem === 'minha' && e.orderNote(toMine, 0) === undefined, ids(toMine))
+  const back = e.setOrder(toMine, 'conflito')
+  check('voltar ao padrão resolve o conflito de novo, com explicação', J(ids(back)) === J(ids(mid)) && back.ordem === undefined && !!e.orderNote(back, 0), ids(back))
+  check('trocar para "percurso" reordena e guarda a ordem original', J(ids(e.setOrder(zigMine, 'rota'))) === J(ids(routeT)) && J(ids(e.keepOrder(e.setOrder(zigMine, 'rota'), 0))) === J(ZIG), ids(e.setOrder(zigMine, 'rota')))
+  for (const m of ['minha', 'rota'] as const) {
+    const t = e.setOrder(fast, m)
+    check(`preferência ${m}: sobrevive ao armazenamento e ao link`, clean(JSON.parse(JSON.stringify(t)))!.ordem === m && decodeTrip(encodeTrip(t))?.ordem === m)
+  }
+  check('link sem preferência continua a abrir, no padrão', decodeTrip(encodeTrip(fast))?.ordem === undefined && J(ids(decodeTrip(encodeTrip(fast))!)) === J(EX))
+
+  // parada nova: entra no fim, a não ser que isso crie um conflito real
+  const plus = e.addStop(e.createTrip({ date: '2027-01-12', days: 1, from: 'barcelona', to: 'barcelona', mode: 'tp', pace: 'rapido', start: '09:00', places: ['sagrada-familia', 'passeig-de-gracia'] }), 'la-pedrera', 0)
+  check('parada nova entra no fim do dia', J(ids(plus)) === J(['sagrada-familia', 'passeig-de-gracia', 'la-pedrera']), ids(plus))
+
+  // hora marcada: conflito real com um ingresso
+  const booked = e.patchStop(fast, fast.days[0].stops[2].k, { at: '09:30' }), fixedDay = e.organise(booked, 0)
+  check('hora marcada: a ordem escolhida perde a hora', real(booked).some(w => w.kind === 'hora-marcada'), real(booked))
+  check('hora marcada: mudar a ordem do dia resolve', !real(fixedDay).some(w => w.kind === 'hora-marcada') && ids(fixedDay)[0] === 'sagrada-familia', [ids(fixedDay), real(fixedDay)])
+  check('hora marcada: a explicação cita a hora marcada', /hora marcada/.test(e.orderNote(fixedDay, 0) ?? ''), e.orderNote(fixedDay, 0))
+
+  // partida e chegada do dia
+  const ends = e.patchDay(fast, 0, { de: 'sagrada-familia', ate: 'barri-gotic' }), pd = e.plan(ends).days[0], rows = pd.rows.filter((r): r is Extract<Row, { type: 'leg' }> => r.type === 'leg')
+  check('partida: o dia sai do ponto escolhido', pd.de?.id === 'sagrada-familia' && rows[0].from === 'Sagrada Família', [pd.de, rows[0]?.from])
+  check('chegada: o dia acaba no ponto escolhido', pd.ate?.id === 'barri-gotic' && rows.at(-1)!.to === 'Bairro Gótico (Barri Gòtic)', [pd.ate, rows.at(-1)?.to])
+  check('partida e chegada entram no cálculo do percurso', legs(ends) !== legs(fast), [legs(ends), legs(fast)])
+  check('partida e chegada: a base de dormida continua a ser a casa', pd.from.id === 'barcelona' && pd.to.id === 'barcelona')
+  check('partida e chegada sobrevivem ao armazenamento', clean(JSON.parse(JSON.stringify(ends)))!.days[0].de === 'sagrada-familia' && clean(JSON.parse(JSON.stringify(ends)))!.days[0].ate === 'barri-gotic')
+  const viaLink = decodeTrip(encodeTrip(ends))
+  check('partida e chegada sobrevivem ao link', viaLink?.days[0].de === 'sagrada-familia' && viaLink?.days[0].ate === 'barri-gotic' && J(ids(viaLink)) === J(EX))
+  const cleared = e.patchDay(ends, 0, { de: undefined, ate: undefined })
+  check('partida e chegada: dá para voltar à casa', cleared.days[0].de === undefined && cleared.days[0].ate === undefined && e.plan(cleared).days[0].de === undefined && legs(cleared) === legs(fast))
+  check('partida: lugar fora de Barcelona ou inexistente não é aceito', e.patchDay(fast, 0, { de: 'montserrat' }).days[0].de === undefined && e.patchDay(fast, 0, { ate: 'nao-existe' }).days[0].ate === undefined)
+  check('partida: valor inválido vindo de fora é ignorado', clean({ ...JSON.parse(JSON.stringify(fast)), days: [{ ...fast.days[0], de: 'montserrat', ate: 42 }] })!.days[0].de === undefined)
+  // a partida muda a hora de chegada e pode criar (ou desfazer) um conflito real, que o planejador trata do mesmo modo
+  const far = e.organise(e.patchDay(mk('equilibrado', { ordem: 'minha' }), 0, { de: 'park-guell' }), 0)
+  check('partida escolhida: o dia continua a ter um plano válido', e.plan(far).days[0].rows.length > 0 && far.days[0].stops.length === 4)
+})
+
 console.log(`dias de plano que passaram da meia-noite: ${midnight}`)
 for (const [k, v] of notes) console.log(`NOTA (${v.n}x) ${k}\n    ex.: ${v.first.slice(0, 700)}`)
 for (const [k, v] of fails) console.log(`FALHA (${v.n}x) ${k}\n    ex.: ${v.first.slice(0, 900)}`)

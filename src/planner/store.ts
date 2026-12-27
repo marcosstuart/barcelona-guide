@@ -1,6 +1,6 @@
 /** Minha viagem: viagens guardadas só neste dispositivo, e o código de partilha por link. */
 import { useSyncExternalStore } from 'react'
-import { WHY, isDate, isPlace as okPlace, isTime, bases, routeById } from './engine.ts'
+import { WHY, endpointOk, isDate, isPlace as okPlace, isTime, bases, routeById } from './engine.ts'
 import type { Trip } from './types'
 
 const KEY = 'barcelona-guide-viagens'
@@ -72,6 +72,10 @@ export function clean(v: any): Trip | null {
     ...(d?.ms ? { ms: true } : {}),
     ...(Array.isArray(d?.acts) && d.acts.some((a: any) => step(a?.d, a?.n)) ? { acts: d.acts.filter((a: any) => step(a?.d, a?.n)).slice(0, 30).map((a: any) => ({ d: a.d, n: a.n })) } : {}),
     ...(d?.prog && src ? { prog: true } : {}),
+    ...(endpointOk(d?.de) ? { de: d.de } : {}),
+    ...(endpointOk(d?.ate) ? { ate: d.ate } : {}),
+    ...(d?.fixa ? { fixa: true } : {}),
+    ...(Array.isArray(d?.mud?.antes) && typeof d.mud.txt === 'string' && d.mud.antes.every((k: unknown) => typeof k === 'string') ? { mud: { antes: d.mud.antes.slice(0, 100), txt: d.mud.txt.slice(0, 300) } } : {}),
     ...(Array.isArray(d?.choice) ? { choice: d.choice.filter(okPlace) } : {}),
     stops: (Array.isArray(d?.stops) ? d.stops : []).filter((s: any) => s && okPlace(s.p)).slice(0, 100).map((s: any, j: number) => {
       // O link não leva as chaves: saem da posição, para o mesmo link dar sempre os mesmos eventos de calendário.
@@ -106,6 +110,7 @@ export function clean(v: any): Trip | null {
     start: isTime(v.start) ? v.start : '09:00',
     lunch: v.lunch !== false,
     ...(v.walk ? { walk: true } : {}),
+    ...(v.ordem === 'minha' || v.ordem === 'rota' ? { ordem: v.ordem } : {}),
     ...(whole(v.people, 21) && v.people > 1 ? { people: v.people } : {}),
     days,
     out: (Array.isArray(v.out) ? v.out : []).filter((o: any, n: number, l: any[]) => o && okPlace(o.p) && l.findIndex(x => x?.p === o.p) === n).slice(0, 100).map((o: any) => ({ p: o.p, why: String(o.why ?? '').slice(0, 200), ...(Number.isFinite(o.min) && o.min >= 5 && o.min <= 1440 ? { min: Math.round(o.min) } : {}), ...(isTime(o.at) ? { at: o.at } : {}), ...(Number.isFinite(o.rmin) && o.rmin > 0 ? { rmin: Math.round(o.rmin) } : {}), ...(o.fora === true ? { fora: true } : {}), ...(o.lock ? { lock: true } : {}), ...(isTime(o.rat) ? { rat: o.rat } : {}), ...(okStep(o.rs) ? { rs: o.rs } : {}), ...(whole(o.d, v.days.length) ? { d: o.d, j: whole(o.j, 100) ? o.j : 0 } : {}) })),
@@ -122,7 +127,8 @@ const unb64 = (s: string) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/
 /* Formato 2 do link, compacto: [2, data, nome, de, para, "opções", saída, roteiro, dias, fora].
    Opções: c|t (carro ou transporte), r|e|q (ritmo), a|- (almoço), w|- (caminhar).
    As opções podem terminar com o número de adultos.
-   Dia: "base[!m][!l][!g][!c=lugar+lugar][!t=dia.passo+dia.passo]|parada|parada", com g = segue as horas do roteiro e t = atividades de texto;
+   Depois de "fora" pode vir a preferência de ordem: "m" (a minha) ou "r" (percurso mais curto).
+   Dia: "base[!m][!l][!g][!f][!de=lugar][!ate=lugar][!c=lugar+lugar][!t=dia.passo+dia.passo]|parada|parada", com g = segue as horas do roteiro e t = atividades de texto;
    parada: "id[;min][;@HHMM][;l][;f][;rMIN][;hHHMM][;sDIA.PASSO][;dDIA]"; em "fora", ";wN" é o motivo e ";kDIA.POSIÇÃO", de onde saiu.
    O formato 1 (o objeto da viagem em JSON) continua a ser lido. */
 type Bits = { p: string; min?: number; at?: string; lock?: boolean; fora?: boolean; rmin?: number; rat?: string; rs?: string; de?: number }
@@ -147,23 +153,28 @@ const home = (b: string) => (b === 'barcelona' ? '' : b)
 /** Código da viagem para pôr num link. Leva dias, bases, ordem, durações, horas marcadas, bloqueios, modo de ver e o que ficou de fora; não leva o acompanhamento (feito/pulado) nem o identificador local. */
 export const encodeTrip = (t: Trip) => b64(new TextEncoder().encode(JSON.stringify([
   2, t.date, t.name, home(t.from), home(t.to), `${t.mode === 'carro' ? 'c' : 't'}${t.pace === 'rapido' ? 'r' : t.pace === 'tranquilo' ? 'q' : 'e'}${t.lunch ? 'a' : '-'}${t.walk ? 'w' : '-'}${t.people ?? ''}`, t.start, t.src ?? '',
-  t.days.map(d => [[home(d.sleep), d.ms ? 'm' : '', d.lock ? 'l' : '', d.prog ? 'g' : '', d.acts?.length ? `t=${d.acts.map(a => `${a.d}.${a.n}`).join('+')}` : '', d.choice?.length ? `c=${d.choice.join('+')}` : ''].filter((x, i) => !i || x).join('!'), ...d.stops.map(packStop)].join('|')),
+  t.days.map(d => [[home(d.sleep), d.ms ? 'm' : '', d.lock ? 'l' : '', d.prog ? 'g' : '', d.fixa ? 'f' : '', d.de ? `de=${d.de}` : '', d.ate ? `ate=${d.ate}` : '', d.acts?.length ? `t=${d.acts.map(a => `${a.d}.${a.n}`).join('+')}` : '', d.choice?.length ? `c=${d.choice.join('+')}` : ''].filter((x, i) => !i || x).join('!'), ...d.stops.map(packStop)].join('|')),
   t.out.map(o => `${packStop(o)};w${Math.max(0, (WHY as readonly string[]).indexOf(o.why))}${o.d !== undefined ? `;k${o.d}.${o.j ?? 0}` : ''}`),
+  ...(t.ordem ? [t.ordem === 'minha' ? 'm' : 'r'] : []),
 ])))
 const expand = (v: any[]) => ({
   v: 1, date: v[1], name: v[2], from: v[3] || 'barcelona', to: v[4] || 'barcelona', start: v[6], src: v[7] || undefined,
   mode: v[5]?.[0] === 't' ? 'tp' : 'carro', pace: v[5]?.[1] === 'r' ? 'rapido' : v[5]?.[1] === 'q' ? 'tranquilo' : 'equilibrado', lunch: v[5]?.[2] !== '-', walk: v[5]?.[3] === 'w', people: +(v[5]?.slice(4) || 1),
   days: v[8].map((text: string) => {
     const [head, ...stops] = text.split('|'), [sleep, ...flags] = head.split('!')
-    return { sleep: sleep || 'barcelona', ms: flags.includes('m'), lock: flags.includes('l'), prog: flags.includes('g'), acts: flags.find(f => f.startsWith('t='))?.slice(2).split('+').map(x => ({ d: +x.split('.')[0], n: +x.split('.')[1] })), choice: flags.find(f => f.startsWith('c='))?.slice(2).split('+'), stops: stops.map(unpackStop) }
+    return { sleep: sleep || 'barcelona', ms: flags.includes('m'), lock: flags.includes('l'), prog: flags.includes('g'), fixa: flags.includes('f'), de: flags.find(f => f.startsWith('de='))?.slice(3), ate: flags.find(f => f.startsWith('ate='))?.slice(4), acts: flags.find(f => f.startsWith('t='))?.slice(2).split('+').map(x => ({ d: +x.split('.')[0], n: +x.split('.')[1] })), choice: flags.find(f => f.startsWith('c='))?.slice(2).split('+'), stops: stops.map(unpackStop) }
   }),
   out: v[9]?.map(unpackStop),
+  ordem: v[10] === 'm' ? 'minha' : v[10] === 'r' ? 'rota' : undefined,
 })
 /** Lê um código de partilha, de qualquer versão. Devolve uma viagem com identificador novo, ainda não guardada, ou null se o código não servir. */
 export const decodeTrip = (code: string): Trip | null => {
   try {
     const v = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(unb64(code)))
-    return clean({ ...(Array.isArray(v) ? (v[0] === 2 ? expand(v) : null) : v), id: newId(), done: {}, antes: undefined })
+    const t = clean({ ...(Array.isArray(v) ? (v[0] === 2 ? expand(v) : null) : v), id: newId(), done: {}, antes: undefined })
+    // a explicação de uma troca de ordem é de quem a viu: o link leva a ordem, não a nota
+    t?.days.forEach(d => { delete d.mud })
+    return t
   } catch { return null }
 }
 /** Endereço completo para compartilhar. */
