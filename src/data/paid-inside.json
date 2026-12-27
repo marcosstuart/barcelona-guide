@@ -11,7 +11,7 @@
   ],
   "el-born": [
     {"nome": "Santa Maria del Mar, visita guiada", "lugar": "santa-maria-del-mar", "adulto": null},
-    {"nome": "Museu Picasso", "adulto": 15, "texto": "15 € na bilheteria; 14 € online; reduzido 7,50 €. Valores anunciados até 31/12/2026.", "fonte": "https://museupicassobcn.cat/en/plan-your-visit/buy-tickets-and-opening-hours"},
+    {"nome": "Museu Picasso", "adulto": 14, "texto": "14 € online; 15 € na bilheteria; reduzido 7,50 €. Valores anunciados até 31/12/2026.", "fonte": "https://museupicassobcn.cat/en/plan-your-visit/buy-tickets-and-opening-hours"},
     {"nome": "Sítio arqueológico do El Born CCM", "adulto": 4.2, "texto": "Só com visita guiada: 4,20 €; reduzido 2,90 €. O acesso ao edifício é gratuito.", "fonte": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/el-born"}
   ],
   "parc-de-la-ciutadella": [

@@ -60,7 +60,7 @@ function Item({ m, n, onMap, level = 3 }: { m: Museum; n: number; onMap: () => v
       </dl>
       <StateLegend states={['recomendacao', ...Object.values(m.states)]} />
       {m.note && <p className="fine">{m.note}</p>}
-      {m.guide?.map(g => <p key={g.to}>Este museu entra na ficha <Link to={g.to}>{g.label}</Link> do guia.</p>)}
+      {m.guide?.map(g => <p key={g.to}>Veja também o que há em volta: <Link to={g.to}>{g.label}</Link>.</p>)}
       <p className="actions">
         <button type="button" className="btn btn-quiet" aria-pressed={seen} onClick={() => setSeen([`museu/${m.id}`], !seen)}><Icon name="check" />Já vi</button>
         <Link className="btn btn-quiet" to={`/minha-viagem?lugar=${museumPlaceId(m.id)}`} aria-label={`Pôr ${m.name} na minha viagem`}><Icon name="plus" />Pôr na minha viagem</Link>
