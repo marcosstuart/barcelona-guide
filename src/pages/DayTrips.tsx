@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { placeCard } from '../cards'
 import { Cards } from '../components/Card'
 import { Ficha, around } from '../components/Ficha'
+import { StartButton } from '../run'
 import { useDataFilters } from '../components/data-filters'
 import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
 import { DayRoute, KmlDownload } from '../components/GoogleMaps'
@@ -91,7 +92,7 @@ export function DayTripPage() {
         title: t.title, sub: 'Passeio de um dia, com saída e volta para casa', photo: outingPhoto(t),
         facts: <Quadro items={quadroDe({ tempo: totals[t.total], tempoMais: `No destino: ${t.there}`, custo: entryCost(routeVisits(t.id) ?? inside), carro: access[t.access], reserva: t.book })} />,
         crumbs: [{ to: '/passeios', label: 'Passeios' }],
-        actions: { id: card.id, title: t.title, trip: { to: `/minha-viagem?roteiro=${t.id}`, kind: 'itinerario' } },
+        actions: { id: card.id, title: t.title, trip: { to: `/minha-viagem?roteiro=${t.id}`, kind: 'itinerario' }, first: <StartButton source={{ src: `passeio/${t.id}`, name: t.title, back: `/passeios/${t.id}`, days: [{ title: t.title, stops: inside.filter(s => findPlace(s)).length ? inside.filter(s => findPlace(s)).map(s => ({ id: s, name: findPlace(s)!.name.split(' — ')[0] })) : t.stops.map(s => ({ name: s.name, url: `/passeios/${t.id}` })) }] }} /> },
       }}
       summary={[t.summary]} story={story} kind="passeio"
       info={info} practical={<Pratico info={info} />}
