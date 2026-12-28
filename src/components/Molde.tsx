@@ -24,7 +24,9 @@ const cabeca = (t: string, alt: string) => {
   const a = w.split(/[,;.:(]/)[0].trim(), c = w.split(/[,;.:(]| (?:com|em|no|na|nos|nas|para|se|pela|pelo|durante|sobretudo|antes|depois)\b/)[0].trim()
   const ok = (x: string) => x.length >= 4 && x.length <= 36 && !/ (e|de|do|da|a|o|ou)$/.test(x) && !/^(Em|Convém|Se|Só)\b/.test(x)
   const b = ok(a) ? a : ok(c) ? c : alt
-  return v.length <= 120 ? { b, s: v } : { b }
+  // O complemento não repete a resposta: fica só o que vem depois dela.
+  const resto = w.startsWith(b) ? w.slice(b.length).replace(/^[\s,;.:]+/, '').replace(/^./, x => x.toUpperCase()) : v
+  return resto && resto.length <= 120 ? { b, s: resto } : { b }
 }
 const preco = (t: string) => { const m = t.match(/^(A partir de [\d.,]+ €|Grátis|Entrada livre|Ingressos pagos|Sem ingresso[^.;,]*)/i) ?? t.split('. ')[0].match(/(a partir de [\d.,]+ €)/i); const b = m?.[1].replace(/^a/, 'A').replace(/ €/, '\u00a0€'); return m && b ? { b, s: /^A partir/.test(b) ? 'Só ingressos, por adulto; transporte à parte' : t.includes('Opcionais pagos') ? 'Há opcionais pagos; transporte à parte' : 'Transporte à parte' } : curto(t, 'Veja os preços') }
 /** Quadro de passeio e de roteiro: as mesmas quatro respostas das fichas, tiradas dos dados que a página já mostra. */
@@ -239,5 +241,36 @@ export function Pontos({ items, sights = [], extras = [], photos = [], molde, se
         })}
       </ul>
     </>
+  )
+}
+
+/** Lista que abre no toque, para os dias de um roteiro: a mesma das fichas (foto, título, frase, Fechar e Próximo). */
+export function Abre({ items, next = 'Próximo' }: { items: { id: string; title: string; line?: string; meta?: string; photo?: Photo; body: ReactNode }[]; next?: string }) {
+  const [open, setOpen] = useState<string | null>(null)
+  const { hash } = useLocation()
+  useEffect(() => { const id = decodeURIComponent(hash.slice(1)); if (items.some(x => x.id === id)) { setOpen(id); top(id) } }, [hash]) // eslint-disable-line react-hooks/exhaustive-deps
+  const toggle = (id: string) => { setOpen(o => (o === id ? null : id)); top(id) }
+  return (
+    <ul className="md-see">
+      {items.map((x, n) => {
+        const o = open === x.id, nx = items[n + 1]
+        return (
+          <li key={x.id} id={x.id} className={o ? 'open' : undefined}>
+            <h3><button type="button" className="md-head" aria-expanded={o} onClick={() => toggle(x.id)}>
+              {x.photo ? <img className="md-thumb" src={asset(`${x.photo.file}-400.jpg`)} alt="" loading="lazy" decoding="async" /> : <span className="md-thumb md-noph" aria-hidden="true" />}
+              <span className="md-txt"><strong>{x.title}</strong>{x.line && <span>{x.line}</span>}{x.meta && <span className="md-meta">{x.meta}</span>}</span>
+              <b aria-hidden="true">›</b>
+            </button></h3>
+            <div className="md-body" hidden={!o}>
+              {x.body}
+              <p className="md-row">
+                <button type="button" className="chip" onClick={() => toggle(x.id)}>Fechar</button>
+                {nx && <button type="button" className="chip" onClick={() => { setOpen(nx.id); top(nx.id) }}>{next}: {nx.title} ›</button>}
+              </p>
+            </div>
+          </li>
+        )
+      })}
+    </ul>
   )
 }

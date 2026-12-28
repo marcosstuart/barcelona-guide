@@ -21,7 +21,7 @@ import { Plan } from '../components/Plan'
 import { CarInfo, Point, Transit, transitIds } from '../components/Transport'
 import { Block8, Icon, Picture } from '../components/ui'
 import { entryCost } from '../entry-cost'
-import { DicasDe, Pratico, Quadro, quadroDe } from '../components/Molde'
+import { Abre, DicasDe, Pratico, Quadro, quadroDe } from '../components/Molde'
 import { dayStops, routeVisits } from '../cost'
 import { beyondRoutes } from '../data/beyond-routes'
 import { access, dayTrips } from '../data/day-trips'
@@ -34,7 +34,7 @@ import { tripDays } from '../guide-days'
 import { heroOf, useSaved, useTitle } from '../lib'
 import { findPlace, placeUrl } from '../places'
 import { verifiedOf } from '../region'
-import { carLevel, routeCard, routeLevel, stopsOf, tripCard, tripPhoto, tripVisits } from '../trip-cards'
+import { carLevel, outingPhoto, routeCard, routeLevel, stopsOf, tripCard, tripPhoto, tripVisits } from '../trip-cards'
 import { roadText, roads } from '../roads'
 import { NotFound } from './NotFound'
 
@@ -133,21 +133,18 @@ export function TripPage() {
         title: 'Programação',
         content: (
           <>
-            <OpenAll list={days} />
-            <ol className="days" ref={days}>
-              {t.days.map((d, i) => {
+            <p className="md-sub">Os dias primeiro. Toque num dia para abrir a programação, hora a hora.</p>
+            <Abre next="Próximo dia" items={t.days.map((d, i) => {
                 const road = roads[`${t.id}-${i + 1}`]
                 const entry = tripPlans[t.id][i]
                 const trip = typeof entry === 'string' ? dayTrips.find(x => x.id === entry)! : undefined
                 const plan = trip?.plan ?? (entry as DayPlan)
-                return (
-                  <li key={d.title} id={`dia-${i + 1}`}>
-                    <details open={i === 0}>
-                    <summary>
-                      <h3><Block8>{i + 1}</Block8>{d.title}</h3>
-                      <p>{d.text}</p>
-                      <span className="sight-more"><span className="when-closed">Ver o dia, hora a hora</span><span className="when-open">Fechar</span></span>
-                    </summary>
+                const ph = (trip && outingPhoto(trip)) ?? (d.stops[0] ? heroOf(d.stops[0]) : tripPhoto(t))
+                return {
+                  id: `dia-${i + 1}`, title: `Dia ${i + 1}. ${d.title}`, line: d.text, photo: ph ?? undefined,
+                  meta: d.stops.length ? `${d.stops.length} ${d.stops.length === 1 ? 'parada' : 'paradas'}${d.sleep ? ` · dorme em ${zones[d.sleep].name.split(',')[0]}` : ''}` : d.sleep ? `Dorme em ${zones[d.sleep].name.split(',')[0]}` : undefined,
+                  body: (
+                    <>
                     {d.stops.length > 0 && <p className="day-cost"><strong>Custo do dia:</strong> {entryCost((trip && routeVisits(trip.id)) ?? dayStops(t.id, d.stops, i + 1))}</p>}
                     <DayRoute day={routes[i]} of={`dia ${i + 1}`} fromHome />
                     <Plan plan={plan} links={story?.links} from={i > 0 && t.days[i - 1].sleep ? `De ${zones[t.days[i - 1].sleep!].name.split(',')[0]}, onde você dormiu.` : 'De casa.'} to={d.sleep ? `Você dorme em ${zones[d.sleep].name.split(',')[0]}.` : 'De volta a casa.'} />
@@ -160,11 +157,10 @@ export function TripPage() {
                     )}
                     <p><strong>Entre as paradas:</strong> {d.move}{road && ` Neste dia são ${roadText(`${t.id}-${i + 1}`)}.`}</p>
                     {road && road.min >= 150 && <Notice kind="atencao" title="Muita estrada.">Saia cedo, reveze o volante e corte uma parada se o dia atrasar.</Notice>}
-                    </details>
-                  </li>
-                )
-              })}
-            </ol>
+                    </>
+                  ),
+                }
+              })} />
             <p className="fine">Os horários são sugestões de ritmo, não horários de abertura. Distâncias e tempos de estrada são estimativas do OpenStreetMap, sem trânsito, desde o ponto de partida do dia (o centro de Barcelona ou a base da noite anterior).</p>
           </>
         ),

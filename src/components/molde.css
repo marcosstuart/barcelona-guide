@@ -102,3 +102,7 @@ button.md-head { cursor: pointer; }
 
 /* Na ficha o título da seção fica em cima do conteúdo: fixo, ele cobria o ponto aberto. */
 .ficha .sec h2 { position: static; }
+
+/* Fileira de botões redondos: todos alinhados pelo alto, mesmo quando o rótulo quebra em duas linhas. */
+.ficha .acts-round { align-items: flex-start; }
+.md-noph { display: block; }
