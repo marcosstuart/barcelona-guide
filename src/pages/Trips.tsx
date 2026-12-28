@@ -73,8 +73,9 @@ export default function Trips() {
   return (
     <>
       <PageHeader cover title="Passeios" sub="Viagens prontas, de dois a sete dias" photo={heroOf('girona')} counts={plansCount} />
-      <div className="wrap lp">
-        <FilterBar q={f.q} onQ={f.onQ} place="Roteiros" duration={f.pick('dias', lengths.map(l => ({ value: l.id, label: l.title })))} season={f.pick('epoca', options(seasons))} theme={f.pick('tema', options(kinds))} car={f.car} fav={favs}
+      <div className="wrap lp lp-side">
+        <FilterBar q={f.q} onQ={f.onQ} place="Roteiros" duration={f.pick('dias', lengths.map(l => ({ value: l.id, label: l.title })))} season={f.pick('epoca', options(seasons))} car={f.car} fav={favs}
+          cats={{ label: 'Que viagem você quer fazer?', total: trips.length, value: kind, onChange: v => f.set('tema', v), items: Object.entries(kinds).map(([value, label]) => ({ value, label, count: trips.filter(t => t.kinds.includes(value as KindId)).length })) }}
           before={<><Mine /><p className="label">Prontos</p></>}
           count={list.length + (classic ? 1 : 0) + ideas.length} noun={['roteiro', 'roteiros']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
         <Cards items={groups.flatMap(g => g.items)} />

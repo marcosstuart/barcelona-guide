@@ -7,9 +7,11 @@ import { FilterBar, noFavourites, useFilters } from '../components/FilterBar'
 import { PageHeader } from '../components/PageHeader'
 import { cultureCount } from '../tab-counts'
 import { SeeList } from '../components/SeeList'
-import { elements, elementWord, festaKey, festaOf, festaUrl, festas, festasText, seesText } from '../data/festas'
+import { calendar } from '../data/calendar'
+import { elements, festaKey, festaOf, festaUrl, festas, festasWith, seesText } from '../data/festas'
+import { seasons, type SeasonId } from '../data/trips'
 import { traditions, traditionsIntro } from '../data/traditions'
-import { elementCard, festaCard, linkedOf, nameParts, neighbours, traditionPhoto } from '../festa-cards'
+import { festaCard, linkedOf, nameParts, neighbours, traditionPhoto } from '../festa-cards'
 import { useSaved, useTitle } from '../lib'
 import { findPlace } from '../places'
 import { NotFound } from './NotFound'
@@ -17,36 +19,35 @@ import { NotFound } from './NotFound'
 const byId = (id: string) => traditions.find(t => t.id === id)
 const ver = { to: '/museus', label: 'Cultura' }
 
-/** Duas partes: as festas, que têm data e lugar, e os elementos que se veem dentro delas. Cada ficha aparece numa só. */
+/** Estação de cada festa, pelos meses em que o calendário do guia a põe. */
+const monthSeason: SeasonId[] = ['inverno', 'inverno', 'primavera', 'primavera', 'primavera', 'verao', 'verao', 'verao', 'outono', 'outono', 'outono', 'inverno']
+const seasonsOf = (id: string) => [...new Set(calendar.flatMap((m, i) => (m.entries.some(e => e.id === id) ? [monthSeason[i]] : [])))]
+
+/** As festas, que têm data e lugar. Os elementos que se veem nelas (castells, gegants, correfocs) ficam dentro da ficha de cada festa
+ *  e, aqui, servem de filtro: "O que se vê". */
 export default function Traditions() {
   useTitle('Festas')
   const f = useFilters()
   const { fav } = useSaved()
-  const favs = f.flag('favoritos')
-  const keep = (key: string, to: string, ...texts: string[]) => (!favs.on || fav.includes(key)) && f.hit(to, ...texts)
-  // Buscar "castells" acha o elemento e as festas em que se vê; buscar "Mercè", a festa e o que há nela.
-  const feasts = festas.filter(x => keep(festaKey(x), festaUrl(x), `${x.name} ${seesText(x)}`, x.where)).map(festaCard)
-  const parts = elements.filter(e => { const t = byId(e)!; return keep(`tradicao/${e}`, `/festas/${e}`, `${t.name} ${elementWord[e]} ${festasText(e)}`, t.resumo) }).map(elementCard)
+  const favs = f.flag('favoritos'), when = f.get('epoca'), sees = f.get('ve')
+  // Buscar "castells" acha as festas em que se veem; buscar "Mercè", a festa.
+  const feasts = festas.filter(x => (!favs.on || fav.includes(festaKey(x))) && (!when || seasonsOf(x.id).some(s => s === when)) && (!sees || x.sees.some(e => e === sees)) && f.hit(festaUrl(x), `${x.name} ${seesText(x)}`, x.where))
   return (
     <>
       <PageHeader cover title="Cultura" sub="As festas do ano, com data e lugar" photo={traditionPhoto('castells')} counts={cultureCount} />
-      <div className="wrap lp">
-        <FilterBar q={f.q} onQ={f.onQ} place="Festas" fav={favs} count={feasts.length + parts.length} noun={['resultado', 'festas e elementos']} clear={f.clear} empty={favs.on ? noFavourites : undefined}
+      <div className="wrap lp lp-side">
+        <FilterBar q={f.q} onQ={f.onQ} place="Festas" fav={favs} count={feasts.length} noun={['festa', 'festas']} clear={f.clear} empty={favs.on ? noFavourites : undefined}
+          cats={{ label: 'Quando você vem?', total: festas.length, value: when, onChange: v => f.set('epoca', v), items: Object.entries(seasons).map(([value, label]) => ({ value, label, count: festas.filter(x => seasonsOf(x.id).some(s => s === value)).length })) }}
+          dims={[{ label: 'O que se vê', chips: elements.filter(e => festasWith(e).length > 0).map(e => ({ label: nameParts(byId(e)!.name).title, on: sees === e, toggle: () => f.set('ve', sees === e ? '' : e) })) }]}
           extra={<><Link className="chip" to="/catalunha/calendario"><Icon name="agenda" />Calendário</Link><Link className="chip" to="/agenda">Agenda da cidade</Link></>} />
-        {feasts.length > 0 && (
-          <section id="festas" aria-label="As festas">
-            <p className="label">As festas</p>
-            <Cards items={feasts} />
-          </section>
-        )}
-        {parts.length > 0 && (
-          <section id="elementos" aria-label="O que você vê nas festas">
-            <p className="label">O que você vê nas festas</p>
-            <p className="lp-note">Uma <strong>festa</strong> tem data e lugar, como La Mercè, em setembro. Um <strong>elemento</strong> é o que aparece dentro dela, como os castells, e o mesmo elemento sai em várias festas.</p>
-            <details className="intro-more"><summary>Quem faz tudo isto</summary>{traditionsIntro.map(p => <p key={p} className="read">{p}</p>)}</details>
-            <Cards items={parts} />
-          </section>
-        )}
+        <Cards items={feasts.map(festaCard)} />
+      </div>
+      <div className="wrap lp">
+        <section className="grp" id="quem-faz" tabIndex={-1} aria-labelledby="h-quem-faz">
+          <h2 id="h-quem-faz">Quem faz tudo isto</h2>
+          {traditionsIntro.map(p => <p key={p} className="read">{p}</p>)}
+          <p className="lp-note">Castells, gegants, correfocs e os outros elementos aparecem em várias festas: a ficha de cada festa mostra o que se vê nela.</p>
+        </section>
       </div>
     </>
   )

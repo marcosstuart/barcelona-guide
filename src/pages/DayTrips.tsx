@@ -15,6 +15,7 @@ import { CarInfo, TransportList, fareFacts, hasTransport } from '../components/T
 import { entryCost } from '../entry-cost'
 import { routeVisits } from '../cost'
 import { access, dayTrips, overnight, type Access } from '../data/day-trips'
+import { beyond, regionCategories } from '../data/beyond'
 import { useStory } from '../data/ficha'
 import { seasons, trips, type SeasonId } from '../data/trips'
 import { tasteAt } from '../food'
@@ -26,20 +27,27 @@ import { outingCard, outingPhoto, outingPlaces, seasonText, stopsOf, totals, tri
 import { roadText, roads } from '../roads'
 import { NotFound } from './NotFound'
 
+/** A classificação de um passeio é a da ficha do lugar a que ele leva, a mesma da Catalunha. */
+const kindsOf = (t: (typeof dayTrips)[number]): string[] => beyond.find(b => b.id === t.place)?.categories ?? []
+
 export default function DayTrips() {
   useTitle('Passeios')
   const f = useFilters()
   const { fav } = useSaved()
-  const when = f.get('epoca') as SeasonId | '', size = f.get('duracao'), favs = f.flag('favoritos')
+  const when = f.get('epoca') as SeasonId | '', size = f.get('duracao'), favs = f.flag('favoritos'), kind = f.get('tipo')
   const data = useDataFilters(f, ['gratis', 'ate15', 'criancas', 'coberto'])
-  const { list, missing } = data.apply(dayTrips, t => `passeio/${t.id}`, t => f.byCar(t.access) && (!when || !t.seasons.length || t.seasons.includes(when)) && (!size || t.total === size)
+  const { list, missing } = data.apply(dayTrips, t => `passeio/${t.id}`, t => f.byCar(t.access) && (!when || !t.seasons.length || t.seasons.includes(when)) && (!size || t.total === size) && (!kind || kindsOf(t).includes(kind))
     && (!favs.on || fav.includes(`passeio/${t.id}`)) && f.hit(`/passeios/${t.id}`, t.title, t.summary, ...t.stops.map(s => s.name)))
   return (
     <>
       <PageHeader cover title="Passeios" sub="Ir e voltar no mesmo dia" photo={heroOf('sitges')} counts={plansCount} />
-      <div className="wrap lp">
-        <FilterBar q={f.q} onQ={f.onQ} place="passeios" duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} toggles={data.toggles} fav={favs} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} count={list.length} noun={['passeio', 'passeios']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+      <div className="wrap lp lp-side">
+        <FilterBar q={f.q} onQ={f.onQ} place="Passeios"
+          cats={{ label: 'O que você está a fim de fazer?', total: dayTrips.length, value: kind, onChange: v => f.set('tipo', v), items: regionCategories.map(c => ({ value: c.id, label: c.title, count: dayTrips.filter(t => kindsOf(t).includes(c.id)).length })).filter(c => c.count > 0) }}
+          duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} toggles={data.toggles} fav={favs} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} count={list.length} noun={['passeio', 'passeios']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
         <Cards items={list.map(outingCard)} />
+      </div>
+      <div className="wrap lp">
         <Group id="noite" title="Melhor com uma noite fora">
           <p>Dá para ir e voltar no mesmo dia, mas não compensa. Estes lugares pedem um dos roteiros mais longos.</p>
           <dl className="facts-dl">{overnight.map(o => (

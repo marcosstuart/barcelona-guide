@@ -354,3 +354,37 @@ main .mv-submit .btn { min-width: 12rem; }
 }
 .lp-tiles .lp-cats-in .lp-all { display: none; }
 @media (min-width: 1024px) { .lp-side .lp-tiles .lp-cats-in .lp-all { display: flex; } }
+
+/* Todas as listas no molde da Catalunha: caixas, busca e um só botão "Filtros", recolhido. */
+.fb-open .icon:last-child { width: 15px; height: 15px; margin-left: 2px; transition: transform .15s; }
+.fb-open[aria-expanded='true'] { border-color: var(--ink); }
+.fb-open[aria-expanded='true'] .icon:last-child { transform: rotate(180deg); }
+.lp-quick .fb-open { font-weight: 600; }
+.fb-panel { display: grid; gap: 0; max-width: none; margin-top: 12px; padding: 4px 16px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.fb-dim { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.fb-panel .fb-label { margin: 0 0 8px; font: 600 12px/1.4 var(--text); letter-spacing: .07em; text-transform: uppercase; color: var(--soft); }
+.fb-panel .chips { gap: 8px; }
+.fb-panel .chip { min-height: 44px; padding: 6px 14px; font-size: 14.5px; white-space: normal; text-align: left; }
+.fb-end { border-top: 0; padding-top: 16px; }
+.fb-end .btn { border-radius: 999px; }
+.fb-on button { background: var(--tint); }
+@media (min-width: 1024px) { .lp-side > .fb > .fb-panel { max-width: 760px; } }
+/* Museus: a lista abre no lugar, mas cada linha tem o desenho dos cartões. */
+.lp-folds .fold-all { margin: 14px 0 0; }
+.lp-folds .see-list { margin-top: 6px; }
+.lp-folds .see-list > .sight { border-top: 1px solid var(--line); border-bottom: 0; }
+.lp-folds .sight > details > summary { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 0; }
+.lp-folds .sight summary .sight-thumb, .lp-folds .sight summary .sight-nophoto { width: 108px; height: 84px; border-radius: 10px; object-fit: cover; }
+.lp-folds .sight summary strong { display: block; font: 500 21px/1.15 var(--display); }
+.lp-folds .sight summary .fine { display: block; margin-top: 4px; font-size: 14px; color: var(--soft); }
+.lp-folds .sight summary .sight-more { display: none; }
+.lp-folds .museum-zone > h3 { margin: 26px 0 0; font: 600 12px/1.4 var(--text); letter-spacing: .07em; text-transform: uppercase; color: var(--soft); }
+.soon { margin-top: 26px; }
+@media (min-width: 1024px) {
+  /* No computador, os museus ficam em grade como os outros cartões; o que se abre ocupa a linha inteira. */
+  .lp-folds .see-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; grid-auto-flow: dense; margin-top: 14px; }
+  .lp-folds .see-list > .sight { border: 0; }
+  .lp-folds .sight > details:not([open]) > summary { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 0; align-items: start; }
+  .lp-folds .sight > details:not([open]) > summary :is(.sight-thumb, .sight-nophoto) { width: 100%; height: 170px; border-radius: 12px; }
+  .lp-folds .see-list > .sight:has(> details[open]) { grid-column: 1 / -1; padding: 6px 0 22px; border-block: 1px solid var(--line); }
+}

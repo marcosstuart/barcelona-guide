@@ -36,18 +36,22 @@ import { NotFound } from './NotFound'
 const legs = legsJson as unknown as Record<string, { from: number; to: number; m: number; line: [number, number][] }[]>
 const catalonia = { to: '/catalunha', label: 'Catalunha' }
 const stays = { 'meio-dia': 'Meio dia', dia: 'Dia inteiro', 'fim-de-semana': 'Fim de semana' }
+/** Distância por estrada desde Barcelona, nos lugares em que o guia a tem. */
+const far = { perto: 'Até 100 km', medio: 'De 100 a 150 km', longe: 'Mais de 150 km' }
+const farOf = (km?: number) => (km == null ? '' : km <= 100 ? 'perto' : km <= 150 ? 'medio' : 'longe')
 /** Filtros iguais em toda a Catalunha e em cada categoria. */
 function usePlaceFilter(all: BeyondPlace[], byCategory: boolean, noun: [string, string] = ['lugar', 'lugares']) {
   const f = useFilters()
-  const { fav } = useSaved()
-  const cat = byCategory ? f.get('categoria') : '', stay = f.get('tempo'), favs = f.flag('favoritos')
+  const { fav, seen } = useSaved()
+  const cat = byCategory ? f.get('categoria') : '', stay = f.get('tempo'), favs = f.flag('favoritos'), left = f.flag('falta'), km = f.get('distancia')
   const data = useDataFilters(f, ['gratis', 'ate15', 'criancas', 'coberto'])
   const { list, missing } = data.apply(all, b => b.id, b =>
     f.hit(`/catalunha/${b.id}`, ...placeText(b)) && (!cat || b.categories.some(c => c === cat)) && (!stay || !!b.stays?.some(s => s === stay)) &&
-    f.byCar(accessOf[b.id]) && (!favs.on || fav.includes(b.id)))
+    f.byCar(accessOf[b.id]) && (!favs.on || fav.includes(b.id)) && (!left.on || !seen.includes(b.id)) && (!km || farOf(b.km) === km))
   const bar = (
-    <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('tempo', options(stays))} car={f.car} toggles={data.toggles} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} fav={favs} place={byCategory ? 'Catalunha' : undefined} extra={byCategory ? <Link className="chip" to="/catalunha/mapa"><Icon name="map" />Ver no mapa</Link> : undefined}
-      cats={byCategory ? { label: 'O que você está a fim de fazer?', tiles: true, total: all.length, value: cat, onChange: v => f.set('categoria', v), items: regionCategories.map(c => ({ value: c.id, label: c.title, count: all.filter(b => b.categories.some(x => x === c.id)).length })) } : undefined}
+    <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('tempo', options(stays))} durationLabel="Quanto tempo" car={f.car} toggles={[...data.toggles, { label: 'Ainda não vi', group: 'Seus', ...left }]}
+      dims={[{ label: 'Distância de Barcelona', chips: Object.entries(far).map(([v, label]) => ({ label, on: km === v, toggle: () => f.set('distancia', km === v ? '' : v) })) }]} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} fav={favs} place={byCategory ? 'Catalunha' : undefined} extra={byCategory ? <Link className="chip" to="/catalunha/mapa"><Icon name="map" />Ver no mapa</Link> : undefined}
+      cats={byCategory ? { label: 'O que você está a fim de fazer?', total: all.length, value: cat, onChange: v => f.set('categoria', v), items: regionCategories.map(c => ({ value: c.id, label: c.title, count: all.filter(b => b.categories.some(x => x === c.id)).length })) } : undefined}
       count={list.length} noun={noun} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
   )
   return { list, bar }
@@ -87,15 +91,9 @@ function Category({ c }: { c: (typeof regionCategories)[number] }) {
           ...(c.id === 'festas' ? [{ to: '/catalunha/calendario', icon: 'dates', label: 'Calendário', name: 'Calendário de festas' }, { to: '/festas', icon: 'flame', label: 'Festas', name: 'Todas as festas' }] satisfies Shortcut[] : []),
         ]} />
       </PageHeader>
-      <Paged parts={[{ id: 'lugares', title: feasts ? 'As festas' : 'Os lugares' }, feasts && { id: 'elementos', title: 'O que você vê nas festas' }, { id: 'categorias', title: 'Outras categorias' }]}>
+      <Paged parts={[{ id: 'lugares', title: feasts ? 'As festas' : 'Os lugares' }, { id: 'categorias', title: 'Outras categorias' }]}>
       <div className="wrap">
         <MainList id="lugares" title="Lista de lugares" bar={bar}><Cards items={list.map(b => (feasts ? festaCard(festaOf(b.id)!) : placeCard(b)))} /></MainList>
-        {feasts && (
-          <Group id="elementos" title="O que você vê nas festas">
-            <Cards items={[placeCard(findPlace('tradicoes')!)]} row />
-            <p className="actions"><Link className="btn btn-quiet" to="/festas#elementos">Ver cada elemento</Link></p>
-          </Group>
-        )}
         <nav id="categorias" tabIndex={-1} className="grp others" aria-label="Outras categorias">
           <h2>Outras categorias</h2>
           <p>{regionCategories.filter(x => x.id !== c.id).map(x => <Link key={x.id} to={`/catalunha/categoria/${x.id}`}>{x.title}</Link>)}</p>
@@ -128,7 +126,7 @@ export function Calendar() {
             </li>
           ))}
         </ol>
-        <Notice title="Em qualquer época do ano"><Link to="/festas#elementos">castells, gegants, correfocs e outros elementos</Link> aparecem em muitas destas festas. Cada um tem ficha própria.</Notice>
+        <Notice title="Em qualquer época do ano"><Link to="/catalunha/tradicoes">castells, gegants, correfocs e outros elementos</Link> aparecem em muitas destas festas. A ficha de cada festa mostra o que se vê nela.</Notice>
       </div>
       </Paged>
     </>

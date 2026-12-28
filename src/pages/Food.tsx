@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Cards } from '../components/Card'
+import { Cards, type CardData } from '../components/Card'
 import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
 import { Hits } from '../components/Hits'
 import { Notice } from '../components/Notice'
 import { Actions, PageHeader } from '../components/PageHeader'
 import { Group, MainList, Paged } from '../components/Paged'
-import { Intro, Shortcuts } from '../components/Shortcuts'
+import { Intro } from '../components/Shortcuts'
 import { Items, dishCard, foodPhotoOf as photoOf } from '../components/Taste'
-import { Credit, Picture } from '../components/ui'
+import { Credit, Icon, Picture } from '../components/ui'
 import { dishes, drinks, experiences, firstTastes, foodCalendar, foodIntro, foodRegions, products, sweets, type FoodEntry, type FoodItem } from '../data/food'
 import { seasons, type SeasonId } from '../data/trips'
 import { dishSeasons } from '../food'
@@ -60,32 +60,41 @@ function useFood(bySeason = false) {
 const Also = ({ list }: { list: Hit[] }) => list.length > 0 && <Group id="tambem" title="Também em Comer"><Hits list={list} /></Group>
 
 import { cultureCount } from '../tab-counts'
+const sorts = { barcelona: 'Pratos de Barcelona', epoca: 'Pratos de época', regioes: 'A mesa de cada região' }
+/** O cartão de uma região: leva à sua parte na página das regiões. */
+const regionCard = (r: FoodEntry): CardData => ({ to: `/comida/regioes#${r.id}`, title: r.name, kicker: 'Cozinha regional', text: r.notes[0] ?? '', photo: photoOf(r.id), id: `prato/${r.id}`, facts: [] })
+
+/** A comida local, no molde das outras listas: as caixas do que provar, a busca, os filtros e os cartões. O calendário, a primeira visita
+ *  e as experiências vêm abaixo. */
 export default function Food() {
-  useTitle('Comer')
+  useTitle('Comida local')
   // O mês só se sabe no aparelho de quem lê, não ao gerar a página.
   const [now, setNow] = useState(-1)
   useEffect(() => setNow(new Date().getMonth()), [])
-  const { keep, bar, others } = useFood(true)
-  const list = keep(dishes), also = others(list.map(d => `/comida/pratos#${d.id}`))
+  const f = useFilters()
+  const { fav } = useSaved()
+  const favs = f.flag('favoritos'), when = f.get('epoca') as SeasonId | '', sort = f.get('tipo')
+  const ok = (e: FoodEntry) => (!favs.on || fav.includes(`prato/${e.id}`)) && found(f.q, entryText(e))
+  const list = dishes.filter(d => (!sort || d.group === sort) && (!when || !dishSeasons[d.id] || dishSeasons[d.id].includes(when)) && ok(d))
+  // As regiões não têm época: saem da lista quando se filtra por ela.
+  const regions = (!sort || sort === 'regioes') && !when ? foodRegions.filter(ok) : []
+  const shown = [...list.map(d => `/comida/pratos#${d.id}`), ...regions.map(r => `/comida/regioes#${r.id}`)]
+  const also: Hit[] = f.q.trim() && !favs.on && !when && !sort ? f.index?.search(f.q).filter(h => h.group === 'Comida' && !shown.includes(h.to)) ?? [] : []
+  const count = (v: string) => (v === 'regioes' ? foodRegions.length : dishes.filter(d => d.group === v).length)
   return (
     <>
-      <PageHeader cover title="Cultura" sub="O que comer, beber e provar na Catalunha" photo={photoById('comida-calcots') ?? photoOf('pa-amb-tomaquet')} counts={cultureCount}>
-        <p className="lead">Toque em um prato para saber o que é e onde provar.</p>
-        <Intro text={foodIntro} />
-        <Shortcuts links={[
-          { to: '/comida/pratos', icon: 'cup', label: 'Pratos e doces' },
-          { to: '/comida/despensa', icon: 'jar', label: 'Produtos e bebidas' },
-          { to: '/comida/regioes', icon: 'pin', label: 'Por região', name: 'Especialidades por região' },
-        ]} />
-      </PageHeader>
-      <Paged parts={[{ id: 'pratos', title: 'Os pratos' }, also.length > 0 && { id: 'tambem', title: 'Também em Comer' }, { id: 'regioes', title: 'Por região' }, { id: 'calendario', title: 'Calendário' }, { id: 'primeira', title: 'Primeira visita' }, { id: 'experiencias', title: 'Experiências' }]}>
-      <div className="wrap">
-        <MainList id="pratos" title="Lista de pratos" bar={bar(list.length + also.length, also.length ? ['resultado', 'resultados'] : ['prato', 'pratos'])}><Cards items={list.map(dishCard)} /></MainList>
+      <PageHeader cover title="Cultura" sub="O que comer, beber e provar na Catalunha" photo={photoById('comida-calcots') ?? photoOf('pa-amb-tomaquet')} counts={cultureCount} />
+      <div className="wrap lp lp-side">
+        <FilterBar q={f.q} onQ={f.onQ} place="Comida local" season={f.pick('epoca', options(seasons))} fav={favs}
+          cats={{ label: 'O que você quer provar?', total: dishes.length + foodRegions.length, value: sort, onChange: v => f.set('tipo', v), items: Object.entries(sorts).map(([value, label]) => ({ value, label, count: count(value) })), unit: ['', ''] }}
+          extra={<><Link className="chip" to="/comida/pratos#g-doces">Doces</Link><Link className="chip" to="/comida/despensa">Produtos e bebidas</Link><Link className="chip" to={{ hash: 'calendario' }}><Icon name="agenda" />Calendário</Link></>}
+          count={list.length + regions.length + also.length} noun={also.length ? ['resultado', 'resultados'] : ['prato ou região', 'pratos e regiões']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+        <Cards items={[...list.map(dishCard), ...regions.map(regionCard)]} />
+      </div>
+      <div className="wrap lp">
         <Also list={also} />
 
-        <Group id="regioes" title="Cada região, a sua mesa">
-          <ul className="tiles tiles-3">{foodRegions.map(r => <li key={r.id}><Link to={`/comida/regioes#${r.id}`}><Picture photo={photoOf(r.id)} sizes="(min-width: 900px) 33vw, 50vw" /><span>{r.name}</span></Link></li>)}</ul>
-        </Group>
+        <Group id="sobre" title="A cozinha catalã"><Intro text={foodIntro} /></Group>
 
         <Group id="calendario" title="Calendário gastronômico">
           {foodCalendar.intro.map(p => <p key={p}>{p}</p>)}
@@ -105,7 +114,6 @@ export default function Food() {
           <p className="actions"><Link className="btn btn-quiet" to="/roteiros?tema=comida">Roteiros à mesa</Link></p>
         </Group>
       </div>
-      </Paged>
     </>
   )
 }

@@ -6,7 +6,6 @@ import { useDataFilters } from '../components/data-filters'
 import { FilterBar, useFilters } from '../components/FilterBar'
 import { MapBlock, googleMaps } from '../components/MapBlock'
 import { PageHeader } from '../components/PageHeader'
-import { MainList, Paged } from '../components/Paged'
 import { Section } from '../components/Section'
 import { Figure, Fold, FoldList, Sources } from '../components/SeeList'
 import { QuietMark, StateLegend, StateMark } from '../components/StateMark'
@@ -85,32 +84,31 @@ export default function Museums() {
   const { search } = useLocation()
   const navigate = useNavigate()
   const [ask, setAsk] = useState<{ key: string } | null>(null)
-  const type = f.get('tipo'), sunday = f.flag('domingo'), left = f.flag('falta'), byZone = f.flag('bairro')
+  const type = f.get('tipo'), sunday = f.flag('domingo'), left = f.flag('falta'), byZone = f.flag('bairro'), zone = f.get('zona')
   const near = f.get('ordem') === 'perto' ? nearOrder(museums) : null
   const { seen } = useSaved()
   const data = useDataFilters(f, ['gratis', 'ate15', 'criancas'], true, { gratis: 'Sempre grátis' })
-  const { list, missing } = data.apply(museums, m => `museu/${m.id}`, m => (!type || m.type === type) && (!sunday.on || m.free.firstSunday) && (!left.on || !seen.includes(`museu/${m.id}`)) && found(f.q, text(m)))
+  const { list, missing } = data.apply(museums, m => `museu/${m.id}`, m => (!type || m.type === type) && (!zone || m.zone === zone) && (!sunday.on || m.free.firstSunday) && (!left.on || !seen.includes(`museu/${m.id}`)) && found(f.q, text(m)))
   const n = (m: Museum) => museums.indexOf(m) + 1
   const toMap = (key: string) => { setAsk({ key }); navigate({ search, hash: 'mapa' }) }
   // Limpar tira os filtros e a busca, mas mantém a ordem escolhida.
   const clear = () => f.clear('bairro', 'ordem')
   const sortBy = (v: string) => { f.set('ordem', v === 'perto' ? 'perto' : ''); f.set('bairro', v === 'bairro' ? '1' : '') }
   const items = (some: Museum[], level?: 4) => <FoldList count={some.length}>{some.map(m => <Item key={m.id} m={m} n={n(m)} level={level} far={near?.far(m)} onMap={() => toMap(m.id)} />)}</FoldList>
-  const parts = [{ id: 'museus', title: 'Os museus' }, ...(list.length ? [{ id: 'mapa', title: 'Mapa' }] : []), { id: 'gratis', title: 'Quando é grátis' }, { id: 'monumentos', title: 'Gaudí e monumentos' }]
   return (
     <article className="ficha">
       <PageHeader cover title="Cultura" sub="O que há lá dentro, quanto custa e quando é grátis" photo={heroOf('placa-espanya-mnac')} counts={cultureCount} />
-      <Paged parts={parts}>
-      <div className="wrap">
-      <MainList id="museus" title="Os museus" bar={<FilterBar q={f.q} onQ={f.onQ} place="Museus" cats={{ label: 'Tipo de museu', total: museums.length, value: type, onChange: v => f.set('tipo', v), items: Object.entries(museumTypes).map(([value, label]) => ({ value, label, count: museums.filter(m => m.type === value).length })).filter(c => c.count > 0) }}
-          duration={data.duration} note={[near && `do mais perto ao mais longe ${near.from}, em linha reta`, missing].filter(Boolean).join(' · ') || undefined}
-          toggles={[data.toggles[0], { label: 'Grátis no 1.º domingo', ...sunday }, ...data.toggles.slice(1), { label: 'Ainda não vi', ...left }]}
+      <div className="wrap lp lp-side lp-folds" id="museus">
+      <FilterBar q={f.q} onQ={f.onQ} place="Museus" cats={{ label: 'Que museu você quer ver?', total: museums.length, value: type, onChange: v => f.set('tipo', v), items: Object.entries(museumTypes).map(([value, label]) => ({ value, label, count: museums.filter(m => m.type === value).length })).filter(c => c.count > 0) }}
+          duration={data.duration} durationLabel="Tempo de visita" dims={[{ label: 'Bairro', chips: museumZones.map(z => ({ label: z.title, on: zone === z.id, toggle: () => f.set('zona', zone === z.id ? '' : z.id) })) }]}
+          extra={<><Link className="chip" to={{ search, hash: 'mapa' }}><Icon name="map" />Ver no mapa</Link><Link className="chip" to={{ search, hash: 'gratis' }}>Quando é grátis</Link></>}
+          note={[near && `do mais perto ao mais longe ${near.from}, em linha reta`, missing].filter(Boolean).join(' · ') || undefined}
+          toggles={[data.toggles[0], { label: 'Grátis no 1.º domingo', ...sunday }, ...data.toggles.slice(1), { label: 'Ainda não vi', group: 'Seus', ...left }]}
           order={{ value: near ? 'perto' : byZone.on ? 'bairro' : 'tema', onChange: sortBy, options: [{ value: 'tema', label: 'Por tema' }, { value: 'bairro', label: 'Por bairro' }, { value: 'perto', label: 'Mais perto primeiro' }] }}
-          count={list.length} noun={['museu', 'museus']} clear={clear} />}>
+          count={list.length} noun={['museu', 'museus']} clear={clear} />
         {near ? list.length > 0 && items(near.sort(list)) : byZone.on ? museumZones.map(z => ({ z, some: list.filter(m => m.zone === z.id) })).filter(g => g.some.length > 0).map(({ z, some }) => (
           <section key={z.id} className="museum-zone"><h3>{z.title}</h3><p className="fine">{z.note} <QuietMark state="recomendacao" /></p>{items(some, 4)}</section>
         )) : list.length > 0 && items(list)}
-      </MainList>
       </div>
       {list.length > 0 && (
         <MapBlock key={list.map(m => m.id).join()} label="Mapa dos museus de Barcelona" ask={ask} fitZoom={14} focusZoom={17} cluster="page"
@@ -121,7 +119,6 @@ export default function Museums() {
       <Section id="monumentos" title="Gaudí e monumentos">
         <p>Casas de Gaudí e grandes monumentos também têm exposições, mas já contam com ficha própria no guia e por isso não entram nesta lista: <Link to="/lugar/sagrada-familia">Sagrada Família</Link>, <Link to="/lugar/casa-batllo">Casa Batlló</Link>, <Link to="/lugar/la-pedrera">La Pedrera</Link>, <Link to="/lugar/park-guell">Park Güell</Link>, <Link to="/lugar/palau-de-la-musica">Palau de la Música</Link> e <Link to="/lugar/santa-maria-del-mar">Santa Maria del Mar</Link>.</p>
       </Section>
-      </Paged>
     </article>
   )
 }
