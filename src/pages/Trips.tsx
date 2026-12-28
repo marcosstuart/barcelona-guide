@@ -7,6 +7,7 @@ import { shortName } from '../cards'
 import { threeDaysCard } from '../city-cards'
 import { Cards } from '../components/Card'
 import { Ficha, around } from '../components/Ficha'
+import type { Info } from '../components/PracticalInfo'
 import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
 import { DayRoute, KmlDownload } from '../components/GoogleMaps'
 import { googleMaps, type MapBlockProps } from '../components/MapBlock'
@@ -20,6 +21,7 @@ import { Plan } from '../components/Plan'
 import { CarInfo, Point, Transit, transitIds } from '../components/Transport'
 import { Block8, Icon, Picture } from '../components/ui'
 import { entryCost } from '../entry-cost'
+import { DicasDe, Pratico, Quadro, quadroDe } from '../components/Molde'
 import { dayStops, routeVisits } from '../cost'
 import { beyondRoutes } from '../data/beyond-routes'
 import { access, dayTrips } from '../data/day-trips'
@@ -109,22 +111,24 @@ export function TripPage() {
   const inTown = pins.every(p => p.lat > 41.33 && p.lat < 41.46 && p.lng > 2.08 && p.lng < 2.24)
   const more = trips.filter(x => x.id !== t.id && x.kinds.some(k => t.kinds.includes(k))).sort((a, b) => Math.abs(a.days.length - t.days.length) - Math.abs(b.days.length - t.days.length)).slice(0, 4)
   const { prev, next } = around(trips, trips.indexOf(t))
+  const info: Info = {
+        custo: [{ text: entryCost(tripVisits(t)), state: 'estimado' }, { text: 'Só ingressos: não inclui transporte, comida nem hospedagem.' }],
+        duracao: [{ text: `${t.days.length} dias.`, state: 'recomendacao' }, { label: 'Onde dormir', text: nights.length ? `${nights.map(n => `${zones[n.zone].name} (${n.nights} ${n.nights === 1 ? 'noite' : 'noites'})`).join('; ')}.` : 'em casa, em Barcelona, todas as noites.' }],
+        quando: [{ text: t.when, state: 'recomendacao' }],
+        carro: [{ text: `${access[carLevel[t.car]]}.`, state: 'recomendacao' }],
+        reserva: t.book.map(b => ({ text: b })),
+      }
   return (
     <Ficha key={t.id}
       header={{
+        facts: <Quadro items={quadroDe({ tempo: `${t.days.length} dias`, tempoMais: nights.length ? `Dormindo fora ${nights.reduce((a, n) => a + n.nights, 0)} ${nights.reduce((a, n) => a + n.nights, 0) === 1 ? 'noite' : 'noites'}` : 'Dormindo em casa', custo: entryCost(tripVisits(t)), carro: access[carLevel[t.car]], reserva: t.book.join('; ') || 'Nada a reservar' })} />,
         title: t.title, sub: `Roteiro de ${t.days.length} dias`, photo: tripPhoto(t),
         crumbs: [{ to: '/passeios', label: 'Passeios' }, { to: '/roteiros', label: 'Roteiros' }],
         actions: { id: `roteiro/${t.id}`, title: t.title, trip: { to: `/minha-viagem?roteiro=${t.id}`, kind: 'itinerario' }, first: <StartButton source={{ src: `roteiro/${t.id}`, name: t.title, back: `/roteiros/${t.id}`, days: t.days.map(d => ({ title: d.title, sleep: d.sleep ? zones[d.sleep].name.split(',')[0] : undefined, stops: [...d.stops, ...(d.spots ?? []).flatMap(s => (s.place ? [s.place] : []))].filter(s => findPlace(s)).map(s => ({ id: s, name: shortName(findPlace(s)!.name) })) })) }} /> },
       }}
       summary={[t.summary]} story={story}
       days={t.days.map((d, i) => { const e = tripPlans[t.id][i], plan = typeof e === 'string' ? dayTrips.find(x => x.id === e)!.plan : e; return { title: d.title, texts: [d.title, d.text, ...plan.steps.map(s => s.what)] } })}
-      info={{
-        custo: [{ text: entryCost(tripVisits(t)), state: 'estimado' }, { text: 'Só ingressos: não inclui transporte, comida nem hospedagem.' }],
-        duracao: [{ text: `${t.days.length} dias.`, state: 'recomendacao' }, { label: 'Onde dormir', text: nights.length ? `${nights.map(n => `${zones[n.zone].name} (${n.nights} ${n.nights === 1 ? 'noite' : 'noites'})`).join('; ')}.` : 'em casa, em Barcelona, todas as noites.' }],
-        quando: [{ text: t.when, state: 'recomendacao' }],
-        carro: [{ text: `${access[carLevel[t.car]]}.`, state: 'recomendacao' }],
-        reserva: t.book.map(b => ({ text: b })),
-      }}
+      info={info} practical={<Pratico info={info} />}
       body={{
         title: 'Programação',
         content: (
@@ -175,16 +179,13 @@ export function TripPage() {
           {away.map(s => {
             const f = verifiedOf(s)!.transport!, name = shortName(findPlace(s)!.name)
             const body = <><p>{f.text} <a className="src" href={f.source} target="_blank" rel="noreferrer">Fonte</a></p><Transit ids={transitIds(s)} /><p><Link to={placeUrl(s)}>Ficha de {name}</Link></p></>
-            return away.length > 1 ? <Point key={s} title={name}>{body}</Point> : <div key={s}>{body}</div>
+            return away.length > 1 ? <Point key={s} title={name} more="Ver ida e volta">{body}</Point> : <div key={s}>{body}</div>
           })}
           <p className="fine">{checkedNote}</p>
         </>
       )}
       tips={(t.care || nights.length > 0) && (
-        <>
-          {t.care && <Notice kind="atencao">{t.care}</Notice>}
-          {nights.map(n => <Notice key={n.zone} title={`Onde ficar, ${zones[n.zone].name}`}>{zones[n.zone].why}</Notice>)}
-        </>
+        <DicasDe rows={[['Atenção', t.care], ...nights.map(n => [`Onde ficar: ${zones[n.zone].name}`, zones[n.zone].why] as [string, string])]} />
       )}
       map={{
         label: `Mapa do roteiro: ${t.title}`, pins, lines,

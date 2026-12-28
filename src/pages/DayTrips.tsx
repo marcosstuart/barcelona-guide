@@ -12,7 +12,8 @@ import { PageHeader } from '../components/PageHeader'
 import { plansCount } from '../tab-counts'
 import { Plan } from '../components/Plan'
 import { checkedNote, type InfoFact } from '../components/PracticalInfo'
-import { CarInfo, TransportList, fareFacts, hasTransport } from '../components/Transport'
+import { CarInfo, WaysList, fareFacts, hasTransport } from '../components/Transport'
+import { DicasDe, Pratico, Quadro, quadroDe } from '../components/Molde'
 import { entryCost } from '../entry-cost'
 import { routeVisits } from '../cost'
 import { access, dayTrips, overnight, type Access } from '../data/day-trips'
@@ -76,22 +77,24 @@ export function DayTripPage() {
   const card = outingCard(t), route = outingDays(t)
   const inside = outingPlaces(t)
   const byCar = road && <CarInfo ids={infos} road={<>Ida e volta: {roadText(`dia-${t.id}`)}{t.stops.some(s => s.rail) && ', até Ribes de Freser'}.</>} />
+  const info = {
+    custo: [{ text: entryCost(routeVisits(t.id) ?? inside), state: 'estimado' as const }, sure(v?.price, 'Ingresso'), ...fareFacts(infos, true)],
+    duracao: [{ text: `${totals[t.total]}, com a viagem.`, state: 'recomendacao' as const }, { label: 'No destino', text: `${t.there}.`, state: 'recomendacao' as const }],
+    quando: [{ text: `${seasonText(t.seasons)}.`, state: 'recomendacao' as const }, sure(v?.hours, 'Horários')],
+    carro: [{ text: `${access[t.access]}.`, state: 'recomendacao' as const }],
+    reserva: [{ text: t.book, state: 'recomendacao' as const }, sure(v?.booking)],
+    site: place && [...(place.website ? [{ url: place.website }] : []), ...('links' in place ? place.links as { url: string; label: string }[] : [])],
+  }
   return (
     <Ficha key={t.id}
       header={{
         title: t.title, sub: 'Passeio de um dia, com saída e volta para casa', photo: outingPhoto(t),
+        facts: <Quadro items={quadroDe({ tempo: totals[t.total], tempoMais: `No destino: ${t.there}`, custo: entryCost(routeVisits(t.id) ?? inside), carro: access[t.access], reserva: t.book })} />,
         crumbs: [{ to: '/passeios', label: 'Passeios' }],
         actions: { id: card.id, title: t.title, trip: { to: `/minha-viagem?roteiro=${t.id}`, kind: 'itinerario' } },
       }}
       summary={[t.summary]} story={story} kind="passeio"
-      info={{
-        custo: [{ text: entryCost(routeVisits(t.id) ?? inside), state: 'estimado' }, sure(v?.price, 'Ingresso'), ...fareFacts(infos, true)],
-        duracao: [{ text: `${totals[t.total]}, com a viagem.`, state: 'recomendacao' }, { label: 'No destino', text: `${t.there}.`, state: 'recomendacao' }],
-        quando: [{ text: `${seasonText(t.seasons)}.`, state: 'recomendacao' }, sure(v?.hours, 'Horários')],
-        carro: [{ text: `${access[t.access]}.`, state: 'recomendacao' }],
-        reserva: [{ text: t.book, state: 'recomendacao' }, sure(v?.booking)],
-        site: place && [...(place.website ? [{ url: place.website }] : []), ...('links' in place ? place.links as { url: string; label: string }[] : [])],
-      }}
+      info={info} practical={<Pratico info={info} />}
       body={{
         title: 'Programação',
         content: (
@@ -106,18 +109,18 @@ export function DayTripPage() {
       arrive={(infos.length > 0 || road) && (
         <>
           {t.access >= 3 && byCar}
-          <TransportList ids={infos} car={false}>{t.access >= 3 && byCar && <p className="how">De transporte público</p>}</TransportList>
+          <WaysList ids={infos}>{t.access >= 3 && byCar && <p className="how">De transporte público</p>}</WaysList>
           {t.access < 3 && byCar}
           <p className="fine">{checkedNote} Veja com atenção o horário da última volta.</p>
         </>
       )}
       tips={
-        <>
-          {t.care && <Notice kind="atencao">{t.care}</Notice>}
-          {road && t.access >= 3 && road.min >= 240 && <Notice kind="atencao" title="Muita estrada.">São mais de quatro horas ao volante em um dia. Se puder, durma uma noite fora.</Notice>}
-          <Notice title="Se chover">{t.rain}</Notice>
-          <Notice title="Com crianças">{t.kids}</Notice>
-        </>
+        <DicasDe rows={[
+          ['Atenção', t.care],
+          road && t.access >= 3 && road.min >= 240 && ['Muita estrada', 'São mais de quatro horas ao volante em um dia. Se puder, durma uma noite fora.'],
+          ['Se chover', t.rain],
+          ['Com crianças', t.kids],
+        ]} />
       }
       map={{
         label: `Mapa do passeio: ${t.title}`, extra: <KmlDownload name={t.title} days={route} />,

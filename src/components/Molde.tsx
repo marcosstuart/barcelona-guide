@@ -15,6 +15,29 @@ import './molde.css'
  *  prático em cartões e fontes sempre recolhidas. O desenho é o do mock aprovado em 28/12/2026 (relatorio/ux-fichas). */
 
 /** As quatro respostas do alto da ficha; cada uma leva à seção com o detalhe. */
+const curto = (t: string, alt: string) => { const v = t.replace(/\.$/, ''); return v.length <= 26 ? { b: v } : v.length <= 70 ? { b: alt, s: v } : { b: alt } }
+/** A resposta curta sai do começo do próprio texto: a primeira oração, ou o que vem antes da primeira preposição. */
+const cabeca = (t: string, alt: string) => {
+  const v = t.replace(/\.$/, '')
+  if (v.length <= 26) return { b: v }
+  const w = v.replace(/^(Compre|Reserve|Garanta)( a| o| as| os)? /, '').replace(/^./, x => x.toUpperCase())
+  const a = w.split(/[,;.:(]/)[0].trim(), c = w.split(/[,;.:(]| (?:com|em|no|na|nos|nas|para|se|pela|pelo|durante|sobretudo|antes|depois)\b/)[0].trim()
+  const ok = (x: string) => x.length >= 4 && x.length <= 36 && !/ (e|de|do|da|a|o|ou)$/.test(x) && !/^(Em|Convém|Se|Só)\b/.test(x)
+  const b = ok(a) ? a : ok(c) ? c : alt
+  return v.length <= 120 ? { b, s: v } : { b }
+}
+const preco = (t: string) => { const m = t.match(/^(A partir de [\d.,]+ €|Grátis|Entrada livre|Ingressos pagos|Sem ingresso[^.;,]*)/i) ?? t.split('. ')[0].match(/(a partir de [\d.,]+ €)/i); const b = m?.[1].replace(/^a/, 'A').replace(/ €/, '\u00a0€'); return m && b ? { b, s: /^A partir/.test(b) ? 'Só ingressos, por adulto; transporte à parte' : t.includes('Opcionais pagos') ? 'Há opcionais pagos; transporte à parte' : 'Transporte à parte' } : curto(t, 'Veja os preços') }
+/** Quadro de passeio e de roteiro: as mesmas quatro respostas das fichas, tiradas dos dados que a página já mostra. */
+export const quadroDe = (x: { tempo: string; tempoMais?: string; custo: string; carro: string; reserva: string }): Molde['quadro'] => [
+  { r: 'Quanto tempo', b: x.tempo, s: x.tempoMais?.replace(/^Pernoite: Não.*$/i, 'Sem pernoite') },
+  { r: 'Quanto custa', ...preco(x.custo) },
+  { r: 'Sem carro', b: x.carro.replace(', com menos conforto', '').replace('quase indispensável', 'quase obrigatório'), s: x.carro.includes(',') ? x.carro : undefined },
+  { r: 'Reservar', ...(/^Nada\b/.test(x.reserva) ? { b: 'Nada a reservar', s: x.reserva.replace(/^Nada[.,]?\s*/, '').replace(/^./, c => c.toUpperCase()) || undefined } : cabeca(x.reserva, 'Confira antes de ir')) },
+]
+/** Dicas de passeio e de roteiro, no mesmo formato de linhas das fichas. */
+export const DicasDe = ({ rows }: { rows: ([string, ReactNode] | false | null | undefined | '')[] }) => (
+  <ul className="md-tips">{rows.filter((r): r is [string, ReactNode] => !!r && !!r[1]).map(([r, t]) => <li key={r}><b>{r}</b><span>{t}</span></li>)}</ul>
+)
 export const Quadro = ({ items }: { items: Molde['quadro'] }) => (
   <div className="md-quadro">
     {items.map(q => <a key={q.r} href={`#${q.para ?? 'informacoes'}`}><small>{q.r}</small><b>{q.b}</b>{q.s && <span>{q.s}</span>}</a>)}
@@ -79,7 +102,7 @@ export function Pratico({ info, molde }: { info: Info; molde?: Molde }) {
   return (
     <Section id="informacoes" title="Informações práticas">
       {(molde?.horarios?.length || horas.length > 0) && (
-        <div className="md-card"><p className="md-label">Horários</p>{molde?.horarios?.length ? <Tabela rows={molde.horarios} /> : <Fatos facts={horas} />}</div>
+        <div className="md-card"><p className="md-label">Horários</p>{molde?.horarios?.length ? <Tabela rows={molde.horarios} /> : <Fatos facts={horas.map(f => ({ ...f, label: undefined }))} />}</div>
       )}
       {(molde?.precos?.length || custo.length > 0 || info.more?.custo) && (
         <div className="md-card"><p className="md-label">Preços</p>

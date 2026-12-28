@@ -13,7 +13,9 @@ import { PageHeader } from '../components/PageHeader'
 import { Group, MainList, Paged } from '../components/Paged'
 import { Shortcuts, type Shortcut } from '../components/Shortcuts'
 import { Timeline } from '../components/Timeline'
-import { TransportList, hasTransport, transitIds } from '../components/Transport'
+import { TransportList, WaysList, hasTransport, transitIds } from '../components/Transport'
+import type { Info } from '../components/PracticalInfo'
+import { Pratico, Quadro, quadroDe } from '../components/Molde'
 import { Block8, Icon } from '../components/ui'
 import { addToTrip } from '../cost'
 import { entryCost } from '../entry-cost'
@@ -194,21 +196,23 @@ export function RegionRoute() {
     ...(total > 0 ? [{ kind: 'walk' as const, text: r.mode === 'pe' ? 'A pé' : 'De carro' }] : []),
     ...(r.stops.some(s => s.note) ? [{ kind: 'opt' as const, text: 'Opcional ou alternativa' }] : []),
   ]
+  const info: Info = {
+        custo: [{ text: entryCost(r.places), state: 'estimado' }],
+        duracao: [{ text: `${r.duration}.`, state: 'recomendacao' }, { label: 'Pernoite', text: `${r.overnight}.`, state: 'recomendacao' }, total > 0 && { label: r.mode === 'pe' ? 'A pé, entre as paradas' : 'De carro, entre as paradas', text: `cerca de ${formatDistance(total)}.`, state: 'estimado' }],
+        carro: [{ text: `${access[routeLevel(r)]}.`, state: 'recomendacao' }, { label: 'Transporte recomendado', text: `${r.transport}.`, state: 'recomendacao' }],
+        reserva: [{ text: r.booking, state: 'recomendacao' }],
+      }
   return (
     <Ficha key={r.n}
       header={{
+        facts: <Quadro items={quadroDe({ tempo: r.duration, tempoMais: `Pernoite: ${r.overnight}`, custo: entryCost(r.places), carro: access[routeLevel(r)], reserva: r.booking })} />,
         title: r.title, sub: 'Roteiro na Catalunha, sem horários', photo: heroOf(r.places[0]),
         crumbs: [catalonia, { to: '/catalunha/rotas', label: 'Roteiros na Catalunha' }],
         actions: { id: `rota/${r.n}`, title: r.title, trip: trip ? { to: trip, kind: 'itinerario' } : undefined },
       }}
       story={story}
       summary={[r.profile ?? `${r.mode === 'escolha' ? 'À escolha' : 'Na ordem'}: ${places.map(p => p.name.split(' — ')[0]).join(', ')}.`]}
-      info={{
-        custo: [{ text: entryCost(r.places), state: 'estimado' }],
-        duracao: [{ text: `${r.duration}.`, state: 'recomendacao' }, { label: 'Pernoite', text: `${r.overnight}.`, state: 'recomendacao' }, total > 0 && { label: r.mode === 'pe' ? 'A pé, entre as paradas' : 'De carro, entre as paradas', text: `cerca de ${formatDistance(total)}.`, state: 'estimado' }],
-        carro: [{ text: `${access[routeLevel(r)]}.`, state: 'recomendacao' }, { label: 'Transporte recomendado', text: `${r.transport}.`, state: 'recomendacao' }],
-        reserva: [{ text: r.booking, state: 'recomendacao' }],
-      }}
+      info={info} practical={<Pratico info={info} />}
       body={{
         title: 'Programação',
         content: (
@@ -218,7 +222,7 @@ export function RegionRoute() {
           </>
         ),
       }}
-      arrive={ids.length > 0 && <TransportList ids={ids} />}
+      arrive={ids.length > 0 && <WaysList ids={ids} />}
       map={{ label: `Mapa do roteiro: ${r.title}`, pins, lines, legend, fitZoom: r.stops.length > 1 ? 15 : 12, labelZoom: r.mode === 'pe' ? 15 : 9, seeOn: `/catalunha/mapa?lugar=${r.places[0]}` }}
       taste={tasteAt(r.places)}
       places={places.map(p => placeCard(p))}

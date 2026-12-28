@@ -4,6 +4,8 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { dayVisits } from '../city-cards'
 import { Ficha, around } from '../components/Ficha'
+import type { Info } from '../components/PracticalInfo'
+import { Pratico, Quadro, quadroDe } from '../components/Molde'
 import { DayRoute, KmlDownload } from '../components/GoogleMaps'
 import type { MapBlockProps } from '../components/MapBlock'
 import type { Line } from '../components/MapView'
@@ -80,9 +82,17 @@ export default function Days() {
   const items = d.stops.map(item), routes = cityDays()
   const back = { key: 'ate', at: 'Fim do dia', text: 'De volta a casa.', edge: true }
 
+  const info: Info = {
+        custo: [{ text: ticketLong([...dayVisits(d), ...d.stops.filter(s => s.visit === 'exterior').map(s => ({ id: s.placeId, out: true }))], d.stops.some(s => s.fora) ? 'entrando onde o roteiro propõe' : undefined), state: 'estimado' }],
+        duracao: [{ text: `${d.duration}.`, state: 'recomendacao' }, { label: 'A pé, entre as paradas', text: `cerca de ${formatDistance(walked)}.`, state: 'estimado' }],
+        quando: [{ text: 'Todo o ano.', state: 'recomendacao' }],
+        carro: [{ text: `${access[1]}.`, state: 'recomendacao' }],
+      }
+  const custo = (info.custo?.[0] as { text: string }).text
   return (
     <Ficha
       header={{
+        facts: <Quadro items={quadroDe({ tempo: d.duration, tempoMais: `A pé, entre as paradas: cerca de ${formatDistance(walked)}`, custo, carro: access[1], reserva: 'Veja em cada parada. A reserva está na ficha de cada lugar' })} />,
         title: d.title, sub: d.theme, photo: photoById(d.photoId),
         crumbs: [{ to: '/passeios', label: 'Passeios' }, { to: '/roteiros', label: 'Roteiros' }, { to: '/tres-dias', label: 'Barcelona em três dias' }],
         actions: { id: `tres-dias/${d.day}`, title: `Barcelona em três dias: ${d.title}`, trip: { to: '/minha-viagem?roteiro=barcelona-em-tres-dias', kind: 'itinerario' }, first: <StartButton source={{ src: 'dias', name: 'Barcelona em três dias', back: '/tres-dias', days: itineraries.map(x => ({ title: x.title, stops: x.stops.filter(s => findPlace(s.placeId)).map(s => ({ id: s.placeId, name: findPlace(s.placeId)!.name.split(' — ')[0] })) })) }} /> },
@@ -95,12 +105,7 @@ export default function Days() {
         </div>
       }
       summary={[d.description]} story={story}
-      info={{
-        custo: [{ text: ticketLong([...dayVisits(d), ...d.stops.filter(s => s.visit === 'exterior').map(s => ({ id: s.placeId, out: true }))], d.stops.some(s => s.fora) ? 'entrando onde o roteiro propõe' : undefined), state: 'estimado' }],
-        duracao: [{ text: `${d.duration}.`, state: 'recomendacao' }, { label: 'A pé, entre as paradas', text: `cerca de ${formatDistance(walked)}.`, state: 'estimado' }],
-        quando: [{ text: 'Todo o ano.', state: 'recomendacao' }],
-        carro: [{ text: `${access[1]}.`, state: 'recomendacao' }],
-      }}
+      info={info} practical={<Pratico info={info} />}
       body={{
         title: 'Programação',
         content: (

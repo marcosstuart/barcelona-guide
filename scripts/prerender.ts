@@ -220,5 +220,17 @@ if (site)
       .map((p) => `  <url><loc>${escape(url(p.route))}</loc></url>`)
       .join('\n')}\n</urlset>\n`,
   )
+// Molde das fichas, conferido no que o visitante recebe: toda página com «Informações práticas» (ficha, passeio ou roteiro)
+// abre com o quadro de quatro respostas e não traz o bloco prático antigo. Sem isso, a publicação para.
+{
+  const fora: string[] = []
+  for (const p of pages) {
+    const html = readFileSync(join(dist, p.route, 'index.html'), 'utf8')
+    if (!html.includes('<section id="informacoes"')) continue
+    const quadro = html.match(/<div class="md-quadro">.*?<\/div>/s)?.[0] ?? ''
+    if ((quadro.match(/<a href="#/g) ?? []).length !== 4 || html.includes('class="info"')) fora.push(p.route || '/')
+  }
+  if (fora.length) { console.error(`Fora do molde das fichas (${fora.length}): ${fora.join(', ')}`); process.exit(1) }
+}
 rmSync(join(dist, '.vite'), { recursive: true, force: true })
 console.log(`Prerender: ${pages.length} páginas e ${moved.length} endereços antigos${site ? '' : ' (sem SITE_URL: sem canonical, og:image nem sitemap)'}.`)

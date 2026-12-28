@@ -17,7 +17,7 @@
 .md-more[aria-expanded='true']::after { content: '⌃'; }
 .md-text p { margin: 0 0 12px; }
 /* Dicas */
-.md-tips { margin: 0; padding: 0; list-style: none; max-width: 44rem; }
+.md-tips { margin: 0; padding: 0; list-style: none; max-width: 42rem; }
 .md-tips li { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .97rem; }
 .md-tips li:last-child { border: 0; }
 .md-tips b { flex: none; width: 6.4em; font-size: .82rem; font-weight: 600; color: var(--soft); padding-top: 2px; }
