@@ -1,7 +1,7 @@
 /**
  * Roteiros no Google Maps: links de rotas (Maps URLs) e arquivo KML para o Google My Maps.
  * Usado pelas páginas do guia (guide-days.ts) e pelo planejador (planner/export.ts). Funções puras, menos downloadKml.
- * Nada aqui sabe o endereço de casa: em Barcelona a ponta é sempre um ponto do dia ou o centro da cidade.
+ * Nada aqui sabe o endereço de casa: em Barcelona a ponta é um ponto do dia ou o centro da cidade, a não ser que quem chama passe `home` (só as páginas dos roteiros do guia, e só no navegador).
  */
 import { slug } from './slug.ts'
 
@@ -29,6 +29,8 @@ export type MapDay = {
   to?: MapPoint
   /** Como se fazem os trechos longos; `walking`: o dia inteiro a pé */
   by: 'driving' | 'transit' | 'walking'
+  /** A casa. Com isto, o dia que sairia do centro de Barcelona (ou das próprias paradas) começa e acaba aqui. */
+  home?: MapPoint
   /** Traçado real do percurso. Sem isto, o arquivo leva um traço reto entre as paradas. */
   line?: [lat: number, lng: number][]
 }
@@ -67,8 +69,12 @@ export function dayLinks(d: MapDay): MapLink[] {
   // Uma ponta entra quando fica longe da parada vizinha. Na cidade, o dia começa e acaba nas próprias paradas.
   const away = (end: MapPoint | undefined, near: MapPoint) => end && !(inTown(end) && inTown(near)) && air(end, near) > 1
   const first = points[0], last = points.at(-1)!
-  if (away(d.from, first)) points.unshift(d.from!)
-  if (away(d.to, last)) points.push(d.to!)
+  // Com a casa, a ponta que seria o centro (ou nenhuma) passa a ser ela, sempre: o dia começa e acaba à porta.
+  const generic = (p: MapPoint | undefined) => !p || p === centre
+  if (d.home && generic(d.from)) points.unshift(d.home)
+  else if (away(d.from, first)) points.unshift(d.from!)
+  if (d.home && generic(d.to)) points.push(d.home)
+  else if (away(d.to, last)) points.push(d.to!)
   if (points.length === 1 && town) points.unshift(centre)
   const path = points.filter((p, i) => !i || p.lat !== points[i - 1].lat || p.lng !== points[i - 1].lng)
   if (path.length === 1) return [{ href: url(path, 'walking'), mode: 'walking', to: path[0].name, stops: 1 }] // dorme-se ao lado

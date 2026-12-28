@@ -24,7 +24,7 @@ export type FichaProps = {
   linked?: { id: string; title: string; cards: CardData[] }[]
   /** O primeiro parágrafo sai em destaque */
   summary: string[]
-  /** Texto longo de apresentação: vem depois do que é prático */
+  /** Texto longo de apresentação: abre a ficha, depois do resumo */
   about?: { title: string; text: string[] }
   /** Festas e lugares */
   history?: ReactNode
@@ -56,18 +56,22 @@ export const Prose = ({ text }: { text: string[] }) => <div className="prose">{t
 
 const hasPast = (s: Story) => !!(s.history?.length || s.curiosities?.length)
 
-/** Modelo único de ficha. A ordem das seções vive só aqui, com o prático primeiro (preço, horário, como chegar) e a história depois: o que não tem dado não aparece, e nenhuma seção muda de nome. */
+/** Modelo único de ficha. A ordem das seções vive só aqui: nome e foto, história e contexto, o que ver, e então o prático (preço, horário, como chegar). O que não tem dado não aparece, e nenhuma seção muda de nome. */
 export function Ficha({ header, tabs, linked = [], summary, about, history, story, days, kind = 'roteiro', info, body, trails, gallery, arrive, tips, map, walk, taste, places, routes: allRoutes, sources, prev, next }: FichaProps) {
   // Um passeio e uma ideia de roteiro podem ter o mesmo nome ("Figueres e Dalí"): fica o primeiro, mais completo.
   const routes = allRoutes?.filter((r, n) => allRoutes.findIndex(x => x.title === r.title) === n)
   const stops = story?.links?.length ? days ? linksByDay(story.links, days) : [{ title: '', links: uniqueLinks(story.links) }] : []
   const parts = ([
-    { id: 'informacoes', title: 'Informações práticas', whole: <PracticalInfo info={info} /> },
-    arrive && { id: 'como-chegar', title: 'Como chegar', content: arrive },
-    tips && { id: 'dicas', title: 'Dicas', content: tips },
+    // 1. Contexto: por que o lugar importa. Nas fichas de lugar e de festa, a história vem logo depois do resumo, e as dicas depois dela; nos passeios e roteiros, o porquê abre e a programação vem em seguida.
+    story && { id: 'por-que', title: `Por que este ${kind}`, content: <><Prose text={story.why} />{!hasPast(story) && <Sources list={story.sources} />}</> },
     about?.text.length && { id: 'sobre', title: about.title, content: <Prose text={about.text} /> },
+    history && { id: 'historia', title: 'História e curiosidades', band: true, content: history },
+    tips && { id: 'dicas', title: 'Dicas', content: tips },
     ...linked.filter(l => l.cards.length > 0).map(l => ({ id: l.id, title: l.title, count: l.cards.length, content: <Cards items={l.cards} row /> })),
     { id: body.title === 'Programação' ? 'programacao' : 'o-que-ver', title: body.title, count: body.count, content: body.content },
+    // 2. O prático: preço, horário, como chegar, mapa.
+    { id: 'informacoes', title: 'Informações práticas', whole: <PracticalInfo info={info} /> },
+    arrive && { id: 'como-chegar', title: 'Como chegar', content: arrive },
     walk && { id: 'mapa', title: walk.title, content: walk.content },
     map && !walk && { id: 'mapa', title: 'Mapa', whole: <MapBlock {...map} /> },
     stops.length > 0 && { id: 'paradas', title: `Lugares deste ${kind}`, count: stops.reduce((n, g) => n + g.links.length, 0), content: <PlaceLinks groups={stops} /> },
@@ -80,7 +84,7 @@ export function Ficha({ header, tabs, linked = [], summary, about, history, stor
       ),
     },
     taste && taste.dishes.length + taste.regions.length > 0 && { id: 'o-que-provar', title: 'O que provar', content: <Taste {...taste} /> },
-    story && { id: 'por-que', title: `Por que este ${kind}`, content: <><Prose text={story.why} />{!hasPast(story) && <Sources list={story.sources} />}</> },
+    // 3. Complementos. A história longa de um passeio ou roteiro fica aqui: a de cada lugar está na ficha dele.
     story && hasPast(story) && {
       id: 'historia', title: 'História e curiosidades', band: true, content: (
         <>
@@ -90,7 +94,6 @@ export function Ficha({ header, tabs, linked = [], summary, about, history, stor
         </>
       ),
     },
-    history && { id: 'historia', title: 'História e curiosidades', band: true, content: history },
     places?.length && { id: 'lugares', title: 'Lugares relacionados', count: places.length, content: <Cards items={places} row /> },
     routes?.length && { id: 'roteiros', title: 'Passeios e roteiros relacionados', short: 'Passeios e roteiros', count: routes.length, content: <Cards items={routes} row /> },
     sources?.length && { id: 'fontes', title: 'Fontes', content: <ul className="sources">{sources.map(f => <li key={f.url + f.name}><a href={f.url} target="_blank" rel="noreferrer">{f.name}</a></li>)}</ul> },

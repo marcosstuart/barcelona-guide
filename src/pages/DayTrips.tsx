@@ -96,7 +96,7 @@ export function DayTripPage() {
         title: 'Programação',
         content: (
           <>
-            <DayRoute day={route[0]} of={t.title} />
+            <DayRoute day={route[0]} of={t.title} fromHome />
             <Plan plan={t.plan} links={story?.links} />
             <p className="fine">Horários sugeridos para dar ritmo ao dia. Não são horários de transporte nem de abertura.</p>
           </>

@@ -46,7 +46,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 figure { margin: 0; }
 .wrap { max-width: 1400px; margin-inline: auto; padding-inline: var(--gut); }
 .lead { font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.5; max-width: 38em; }
-.fine { font-size: .875rem; color: var(--soft); }
+.fine { font-size: .875rem; color: var(--soft); max-width: 38rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 2000; background: var(--ink); color: #fff; padding: 12px 18px; }
 .skip:focus { top: 12px; }
@@ -212,6 +212,8 @@ figure { margin: 0; }
   .away { grid-template-columns: minmax(0, 1fr); }
   .scope { margin-bottom: 10px; }
 }
+/* Tablet: foto e texto lado a lado, para a foto não tomar a tela inteira antes do título. */
+@media (min-width: 700px) and (max-width: 1023px) { .away { grid-template-columns: 1fr 1fr; gap: 28px; } }
 
 .dot { display: inline-block; width: 13px; height: 13px; margin-right: 8px; clip-path: var(--block8); vertical-align: -1px; }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 20px; margin-top: 32px; }
@@ -300,7 +302,7 @@ details[open] > summary .when-open { display: inline; }
 .sight-body > h3, .sight-body > h4 { margin: 20px 0 6px; font: 650 1rem/1.4 var(--text); letter-spacing: 0; }
 .sight-look { font-family: var(--read); font-size: 1.0625rem; max-width: 38em; }
 .sight-look li { padding-block: 8px; }
-.sight-sources, .sight-body .sight-sources { margin: 16px 0 0; color: var(--soft); font: 400 .875rem/1.5 var(--text); }
+.sight-sources, .sight-body .sight-sources { max-width: 38rem; margin: 16px 0 0; color: var(--soft); font: 400 .875rem/1.5 var(--text); }
 @media (max-width: 560px) {
   .sight-thumb { width: 76px; height: 76px; }
   .sight-nophoto { height: 76px; }
@@ -631,6 +633,8 @@ details.point[open] { padding-bottom: 20px; }
 .rating-note { display: block; margin: 6px 0 0; }
 /* A explicação aparece uma vez: no primeiro grupo de cartões com nota. */
 .grp:has(.rating-note) ~ .grp p:has(> .rating-note) { display: none; }
+/* Linha de leitura: no computador a lista não se estica pela largura toda. */
+.agenda-list li { max-width: 46rem; }
 .agenda-list .agenda-status { display: block; width: fit-content; margin-bottom: 8px; padding: 1px 8px; border-radius: 4px; background: var(--ink); color: var(--paper, #fff); font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; }
 .rating-stars { display: inline-block; position: relative; width: 5em; height: 1em; margin-right: 6px; vertical-align: -0.12em; background: var(--line-strong); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z'/%3E%3C/svg%3E") 0 0 / 1em 1em repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z'/%3E%3C/svg%3E") 0 0 / 1em 1em repeat-x; }
 .rating-stars > span { position: absolute; inset: 0 auto 0 0; background: var(--clay); }

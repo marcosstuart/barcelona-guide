@@ -76,6 +76,7 @@ export default function Days() {
     }
   }
   const items = d.stops.map(item), routes = cityDays()
+  const back = { key: 'ate', at: 'Fim do dia', text: 'De volta a casa.', edge: true }
 
   return (
     <Ficha
@@ -102,9 +103,9 @@ export default function Days() {
         title: 'Programação',
         content: (
           <>
-            <DayRoute day={routes[itineraries.indexOf(d)]} of={`dia ${d.day}`} />
-            <Timeline items={firstExtra < 0 ? items : items.slice(0, firstExtra)} />
-            {firstExtra >= 0 && <><h3 className="tl-extra">{d.stops.length - firstExtra > 1 ? 'Para terminar o dia, escolha uma' : 'Se ainda houver energia'}</h3><Timeline items={items.slice(firstExtra)} /></>}
+            <DayRoute day={routes[itineraries.indexOf(d)]} of={`dia ${d.day}`} fromHome />
+            <Timeline items={[{ key: 'de', at: 'Partida', text: 'De casa.', edge: true }, ...(firstExtra < 0 ? items : items.slice(0, firstExtra)), ...(firstExtra < 0 ? [back] : [])]} />
+            {firstExtra >= 0 && <><h3 className="tl-extra">{d.stops.length - firstExtra > 1 ? 'Para terminar o dia, escolha uma' : 'Se ainda houver energia'}</h3><Timeline items={[...items.slice(firstExtra), back]} /></>}
             <p className="fine">Tempos de visita estimados. As distâncias a pé são calculadas sobre o mapa do OpenStreetMap; confirme transportes e horários no próprio dia.</p>
           </>
         ),

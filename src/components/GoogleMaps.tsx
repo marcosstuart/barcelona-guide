@@ -1,9 +1,16 @@
-import { dayLinks, dayNote, downloadKml, linkText, mapStops, modeName, type MapDay } from '../gmaps'
+import { useEffect, useState } from 'react'
+import { dayLinks, dayNote, downloadKml, linkText, mapStops, modeName, type MapDay, type MapPoint } from '../gmaps'
 import { Icon } from './Icon'
 
 /** "Abrir no Google Maps" de um dia: um botão, ou um por trecho quando a rota não cabe num link só. Sem paradas com coordenada, nada. */
-export function DayRoute({ day, of, label = 'Abrir no Google Maps', fold }: { day: MapDay; /** De que dia se trata, para leitores de tela */ of: string; label?: string; /** Recolhe os trechos quando são vários */ fold?: boolean }) {
+export function DayRoute({ day: plain, of, label = 'Abrir no Google Maps', fold, fromHome }: { day: MapDay; /** De que dia se trata, para leitores de tela */ of: string; label?: string; /** Recolhe os trechos quando são vários */ fold?: boolean; /** Roteiros do guia: a rota começa e acaba em casa */ fromHome?: boolean }) {
+  // A casa só entra no navegador, depois de a página abrir: assim as coordenadas não ficam escritas nas páginas publicadas.
+  const [home, setHome] = useState<MapPoint>()
+  useEffect(() => { if (fromHome) import('../data/home').then(m => setHome({ name: 'Casa', lat: m.home.lat, lng: m.home.lng })) }, [fromHome])
+  const day = home ? { ...plain, home } : plain
   const links = dayLinks(day)
+  const open = (p?: MapPoint) => !p || p.name === 'centro de Barcelona', a = open(plain.from), b = open(plain.to)
+  const ends = home && (a || b) ? `${a && b ? 'Começa e termina' : a ? 'Começa' : 'Termina'} em casa. ` : ''
   if (!links.length) return null
   const note = dayNote(day, links), n = mapStops(day).filter(s => !s.extra).length
   const one = links.length === 1 ? links[0] : undefined
@@ -18,7 +25,7 @@ export function DayRoute({ day, of, label = 'Abrir no Google Maps', fold }: { da
           </li>
         ))}
       </ul>
-      {(one || note) && <p className="fine">{one && `Rota ${modeName[one.mode].replace('transporte', 'de transporte')}, ${n} ${n === 1 ? 'parada' : 'paradas'}.`} {note}</p>}
+      {(one || note || ends) && <p className="fine">{one && `Rota ${modeName[one.mode].replace('transporte', 'de transporte')}, ${n} ${n === 1 ? 'parada' : 'paradas'}.`} {ends}{note}</p>}
     </>
   )
   return (
