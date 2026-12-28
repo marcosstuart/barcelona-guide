@@ -35,7 +35,7 @@ export default function DayTrips() {
     && (!favs.on || fav.includes(`passeio/${t.id}`)) && f.hit(`/passeios/${t.id}`, t.title, t.summary, ...t.stops.map(s => s.name)))
   return (
     <>
-      <PageHeader cover title="Passeios" sub="Ir e voltar no mesmo dia" crumbs={[{ to: '/fora', label: 'Fora de Barcelona' }]} photo={heroOf('sitges')}>
+      <PageHeader cover title="Passeios" sub="Ir e voltar no mesmo dia" photo={heroOf('sitges')}>
         <p className="lead">Você sai de manhã e volta para dormir em casa. Cada passeio traz uma programação com horários sugeridos, transporte, almoço e o que fazer se chover.</p>
       </PageHeader>
       <Paged parts={[{ id: 'passeios', title: 'Os passeios' }, { id: 'noite', title: 'Melhor com uma noite fora' }, { id: 'niveis', title: 'Sem carro?' }]}>

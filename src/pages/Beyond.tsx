@@ -34,7 +34,6 @@ import { carLevel, outingCard, routeCard, routeLevel, stopsOf, tripCard } from '
 import { NotFound } from './NotFound'
 
 const legs = legsJson as unknown as Record<string, { from: number; to: number; m: number; line: [number, number][] }[]>
-const away = { to: '/fora', label: 'Fora de Barcelona' }
 const catalonia = { to: '/catalunha', label: 'Catalunha' }
 const stays = { 'meio-dia': 'Meio dia', dia: 'Dia inteiro', 'fim-de-semana': 'Fim de semana' }
 /** Filtros iguais em toda a Catalunha e em cada categoria. */
@@ -58,17 +57,16 @@ export default function Beyond() {
   const { list, bar } = usePlaceFilter(beyond, true)
   return (
     <>
-      <PageHeader cover title="Catalunha" sub="Além de Barcelona" crumbs={[away]} photo={heroOf('tossa-de-mar')}>
+      <PageHeader cover title="Catalunha" sub="Além de Barcelona" photo={heroOf('tossa-de-mar')}>
         <p className="lead">Vinte destinos, dez festas e tradições e nove roteiros, da Costa Brava aos Pireneus.</p>
         <Shortcuts links={[
-          { to: '/catalunha/mapa', icon: 'map', label: 'Mapa', name: 'Mapa da Catalunha' },
+          { to: '/catalunha/mapa', icon: 'map', label: 'Ver no mapa', name: 'Mapa da Catalunha' },
           { to: '/catalunha/rotas', icon: 'days', label: 'Roteiros', name: 'Roteiros na Catalunha' },
-          { to: '/catalunha/calendario', icon: 'dates', label: 'Calendário', name: 'Calendário de festas' },
+          { to: '/passeios', icon: 'sun', label: 'Passeios de um dia' },
         ]} />
       </PageHeader>
-      <Paged parts={[{ id: 'lugares', title: 'Os lugares' }, { id: 'categorias', title: 'O que fazer' }]}>
+      <Paged parts={[{ id: 'categorias', title: 'O que fazer' }, { id: 'lugares', title: 'Os lugares' }]}>
       <div className="wrap">
-        <MainList id="lugares" title="Lista de lugares" bar={bar}><Cards items={list.map(b => placeCard(b))} /></MainList>
         <Group id="categorias" title="O que você está a fim de fazer?">
           <ul className="tiles">
             {regionCategories.map(c => (
@@ -81,6 +79,7 @@ export default function Beyond() {
             ))}
           </ul>
         </Group>
+        <MainList id="lugares" title="Lista de lugares" bar={bar}><Cards items={list.map(b => placeCard(b))} /></MainList>
       </div>
       </Paged>
     </>
@@ -100,7 +99,7 @@ function Category({ c }: { c: (typeof regionCategories)[number] }) {
   const { list, bar } = usePlaceFilter(feasts ? festas.flatMap(f => all.filter(b => b.id === f.id)) : [...all.filter(b => b.categories[0] === c.id), ...all.filter(b => b.categories[0] !== c.id)], false, feasts ? ['festa', 'festas'] : undefined)
   return (
     <>
-      <PageHeader cover title={c.title} crumbs={feasts ? [{ to: '/ver', label: 'O que ver' }, { to: '/festas', label: 'Festas' }] : [catalonia]} photo={heroOf(c.cover)}>
+      <PageHeader cover title={c.title} crumbs={feasts ? [{ to: '/museus', label: 'Cultura' }, { to: '/festas', label: 'Festas' }] : [catalonia]} photo={heroOf(c.cover)}>
         {c.id === 'festas' && festivalsIntro.map(p => <p key={p} className="read">{p}</p>)}
         <Shortcuts links={[
           { to: `/catalunha/mapa?categoria=${c.id}`, icon: 'map', label: 'Ver no mapa' },
@@ -130,7 +129,7 @@ export function Calendar() {
   useTitle('Calendário de festas')
   return (
     <>
-      <PageHeader cover title="Calendário de festas" sub="O ano em festas" crumbs={[{ to: '/ver', label: 'O que ver' }, { to: '/festas', label: 'Festas' }]} photo={heroOf('sant-jordi')}>
+      <PageHeader cover title="Calendário de festas" sub="O ano em festas" photo={heroOf('sant-jordi')}>
         <p className="lead">Datas habituais, de janeiro a dezembro. Algumas mudam todos os anos: confirme a programação oficial da edição atual antes de marcar viagem.</p>
       </PageHeader>
       <Paged parts={calendar.map(m => ({ id: m.month.toLowerCase(), title: m.month }))}>
@@ -167,7 +166,7 @@ export function RegionRoutes() {
   const long = trips.filter(t => stopsOf(t).some(s => beyond.some(b => b.id === s)) && (!size || lengthOf(t).id === size) && f.byCar(carLevel[t.car]) && (!favs.on || fav.includes(`roteiro/${t.id}`)) && f.hit(`/roteiros/${t.id}`, t.title, t.summary))
   return (
     <>
-      <PageHeader cover title="Roteiros na Catalunha" sub="De um dia a uma semana" crumbs={[catalonia, { to: '/roteiros', label: 'Roteiros' }]} photo={heroOf('besalu')}>
+      <PageHeader cover title="Roteiros na Catalunha" sub="De um dia a uma semana" crumbs={[catalonia]} photo={heroOf('besalu')}>
         <p className="lead">São propostas editoriais, não horários fechados. Confirme os transportes antes de sair.</p>
         <Shortcuts links={[{ to: '/roteiros', icon: 'days', label: 'Todos os roteiros' }, { to: '/passeios', icon: 'sun', label: 'Passeios de um dia' }]} />
       </PageHeader>

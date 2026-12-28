@@ -19,8 +19,8 @@ const only = process.argv[3] ? process.argv[3].split(',') : undefined
 const sizes = (process.argv[4] ?? '375x812,390x844,430x932,1280x800,1440x900').split(',').map(s => s.split('x').map(Number))
 const dist = join(import.meta.dirname, '..', 'dist')
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-/** Ferramentas, não páginas de leitura: sem barra das seções. */
-const tools = /^(mapa|catalunha\/mapa|buscar|minha-viagem\/viagem)$/
+/** O Início e as ferramentas, que não são páginas de leitura: sem barra das seções. */
+const tools = /^(|mapa|catalunha\/mapa|buscar|minha-viagem\/viagem|andamento|onde-comer)$/
 
 const walk = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(join(dir, e.name)) : e.name === 'index.html' ? [join(dir, e.name)] : []))
 // Os endereços antigos só redirecionam.
@@ -91,8 +91,10 @@ const inspect = async () => {
   }
 
   const lit = [...document.querySelectorAll('.top nav a.active, .top .find[aria-current]')]
-  if (lit.length !== 1) out.push(`${lit.length} itens acesos no menu`)
-  if (document.querySelectorAll('.top nav a').length !== 5) out.push('o menu não tem cinco itens')
+  // O Início e as páginas práticas não pertencem a nenhuma das seis seções: a marca, no alto, leva ao Início.
+  const free = /^\/[^/]+\/(chegar|dicas|creditos|ver)?\/?$/.test(location.pathname) || !!document.querySelector('main h1')?.innerText.startsWith('Esta rua')
+  if (lit.length > 1 || (lit.length === 0 && !free)) out.push(`${lit.length} itens acesos no menu`)
+  if (document.querySelectorAll('.top nav a').length !== 6) out.push('o menu não tem seis itens')
 
   for (const b of document.querySelectorAll('button, a[href], input, select')) if (seen(b) && !b.labels?.length && !(b.getAttribute('aria-label') || b.textContent.trim() || b.title || b.querySelector('img[alt]:not([alt=""])'))) out.push(`sem nome: ${b.outerHTML.slice(0, 80)}`)
   if (phone) {
@@ -105,7 +107,7 @@ const inspect = async () => {
       if (r.height < 43.5) small.add(`${label(b)} (${Math.round(r.width)}×${Math.round(r.height)})`)
     }
     if (small.size) out.push(`toque com menos de 44 px: ${[...small].slice(0, 5).join('; ')}${small.size > 5 ? ` e mais ${small.size - 5}` : ''}`)
-    const edge = [...main.querySelectorAll('p, h1, h2, h3, li, dt, dd, button, summary')].find(e => seen(e) && e.innerText?.trim() && !e.closest('.sr, .leaflet-container, .chips, .mv-tabs, .sheet, .map-tools') && (box(e).left < 12 || box(e).right > W + 1))
+    const edge = [...main.querySelectorAll('p, h1, h2, h3, li, dt, dd, button, summary')].find(e => seen(e) && e.innerText?.trim() && !e.closest('.sr, .leaflet-container, .chips, .mv-tabs, .sheet, .map-tools, .rail-list, .seg, .run-nav') && (box(e).left < 12 || box(e).right > W + 1))
     if (edge) out.push(`colado na borda ou cortado: ${edge.tagName} "${label(edge)}"`)
   }
 

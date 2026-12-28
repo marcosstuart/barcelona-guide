@@ -13,10 +13,14 @@
   html:has(.paged-side) { scroll-padding-top: calc(var(--top) + 56px); }
   .paged-side { position: sticky; z-index: 800; top: var(--top); padding-inline: var(--gut); background: var(--paper); border-block: 1px solid var(--line); }
   .paged-side:not(:has(.rail)) { display: none; }
-  .rail-open .rail-list { display: block; position: absolute; left: var(--gut); right: var(--gut); top: 100%; max-height: calc(100dvh - var(--top) - var(--tabbar) - 64px); padding: 6px 0; border: 1px solid var(--line-strong); border-radius: 0 0 10px 10px; background: var(--paper); box-shadow: 0 8px 24px rgb(32 36 42 / .28); }
-  .rail-open .rail-open-btn .icon:last-child { transform: rotate(180deg); }
-  .rail-list a { min-height: 44px; padding: 8px 18px 8px 14px; border-left: 4px solid transparent; font-size: 1rem; }
-  .rail-list a[aria-current] { border-color: var(--clay); background: var(--clay-tint); }
+  /* Pequeno menu: as seções lado a lado, numa faixa que desliza; a atual fica marcada e sempre à vista. */
+  .rail-open-btn { display: none; }
+  .paged-side { padding-inline: 0; }
+  .rail-list { display: flex; gap: 22px; margin: 0; padding: 0 var(--gut); list-style: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; white-space: nowrap; }
+  .rail-list::-webkit-scrollbar { display: none; }
+  .rail-list li { flex: none; }
+  .rail-list a { min-height: 46px; border-bottom: 2px solid transparent; font-size: .9375rem; color: var(--soft); }
+  .rail-list a[aria-current] { border-color: var(--clay); color: var(--clay-dark); }
 }
 
 /* A barra vem antes de tudo, já na primeira tela. No HTML ela segue o cabeçalho; aqui, `.paged` some e as suas duas partes

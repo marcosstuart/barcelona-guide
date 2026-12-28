@@ -47,8 +47,9 @@ export type FichaProps = {
   places?: CardData[]
   routes?: CardData[]
   sources?: { url: string; name: string }[]
-  prev: Near
-  next: Near
+  /** Sem eles (ficha dentro de um roteiro em andamento) não há "Anterior e próximo" */
+  prev?: Near
+  next?: Near
 }
 type Part = { id: string; title: string; /** nome curto no índice */ short?: string; count?: number; band?: boolean; content?: ReactNode; /** traz a própria seção */ whole?: ReactNode }
 
@@ -105,10 +106,12 @@ export function Ficha({ header, tabs, linked = [], summary, about, history, stor
       <Paged parts={[{ id: 'resumo', title: 'Resumo' }, ...parts.map(p => ({ id: p.id, title: `${p.short ?? p.title}${p.count ? ` (${p.count})` : ''}` }))]}>
       <Section id="resumo" title="Resumo">{summary.map((p, n) => <p key={p} className={n ? undefined : 'lead'}>{p}</p>)}</Section>
       {parts.map(s => <SectionOf key={s.id} part={s} />)}
-      <nav className="wrap pager" aria-label="Anterior e próximo">
-        <Link to={prev.to}><Icon name="back" /><span><small>Anterior</small>{prev.name}</span></Link>
-        <Link to={next.to}><span><small>Próximo</small>{next.name}</span><Icon name="arrow" /></Link>
-      </nav>
+      {prev && next && (
+        <nav className="wrap pager" aria-label="Anterior e próximo">
+          <Link to={prev.to}><Icon name="back" /><span><small>Anterior</small>{prev.name}</span></Link>
+          <Link to={next.to}><span><small>Próximo</small>{next.name}</span><Icon name="arrow" /></Link>
+        </nav>
+      )}
       </Paged>
     </article>
   )

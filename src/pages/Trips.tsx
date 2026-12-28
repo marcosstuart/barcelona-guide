@@ -1,4 +1,7 @@
-import { useRef } from 'react'
+import { tripSource } from '../planner/run-source'
+import { tripUrl, useTrips } from '../planner/store'
+import { StartButton } from '../run'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { shortName } from '../cards'
 import { threeDaysCard } from '../city-cards'
@@ -33,6 +36,24 @@ import { carLevel, routeCard, routeLevel, stopsOf, tripCard, tripPhoto, tripVisi
 import { roadText, roads } from '../roads'
 import { NotFound } from './NotFound'
 
+/** Os roteiros feitos por você, no mesmo nível dos prontos e com o mesmo botão. Só existem no aparelho: entram depois de a página abrir. */
+function Mine() {
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
+  return (
+    <Group id="feitos-por-voce" title="Feitos por você">
+      {ready ? <MineList /> : <p>Os roteiros que você montar neste aparelho aparecem aqui.</p>}
+      <p className="actions"><Link className="btn btn-quiet" to="/minha-viagem#nova-viagem"><Icon name="plus" />Montar um roteiro</Link></p>
+    </Group>
+  )
+}
+function MineList() {
+  const mine = useTrips()
+  return mine.length > 0
+    ? <ul className="own-trips">{mine.map(t => <li key={t.id}><Link to={tripUrl(t.id)}><strong>{t.name}</strong><span>{t.days.length} {t.days.length === 1 ? 'dia' : 'dias'}</span></Link><StartButton source={tripSource(t)} /></li>)}</ul>
+    : <p>Você ainda não montou nenhum roteiro neste aparelho.</p>
+}
+
 export default function Trips() {
   useTitle('Roteiros prontos')
   const f = useFilters()
@@ -50,14 +71,15 @@ export default function Trips() {
   const groups = lengths.map(l => ({ ...l, items: [...(l.id === '3-dias' && classic ? [three] : []), ...list.filter(t => lengthOf(t).id === l.id).map(tripCard)] })).filter(g => g.items.length > 0)
   return (
     <>
-      <PageHeader cover title="Roteiros prontos" sub="De um fim de semana a sete dias" crumbs={[{ to: '/minha-viagem', label: 'Minha viagem' }]} photo={heroOf('cadaques')}>
+      <PageHeader cover title="Roteiros" sub="Prontos e feitos por você" photo={heroOf('cadaques')}>
         <p className="lead">Um roteiro vem pronto: é só seguir. Se quiser mudar dias ou lugares, abra o roteiro e toque em “Adaptar em Minha viagem”, ou <Link to="/minha-viagem#nova-viagem">monte a sua viagem do zero</Link>.</p>
         <p>De um fim de semana a uma semana inteira. A base é aqui em casa, em Barcelona; quando compensa dormir fora, dizemos em que zona.</p>
       </PageHeader>
-      <Paged parts={[...groups.map(g => ({ id: g.id, title: g.title })), ideas.length > 0 && { id: 'ideias', title: 'Sem horários' }]}>
+      <Paged parts={[{ id: 'feitos-por-voce', title: 'Feitos por você' }, ...groups.map(g => ({ id: g.id, title: g.title })), ideas.length > 0 && { id: 'ideias', title: 'Sem horários' }]}>
       <div className="wrap">
         <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('dias', lengths.map(l => ({ value: l.id, label: l.title })))} season={f.pick('epoca', options(seasons))} theme={f.pick('tema', options(kinds))} car={f.car} fav={favs}
           count={list.length + (classic ? 1 : 0) + ideas.length} noun={['roteiro', 'roteiros']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+        <Mine />
         {groups.map(g => <Group key={g.id} id={g.id} title={g.title}><Cards items={g.items} /></Group>)}
         {ideas.length > 0 && (
           <Group id="ideias" title="Pela Catalunha, sem horários">
@@ -94,8 +116,8 @@ export function TripPage() {
     <Ficha key={t.id}
       header={{
         title: t.title, sub: `Roteiro de ${t.days.length} dias`, photo: tripPhoto(t),
-        crumbs: [{ to: '/roteiros', label: 'Roteiros' }, { to: `/roteiros?dias=${lengthOf(t).id}`, label: lengthOf(t).title }],
-        actions: { id: `roteiro/${t.id}`, title: t.title, trip: { to: `/minha-viagem?roteiro=${t.id}`, kind: 'itinerario' } },
+        crumbs: [{ to: '/passeios', label: 'Passeios' }, { to: '/roteiros', label: 'Roteiros' }, { to: `/roteiros?dias=${lengthOf(t).id}`, label: lengthOf(t).title }],
+        actions: { id: `roteiro/${t.id}`, title: t.title, trip: { to: `/minha-viagem?roteiro=${t.id}`, kind: 'itinerario' }, first: <StartButton source={{ src: `roteiro/${t.id}`, name: t.title, back: `/roteiros/${t.id}`, days: t.days.map(d => ({ title: d.title, sleep: d.sleep ? zones[d.sleep].name.split(',')[0] : undefined, stops: [...d.stops, ...(d.spots ?? []).flatMap(s => (s.place ? [s.place] : []))].filter(s => findPlace(s)).map(s => ({ id: s, name: shortName(findPlace(s)!.name) })) })) }} /> },
       }}
       summary={[t.summary]} story={story}
       days={t.days.map((d, i) => { const e = tripPlans[t.id][i], plan = typeof e === 'string' ? dayTrips.find(x => x.id === e)!.plan : e; return { title: d.title, texts: [d.title, d.text, ...plan.steps.map(s => s.what)] } })}

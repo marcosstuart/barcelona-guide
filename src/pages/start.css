@@ -108,3 +108,17 @@
 .agenda-list .agenda-facts { margin-top: -6px; color: var(--soft); font-size: .9375rem; }
 .grp > .fine { margin-top: 16px; }
 
+
+/* Início: boas-vindas, introdução curta e seções com o mesmo cabeçalho. */
+.start-in > p { max-width: 34em; }
+.home-about { padding-top: clamp(28px, 4vw, 56px); max-width: 60rem; }
+.home-about .lead { font: 400 clamp(1.3rem, 2.2vw, 1.8rem)/1.4 var(--read); margin: 0; max-width: none; }
+.home-about summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--clay-dark); font-weight: 600; cursor: pointer; list-style: none; }
+.home-about summary::-webkit-details-marker { display: none; }
+.home-about summary::after { content: ' ›'; white-space: pre; }
+.home-about details[open] summary { display: none; }
+.home-about details p { margin: 14px 0 0; max-width: 38em; }
+.home-h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 10px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.home-h h2 { margin: 0; }
+.home-h a { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--clay-dark); font-weight: 600; text-decoration: none; }
+.home-h a .icon { width: 18px; height: 18px; }

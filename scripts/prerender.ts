@@ -83,7 +83,9 @@ const pages: Page[] = [
   // A página de favoritos entra aqui assim que existir.
   ...(existsSync(join(root, 'src/pages/Favorites.tsx')) ? [page('favoritos', 'Favoritos', 'Os lugares, passeios, roteiros e pratos que você marcou neste aparelho.')] : []),
   page('ja-vi', 'Já vi', 'Tudo o que o guia tem para ver e provar, para marcar no aparelho e saber o que falta.'),
-  page('comida', 'Comer', 'O que comer, beber e provar na Catalunha, por época e por região.'),
+  { ...page('andamento', 'Roteiro em andamento', 'O roteiro que você começou, parada a parada.'), hidden: true },
+  { ...page('onde-comer', 'Onde comer', 'Os restaurantes escolhidos pelo guia. Em preparação.'), hidden: true },
+  page('comida', 'Comida local', 'O que comer, beber e provar na Catalunha, por época e por região.'),
   page('comida/pratos', 'Pratos e doces', 'Do pa amb tomàquet aos calçots, mais os doces tradicionais: o que é, onde provar e quando.'),
   page('comida/regioes', 'Especialidades por região', 'O que provar na Costa Brava, em Girona, Tarragona, no Delta do Ebro, em Lleida e nos Pireneus.'),
   page('comida/despensa', 'Produtos e bebidas', 'Produtos locais, cava, vinhos, vermute e ratafia.'),
@@ -126,7 +128,7 @@ const manifest = JSON.parse(readFileSync(manifestFile, 'utf8')) as Record<string
 const base = /<script type="module"[^>]* src="(.*?)assets\//.exec(shell)?.[1] ?? '/'
 const sources: [RegExp, string][] = [
   [/^$/, 'Home'], [/^(ver|fora)$/, 'Ver'], [/^(hoje|agenda|perto)$/, 'Today'], [/^favoritos$/, 'Favorites'], [/^lugares$/, 'Explore'], [/^(catalunha\/)?mapa$/, 'MapPage'], [/^tres-dias/, 'Days'], [/^lugar\//, 'PlacePage'], [/^chegar$/, 'Arrive'], [/^passeios/, 'DayTrips'], [/^roteiros/, 'Trips'],
-  [/^minha-viagem$/, 'MyTrips'], [/^minha-viagem\//, 'MyTrip'], [/^comida/, 'Food'], [/^museus$/, 'Museums'], [/^ja-vi$/, 'Seen'], [/^festas/, 'Traditions'], [/^dicas$/, 'Tips'], [/^buscar$/, 'Search'], [/^creditos$/, 'Credits'], [/^catalunha($|\/(categoria|rotas|calendario))/, 'Beyond'], [/^catalunha\//, 'PlacePage'],
+  [/^minha-viagem$/, 'MyTrips'], [/^minha-viagem\//, 'MyTrip'], [/^comida/, 'Food'], [/^onde-comer$/, 'OndeComer'], [/^andamento$/, 'Run'], [/^museus$/, 'Museums'], [/^ja-vi$/, 'Seen'], [/^festas/, 'Traditions'], [/^dicas$/, 'Tips'], [/^buscar$/, 'Search'], [/^creditos$/, 'Credits'], [/^catalunha($|\/(categoria|rotas|calendario))/, 'Beyond'], [/^catalunha\//, 'PlacePage'],
 ]
 function links(route: string) {
   const js = new Set<string>(), css = new Set<string>()
@@ -157,7 +159,7 @@ function links(route: string) {
   ]
 }
 /** Páginas que dependem do que está no aparelho (o planejador) ou que não devem ter o texto no HTML (o endereço de casa e as distâncias a partir dela). */
-const clientOnly = /^(minha-viagem|chegar|hoje|agenda|perto)/
+const clientOnly = /^(minha-viagem|andamento|chegar|hoje|agenda|perto)/
 
 async function render(p: Page) {
   const image = site ? `${site}/${p.image ?? 'images/og.jpg'}` : ''

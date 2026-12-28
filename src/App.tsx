@@ -2,8 +2,8 @@ import React, { Suspense, lazy } from 'react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { BackToTop } from './components/BackToTop'
 import { ErrorBoundary } from './components/ErrorBoundary'
-import { Icon, type IconName } from './components/Icon'
-import { MoreMenu } from './components/MoreMenu'
+import { Icon } from './components/Icon'
+import { mine, sectionOf, sections } from './sections'
 import './components/shell.css'
 import './components/layout.css'
 import { useOpenForPrint, useScroll } from './scroll'
@@ -38,15 +38,9 @@ const Favorites = lazy(() => import('./pages/Favorites'))
 const MapPage = lazy(() => import('./pages/MapPage'))
 const MyTrips = lazy(() => import('./pages/MyTrips'))
 const MyTrip = lazy(() => import('./pages/MyTrip'))
+const OndeComer = lazy(() => import('./pages/OndeComer'))
+const Run = lazy(() => import('./pages/Run'))
 
-/** A barra: embaixo no celular, no topo em telas largas. `has`: as páginas de dentro, que também a acendem. */
-const nav: { to: string; label: string; icon: IconName; has: RegExp }[] = [
-  { to: '/', label: 'Início', icon: 'home', has: /^\/(chegar|dicas|creditos)?$/ },
-  { to: '/ver', label: 'O que ver', icon: 'grid', has: /^\/(ver|hoje|agenda|perto|lugares|lugar|museus|fora|passeios|catalunha|festas|tradicoes)(\/|$)/ },
-  { to: '/mapa', label: 'Mapa', icon: 'map', has: /^\/(catalunha\/)?mapa$/ },
-  { to: '/comida', label: 'Comer', icon: 'cup', has: /^\/(comida|comer)(\/|$)/ },
-  { to: '/minha-viagem', label: 'Minha viagem', icon: 'trip', has: /^\/(minha-viagem|roteiros|tres-dias|favoritos|ja-vi)(\/|$)/ },
-]
 
 /** Endereço antigo: leva ao novo com os filtros e a âncora. scripts/prerender.ts gera uma página para cada um. */
 function Moved({ from, to }: { from: string; to: string }) {
@@ -68,9 +62,8 @@ export default function App() {
   const { pathname } = useLocation()
   const isDays = pathname.startsWith('/tres-dias')
   const path = pathname.replace(/\/+$/, '') || '/'
-  // O mapa da Catalunha é do Mapa, não de O que ver.
-  // A busca acende a lupa; um endereço que não existe acende Início, que é para onde o "Voltar" leva.
-  const section = path === '/buscar' ? undefined : ((/\/mapa$/.test(path) ? nav.find(n => n.icon === 'map') : nav.find(n => n.has.test(path))) ?? nav[0]).to
+  // A busca acende a lupa. O Início não tem botão: é a marca, no alto, que leva a ele.
+  const section = sectionOf(path)?.to
   // Ao alternar entre dias não se salta para o topo.
   useScroll(isDays ? 'days' : pathname.replace(/\/+$/, ''))
   useOpenForPrint()
@@ -81,12 +74,12 @@ export default function App() {
       <header className="top">
         <Link to="/" className="brand"><Mark id="mark-top" /><Name /></Link>
         <nav aria-label="Principal">
-          {nav.map(n => (
+          {sections.map(n => (
             <Link key={n.to} to={n.to} className={n.to === section ? 'active' : undefined} aria-current={n.to === section ? (path === n.to ? 'page' : 'true') : undefined}><Icon name={n.icon} /><span>{n.label}</span></Link>
           ))}
         </nav>
         <Link to="/buscar" className="find" aria-current={path === '/buscar' ? 'page' : undefined}><Icon name="search" /><span>Buscar</span></Link>
-        <MoreMenu />
+        <Link to={mine.to} className={mine.to === section ? 'find mine active' : 'find mine'} aria-current={mine.to === section ? (path === mine.to ? 'page' : 'true') : undefined}><Icon name={mine.icon} /><span>{mine.label}</span></Link>
       </header>
       <main id="conteudo" tabIndex={-1}>
         <ErrorBoundary page={pathname}>
@@ -116,6 +109,8 @@ export default function App() {
               <Route path="/comida/pratos" element={<Dishes />} />
               <Route path="/comida/regioes" element={<FoodRegions />} />
               <Route path="/comida/despensa" element={<Pantry />} />
+<Route path="/onde-comer" element={<OndeComer />} />
+              <Route path="/andamento" element={<Run />} />
               <Route path="/comer/*" element={<Moved from="/comer" to="/comida" />} />
               <Route path="/festas" element={<Traditions />} />
               <Route path="/festas/:id" element={<TraditionPage />} />
@@ -135,12 +130,12 @@ export default function App() {
           </Suspense>
         </ErrorBoundary>
       </main>
-      {!isMap && path !== '/minha-viagem' && <BackToTop path={pathname} />}
+      {!isMap && path !== '/minha-viagem' && path !== '/andamento' && <BackToTop path={pathname} />}
       {!isMap && (
         <footer className="foot">
           <p className="foot-name"><Mark id="mark-foot" /><Name /></p>
           <p>Um guia para os amigos que ficam aqui em casa.</p>
-          <p className="foot-links"><Link to="/chegar">Do aeroporto a casa</Link><Link to="/roteiros">Roteiros prontos</Link><Link to="/ja-vi">Já vi</Link><Link to="/dicas">Dicas práticas</Link><Link to="/creditos">Créditos</Link></p>
+          <p className="foot-links"><Link to="/chegar">Do aeroporto a casa</Link><Link to="/dicas">Dicas práticas</Link><Link to="/minha-viagem">Minha viagem</Link><Link to="/buscar">Buscar</Link><Link to="/creditos">Créditos</Link></p>
           <p className="fine">Preços indicativos. Confirme sempre valores e horários nos sites oficiais.</p>
         </footer>
       )}

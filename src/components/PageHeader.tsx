@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { Photo } from '../data/types'
 import { glue } from '../lib'
+import { tabsOf } from '../sections'
 import { Credit, Icon, Picture, SaveButtons, ShareButton } from './ui'
 
 export type Crumb = { to: string; label: string }
@@ -15,9 +16,13 @@ export type ActionsProps = {
   maps?: string
   /** Âncora a compartilhar, quando o item não tem página própria */
   anchor?: string
+  /** O botão principal, antes dos outros: "Começar o roteiro" ou "Próxima parada" */
+  first?: ReactNode
 }
 export type PageHeaderProps = {
   title: ReactNode
+  /** Linha curta acima do título: em que parada do roteiro se está */
+  kicker?: ReactNode
   sub?: ReactNode
   /** Nota do guia */
   rating?: ReactNode
@@ -33,10 +38,11 @@ export type PageHeaderProps = {
 }
 
 /** Linha de ações, igual em todas as fichas. A principal vem primeiro, para caber na primeira tela do celular. */
-export function Actions({ id, title, trip, maps, anchor }: ActionsProps) {
+export function Actions({ id, title, trip, maps, anchor, first }: ActionsProps) {
   return (
     <div className="acts">
-      {trip && <Link className="btn" to={trip.to}><Icon name={trip.kind === 'lugar' ? 'plus' : 'trip'} />{trip.kind === 'lugar' ? 'Acrescentar à minha viagem' : 'Adaptar em Minha viagem'}</Link>}
+      {first}
+      {trip && <Link className={first ? 'btn btn-quiet' : 'btn'} to={trip.to}><Icon name={trip.kind === 'lugar' ? 'plus' : 'trip'} />{trip.kind === 'lugar' ? 'Acrescentar à minha viagem' : 'Adaptar em Minha viagem'}</Link>}
       <SaveButtons id={id} name={title} />
       <ShareButton title={title} anchor={anchor} />
       {maps && <a className="btn btn-quiet acts-maps" href={maps} target="_blank" rel="noreferrer"><Icon name="out" />Abrir no Google Maps</a>}
@@ -45,9 +51,10 @@ export function Actions({ id, title, trip, maps, anchor }: ActionsProps) {
 }
 
 /** Cabeçalho único: voltar e trilha, foto de capa, título, subtítulo, crédito e ações. */
-export function PageHeader({ title, sub, rating, crumbs, backTo, photo, cover, actions, children }: PageHeaderProps) {
+export function PageHeader({ title, kicker, sub, rating, crumbs, backTo, photo, cover, actions, children }: PageHeaderProps) {
   const navigate = useNavigate()
-  const { key } = useLocation()
+  const { key, pathname } = useLocation()
+  const path = pathname.replace(/\/+$/, '') || '/', tabs = tabsOf(path)
   const up = backTo ?? crumbs?.at(-1)?.to ?? '/'
   const back = () => (backTo || key === 'default' ? navigate(up) : navigate(-1))
   return (
@@ -62,10 +69,12 @@ export function PageHeader({ title, sub, rating, crumbs, backTo, photo, cover, a
       )}
       {photo && <figure className="ph-photo"><Picture photo={photo} sizes="100vw" eager /></figure>}
       <div className="wrap ph-head">
+        {kicker && <p className="ph-kicker">{kicker}</p>}
         <h1>{title}</h1>
         {sub && <p className="ph-sub">{typeof sub === 'string' ? glue(sub) : sub}</p>}
         {rating && <p className="ph-rating">{rating}</p>}
         {photo && <Credit photo={photo} />}
+        {tabs && <nav className="seg" aria-label="Abas da seção">{tabs.map(t => <Link key={t.to} to={t.to} aria-current={t.to === path ? 'page' : undefined}>{t.label}</Link>)}</nav>}
         {actions && <Actions {...actions} />}
         {children}
       </div>

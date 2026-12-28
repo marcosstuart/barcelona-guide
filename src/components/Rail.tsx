@@ -48,6 +48,8 @@ export function Rail({ parts }: { parts: Part[] }) {
     if (!box || !item) return
     if (item.offsetTop < box.scrollTop) box.scrollTop = item.offsetTop
     else if (item.offsetTop + item.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = item.offsetTop + item.offsetHeight - box.clientHeight
+    // No celular a lista é uma faixa deitada: a seção atual fica no meio.
+    if (box.scrollWidth > box.clientWidth) box.scrollLeft = item.offsetLeft - (box.clientWidth - item.offsetWidth) / 2
   }, [now, open])
 
   useEffect(() => {

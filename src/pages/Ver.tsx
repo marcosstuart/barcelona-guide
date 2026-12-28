@@ -72,7 +72,7 @@ export function Away() {
   const towns = places.filter(b => f.byCar(accessOf[b.id]) && f.hit(`/catalunha/${b.id}`, ...placeText(b)))
   return (
     <>
-      <PageHeader cover title="Fora de Barcelona" sub="Passeios de um dia e a Catalunha" crumbs={[{ to: '/ver', label: 'O que ver' }]} photo={heroOf('montserrat')}>
+      <PageHeader cover title="Fora de Barcelona" sub="Passeios de um dia e a Catalunha" crumbs={[{ to: '/catalunha', label: 'Catalunha' }]} photo={heroOf('montserrat')}>
         <p className="lead">Os <strong>passeios</strong> vêm prontos, hora a hora, para ir e voltar no mesmo dia. Os <strong>destinos</strong> contam o que há em cada lugar, para você decidir quanto tempo ficar.</p>
         <Shortcuts links={[
           { to: '/catalunha/mapa', icon: 'map', label: 'Mapa', name: 'Mapa da Catalunha' },

@@ -33,7 +33,7 @@ export default function Favorites() {
   const groups = favouritesOf([...start.fav, ...fav])
   return (
     <>
-      <PageHeader title="Favoritos" sub={groups.length > 0 ? 'O que você guardou para não esquecer' : undefined} crumbs={[{ to: '/minha-viagem', label: 'Minha viagem' }]}>
+      <PageHeader title="Favoritos" sub={groups.length > 0 ? 'O que você guardou para não esquecer' : undefined}>
         {groups.length > 0 ? <p className="fine saved-intro">Ficam só neste aparelho. Para marcar por onde já passou, use <Link to="/ja-vi">Já vi</Link>.</p> : (
           <>
             <p className="lead">Toque no coração <Icon name="heart" /> de um lugar, passeio ou prato: ele fica guardado aqui, para achar depressa e pôr na viagem.</p>

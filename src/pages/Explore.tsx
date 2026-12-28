@@ -32,9 +32,9 @@ export default function Explore() {
 
   return (
     <>
-      <PageHeader cover title="Barcelona" sub="22 lugares para ver" crumbs={[{ to: '/ver', label: 'O que ver' }]} photo={heroOf('park-guell')}>
+      <PageHeader cover title="Barcelona" sub="22 lugares para ver" photo={heroOf('park-guell')}>
         <p className="lead">Uma pequena colônia romana, uma capital medieval, uma cidade modernista. Escolha por onde começar.</p>
-        <Shortcuts links={[{ to: '/museus', icon: 'museum', label: 'Museus de Barcelona' }]} />
+        <Shortcuts links={[{ to: '/mapa', icon: 'map', label: 'Ver no mapa', name: 'Mapa de Barcelona' }, { to: '/tres-dias', icon: 'days', label: 'Barcelona em três dias' }, { to: '/museus', icon: 'museum', label: 'Museus de Barcelona' }]} />
       </PageHeader>
       <Paged parts={[...(near ? [] : groups.map(g => ({ id: g.id, title: g.short }))), awayFav.length > 0 && { id: 'catalunha', title: 'Catalunha' }]}>
       <div className="wrap">

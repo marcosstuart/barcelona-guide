@@ -9,28 +9,11 @@
 @media (min-width: 1024px) { .top nav { margin-left: auto; } .top nav a { white-space: nowrap; } .top .find { margin-left: 32px; } }
 @media (max-width: 1023px) { .top .find { margin-left: auto; } .brand-name { font-size: 1.2rem; } }
 
-/* "Mais": ao lado de Buscar. No celular o painel vai do topo até a barra de baixo; no computador, um menu sob o botão. */
-.more { display: flex; margin-left: 20px; }
-.more-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 500; }
-.more-btn[aria-expanded='true'] { color: var(--clay); }
-.more-back { position: fixed; inset: var(--top) 0 var(--tabbar); background: rgb(32 36 42 / .35); }
-.more-panel { position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - var(--top) - var(--tabbar)); overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 14px 16px; padding: 16px var(--gut) 20px; background: var(--paper); border-bottom: 1px solid var(--line-strong); box-shadow: 0 8px 24px rgb(32 36 42 / .28); }
-.more-panel p { margin: 0 0 2px; font-size: .875rem; font-weight: 600; color: var(--soft); }
-.more-panel ul { margin: 0; padding: 0; list-style: none; }
-.more-panel a { display: flex; align-items: center; min-height: 44px; line-height: 1.25; text-decoration: none; }
-.more-panel a[aria-current] { color: var(--clay-dark); font-weight: 650; text-decoration: underline; text-underline-offset: .25em; }
-@media (min-width: 1024px) {
-  .more-back { background: none; }
-  .more-panel { left: auto; right: var(--gut); width: 480px; border: 1px solid var(--line-strong); border-radius: 0 0 10px 10px; padding: 18px 22px; }
-}
-@media (max-width: 1023px) { .more { margin-left: 12px; } }
-/* Telas estreitas: Buscar só com o ícone; Mais mantém o nome até 360 px, para não se confundir com "Nesta página". */
+/* Telas estreitas: Buscar só com o ícone. */
 @media (max-width: 479px) {
   .top .find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .more { margin-left: 4px; }
 }
-@media (max-width: 359px) { .brand-name { font-size: 1.05rem; } .brand { gap: 8px; } .more-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
-@media print { .more { display: none; } }
+@media (max-width: 359px) { .brand-name { font-size: 1.05rem; } .brand { gap: 8px; } }
 
 /* Voltar ao topo: no canto, encostado à barra de baixo (celular) ou na margem (telas largas). */
 .to-top { right: 0; bottom: var(--tabbar); width: 44px; height: 44px; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; box-shadow: none; }
@@ -89,3 +72,44 @@
 /* Voltar à vista inteira do mapa. */
 .mb-all { margin: 4px 0 0; }
 .mb-all button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--clay-dark); font-size: .9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+
+/* ───────── Seis seções na barra; Buscar e Minha viagem no alto ───────── */
+.top nav { gap: clamp(14px, 2vw, 30px); }
+.find.mine { margin-left: 18px; }
+.find.mine.active { color: var(--clay); }
+@media (min-width: 1024px) {
+  .top .find.mine { margin-left: 14px; padding: 0 18px; border-radius: 999px; background: var(--clay); color: #fff; }
+  .top .find.mine.active { background: var(--clay-dark); color: #fff; }
+}
+@media (min-width: 1024px) and (max-width: 1239px) { .brand-name small { display: none; } .top nav { gap: 16px; } .top .find { margin-left: 16px; } }
+@media (max-width: 1023px) {
+  .find.mine { margin-left: 6px; }
+  .top nav a, .top nav a.active { font-size: .75rem; letter-spacing: -.02em; padding-inline: 0; }
+  .top nav { padding-inline: 2px; }
+  .top nav a.active { font-weight: 650; box-shadow: inset 0 2px 0 var(--clay); }
+}
+@media (max-width: 479px) { .brand-name { font-size: 1.02rem; } .brand-name small { font-size: .75rem; } .brand { gap: 8px; } .top .find.mine { flex: none; white-space: nowrap; min-width: 0; } .top .find.mine span { position: static; width: auto; height: auto; clip-path: none; font-size: .8125rem; } .find.mine { gap: 6px; } }
+@media (max-width: 359px) { .top .find.mine span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+/* Abas da seção: sempre no mesmo lugar, logo abaixo do título. */
+.seg { display: flex; gap: 4px; width: fit-content; max-width: 100%; margin-top: 20px; padding: 4px; border-radius: 999px; background: var(--sand); overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: var(--soft); font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+.seg a[aria-current] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgb(32 36 42 / .14); }
+@media print { .seg { display: none; } }
+
+/* Em preparação */
+.soon { max-width: 34rem; margin: 32px auto 64px; padding: 36px 24px; border: 1px dashed var(--line-strong); border-radius: 16px; background: #fff; text-align: center; }
+.soon h2 { margin: 0 0 8px; }
+.soon p { margin: 0 auto; color: var(--soft); }
+.soon .actions { justify-content: center; margin-top: 20px; }
+
+/* Roteiros feitos por você, na lista de roteiros */
+.own-trips { margin: 0 0 16px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.own-trips li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.own-trips a { flex: 1 1 12rem; min-width: 0; text-decoration: none; }
+.own-trips strong { display: block; font-size: 1.0625rem; }
+.own-trips span { font-size: .875rem; color: var(--soft); }
+
+/* O botão principal de um roteiro (Começar, Próxima parada) ocupa a linha inteira no celular. */
+@media (max-width: 640px) { .acts > button.btn:not(.btn-quiet) { grid-column: 1 / -1; } .acts a.btn-quiet { flex-direction: row; gap: 8px; font-size: .9375rem; } }

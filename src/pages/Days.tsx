@@ -1,3 +1,5 @@
+import { findPlace } from '../places'
+import { StartButton } from '../run'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { dayVisits } from '../city-cards'
@@ -82,8 +84,8 @@ export default function Days() {
     <Ficha
       header={{
         title: d.title, sub: d.theme, photo: photoById(d.photoId),
-        crumbs: [{ to: '/roteiros', label: 'Roteiros' }, { to: '/tres-dias', label: 'Barcelona em três dias' }],
-        actions: { id: `tres-dias/${d.day}`, title: `Barcelona em três dias: ${d.title}`, trip: { to: '/minha-viagem?roteiro=barcelona-em-tres-dias', kind: 'itinerario' } },
+        crumbs: [{ to: '/passeios', label: 'Passeios' }, { to: '/roteiros', label: 'Roteiros' }, { to: '/tres-dias', label: 'Barcelona em três dias' }],
+        actions: { id: `tres-dias/${d.day}`, title: `Barcelona em três dias: ${d.title}`, trip: { to: '/minha-viagem?roteiro=barcelona-em-tres-dias', kind: 'itinerario' }, first: <StartButton source={{ src: 'dias', name: 'Barcelona em três dias', back: '/tres-dias', days: itineraries.map(x => ({ title: x.title, stops: x.stops.filter(s => findPlace(s.placeId)).map(s => ({ id: s.placeId, name: findPlace(s.placeId)!.name.split(' — ')[0] })) })) }} /> },
       }}
       tabs={
         <div className="wrap">

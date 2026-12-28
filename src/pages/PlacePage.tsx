@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useParams } from 'react-router-dom'
 import { Stars } from '../components/Stars'
 import { ratings } from '../ratings'
@@ -74,9 +75,14 @@ function awayInfo(place: BeyondPlace): Info {
 
 export default function PlacePage() {
   const { id = '' } = useParams()
+  return <PlaceFicha id={id} />
+}
+
+/** A ficha de um lugar. `embed`: dentro de um roteiro em andamento, sem trilha nem "anterior e próximo", e com o botão de seguir. */
+export function PlaceFicha({ id, embed }: { id: string; embed?: { kicker: string; first: ReactNode } }) {
   const place = findPlace(id)
   const { sights, extras = [], trails, photos, walk } = useFichaData(id)
-  useTitle(place?.name)
+  useTitle(embed ? undefined : place?.name)
   if (!place) return <NotFound />
 
   const inCity = attractions.find(a => a.id === id)
@@ -101,8 +107,9 @@ export default function PlacePage() {
         photo: heroOf(id),
         rating: ratings[id] && <Stars id={id} explain />,
         sub: cat ? cat.title : isFeast ? feast ? `Festa · ${feast.where} · ${feast.when[0].toLowerCase()}${feast.when.slice(1)}` : 'O que você vê nas festas' : away && [group?.title, away.region, away.km && `cerca de ${away.km} km de Barcelona por estrada${driveTime(plannerIds(id)[0] ?? id) ? ` (cerca de ${driveTime(plannerIds(id)[0] ?? id)} de carro, só a ida)` : ''}`].filter(Boolean).join(' · '),
-        crumbs: cat ? [{ to: '/lugares', label: 'Barcelona' }, { to: `/lugares?categoria=${cat.id}`, label: cat.short }] : isFeast ? [{ to: '/ver', label: 'O que ver' }, { to: '/festas', label: 'Festas' }] : [{ to: '/catalunha', label: 'Catalunha' }, { to: `/catalunha/categoria/${group!.id}`, label: group!.title }],
-        actions: { id, title: place.name, maps: points || (away && isFestival(away)) ? undefined : googleMaps(place), trip: trip ? { to: trip, kind: 'lugar' } : undefined },
+        kicker: embed?.kicker,
+        crumbs: embed ? undefined : cat ? [{ to: '/lugares', label: 'Barcelona' }, { to: `/lugares?categoria=${cat.id}`, label: cat.short }] : isFeast ? [{ to: '/museus', label: 'Cultura' }, { to: '/festas', label: 'Festas' }] : [{ to: '/catalunha', label: 'Catalunha' }, { to: `/catalunha/categoria/${group!.id}`, label: group!.title }],
+        actions: { id, title: place.name, maps: points || (away && isFestival(away)) ? undefined : googleMaps(place), trip: !embed && trip ? { to: trip, kind: 'lugar' } : undefined, first: embed?.first },
       }}
       summary={place.description}
       info={inCity ? cityInfo(inCity) : awayInfo(away!)}
@@ -159,8 +166,8 @@ export default function PlacePage() {
         ...trips.filter(t => stopsOf(t).includes(id)).slice(0, 3).map(tripCard),
         ...beyondRoutes.filter(r => r.places.includes(id)).map(routeCard),
       ]}
-      prev={prev}
-      next={next}
+      prev={embed ? undefined : prev}
+      next={embed ? undefined : next}
     />
   )
 }

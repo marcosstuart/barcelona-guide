@@ -15,7 +15,7 @@ import { dishSeasons } from '../food'
 import { found, photoById, useSaved, useTitle } from '../lib'
 import type { Hit } from '../search-index'
 
-const food = { to: '/comida', label: 'Comer' }
+const food = { to: '/comida', label: 'Comida local' }
 const entryText = (e: FoodEntry) => [e.name, ...e.notes, ...e.facts.flatMap(f => [f.label, f.text, ...f.list.map(i => `${i.name} ${i.text}`)])].join(' ')
 
 function Entry({ e }: { e: FoodEntry }) {
@@ -68,7 +68,7 @@ export default function Food() {
   const list = keep(dishes), also = others(list.map(d => `/comida/pratos#${d.id}`))
   return (
     <>
-      <PageHeader cover title="Comer" sub="O que comer, beber e provar na Catalunha" photo={photoById('comida-calcots') ?? photoOf('pa-amb-tomaquet')}>
+      <PageHeader cover title="Comida local" sub="O que comer, beber e provar na Catalunha" photo={photoById('comida-calcots') ?? photoOf('pa-amb-tomaquet')}>
         <p className="lead">Toque em um prato para saber o que é e onde provar.</p>
         <Intro text={foodIntro} />
         <Shortcuts links={[
@@ -118,7 +118,7 @@ export function Dishes() {
   const shown = groups.map(([id, title, short]) => ({ id, title, short, items: list.filter(d => d.group === id) })).filter(g => g.items.length > 0)
   return (
     <>
-      <PageHeader cover title="Pratos e doces" crumbs={[food]} photo={photoOf('crema-catalana')} />
+      <PageHeader cover title="Pratos e doces" crumbs={[{ to: '/museus', label: 'Cultura' }, food]} photo={photoOf('crema-catalana')} />
       <Paged parts={[...shown.map(g => ({ id: `g-${g.id}`, title: g.short })), sweet.length > 0 && { id: 'g-doces', title: 'Doces e sobremesas' }]}>
       <div className="wrap">
         {bar(list.length + sweet.length, ['prato ou doce', 'pratos e doces'])}
@@ -138,7 +138,7 @@ export function FoodRegions() {
   const list = keep(foodRegions)
   return (
     <>
-      <PageHeader cover title="Especialidades por região" crumbs={[food]} photo={photoOf('costa-brava-e-emporda')} />
+      <PageHeader cover title="Especialidades por região" crumbs={[{ to: '/museus', label: 'Cultura' }, food]} photo={photoOf('costa-brava-e-emporda')} />
       <Paged parts={list.map(r => ({ id: r.id, title: r.name }))}>
       <div className="wrap">
         {bar(list.length, ['região', 'regiões'])}
@@ -156,7 +156,7 @@ export function Pantry() {
   const goods = keepItems(products.items), list = keep(drinks)
   return (
     <>
-      <PageHeader cover title="Produtos e bebidas" crumbs={[food]} photo={photoOf('ratafia')} />
+      <PageHeader cover title="Produtos e bebidas" crumbs={[{ to: '/museus', label: 'Cultura' }, food]} photo={photoOf('ratafia')} />
       <Paged parts={[goods.length > 0 && { id: 'g-produtos', title: 'Produtos locais' }, list.length > 0 && { id: 'g-bebidas', title: 'Bebidas típicas' }]}>
       <div className="wrap">
         {bar(goods.length + list.length, ['produto ou bebida', 'produtos e bebidas'])}

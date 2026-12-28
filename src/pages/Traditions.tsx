@@ -15,7 +15,7 @@ import { findPlace } from '../places'
 import { NotFound } from './NotFound'
 
 const byId = (id: string) => traditions.find(t => t.id === id)
-const ver = { to: '/ver', label: 'O que ver' }
+const ver = { to: '/museus', label: 'Cultura' }
 
 /** Duas partes: as festas, que têm data e lugar, e os elementos que se veem dentro delas. Cada ficha aparece numa só. */
 export default function Traditions() {
@@ -29,7 +29,7 @@ export default function Traditions() {
   const parts = elements.filter(e => { const t = byId(e)!; return keep(`tradicao/${e}`, `/festas/${e}`, `${t.name} ${elementWord[e]} ${festasText(e)}`, t.resumo) }).map(elementCard)
   return (
     <>
-      <PageHeader cover title="Festas" sub="As festas da Catalunha e o que você vê dentro delas" crumbs={[ver]} photo={traditionPhoto('castells')}>
+      <PageHeader cover title="Festas" sub="As festas da Catalunha e o que você vê dentro delas" photo={traditionPhoto('castells')}>
         <p className="lead">Uma <strong>festa</strong> tem data e lugar, como La Mercè, em setembro. Um <strong>elemento</strong> é o que aparece dentro dela, como os castells, e o mesmo elemento sai em várias festas.</p>
         <Shortcuts links={[{ to: '/catalunha/calendario', icon: 'dates', label: 'Calendário', name: 'Calendário de festas' }, { to: '/agenda', icon: 'later', label: 'Agenda', name: 'Agenda da cidade' }]} />
       </PageHeader>

@@ -14,6 +14,8 @@ import { mapDay } from '../export'
 import { saveTrip, tripUrl } from '../store'
 import type { Plan, PlanDay, Trip } from '../types'
 import { seenId, todayFor } from '../use'
+import { tripSource } from '../run-source'
+import { StartButton } from '../../run'
 import PrintView from './PrintView'
 import StoreNotice from './StoreNotice'
 import TripMap, { dayColours } from './TripMap'
@@ -150,7 +152,9 @@ export default function UseView({ trip }: { trip: Trip }) {
   return (
     <div className="mv mvu">
       <div className="mv-screen">
-        <PageHeader title={trip.name} crumbs={[{ to: '/minha-viagem', label: 'Minha viagem' }]} backTo="/minha-viagem" sub={<>{dateRange(trip.date, end)} · {summary}</>} />
+        <PageHeader title={trip.name} crumbs={[{ to: '/minha-viagem', label: 'Minha viagem' }]} backTo="/minha-viagem" sub={<>{dateRange(trip.date, end)} · {summary}</>}>
+          <p className="actions"><StartButton source={tripSource(trip)} /></p>
+        </PageHeader>
         <div className="wrap">
           <StoreNotice />
           {hello && (state?.nova || state?.aviso) && (
