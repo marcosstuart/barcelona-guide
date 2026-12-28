@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-27",
- "checked": "2026-12-27",
+ "updated": "2026-12-28",
+ "checked": "2026-12-28",
  "events": [
   {
    "id": "placa-de-nadal",
@@ -14,7 +14,7 @@
    "source": "What's On Barcelona",
    "time": "11h–14h e 17h–20h45",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://www.barcelona.cat/nadal/es/navidad-en-plaza-catalunya"
    }
   },
@@ -31,7 +31,7 @@
    "time": "23h50",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://www.barcelona.cat/nadal/ca/campanades-de-cap-dany"
    }
   },
@@ -42,13 +42,13 @@
    "from": "2026-12-31",
    "to": "2026-12-31",
    "place": "Mercat de la Barceloneta",
-   "text": "A contagem regressiva doze horas antes, com música ao vivo, cava e as uvas da tradição.",
+   "text": "A contagem regressiva doze horas antes, ao meio-dia, com animação musical e cava e uvas para os clientes do mercado.",
    "url": "https://www.barcelona.cat/nadal/en/activities/list/cap-d-any-al-mercat-de-la-barceloneta-99400768854",
    "source": "What's On Barcelona",
    "time": "11h–14h",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://www.barcelona.cat/nadal/en/activities/list/cap-d-any-al-mercat-de-la-barceloneta-99400768854"
    }
   },
@@ -68,7 +68,7 @@
     "2027-01-01"
    ],
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://guia.barcelona.cat/ca/detall/pessebre-tradicional-de-barcelona_99400746452.html"
    }
   },
@@ -85,7 +85,7 @@
    "price": "Grátis",
    "time": "das 18h30 às 22h (sextas, sábados e feriados, até 23h); com som às 18h30, 19h30 e 20h30",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://guia.barcelona.cat/ca/detall/nadal-a-sant-jaume_1325111455.html"
    }
   },
@@ -105,7 +105,7 @@
     "2027-01-05"
    ],
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://elsllumsdesantpau.com/en/"
    }
   },
@@ -126,7 +126,7 @@
     "2027-01-14"
    ],
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://palaurobert.gencat.cat/ca/detall/noticia/Activitats-de-nadal"
    },
    "sessions": [
@@ -158,7 +158,7 @@
    "price": "Entrada livre",
    "time": "10h–21h",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://guia.barcelona.cat/ca/detall/fira-de-sant-tomas-i-reis-a-la-gran-via_99400017123.html"
    }
   },
@@ -174,7 +174,7 @@
    "source": "What's On Barcelona",
    "price": "Entrada livre",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://ajuntament.barcelona.cat/comerc/es/actualidad/agenda/fira-d-artesans-de-nadal-i-reis-de-gracia-99400259757"
    },
    "time": "12h–21h"
@@ -192,7 +192,7 @@
    "price": "Entrada livre",
    "time": "10h–21h",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://guia.barcelona.cat/en/detall/fira-de-nadal-de-via-julia_1303173352.html"
    }
   },
@@ -208,7 +208,7 @@
    "source": "What's On Barcelona",
    "time": "luzes e música às 18h30, 20h30 e 22h30",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://www.portdebarcelona.cat/es/port-vell/nadal-al-port"
    }
   },
@@ -232,7 +232,7 @@
    ],
    "price": "6 €; grátis para menores de 3 anos",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://www.museunacional.cat/en/christmas-mnac-2026"
    },
    "sessions": [
@@ -274,7 +274,7 @@
    "source": "What's On Barcelona",
    "price": "entrada geral 11 €; pacote família 38 €",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://festivalinfancia.com"
    }
   },
@@ -295,7 +295,7 @@
    ],
    "time": "11h–14h",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://museuciencies.cat/activitats/amb-la-ciencia-no-shi-juga-2027-01-05/"
    }
   },
@@ -325,7 +325,7 @@
    "url": "https://www.barcelona.cat/biennalartsdigitals/en",
    "source": "What's On Barcelona",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://www.barcelona.cat/biennalartsdigitals/en"
    }
   },
@@ -342,7 +342,7 @@
    "time": "a partir das 22h30",
    "price": "65 € a 85 €, conforme o lote de venda",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://www.salarazzmatazz.com/agenda/31-12-2026-new-years-eve-razz-311226-main-room/"
    }
   },
@@ -359,7 +359,7 @@
    "time": "22h30–6h",
    "price": "a partir de 45 €",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://poble-espanyol.com/en/activity/new-years-eve-party/"
    }
   },
@@ -376,8 +376,145 @@
    "time": "a partir das 23h30",
    "price": "público geral 50 € (camarote) ou 60 € (plateia); sócios 30 € ou 40 €, só na bilheteria",
    "checked": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://casinoalianca.cat/gran-revetlla-de-cap-dany-2026/"
+   }
+  },
+  {
+   "id": "beckett-forat-blanc",
+   "title": "El forat blanc",
+   "type": "teatro",
+   "from": "2026-12-28",
+   "to": "2027-01-17",
+   "except": [
+    "2026-12-31",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-11"
+   ],
+   "time": "terça a sábado e segunda 28/12, 19h30; domingo, 18h",
+   "price": "a partir de 14 €",
+   "place": "Sala Beckett, Poblenou",
+   "text": "Musical de Sergi Belbel e Òscar Roig sobre os últimos dias de uma artista e as tensões entre os filhos. Dura 3h15, com intervalo.",
+   "url": "https://www.salabeckett.cat/espectacle/el-forat-blanc/",
+   "source": "Sala Beckett",
+   "checked": {
+    "date": "2026-12-28",
+    "url": "https://www.salabeckett.cat/espectacle/el-forat-blanc/"
+   }
+  },
+  {
+   "id": "beckett-a-cada-pas",
+   "title": "A cada pas (Oh, els dies perfectes!)",
+   "type": "teatro",
+   "from": "2026-12-29",
+   "to": "2027-01-10",
+   "except": [
+    "2026-12-31",
+    "2027-01-04",
+    "2027-01-05"
+   ],
+   "time": "terça a sábado, 19h; domingo, 17h30",
+   "price": "a partir de 12 €",
+   "place": "Sala Beckett, Poblenou",
+   "text": "A palhaça Pepa Plana imagina a Winnie de Samuel Beckett livre do seu monte de areia. Dura uma hora; idade mínima recomendada, 10 anos.",
+   "url": "https://www.salabeckett.cat/espectacle/a-cada-pas/",
+   "source": "Sala Beckett",
+   "checked": {
+    "date": "2026-12-28",
+    "url": "https://www.salabeckett.cat/espectacle/a-cada-pas/"
+   }
+  },
+  {
+   "id": "beckett-les-distancies",
+   "title": "Les distàncies",
+   "type": "teatro",
+   "from": "2027-01-20",
+   "to": "2027-02-14",
+   "except": [
+    "2027-01-25",
+    "2027-01-26",
+    "2027-02-01",
+    "2027-02-02",
+    "2027-02-08",
+    "2027-02-09"
+   ],
+   "time": "quarta a sábado, 19h30; domingo, 18h",
+   "price": "a partir de 10 €",
+   "place": "Sala Beckett, Poblenou",
+   "text": "Peça de Mercè Sarrias Fornés sobre uma jornalista que defende a independência enquanto a filha tenta ajudá-la de longe. Em catalão, castelhano e francês, com legendas.",
+   "url": "https://www.salabeckett.cat/espectacle/les-distancies/",
+   "source": "Sala Beckett",
+   "checked": {
+    "date": "2026-12-28",
+    "url": "https://www.salabeckett.cat/espectacle/les-distancies/"
+   }
+  },
+  {
+   "id": "beckett-el-castell",
+   "title": "El castell",
+   "type": "teatro",
+   "from": "2027-02-03",
+   "to": "2027-03-14",
+   "except": [
+    "2027-02-08",
+    "2027-02-09",
+    "2027-02-15",
+    "2027-02-16",
+    "2027-02-22",
+    "2027-02-23",
+    "2027-03-01",
+    "2027-03-02",
+    "2027-03-08",
+    "2027-03-09"
+   ],
+   "time": "quarta a sábado, 19h; domingo, 17h30",
+   "price": "a partir de 12 €",
+   "place": "Sala Beckett, Poblenou",
+   "text": "Adaptação do romance de Franz Kafka, com direção de Ferran Dordal: um forasteiro tenta ser aceito num povoado regido por normas que ninguém explica.",
+   "url": "https://www.salabeckett.cat/espectacle/el-castell/",
+   "source": "Sala Beckett",
+   "checked": {
+    "date": "2026-12-28",
+    "url": "https://www.salabeckett.cat/espectacle/el-castell/"
+   }
+  },
+  {
+   "id": "macba-aurelia-munoz",
+   "title": "Aurèlia Muñoz. Beings",
+   "type": "exposicoes",
+   "from": "2026-12-28",
+   "to": "2027-05-02",
+   "except": [
+    "2026-12-29",
+    "2027-01-01",
+    "2027-01-05",
+    "2027-01-12",
+    "2027-01-19",
+    "2027-01-26",
+    "2027-02-02",
+    "2027-02-09",
+    "2027-02-16",
+    "2027-02-23",
+    "2027-03-02",
+    "2027-03-09",
+    "2027-03-16",
+    "2027-03-23",
+    "2027-03-30",
+    "2027-04-06",
+    "2027-04-13",
+    "2027-04-20",
+    "2027-04-27"
+   ],
+   "time": "segunda, quarta, quinta e sexta, 11h–19h30; sábado, 10h–20h; domingo, 10h–15h; feriados e 31/12, horário próprio",
+   "price": "entrada geral do museu: 13,50 € pela internet, 15 € na recepção",
+   "place": "MACBA, Raval",
+   "text": "Cinquenta anos de trabalho da artista catalã: esculturas em macramê, bordados de grande formato e peças de papel feito à mão.",
+   "url": "https://www.macba.cat/en/exhibitions/aurelia-munoz-beings/",
+   "source": "MACBA",
+   "checked": {
+    "date": "2026-12-28",
+    "url": "https://www.macba.cat/en/exhibitions/aurelia-munoz-beings/"
    }
   }
  ]
