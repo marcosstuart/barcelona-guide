@@ -1,1 +1,0 @@
-import{a}from"./index-Dlqg6_Ao.js";var t=a(),n={dica:`Dica`,atencao:`Atenção`,confirmar:`Por confirmar`},r=({kind:a=`dica`,title:r,children:i})=>{let e=r??n[a];return t.jsxs(`div`,{className:`notice notice-${a}`,children:[t.jsxs(`strong`,{children:[e,/[.?!:]$/.test(e)?``:`:`]}),` `,i]})};export{r as t};
