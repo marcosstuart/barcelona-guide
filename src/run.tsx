@@ -50,7 +50,7 @@ export function StartButton({ source }: { source: RunSource }) {
   const { run, pos } = useRunStore()
   const state = run?.src === source.src ? (run.paused ? 'pausa' : 'andando') : source.src in pos ? 'pausa' : 'novo'
   if (!source.days.some(d => d.stops.length)) return null
-  return <button type="button" className="btn" onClick={() => { startRun(source); navigate('/andamento') }}><Icon name="arrow" />{label(state)}</button>
+  return <button type="button" className="btn" onClick={() => { startRun(source); navigate('/andamento') }}><Icon name="play" />{label(state)}</button>
 }
 
 /** No Início: o atalho para o roteiro em andamento. */

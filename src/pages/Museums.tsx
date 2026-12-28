@@ -3,7 +3,7 @@ import { Stars } from '../components/Stars'
 import { ratings } from '../ratings'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useDataFilters } from '../components/data-filters'
-import { FilterBar, options, useFilters } from '../components/FilterBar'
+import { FilterBar, useFilters } from '../components/FilterBar'
 import { MapBlock, googleMaps } from '../components/MapBlock'
 import { PageHeader } from '../components/PageHeader'
 import { MainList, Paged } from '../components/Paged'
@@ -15,6 +15,7 @@ import { museumPlaceId } from '../data/museum-place'
 import { consulted, museumPhoto, museumTypes, museumZones, museums, type Museum } from '../data/museums'
 import { found, heroOf, setSeen, useSaved, useTitle } from '../lib'
 import { nearOrder } from '../near-order'
+import { cultureCount } from '../tab-counts'
 
 const text = (m: Museum) => [m.name, m.area, museumTypes[m.type], ...m.text, m.tip, ...m.look].join(' ')
 
@@ -98,12 +99,10 @@ export default function Museums() {
   const parts = [{ id: 'museus', title: 'Os museus' }, ...(list.length ? [{ id: 'mapa', title: 'Mapa' }] : []), { id: 'gratis', title: 'Quando é grátis' }, { id: 'monumentos', title: 'Gaudí e monumentos' }]
   return (
     <article className="ficha">
-      <PageHeader cover title="Museus de Barcelona" sub="Arte, história, ciência, mar, design, música e programas com crianças" photo={heroOf('placa-espanya-mnac')}>
-        <p className="lead">Uma seleção de {museums.length} museus e centros de exposição, do Picasso ao museu do Barça. Toque em um nome para ver o que há lá dentro, quanto custa e quando abre. Preços e horários foram consultados em {consulted}, em pleno inverno: no verão alguns horários mudam.</p>
-      </PageHeader>
+      <PageHeader cover title="Cultura" sub="O que há lá dentro, quanto custa e quando é grátis" photo={heroOf('placa-espanya-mnac')} counts={cultureCount} />
       <Paged parts={parts}>
       <div className="wrap">
-      <MainList id="museus" title="Os museus" bar={<FilterBar q={f.q} onQ={f.onQ} categories={f.pick('tipo', options(museumTypes))}
+      <MainList id="museus" title="Os museus" bar={<FilterBar q={f.q} onQ={f.onQ} place="Museus" cats={{ label: 'Tipo de museu', total: museums.length, value: type, onChange: v => f.set('tipo', v), items: Object.entries(museumTypes).map(([value, label]) => ({ value, label, count: museums.filter(m => m.type === value).length })).filter(c => c.count > 0) }}
           duration={data.duration} note={[near && `do mais perto ao mais longe ${near.from}, em linha reta`, missing].filter(Boolean).join(' · ') || undefined}
           toggles={[data.toggles[0], { label: 'Grátis no 1.º domingo', ...sunday }, ...data.toggles.slice(1), { label: 'Ainda não vi', ...left }]}
           order={{ value: near ? 'perto' : byZone.on ? 'bairro' : 'tema', onChange: sortBy, options: [{ value: 'tema', label: 'Por tema' }, { value: 'bairro', label: 'Por bairro' }, { value: 'perto', label: 'Mais perto primeiro' }] }}

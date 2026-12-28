@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { threeDaysCard } from '../city-cards'
 import { Cards } from '../components/Card'
-import { Go } from '../components/Shortcuts'
 import { Credit, Icon, Picture } from '../components/ui'
 import { attractions } from '../data/attractions'
 import { beyond } from '../data/beyond'
@@ -14,30 +13,30 @@ import { asset, heroOf, photoById, useTitle } from '../lib'
 import { isFestival } from '../region'
 import { savedTrip, type SavedTrip } from '../saved-trip'
 import { outingCard, tripCard } from '../trip-cards'
-import { RunGo } from '../run'
+import { useRun } from '../run'
 import './start.css'
 
 const ready = [threeDaysCard(), ...['sem-gastar-muito', 'com-criancas'].map(id => tripCard(trips.find(t => t.id === id)!))]
 const outings = ['sitges', 'montserrat', 'girona'].map(id => outingCard(dayTrips.find(t => t.id === id)!))
-const places = beyond.filter(b => !isFestival(b)).length
 
 /** As seis seções, na ordem da barra. */
 const doors = [
-  { to: '/lugares', title: 'Barcelona', text: `${attractions.length} lugares: a Sagrada Família, os bairros antigos, os parques e as vistas.`, photo: heroOf('sagrada-familia') },
-  { to: '/catalunha', title: 'Catalunha', text: `${places} destinos fora da cidade: praia, vilas de pedra, neve e mosteiros.`, photo: heroOf('tossa-de-mar') },
-  { to: '/passeios', title: 'Passeios', text: `${dayTrips.length} passeios de um dia e ${trips.length} roteiros prontos, de um fim de semana a sete dias.`, photo: heroOf('montserrat') },
-  { to: '/museus', title: 'Cultura', text: `${museums.length} museus, as festas do ano e a comida local.`, photo: heroOf('placa-espanya-mnac') },
-  { to: '/onde-comer', title: 'Onde comer', text: 'Restaurantes escolhidos pelo guia. Em preparação.', photo: photoById('comida-suquet') },
-  { to: '/hoje', title: 'Agenda', text: 'O que fazer hoje, a agenda da cidade, o que há por perto e as festas do ano.', photo: photoById('tradicao-castells') },
+  { to: '/lugares', title: 'Barcelona', text: 'Os lugares da cidade', photo: heroOf('sagrada-familia') },
+  { to: '/catalunha', title: 'Catalunha', text: 'Além de Barcelona', photo: heroOf('tossa-de-mar') },
+  { to: '/passeios', title: 'Passeios', text: 'Planos prontos, de um dia ou de vários', photo: heroOf('sitges') },
+  { to: '/museus', title: 'Cultura', text: 'Museus, festas e comida local', photo: heroOf('placa-espanya-mnac') },
+  { to: '/onde-comer', title: 'Onde comer', text: 'Restaurantes escolhidos pelo guia', photo: photoById('home') },
+  { to: '/hoje', title: 'Agenda', text: 'O que há para fazer, por dia', photo: photoById('home') },
 ]
 
 const Head = ({ id, title, to, more }: { id: string; title: string; to?: string; more?: string }) => (
-  <div className="home-h"><h2 id={`h-${id}`}>{title}</h2>{to && <Link to={to}>{more}<Icon name="arrow" /></Link>}</div>
+  <div className="hm-h"><h2 id={`h-${id}`}>{title}</h2>{to && <Link to={to}>{more} ›</Link>}</div>
 )
 
 export default function Home() {
   useTitle('')
   const cover = photoById('home')
+  const run = useRun()
   // A viagem salva só existe no aparelho de quem lê: entra depois de a página abrir.
   const [trip, setTrip] = useState<SavedTrip | null>(null)
   useEffect(() => {
@@ -48,70 +47,55 @@ export default function Home() {
   }, [])
   return (
     <>
-      <section className="start">
+      <section className="hm-hero">
         {/* No celular em pé, usa um recorte vertical da mesma foto, mais nítido. */}
         <picture>
           <source media="(max-aspect-ratio: 3/4)" srcSet={asset('images/home-retrato.jpg')} width={874} height={1121} />
-          <Picture photo={cover} sizes="(min-width: 1024px) 55vw, 100vw" eager className="start-photo" />
+          <Picture photo={cover} sizes="100vw" eager />
         </picture>
-        <div className="start-in">
-          <h1>Oi, a casa é sua</h1>
+        <div><p className="hm-kick">Guia de Barcelona e Catalunha</p><h1>Oi, a casa é sua</h1></div>
+      </section>
+      <div className="wrap">
+        {cover && <p className="hm-credit"><Credit photo={cover} /></p>}
+        {run && <Link className="hm-arrive going" to="/andamento"><div><small>{run.paused ? 'Roteiro em pausa' : 'Roteiro em andamento'} · {run.name}</small><b>{run.paused ? 'Retomar o roteiro' : 'Continuar o roteiro'}</b></div><span aria-hidden="true">›</span></Link>}
+        {!run && trip && <Link className="hm-arrive going" to={trip.to}><div><small>{trip.note}</small><b>Sua viagem: {trip.name}</b></div><span aria-hidden="true">›</span></Link>}
+        <section className="hm-welcome" aria-label="Boas-vindas">
           <p>Este guia é para os amigos que vêm ficar aqui em casa. Tem o que vale a pena ver em Barcelona, três dias já organizados e ideias para sair da cidade. Use o que quiser, na ordem que quiser, e me pergunte o resto no café da manhã.</p>
-          <ul className="goes">
-            <Go to="/chegar" icon="home" title="Do aeroporto a casa" text="Acabou de chegar? O caminho, passo a passo" />
-            <RunGo />
-            {trip && <Go to={trip.to} icon="trip" title={`Sua viagem: ${trip.name}`} text={trip.note} />}
-          </ul>
-        </div>
-      </section>
-      {cover && <div className="wrap cover-credit"><Credit photo={cover} /></div>}
+        </section>
+        <Link className="hm-arrive" to="/chegar"><div><small>Acabou de chegar?</small><b>Do aeroporto a casa</b></div><span aria-hidden="true">›</span></Link>
+        <section className="hm-about" aria-label="Sobre Barcelona">
+          <p className="lead">{intro[0]}</p>
+          <details><summary>Continuar lendo</summary>{intro.slice(1).map(p => <p key={p}>{p}</p>)}</details>
+        </section>
 
-      <section className="wrap home-about" aria-label="Sobre Barcelona">
-        <p className="lead">{intro[0]}</p>
-        <details><summary>Continuar lendo</summary>{intro.slice(1).map(p => <p key={p}>{p}</p>)}</details>
-      </section>
-
-      <section className="wrap home-sec" aria-labelledby="h-hoje">
-        <Head id="hoje" title="Hoje" to="/agenda" more="Ver a agenda" />
-        <ul className="goes">
-          <Go to="/hoje" icon="sun" title="O que fazer hoje" text="Aberto agora, grátis e o que fecha hoje" />
-          <Go to="/agenda" icon="dates" title="Agenda da cidade" text="Feiras, festas e música com data marcada" />
-          <Go to="/perto" icon="pin" title="Perto" text="De casa ou de onde você está" />
-        </ul>
-      </section>
-
-      <section className="wrap home-sec" aria-labelledby="h-roteiros">
-        <Head id="roteiros" title="Roteiros" to="/roteiros" more={`Ver os ${trips.length}`} />
-        <Cards items={ready} />
-      </section>
-
-      <section className="wrap home-sec" aria-labelledby="h-passeios">
-        <Head id="passeios" title="Passeios de um dia" to="/passeios" more={`Ver os ${dayTrips.length}`} />
-        <Cards items={outings} />
-      </section>
-
-      <section className="wrap home-sec" aria-labelledby="h-guia">
-        <Head id="guia" title="O guia" />
-        <ul className="doors">
-          {doors.map(d => (
-            <li key={d.to}><Link to={d.to}>
-              <Picture photo={d.photo} sizes="(min-width: 900px) 45vw, 130px" />
-              <span className="door-text"><strong>{d.title}</strong><span>{d.text}</span></span>
-              <Icon name="arrow" />
-            </Link></li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="wrap home-sec" aria-labelledby="h-pratico">
-        <Head id="pratico" title="Prático" />
-        <ul className="goes">
-          <Go to="/chegar" icon="home" title="Do aeroporto a casa" text="De ônibus, táxi ou Uber" />
-          <Go to="/dicas" icon="list" title="Dicas práticas" text="Transporte, segurança, serviços e telefones úteis" />
-          <Go to="/mapa" icon="map" title="Mapa de Barcelona" text={`Os ${attractions.length} lugares e o que fica perto do quê`} />
-          <Go to="/minha-viagem" icon="trip" title="Minha viagem" text="Monte o seu roteiro, favoritos e já vi" />
-        </ul>
-      </section>
+        <section className="hm-sec" aria-labelledby="h-hoje">
+          <Head id="hoje" title="Hoje" to="/hoje" more="Ver a agenda" />
+          <div className="hm-today">
+            <Link to="/hoje"><b>O que fazer hoje</b><span>Aberto agora, grátis e o que fecha hoje</span></Link>
+            <Link to="/agenda"><b>Agenda da cidade</b><span>Feiras, festas e música com data marcada</span></Link>
+          </div>
+        </section>
+        <section className="hm-sec" aria-labelledby="h-roteiros">
+          <Head id="roteiros" title="Roteiros" to="/roteiros" more={`Ver os ${trips.length}`} />
+          <Cards items={ready} />
+        </section>
+        <section className="hm-sec" aria-labelledby="h-passeios">
+          <Head id="passeios" title="Passeios de um dia" to="/passeios" more={`Ver os ${dayTrips.length}`} />
+          <Cards items={outings} />
+        </section>
+        <section className="hm-sec" aria-labelledby="h-guia">
+          <Head id="guia" title="O guia" />
+          <div className="hm-big">
+            {doors.map(d => <Link key={d.to} to={d.to}><Picture photo={d.photo} sizes="(min-width: 1024px) 380px, 92px" /><div><h3>{d.title}</h3><p>{d.text}</p></div></Link>)}
+          </div>
+        </section>
+        <section className="hm-sec" aria-labelledby="h-pratico">
+          <Head id="pratico" title="Prático" />
+          <Link className="hm-row" to="/chegar">Do aeroporto a casa</Link>
+          <Link className="hm-row" to="/dicas">Dicas práticas</Link>
+          <Link className="hm-row" to="/chegar#telefones">Telefones úteis</Link>
+        </section>
+      </div>
     </>
   )
 }

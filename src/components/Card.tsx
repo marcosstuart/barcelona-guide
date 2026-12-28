@@ -23,7 +23,11 @@ export type CardData = {
 
 /** Cartão único do guia. Em listas (`Cards`), vira linha no celular; `row` mantém a linha em todas as larguras. */
 export function Card({ to, title, kicker, text, photo, facts, more, id, still, row, big }: CardData & { row?: boolean; big?: boolean }) {
-  const seen = useSaved().seen.includes(id)
+  const saved = useSaved(), seen = saved.seen.includes(id), fav = saved.fav.includes(id)
+  // Como no mock: nome e uma linha curta. Nos roteiros e passeios, a duração e o carro; nos demais, a categoria.
+  const plan = /^\/(roteiros|passeios|tres-dias)/.test(to)
+  const line = (plan ? facts.slice(1).filter(Boolean).join(' · ') : kicker) || kicker || facts.filter(Boolean).join(' · ')
+  const marks = [seen && `✓ ${seenWord(id)}`, fav && '♥ Favorito'].filter(Boolean).join(' · ')
   return (
     <li className={`card${row ? ' card-row' : ''}`}>
       <div className="card-photo">
@@ -32,6 +36,8 @@ export function Card({ to, title, kicker, text, photo, facts, more, id, still, r
       </div>
       <div className="card-text">
         <h3><Link to={to}>{title}</Link></h3>
+        {line && <p className="card-line">{glue(String(line))}</p>}
+        {marks && <p className="card-marks">{marks}</p>}
         {kicker && <p className="card-kicker">{glue(kicker)}</p>}
         <p className="card-sum">{text}</p>
         {more && <p className="card-more"><strong>{more.label}:</strong> {more.text}</p>}

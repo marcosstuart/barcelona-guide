@@ -105,10 +105,11 @@ export function PlaceFicha({ id, embed }: { id: string; embed?: { kicker: string
       header={{
         title: feast?.name ?? place.name,
         photo: heroOf(id),
+        tag: place.priceTag,
         rating: ratings[id] && <Stars id={id} explain />,
         sub: cat ? cat.title : isFeast ? feast ? `Festa · ${feast.where} · ${feast.when[0].toLowerCase()}${feast.when.slice(1)}` : 'O que você vê nas festas' : away && [group?.title, away.region, away.km && `cerca de ${away.km} km de Barcelona por estrada${driveTime(plannerIds(id)[0] ?? id) ? ` (cerca de ${driveTime(plannerIds(id)[0] ?? id)} de carro, só a ida)` : ''}`].filter(Boolean).join(' · '),
         kicker: embed?.kicker,
-        crumbs: embed ? undefined : cat ? [{ to: '/lugares', label: 'Barcelona' }, { to: `/lugares?categoria=${cat.id}`, label: cat.short }] : isFeast ? [{ to: '/museus', label: 'Cultura' }, { to: '/festas', label: 'Festas' }] : [{ to: '/catalunha', label: 'Catalunha' }, { to: `/catalunha/categoria/${group!.id}`, label: group!.title }],
+        crumbs: embed ? undefined : cat ? [{ to: '/lugares', label: 'Barcelona' }] : isFeast ? [{ to: '/museus', label: 'Cultura' }, { to: '/festas', label: 'Festas' }] : [{ to: '/catalunha', label: 'Catalunha' }],
         actions: { id, title: place.name, maps: points || (away && isFestival(away)) ? undefined : googleMaps(place), trip: !embed && trip ? { to: trip, kind: 'lugar' } : undefined, first: embed?.first },
       }}
       summary={place.description}

@@ -13,7 +13,7 @@ import { googleMaps, type MapBlockProps } from '../components/MapBlock'
 import type { Line } from '../components/MapView'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
-import { Group, Paged } from '../components/Paged'
+import { plansCount } from '../tab-counts'
 import { checkedNote } from '../components/PracticalInfo'
 import { OpenAll } from '../components/SeeList'
 import { Plan } from '../components/Plan'
@@ -41,17 +41,18 @@ function Mine() {
   const [ready, setReady] = useState(false)
   useEffect(() => setReady(true), [])
   return (
-    <Group id="feitos-por-voce" title="Feitos por você">
-      {ready ? <MineList /> : <p>Os roteiros que você montar neste aparelho aparecem aqui.</p>}
-      <p className="actions"><Link className="btn btn-quiet" to="/minha-viagem#nova-viagem"><Icon name="plus" />Montar um roteiro</Link></p>
-    </Group>
+    <div className="yours" id="feitos-por-voce">
+      <p className="label">Feitos por você</p>
+      {ready && <MineList />}
+      <Link className="yours-new" to="/minha-viagem#nova-viagem">+ Montar um roteiro meu</Link>
+    </div>
   )
 }
 function MineList() {
   const mine = useTrips()
   return mine.length > 0
-    ? <ul className="own-trips">{mine.map(t => <li key={t.id}><Link to={tripUrl(t.id)}><strong>{t.name}</strong><span>{t.days.length} {t.days.length === 1 ? 'dia' : 'dias'}</span></Link><StartButton source={tripSource(t)} /></li>)}</ul>
-    : <p>Você ainda não montou nenhum roteiro neste aparelho.</p>
+    ? <ul className="own-trips">{mine.map(t => <li key={t.id} className="card-mine"><Link to={tripUrl(t.id)}><strong>{t.name}</strong><span>{t.days.length} {t.days.length === 1 ? 'dia' : 'dias'} · {t.days.reduce((n, d) => n + d.stops.length, 0)} paradas</span></Link><StartButton source={tripSource(t)} /></li>)}</ul>
+    : null
 }
 
 export default function Trips() {
@@ -71,25 +72,20 @@ export default function Trips() {
   const groups = lengths.map(l => ({ ...l, items: [...(l.id === '3-dias' && classic ? [three] : []), ...list.filter(t => lengthOf(t).id === l.id).map(tripCard)] })).filter(g => g.items.length > 0)
   return (
     <>
-      <PageHeader cover title="Roteiros" sub="Prontos e feitos por você" photo={heroOf('cadaques')}>
-        <p className="lead">Um roteiro vem pronto: é só seguir. Se quiser mudar dias ou lugares, abra o roteiro e toque em “Adaptar em Minha viagem”, ou <Link to="/minha-viagem#nova-viagem">monte a sua viagem do zero</Link>.</p>
-        <p>De um fim de semana a uma semana inteira. A base é aqui em casa, em Barcelona; quando compensa dormir fora, dizemos em que zona.</p>
-      </PageHeader>
-      <Paged parts={[{ id: 'feitos-por-voce', title: 'Feitos por você' }, ...groups.map(g => ({ id: g.id, title: g.title })), ideas.length > 0 && { id: 'ideias', title: 'Sem horários' }]}>
-      <div className="wrap">
-        <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('dias', lengths.map(l => ({ value: l.id, label: l.title })))} season={f.pick('epoca', options(seasons))} theme={f.pick('tema', options(kinds))} car={f.car} fav={favs}
+      <PageHeader cover title="Passeios" sub="Viagens prontas, de dois a sete dias" photo={heroOf('girona')} counts={plansCount} />
+      <div className="wrap lp">
+        <FilterBar q={f.q} onQ={f.onQ} place="Roteiros" duration={f.pick('dias', lengths.map(l => ({ value: l.id, label: l.title })))} season={f.pick('epoca', options(seasons))} theme={f.pick('tema', options(kinds))} car={f.car} fav={favs}
+          before={<><Mine /><p className="label">Prontos</p></>}
           count={list.length + (classic ? 1 : 0) + ideas.length} noun={['roteiro', 'roteiros']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
-        <Mine />
-        {groups.map(g => <Group key={g.id} id={g.id} title={g.title}><Cards items={g.items} /></Group>)}
+        <Cards items={groups.flatMap(g => g.items)} />
         {ideas.length > 0 && (
-          <Group id="ideias" title="Pela Catalunha, sem horários">
-            <p>A ordem das paradas e o mapa, para você fazer no seu ritmo.</p>
+          <>
+            <p className="label">Pela Catalunha, sem horários</p>
             <Cards items={ideas.map(routeCard)} />
-          </Group>
+          </>
         )}
         <div className="one-day"><Notice title="Só tem um dia?">Veja os <Link to="/passeios">passeios</Link>, com programação hora a hora.</Notice></div>
       </div>
-      </Paged>
     </>
   )
 }
@@ -116,7 +112,7 @@ export function TripPage() {
     <Ficha key={t.id}
       header={{
         title: t.title, sub: `Roteiro de ${t.days.length} dias`, photo: tripPhoto(t),
-        crumbs: [{ to: '/passeios', label: 'Passeios' }, { to: '/roteiros', label: 'Roteiros' }, { to: `/roteiros?dias=${lengthOf(t).id}`, label: lengthOf(t).title }],
+        crumbs: [{ to: '/passeios', label: 'Passeios' }, { to: '/roteiros', label: 'Roteiros' }],
         actions: { id: `roteiro/${t.id}`, title: t.title, trip: { to: `/minha-viagem?roteiro=${t.id}`, kind: 'itinerario' }, first: <StartButton source={{ src: `roteiro/${t.id}`, name: t.title, back: `/roteiros/${t.id}`, days: t.days.map(d => ({ title: d.title, sleep: d.sleep ? zones[d.sleep].name.split(',')[0] : undefined, stops: [...d.stops, ...(d.spots ?? []).flatMap(s => (s.place ? [s.place] : []))].filter(s => findPlace(s)).map(s => ({ id: s, name: shortName(findPlace(s)!.name) })) })) }} /> },
       }}
       summary={[t.summary]} story={story}

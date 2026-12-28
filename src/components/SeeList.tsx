@@ -78,15 +78,22 @@ function Text({ list }: { list: string[] }) {
   return <><p className="sight-key">{head}</p>{tail && <p>{tail}</p>}{rest.map(p => <p key={p}>{p}</p>)}</>
 }
 
-function SightItem({ line, sight, photoOf, level }: { line: string; sight: Sight; photoOf: (id?: string | null) => Photo | undefined; level: 3 | 4 }) {
+function SightItem({ line, sight, photoOf, level, num }: { line: string; sight: Sight; photoOf: (id?: string | null) => Photo | undefined; level: 3 | 4; num: number }) {
   const photo = photoOf(sight.photo), n = sight.highlights?.length ?? 0
   const H = `h${level}` as 'h3' | 'h4', Sub = `h${level + 1}` as 'h4' | 'h5'
+  // O nome vira título; a frase que o acompanha na lista segue logo abaixo, inteira.
+  const k = line.indexOf(': '), named = k > 0 && k < 80, bare = line.replace(/\.$/, '')
+  const head = named ? line.slice(0, k) : sight.name
+  const rest = named ? line.slice(k + 2, k + 3).toUpperCase() + line.slice(k + 3) : bare === sight.name ? '' : line
   return (
-    <Fold id={seeId(sight.name)} photo={photo} line={<Line text={line} name={sight.name} />} more={`Ver ${photo ? (n ? 'foto, ' : 'foto e ') : ''}detalhes${n ? ` e ${n} ${n === 1 ? 'imperdível' : 'imperdíveis'}` : ''}`}>
-      {photo && <Figure photo={photo} sizes="(min-width: 900px) 56rem, 100vw" />}
+    <li className="sight sight-open" id={seeId(sight.name)}>
+      <div className="sight-fig"><b aria-hidden="true">{num}</b>{photo && <Figure photo={photo} sizes="(min-width: 900px) 56rem, 100vw" />}</div>
+      <H className="sight-name">{head}</H>
+      {rest && <p className="sight-line"><Rich text={rest} /></p>}
+      <div className="sight-body">
       <Text list={sight.text} />
-      {!!sight.look?.length && <><H>Repare em</H><ul className="sight-look">{sight.look.map(t => <li key={t}>{t}</li>)}</ul></>}
-      {n > 0 && <><H>Imperdíveis</H><ul className="sight-highlights">{sight.highlights!.map(h => {
+      {!!sight.look?.length && <><p className="label">Repare em</p><ul className="sight-look">{sight.look.map(t => <li key={t}>{t}</li>)}</ul></>}
+      {n > 0 && <details className="fold sight-extra"><summary>{n === 1 ? 'Ver 1 imperdível' : `Ver ${n} imperdíveis`}</summary><ul className="sight-highlights">{sight.highlights!.map(h => {
         const hp = photoOf(h.photo)
         return (
           <li key={h.name} className={hp ? 'has-photo' : undefined}>
@@ -94,9 +101,10 @@ function SightItem({ line, sight, photoOf, level }: { line: string; sight: Sight
             <div><Sub>{h.name}</Sub>{h.text.map(p => <p key={p}>{p}</p>)}</div>
           </li>
         )
-      })}</ul></>}
+      })}</ul></details>}
       <Sources list={sight.sources} />
-    </Fold>
+      </div>
+    </li>
   )
 }
 
@@ -105,10 +113,10 @@ export function SeeList({ items, from = 0, sights = [], photos = [], level = 3 }
   const photoOf = (id?: string | null) => (id ? photos.find(p => p.id === id) : undefined)
   const rows = items.map((s, i) => ({ s, sight: sights.find(x => x.see === from + i) }))
   return (
-    <FoldList count={rows.filter(r => r.sight).length}>
-      {rows.map(({ s, sight }) => (sight
-        ? <SightItem key={s} line={s} sight={sight} photoOf={photoOf} level={level} />
-        : <li key={s} className="sight"><div className="sight-row"><NoPhoto /><span><Line text={s} /></span></div></li>))}
-    </FoldList>
+    <ul className="see-list see-open">
+      {rows.map(({ s, sight }, i) => (sight
+        ? <SightItem key={s} line={s} sight={sight} photoOf={photoOf} level={level} num={from + i + 1} />
+        : <li key={s} className="sight sight-plain"><span><Line text={s} /></span></li>))}
+    </ul>
   )
 }

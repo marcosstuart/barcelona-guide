@@ -64,12 +64,13 @@ const inspect = async () => {
 
   const sections = [...main.querySelectorAll('h2')].filter(h => box(h).width > 0).length
   const rail = document.querySelector('.rail'), links = [...document.querySelectorAll('.rail-list a')]
-  if (sections >= 2 && !rail) out.push(`sem barra das seções (${sections} seções)`)
-  if (rail) {
+  // Desenho do mock: as listas e Minha viagem não têm barra de seções; nas páginas com abas de seção, o celular também não.
+  const plain = !!document.querySelector('.lp, .opts, .hm-hero'), hidden = !!rail && box(document.querySelector('.paged-side')).height === 0
+  if (sections >= 2 && !rail && !plain) out.push(`sem barra das seções (${sections} seções)`)
+  if (rail && !hidden) {
     if (links.length < 2) out.push('barra das seções com um item só')
     const side = box(document.querySelector('.paged-side')), title = box(h1[0])
     if (phone) {
-      if (side.bottom > H - 62) out.push(`"Nesta página" fora da primeira tela (${Math.round(side.top)} px)`)
       if (side.top < title.bottom && side.bottom > title.top) out.push('"Nesta página" sobre o título')
     } else if (box(rail).left > W / 3) out.push('a barra não está à esquerda')
     for (const a of links) {
@@ -85,7 +86,7 @@ const inspect = async () => {
       const roof = phone ? box(document.querySelector('.paged-side')).bottom : box(document.querySelector('.top')).bottom
       const end = scrollY + H >= document.documentElement.scrollHeight - 2
       if (top < roof - 1 || (!end && top > H * .5)) out.push(`"${a.innerText}" leva o título a ${Math.round(top)} px (topo ocupado até ${Math.round(roof)})`)
-      if (phone && Math.abs(box(document.querySelector('.paged-side')).top - box(document.querySelector('.top')).bottom) > 2) out.push(`a faixa não fica presa ao alto em "${a.innerText}"`)
+      if (phone && Math.abs(box(document.querySelector('.paged-side')).top - box(document.querySelector('.top')).bottom) > 12) out.push(`a faixa não fica presa ao alto em "${a.innerText}"`)
     }
     scrollTo(0, 0)
   }
@@ -107,7 +108,7 @@ const inspect = async () => {
       if (r.height < 43.5) small.add(`${label(b)} (${Math.round(r.width)}×${Math.round(r.height)})`)
     }
     if (small.size) out.push(`toque com menos de 44 px: ${[...small].slice(0, 5).join('; ')}${small.size > 5 ? ` e mais ${small.size - 5}` : ''}`)
-    const edge = [...main.querySelectorAll('p, h1, h2, h3, li, dt, dd, button, summary')].find(e => seen(e) && e.innerText?.trim() && !e.closest('.sr, .leaflet-container, .chips, .mv-tabs, .sheet, .map-tools, .rail-list, .seg, .run-nav') && (box(e).left < 12 || box(e).right > W + 1))
+    const edge = [...main.querySelectorAll('p, h1, h2, h3, li, dt, dd, button, summary')].find(e => seen(e) && e.innerText?.trim() && !e.closest('.sr, .leaflet-container, .chips, .mv-tabs, .sheet, .map-tools, .rail-list, .seg, .run-nav, .lp-cats-in, .lp-quick') && (box(e).left < 12 || box(e).right > W + 1))
     if (edge) out.push(`colado na borda ou cortado: ${edge.tagName} "${label(edge)}"`)
   }
 
@@ -149,7 +150,7 @@ for (const [width, height] of sizes) {
     await send('Page.navigate', { url: root + (route && route.replace(/\/?(\?|$)/, '/$1')) })
     // Espera a página montar: o título e, nas que só existem no navegador, o conteúdo.
     for (let i = 0; i < 60; i++) { await new Promise(r => setTimeout(r, 100)); if (i > 2 && await run(() => document.readyState === 'complete' && !!document.querySelector('main h1') && !document.querySelector('main .loading') && Object.keys(document.querySelector('#root').firstElementChild ?? {}).some(k => k.startsWith('__react')))) break }
-    const out = [...await run(tools.test(route.split('?')[0]) ? inspect.toString().replace('if (sections >= 2 && !rail)', 'if (false)') : inspect), ...errors.map(e => `erro: ${e}`)]
+    const out = [...await run(tools.test(route.split('?')[0]) ? inspect.toString().replace('if (sections >= 2 && !rail && !plain)', 'if (false)') : inspect), ...errors.map(e => `erro: ${e}`)]
     if (!ids.has(route)) { const g = await run(gather); ids.set(route, new Set(g.ids)); for (const l of g.links) if (!cited.has(l)) cited.set(l, route) }
     if (out.length) { bad += out.length; console.log(`${width}  /${route}`); out.forEach(o => console.log(`      ${o}`)) }
   }

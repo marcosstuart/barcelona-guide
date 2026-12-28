@@ -6,6 +6,7 @@ import { Icon } from './components/Icon'
 import { mine, sectionOf, sections } from './sections'
 import './components/shell.css'
 import './components/layout.css'
+import './mock.css'
 import { useOpenForPrint, useScroll } from './scroll'
 
 // Cada seção carrega só quando é aberta: a página inicial não traz os textos do guia inteiro.

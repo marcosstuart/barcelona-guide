@@ -15,7 +15,7 @@ export default function Today() {
   useTitle('O que fazer hoje')
   return (
     <>
-      <PageHeader title="O que fazer hoje" />
+      <PageHeader title="Agenda" sub="O que há para fazer, por dia" />
       <Suspense fallback={<Wait>Vendo o que está aberto hoje…</Wait>}><DayBlocks /></Suspense>
     </>
   )
@@ -25,7 +25,7 @@ export function AgendaPage() {
   useTitle('Agenda da cidade')
   return (
     <>
-      <PageHeader title="Agenda da cidade"><p className="lead">Feiras, festas, música e outras atividades com data marcada, hoje, no fim de semana ou no dia que você escolher.</p></PageHeader>
+      <PageHeader title="Agenda" sub="Feiras, festas, música e outras atividades com data marcada, hoje, no fim de semana ou no dia que você escolher." />
       <Suspense fallback={<Wait>Abrindo a agenda…</Wait>}><AgendaSections /></Suspense>
     </>
   )
@@ -34,7 +34,7 @@ export function Near() {
   useTitle('Perto')
   return (
     <>
-      <PageHeader title="Perto"><p className="lead">O que há por perto, de casa ou de onde você está agora.</p></PageHeader>
+      <PageHeader title="Agenda" sub="O que há por perto, de casa ou de onde você está agora." />
       <Suspense fallback={<Wait>Medindo as distâncias…</Wait>}><NearSections /></Suspense>
     </>
   )

@@ -59,6 +59,7 @@ function useFood(bySeason = false) {
 /** O que mais fala da busca nesta seção, fora da lista filtrada. */
 const Also = ({ list }: { list: Hit[] }) => list.length > 0 && <Group id="tambem" title="Também em Comer"><Hits list={list} /></Group>
 
+import { cultureCount } from '../tab-counts'
 export default function Food() {
   useTitle('Comer')
   // O mês só se sabe no aparelho de quem lê, não ao gerar a página.
@@ -68,7 +69,7 @@ export default function Food() {
   const list = keep(dishes), also = others(list.map(d => `/comida/pratos#${d.id}`))
   return (
     <>
-      <PageHeader cover title="Comida local" sub="O que comer, beber e provar na Catalunha" photo={photoById('comida-calcots') ?? photoOf('pa-amb-tomaquet')}>
+      <PageHeader cover title="Cultura" sub="O que comer, beber e provar na Catalunha" photo={photoById('comida-calcots') ?? photoOf('pa-amb-tomaquet')} counts={cultureCount}>
         <p className="lead">Toque em um prato para saber o que é e onde provar.</p>
         <Intro text={foodIntro} />
         <Shortcuts links={[

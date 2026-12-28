@@ -88,5 +88,5 @@ export function ShareButton({ title, anchor }: { title: string; anchor?: string 
     try { await navigator.clipboard.writeText(url); setMsg('Link copiado') } catch { setMsg('Copie o link da barra de endereço') }
     setTimeout(() => setMsg(''), 2500)
   }
-  return <button type="button" className="btn btn-quiet" onClick={share}><Icon name="share" /><span aria-live="polite">{msg || 'Compartilhar'}</span></button>
+  return <button type="button" className="btn btn-quiet" onClick={share}><Icon name="share" /><span aria-live="polite">{msg || 'Enviar'}</span></button>
 }

@@ -2,8 +2,6 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import '@fontsource-variable/bodoni-moda/opsz.css'
-import '@fontsource-variable/instrument-sans'
-import '@fontsource-variable/source-serif-4'
 import './styles.css'
 import App from './App'
 

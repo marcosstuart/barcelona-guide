@@ -49,19 +49,18 @@ export default function MyTrips() {
   const trips = useTrips(), none = !trips.length
   return (
     <>
-      <PageHeader title="Minha viagem">
-        {!none && <p className="lead">Um roteiro pronto é só seguir. Aqui você monta a sua viagem: escolhe os lugares, ou copia um roteiro e muda o que quiser.</p>}
-        <p className={none ? 'lead' : undefined}>{none ? 'A viagem que você montar' : 'Ela'} fica salva só neste aparelho, e você pode compartilhar por link.</p>
-        <Shortcuts links={[{ to: '/roteiros', icon: 'days', label: 'Roteiros prontos' }, { to: '/favoritos', icon: 'heart', label: 'Favoritos' }, { to: '/ja-vi', icon: 'check', label: 'Já vi' }]} />
-      </PageHeader>
-      <Paged parts={[{ id: 'suas-viagens', title: 'Suas viagens' }, { id: 'nova-viagem', title: 'Nova viagem' }]}>
+      <PageHeader title="Minha viagem" sub="Monte a sua viagem ou siga um roteiro pronto" />
       <div className="wrap mv">
         <StoreNotice />
+        <div className="opts">
+          <Link className="opt opt-strong" to={{ hash: 'nova-viagem' }}><span><b>Montar a minha viagem</b>Você escolhe os lugares e as datas, e o guia distribui tudo pelos dias.</span><i aria-hidden="true">›</i></Link>
+          <Link className="opt" to="/roteiros"><span><b>Seguir um roteiro pronto</b>Os dias e os lugares já vêm escolhidos: é só abrir e seguir.</span><i aria-hidden="true">›</i></Link>
+        </div>
         <ActiveTripBanner key={trips.map(t => t.id + t.date).join()} />
         <Saved />
         <NewTrip closed={!none} />
+        <p className="fine mv-kept">{none ? 'A viagem que você montar' : 'Ela'} fica salva só neste aparelho, e você pode compartilhar por link.</p>
       </div>
-      </Paged>
     </>
   )
 }
@@ -104,7 +103,8 @@ function Saved() {
   const remove = (t: Trip) => { deleteTrip(t.id); setAsking(null); setMsg(`“${t.name}” apagada.`); heading.current?.focus() }
   return (
     <section id="suas-viagens" tabIndex={-1} className="grp mv-section" aria-labelledby="h-viagens">
-      <h2 id="h-viagens" ref={heading} tabIndex={-1}>Suas viagens</h2>
+      <div className="hm-h"><h2 id="h-viagens" ref={heading} tabIndex={-1}>{trips.length ? 'Suas viagens' : 'Lugares que você escolheu'}</h2><span className="fine">{trips.length || ids.length}</span></div>
+      {!trips.length && !ids.length && <p className="empty-note">Nenhum ainda. Abra um lugar e toque em «Acrescentar à minha viagem».</p>}
       <p className="fine mv-status" aria-live="polite">{msg}</p>
       {ids.length > 0 && (
         <Notice title={`Você escolheu: ${namesOf(ids)}.`}>
@@ -113,12 +113,7 @@ function Saved() {
           <button type="button" className="btn btn-quiet" onClick={() => setPending(noPending)}>Desistir da escolha</button>
         </Notice>
       )}
-      {!trips.length ? (
-        <div className="mv-two">
-          <div><h3>Seguir um roteiro pronto</h3><p>Os dias e os lugares já vêm escolhidos: é só abrir e seguir.</p><Link className="btn" to="/roteiros"><Icon name="days" />Ver roteiros prontos</Link></div>
-          <div><h3>Montar a sua viagem</h3><p>Você escolhe os lugares e as datas, e o guia distribui tudo pelos dias.</p><Link className="btn" to={{ hash: 'nova-viagem' }}><Icon name="plus" />Montar a minha viagem</Link></div>
-        </div>
-      ) : (
+      {!trips.length ? null : (
         <ul className="mv-trips">
           {trips.map(t => <SavedTrip key={t.id} t={t} today={today} asking={asking === t.id} ask={v => setAsking(v ? t.id : null)} duplicate={() => duplicate(t)} remove={() => remove(t)} add={ids.length && t !== first ? add : undefined} />)}
         </ul>
@@ -190,7 +185,7 @@ function Choice<T extends string>({ name, legend, options, value, onChange }: { 
   )
 }
 
-const Step = ({ title, children }: { title: string; children: ReactNode }) => <li className="mvh-step"><h3>{title}</h3>{children}</li>
+const Step = ({ title, children }: { title: string; children: ReactNode }) => { const [n, name] = title.split('. '); return <li className="mvh-step"><h3><b aria-hidden="true">{n}</b><span className="sr">{n}. </span>{name}</h3>{children}</li> }
 
 const Search = ({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) => (
   <label className="search mv-search">

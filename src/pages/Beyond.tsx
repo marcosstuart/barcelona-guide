@@ -13,7 +13,7 @@ import { Group, MainList, Paged } from '../components/Paged'
 import { Shortcuts, type Shortcut } from '../components/Shortcuts'
 import { Timeline } from '../components/Timeline'
 import { TransportList, hasTransport, transitIds } from '../components/Transport'
-import { Block8, Picture } from '../components/ui'
+import { Block8, Icon } from '../components/ui'
 import { addToTrip } from '../cost'
 import { entryCost } from '../entry-cost'
 import { accessOf } from '../data/access'
@@ -46,7 +46,8 @@ function usePlaceFilter(all: BeyondPlace[], byCategory: boolean, noun: [string, 
     f.hit(`/catalunha/${b.id}`, ...placeText(b)) && (!cat || b.categories.some(c => c === cat)) && (!stay || !!b.stays?.some(s => s === stay)) &&
     f.byCar(accessOf[b.id]) && (!favs.on || fav.includes(b.id)))
   const bar = (
-    <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('tempo', options(stays))} car={f.car} toggles={data.toggles} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} fav={favs} categories={byCategory ? f.pick('categoria', regionCategories.map(c => ({ value: c.id, label: c.title }))) : undefined}
+    <FilterBar q={f.q} onQ={f.onQ} duration={f.pick('tempo', options(stays))} car={f.car} toggles={data.toggles} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} fav={favs} place={byCategory ? 'Catalunha' : undefined} extra={byCategory ? <Link className="chip" to="/catalunha/mapa"><Icon name="map" />Ver no mapa</Link> : undefined}
+      cats={byCategory ? { label: 'O que você está a fim de fazer?', tiles: true, total: all.length, value: cat, onChange: v => f.set('categoria', v), items: regionCategories.map(c => ({ value: c.id, label: c.title, count: all.filter(b => b.categories.some(x => x === c.id)).length })) } : undefined}
       count={list.length} noun={noun} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
   )
   return { list, bar }
@@ -57,31 +58,11 @@ export default function Beyond() {
   const { list, bar } = usePlaceFilter(beyond, true)
   return (
     <>
-      <PageHeader cover title="Catalunha" sub="Além de Barcelona" photo={heroOf('tossa-de-mar')}>
-        <p className="lead">Vinte destinos, dez festas e tradições e nove roteiros, da Costa Brava aos Pireneus.</p>
-        <Shortcuts links={[
-          { to: '/catalunha/mapa', icon: 'map', label: 'Ver no mapa', name: 'Mapa da Catalunha' },
-          { to: '/catalunha/rotas', icon: 'days', label: 'Roteiros', name: 'Roteiros na Catalunha' },
-          { to: '/passeios', icon: 'sun', label: 'Passeios de um dia' },
-        ]} />
-      </PageHeader>
-      <Paged parts={[{ id: 'categorias', title: 'O que fazer' }, { id: 'lugares', title: 'Os lugares' }]}>
-      <div className="wrap">
-        <Group id="categorias" title="O que você está a fim de fazer?">
-          <ul className="tiles">
-            {regionCategories.map(c => (
-              <li key={c.id}>
-                <Link to={`/catalunha/categoria/${c.id}`}>
-                  <Picture photo={heroOf(c.cover)} sizes="(min-width: 900px) 25vw, 50vw" />
-                  <span>{c.title}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Group>
-        <MainList id="lugares" title="Lista de lugares" bar={bar}><Cards items={list.map(b => placeCard(b))} /></MainList>
+      <PageHeader cover title="Catalunha" sub="Além de Barcelona" photo={heroOf('tossa-de-mar')} />
+      <div className="wrap lp lp-side">
+        {bar}
+        <Cards items={list.map(b => placeCard(b))} />
       </div>
-      </Paged>
     </>
   )
 }
@@ -129,7 +110,7 @@ export function Calendar() {
   useTitle('Calendário de festas')
   return (
     <>
-      <PageHeader cover title="Calendário de festas" sub="O ano em festas" photo={heroOf('sant-jordi')}>
+      <PageHeader cover title="Agenda" sub="Calendário de festas: o ano em festas" photo={heroOf('sant-jordi')}>
         <p className="lead">Datas habituais, de janeiro a dezembro. Algumas mudam todos os anos: confirme a programação oficial da edição atual antes de marcar viagem.</p>
       </PageHeader>
       <Paged parts={calendar.map(m => ({ id: m.month.toLowerCase(), title: m.month }))}>

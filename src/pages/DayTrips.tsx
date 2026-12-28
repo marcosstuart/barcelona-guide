@@ -7,7 +7,8 @@ import { FilterBar, noFavourites, options, useFilters } from '../components/Filt
 import { DayRoute, KmlDownload } from '../components/GoogleMaps'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
-import { Group, MainList, Paged } from '../components/Paged'
+import { Group } from '../components/Paged'
+import { plansCount } from '../tab-counts'
 import { Plan } from '../components/Plan'
 import { checkedNote, type InfoFact } from '../components/PracticalInfo'
 import { CarInfo, TransportList, fareFacts, hasTransport } from '../components/Transport'
@@ -35,15 +36,10 @@ export default function DayTrips() {
     && (!favs.on || fav.includes(`passeio/${t.id}`)) && f.hit(`/passeios/${t.id}`, t.title, t.summary, ...t.stops.map(s => s.name)))
   return (
     <>
-      <PageHeader cover title="Passeios" sub="Ir e voltar no mesmo dia" photo={heroOf('sitges')}>
-        <p className="lead">Você sai de manhã e volta para dormir em casa. Cada passeio traz uma programação com horários sugeridos, transporte, almoço e o que fazer se chover.</p>
-      </PageHeader>
-      <Paged parts={[{ id: 'passeios', title: 'Os passeios' }, { id: 'noite', title: 'Melhor com uma noite fora' }, { id: 'niveis', title: 'Sem carro?' }]}>
-      <div className="wrap">
-        <MainList id="passeios" title="Lista de passeios" bar={<FilterBar q={f.q} onQ={f.onQ} duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} toggles={data.toggles} fav={favs} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} count={list.length} noun={['passeio', 'passeios']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />}>
-          <Cards items={list.map(outingCard)} />
-        </MainList>
-
+      <PageHeader cover title="Passeios" sub="Ir e voltar no mesmo dia" photo={heroOf('sitges')} counts={plansCount} />
+      <div className="wrap lp">
+        <FilterBar q={f.q} onQ={f.onQ} place="passeios" duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} toggles={data.toggles} fav={favs} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} count={list.length} noun={['passeio', 'passeios']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+        <Cards items={list.map(outingCard)} />
         <Group id="noite" title="Melhor com uma noite fora">
           <p>Dá para ir e voltar no mesmo dia, mas não compensa. Estes lugares pedem um dos roteiros mais longos.</p>
           <dl className="facts-dl">{overnight.map(o => (
@@ -56,7 +52,6 @@ export default function DayTrips() {
           <ol className="levels">{([1, 2, 3, 4] as Access[]).map(n => <li key={n}>{access[n]}</li>)}</ol>
         </Group>
       </div>
-      </Paged>
     </>
   )
 }

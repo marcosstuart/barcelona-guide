@@ -64,14 +64,14 @@ export function Ficha({ header, tabs, linked = [], summary, about, history, stor
   const stops = story?.links?.length ? days ? linksByDay(story.links, days) : [{ title: '', links: uniqueLinks(story.links) }] : []
   const parts = ([
     // 1. Contexto: por que o lugar importa. Nas fichas de lugar e de festa, a história vem logo depois do resumo, e as dicas depois dela; nos passeios e roteiros, o porquê abre e a programação vem em seguida.
-    story && { id: 'por-que', title: `Por que este ${kind}`, content: <><Prose text={story.why} />{!hasPast(story) && <Sources list={story.sources} />}</> },
+    story && { id: 'por-que', title: `Por que este ${kind}`, short: 'Por quê', content: <><Prose text={story.why} />{!hasPast(story) && <Sources list={story.sources} />}</> },
     about?.text.length && { id: 'sobre', title: about.title, content: <Prose text={about.text} /> },
-    history && { id: 'historia', title: 'História e curiosidades', band: true, content: history },
+    history && { id: 'historia', title: 'História e curiosidades', short: 'História', content: history },
     tips && { id: 'dicas', title: 'Dicas', content: tips },
     ...linked.filter(l => l.cards.length > 0).map(l => ({ id: l.id, title: l.title, count: l.cards.length, content: <Cards items={l.cards} row /> })),
-    { id: body.title === 'Programação' ? 'programacao' : 'o-que-ver', title: body.title, count: body.count, content: body.content },
+    { id: body.title === 'Programação' ? 'programacao' : 'o-que-ver', title: body.title, short: body.title === 'Programação' ? 'Dia a dia' : 'O que ver', count: body.count, content: body.content },
     // 2. O prático: preço, horário, como chegar, mapa.
-    { id: 'informacoes', title: 'Informações práticas', whole: <PracticalInfo info={info} /> },
+    { id: 'informacoes', title: 'Informações práticas', short: 'Prático', whole: <PracticalInfo info={info} /> },
     arrive && { id: 'como-chegar', title: 'Como chegar', content: arrive },
     walk && { id: 'mapa', title: walk.title, content: walk.content },
     map && !walk && { id: 'mapa', title: 'Mapa', whole: <MapBlock {...map} /> },
@@ -87,7 +87,7 @@ export function Ficha({ header, tabs, linked = [], summary, about, history, stor
     taste && taste.dishes.length + taste.regions.length > 0 && { id: 'o-que-provar', title: 'O que provar', content: <Taste {...taste} /> },
     // 3. Complementos. A história longa de um passeio ou roteiro fica aqui: a de cada lugar está na ficha dele.
     story && hasPast(story) && {
-      id: 'historia', title: 'História e curiosidades', band: true, content: (
+      id: 'historia', title: 'História e curiosidades', short: 'História', content: (
         <>
           {!!story.history?.length && <Prose text={story.history} />}
           {!!story.curiosities?.length && <>{!!story.history?.length && <h3>Curiosidades</h3>}<ul className="items">{story.curiosities.map(c => <li key={c}>{c}</li>)}</ul></>}
@@ -103,7 +103,7 @@ export function Ficha({ header, tabs, linked = [], summary, about, history, stor
     <article className="ficha">
       <PageHeader {...header} />
       {tabs}
-      <Paged parts={[{ id: 'resumo', title: 'Resumo' }, ...parts.map(p => ({ id: p.id, title: `${p.short ?? p.title}${p.count ? ` (${p.count})` : ''}` }))]}>
+      <Paged parts={[{ id: 'resumo', title: 'Resumo' }, ...parts.map(p => ({ id: p.id, title: p.short ?? p.title }))]}>
       <Section id="resumo" title="Resumo">{summary.map((p, n) => <p key={p} className={n ? undefined : 'lead'}>{p}</p>)}</Section>
       {parts.map(s => <SectionOf key={s.id} part={s} />)}
       {prev && next && (
@@ -116,6 +116,6 @@ export function Ficha({ header, tabs, linked = [], summary, about, history, stor
     </article>
   )
 }
-const SectionOf = ({ part: { id, title, band, content, whole } }: { part: Part }) => (whole ? <>{whole}</> : <Section id={id} title={title} band={band}>{content}</Section>)
+const SectionOf = ({ part: { id, title, count, band, content, whole } }: { part: Part }) => (whole ? <>{whole}</> : <Section id={id} title={count ? `${title} (${count})` : title} band={band}>{content}</Section>)
 
 export const around = <T,>(list: readonly T[], i: number) => ({ prev: list[(i - 1 + list.length) % list.length], next: list[(i + 1) % list.length] })

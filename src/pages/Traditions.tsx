@@ -1,12 +1,12 @@
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
+import { Icon } from '../components/ui'
 import { placeCard } from '../cards'
 import { Cards } from '../components/Card'
 import { Ficha, Prose } from '../components/Ficha'
 import { FilterBar, noFavourites, useFilters } from '../components/FilterBar'
 import { PageHeader } from '../components/PageHeader'
-import { Group, Paged } from '../components/Paged'
+import { cultureCount } from '../tab-counts'
 import { SeeList } from '../components/SeeList'
-import { Shortcuts } from '../components/Shortcuts'
 import { elements, elementWord, festaKey, festaOf, festaUrl, festas, festasText, seesText } from '../data/festas'
 import { traditions, traditionsIntro } from '../data/traditions'
 import { elementCard, festaCard, linkedOf, nameParts, neighbours, traditionPhoto } from '../festa-cards'
@@ -29,28 +29,25 @@ export default function Traditions() {
   const parts = elements.filter(e => { const t = byId(e)!; return keep(`tradicao/${e}`, `/festas/${e}`, `${t.name} ${elementWord[e]} ${festasText(e)}`, t.resumo) }).map(elementCard)
   return (
     <>
-      <PageHeader cover title="Festas" sub="As festas da Catalunha e o que você vê dentro delas" photo={traditionPhoto('castells')}>
-        <p className="lead">Uma <strong>festa</strong> tem data e lugar, como La Mercè, em setembro. Um <strong>elemento</strong> é o que aparece dentro dela, como os castells, e o mesmo elemento sai em várias festas.</p>
-        <Shortcuts links={[{ to: '/catalunha/calendario', icon: 'dates', label: 'Calendário', name: 'Calendário de festas' }, { to: '/agenda', icon: 'later', label: 'Agenda', name: 'Agenda da cidade' }]} />
-      </PageHeader>
-      <Paged parts={[feasts.length > 0 && { id: 'festas', title: 'As festas' }, parts.length > 0 && { id: 'elementos', title: 'O que você vê nas festas' }]}>
-      <div className="wrap">
-        <FilterBar q={f.q} onQ={f.onQ} fav={favs} count={feasts.length + parts.length} noun={['resultado', 'festas e elementos']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+      <PageHeader cover title="Cultura" sub="As festas do ano, com data e lugar" photo={traditionPhoto('castells')} counts={cultureCount} />
+      <div className="wrap lp">
+        <FilterBar q={f.q} onQ={f.onQ} place="Festas" fav={favs} count={feasts.length + parts.length} noun={['resultado', 'festas e elementos']} clear={f.clear} empty={favs.on ? noFavourites : undefined}
+          extra={<><Link className="chip" to="/catalunha/calendario"><Icon name="agenda" />Calendário</Link><Link className="chip" to="/agenda">Agenda da cidade</Link></>} />
         {feasts.length > 0 && (
-          <Group id="festas" title="As festas">
-            <p>Do começo ao fim do ano, com a data habitual e o lugar.</p>
+          <section id="festas" aria-label="As festas">
+            <p className="label">As festas</p>
             <Cards items={feasts} />
-          </Group>
+          </section>
         )}
         {parts.length > 0 && (
-          <Group id="elementos" title="O que você vê nas festas">
-            <p>O que cada um é, e em que festas do guia aparece.</p>
+          <section id="elementos" aria-label="O que você vê nas festas">
+            <p className="label">O que você vê nas festas</p>
+            <p className="lp-note">Uma <strong>festa</strong> tem data e lugar, como La Mercè, em setembro. Um <strong>elemento</strong> é o que aparece dentro dela, como os castells, e o mesmo elemento sai em várias festas.</p>
             <details className="intro-more"><summary>Quem faz tudo isto</summary>{traditionsIntro.map(p => <p key={p} className="read">{p}</p>)}</details>
             <Cards items={parts} />
-          </Group>
+          </section>
         )}
       </div>
-      </Paged>
     </>
   )
 }
