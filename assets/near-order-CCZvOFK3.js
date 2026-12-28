@@ -1,1 +1,0 @@
-import{n}from"./home-7AkENOD5.js";import{r}from"./here-ClSIbQrU.js";import{i,n as t}from"./near-D7tN_Fbf.js";function e(e){let a=r(),o=!!a&&e.some(n=>i(a,n)<=3e4),s=o?a:n,c=o?`de você`:`de casa`;return{from:c,sort:n=>[...n].sort((n,r)=>i(s,n)-i(s,r)),far:n=>`${t(i(s,n))} ${c}`.replace(/^c/,`C`)}}export{e as t};
