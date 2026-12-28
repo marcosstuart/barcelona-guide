@@ -1,0 +1,33 @@
+{
+  "quadro": [
+    { "r": "Quando", "b": "4 a 10 fev. 2027", "s": "Data móvel, antes da Quaresma", "para": "informacoes" },
+    { "r": "Onde", "b": "Centro de Sitges", "s": "Desfiles pelo Passeig de la Ribera e ruas do centro", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Desfiles grátis", "s": "Arquibancadas e festas privadas podem ser pagas", "para": "informacoes" },
+    { "r": "Reservar", "b": "Hospedagem", "s": "Com bastante antecedência", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Consulte o programa e os percursos oficiais. Há obras na estação de Castelldefels: confira os avisos da Rodalies." },
+    { "r": "Onde ficar para ver", "t": "Escolha um ponto no passeio e chegue muito antes dos grandes desfiles." },
+    { "r": "Com crianças", "t": "Ruas infantis no domingo e na terça, por volta do meio-dia ou início da tarde: carros de dia." },
+    { "r": "Atenção", "t": "Planeje a volta de trem, que sai lotada. O último de Sitges é às 22h22 (horário de setembro de 2026)." }
+  ],
+  "datas": [
+    "4 de fevereiro de 2027: Dijous Gras, abertura do Carnaval.",
+    "7 de fevereiro de 2027: Rua de la Disbauxa (domingo).",
+    "9 de fevereiro de 2027: Rua de l'Extermini (terça).",
+    "10 de fevereiro de 2027: Quarta-feira de Cinzas, encerramento."
+  ],
+  "pontos": [
+    { "um": "O rei do Carnaval desembarca, faz um discurso satírico e sai em cortejo.", "meta": "Quinta, ao anoitecer · grátis na rua" },
+    { "um": "Os dois grandes desfiles, com dezenas de carros.", "meta": "Domingo e terça à noite · grátis", "antes": "Confirme o trajeto do ano. Escolha um ponto no passeio, chegue muito antes e planeje a volta de trem." },
+    { "um": "Trajes e carros próprios dos grupos, com plumas, sátira e humor." },
+    { "um": "Charangas, batucadas e festas nas sociedades e praças.", "meta": "Rua grátis · clubes pagos ou só para sócios" },
+    { "um": "O xató, salada da temporada, e as sacadas e vitrines decoradas.", "meta": "Sacadas e vitrines grátis", "antes": "Nas refeições coletivas de xató da quinta-feira, verifique se é preciso reservar." },
+    { "um": "O rei Carnestoltes é velado e enterrado, e chega a Senhora Quaresma.", "meta": "Quarta de Cinzas, no fim da tarde" }
+  ],
+  "precos": [
+    { "o": "Desfiles vistos da rua", "v": "grátis" },
+    { "o": "Arquibancadas e festas privadas", "v": "—", "n": "podem ser pagas; o guia não tem o preço" },
+    { "o": "Trem R2 Sud desde Barcelona", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

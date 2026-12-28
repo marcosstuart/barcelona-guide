@@ -1,0 +1,28 @@
+{
+  "quadro": [
+    { "r": "Quando", "b": "23 para 24 de junho", "s": "A noite da véspera de São João", "para": "informacoes" },
+    { "r": "Onde", "b": "Toda a Catalunha", "s": "Em Barcelona, cada bairro monta a sua festa", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Quase tudo grátis", "s": "Fogos, refeições e eventos organizados podem ter custo", "para": "informacoes" },
+    { "r": "Reservar", "b": "Restaurante e estadia", "s": "Se a noite fizer parte de uma viagem", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Confira o programa do ano e as regras municipais sobre fogueiras, fogos e acesso às praias." },
+    { "r": "Onde ficar para ver", "t": "Escolha um bairro e chegue no começo da noite." },
+    { "r": "Com crianças", "t": "Com crianças pequenas, pessoas sensíveis a ruído ou animais, leve proteção auricular ou prefira um lugar mais calmo." },
+    { "r": "Atenção", "t": "Na praia há multidão: leve pouca coisa, vá de transporte público e combine um ponto de encontro fora da areia." },
+    { "r": "Reserva", "t": "Compre a coca com antecedência nas confeitarias concorridas." }
+  ],
+  "datas": [
+    "Na edição de 2026: metrô sem interrupção das 5h de 23/6 às 24h de 24/6.",
+    "Em 2026: praias de Barcelona vazias às 6h do dia 24.",
+    "Em 2027: regras municipais e horários do metrô ainda por confirmar."
+  ],
+  "pontos": [
+    { "um": "O centro da noite: fogueiras de bairro e, nos Pirineus, a descida do fogo em Isil.", "meta": "Noite de 23 de junho" },
+    { "um": "A pólvora em cada esquina, com bombinhas, foguetes, diabos e dragões.", "avisos": ["Use só produto homologado"], "antes": "Foguetes e balões com chama: não lançar a menos de 500 metros de mata." },
+    { "um": "A noite na areia, com multidão e o costume do banho à meia-noite.", "avisos": ["Espere multidão"], "antes": "As regras das praias saem a cada ano; confira antes." },
+    { "um": "O doce obrigatório da noite, de fruta, creme ou torresmo, comprado na confeitaria.", "avisos": ["Creme e nata pedem geladeira"] },
+    { "um": "Jantar na rua, bandas e baile até tarde nas festas abertas dos bairros." },
+    { "um": "O fogo que desce do monte Canigó e acende fogueiras nas terras de língua catalã.", "meta": "Chegada à Plaça de Sant Jaume: tarde de 23/6" }
+  ]
+}

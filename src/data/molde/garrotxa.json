@@ -1,0 +1,38 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Dia inteiro", "s": "Ou um fim de semana", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Trilhas grátis", "s": "Balão e visitas guiadas são pagos", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Ônibus TEISA", "s": "Até Olot, e outro para Santa Pau. Carro é recomendado", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Guiadas e balão", "s": "Reserve atividades guiadas e passeios de balão", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Consulte os acessos e estacionamentos oficiais. Can Serra aceita só cartão; Santa Margarida, só dinheiro." },
+    { "r": "Ordem do dia", "t": "Na primeira vez e com um dia só, faça o itinerário 1. Santa Pau combina bem com a Fageda ou Santa Margarida." },
+    { "r": "Com crianças", "t": "O itinerário 2, na Fageda, é curto e plano: a opção para quem vai com crianças ou tem pouco tempo." },
+    { "r": "Trilhas", "t": "Fique nos caminhos sinalizados e use calçado adequado. No itinerário 1 há uma única fonte de água: leve a sua." }
+  ],
+  "grupos": [
+    { "id": "vulcoes", "nome": "Vulcões" },
+    { "id": "vilas", "nome": "Vilas" },
+    { "id": "ativo", "nome": "Atividades" }
+  ],
+  "pontos": [
+    { "um": "Bosque de faias sobre um derrame de lava, em terreno quase plano.", "g": "vulcoes", "meta": "Reserve de 1 a 2 horas", "ir": "trilhas" },
+    { "um": "O maior cone vulcânico da península, com um corte que mostra o interior.", "g": "vulcoes", "meta": "Grederes: 3,1 km · cerca de 1 hora" },
+    { "um": "Cratera redonda coberta de prado, com uma ermida no meio.", "g": "vulcoes", "meta": "Só a pé · 1h30 a 2 horas", "ir": "trilhas" },
+    { "um": "O vulcão dentro da cidade, com cratera no topo e vista para os demais.", "g": "vulcoes", "meta": "Menos de uma hora ida e volta" },
+    { "um": "Mais de 20 itinerários numerados, de passeios planos a jornadas longas.", "g": "ativo", "meta": "De uma hora a mais de 6 horas", "ir": "trilhas" },
+    { "um": "A capital da comarca, uma cidade com vulcões encostados nas ruas.", "g": "vilas", "meta": "Meio dia" },
+    { "um": "Vila medieval murada numa colina, a 9 quilômetros de Olot.", "g": "vilas", "meta": "Uma ou duas horas" },
+    { "um": "Povoado enfileirado na beira de um paredão de basalto.", "g": "vilas", "meta": "Uma a duas horas" },
+    { "um": "A antiga linha de trem, para pedalar ou andar, e visitas com guia.", "g": "ativo" },
+    { "um": "Voo sobre os cones cobertos de bosque, com os Pireneus ao fundo.", "g": "ativo", "meta": "Uma manhã inteira", "avisos": ["Depende do tempo"], "antes": "Voa-se o ano todo, sempre dependendo do tempo, com saída cedo. Reserve com antecedência." }
+  ],
+  "precos": [
+    { "o": "Trilhas", "v": "grátis", "n": "muitas delas" },
+    { "o": "Estacionamento Can Serra", "v": "0,034 €/min", "n": "nas 2 primeiras horas, depois 0,017; só cartão" },
+    { "o": "Estacionamento Santa Margarida", "v": "4 €", "n": "por carro em fins de semana, feriados e certas épocas; só dinheiro" },
+    { "o": "Visitas guiadas", "v": "—", "n": "o guia não tem o preço" },
+    { "o": "Passeio de balão", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

@@ -569,6 +569,80 @@ if (JSON.stringify(routeStops()) !== readFileSync(join(root, 'src/data/route-sto
   }
 }
 
+// Molde das fichas (src/data/molde/<ficha>.json): toda ficha de lugar e de festa tem o seu, completo e no mesmo padrão.
+// É o que barra a publicação de uma ficha fora do molde. FICHAS_EM_OBRA=1 só perdoa o arquivo que ainda falta, enquanto o conteúdo é escrito.
+{
+  type Linha = { o?: string; v?: string; n?: string; ano?: string }
+  type Ponto = { um?: string; g?: string; guia?: string; meta?: string; avisos?: string[]; antes?: string; ir?: string }
+  type MoldeFile = { quadro?: { r?: string; b?: string; s?: string; para?: string }[]; dicas?: { r: string; t: string }[]; datas?: string[]; guia?: string; grupos?: { id: string; nome: string }[]; pontos?: Ponto[]; horarios?: Linha[]; precos?: Linha[]; abas?: string[] }
+  const dir = join(root, 'src/data/molde'), data = join(root, 'src/data')
+  const read = (f: string) => (existsSync(f) ? readFileSync(f, 'utf8') : '')
+  const norm = (t: string) => t.replace(/\u00a0/g, ' ').replace(/[–—]/g, '-').replace(/\s+/g, ' ').toLowerCase()
+  const rotulos = ['Antes de sair', 'Melhor hora', 'Ordem do dia', 'Se chover', 'Com crianças', 'Subidas', 'Trilhas', 'Reserva', 'Onde ficar para ver', 'Atenção']
+  const lugar = ['Quanto tempo', 'Quanto custa', 'Sem carro', 'Reservar'], festa = ['Quando', 'Onde', 'Quanto custa', 'Reservar']
+  const keyed = ['practical/city.json', 'practical/transport.json', 'car-times.json', ...readdirSync(join(data, 'verified')).map(f => `verified/${f}`)].map(f => JSON.parse(read(join(data, f))) as Record<string, unknown>)
+  const trailsAll = JSON.parse(read(join(data, 'trails.json'))) as Trail[], storiesAll = JSON.parse(read(join(data, 'stories.json'))) as Record<string, Story>
+  const { transitIds } = await import('../src/transit-ids.ts')
+  const walksAll = JSON.parse(read(join(data, 'walks.json'))) as { fichas: Record<string, unknown> }, modesAll = JSON.parse(read(join(data, 'visit-modes.json'))) as Record<string, unknown>
+  const obra = process.env.FICHAS_EM_OBRA === '1'
+  let faltam = 0
+  for (const place of [...attractions, ...beyond] as Place[]) {
+    const id = place.id, file = join(dir, `${id}.json`), where = `molde/${id}.json`
+    if (!existsSync(file)) { faltam++; if (!obra) fail(`${where}: a ficha não tem o arquivo do molde.`); continue }
+    let m: MoldeFile
+    try { m = JSON.parse(readFileSync(file, 'utf8')) } catch { fail(`${where}: JSON inválido.`); continue }
+    const sights = existsSync(join(data, 'sights', `${id}.json`)) ? JSON.parse(read(join(data, 'sights', `${id}.json`))) as SightFile : undefined
+    const total = place.see.length + (sights?.extras?.length ?? 0)
+    const q = m.quadro ?? [], rs = q.map(x => x.r).join('|')
+    if (q.length !== 4 || (rs !== lugar.join('|') && rs !== festa.join('|'))) fail(`${where}: o quadro precisa das quatro respostas do molde, na ordem.`)
+    for (const x of q) if (!x.b || x.b.length > 24 || (x.s?.length ?? 0) > 62) fail(`${where}: resposta do quadro vazia ou longa ("${x.r}").`)
+    const p = m.pontos ?? []
+    if (p.length !== total) fail(`${where}: ${p.length} pontos no molde, ${total} na ficha.`)
+    p.forEach((x, i) => {
+      if (!x.um || x.um.length > 95 || !x.um.endsWith('.')) fail(`${where}, ponto ${i + 1}: falta a frase curta, ou é longa, ou não termina com ponto.`)
+      if ((x.meta?.length ?? 0) > 70 || x.avisos?.some(a => a.length > 42)) fail(`${where}, ponto ${i + 1}: linha de dados ou aviso longo.`)
+      if (x.ir && x.ir !== 'trilhas' && x.ir !== 'como-chegar') fail(`${where}, ponto ${i + 1}: "ir" inválido.`)
+    })
+    const groups = (place as { seeGroups?: unknown[] }).seeGroups
+    if (m.grupos) {
+      if (groups) fail(`${where}: a ficha já tem grupos na lista; o molde não leva outros.`)
+      if (m.grupos.length < 2 || m.grupos.length > 4 || m.grupos.some(g => g.nome.length > 14)) fail(`${where}: de 2 a 4 grupos, de nome curto.`)
+      if (p.some(x => !m.grupos!.some(g => g.id === x.g))) fail(`${where}: há ponto sem grupo.`)
+    } else if (p.some(x => x.g)) fail(`${where}: ponto com grupo, sem a lista de grupos.`)
+    if (!m.grupos && !groups && total >= 8) fail(`${where}: ficha com ${total} pontos precisa de grupos para o filtro.`)
+    for (const d of m.dicas ?? []) if (!rotulos.includes(d.r) || d.t.length > 170) fail(`${where}: dica "${d.r}" fora dos rótulos do molde ou longa.`)
+    if (new Set((m.dicas ?? []).map(d => d.r)).size !== (m.dicas ?? []).length) fail(`${where}: rótulo de dica repetido.`)
+    for (const r of [...(m.horarios ?? []), ...(m.precos ?? [])]) if (!r.o || r.o.length > 38 || !r.v) fail(`${where}: linha de horário ou preço sem valor ou longa ("${r.o}").`)
+    if (p.some(x => x.guia) && !m.guia) fail(`${where}: falta a frase que explica o filtro "Passeio do guia".`)
+    // Nada inventado: todo número do molde tem de existir nos dados da própria ficha.
+    const ids = [id, ...transitIds(id)], trips = dayTrips.filter(t => t.place === id || (id === 'besalu' && t.id === 'besalu-garrotxa'))
+    const src = norm([JSON.stringify(place), JSON.stringify(sights ?? ''), ...keyed.flatMap(k => ids.map(i => JSON.stringify(k[i] ?? ''))), JSON.stringify(trailsAll.filter(t => t.place === id)),
+      JSON.stringify(trips), ...trips.map(t => JSON.stringify(storiesAll[`passeio:${t.id}`] ?? '')), JSON.stringify(festaOf(id) ?? ''), JSON.stringify(separatePoints[id] ?? ''), JSON.stringify(walksAll.fichas[id] ?? ''), JSON.stringify(modesAll[id] ?? modesAll)].join(' '))
+    const texts: string[] = []
+    const walk = (o: unknown, k = '') => { if (typeof o === 'string') { if (!['id', 'g', 'para', 'ir'].includes(k)) texts.push(o) } else if (Array.isArray(o)) o.forEach(x => walk(x, k)); else if (o && typeof o === 'object') Object.entries(o).forEach(([kk, v]) => walk(v, kk)) }
+    walk(m)
+    const nums = new Set(texts.flatMap(t => norm(t).match(/\d+(?:[.,:h]\d+)*/g) ?? []))
+    const miss = [...nums].filter(n => ![n, n.replace(/h$/, ''), n.replace('h', ':'), n.replace('h', 'h ')].some(v => src.includes(v)))
+    if (miss.length) fail(`${where}: números que não estão nos dados da ficha: ${miss.join(', ')}.`)
+    if (texts.some(t => t.includes('!'))) fail(`${where}: ponto de exclamação.`)
+  }
+  for (const f of readdirSync(dir)) if (f.endsWith('.json') && ![...attractions, ...beyond].some(x => `${x.id}.json` === f)) fail(`molde/${f}: não corresponde a nenhuma ficha.`)
+  // Festas e tradições: o quadro de cada uma (src/data/molde-festas.json).
+  const quadros = JSON.parse(read(join(data, 'molde-festas.json')) || '{}') as Record<string, { r?: string; b?: string; s?: string }[]>
+  const { traditions } = await import('../src/data/traditions.ts')
+  for (const t of traditions) {
+    const q = quadros[t.id]
+    if (!q) { faltam++; if (!obra) fail(`molde-festas.json: falta o quadro de "${t.id}".`); continue }
+    if (q.length !== 4 || q.map(x => x.r).join('|') !== festa.join('|')) fail(`molde-festas.json, "${t.id}": o quadro precisa das quatro respostas das festas, na ordem.`)
+    if (q.some(x => !x.b || x.b.length > 24 || (x.s?.length ?? 0) > 62)) fail(`molde-festas.json, "${t.id}": resposta vazia ou longa.`)
+    const src = norm(JSON.stringify(t) + JSON.stringify(festaOf(t.id) ?? ''))
+    const miss = [...new Set(q.flatMap(x => norm(`${x.b} ${x.s ?? ''}`).match(/\d+(?:[.,:h]\d+)*/g) ?? []))].filter(n => !src.includes(n))
+    if (miss.length) fail(`molde-festas.json, "${t.id}": números que não estão nos dados da festa: ${miss.join(', ')}.`)
+  }
+  for (const k of Object.keys(quadros)) if (!traditions.some(t => t.id === k)) fail(`molde-festas.json: "${k}" não é uma festa do guia.`)
+  if (faltam && obra) console.warn(`Molde das fichas: faltam ${faltam} arquivo(s). Com FICHAS_EM_OBRA=1 isto não barra; na publicação, barra.`)
+}
+
 if (errors.length) {
   console.error(`Verificação falhou com ${errors.length} problema(s):\n- ${errors.join('\n- ')}`)
   process.exit(1)

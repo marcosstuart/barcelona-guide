@@ -1,0 +1,40 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "2–3 h com museu", "s": "45 min só pela vista; só por fora, cerca de 20 min", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Praça grátis", "s": "MNAC 12 €; grátis aos sábados a partir das 15h", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L1 ou L3", "s": "Desça em Espanya; o FGC também serve", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Nos dias grátis", "s": "Reserva antecipada online no museu", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "O mirante dos terraços estava em obras em dezembro de 2026, sem data para terminar. Pergunte antes de contar com a vista." },
+    { "r": "Ordem do dia", "t": "Praça, torres, avenida e Fonte Mágica até o museu; o Poble Espanyol fica mais adiante." },
+    { "r": "Atenção", "t": "A Fonte Mágica pode ser suspensa: confira no dia antes de contar com ela." },
+    { "r": "Subidas", "t": "Nos terraços, segundo o museu, quem tem mobilidade reduzida não consegue fazer o percurso completo." }
+  ],
+  "datas": [
+    "Segundas-feiras (exceto feriados): MNAC fechado.",
+    "1 de janeiro, 1 de maio e 25 de dezembro: MNAC fechado.",
+    "Em dezembro de 2026: obras nos terraços do MNAC, sem data para terminar.",
+    "Até 31/3/2027: Fonte Mágica só às quintas, sextas e sábados."
+  ],
+  "pontos": [
+    { "um": "A grande rotatória monumental da Exposição de 1929, aos pés de Montjuïc.", "meta": "Grátis" },
+    { "um": "Duas torres de 47 metros que marcavam a entrada da Exposição.", "meta": "Grátis · só por fora", "avisos": ["Não são abertas à visita"] },
+    { "um": "Espetáculo de água, luz e música diante do Palau Nacional.", "meta": "Grátis · inverno: qui–sáb, 20h–21h", "avisos": ["Pode ser suspenso: confira no dia"], "antes": "Na temporada de inverno 2026–2027, às quintas, sextas e sábados, das 20h às 21h, até 31 de março; no resto do ano o horário é outro." },
+    { "um": "A avenida cerimonial que leva da praça ao pé de Montjuïc.", "meta": "Grátis" },
+    { "um": "Museu de arte catalã, com destaque para as absides românicas.", "meta": "12 € · pelo menos algumas horas", "avisos": ["Fecha às segundas (exceto feriados)"], "antes": "Entrada 12 €, grátis aos sábados a partir das 15h e no primeiro domingo do mês, com reserva antecipada online." },
+    { "um": "Mirantes nos telhados do Palau Nacional, com vista de 360 graus.", "meta": "Escadaria e esplanada têm vista de graça", "avisos": ["Em obras, sem data para terminar"] },
+    { "um": "Vila cenográfica de 1929 com a arquitetura de várias regiões da Espanha.", "meta": "14,40 € online · 16 € no dia" }
+  ],
+  "horarios": [
+    { "o": "MNAC, outubro a abril", "v": "ter–sáb 10h–18h · dom 10h–15h", "n": "Feriados como no domingo. Fecha às segundas (exceto feriados)." },
+    { "o": "MNAC, maio a setembro", "v": "ter–sáb até as 20h" },
+    { "o": "Fonte Mágica, inverno", "v": "qui–sáb 20h–21h", "n": "Até 31 de março; o horário do resto do ano é outro." }
+  ],
+  "precos": [
+    { "o": "Praça, avenida e fachada do Palau", "v": "grátis" },
+    { "o": "MNAC, com temporárias", "v": "12 €", "n": "grátis sáb. a partir das 15h e 1º domingo do mês, com reserva" },
+    { "o": "Fonte Mágica", "v": "grátis" },
+    { "o": "Poble Espanyol, adulto", "v": "14,40 €", "ano": "online", "n": "16 € no dia" }
+  ]
+}

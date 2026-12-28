@@ -1,0 +1,31 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "1 h", "s": "Mais a subida", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Grátis", "s": "Entrada livre; os espaços do museu também", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Ônibus 22", "s": "O trecho final é uma subida a pé", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não precisa", "s": "Visitas guiadas pelo MUHBA: 93 256 21 22", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "O acesso e os horários podem estar sujeitos a restrições municipais. Confira antes de subir." },
+    { "r": "Melhor hora", "t": "O pôr do sol só fica perto do horário de fechamento, 17h30, entre meados de novembro e meados de dezembro, mais ou menos." },
+    { "r": "Subidas", "t": "O trecho final é uma subida a pé. O espaço não é acessível para pessoas com mobilidade reduzida." },
+    { "r": "Atenção", "t": "Há bairros residenciais em volta: leve agasalho, leve o lixo embora e evite barulho na descida. O lugar lota." }
+  ],
+  "pontos": [
+    { "um": "Vista de 360 graus sobre a planície de Barcelona, das montanhas ao mar." },
+    { "um": "A basílica como ponto de referência, com torres acima dos quarteirões." },
+    { "um": "A grade de quarteirões desenhada por Ildefons Cerdà, vista de cima." },
+    { "um": "Montjuïc, o porto e a frente marítima renovada em 1992." },
+    { "um": "Vestígios da bateria antiaérea construída entre 1937 e 1938.", "antes": "Espaços do museu, grátis: quarta, sexta, sábado e domingo; de outubro a maio, 10h–14h; de junho a setembro, 16h–19h." },
+    { "um": "O fim do dia, com as luzes da cidade se acendendo até o mar.", "meta": "Recinto fecha 17h30 (out–abr) · 19h30 (mai–set)", "avisos": ["No verão fecha antes do pôr do sol"] }
+  ],
+  "horarios": [
+    { "o": "Recinto, outubro a abril", "v": "9h–17h30", "n": "Fora desse horário fica fechado." },
+    { "o": "Recinto, maio a setembro", "v": "9h–19h30" },
+    { "o": "Espaços do museu, outubro a maio", "v": "10h–14h", "n": "Quarta, sexta, sábado e domingo." },
+    { "o": "Espaços do museu, junho a setembro", "v": "16h–19h", "n": "Quarta, sexta, sábado e domingo." }
+  ],
+  "precos": [
+    { "o": "Recinto e espaços do museu", "v": "grátis" }
+  ]
+}

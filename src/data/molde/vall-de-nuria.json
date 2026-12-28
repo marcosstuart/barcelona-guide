@@ -1,0 +1,49 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Dia inteiro", "s": "No passeio do guia, saída de casa às 6h", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "35,50 € cremalheira", "s": "Ida e volta, adulto, com teleférico. R3 à parte", "para": "informacoes" },
+    { "r": "Sem carro", "b": "R3 + cremalheira", "s": "2 h 20–2 h 30 até Ribes, mais 40 min de cremalheira", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Cremalheira", "s": "Recomendado comprar antes para garantir lugar", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Atenção", "t": "São muitas horas de transporte, e mais enquanto a R3 tiver ônibus entre Barcelona e La Garriga. Quem puder, durma em Ribes." },
+    { "r": "Antes de sair", "t": "Alta montanha: verifique meteorologia, abertura e equipamento. Confira no dia o horário da última descida." },
+    { "r": "Se chover", "t": "Com trovoada ou vento forte, adie." },
+    { "r": "Com crianças", "t": "Muito bom: trem de cremalheira, lago e animais no verão." },
+    { "r": "Trilhas", "t": "Confirme o estado dos caminhos e a previsão do tempo. Não conte com os cumes com neve ou gelo sem experiência e equipamento." }
+  ],
+  "datas": [
+    "De 4/12/2026 a 4/4/2027: temporada de inverno da estação de esqui.",
+    "26–31/12, 1–5/1 e fins de semana de janeiro: alta temporada, cremalheira cerca de uma por hora."
+  ],
+  "guia": "No passeio do guia, cremalheira pela manhã, lago e santuário ou neve, almoço em Núria, uma trilha curta e a descida à tarde.",
+  "grupos": [
+    { "id": "santuario", "nome": "Santuário" },
+    { "id": "neve", "nome": "Neve" },
+    { "id": "montanha", "nome": "Montanha" }
+  ],
+  "pontos": [
+    { "um": "A subida com roda dentada, único jeito de chegar sem ir a pé.", "g": "montanha", "guia": "No passeio do guia: subida pela manhã", "meta": "35,50 € ida e volta · cerca de 40 min", "antes": "Ida e volta 2026-2027: adulto 35,50 €, 4 a 13 anos 23 €, mais de 65 anos 30 €, com o teleférico da Coma del Clot. Só ida 24,50 €. Compre antes.", "ir": "como-chegar" },
+    { "um": "A igreja da padroeira do Pirineu catalão, a quase 2.000 metros.", "g": "santuario", "guia": "No passeio do guia", "meta": "De 30 a 60 minutos" },
+    { "um": "A pequena represa diante da igreja, cartão-postal do vale.", "g": "santuario", "guia": "No passeio do guia: volta ao lago" },
+    { "um": "De rotas curtas em volta da igreja a travessias de um dia pela crista.", "g": "montanha", "guia": "No passeio do guia: uma trilha curta à tarde", "ir": "trilhas" },
+    { "um": "Trenó, tubbing e raquetes no fundo do vale, sem precisar esquiar.", "g": "neve", "guia": "No passeio do guia: opção no inverno", "meta": "Meio dia costuma bastar para o parque", "avisos": ["Depende da neve e do tempo"] },
+    { "um": "Estação compacta, com 11 pistas, boa para aprender e para famílias.", "g": "neve", "meta": "De 4/12/2026 a 4/4/2027" },
+    { "um": "A vista do alto, com teleférico e passeios curtos a partir dele.", "g": "montanha", "meta": "Teleférico incluído na ida e volta da cremalheira" },
+    { "um": "Salas e mostras sobre o vale, a estação e o início do esqui.", "g": "santuario", "meta": "Cerca de 1 h" },
+    { "um": "Camurças, marmotas, flores de altitude e um circuito fotográfico.", "g": "montanha", "meta": "Circuito fotográfico de cerca de 25 min" }
+  ],
+  "horarios": [
+    { "o": "Cremalheira, baixa temporada", "v": "9h35 · 11h10 · 12h55 · 14h30 · 16h25", "n": "Saídas de Ribes-Enllaç." },
+    { "o": "Cremalheira, alta temporada", "v": "cerca de uma por hora", "n": "26–31/12, 1–5/1 e fins de semana de janeiro." },
+    { "o": "Última descida com trem para Barcelona", "v": "17h10", "n": "Baixa temporada, inverno 2026-2027." }
+  ],
+  "precos": [
+    { "o": "Cremalheira ida e volta, adulto", "v": "35,50 €", "ano": "2026-2027", "n": "inclui o teleférico Coma del Clot" },
+    { "o": "Cremalheira, 4 a 13 anos", "v": "23 €", "ano": "2026-2027" },
+    { "o": "Cremalheira, mais de 65 anos", "v": "30 €", "ano": "2026-2027" },
+    { "o": "Cremalheira, só ida", "v": "24,50 €" },
+    { "o": "Trem R3", "v": "—", "n": "o guia não tem o preço" },
+    { "o": "Neve, aluguel e experiências", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

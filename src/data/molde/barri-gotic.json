@@ -1,0 +1,49 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "2 a 3 h", "s": "A pé, sem itinerário rígido", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Passear é grátis", "s": "Catedral 16 €. MUHBA Plaça del Rei 7,30 €", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L4 ou L3", "s": "Estação Jaume I (L4) ou Liceu (L3)", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não para passear", "s": "Catedral e MUHBA têm ingressos online", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Consulte o site oficial da Catedral. O horário dela em cada dia de festa religiosa está por confirmar." }
+  ],
+  "datas": [
+    "Às segundas: fecham o MUHBA Plaça del Rei e o Museu Frederic Marès (este, só se não for feriado).",
+    "Em 1/1, 1/5, 24/6 e 25/12: fecham o MUHBA, o Templo de Augusto e o Museu Marès.",
+    "Em 26/12 e 6/1: o MUHBA, o Templo de Augusto e o Museu Marès fecham às 14h."
+  ],
+  "grupos": [
+    { "id": "romana", "nome": "Romana" },
+    { "id": "medieval", "nome": "Medieval" },
+    { "id": "pracas", "nome": "Praças e ruas" }
+  ],
+  "pontos": [
+    { "um": "A catedral gótica, com claustro, 13 gansos brancos e terraços quando disponíveis.", "g": "medieval", "meta": "16 € (14 € reduzido), 2026", "antes": "Turistas: dias úteis 9h30–18h30, sábados 9h30–17h15, domingos e festas religiosas 14h–17h." },
+    { "um": "A praça quase fechada que foi o centro do poder dos condes-reis.", "g": "medieval", "meta": "Grátis" },
+    { "um": "Ruínas romanas no subsolo da Plaça del Rei e o Saló del Tinell.", "g": "romana", "meta": "7,30 € (5,20 € reduzido)", "avisos": ["Fecha às segundas"], "antes": "Terça a sábado 10h–19h, domingo 10h–20h. Grátis no primeiro domingo do mês e aos domingos a partir das 15h." },
+    { "um": "A praça onde ficam a prefeitura e o governo da Catalunha.", "g": "pracas", "meta": "Grátis" },
+    { "um": "Praça junto à basílica de Santa Maria del Pi e sua grande rosácea.", "g": "pracas", "meta": "Praça grátis · visita à basílica é paga" },
+    { "um": "Ponte neogótica de 1928 que parece medieval sobre a Carrer del Bisbe.", "g": "pracas", "meta": "Grátis" },
+    { "um": "Trechos da fortificação de Barcino, com torres na Plaça Nova.", "g": "romana" },
+    { "um": "Quatro colunas romanas dentro do pátio de um edifício medieval.", "g": "romana", "meta": "Grátis", "antes": "Segunda 10h–14h, terça a sábado 10h–19h, domingo 10h–20h. Número 10 da Carrer del Paradís." },
+    { "um": "Ruas pequenas com pátios, lojas e praças, e marcas da cidade romana.", "g": "pracas", "meta": "Grátis" },
+    { "um": "O antigo jardim do palácio real, com laranjeiras e uma fonte.", "g": "medieval", "meta": "Pátio grátis · museu 4,40 €", "antes": "Museu: terça a sábado 10h–19h, domingos e feriados 11h–20h; fecha às segundas não feriado." }
+  ],
+  "horarios": [
+    { "o": "Catedral, dias úteis", "v": "9h30–18h30", "n": "Visita turística." },
+    { "o": "Catedral, sábados", "v": "9h30–17h15" },
+    { "o": "Catedral, domingos e festas religiosas", "v": "14h–17h" },
+    { "o": "MUHBA Plaça del Rei", "v": "ter–sáb 10h–19h · dom 10h–20h", "n": "Fecha às segundas." },
+    { "o": "Templo de Augusto", "v": "seg 10h–14h · ter–sáb 10h–19h", "n": "Domingo 10h–20h." },
+    { "o": "Museu Frederic Marès", "v": "ter–sáb 10h–19h", "n": "Domingos e feriados 11h–20h." }
+  ],
+  "precos": [
+    { "o": "Passear pelo bairro", "v": "grátis" },
+    { "o": "Catedral, visita turística", "v": "16 €", "ano": "2026", "n": "reduzido 14 €" },
+    { "o": "MUHBA Plaça del Rei", "v": "7,30 €", "n": "reduzido 5,20 € · grátis no 1º domingo e domingos após 15h" },
+    { "o": "Museu Frederic Marès", "v": "4,40 €", "n": "grátis no 1º domingo e domingos após 15h" },
+    { "o": "Basílica de Santa Maria del Pi", "v": "—", "n": "o guia não tem o preço" }
+  ],
+  "abas": ["Metrô L4", "Metrô L3"]
+}

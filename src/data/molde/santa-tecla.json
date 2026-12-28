@@ -1,0 +1,41 @@
+{
+  "quadro": [
+    { "r": "Quando", "b": "Em torno de 23/9", "s": "Última edição: 15 a 24/9/2026. Datas de 2027 não publicadas", "para": "informacoes" },
+    { "r": "Onde", "b": "Tarragona", "s": "Ruas e praças da Part Alta, o centro antigo", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Quase tudo grátis", "s": "Concertos e atividades especiais podem exigir ingresso", "para": "informacoes" },
+    { "r": "Reservar", "b": "Só alguns atos", "s": "Os de capacidade limitada. Consulte o programa oficial", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Confirme as datas e a programação oficial da edição. O centro histórico pode ter ruas com restrições." },
+    { "r": "Ordem do dia", "t": "Dá para visitar os monumentos romanos de manhã e voltar às praças à tarde." },
+    { "r": "Onde ficar para ver", "t": "Na Baixada de l’Àliga a escadaria e as ruas ficam lotadas: chegue com muita antecedência ou veja de mais longe." },
+    { "r": "Atenção", "t": "No correfoc, para entrar cubra braços, pernas e cabeça com algodão velho e use sapato fechado. Para só assistir, fique atrás, longe das bestas." }
+  ],
+  "datas": [
+    "Dia 22/9: Vigília, primeira saída completa do Seguici.",
+    "Dia 23/9: dia da santa, com procissão e fogos junto ao mar.",
+    "Dia 24/9: dia das torres humanas e o grande correfoc."
+  ],
+  "grupos": [
+    { "id": "cortejo", "nome": "Cortejo" },
+    { "id": "torres", "nome": "Torres e fogo" },
+    { "id": "cidade", "nome": "Rua e cidade" }
+  ],
+  "pontos": [
+    { "um": "O cortejo de danças, animais fantásticos, gigantes e peças faladas.", "g": "cortejo", "meta": "Saída completa a partir do dia 22" },
+    { "um": "Torres humanas de até dez andares, erguidas pelas equipes nas praças.", "g": "torres", "meta": "Primeiro domingo da festa e dias 23 e 24" },
+    { "um": "Figuras dançantes que saem no Seguici e encantam as crianças.", "g": "cortejo" },
+    { "um": "Danças do cortejo, algumas com diálogo e encenação em catalão.", "g": "cortejo", "meta": "Primeiras apresentações completas no dia 22" },
+    { "um": "Diabos e bestas avançam pelas ruas soltando fogos.", "g": "torres", "meta": "O grande é no dia 24", "antes": "Há um Correfoc Petit, para crianças, em geral no dia 20; confirme o percurso na programação." },
+    { "um": "Centenas de atividades ao longo de dez dias, com a Revetlla no dia 22.", "g": "cidade", "meta": "Programa oficial para escolher" },
+    { "um": "Praças cheias, com o doce, o prato e a bebida próprios da festa.", "g": "cidade" },
+    { "um": "Anfiteatro, circo e muralhas de Tàrraco, perto dos lugares da festa.", "g": "cidade", "meta": "Ao menos meio dia" }
+  ],
+  "horarios": [
+    { "o": "Último trem de volta", "v": "22h26", "n": "De Tarragona, chega a Sants às 23h39. Horário de 13 out. 2026." }
+  ],
+  "precos": [
+    { "o": "Atos de rua", "v": "grátis", "n": "muitos são gratuitos" },
+    { "o": "Concertos e atividades especiais", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

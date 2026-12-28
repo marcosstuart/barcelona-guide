@@ -1,0 +1,36 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "1 h 15 a 1 h 30", "s": "Só por fora: cerca de 15 min", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "19 € ou 18 € em 2027", "s": "Online, antes ou depois das 14h. Só por fora: grátis", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L4", "s": "Estação Sant Pau | Dos de Maig", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Ingresso no site", "s": "Visitas gratuitas são retiradas na bilheteria", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Veja ingressos e horários no site oficial. A última entrada é 30 minutos antes de fechar." },
+    { "r": "Ordem do dia", "t": "A exposição no pavilhão de Sant Salvador é um bom ponto para começar antes de sair pelos jardins." }
+  ],
+  "datas": [
+    "Todo ano, em 25 de dezembro: fechado.",
+    "A partir de 1/1/2027: preço novo de ingresso."
+  ],
+  "pontos": [
+    { "um": "O prédio mais alto e enfeitado, com a torre do relógio, porta do conjunto.", "antes": "Só alguns dos espaços internos entram na visita." },
+    { "um": "Pavilhões separados e cheios de luz, pensados como uma cidade-jardim para doentes." },
+    { "um": "Os jardins que faziam parte do tratamento, entre os pavilhões." },
+    { "um": "Cerâmica fácil de lavar, mosaicos e vitrais inspirados na natureza." },
+    { "um": "Galerias que ligavam os pavilhões sem sair ao ar livre.", "meta": "Cerca de 2 quilômetros de rede" },
+    { "um": "A história do hospital e da medicina em Barcelona, no pavilhão de Sant Salvador." },
+    { "um": "Esculturas de Eusebi Arnau e Pau Gargallo sobre pedra e tijolo vermelho.", "meta": "Fachada principal, por fora: grátis" }
+  ],
+  "horarios": [
+    { "o": "Novembro a março", "v": "9h30–17h", "n": "Última entrada 30 minutos antes. Fecha em 25/12." },
+    { "o": "Abril a outubro", "v": "9h30–18h30" }
+  ],
+  "precos": [
+    { "o": "Visita livre antes das 14h, online", "v": "19 €", "ano": "2027", "n": "bilheteria 20 € · até 31/12/2026: 18 €" },
+    { "o": "Visita livre depois das 14h, online", "v": "18 €", "ano": "2027", "n": "bilheteria 19 € · até 31/12/2026: 17 €" },
+    { "o": "Visita guiada", "v": "22 €", "ano": "2027" },
+    { "o": "Menores de 12 anos com adulto", "v": "grátis", "ano": "2027" },
+    { "o": "Só por fora, da avenida", "v": "grátis", "n": "fachada principal e pavilhão de entrada" }
+  ]
+}

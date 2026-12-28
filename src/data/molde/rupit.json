@@ -1,0 +1,37 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Dia inteiro", "s": "No passeio do guia, saída às 8h30", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Passeio grátis", "s": "Alguns estacionamentos e visitas guiadas são pagos", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Ônibus por Vic", "s": "Sagalés, com baldeação. O guia recomenda muito o carro", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não informado", "s": "O guia não tem esse dado", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Veja a previsão do tempo e o estado das trilhas. Em fins de semana, verifique estacionamento e condições de acesso." },
+    { "r": "Ordem do dia", "t": "Ponte suspensa e centro pela manhã, caminhada até o Salt de Sallent antes do almoço em Rupit, volta com parada em Vic se quiser." },
+    { "r": "Se chover", "t": "Não vá ao salto com piso molhado. Vic é a alternativa óbvia." },
+    { "r": "Com crianças", "t": "A vila sim. A trilha passa junto a falésias: só com crianças que obedeçam." },
+    { "r": "Trilhas", "t": "Leve água, respeite propriedades e rebanhos, não faça fogo e traga o lixo de volta. Acampar livremente não é permitido." },
+    { "r": "Atenção", "t": "A cascata depende da chuva dos dias anteriores e pode estar seca. Não chegue perto da borda do penhasco." }
+  ],
+  "guia": "É o que o guia sugere para um dia: ponte suspensa e centro, caminhada até o Salt de Sallent e almoço em Rupit.",
+  "grupos": [
+    { "id": "vila", "nome": "Na vila" },
+    { "id": "arredores", "nome": "Arredores" }
+  ],
+  "pontos": [
+    { "um": "A passarela pênsil na entrada do povoado, sobre o desfiladeiro da riera.", "g": "vila", "guia": "No passeio do guia" },
+    { "um": "Ladeiras de pedra e casas rústicas dos séculos XVI e XVII.", "g": "vila", "guia": "No passeio do guia: centro", "meta": "Cerca de uma hora", "avisos": ["Use calçado que não escorregue"] },
+    { "um": "A praça principal e a igreja barroca, lado a lado no miolo da vila.", "g": "vila", "meta": "Vinte minutos" },
+    { "um": "Ruínas no alto das rochas, onde o povoado começou.", "g": "vila", "meta": "Só se vê de baixo", "avisos": ["Não se pode visitar"] },
+    { "um": "A grande caminhada até a queda de mais de 100 metros.", "g": "arredores", "guia": "No passeio do guia: caminhada antes do almoço", "meta": "A pé · 3 km · 1h15 indo e voltando", "avisos": ["Borda de penhasco: mantenha distância"], "antes": "Sai do escritório de turismo, com 100 m de desnível. Voltando pela pista de Sant Joan de Fàbregues, conte 2h. Em emergência, 112.", "ir": "trilhas" },
+    { "um": "Os paredões do Collsacabra, vistos de mirantes a pé ou de carro.", "g": "arredores", "meta": "Santa Magdalena: circular de 3 km, cerca de 50 minutos" },
+    { "um": "Itinerários numerados que saem do escritório de turismo.", "g": "arredores", "meta": "De passeios de 50 minutos a caminhadas de meio dia" },
+    { "um": "O outro núcleo do município, com a igreja de Sant Andreu numa crista.", "g": "arredores", "meta": "A uns 2,5 km de Rupit · de carro ou a pé", "avisos": ["Área de campo: não entre em propriedades"] }
+  ],
+  "precos": [
+    { "o": "Passeio pelo centro", "v": "grátis" },
+    { "o": "Estacionamentos organizados", "v": "—", "n": "o guia não tem o preço" },
+    { "o": "Ônibus Sagalés", "v": "—", "n": "o guia não tem o preço" },
+    { "o": "Visitas guiadas e aventura", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

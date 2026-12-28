@@ -1,0 +1,27 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "2 h", "s": "Recomendação do guia", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Grátis", "s": "Gratuito para passear", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L3, Fontana", "s": "Ou ônibus 22, 24, 39, 114, 116 ou V17", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não precisa", "s": "Não é necessária reserva", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Melhor hora", "t": "A Plaça del Sol é especialmente animada no fim da tarde. De dia o bairro é animado; à noite as ruas estreitas ficam mais calmas." },
+    { "r": "Ordem do dia", "t": "Não precisa marcar nada: escolha uma praça, sente e depois caminhe até a próxima." }
+  ],
+  "datas": [
+    "A partir de 15 de agosto: Festa Major de Gràcia, cerca de uma semana, com ruas muito cheias."
+  ],
+  "pontos": [
+    { "um": "Praça animada, com casario do século XIX, bares e um relógio de sol.", "meta": "Melhor no fim da tarde" },
+    { "um": "O centro cívico do bairro, com a antiga prefeitura e a torre do relógio." },
+    { "um": "Praça de cafés junto à igreja de Sant Joan, com a fonte de Rute no centro." },
+    { "um": "Lojas independentes, galerias e restaurantes, a começar pela Carrer de Verdi." },
+    { "um": "Mesas nas praças e pequenos bares nas ruas entre elas, com tapas.", "meta": "Alguns têm música ao vivo nos fins de semana" },
+    { "um": "A principal festa do bairro, com ruas decoradas pelos vizinhos.", "meta": "Cerca de uma semana a partir de 15 de agosto", "avisos": ["Ruas muito cheias, sobretudo à noite"] }
+  ],
+  "precos": [
+    { "o": "Passear pelo bairro", "v": "grátis" }
+  ],
+  "abas": ["Metrô L3", "Ônibus"]
+}

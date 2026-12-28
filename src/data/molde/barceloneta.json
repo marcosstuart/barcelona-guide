@@ -1,0 +1,23 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "2 h", "s": "Meio dia com praia", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Grátis", "s": "Passear pelo bairro e pela praia não tem custo", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L4", "s": "Estação Barceloneta", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não precisa", "s": "Nos restaurantes, depende do estabelecimento", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Ordem do dia", "t": "A ordem a pé do guia começa no Port Vell, pelo metrô Barceloneta, e termina na escultura do peixe, com volta por Ciutadella | Vila Olímpica." }
+  ],
+  "pontos": [
+    { "um": "Praia urbana e tradicional, a poucos passos das ruas do bairro.", "meta": "Grátis" },
+    { "um": "Passeio largo com palmeiras entre a cidade e a praia." },
+    { "um": "Grade de ruas estreitas traçada no século XVIII para moradores do porto." },
+    { "um": "Arroz, suquets e a bomba, a tapa típica do bairro." },
+    { "um": "A parte mais antiga do porto, hoje área de passeio com barcos." },
+    { "um": "O grande peixe metálico feito para a Barcelona olímpica de 1992." },
+    { "um": "O edifício em forma de vela na ponta sul do bairro.", "meta": "Pode ser visto da praia ou do passeio marítimo" }
+  ],
+  "precos": [
+    { "o": "Bairro e praia", "v": "grátis" }
+  ]
+}

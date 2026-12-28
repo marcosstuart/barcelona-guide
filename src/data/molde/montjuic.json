@@ -1,0 +1,50 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Meio dia", "s": "Merece várias horas de visita", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Jardins grátis", "s": "Castelo 12 €, MNAC 12 €, teleférico 17,10 € ida e volta", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô + funicular", "s": "L2 ou L3 até Paral·lel, ou ônibus 150 da Plaça d’Espanya", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Castelo: site oficial", "s": "Ingresso online só lá, sem reembolso", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Ordem do dia", "t": "A ordem a pé do guia começa no MNAC, perto do metrô Espanya, e termina no Castelo de Montjuïc." },
+    { "r": "Subidas", "t": "O teleférico tem três estações: Parc de Montjuïc, ao lado do funicular; Mirador, onde para na descida; e Castell, no alto." },
+    { "r": "Reserva", "t": "Para museus, castelo e teleférico, consulte os sites oficiais. No MNAC, a gratuidade do primeiro domingo do mês pede reserva." },
+    { "r": "Atenção", "t": "O teleférico é pago à parte e não vale a passagem do metrô." }
+  ],
+  "datas": [
+    "25/12 e 1/1: castelo fechado.",
+    "25/12, 1/1 e 6/1: teleférico só das 10h às 14h30.",
+    "Sem datas de 2027: parada anual de manutenção do teleférico e do funicular."
+  ],
+  "grupos": [
+    { "id": "museus", "nome": "Museus e mais" },
+    { "id": "olimpico", "nome": "Olímpico" },
+    { "id": "arlivre", "nome": "Ao ar livre" }
+  ],
+  "pontos": [
+    { "um": "Fortaleza no alto do monte, com história militar e de prisão política.", "g": "museus", "meta": "12 € · 10h–18h (mar–out até 20h)", "antes": "Ingresso: 12 € (reduzido 8 €); grátis para menores de 16, aos domingos após as 15h e no primeiro domingo do mês. Online, só no site oficial." },
+    { "um": "A esplanada esportiva remodelada para os Jogos de 1992.", "g": "olimpico" },
+    { "um": "O estádio de 1929 que recebeu as cerimônias dos Jogos de 1992.", "g": "olimpico" },
+    { "um": "A arena do arquiteto japonês Arata Isozaki, inaugurada em 1990.", "g": "olimpico" },
+    { "um": "Edifício de Josep Lluís Sert dedicado à obra do artista catalão.", "g": "museus", "meta": "Cerca de 18 €", "antes": "Ingresso geral em torno de 18 €. Confirme preço e horário no site da fundação." },
+    { "um": "Terraços, fontes e áreas verdes, muitos desenhados para 1929.", "g": "arlivre", "meta": "Jardins públicos grátis · Jardim Botânico pago" },
+    { "um": "Cabines para subir ou descer com vista para o porto e a cidade.", "g": "arlivre", "meta": "17,10 € ida e volta online · 10h–18h", "antes": "Adulto, ida e volta: 17,10 € online. Das 10h às 18h; em 25/12, 1/1 e 6/1, das 10h às 14h30." },
+    { "um": "Jardins em patamares, com lagos, cascata e vista para o porto.", "g": "arlivre" },
+    { "um": "O museu no Palau Nacional, com arte catalã do românico até hoje.", "g": "museus", "meta": "12 € · grátis sábados após as 15h", "antes": "Entrada: 12 €. Grátis aos sábados a partir das 15h e no primeiro domingo do mês, com reserva." },
+    { "um": "Recinto que reproduz em escala real a arquitetura popular espanhola.", "g": "museus", "meta": "14,40 € online · 16 € no dia", "antes": "Adulto: 14,40 € comprando antes online, 16 € no dia." }
+  ],
+  "horarios": [
+    { "o": "Castelo", "v": "10h–18h", "n": "De 1/11 a 28/2. De março a outubro, até as 20h. Fecha em 25/12 e 1/1." },
+    { "o": "Teleférico", "v": "10h–18h", "n": "Em 25/12, 1/1 e 6/1: 10h–14h30." }
+  ],
+  "precos": [
+    { "o": "Jardins e espaços públicos", "v": "grátis" },
+    { "o": "Castelo", "v": "12 €", "n": "reduzido 8 €; grátis: menores de 16, dom. após 15h, 1º dom." },
+    { "o": "Teleférico, ida e volta, adulto", "v": "17,10 €", "ano": "2026", "n": "comprado online" },
+    { "o": "MNAC", "v": "12 €", "n": "grátis sábado após 15h e 1º domingo do mês, com reserva" },
+    { "o": "Fundação Joan Miró", "v": "cerca de 18 €" },
+    { "o": "Poble Espanyol, adulto", "v": "14,40 €", "ano": "online", "n": "16 € no dia" },
+    { "o": "Jardim Botânico", "v": "—", "n": "o guia não tem o preço" }
+  ],
+  "abas": ["Metrô + funicular", "Ônibus 150"]
+}

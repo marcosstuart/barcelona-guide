@@ -1,0 +1,48 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Dia inteiro", "s": "Por zona. Sant Pere de Rodes nunca no mesmo dia dos outros", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "5 € a 10,50 €", "s": "Por mosteiro. Conjunto da Rota do Cister: 18 €", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Carro recomendado", "s": "Para Sant Pere de Rodes não há conexão verificada", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Visitas guiadas", "s": "Santes Creus e Sant Pere de Rodes: direto no monumento", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Os mosteiros ficam longe uns dos outros: escolha antes de sair. Confirme horários e compre ingressos nos sites oficiais." },
+    { "r": "Ordem do dia", "t": "Poblet combina com a vila de Montblanc e Santes Creus com Valls. Sant Pere de Rodes, nunca no mesmo dia dos outros dois." },
+    { "r": "Melhor hora", "t": "Na igreja de Poblet, entre por volta do meio do dia, quando a luz é mais forte. Para os mirantes, venha em dia claro e conte com vento." },
+    { "r": "Trilhas", "t": "Encosta seca e exposta: calçado que segure bem, água, não sair das trilhas e não fazer fogo." },
+    { "r": "Com crianças", "t": "No alto do castelo de Verdera há precipícios: atenção com crianças." },
+    { "r": "Atenção", "t": "Verifique as regras de vestimenta, fotografia e acesso a espaços religiosos." }
+  ],
+  "datas": [
+    "Todo ano, 25 e 26/12, 1/1 e 6/1: os três mosteiros fecham.",
+    "O ano todo, às segundas não feriado: Santes Creus e Sant Pere de Rodes fecham."
+  ],
+  "pontos": [
+    { "um": "O coração da visita a um mosteiro fundado em 1150 e ainda habitado por monges.", "meta": "30 a 45 min" },
+    { "um": "As salas onde os monges se reuniam, comiam, dormiam e trabalhavam.", "meta": "Pelo menos 30 min", "antes": "A visita é feita com um aplicativo do mosteiro: leve fones." },
+    { "um": "Os túmulos dos reis da Coroa de Aragão, suspensos sobre dois arcos na igreja." },
+    { "um": "A muralha do século XIV, a Porta Real e o plano completo de um mosteiro de Cister.", "meta": "Volta por fora: 20 a 30 min" },
+    { "um": "Igreja austera e um claustro gótico cheio de figuras.", "meta": "Perto de 1 h" },
+    { "um": "Os reis da Coroa de Aragão que Santes Creus guardava antes de Poblet virar panteão." },
+    { "um": "As salas da rotina dos monges e a residência que os reis fizeram dentro do mosteiro.", "meta": "40 min a 1 h", "avisos": ["Antiga enfermaria não é visitável"] },
+    { "um": "O conjunto visto no meio das plantações e das colinas, à beira do rio Gaià.", "meta": "10 a 15 min" },
+    { "um": "Peça excepcional do românico catalão, feita para receber peregrinos.", "meta": "Cerca de 30 min" },
+    { "um": "Um mosteiro em degraus na encosta, com dois claustros, campanário e refeitório.", "meta": "Perto de 1 h", "avisos": ["Muitas escadas", "Sala capitular e sacristia fechadas"] },
+    { "um": "A torre de defesa, a vila de Santa Creu e o castelo de Verdera.", "meta": "De 15 min a mais de 1 h, conforme a escolha" },
+    { "um": "Vista para a costa ao norte do cabo de Creus, dos terraços ou de passeios curtos.", "meta": "Coll del Bosc: cerca de 15 min, caminho plano" },
+    { "um": "Caminhos curtos que saem da porta do mosteiro, dentro do parque do Cap de Creus.", "meta": "De 30 min a algumas horas", "ir": "trilhas" }
+  ],
+  "horarios": [
+    { "o": "Poblet, seg a sáb (15/9 a 14/6)", "v": "10h–12h30 · 15h–18h" },
+    { "o": "Poblet, domingos e feriados", "v": "10h30–12h30 · 15h–18h", "n": "De 15/9 a 14/6. Fecha 25-26/12, 1/1 e 6/1." },
+    { "o": "Santes Creus e Sant Pere, ter a sáb", "v": "10h–17h30", "n": "De outubro a abril. De maio a setembro, até 19h." },
+    { "o": "Santes Creus e Sant Pere, domingo", "v": "10h–15h", "n": "Também feriados. Fecham às segundas que não são feriado, 25-26/12, 1/1 e 6/1." }
+  ],
+  "precos": [
+    { "o": "Poblet", "v": "10,50 €", "ano": "2026", "n": "reduzida 7,50 €" },
+    { "o": "Santes Creus", "v": "7 €", "ano": "2026", "n": "reduzida 5 €" },
+    { "o": "Sant Pere de Rodes", "v": "7 €", "ano": "2026", "n": "durante obras cobra-se a reduzida, 5 €" },
+    { "o": "Conjunto da Rota do Cister", "v": "18 €", "ano": "2026" }
+  ],
+  "abas": ["La Plana + ônibus", "Tarragona + ônibus"]
+}

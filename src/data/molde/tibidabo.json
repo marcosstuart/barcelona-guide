@@ -1,0 +1,40 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Meio dia", "s": "Dia inteiro com o parque; só por fora, cerca de 20 min", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Por fora grátis", "s": "Parque completo 39 €. Só o funicular, ida e volta, 13,50 €", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Ônibus T2B ou T2C", "s": "Do metrô Vall d’Hebron ou da Plaça Kennedy, com ingresso", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não informado", "s": "O guia não tem esse dado", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Consulte horários, ingressos e acessos no site oficial. O parque é sazonal: confira o calendário antes de subir." },
+    { "r": "Trilhas", "t": "Há restrições de acesso ao parque de Collserola por causa da peste suína africana: confira o aviso antes de ir." }
+  ],
+  "datas": [
+    "Dezembro de 2026: parque aberto nos fins de semana e nos dias 7, 8, 22–24 e 28–30.",
+    "De 2 a 5 de janeiro: parque aberto.",
+    "25 e 26 de dezembro: área panorâmica fechada.",
+    "Depois de 5 de janeiro: o calendário consultado só lista área panorâmica e funicular, nos fins de semana a partir de 6 de fevereiro."
+  ],
+  "pontos": [
+    { "um": "Duas igrejas empilhadas, a cripta e o templo neogótico, no alto da montanha.", "meta": "Igreja grátis · elevador a partir de cerca de 8 €", "antes": "Entrar na igreja é de graça; o elevador para os terraços é pago à parte, a partir de cerca de 8 € no canal oficial de venda." },
+    { "um": "A figura de braços abertos que se enxerga de quase toda a cidade." },
+    { "um": "Um dos parques mais antigos da Europa, em níveis pela encosta, com autômatos.", "meta": "39 € completo · atrações a partir das 11h", "avisos": ["Sazonal: não abre todos os dias"], "antes": "Completo (mais de 1,20 m, com o funicular Cuca de Llum): 39 €; de 90 a 120 cm: 15,50 €; maiores de 60: 11,70 €." },
+    { "um": "A cidade inteira como um mapa, com o mar ao fundo, e as colinas do parque.", "meta": "Área panorâmica: entrada livre" },
+    { "um": "O avião vermelho sobre a encosta, a Talaia, a roda-gigante e o carrossel." },
+    { "um": "A torre de telecomunicações de Norman Foster, com mirante aberto ao público.", "meta": "7 € · cerca de dez min a pé do parque", "avisos": ["Fora do verão, confirme se abre"], "antes": "Ingresso geral 7 €. O site oficial anuncia abertura em julho e agosto, de quarta a domingo, no fim da tarde." }
+  ],
+  "horarios": [
+    { "o": "Atrações do parque", "v": "a partir das 11h", "n": "O guia não tem o horário de fechamento." },
+    { "o": "Torre de Collserola", "v": "qua–dom, fim da tarde", "n": "Julho e agosto. Fora do verão, confirme." }
+  ],
+  "precos": [
+    { "o": "Parque completo (mais de 1,20 m)", "v": "39 €", "n": "inclui o funicular Cuca de Llum" },
+    { "o": "Parque, de 90 a 120 cm", "v": "15,50 €" },
+    { "o": "Parque, maiores de 60", "v": "11,70 €" },
+    { "o": "Área panorâmica", "v": "grátis", "n": "atrações a 4 € cada" },
+    { "o": "Funicular, ida e volta", "v": "13,50 €" },
+    { "o": "Elevador dos terraços da igreja", "v": "a partir de cerca de 8 €" },
+    { "o": "Torre de Collserola", "v": "7 €" }
+  ],
+  "abas": ["T2C, Pl. Kennedy", "T2B, Vall d’Hebron"]
+}

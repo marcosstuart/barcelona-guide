@@ -39,6 +39,8 @@ export type PageHeaderProps = {
   /** Quantidade em cada aba da seção, pelo endereço da aba */
   counts?: Record<string, number>
   actions?: ActionsProps
+  /** Fichas de lugar: o quadro das quatro respostas, antes das ações */
+  facts?: ReactNode
   children?: ReactNode
 }
 
@@ -59,7 +61,7 @@ export function Actions({ id, title, trip, maps, anchor, first }: ActionsProps) 
 }
 
 /** Cabeçalho único: voltar e trilha, foto de capa, título, subtítulo, crédito e ações. */
-export function PageHeader({ title, kicker, sub, tag, rating, crumbs, backTo, photo, cover, counts, actions, children }: PageHeaderProps) {
+export function PageHeader({ title, kicker, sub, tag, rating, crumbs, backTo, photo, cover, counts, actions, facts, children }: PageHeaderProps) {
   const navigate = useNavigate()
   const { key, pathname } = useLocation()
   const path = pathname.replace(/\/+$/, '') || '/', tabs = tabsOf(path)
@@ -89,6 +91,7 @@ export function PageHeader({ title, kicker, sub, tag, rating, crumbs, backTo, ph
         {rating && <p className="ph-rating">{rating}</p>}
         {photo && <Credit photo={photo} />}
         {tabs && <nav className="seg" aria-label="Abas da seção">{tabs.map(t => <Link key={t.to} to={t.to} aria-current={t.to === path ? 'page' : undefined}>{t.label}{n?.[t.to] != null && <small>{n[t.to]}</small>}</Link>)}</nav>}
+        {facts}
         {actions && <Actions {...actions} />}
         {children}
       </div>

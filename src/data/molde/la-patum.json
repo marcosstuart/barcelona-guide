@@ -1,0 +1,45 @@
+{
+  "quadro": [
+    { "r": "Quando", "b": "Maio ou junho", "s": "Semana de Corpus Christi; em 2027, fim de maio", "para": "informacoes" },
+    { "r": "Onde", "b": "Berga", "s": "Centro antigo e Plaça de Sant Pere", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Rua grátis", "s": "Alguns espaços podem ter ingresso ou controle de lotação", "para": "informacoes" },
+    { "r": "Reservar", "b": "Hospedagem", "s": "Com antecedência; confirme o acesso aos atos centrais", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Confira o programa oficial: os horários mudam a cada edição. Combine antes a volta noturna." },
+    { "r": "Melhor hora", "t": "Na primeira vez, comece por um ato diurno: há luz para ver trajes e coreografias. À noite o fogo domina e a praça aperta muito." },
+    { "r": "Onde ficar para ver", "t": "Nas Maces e Guites, assista um pouco afastado na primeira vez: a multidão se abre e se fecha de repente." },
+    { "r": "Com crianças", "t": "A Patum infantil, na sexta, tem figuras menores conduzidas por crianças." },
+    { "r": "Atenção", "t": "Nos Plens: roupa velha de algodão, manga e calça compridas, sapato fechado, lenço e chapéu. Sem mochila, carrinho de bebê ou vidro." }
+  ],
+  "datas": [
+    "25 de maio de 2027: Patum de la Llar.",
+    "26, 27 (Corpus), 29 e 30 de maio de 2027: Patum.",
+    "28 de maio de 2027: Patum Infantil."
+  ],
+  "grupos": [
+    { "id": "figuras", "nome": "Figuras" },
+    { "id": "momentos", "nome": "Momentos" }
+  ],
+  "pontos": [
+    { "um": "Cortejos das comparsas pelo centro antigo, parando para saltar.", "g": "momentos", "meta": "Quarta, ao meio-dia e à noite; sábado", "antes": "A primeira é na quarta, véspera de Corpus, ao meio-dia e à noite. No sábado há outra, por percurso diferente, que termina em Tirabols." },
+    { "um": "O tambor grande, presente em todos os atos, e as figuras ao som da cobla.", "g": "figuras" },
+    { "um": "O primeiro salt: a batalha entre turcos e cavaleiros cristãos.", "g": "figuras", "avisos": ["Chegue cedo para pegar bom lugar"] },
+    { "um": "Diabos com maças e bestas com fogo que avançam sobre o público.", "g": "figuras", "avisos": ["Cabeça e braços cobertos"] },
+    { "um": "Os momentos solenes: a dança lenta da águia e as valsas dos gigantes.", "g": "figuras" },
+    { "um": "Cerca de cem diabos saltam com petardos, de luzes apagadas.", "g": "momentos", "meta": "Só na Patum completa, à noite", "avisos": ["Roupa de algodão e cabeça coberta"] },
+    { "um": "O final, em que gigantes, guites e público pulam juntos na praça.", "g": "momentos", "avisos": ["Praça passa da capacidade"] },
+    { "um": "De dia há luz para trajes e coreografias; à noite o fogo domina.", "g": "momentos", "meta": "De quarta a domingo", "antes": "Meio-dia na quinta de Corpus e no domingo, sem Plens. Patum completa na quinta e no domingo à noite. Patum infantil na sexta." }
+  ],
+  "horarios": [
+    { "o": "Passadas", "v": "quarta e sábado", "n": "Na quarta, ao meio-dia e à noite." },
+    { "o": "Patum de lluïment", "v": "qui e dom, meio-dia", "n": "No domingo, depois da missa." },
+    { "o": "Patum completa", "v": "qui e dom, noite" },
+    { "o": "Patum infantil", "v": "sexta", "n": "Passada de manhã, lluïment ao meio-dia e versão completa à tarde." }
+  ],
+  "precos": [
+    { "o": "Atos de rua", "v": "grátis" },
+    { "o": "Áreas específicas", "v": "—", "n": "podem exigir ingresso; o guia não tem o preço" },
+    { "o": "Ônibus a Berga", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

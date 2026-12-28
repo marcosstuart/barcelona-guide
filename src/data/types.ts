@@ -57,6 +57,24 @@ export type Sight = {
   /** Imperdíveis dentro do item (brinquedos, salas, trilhas, obras), cada um com texto e foto próprios */
   highlights?: { name: string; text: string[]; photo?: string | null }[]
 }
+/** O que o molde novo da ficha acrescenta (src/data/molde/<ficha>.json): o quadro do alto, as dicas, e a linha curta de cada ponto de "O que ver".
+ *  Só arruma o que o guia já diz; não traz fato novo. `pontos` segue a ordem da lista da ficha (place.see e depois os extras). */
+export type MoldeLinha = { o: string; v: string; ano?: string; n?: string }
+export type MoldePonto = { um: string; /** grupo, para o filtro */ g?: string; /** "No passeio do guia" */ guia?: string; meta?: string; avisos?: string[]; /** horário, preço e reserva do ponto */ antes?: string; /** seção para onde o botão do ponto leva */ ir?: 'trilhas' | 'como-chegar' }
+export type Molde = {
+  quadro: { r: string; b: string; s?: string; para?: string }[]
+  dicas?: { r: string; t: string }[]
+  /** Aviso "Atenção às datas", uma linha por caso */
+  datas?: string[]
+  /** Explica o filtro "Passeio do guia" */
+  guia?: string
+  grupos?: { id: string; nome: string }[]
+  pontos: MoldePonto[]
+  horarios?: MoldeLinha[]
+  precos?: MoldeLinha[]
+  /** Nome curto de cada opção de transporte, na ordem de transport.json */
+  abas?: string[]
+}
 /** Ponto acrescentado à ficha, fora da lista original de "O que ver": traz a própria linha de apresentação. */
 export type ExtraSight = Omit<Sight, 'see'> & { line: string }
 export type SightFile = { place: string; items: Sight[]; extras?: ExtraSight[] }

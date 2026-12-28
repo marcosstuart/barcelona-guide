@@ -1,0 +1,45 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "2 h", "s": "Melhor no fim da tarde e à noite", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Passear é grátis", "s": "Museu Picasso 14 € online; museus e atrações são pagos", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L4 ou L1", "s": "Jaume I, Barceloneta ou Arc de Triomf", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não para passear", "s": "Museus e atrações: consulte os respectivos sites", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Melhor hora", "t": "O bairro é especialmente interessante no fim da tarde e à noite." },
+    { "r": "Ordem do dia", "t": "A ordem a pé do guia começa no Museu Picasso, por Jaume I, e termina no Parc de la Ciutadella, com volta por Arc de Triomf." },
+    { "r": "Reserva", "t": "Informações e reservas do El Born Centre de Cultura: 93 256 68 50." },
+    { "r": "Atenção", "t": "O Museu Picasso e o El Born Centre de Cultura fecham às segundas." }
+  ],
+  "datas": [
+    "Segundas, 1/1, 1/5, 24/6 e 25/12: El Born Centre de Cultura fechado.",
+    "26/12 e 6/1: El Born Centre de Cultura fecha às 14h.",
+    "Segundas: Museu Picasso fechado."
+  ],
+  "grupos": [
+    { "id": "visitas", "nome": "Visitas" },
+    { "id": "ruas", "nome": "Ruas e praças" }
+  ],
+  "pontos": [
+    { "um": "Igreja gótica erguida pelos próprios moradores do bairro marítimo.", "g": "visitas", "meta": "Culto sem cobrança · visita e terraços pagos" },
+    { "um": "Passeio curto e largo entre a basílica e o antigo mercado.", "g": "ruas" },
+    { "um": "Antigo mercado de ferro sobre as ruínas da cidade anterior a 1714.", "g": "visitas", "meta": "Entrada grátis · sítio com guia 4,20 €", "avisos": ["Fecha às segundas"], "antes": "Entrar é grátis. Sítio arqueológico só com visita guiada: 4,20 € (reduzido 2,90 €). Exposições: 3 €." },
+    { "um": "A coleção da juventude e formação do pintor, em cinco palácios.", "g": "visitas", "meta": "14 € online (2026) · 15 € na bilheteria", "avisos": ["Fecha às segundas"], "antes": "Grátis para menores de 18; entrada grátis às quintas das 16h às 19h e no primeiro domingo do mês, com reserva." },
+    { "um": "Rua de antigos palácios, endereço da elite por séculos.", "g": "ruas", "avisos": ["Pátio do Dalmases nem sempre aberto"] },
+    { "um": "Jardim público no lugar da antiga fortaleza de Filipe V.", "g": "visitas", "meta": "Poucos minutos a pé" },
+    { "um": "Ateliês, lojas independentes e bares de ruas com nomes de ofícios.", "g": "ruas" },
+    { "um": "Respiros entre as ruelas, com mesas ao ar livre diante da basílica.", "g": "ruas" }
+  ],
+  "horarios": [
+    { "o": "El Born Centre de Cultura", "v": "ter–sáb 10h–19h", "n": "De novembro a fevereiro; de março a outubro até 20h. Domingos e feriados, 10h–20h. Fecha às segundas." }
+  ],
+  "precos": [
+    { "o": "Passear pelo bairro", "v": "grátis" },
+    { "o": "El Born Centre de Cultura, entrada", "v": "grátis" },
+    { "o": "Sítio arqueológico, visita guiada", "v": "4,20 €", "n": "reduzido 2,90 €" },
+    { "o": "Exposições do El Born", "v": "3 €" },
+    { "o": "Museu Picasso, coleção e exposições", "v": "14 €", "ano": "online, 2026", "n": "15 € na bilheteria; menores de 18 não pagam" },
+    { "o": "Santa Maria del Mar, visita e terraços", "v": "—", "n": "o guia não tem o preço" }
+  ],
+  "abas": ["Metrô L4", "Metrô L1"]
+}

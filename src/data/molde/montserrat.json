@@ -1,0 +1,58 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Dia inteiro", "s": "No passeio do guia, saída às 8h30", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Recinto grátis", "s": "Cremalheira 15 €, trem à parte. Trono 12 €, museu 12 €", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Trem + cremalheira", "s": "Cerca de 1 h 20 desde a Plaça Espanya", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Trono da Virgem", "s": "Ingresso com hora marcada", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "O trem se divide em dois ramais e a parada muda conforme você use o teleférico (Aeri) ou o trem de cremalheira. Escolha antes de sair." },
+    { "r": "Ordem do dia", "t": "Basílica cedo, antes dos grupos; depois mirantes, museu e almoço; montanha à tarde." },
+    { "r": "Se chover", "t": "Basílica e museu. Com neblina não há vistas: vale a pena adiar." },
+    { "r": "Com crianças", "t": "Bom: teleférico e trem de cremalheira são metade da festa." },
+    { "r": "Subidas", "t": "A mais fácil: Camí dels Degotalls (dificuldade baixa). Na Santa Cova a volta sobe cerca de 115 m, e o funicular está parado." },
+    { "r": "Trilhas", "t": "Confirme o estado dos caminhos e a previsão do tempo." }
+  ],
+  "datas": [
+    "Natal e verão: a Escolania está de férias.",
+    "Sem data de volta: funicular da Santa Cova, fora de serviço.",
+    "De 11/1 a 4/2/2027: teleférico fechado para revisão.",
+    "De 11/1 a 12/2/2027: funicular de Sant Joan fechado para revisão."
+  ],
+  "guia": "É o que o guia sugere para um dia, no passeio «Montserrat»: basílica cedo, mirantes e museu, e à tarde o funicular de Sant Joan ou a Santa Cova.",
+  "grupos": [
+    { "id": "santuario", "nome": "Santuário" },
+    { "id": "alto", "nome": "Do alto" },
+    { "id": "ape", "nome": "A pé" }
+  ],
+  "pontos": [
+    { "um": "A igreja do santuário e a imagem da padroeira da Catalunha.", "g": "santuario", "guia": "No passeio do guia", "meta": "Trono da Virgem 12 €, com hora marcada", "antes": "Basílica: 7h–20h. Para ver a imagem de perto (Trono da Virgem): 8h–10h30 e 12h–18h25, com ingresso de hora marcada, 12 € online ou 14 € na bilheteria. Pode haver fila." },
+    { "um": "Onde vivem os monges e os meninos do coro.", "g": "santuario", "meta": "Dá para ver por fora · grátis" },
+    { "um": "Caravaggio, El Greco, Monet e antiguidades do Egito.", "g": "santuario", "guia": "No passeio do guia, se você se interessar", "meta": "12 € · 10h–17h45", "antes": "Aberto das 10h às 17h45. Ingresso: 12 € (reduzido 10 €)." },
+    { "um": "Os relevos de Rebull, o claustro gótico e o São Jorge de Subirachs.", "g": "santuario", "meta": "Grátis" },
+    { "um": "A capela na encosta, no lugar onde a lenda diz que a imagem foi achada.", "g": "ape", "guia": "No passeio do guia: opção de caminhada à tarde", "meta": "A pé · 55 min ida e volta desde a estação do funicular", "avisos": ["Volta em subida: cerca de 115 m", "Funicular parado"], "ir": "trilhas" },
+    { "um": "Sobe à parte alta do maciço; de lá saem as trilhas.", "g": "alto", "guia": "No passeio do guia", "meta": "17,75 € ida e volta", "avisos": ["Parado de 11/1 a 12/2/2027"] },
+    { "um": "Poupa o trecho mais inclinado do caminho da Santa Cova.", "g": "ape", "avisos": ["Fora de serviço até novo aviso"] },
+    { "um": "O ponto mais alto de Montserrat, a 1.236 m.", "g": "ape", "meta": "7 km · 2 h 30 · dificuldade moderada", "ir": "trilhas" },
+    { "um": "Degotalls, a cruz de Sant Miquel, as ermidas e a Santa Cova.", "g": "ape", "meta": "Degotalls: 50 min ida e volta · fácil", "ir": "trilhas" },
+    { "um": "O coro de meninos do mosteiro canta na basílica.", "g": "santuario", "meta": "Seg a sex às 13h, em período letivo", "avisos": ["Não canta aos sábados", "Férias no Natal e no verão"], "antes": "Em período letivo: Salve e Virolai às 13h, de segunda a sexta; vésperas às 18h45, de segunda a quinta; domingos e feriados religiosos às 12h e às 18h45. Aos sábados não canta. Há férias no Natal e no verão: confirme antes de ir." },
+    { "um": "A chegada já é parte do passeio: duas vistas muito diferentes.", "g": "alto", "guia": "No passeio do guia: com crianças, é metade da festa", "meta": "15 € ida e volta, qualquer um dos dois (2026)", "ir": "como-chegar" },
+    { "um": "O «monte serrado»: as formas de rocha que dão nome à montanha.", "g": "alto", "meta": "Grátis · dá para ver de todo lado" }
+  ],
+  "horarios": [
+    { "o": "Basílica", "v": "7h–20h" },
+    { "o": "Trono da Virgem", "v": "8h–10h30 · 12h–18h25" },
+    { "o": "Museu", "v": "10h–17h45" },
+    { "o": "Escolania", "v": "seg–sex 13h · seg–qui 18h45 · dom 12h e 18h45", "n": "Em período letivo. Não canta aos sábados. Férias no Natal e no verão." }
+  ],
+  "precos": [
+    { "o": "Recinto e percursos a pé", "v": "grátis" },
+    { "o": "Trono da Virgem, com basílica", "v": "12 €", "ano": "online", "n": "14 € na bilheteria" },
+    { "o": "Museu", "v": "12 €", "n": "reduzido 10 €" },
+    { "o": "Cremalheira, ida e volta", "v": "15 €", "ano": "até 31/12/2026", "n": "só ida 9 € · em 2027: 15,55 € (ida 9,35 €)" },
+    { "o": "Teleférico (Aeri), ida e volta", "v": "15 €", "ano": "2026", "n": "só ida 10 €" },
+    { "o": "Funicular de Sant Joan, ida e volta", "v": "17,75 €", "ano": "2027" },
+    { "o": "Trem de Barcelona (FGC R5)", "v": "—", "n": "pago à parte; o guia não tem o preço" }
+  ],
+  "abas": ["Trem + cremalheira", "Trem + teleférico"]
+}

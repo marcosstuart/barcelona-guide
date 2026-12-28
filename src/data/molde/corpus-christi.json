@@ -1,0 +1,30 @@
+{
+  "quadro": [
+    { "r": "Quando", "b": "Maio ou junho", "s": "Data móvel; em 2027, 27 e 30 de maio", "para": "informacoes" },
+    { "r": "Onde", "b": "Barcelona e Sitges", "s": "Também Arbúcies, Sallent e outras localidades", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Quase todo grátis", "s": "Visitas a edifícios históricos e guiadas podem ser à parte", "para": "informacoes" },
+    { "r": "Reservar", "b": "Não informado", "s": "O guia não tem esse dado", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "A data muda todo ano. Confira o calendário, os pátios e fontes abertos e, fora de Barcelona, o programa municipal." },
+    { "r": "Melhor hora", "t": "Os tapetes duram pouco: vá cedo e caminhe pelas bordas, antes que a procissão passe por cima." },
+    { "r": "Ordem do dia", "t": "Em Barcelona, combine a procissão com um passeio pelos pátios com o ou com balla: tudo fica no Bairro Gótico." }
+  ],
+  "datas": [
+    "27 de maio de 2027: Corpus; programa de Barcelona de 2027 ainda não publicado.",
+    "4 a 7 de junho de 2026: última edição em Barcelona."
+  ],
+  "pontos": [
+    { "um": "Um ovo “dança” no jato de fontes enfeitadas de flores.", "meta": "Em geral grátis · pátios do Bairro Gótico", "antes": "Ver é rápido. Confira no programa do ano quais pátios abrem." },
+    { "um": "Desenhos de pétalas no chão e decorações que cobrem as ruas.", "avisos": ["Os tapetes duram pouco: vá cedo"] },
+    { "um": "O centro religioso da festa, com cortejo de gigantes, animais e danças.", "meta": "Quinta de Corpus ou domingo seguinte" },
+    { "um": "A festa mais conhecida pelos tapetes de flores, fácil de ir de trem.", "meta": "Pelo menos meio dia", "antes": "Tapetes prontos na manhã do domingo de Corpus; procissão no domingo à tarde." },
+    { "um": "Cortejo festivo pelo centro e procissão religiosa até a catedral.", "meta": "Domingo seguinte à quinta de Corpus", "antes": "Na quinta de Corpus há sardana na Plaça de Sant Jaume; no domingo à tarde os gigantes dançam ali." },
+    { "um": "Ruas enfeitadas em vilas do interior, fora do roteiro mais conhecido.", "avisos": ["Datas variam: confira o programa"], "antes": "Em Arbúcies, tapetes no domingo anterior a Corpus. Em Sallent, a noite da quarta de Corpus é o melhor momento." }
+  ],
+  "precos": [
+    { "o": "Fontes e tapetes", "v": "grátis", "n": "geralmente" },
+    { "o": "Edifícios históricos", "v": "—", "n": "algumas visitas têm condições próprias" },
+    { "o": "Atividades guiadas", "v": "—", "n": "podem ser pagas; o guia não tem o preço" }
+  ]
+}

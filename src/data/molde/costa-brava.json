@@ -1,0 +1,46 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Dois ou mais dias", "s": "Por zonas, com pernoite recomendado", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Praias grátis", "s": "Barco, caiaque, mergulho e museus são pagos à parte", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Trem ou ônibus", "s": "Varia por área. O guia recomenda muito o carro", "para": "como-chegar" },
+    { "r": "Reservar", "b": "No verão", "s": "Hospedagem e atividades náuticas, com antecedência", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Não é um destino único: escolha uma base ou monte um percurso de dois ou mais dias por diferentes zonas." },
+    { "r": "Reserva", "t": "No verão, reserve hospedagem e atividades náuticas com antecedência. Mergulho e barco: direto com operadores licenciados." },
+    { "r": "Trilhas", "t": "Verifique o trecho, o vento e o calor. Não saia com temporal de leste. Use calçado firme e leve água." },
+    { "r": "Com crianças", "t": "S'Agaró é indicado para famílias. Nas Medes, o barco com fundo de vidro deixa ver peixes sem se molhar." },
+    { "r": "Atenção", "t": "Estacionamento pode ser pago e limitado no verão. Confirme restrições de acesso a enseadas e espaços naturais." }
+  ],
+  "datas": [
+    "De 1/11/2026 a 2/1/2027: validade dos horários de ônibus informados; depois mudam.",
+    "Primeiro sábado de julho: cantata de habaneras em Calella de Palafrugell."
+  ],
+  "grupos": [
+    { "id": "vilas", "nome": "Vilas" },
+    { "id": "enseadas", "nome": "Enseadas" },
+    { "id": "mar", "nome": "Mar e trilhas" }
+  ],
+  "pontos": [
+    { "um": "Vila medieval amuralhada no alto de um promontório sobre o mar.", "g": "vilas", "meta": "Acesso livre · 1 a 2 horas até o farol", "antes": "A Vila Vella é de acesso livre. Museu do Farol: 3 € (reduzido 1,50 €)." },
+    { "um": "Vila branca numa baía cercada de montanhas, ligada a Dalí.", "g": "vilas", "meta": "Pelo menos meio dia", "antes": "Para visitar o interior da Casa-Museu Salvador Dalí, reserve o ingresso com antecedência." },
+    { "um": "O extremo leste da península, onde os Pireneus mergulham no mar.", "g": "mar", "meta": "Meio dia a um dia", "avisos": ["Evite dias de vento forte"] },
+    { "um": "Vila no alto de um morro, com castelo em ruínas e várias enseadas.", "g": "enseadas", "meta": "Um dia inteiro para a vila e duas enseadas" },
+    { "um": "Antigo porto de pescadores, com pequenas praias entre rochas.", "g": "enseadas", "meta": "A pé · 35 min o trecho urbano; meio dia com banho" },
+    { "um": "Baía em meia-lua com praia, porto e o farol no alto do monte.", "g": "enseadas", "meta": "A pé · cerca de 40 min de Calella ao alto de Sant Sebastià" },
+    { "um": "A menor e mais sossegada das três praias de Palafrugell.", "g": "enseadas", "meta": "Meio dia" },
+    { "um": "Duas vilas medievais de pedra no interior, sem praia.", "g": "vilas", "meta": "1 h 30 a 2 h em cada uma" },
+    { "um": "Cidade com porto pesqueiro em atividade, museu e caminho de ronda.", "g": "vilas", "meta": "Cerca de 1 h 30 o museu; meio dia a caminhada e a praia" },
+    { "um": "Uma cidade grega e uma romana, lado a lado e diante do mar.", "g": "vilas", "meta": "2 a 3 horas", "antes": "Quase tudo é a céu aberto: leve chapéu e água." },
+    { "um": "Pequeno arquipélago protegido, com vida marinha para ver de barco.", "g": "mar", "meta": "Meio dia · de barco desde l'Estartit", "avisos": ["Há zona restrita: não conte desembarcar"] },
+    { "um": "Trilhas estreitas junto ao mar, em trechos para escolher pelo preparo.", "g": "mar", "meta": "De passeios planos de meia hora a trechos de montanha", "avisos": ["Não saia com temporal de leste"], "ir": "trilhas" },
+    { "um": "Grutas e enseadas que em boa parte só se alcançam pela água.", "g": "mar", "meta": "Passeio guiado · 2 a 3 horas", "antes": "Confira a previsão de vento antes de reservar, sobretudo no norte." }
+  ],
+  "precos": [
+    { "o": "Praias e muitos caminhos costeiros", "v": "grátis" },
+    { "o": "Tossa: Vila Vella", "v": "grátis" },
+    { "o": "Tossa: Museu do Farol", "v": "3 €", "n": "reduzido 1,50 €" },
+    { "o": "Ônibus a Tossa de Mar, ida", "v": "14,35 €", "ano": "consulta para 28/12/2026" },
+    { "o": "Barco, caiaque, mergulho e museus", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

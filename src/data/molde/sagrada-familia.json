@@ -1,0 +1,47 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "1 h 30–2 h", "s": "Mais 30 min com torres. Só por fora, cerca de 20 min", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "26 € adulto", "s": "Com torres 36 €. Menores de 11 grátis", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L2 ou L5", "s": "Desça na estação Sagrada Família", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Só pela internet", "s": "Compre antes de ir", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Os ingressos são vendidos só pela internet. Compre antes de ir, no site oficial." },
+    { "r": "Melhor hora", "t": "A luz muda de cor: tons azulados da manhã do lado da Natividade, alaranjados do entardecer do lado da Paixão." },
+    { "r": "Subidas", "t": "Nas torres, sobe-se de elevador e um trecho a pé; a descida é por escada em caracol muito estreita, com mais de 300 degraus." },
+    { "r": "Atenção", "t": "Pense bem nas torres se tiver problema de mobilidade, coração ou vertigem." }
+  ],
+  "datas": [
+    "25 e 26 dez., 1 e 6 jan.: horário reduzido, das 9h às 14h."
+  ],
+  "grupos": [
+    { "id": "fachadas", "nome": "Fachadas" },
+    { "id": "dentro", "nome": "Por dentro" },
+    { "id": "torres", "nome": "Torres e museu" }
+  ],
+  "pontos": [
+    { "um": "A primeira fachada concluída, sobre o nascimento de Jesus.", "g": "fachadas", "meta": "Vista da praça, por fora: grátis" },
+    { "um": "Formas angulares e esculturas dramáticas sobre os últimos momentos de Cristo.", "g": "fachadas", "meta": "Vista da praça, por fora: grátis" },
+    { "um": "A futura entrada principal, sobre o caminho para Deus.", "g": "fachadas", "avisos": ["Fachada ainda em construção"] },
+    { "um": "Colunas que se ramificam como árvores e dão a sensação de uma floresta.", "g": "dentro" },
+    { "um": "Tons azuis e verdes de um lado, vermelhos e laranjas do outro.", "g": "dentro" },
+    { "um": "O altar de pórfiro sob o baldaquino, na cabeceira da basílica.", "g": "dentro" },
+    { "um": "Arquitetura vista de perto e vistas sobre a cidade, conforme o ingresso.", "g": "torres", "meta": "Ingresso com torres: 36 € · mais 30 min", "avisos": ["Descida em escada estreita, 300+ degraus"], "antes": "Só com ingresso que inclui torres: 36 €. A visita é nas torres da Natividade ou da Paixão." },
+    { "um": "Modelos, desenhos e explicações sobre a construção e as ideias de Gaudí.", "g": "torres" }
+  ],
+  "horarios": [
+    { "o": "Nov.–fev., seg. a sáb.", "v": "9h–18h" },
+    { "o": "Nov.–fev., domingo", "v": "10h30–18h" },
+    { "o": "Março e outubro", "v": "até 19h" },
+    { "o": "Abr.–set.", "v": "até 20h", "n": "sábado até 18h" },
+    { "o": "25–26 dez., 1 e 6 jan.", "v": "9h–14h" }
+  ],
+  "precos": [
+    { "o": "Adulto", "v": "26 €" },
+    { "o": "Menores de 30 e estudantes", "v": "24 €" },
+    { "o": "Idosos", "v": "21 €" },
+    { "o": "Menores de 11", "v": "grátis" },
+    { "o": "Com torres", "v": "36 €" },
+    { "o": "Só por fora", "v": "grátis", "n": "fachadas da Natividade e da Paixão e torres, das praças" }
+  ]
+}

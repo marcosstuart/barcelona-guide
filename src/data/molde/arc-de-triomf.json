@@ -1,0 +1,17 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "15 a 30 min", "s": "Recomendação do guia", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Grátis", "s": "Visita exterior", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L1", "s": "Estação Arc de Triomf", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não precisa", "s": "Não é necessária reserva", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Atenção", "t": "O lugar recebe corridas e eventos: em alguns dias a vista pode estar ocupada por estruturas." }
+  ],
+  "pontos": [
+    { "um": "Arco de 30 metros em tijolo vermelho, entrada da Exposição Universal de 1888.", "meta": "Grátis" },
+    { "um": "Frisos sobre a indústria, a agricultura, o comércio e as artes, e doze figuras aladas." },
+    { "um": "O Passeig de Lluís Companys, bulevar largo que liga o arco ao parque.", "meta": "Caminhada plana e curta" },
+    { "um": "Um eixo largo e livre para enquadrar o monumento inteiro, dos dois lados." }
+  ]
+}

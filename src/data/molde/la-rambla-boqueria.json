@@ -1,0 +1,41 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "1 h", "s": "Recomendação do guia", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Grátis", "s": "Passeio e mercado grátis; comida e bebida pagas", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L3", "s": "Desça em Liceu, saída La Rambla / Boqueria", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não precisa", "s": "Não é necessária reserva", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Atenção", "t": "A Rambla cheia é conhecida pelos batedores de carteira: fique atento à bolsa e ao celular." }
+  ],
+  "datas": [
+    "Até fevereiro de 2027 (previsão): obras da Plaça de Catalunya ao Portal de Santa Madrona.",
+    "Em geral aos domingos: a Boqueria fecha.",
+    "Em 27/12/2026 e 3/1/2027: a Boqueria abre excepcionalmente."
+  ],
+  "grupos": [
+    { "id": "mercado", "nome": "Mercado" },
+    { "id": "rambla", "nome": "Na Rambla" },
+    { "id": "porto", "nome": "Até o porto" }
+  ],
+  "pontos": [
+    { "um": "Mais de 300 bancas de produtos, sob cobertura metálica.", "g": "mercado", "meta": "Grátis · seg a sáb, 8h–20h30", "avisos": ["Em geral fecha aos domingos"], "antes": "Segunda a sábado, 8h–20h30, com aberturas excepcionais perto do Natal. Cada banca pode ter horário próprio." },
+    { "um": "Balcões e bares que cozinham com os produtos frescos do mercado.", "g": "mercado", "meta": "Comida e bebida pagas" },
+    { "um": "O teatro de ópera da cidade, com a fachada original de 1847.", "g": "rambla", "avisos": ["Sem visitas guiadas no momento"] },
+    { "um": "Mosaico redondo de Joan Miró no piso, para ser pisado.", "g": "rambla", "meta": "Grátis" },
+    { "um": "Fonte-luminária de ferro onde a torcida do Barça comemora títulos.", "g": "rambla" },
+    { "um": "Floristas, pintores, músicos e estátuas vivas ao longo do passeio.", "g": "rambla", "meta": "Ao fotografar, o costume é contribuir" },
+    { "um": "Coluna no fim da Rambla, com elevador até um mirante sob a estátua.", "g": "porto", "meta": "7,50 € · 8h30–14h30", "antes": "Subida: 7,50 € (4,50 € reduzido), das 8h30 às 14h30, segundo o portal de turismo da cidade. Há outros horários em outros guias: confira antes." },
+    { "um": "A parte mais antiga do porto, hoje um passeio à beira d'água.", "g": "porto", "meta": "Passeio grátis" }
+  ],
+  "horarios": [
+    { "o": "Boqueria", "v": "8h–20h30", "n": "Segunda a sábado. Cada banca pode ter horário próprio" },
+    { "o": "Mirante da Coluna de Colombo", "v": "8h30–14h30", "n": "Há outros horários em outros guias: confira" }
+  ],
+  "precos": [
+    { "o": "Passear pela Rambla", "v": "grátis" },
+    { "o": "Visitar o mercado", "v": "grátis", "n": "comida e bebida são pagas" },
+    { "o": "Mirante da Coluna de Colombo", "v": "7,50 €", "n": "4,50 € reduzido" },
+    { "o": "Aquàrium e Museu de História", "v": "—", "n": "pagos; o guia não tem o preço" }
+  ]
+}

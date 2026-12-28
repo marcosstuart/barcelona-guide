@@ -1,0 +1,29 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "30–45 min", "s": "Para percorrer os terraços", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Grátis", "s": "Teleférico e castelo, se combinar, são pagos", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô + funicular", "s": "L2 ou L3 até Paral·lel; depois funicular e a pé", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não precisa", "s": "Não é necessária reserva", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Funicular e teleférico costumam parar algumas semanas por ano para revisão, em geral no começo do ano: confira antes de ir." },
+    { "r": "Ordem do dia", "t": "Para combinar: chegue de teleférico (pago), visite o castelo (também pago) e desça pelos jardins." },
+    { "r": "Subidas", "t": "A encosta é muito íngreme, com escadas de pedra. Há também canteiros em rampa suave que evitam os degraus." }
+  ],
+  "pontos": [
+    { "um": "Do primeiro nível, o jardim se abre para o porto e o mar." },
+    { "um": "Patamares ajardinados ligados por escadas de pedra e rampas suaves." },
+    { "um": "A fonte em cascata de Carles Buïgas e o piso em mosaico de Tharrats." },
+    { "um": "Cada patamar mostra um recorte diferente do porto e da cidade." },
+    { "um": "A fortaleza a poucos passos, no alto, e os jardins da montanha.", "meta": "Castelo 12 € · reduzido 8 €" }
+  ],
+  "horarios": [
+    { "o": "Jardins, 1/11 a 31/3", "v": "10h–19h", "n": "Todos os dias." },
+    { "o": "Jardins, 1/4 a 31/10", "v": "10h–21h", "n": "Todos os dias; fecha ao anoitecer." }
+  ],
+  "precos": [
+    { "o": "Mirante e jardins", "v": "grátis" },
+    { "o": "Castelo de Montjuïc", "v": "12 €", "n": "reduzido 8 €" },
+    { "o": "Teleférico de Montjuïc", "v": "—", "n": "pago; o guia não tem o preço aqui" }
+  ]
+}

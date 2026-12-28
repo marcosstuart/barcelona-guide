@@ -1,0 +1,49 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Dia inteiro", "s": "No passeio do guia, ônibus das 9h15 e volta às 18h55", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Vila e praias grátis", "s": "Farol 3 €. Ônibus 14,35 € a ida", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Ônibus direto", "s": "1 h 20 desde a Estació del Nord. Não há trem", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Vila Vella sem reserva", "s": "Na alta temporada, reserve estacionamento e passeios no mar", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Compre a passagem com antecedência, confira o horário do dia e confirme se o centro do farol está aberto." },
+    { "r": "Se chover", "t": "Fraco com chuva. Resta o pequeno museu do farol; melhor mudar de dia." },
+    { "r": "Com crianças", "t": "Muito bom: praia e castelo juntos. Na Mar Menuda há uma piscininha rasa e calma entre as rochas." },
+    { "r": "Subidas", "t": "Na Vila Vella há subida e pedra irregular: use calçado firme." },
+    { "r": "Trilhas", "t": "No camí de ronda há trechos expostos na falésia: não saia do caminho. Leve água, chapéu e sola aderente." }
+  ],
+  "datas": [
+    "Fim de 2026: Museu Municipal fechado para obras, sem data de reabertura.",
+    "De 1/11/2026 a 2/1/2027: horário de ônibus informado. A partir de 3/1, consulte."
+  ],
+  "guia": "É o que o guia sugere para um dia: Vila Vella de manhã, Es Codolar, almoço de peixe e, à tarde, praia ou um trecho do Camí de Ronda.",
+  "grupos": [
+    { "id": "vila", "nome": "Vila Vella" },
+    { "id": "praias", "nome": "Praias" },
+    { "id": "passeios", "nome": "Passeios" }
+  ],
+  "pontos": [
+    { "um": "O bairro murado sobre o cabo, com torres, portão duplo e ruas estreitas.", "g": "vila", "guia": "No passeio do guia: muralhas e ruínas da igreja", "meta": "Grátis · 2 a 3 h" },
+    { "um": "Três torres mais altas e vistas sobre a praia, a vila e a costa.", "g": "vila", "meta": "Cerca de 1 h" },
+    { "um": "No ponto mais alto do cabo, com centro sobre os faróis do Mediterrâneo.", "g": "vila", "guia": "No passeio do guia", "meta": "3 € (reduzido 1,50 €) · cerca de 1 h", "antes": "Confirme antes se o centro está aberto." },
+    { "um": "A praia principal, de areia grossa, em frente ao centro e aos pés do cabo.", "g": "praias", "meta": "Grátis", "avisos": ["Muito cheia no verão"] },
+    { "um": "Enseada pequena entre a muralha e os rochedos, de água geralmente clara.", "g": "praias", "guia": "No passeio do guia", "meta": "Grátis" },
+    { "um": "Rochedos avermelhados, uma piscininha natural e mergulho no extremo norte da baía.", "g": "praias", "meta": "De 1 h a meio dia" },
+    { "um": "A trilha do litoral, entre praias, pinheiros e falésias.", "g": "passeios", "guia": "No passeio do guia: opção à tarde", "meta": "Cala Pola: 6,6 km · cerca de 2 h · fácil", "ir": "trilhas" },
+    { "um": "Achados de uma vila romana e os artistas europeus dos anos 1930.", "g": "vila", "meta": "Cerca de 1 h", "avisos": ["Fechado para obras no fim de 2026"] },
+    { "um": "Paredões, grutas e enseadas vistas do mar, em barcos com fundo de vidro.", "g": "passeios", "meta": "Pago · de 1 h a meio dia", "avisos": ["Depende de mar calmo"] },
+    { "um": "As ruas que descem até a praia, com o antigo bairro de pescadores de Sa Roqueta.", "g": "passeios", "meta": "1 a 2 h" }
+  ],
+  "horarios": [
+    { "o": "Vila Vella", "v": "o ano todo", "n": "Acesso livre." },
+    { "o": "Museu Municipal", "v": "fechado", "n": "Obras de reforma. Data de reabertura por confirmar." },
+    { "o": "Ônibus de Barcelona", "v": "9h15 · 10h45 · 12h · 17h30 · 20h30", "n": "13h30 só dias úteis. De 1/11/2026 a 2/1/2027." },
+    { "o": "Último ônibus de volta", "v": "18h55", "n": "Chega às 20h15. O das 15h25, só em dias úteis." }
+  ],
+  "precos": [
+    { "o": "Centro, muralhas e praias", "v": "grátis" },
+    { "o": "Centro do farol", "v": "3 €", "ano": "2026", "n": "reduzido 1,50 €" },
+    { "o": "Ônibus de Barcelona, só ida", "v": "14,35 €", "ano": "28/12/2026" },
+    { "o": "Passeios de barco", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

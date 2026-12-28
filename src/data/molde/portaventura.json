@@ -1,0 +1,50 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Dia inteiro", "s": "No passeio do guia, saída de casa às 8h", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "A partir de 50 €", "s": "PortAventura Park, adulto, 1 dia, online", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Trem R17 ou RT2", "s": "Cerca de 1 h 25 de Sants no R17 direto, poucos horários", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Site oficial", "s": "Ou ingresso trem + parque na Rodalies, até 6/1/2027", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Atenção", "t": "Um parque por dia. Juntar Ferrari Land encurta os dois." },
+    { "r": "Antes de sair", "t": "Há obras frequentes na linha ao sul de Barcelona: confira os avisos da Rodalies e o horário do trem. Confirme o calendário de abertura." },
+    { "r": "Ordem do dia", "t": "Montanhas-russas mais procuradas na abertura, almoço cedo, zonas temáticas e shows depois, repetir o favorito no fim." },
+    { "r": "Se chover", "t": "Várias atrações param. Mude de dia." },
+    { "r": "Com crianças", "t": "É para elas. Veja antes as alturas mínimas de cada atração." }
+  ],
+  "datas": [
+    "De 20/11/2026 a 6/1/2027: temporada de Natal no PortAventura Park.",
+    "Fora da temporada quente: o parque aquático Caribe não abre.",
+    "Setembro de 2026: último show FiestAventura; o novo, de 2027, ainda não tem data."
+  ],
+  "guia": "No passeio do guia, montanhas-russas na abertura, almoço cedo, zonas temáticas, espetáculos e atrações de água, e volta à tarde.",
+  "grupos": [
+    { "id": "parques", "nome": "Parques" },
+    { "id": "programa", "nome": "Programação" },
+    { "id": "apoio", "nome": "Comer e dormir" }
+  ],
+  "pontos": [
+    { "um": "O parque principal, uma volta por mundos temáticos do Mediterrâneo ao Far West.", "g": "parques", "guia": "No passeio do guia: zonas temáticas à tarde", "meta": "A partir de 50 € online · dia inteiro", "antes": "Online, 1 dia, adulto: a partir de 50 €; 2 parques a partir de 55 €." },
+    { "um": "As grandes atrações de intensidade que dão fama ao parque.", "g": "parques", "guia": "No passeio do guia: comece por elas na abertura", "meta": "Altura mínima costuma ser 1,40 m" },
+    { "um": "Shows e desfile que mudam conforme a temporada.", "g": "programa", "guia": "No passeio do guia: à tarde" },
+    { "um": "Parque separado e menor, de velocidade e simuladores com tema italiano.", "g": "parques", "meta": "A partir de 24 € online · algumas horas", "antes": "Online, 1 dia, adulto: a partir de 24 €. Precisa de ingresso que o inclua." },
+    { "um": "Parque aquático com tema caribenho, toboáguas e rio lento.", "g": "parques", "meta": "Ingresso próprio", "avisos": ["Só abre na temporada quente"] },
+    { "um": "SésamoAventura e brinquedos infantis espalhados pelas outras áreas.", "g": "programa" },
+    { "um": "Comida no clima de cada área, de bufê chinês a churrasco, e lojas.", "g": "apoio", "guia": "No passeio do guia: almoço cedo, antes da fila" },
+    { "um": "Halloween, Natal e Carnaval mudam a decoração e os shows do parque.", "g": "programa", "meta": "Natal: 20/11/2026 a 6/1/2027", "avisos": ["Filas maiores em fins de semana"] },
+    { "um": "Hospedagem dentro do complexo, para quem quer juntar dois dias.", "g": "apoio" }
+  ],
+  "horarios": [
+    { "o": "Trem R17 direto, ida", "v": "8h15 · 10h15 · 12h15", "n": "Saídas da Estação de França." },
+    { "o": "Último R17 direto de volta", "v": "21h41", "n": "De Salou-PortAventura. Horário de 8 jun. 2026." },
+    { "o": "Parques", "v": "—", "n": "o horário varia; confira o calendário oficial" }
+  ],
+  "precos": [
+    { "o": "PortAventura Park, adulto", "v": "a partir de 50 €", "ano": "online" },
+    { "o": "Ferrari Land, adulto", "v": "a partir de 24 €", "ano": "online" },
+    { "o": "2 parques, adulto", "v": "a partir de 55 €", "ano": "online" },
+    { "o": "Trem ida e volta + entrada", "v": "51,95 €", "ano": "até 6/1/2027", "n": "reduzido 46,95 €" },
+    { "o": "Caribe Aquatic Park", "v": "—", "n": "o guia não tem o preço" }
+  ],
+  "abas": ["R17 direto", "Regional + RT2"]
+}

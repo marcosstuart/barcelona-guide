@@ -1,0 +1,27 @@
+{
+  "quadro": [
+    { "r": "Quando", "b": "23 de abril", "s": "É dia útil na cidade", "para": "informacoes" },
+    { "r": "Onde", "b": "Toda a Catalunha", "s": "Em Barcelona, a maior concentração é no Eixample", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Passear é grátis", "s": "Livros e rosas são pagos, com preços variáveis", "para": "informacoes" },
+    { "r": "Reservar", "b": "Não para passear", "s": "Alguns eventos e portas abertas pedem inscrição", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Consulte a programação de autores e atividades. Vá de metrô e a pé." },
+    { "r": "Melhor hora", "t": "Para escolher livros com calma, vá pela manhã. O meio da tarde é o período mais lotado." },
+    { "r": "Ordem do dia", "t": "Escolha um ou dois autores, veja onde e quando assinam e monte o passeio em volta disso." },
+    { "r": "Com crianças", "t": "Em 2026, o Passeig de Sant Joan e o de Lluís Companys concentraram quadrinhos, literatura infantil e bancas para famílias." },
+    { "r": "Atenção", "t": "As ruas centrais ficam muito cheias: planeje horários e deslocamentos." }
+  ],
+  "datas": [
+    "Em 2027: zonas e programa ainda por confirmar.",
+    "Em 2026: a Rambla ficou sem bancas de livros por causa de obras."
+  ],
+  "pontos": [
+    { "um": "O costume do dia: presentear com um livro e uma rosa, em bancas por toda a cidade.", "meta": "Ao menos meio dia" },
+    { "um": "Bancas próprias com lançamentos, autores convidados e livros em muitos idiomas.", "meta": "1 a 2 h" },
+    { "um": "Escritores se revezam nas bancas para assinar livros, em horários curtos.", "meta": "Cerca de 1 h por autor", "avisos": ["Filas longas para nomes populares"] },
+    { "um": "O coração da festa, numa grande área sem carros entre Eixample e centro antigo.", "meta": "A pé · 3 a 4 h" },
+    { "um": "Sacadas com a bandeira catalã, rosas e dragões, leituras e música na rua.", "antes": "As rosas da Casa Batlló se veem da calçada; entrar na casa é outra visita, paga." },
+    { "um": "Portas abertas em prédios como a Prefeitura e o Palau de la Generalitat.", "meta": "1 a 2 h por visita, com fila", "avisos": ["Alguns pedem inscrição antecipada"], "antes": "A programação e as regras mudam a cada ano." }
+  ]
+}

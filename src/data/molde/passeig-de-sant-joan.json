@@ -1,0 +1,20 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "45 min–1 h", "s": "Recomendação do guia", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Grátis", "s": "Passeio ao ar livre", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L1 ou L2", "s": "Desça em Arc de Triomf (L1) ou Tetuan (L2)", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não precisa", "s": "Não é necessária reserva", "para": "informacoes" }
+  ],
+  "pontos": [
+    { "um": "Avenida larga de plátanos, com faixa livre para quem caminha.", "meta": "Grátis" },
+    { "um": "Terraços sob as árvores e nas esquinas chanfradas do Eixample.", "meta": "Consumo à parte" },
+    { "um": "O Palau Macaya e outras construções de destaque ao longo da avenida." },
+    { "um": "A Plaça de Tetuan é a pausa verde, com o monumento ao Doutor Robert.", "meta": "Grátis" },
+    { "um": "O trajeto completo, em linha reta, até a parte baixa de Gràcia.", "meta": "Grátis · metrô nas pontas e no meio" },
+    { "um": "Bares com mesas na calçada, como o Bar Oller, aberto desde 1928." }
+  ],
+  "precos": [
+    { "o": "Passeio", "v": "grátis" }
+  ],
+  "abas": ["Metrô L1", "Metrô L2"]
+}

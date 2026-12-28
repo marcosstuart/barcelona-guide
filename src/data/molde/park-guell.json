@@ -1,0 +1,41 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "1 h 30 a 2 h", "s": "Recomendação do guia", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "18 € na monumental", "s": "13,50 € de 7 a 12 e acima de 65. Há áreas gratuitas", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L3", "s": "Lesseps ou Vallcarca e cerca de 20 min a pé", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Compra antecipada", "s": "No site oficial. Entrada com hora marcada, sem reentrada", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Compre o ingresso no site oficial. Você pode entrar até 30 minutos após o horário marcado; não há reentrada." },
+    { "r": "Melhor hora", "t": "Para as vistas, prefira dias de boa visibilidade." },
+    { "r": "Subidas", "t": "O Turó de les Tres Creus tem subida com escadas: vá com calçado firme." },
+    { "r": "Atenção", "t": "O espaço em volta do Drac, na escadaria, é disputado: tenha paciência para a foto." }
+  ],
+  "datas": [
+    "Dezembro de 2026: Casa-Museu Gaudí temporariamente fechada, sem data de reabertura."
+  ],
+  "grupos": [
+    { "id": "entrada", "nome": "Entrada" },
+    { "id": "praca", "nome": "Praça" },
+    { "id": "alto", "nome": "Morro acima" }
+  ],
+  "pontos": [
+    { "um": "A entrada monumental, com escadaria dupla, fontes e dois pavilhões.", "g": "entrada" },
+    { "um": "A salamandra de trencadís no meio da escadaria, emblema do parque.", "g": "entrada" },
+    { "um": "86 colunas que sustentam a praça, pensadas como mercado do condomínio.", "g": "entrada" },
+    { "um": "A grande esplanada artificial, pensada para espetáculos ao ar livre.", "g": "praca" },
+    { "um": "O banco de cerâmica e vidro que serpenteia por cerca de 150 metros.", "g": "praca" },
+    { "um": "Três viadutos de pedra bruta que acompanham o relevo do morro.", "g": "alto" },
+    { "um": "A casa onde Gaudí viveu, erguida como modelo do loteamento.", "g": "alto", "meta": "Ingresso separado do parque", "avisos": ["Fechada em dezembro de 2026"], "antes": "Sem data de reabertura anunciada; dá para vê-la por fora." },
+    { "um": "Vistas sobre Barcelona, da praça ou do alto do Turó de les Tres Creus.", "g": "alto", "avisos": ["Subida com escadas"] }
+  ],
+  "horarios": [
+    { "o": "Entradas turísticas", "v": "9h30–17h30", "n": "Com hora marcada. Pode variar conforme a época." }
+  ],
+  "precos": [
+    { "o": "Zona monumental, adulto", "v": "18 €", "ano": "2026" },
+    { "o": "De 7 a 12 anos e maiores de 65", "v": "13,50 €", "ano": "2026" },
+    { "o": "De 0 a 6 anos", "v": "grátis", "n": "com ingresso obrigatório" },
+    { "o": "Casa-Museu Gaudí", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

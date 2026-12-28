@@ -1,0 +1,62 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Dia inteiro", "s": "No passeio do guia, trem às 9h e volta às 17h", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Centro grátis", "s": "Catedral e Sant Feliu 7,50 €. Museu 6 €, banhos 3 €", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Trem até Girona", "s": "39–46 min em AVE/AVANT; cerca de 1 h 30 no regional", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Catedral online", "s": "Reserve ingressos em datas de grande demanda", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Ordem do dia", "t": "Pontes do Onyar, Catedral e Sant Feliu, Call e museu, almoço no Barri Vell e muralhas do norte para o sul, até perto da estação." },
+    { "r": "Se chover", "t": "Catedral, museu dos judeus e banhos árabes. Deixe as muralhas." },
+    { "r": "Com crianças", "t": "Bom, mas com muitas escadas. Carrinho de bebê só na parte baixa." },
+    { "r": "Subidas", "t": "A escadaria da catedral tem 90 degraus. Nas muralhas há escadas, trechos estreitos e quase nenhuma sombra: vá com calçado firme." },
+    { "r": "Reserva", "t": "No Temps de Flors, reserve hospedagem e trens com antecedência, chegue cedo e conte com filas." },
+    { "r": "Atenção", "t": "Volta: o último regional R11 sai por volta das 21h20; a alta velocidade acaba mais cedo e muda com o dia. Confira a sua data." }
+  ],
+  "datas": [
+    "25/12, 1/1 e Sexta-feira Santa: Catedral fechada.",
+    "Horas de culto extraordinário: Catedral fechada.",
+    "Normalmente em maio: Temps de Flors, com a cidade muito concorrida."
+  ],
+  "guia": "No passeio do guia, um dia: pontes do Onyar, Catedral e Sant Feliu, Call e museu dos judeus e, à tarde, as muralhas.",
+  "grupos": [
+    { "id": "monumentos", "nome": "Monumentos" },
+    { "id": "judaico", "nome": "Judaico" },
+    { "id": "rio", "nome": "Rio e ruas" },
+    { "id": "temas", "nome": "Flores, séries" }
+  ],
+  "pontos": [
+    { "um": "A igreja no alto da cidade antiga, com escadaria de 90 degraus.", "g": "monumentos", "guia": "No passeio do guia: às 11h", "meta": "7,50 € com Sant Feliu · reduzido 5 €", "antes": "7,50 € com a Basílica de Sant Feliu (reduzido 5 €; menores de 16 anos 1,50 €; menores de 8 grátis). Há venda online no site oficial." },
+    { "um": "Uma nave única de 22,98 metros, a mais larga do gótico.", "g": "monumentos", "guia": "No passeio do guia: na visita à Catedral" },
+    { "um": "O antigo bairro judaico, de ruas estreitas, escadas e pátios medievais.", "g": "judaico", "guia": "No passeio do guia: às 12h45", "meta": "Grátis" },
+    { "um": "O cotidiano e o legado da comunidade judaica medieval, no meio do Call.", "g": "judaico", "guia": "No passeio do guia: às 12h45", "meta": "6 € · reduzido 3 €", "antes": "Terça a sábado, 10h–18h (julho e agosto até as 19h); domingo, segunda e feriados, 10h–14h. 6 € (reduzido 3 €; grátis no primeiro domingo do mês)." },
+    { "um": "Caminho sobre o muro, com vista para os telhados, a catedral e as colinas.", "g": "monumentos", "guia": "No passeio do guia: às 15h30", "meta": "Grátis", "avisos": ["Escadas e trechos estreitos"] },
+    { "um": "As fachadas coloridas que descem até a água, retrato mais conhecido da cidade.", "g": "rio", "guia": "No passeio do guia: às 10h15", "meta": "Grátis" },
+    { "um": "Passarela de ferro vermelho feita em 1877 pela empresa de Gustave Eiffel.", "g": "rio", "guia": "No passeio do guia: pontes do Onyar", "meta": "Grátis" },
+    { "um": "Principal igreja da cidade antes da catedral, com oito sarcófagos romanos.", "g": "monumentos", "guia": "No passeio do guia: com a Catedral", "meta": "7,50 € com a Catedral · reduzido 5 €" },
+    { "um": "Antigo mosteiro românico que abriga o museu de arqueologia.", "g": "monumentos" },
+    { "um": "Banhos românicos do fim do século XII, no modelo dos do norte da África.", "g": "monumentos", "meta": "3 € · reduzido 1 €" },
+    { "um": "A rua de comércio junto ao rio e a praça neoclássica de arcadas.", "g": "rio", "meta": "Grátis" },
+    { "um": "Subida e escadarias até Sant Martí Sacosta e o convento de Sant Domènec.", "g": "rio", "meta": "Grátis" },
+    { "um": "O maior parque urbano da Catalunha, com alamedas de plátanos.", "g": "rio" },
+    { "um": "Locais do centro antigo usados na sexta temporada de Game of Thrones.", "g": "temas" },
+    { "um": "Exposição anual que enche ruas, monumentos e pátios de flores.", "g": "temas", "meta": "Uma vez por ano, normalmente em maio" }
+  ],
+  "horarios": [
+    { "o": "Catedral, 1/11 a 14/3", "v": "seg–sáb 10h–16h30", "n": "domingo 12h–16h30" },
+    { "o": "Catedral, 15/3–14/6 e 16/9–31/10", "v": "seg–sex 10h–17h30", "n": "sábado 10h–18h30; domingo 12h–17h30" },
+    { "o": "Catedral, 15/6 a 15/9", "v": "seg–sex 10h–18h30", "n": "sábado 10h–19h30; domingo 12h–18h30" },
+    { "o": "Museu de História dos Judeus", "v": "ter–sáb 10h–18h", "n": "julho e agosto até 19h; dom., seg. e feriados 10h–14h" }
+  ],
+  "precos": [
+    { "o": "Centro, pontes e muralhas", "v": "grátis" },
+    { "o": "Catedral e Sant Feliu", "v": "7,50 €", "ano": "2026", "n": "reduzido 5 €; menores de 16, 1,50 €; menores de 8 grátis" },
+    { "o": "Conjunto episcopal, combinado", "v": "12 €", "ano": "online" },
+    { "o": "Museu de História dos Judeus", "v": "6 €", "ano": "2026", "n": "reduzido 3 €; grátis no 1º domingo do mês" },
+    { "o": "Banhos Árabes", "v": "3 €", "ano": "2026", "n": "reduzido 1 €" },
+    { "o": "Trem regional, ida", "v": "a partir de 8,95 €" },
+    { "o": "Trem AVANT, ida", "v": "17,40 €" },
+    { "o": "Trem AVE, ida", "v": "a partir de 36,50 €" }
+  ],
+  "abas": ["AVE ou AVANT", "Regional R11"]
+}

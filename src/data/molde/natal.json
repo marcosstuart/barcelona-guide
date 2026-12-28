@@ -1,0 +1,41 @@
+{
+  "quadro": [
+    { "r": "Quando", "b": "Dezembro a 5/1", "s": "Fira de Santa Llúcia: 27 nov. a 23 dez. 2026", "para": "informacoes" },
+    { "r": "Onde", "b": "Toda a Catalunha", "s": "Em Barcelona, a feira fica na Avinguda de la Catedral", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Mercados grátis", "s": "Compras, comidas e alguns espetáculos são pagos", "para": "informacoes" },
+    { "r": "Reservar", "b": "Restaurantes", "s": "E atividades especiais na época natalina", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Confirme datas, programação oficial e horários dos mercados e cortejos de cada edição." },
+    { "r": "Onde ficar para ver", "t": "Na Cavalcada de Reis, escolha um trecho e chegue cedo, com agasalho. Verifique percurso e zonas reservadas." },
+    { "r": "Com crianças", "t": "Procurar o caganer num presépio é um bom jogo." }
+  ],
+  "datas": [
+    "De 27 de novembro a 23 de dezembro de 2026: Fira de Santa Llúcia.",
+    "Último fim de semana de novembro: luzes acesas e abertura do presépio municipal.",
+    "De 21/12 a 5/1: Feira de Reis, na Gran Via.",
+    "31/12: desfile de L’Home dels Nassos.",
+    "5/1: Cavalcada de Reis; 6/1: presentes e tortell de Reis.",
+    "Até 2/2: presépios montados."
+  ],
+  "grupos": [
+    { "id": "rua", "nome": "Feiras e rua" },
+    { "id": "tradicoes", "nome": "Tradições" },
+    { "id": "mesa", "nome": "Mesa e cena" }
+  ],
+  "pontos": [
+    { "um": "A feira de Natal mais tradicional da cidade, diante da catedral.", "g": "rua", "meta": "27 nov. a 23 dez. 2026 · ao menos 1 h" },
+    { "um": "Do presépio municipal aos presépios vivos percorridos a pé.", "g": "tradicoes", "meta": "Montados até 2/2" },
+    { "um": "O tronco com rosto que as crianças alimentam e batem para ganhar doces.", "g": "tradicoes", "meta": "A partir de 8/12" },
+    { "um": "A figurinha agachada do presépio, que se crê trazer sorte para o ano.", "g": "tradicoes" },
+    { "um": "A chegada dos Reis Magos, com desfile pelas ruas.", "g": "rua", "meta": "5/1, à noite", "avisos": ["Percurso de 2027 a confirmar"], "antes": "Em Barcelona, os Reis chegam de barco ao Moll de la Fusta à tarde e depois desfilam. Percurso e horários saem a cada ano." },
+    { "um": "Ruas acesas, bom circuito a pé depois de visitar a feira.", "g": "rua", "meta": "Passeio grátis · a partir do fim de novembro" },
+    { "um": "A rosca de Reis, com fava e figurinha, além de torrons e neules.", "g": "mesa", "meta": "Tortell no dia 6/1" },
+    { "um": "Teatro popular, corais e o desfile do homem dos narizes.", "g": "mesa", "meta": "Agenda da prefeitura muda todo ano" }
+  ],
+  "precos": [
+    { "o": "Mercados e cortejos", "v": "grátis" },
+    { "o": "Figuras, presentes e comidas", "v": "—", "n": "pagos; o guia não tem o preço" },
+    { "o": "Alguns espetáculos e atividades", "v": "—", "n": "podem exigir ingresso" }
+  ]
+}

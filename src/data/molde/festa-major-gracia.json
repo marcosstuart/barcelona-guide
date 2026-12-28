@@ -1,0 +1,34 @@
+{
+  "quadro": [
+    { "r": "Quando", "b": "Meados de agosto", "s": "Em 2026, de 15 a 21; datas de 2027 ainda não publicadas", "para": "informacoes" },
+    { "r": "Onde", "b": "Bairro de Gràcia", "s": "Ruas e praças; o centro é a Plaça de la Vila", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Ruas grátis", "s": "Shows, atividades e bancas podem ter custo", "para": "informacoes" },
+    { "r": "Reservar", "b": "Não precisa", "s": "Para visitar as ruas", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Pegue o mapa e o programa oficiais: a lista de ruas, os temas e os horários mudam todo ano." },
+    { "r": "Melhor hora", "t": "De dia você vê melhor os detalhes e enfrenta menos gente; à noite há luzes e música." },
+    { "r": "Com crianças", "t": "Melhor de manhã e no começo da tarde, antes da lotação." },
+    { "r": "Onde ficar para ver", "t": "Praças como a del Sol recebem shows. Chegue antes da atração que quer ver, porque o espaço é pequeno." },
+    { "r": "Atenção", "t": "Não se sente nas mesas dos jantares de rua sem convite ou inscrição. No correfoc, vá coberto se quiser chegar perto." }
+  ],
+  "datas": [
+    "14 de agosto (em 2026): discurso de abertura, na véspera da festa.",
+    "15 de agosto: o dia forte, festa da Assunção.",
+    "16 de agosto: homenagem a Sant Roc."
+  ],
+  "pontos": [
+    { "um": "Os moradores transformam cada rua ou praça num cenário com tema próprio.", "meta": "Grátis · 3 a 4 horas" },
+    { "um": "Um júri premia as melhores ruas durante a própria festa.", "meta": "Anúncio na Plaça de la Vila · meia hora" },
+    { "um": "Shows e bailes nas ruas e praças, do fim da tarde até a noite.", "meta": "Reserve a noite" },
+    { "um": "Gigantes, castellers, diabos e bestas de fogo do próprio bairro.", "meta": "1 a 2 horas por ato", "antes": "O dia forte é 15 de agosto. O calendário exato dos outros atos sai no programa do ano." },
+    { "um": "Brincadeiras, oficinas e refeições para todas as idades.", "meta": "Meio dia" },
+    { "um": "As pequenas praças onde sentar entre uma rua e outra e ver os atos.", "meta": "Meia hora em cada" },
+    { "um": "Refeições coletivas das comissões de rua e bares muito concorridos." }
+  ],
+  "precos": [
+    { "o": "Passear pelas ruas decoradas", "v": "grátis" },
+    { "o": "Castells, gigantes e correfocs na rua", "v": "grátis" },
+    { "o": "Concertos, atividades e bancas", "v": "—", "n": "podem ter custos variáveis" }
+  ]
+}

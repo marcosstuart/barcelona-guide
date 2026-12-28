@@ -1,0 +1,54 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "1 a 2 noites", "s": "Pernoite recomendado; no mínimo um dia inteiro", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Passeio grátis", "s": "Casa Dalí 15,50 €; em julho e agosto 18,50 €", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Ônibus Sarfa", "s": "Da Estació del Nord, cerca de 2 h 45. Carro é recomendado", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Casa-Museu Dalí", "s": "Obrigatório com antecedência; capacidade limitada", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Reserve a Casa-Museu e retire o ingresso meia hora antes, sob pena de cancelamento sem reembolso. Na alta temporada, reserve também a hospedagem." },
+    { "r": "Melhor hora", "t": "O passeio pela orla fica melhor com a luz do fim de tarde. No verão, chegue cedo às praias." },
+    { "r": "Atenção", "t": "No Cap de Creus há vento, sol e quase nenhuma sombra: leve água, chapéu e calçado fechado. Com vento forte, evite a beira das falésias." },
+    { "r": "Trilhas", "t": "Siga a sinalização e confira o tempo antes. Evite as horas de sol forte e os dias de tramontana." }
+  ],
+  "datas": [
+    "De 7/1 a 11/2: Casa-Museu de Portlligat fechada.",
+    "Em 25/12 e 1/1: a Casa-Museu fecha.",
+    "De 1/7 a 13/9 (regra de 2026): sem carros e motos até o farol, das 9h30 às 21h30.",
+    "Entre 28/3 e 1/11 (2026): a estrada do farol também fecha em datas marcadas.",
+    "De 1/10 a 31/5: ônibus direto com ida e volta no dia só em fins de semana e feriados."
+  ],
+  "grupos": [
+    { "id": "vila", "nome": "Na vila" },
+    { "id": "dali", "nome": "Dalí" },
+    { "id": "natureza", "nome": "Mar e cabo" }
+  ],
+  "pontos": [
+    { "um": "Casas brancas, ruelas e a igreja no ponto mais alto da vila.", "g": "vila", "meta": "1 a 2 horas" },
+    { "um": "Calçadão à volta da água, com barcos e casas brancas refletidas.", "g": "vila", "meta": "Cerca de 1 a 2 horas" },
+    { "um": "Praias pequenas de cascalho e pedra, com água transparente.", "g": "vila" },
+    { "um": "A casa onde o pintor viveu e trabalhou com Gala, montada pelo casal.", "g": "dali", "meta": "15,50 € (18,50 € em jul. e ago.) · cerca de 1 hora", "avisos": ["Só com reserva antecipada", "Fechada de 7/1 a 11/2", "Sem acesso para cadeira de rodas"], "antes": "Reserva antecipada obrigatória; retire o ingresso meia hora antes. Reduzido 12 €; 14 € em julho e agosto." },
+    { "um": "Rochas esculpidas pelo vento no extremo leste da Península Ibérica.", "g": "natureza", "meta": "Meio dia no mínimo", "ir": "trilhas" },
+    { "um": "Farol do século XIX, no extremo oriental, com centro de informação.", "g": "natureza", "meta": "Reserve pelo menos uma hora", "avisos": ["Verão 2026: estrada fechada a carros"], "antes": "Em 2026, carros e motos não passavam de 1/7 a 13/9, das 9h30 às 21h30, nem em datas marcadas entre 28/3 e 1/11. Havia traslado pago desde o Corral d'en Morell." },
+    { "um": "Enseada fechada ao norte da vila, pintada muitas vezes por Dalí.", "g": "dali", "meta": "Reserve uma hora" },
+    { "um": "Barcos, caiaque, vela e mergulho para ver a costa a partir do mar.", "g": "natureza", "meta": "1 a 2 horas; mergulho ou caiaque, meio dia", "avisos": ["A tramontana cancela saídas"] },
+    { "um": "Cozinha de pescador: peixe e marisco do dia, arroz e ensopados.", "g": "vila", "meta": "Almoço de uma hora e meia" },
+    { "um": "Caminhadas pela costa, entre olivais, muros de pedra seca e o mar.", "g": "natureza", "meta": "Até o Far de Cala Nans: cerca de 3,5 km, 50 min de ida", "ir": "trilhas" }
+  ],
+  "horarios": [
+    { "o": "Casa-Museu: 1 a 6/1", "v": "10h30–18h", "n": "terça a domingo. Fecha em 1/1" },
+    { "o": "Casa-Museu: 12/2 a 31/3", "v": "10h30–18h", "n": "terça a domingo" },
+    { "o": "Casa-Museu: 1/4 a 14/6", "v": "10h30–18h", "n": "todos os dias" },
+    { "o": "Casa-Museu: 15/6 a 13/9", "v": "9h30–20h", "n": "todos os dias" },
+    { "o": "Casa-Museu: 14/9 a 31/10", "v": "10h30–18h", "n": "todos os dias" },
+    { "o": "Casa-Museu: 1/11 a 31/12", "v": "10h30–18h", "n": "terça a domingo. Fecha em 25/12" }
+  ],
+  "precos": [
+    { "o": "Passear na vila e na costa", "v": "grátis", "n": "muitos pontos" },
+    { "o": "Casa-Museu, setembro a junho", "v": "15,50 €", "n": "reduzido 12 €" },
+    { "o": "Casa-Museu, julho e agosto", "v": "18,50 €", "n": "reduzido 14 €" },
+    { "o": "Estacionamento na entrada da vila", "v": "—", "n": "pago; o guia não tem o preço" },
+    { "o": "Ônibus de Barcelona a Cadaqués", "v": "—", "n": "o guia não tem o preço" }
+  ],
+  "abas": ["Ônibus direto", "Trem + ônibus"]
+}

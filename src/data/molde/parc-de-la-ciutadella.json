@@ -1,0 +1,33 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "1–2 h", "s": "Recomendação do guia", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Grátis", "s": "Barcos no lago e Zoo são pagos", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L4 ou L1", "s": "Ciutadella | Vila Olímpica ou Arc de Triomf", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não precisa", "s": "Não é necessária reserva para o parque", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Atenção", "t": "Leve canga ou toalha, recolha o lixo e cuide dos seus pertences enquanto descansa." }
+  ],
+  "datas": [
+    "Em 2026, com conclusão prevista para 2027: Castell dels Tres Dragons em obras."
+  ],
+  "pontos": [
+    { "um": "Fonte monumental com esculturas, escadarias e um lago em dois níveis." },
+    { "um": "Lago com ilhotas, plantas, aves e passeio de barco a remo.", "meta": "Barco pago" },
+    { "um": "Caminhos com mais de cem espécies e um jardim geométrico.", "meta": "Grátis" },
+    { "um": "O antigo arsenal da Cidadela, hoje sede do Parlamento.", "avisos": ["O entorno pode ser fechado"], "antes": "Como é sede de um parlamento, o acesso ao entorno pode ser fechado em momentos de tensão política." },
+    { "um": "Castelo de tijolo modernista, feito para a Exposição Universal de 1888.", "avisos": ["Em obras: veja só por fora"] },
+    { "um": "Monumentos, bustos e um mamute em tamanho natural, ao ar livre." },
+    { "um": "Gramados e alamedas onde os moradores descansam e fazem piquenique.", "meta": "Zoo, no recinto: 23 € o adulto", "antes": "Zoo de Barcelona: 23 € o adulto e 13,90 € dos 3 aos 12 anos, grátis até 2 (preços consultados em dezembro de 2026)." }
+  ],
+  "horarios": [
+    { "o": "Parque", "v": "das 7h ao anoitecer", "n": "Todos os dias" }
+  ],
+  "precos": [
+    { "o": "Entrada no parque", "v": "grátis" },
+    { "o": "Aluguel de barcos no lago", "v": "—", "n": "o guia não tem o preço" },
+    { "o": "Zoo, adulto", "v": "23 €", "ano": "2026" },
+    { "o": "Zoo, de 3 a 12 anos", "v": "13,90 €", "ano": "2026", "n": "grátis até 2 anos" }
+  ],
+  "abas": ["Metrô L4", "Metrô L1"]
+}

@@ -1,0 +1,36 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "1 h 30", "s": "Só por fora, cerca de 10 min", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Cerca de 29 €", "s": "Adulto, modalidade Essential; por fora é grátis", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L3 ou L5", "s": "Desça em Diagonal", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não informado", "s": "Ingressos e horários no site oficial", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Confirme preço, horário e datas no site oficial: os valores do guia são estimativa." },
+    { "r": "Atenção", "t": "O piso do terraço tem muitos degraus: olhe onde pisa enquanto fotografa." }
+  ],
+  "datas": [
+    "De 26/12/2026 a 3/1/2027: horário até as 20h30, segundo sites não oficiais.",
+    "De 11 a 17/1/2027: fechado para manutenção, segundo sites não oficiais."
+  ],
+  "pontos": [
+    { "um": "Uma onda de pedra calcária com varandas de ferro retorcido.", "meta": "Grátis por fora · cerca de 10 min" },
+    { "um": "Pátio circular que leva luz e ar para dentro dos apartamentos." },
+    { "um": "O segundo pátio, elíptico, com entrada pela Carrer de Provença." },
+    { "um": "Apartamento montado como o de uma família burguesa do começo do século XX.", "meta": "No quarto andar" },
+    { "um": "Arcos de tijolo que sustentam o terraço e abrigam o Espai Gaudí." },
+    { "um": "Chaminés e torres de ventilação transformadas em esculturas.", "avisos": ["Piso com muitos degraus"] },
+    { "um": "Mostras temporárias no andar principal, antiga casa dos donos.", "meta": "Pode ter entrada separada" }
+  ],
+  "horarios": [
+    { "o": "Todos os dias", "v": "9h–18h30", "n": "De 2/11/2026 a 25/2/2027 (estimado)." },
+    { "o": "Sessões noturnas", "v": "19h–23h", "n": "De 2/11/2026 a 25/2/2027 (estimado)." }
+  ],
+  "precos": [
+    { "o": "Essential, adulto", "v": "29 €", "ano": "estimado" },
+    { "o": "Maiores de 65 e estudantes", "v": "22 €", "ano": "estimado" },
+    { "o": "De 12 a 17 anos", "v": "14,50 €", "ano": "estimado" },
+    { "o": "De 0 a 11 anos", "v": "grátis", "ano": "estimado" },
+    { "o": "Fachada, só por fora", "v": "grátis" }
+  ]
+}

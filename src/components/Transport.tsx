@@ -3,10 +3,12 @@ import carJson from '../data/car-times.json'
 import transportJson from '../data/practical/transport.json'
 import type { TransitOption } from '../data/types'
 import { verifiedOf } from '../region'
+import { transitIds } from '../transit-ids'
 import { roadTime } from '../roads'
 import { Notice } from './Notice'
 import type { InfoFact } from './PracticalInfo'
 import { TransitSteps } from './TransitSteps'
+import { Fontes, fontesDe } from './Molde'
 
 /** validity: período em que o horário vale, como a fonte o dá. timetable: data do horário publicado. validUntil: fim da validade.
  *  unclearDate: data guardada sem se saber se é a do horário ou a da consulta; não é data de verificação. */
@@ -16,11 +18,7 @@ type Transport = { class?: 1 | 2 | 3 | 4; works?: Fact; mode?: Fact; from?: Fact
 const transport = transportJson as unknown as Record<string, Transport>
 export const hasTransport = (id: string) => !!transport[id]
 
-/** Chaves de transport.json para as fichas cujo id não é o mesmo. */
-export const transitIds = (id: string) => ({
-  'la-molina-masella': ['la-molina'], 'vallter-port-del-comte': ['vallter', 'port-del-comte'], 'cap-de-creus-aiguamolls': ['cap-de-creus', 'aiguamolls'], mosteiros: ['poblet', 'santes-creus'], 'peratallada-pals': ['peratallada', 'pals'],
-  'costa-brava': ['tossa-de-mar', 'palamos', 'begur', 'l-escala'], 'la-patum': ['berga'], 'santa-tecla': ['tarragona'], 'carnaval-sitges': ['sitges'],
-} as Record<string, string[]>)[id] ?? [id]
+export { transitIds }
 
 const names: Record<string, string> = {
   montblanc: 'Montblanc', poblet: 'Poblet', 'santes-creus': 'Santes Creus', valls: 'Valls', besalu: 'Besalú', garrotxa: 'Garrotxa', peratallada: 'Peratallada', pals: 'Pals', vallter: 'Vallter', 'port-del-comte': 'Port del Comte',
@@ -109,10 +107,63 @@ export function TransportInfo({ id, car = true, children }: { id: string; car?: 
     </>
   )
 }
+/** Uma opção de transporte em passos: de onde sai, onde troca, onde desce. */
+export const Passos = ({ o }: { o: TransitOption }) => (
+  <ol className="md-steps">
+    <li><b>{o.from ?? 'De onde você estiver'}</b><small>{o.line}</small></li>
+    {o.via && <li><b>{o.via}</b></li>}
+    <li><b>Desça em {o.to ?? 'parada não confirmada'}</b>{o.lastLeg && <small>{o.lastLeg}</small>}</li>
+  </ol>
+)
+const tabela: [keyof Transport, string][] = [['duration', 'Duração'], ['frequency', 'Frequência'], ['changes', 'Baldeações'], ['local', 'No local'], ['price', 'Passagem']]
+
+/** Como chegar no molde das fichas: uma aba por opção (e uma para o carro), passos, caixa da última volta, passagem e fontes recolhidas.
+ *  `options` sozinho serve às atrações da cidade, que só têm a linha e a estação. */
+export function Ways({ id, options, abas, children }: { id?: string; options?: TransitOption[]; abas?: string[]; children?: ReactNode }) {
+  const t = id ? transport[id] : undefined
+  const opts = options ?? t?.options ?? []
+  const car = !!id && !!carTimes[id]
+  const tabs = [...opts.map((o, n) => ({ label: abas?.[n] ?? (opts.length > 1 ? `Opção ${n + 1}` : 'Transporte público'), o })), ...(car ? [{ label: 'De carro', o: undefined }] : [])]
+  if (car && wantsCar(id!)) tabs.unshift(tabs.pop()!)
+  const [tab, setTab] = useState(0)
+  if (!t && !opts.length) return <>{children}</>
+  const on = tabs[tab] ?? tabs[0], back = t?.lastReturn ? read(t.lastReturn) : undefined
+  const pending = t?.pending?.filter(p => p !== 'estacionamento' && p !== 'Estacionamento')
+  const facts = t ? tabela.flatMap(([k, label]) => { const f = t[k] as Fact | undefined; return f ? [{ label, o: read(f) }] : [] }) : []
+  return (
+    <>
+      {children}
+      {tabs.length > 1 && <div className="md-seg" role="group" aria-label="Como ir">{tabs.map((x, n) => <button key={x.label} type="button" aria-pressed={n === tab} onClick={() => setTab(n)}>{x.label}</button>)}</div>}
+      {on && !on.o && id ? <CarInfo ids={[id]} /> : (
+        <>
+          {t?.works && <Notice kind="atencao" title="Obras na linha">{read(t.works).text}</Notice>}
+          {on?.o && <Passos o={on.o} />}
+          {(back || on?.o?.back) && (
+            <div className="md-back">
+              <small>Última volta</small>
+              {back ? <b>{sentence(back)}</b> : <b>Confira o último horário na sua data</b>}
+              {on?.o?.back && <span>Volta: {on.o.back}</span>}
+              {back && <Dated f={back} />}
+            </div>
+          )}
+          {facts.length > 0 && <table className="md-kv md-l"><tbody>{facts.map(f => <tr key={f.label}><td>{f.label}</td><td>{sentence(f.o)}{f.label === 'Frequência' && <Dated f={f.o} />}</td></tr>)}</tbody></table>}
+        </>
+      )}
+      {!!pending?.length && <Notice kind="confirmar">{pending.map(p => p.replace(/[.\s]+$/, '')).join('; ')}.</Notice>}
+      <Fontes list={fontesDe([...opts.flatMap(o => Object.values(o.source)), ...facts.map(f => f.o.source), back?.source, t?.works ? read(t.works).source : undefined])} />
+    </>
+  )
+}
+/** Vários destinos numa ficha: cada um recolhido, com o mesmo molde dentro. */
+export const WaysList = ({ ids, abas, children }: { ids: string[]; abas?: string[]; children?: ReactNode }) => {
+  const list = ids.filter(hasTransport)
+  return list.length === 1 ? <Ways id={list[0]} abas={abas}>{children}</Ways> : <>{children}{list.map(k => <Point key={k} title={names[k] ?? k} more="Ver ida e volta"><Ways id={k} /></Point>)}</>
+}
+
 /** Um destino entre vários: recolhido, abre no clique. */
-export const Point = ({ title, children }: { title: string; children: ReactNode }) => (
+export const Point = ({ title, more = 'Ver como chegar', children }: { title: string; more?: string; children: ReactNode }) => (
   <details className="point">
-    <summary><h3>{title}</h3><span className="sight-more"><span className="when-closed">Ver como chegar</span><span className="when-open">Fechar</span></span></summary>
+    <summary><h3>{title}</h3><span className="sight-more"><span className="when-closed">{more}</span><span className="when-open">Fechar</span></span></summary>
     {children}
   </details>
 )

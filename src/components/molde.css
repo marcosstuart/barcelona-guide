@@ -1,0 +1,104 @@
+/* Molde das fichas (mock aprovado em 28/12/2026). Três níveis de título, um rótulo pequeno, uma caixa de aviso, fontes recolhidas. */
+.md-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; max-width: 44rem; }
+.md-quadro a { position: relative; display: block; padding: 12px 26px 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); text-decoration: none; line-height: 1.3; color: var(--ink); }
+.md-quadro a::after { content: '›'; position: absolute; right: 10px; top: 10px; color: var(--soft); font-size: 18px; }
+.md-quadro small, .md-label { display: block; font: 600 .78rem/1.4 var(--text); letter-spacing: .07em; text-transform: uppercase; color: var(--soft); }
+.md-quadro b { display: block; margin-top: 3px; font-size: 1rem; }
+.md-quadro span { display: block; margin-top: 2px; font-size: .845rem; color: var(--soft); }
+
+.md-label { margin: 22px 0 8px; }
+.md-card > .md-label:first-child { margin-top: 0; }
+.md-sub { color: var(--soft); margin: 0 0 12px; }
+.md-note { margin: 8px 0 0; font-size: .9rem; color: var(--soft); }
+.md-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.btn.md-sm { min-height: 44px; padding: 6px 16px; font-size: .94rem; }
+.md-more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--clay); font: 600 1rem var(--text); cursor: pointer; }
+.md-more::after { content: '⌄'; }
+.md-more[aria-expanded='true']::after { content: '⌃'; }
+.md-text p { margin: 0 0 12px; }
+/* Dicas */
+.md-tips { margin: 0; padding: 0; list-style: none; max-width: 44rem; }
+.md-tips li { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .97rem; }
+.md-tips li:last-child { border: 0; }
+.md-tips b { flex: none; width: 6.4em; font-size: .82rem; font-weight: 600; color: var(--soft); padding-top: 2px; }
+.md-warn { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: #fff4d6; border: 1px solid #ecd9a0; font-size: .94rem; line-height: 1.5; max-width: 44rem; }
+.md-warn ul { margin: 6px 0 0; padding-left: 18px; list-style: disc; }
+.md-warn li { margin-top: 5px; }
+/* Fontes e "Mais sobre…": recolhidos, com cor de link e seta */
+.md-src { margin-top: 14px; font-size: .875rem; color: var(--soft); }
+.md-src > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--clay); font-weight: 600; cursor: pointer; list-style: none; }
+.md-src > summary::-webkit-details-marker { display: none; }
+.md-src > summary::after { content: '⌄'; margin-left: 8px; font-size: 1rem; }
+.md-src[open] > summary::after { content: '⌃'; }
+.md-src ul { margin: 0; padding-left: 18px; list-style: disc; }
+.md-src li { margin-top: 5px; overflow-wrap: anywhere; }
+/* Cartões e tabelas do prático */
+.md-card { margin: 0 0 12px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--field); max-width: 44rem; }
+.md-fact { margin: 0 0 8px; }
+.md-kv { width: 100%; max-width: 44rem; border-collapse: collapse; font-size: .97rem; }
+.md-kv td { padding: 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.md-kv tr:last-child td { border: 0; }
+.md-kv td:last-child { text-align: right; font-weight: 600; padding-left: 12px; max-width: 62%; }
+.md-kv td:first-child { min-width: 36%; }
+.md-kv small { display: block; font-size: .81rem; font-weight: 400; color: var(--soft); }
+.md-kv em { font-style: normal; font-weight: 400; font-size: .81rem; color: var(--soft); }
+.md-kv.md-l td:first-child { width: 7em; color: var(--soft); font-size: .88rem; }
+.md-kv.md-l td:first-child { min-width: 0; }
+.md-kv.md-l td:last-child { text-align: left; font-weight: 400; max-width: none; }
+/* O que ver: lista que abre no toque */
+.md-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+.md-filters .chip { min-height: 44px; padding: 6px 12px; font-size: .85rem; }
+.md-see { margin: 8px 0 0; padding: 0; list-style: none; }
+.md-see > li { border-bottom: 1px solid var(--line); }
+.md-see h3 { margin: 0; font: inherit; letter-spacing: 0; }
+.md-head { display: flex; gap: 12px; align-items: center; width: 100%; padding: 14px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; }
+button.md-head { cursor: pointer; }
+.md-head > b { flex: none; color: var(--soft); font-size: 1.25rem; font-weight: 400; }
+.md-see > li.open .md-head > b { transform: rotate(90deg); }
+.md-thumb { flex: none; width: 84px; height: 64px; border-radius: 10px; object-fit: cover; background: var(--sand); }
+.md-see > li.open .md-thumb { display: none; }
+.md-txt { flex: 1; min-width: 0; display: block; }
+.md-txt > strong { display: block; font: 650 1.0625rem/1.3 var(--text); }
+.md-txt > span { display: block; margin-top: 2px; font-size: .9rem; line-height: 1.4; color: var(--soft); }
+.md-txt > .md-plain { margin: 0; font-size: 1rem; color: var(--ink); }
+.md-txt > .md-star { margin-top: 3px; font-size: .82rem; font-weight: 600; color: var(--clay); }
+.md-txt > .md-meta { font-size: .845rem; }
+.md-tags i { display: inline-block; margin: 4px 6px 0 0; padding: 2px 8px; border-radius: 6px; background: #fff4d6; color: #6b5200; font: 600 .75rem/1.5 var(--text); }
+.md-body { padding: 0 0 22px; max-width: 44rem; }
+.md-body figure { margin: 0 0 14px; }
+.md-body figcaption { margin-top: 6px; color: var(--soft); font-size: .875rem; }
+.md-line { margin: 0 0 12px; color: var(--soft); }
+.md-look { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--clay-tint); list-style: none; }
+.md-look li { position: relative; padding-left: 18px; }
+.md-look li + li { margin-top: 8px; }
+.md-look li::before { content: ''; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--clay); }
+.md-pick { margin: 12px 0 0; padding: 12px 14px; border-left: 3px solid var(--clay); background: var(--field); font-size: .97rem; }
+.md-pick p { margin: 0; }
+.md-pick p + p { margin-top: 8px; }
+.md-inside { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; align-items: start; }
+.md-inside button { flex: none; width: 150px; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--field); overflow: hidden; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.md-inside button[aria-pressed='true'] { border-color: var(--clay); box-shadow: 0 0 0 1px var(--clay); }
+.md-inside img, .md-inside i { display: block; width: 100%; height: 96px; object-fit: cover; background: var(--sand); }
+.md-inside span { display: block; padding: 8px 10px 10px; font-size: .845rem; font-weight: 600; line-height: 1.3; }
+/* Como chegar */
+.md-seg { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--sand); max-width: 44rem; }
+.md-seg button { flex: 1; min-height: 44px; padding: 4px 8px; border: 0; border-radius: 999px; background: none; font: 400 .88rem/1.2 var(--text); color: var(--soft); cursor: pointer; }
+.md-seg button[aria-pressed='true'] { background: var(--field); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px #0002; }
+.md-steps { margin: 16px 0 0; padding: 0; list-style: none; max-width: 44rem; }
+.md-steps li { position: relative; padding: 0 0 16px 30px; }
+.md-steps li::before { content: ''; position: absolute; left: 4px; top: 5px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--clay); background: var(--paper); z-index: 1; }
+.md-steps li::after { content: ''; position: absolute; left: 10.5px; top: 10px; bottom: -6px; border-left: 2px solid var(--line); }
+.md-steps li:last-child::after { display: none; }
+.md-steps b { display: block; }
+.md-steps small { display: block; font-size: .875rem; color: var(--soft); }
+.md-back { margin: 4px 0 12px; padding: 14px 16px; border-radius: 12px; background: var(--sea); color: #fff; max-width: 44rem; }
+.md-back small { display: block; font: 600 .78rem var(--text); letter-spacing: .07em; text-transform: uppercase; opacity: .85; }
+.md-back b { display: block; margin-top: 4px; font-size: .97rem; font-weight: 600; line-height: 1.4; }
+.md-back .dated { display: block; margin-top: 6px; font-size: .875rem; }
+.md-back span { display: block; margin-top: 6px; font-size: .875rem; }
+.md-back a { color: #fff; }
+/* Trilhas */
+.md-trails .sight summary strong { font: 650 1.0625rem/1.3 var(--text); }
+
+/* Na ficha o título da seção fica em cima do conteúdo: fixo, ele cobria o ponto aberto. */
+.ficha .sec h2 { position: static; }

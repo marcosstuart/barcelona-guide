@@ -1,0 +1,51 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Meio dia ou um dia", "s": "Funciona dos dois jeitos", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Vila e praias grátis", "s": "Cau Ferrat e Maricel 12 €, Fundació Stämpfli 7 €", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Trem R2 Sud", "s": "Cerca de 35–40 min saindo de Sants, direto", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Palau de Maricel", "s": "Visita guiada com lotação limitada: compre antes", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Há obras na estação de Castelldefels. Confira os avisos da Rodalies antes de sair." },
+    { "r": "Ordem do dia", "t": "Centro antigo e igreja, museus se você gosta de arte, almoço e praia no verão ou calçadão no resto do ano." },
+    { "r": "Se chover", "t": "Cau Ferrat e Maricel enchem uma manhã. Sem isso, deixe para outro dia." },
+    { "r": "Com crianças", "t": "Muito bom: praia de areia e quase tudo plano." },
+    { "r": "Reserva", "t": "No Carnaval, Festa Major, Corpus Christi e Festival de Cinema, hospedagem e restaurantes podem lotar. A vila e as praias não pedem reserva." },
+    { "r": "Atenção", "t": "Em meio dia também dá para fazer: corte os museus e almoce já em Barcelona." }
+  ],
+  "datas": [
+    "Segundas-feiras: Cau Ferrat e Maricel fechados (horário de abril a outubro).",
+    "De 15 a 21 de dezembro de 2026: trens pararam entre Vilanova i la Geltrú e Gavà."
+  ],
+  "guia": "É o que o guia sugere para um dia leve: centro antigo e igreja, museus, almoço com xató e praia ou calçadão à tarde.",
+  "grupos": [
+    { "id": "centro", "nome": "Centro antigo" },
+    { "id": "praias", "nome": "Praias" },
+    { "id": "museus", "nome": "Museus" },
+    { "id": "mesa", "nome": "Mesa e festas" }
+  ],
+  "pontos": [
+    { "um": "O cartão-postal da vila, num promontório sobre o mar.", "g": "centro", "guia": "No passeio do guia" },
+    { "um": "A porta de entrada do centro antigo, com vista para as praias.", "g": "centro" },
+    { "um": "Ruelas de casas brancas, com restos da muralha e casas dos “americanos”.", "g": "centro", "guia": "No passeio do guia" },
+    { "um": "A caminhada mais fácil da vila, toda plana e com o mar ao lado.", "g": "praias", "guia": "No passeio do guia: opção fora do verão", "meta": "A pé · 2,5 km, cerca de meia hora" },
+    { "um": "Praias urbanas a poucos passos do centro.", "g": "praias", "guia": "No passeio do guia: praia no verão" },
+    { "um": "A casa-ateliê de Santiago Rusiñol, com arte e ferros forjados.", "g": "museus", "guia": "No passeio do guia, se você gosta de arte", "meta": "12 € Cau Ferrat e Maricel · ter a dom 10h–19h (abr–out)", "antes": "De abril a outubro: terça a domingo, 10h–19h; fecha às segundas. Ingresso de Cau Ferrat e Maricel: 12 €." },
+    { "um": "Arte do românico ao século XX, em frente ao mar.", "g": "museus", "guia": "No passeio do guia, se você gosta de arte", "meta": "12 € Cau Ferrat e Maricel · ter a dom 10h–19h (abr–out)", "antes": "De abril a outubro: terça a domingo, 10h–19h; fecha às segundas. Ingresso de Cau Ferrat e Maricel: 12 €." },
+    { "um": "Palácio noucentista erguido para um colecionador americano.", "g": "museus", "meta": "Visita guiada · 12 €", "antes": "Salas, terraços e claustro abrem em visitas guiadas dos Museus de Sitges, com lotação limitada. Compre antes." },
+    { "um": "Arte contemporânea no prédio do antigo Mercado do Peixe.", "g": "museus", "meta": "7 €" },
+    { "um": "O mercado da vila e a Carrer Major, a rua das lojas.", "g": "mesa" },
+    { "um": "Xató, malvasia de Sitges e peixes da pesca artesanal.", "g": "mesa", "guia": "No passeio do guia: almoço, com xató no inverno" },
+    { "um": "Carnaval, Corpus Christi, Festa Major e Festival de Cinema.", "g": "mesa", "avisos": ["Só se a data coincidir"] }
+  ],
+  "horarios": [
+    { "o": "Cau Ferrat e Maricel", "v": "ter–dom 10h–19h", "n": "De abril a outubro; fecham às segundas. De novembro a março, o guia não tem o horário." }
+  ],
+  "precos": [
+    { "o": "Centro, calçadão e praias", "v": "grátis" },
+    { "o": "Cau Ferrat e Maricel", "v": "12 €", "ano": "dezembro de 2026", "n": "grátis: menores de 16 e 1ª quarta do mês não feriado" },
+    { "o": "Palau de Maricel, visita guiada", "v": "12 €", "ano": "dezembro de 2026" },
+    { "o": "Fundació Stämpfli", "v": "7 €", "ano": "dezembro de 2026" },
+    { "o": "Trem R2 Sud", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

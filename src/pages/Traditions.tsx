@@ -6,7 +6,9 @@ import { Ficha, Prose } from '../components/Ficha'
 import { FilterBar, noFavourites, useFilters } from '../components/FilterBar'
 import { PageHeader } from '../components/PageHeader'
 import { cultureCount } from '../tab-counts'
-import { SeeList } from '../components/SeeList'
+import { Fontes, Linhas, Mais, Pontos, Pratico, Quadro } from '../components/Molde'
+import quadros from '../data/molde-festas.json'
+import type { Molde } from '../data/types'
 import { calendar } from '../data/calendar'
 import { elements, festaKey, festaOf, festaUrl, festas, festasWith, seesText } from '../data/festas'
 import { seasons, type SeasonId } from '../data/trips'
@@ -64,37 +66,36 @@ export function TraditionPage() {
   const { prev, next } = neighbours(t.id)
   // As festas têm a sua própria seção: aqui ficam só os lugares.
   const places = t.lugaresDoGuia.map(findPlace).filter(p => !!p)
+  const quadro = (quadros as Record<string, Molde['quadro']>)[t.id]
+  const info = { festival: true, custo: [t.custo && { text: t.custo }], quando: t.quando.map(q => ({ text: q })), reserva: [t.reserva && { text: t.reserva }] }
   return (
     <Ficha key={t.id}
       header={{
         title, sub: [gloss, `${feast ? 'festa' : 'tradição'} ${t.alcance === 'toda a Catalunha' ? 'de toda a Catalunha' : t.alcance}`].filter(Boolean).join(' · ').replace(/^./, c => c.toUpperCase()), photo: traditionPhoto(t.id),
         crumbs: [ver, { to: '/festas', label: 'Festas' }],
+        facts: quadro && <Quadro items={quadro} />,
         actions: { id: `tradicao/${t.id}`, title },
       }}
       summary={[t.resumo, ...(t.alcanceNota ? [/[.!?]$/.test(t.alcanceNota) ? t.alcanceNota : `${t.alcanceNota}.`] : [])]}
       about={{ title: 'Como é', text: t.descricao }}
-      info={{
-        festival: true,
-        custo: [t.custo && { text: t.custo }],
-        quando: t.quando.map(q => ({ text: q })),
-        reserva: [t.reserva && { text: t.reserva }],
-      }}
+      info={info}
+      practical={<Pratico info={info} />}
       linked={linkedOf(t.id)}
       body={{
         title: 'O que ver ou fazer', count: t.ver.length,
         content: (
           <>
-            <SeeList items={t.ver} />
-            {t.onde.length > 0 && <><h3>Onde ver</h3><SeeList items={t.onde.map(o => (o.nota ? `${o.lugar}: ${o.nota}` : o.lugar))} /></>}
+            <Pontos items={t.ver} />
+            {t.onde.length > 0 && <><h3>Onde ver</h3><Pontos items={t.onde.map(o => (o.nota ? `${o.lugar}: ${o.nota}` : o.lugar))} /></>}
             {t.comoFunciona.length > 0 && <><h3>Como funciona</h3><Prose text={t.comoFunciona} /></>}
           </>
         ),
       }}
       gallery={second && [second]}
-      tips={t.visitante.length > 0 && <ul className="items">{t.visitante.map(v => { const m = v.match(/^([^:]{2,60}): (.+)$/s); return <li key={v}>{m ? <><strong>{m[1]}</strong>{m[2][0].toUpperCase() + m[2].slice(1)}</> : v}</li> })}</ul>}
+      tips={t.visitante.length > 0 && <Linhas items={t.visitante} />}
       history={(t.historia.length > 0 || t.curiosidades.length > 0) && (
         <>
-          <Prose text={t.historia} />
+          <Mais text={t.historia} prose />
           {t.curiosidades.length > 0 && <><h3>Curiosidades</h3><Prose text={t.curiosidades} /></>}
         </>
       )}

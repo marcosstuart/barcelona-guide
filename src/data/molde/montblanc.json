@@ -1,0 +1,51 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "3 h na vila", "s": "Com Poblet e a viagem, um dia", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Passeio grátis", "s": "Muralha 3 €, Poblet 10,50 €", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Trem + ônibus", "s": "Entre 1 h 44 e 2 h 11 desde Sants", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Visita guiada", "s": "Monumental: ingresso obrigatório antes, online", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Sem carro, faça só Montblanc. Em dezembro de 2026 não havia trens até lá: um ônibus fazia o último trecho, com poucos horários." },
+    { "r": "Ordem do dia", "t": "De carro: Poblet de manhã, depois Plaça Major e Santa Maria, almoço em Montblanc e a volta pelas muralhas à tarde." },
+    { "r": "Se chover", "t": "Poblet funciona bem com chuva; as muralhas não." },
+    { "r": "Com crianças", "t": "A lenda do dragão ajuda. Poblet pede silêncio." },
+    { "r": "Reserva", "t": "Durante a Setmana Medieval de Sant Jordi, reserve hospedagem, consulte o programa e compre antes os ingressos dos espetáculos pagos." }
+  ],
+  "datas": [
+    "Em dezembro de 2026: a muralha abriu só de 3 a 8; no resto do mês fica fechada.",
+    "1 e 6 de janeiro e de 28 a 31 de janeiro: muralha fechada.",
+    "Segundas-feiras: Museu Comarcal fechado.",
+    "Abril, perto do dia 23: Setmana Medieval, por mais de uma semana."
+  ],
+  "guia": "É o que o guia sugere para um dia, de carro: Poblet, Plaça Major e Santa Maria, almoço na vila e a volta pelas muralhas.",
+  "grupos": [
+    { "id": "muralha", "nome": "Muralha" },
+    { "id": "centro", "nome": "Centro" },
+    { "id": "mosteiros", "nome": "Mosteiros" }
+  ],
+  "pontos": [
+    { "um": "Recinto do século XIV com umas trinta torres, a marca da vila medieval.", "g": "muralha", "guia": "No passeio do guia: por cima, se estiver aberto", "meta": "Por fora grátis · subida 3 € · cerca de 1 h", "avisos": ["Com mau tempo a subida pode fechar"], "antes": "Em janeiro e fevereiro: quinta a sábado, 10h–14h e 16h–18h; domingos e feriados, 10h–14h. Fecha 1 e 6 de janeiro e de 28 a 31 de janeiro." },
+    { "um": "As quatro entradas da muralha, uma para cada ponto cardeal.", "g": "muralha", "meta": "Meia hora a quarenta minutos" },
+    { "um": "Igreja gótica no alto da vila, com fachada barroca.", "g": "centro", "guia": "No passeio do guia", "meta": "30 a 45 minutos · terraço com visita paga" },
+    { "um": "A antiga praça do mercado e as ruas do núcleo medieval.", "g": "centro", "guia": "No passeio do guia", "meta": "Grátis · cerca de 45 minutos" },
+    { "um": "A rua e o arco que restam da comunidade judaica medieval.", "g": "centro", "meta": "Poucos minutos" },
+    { "um": "A história da comarca num casarão, da pré-história à época moderna.", "g": "centro", "meta": "1 h na sede; 2 h ou mais nos três espaços", "avisos": ["Fecha às segundas"] },
+    { "um": "Ponte do caminho real, com vista da vila e das muralhas.", "g": "muralha", "meta": "Meia hora, ida e volta do centro" },
+    { "um": "Em abril, a vila se veste de época para celebrar a lenda do dragão.", "g": "centro", "meta": "Abril, perto do dia 23", "antes": "Chegue cedo, vá de calçado confortável e compre antes os ingressos dos espetáculos pagos. O programa do ano sai no site oficial." },
+    { "um": "Grande conjunto cisterciense, ainda habitado, panteão de reis.", "g": "mosteiros", "guia": "No passeio do guia", "meta": "10,50 € · cerca de 2 h" },
+    { "um": "O outro grande mosteiro da Rota do Cister, visitado como museu.", "g": "mosteiros", "meta": "1 h 30 a 2 h · pede desvio de carro" }
+  ],
+  "horarios": [
+    { "o": "Muralha, janeiro e fevereiro", "v": "qui–sáb 10h–14h e 16h–18h", "n": "Domingos e feriados 10h–14h. Fecha 1 e 6/1 e 28–31/1." }
+  ],
+  "precos": [
+    { "o": "Centro histórico e muralhas por fora", "v": "grátis" },
+    { "o": "Subida à muralha", "v": "3 €" },
+    { "o": "Mosteiro de Poblet", "v": "10,50 €", "ano": "consultado em dezembro de 2026", "n": "reduzido 7,50 €" },
+    { "o": "Ingresso conjunto da Rota do Cister", "v": "18 €", "ano": "consultado em dezembro de 2026" },
+    { "o": "Museu Comarcal", "v": "—", "n": "há ingresso combinado; o guia não tem o preço" },
+    { "o": "Trem e ônibus desde Barcelona", "v": "—", "n": "o guia não tem o preço" }
+  ],
+  "abas": ["Trem + ônibus", "Via Tarragona"]
+}

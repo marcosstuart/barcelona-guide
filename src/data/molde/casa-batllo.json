@@ -1,0 +1,35 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "1 h 15", "s": "Só por fora, cerca de 10 min", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "A partir de 29 €", "s": "Adulto. Crianças até 12 anos grátis. Noturna desde 39 €", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L3 ou L4", "s": "Desça em Passeig de Gràcia", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Antes, no site", "s": "Online pode economizar até 16 € em algumas visitas", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Reserva", "t": "Reserve antecipadamente no site oficial da Casa Batlló." },
+    { "r": "Atenção", "t": "Se vir 30 a 35 € como preço, é a faixa geral do texto original. Vale o preço do site oficial: a partir de 29 €." }
+  ],
+  "grupos": [
+    { "id": "topo", "nome": "Fachada e topo" },
+    { "id": "dentro", "nome": "Por dentro" }
+  ],
+  "pontos": [
+    { "um": "Mosaico de vidro e cerâmica, varandas cor de marfim e formas onduladas.", "g": "topo", "meta": "Da calçada: grátis" },
+    { "um": "A entrada privada da família, curva e azulada, como o fundo do mar.", "g": "dentro" },
+    { "um": "A escada curva de carvalho, com corrimão que lembra vértebras.", "g": "dentro" },
+    { "um": "Azulejos azuis que clareiam para baixo e espalham a luz por igual.", "g": "dentro" },
+    { "um": "O coração do andar dos Batlló, com a grande janela sobre a avenida.", "g": "dentro" },
+    { "um": "O terraço arqueado que lembra as costas de um dragão.", "g": "topo" },
+    { "um": "Quatro conjuntos retorcidos, 26 ao todo, cobertos de mosaico colorido.", "g": "topo" },
+    { "um": "Portas, maçanetas, tetos e móveis desenhados para combinar.", "g": "dentro" }
+  ],
+  "horarios": [
+    { "o": "Visita", "v": "8h30–21h30", "n": "Todos os dias. Bilheteria até as 20h30." }
+  ],
+  "precos": [
+    { "o": "Visita geral, adulto", "v": "a partir de 29 €" },
+    { "o": "Crianças até 12 anos", "v": "grátis" },
+    { "o": "Visita noturna", "v": "a partir de 39 €" },
+    { "o": "Fachada, da calçada", "v": "grátis" }
+  ]
+}

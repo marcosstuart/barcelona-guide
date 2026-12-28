@@ -1,0 +1,32 @@
+{
+  "quadro": [
+    { "r": "Quando", "b": "Várias épocas", "s": "Conforme a festa", "para": "informacoes" },
+    { "r": "Onde", "b": "Por toda a Catalunha", "s": "Em festas maiores e celebrações locais", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Quase tudo grátis", "s": "Eventos organizados podem ter condições próprias", "para": "informacoes" },
+    { "r": "Reservar", "b": "Não precisa", "s": "Normalmente não é necessária para assistir na rua", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Consulte os calendários das colles castelleres e os programas municipais, e confirme datas e programação de cada edição." },
+    { "r": "Melhor hora", "t": "Uma atuação de castells dura algumas horas: chegue cedo para ver bem." },
+    { "r": "Atenção", "t": "No correfoc, para chegar perto: algodão cobrindo todo o corpo, chapéu, lenço no pescoço e calçado confortável. Cuidado com aglomerações." },
+    { "r": "Com crianças", "t": "No correfoc, não perca as crianças de vista." }
+  ],
+  "grupos": [
+    { "id": "torres", "nome": "Torres" },
+    { "id": "cortejos", "nome": "Cortejos" },
+    { "id": "musica", "nome": "Música e dança" }
+  ],
+  "pontos": [
+    { "um": "Torres de gente de seis a dez andares, montadas por grupos amadores.", "g": "torres", "meta": "Uma atuação dura algumas horas" },
+    { "um": "A criança que chega ao topo e levanta a mão, coroando a torre.", "g": "torres" },
+    { "um": "A multidão compacta da base, que sustenta o peso e amortece quedas.", "g": "torres" },
+    { "um": "Figuras de vários metros, levadas por dentro, que giram e dançam.", "g": "cortejos" },
+    { "um": "Figuras de cabeça enorme que abrem caminho e brincam com o público.", "g": "cortejos" },
+    { "um": "Diabos e dragões correm pela rua girando fogos de artifício.", "g": "cortejos" },
+    { "um": "Os músicos da festa, com a gralla, de sopro, e o tambor tabal.", "g": "musica" },
+    { "um": "A dança em roda da Catalunha, de mãos dadas, tocada por uma cobla.", "g": "musica" }
+  ],
+  "precos": [
+    { "o": "Apresentações em espaço público", "v": "grátis", "n": "muitas delas" }
+  ]
+}

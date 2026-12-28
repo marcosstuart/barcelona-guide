@@ -1,0 +1,33 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Cerca de 1 h", "s": "Só por fora: cerca de 10 min", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Guiada 24 €", "s": "Livre 20 €. Por fora é grátis", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L1 ou L4", "s": "Desça em Urquinaona", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Recomendado", "s": "Para visitas guiadas; sem cancelamento", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Reserva", "t": "Não há cancelamento, mas a data ou a hora podem ser alteradas até 24 horas antes." },
+    { "r": "Antes de sair", "t": "Ao escolher a data de um concerto, veja se é na sala principal ou no Petit Palau." }
+  ],
+  "datas": [
+    "Natal e Ano Novo: as visitas têm horários próprios."
+  ],
+  "pontos": [
+    { "um": "A sala de luz e cor do primeiro andar, com paredes de vidro colorido." },
+    { "um": "Claraboia no centro do teto, como um sol invertido, que deixa entrar luz." },
+    { "um": "Boca de cena esculpida, 18 musas ao fundo e o órgão acima delas." },
+    { "um": "Cerâmica, mosaico e ferro forjado revestem o edifício por dentro e fora." },
+    { "um": "Esculturas, mosaicos e o grupo A Canção Popular, na esquina.", "meta": "Grátis, da rua · cerca de 10 min" },
+    { "um": "Um espetáculo é uma forma de conhecer o edifício em funcionamento.", "meta": "Preços variáveis" }
+  ],
+  "horarios": [
+    { "o": "Visitas", "v": "9h–15h30", "n": "Todos os dias; pode variar" }
+  ],
+  "precos": [
+    { "o": "Visita guiada, adulto", "v": "24 €", "n": "bilheteria: +1 €" },
+    { "o": "Visita livre", "v": "20 €", "n": "bilheteria: +1 €" },
+    { "o": "Menores de 35 e maiores de 65", "v": "20 €" },
+    { "o": "Menores de 10 com adulto", "v": "grátis" },
+    { "o": "Concertos", "v": "—", "n": "preços variáveis; o guia não tem o preço" }
+  ]
+}

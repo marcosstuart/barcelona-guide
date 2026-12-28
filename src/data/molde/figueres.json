@@ -1,0 +1,56 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Dia inteiro", "s": "No passeio do guia, trem às 9h", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Centro grátis", "s": "Teatro-Museu Dalí a partir de 18,50 €. Trem à parte", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Trem", "s": "53 min a 1 h 05 até Vilafant; cerca de 2 h no regional", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Museu Dalí", "s": "Online, sobretudo em fim de semana, feriado e alta temporada", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Atenção", "t": "Fora de julho e agosto, o Teatro-Museu fecha às segundas. Não tente juntar Cadaqués no mesmo dia: para isso há o roteiro «Na terra de Dalí»." },
+    { "r": "Antes de sair", "t": "O trem rápido para em Figueres-Vilafant, fora do centro, a 1,5 km, com ônibus de conexão." },
+    { "r": "Se chover", "t": "O melhor destino para chuva: o museu é todo interior." },
+    { "r": "Com crianças", "t": "Dalí costuma agradar a crianças curiosas. Fora do museu há pouco para elas." },
+    { "r": "Reserva", "t": "Baixe a confirmação e apresente o código de reserva. Não há trocas nem reembolsos." }
+  ],
+  "datas": [
+    "Fora de julho e agosto: o Teatro-Museu costuma fechar às segundas; abre em algumas, como 28/12 e 5/1.",
+    "24/12: o Teatro-Museu fecha às 15h.",
+    "25/12 e 1/1: o Teatro-Museu não abre."
+  ],
+  "guia": "No passeio do guia, trem pela manhã, Teatro-Museu Dalí, almoço perto da Rambla e, à tarde, o castelo ou o centro histórico.",
+  "grupos": [
+    { "id": "dali", "nome": "Dalí" },
+    { "id": "museus", "nome": "Museus e forte" },
+    { "id": "centro", "nome": "Centro" }
+  ],
+  "pontos": [
+    { "um": "O antigo teatro que Dalí transformou em museu, concebido por ele.", "g": "dali", "guia": "No passeio do guia, com a seção de joias", "meta": "A partir de 18,50 € · visita de 1 h 30 a 2 h", "antes": "Ingresso a partir de 18,50 € (reduzido a partir de 15 €; grátis até os 8 anos), com as joias incluídas. Os horários mudam por época. Vale reservar online antes." },
+    { "um": "A torre medieval vermelha, com ovos gigantes, onde Dalí viveu seus últimos anos.", "g": "dali", "meta": "Por fora não depende de ingresso" },
+    { "um": "O prédio onde o artista nasceu, hoje museu com hologramas e projeções.", "g": "dali", "meta": "Cerca de 1 h de visita", "antes": "A visita é feita em grupos pequenos: reserve antes e confira no site oficial se há vaga no dia." },
+    { "um": "O museu do brinquedo, com mais de 4 mil peças num casarão de 1767.", "g": "museus" },
+    { "um": "Museu de arte e história da cidade e da comarca do Alt Empordà.", "g": "museus" },
+    { "um": "A fortaleza do século XVIII na colina ao lado da cidade.", "g": "museus", "guia": "No passeio do guia: à tarde, ou o centro histórico", "meta": "Perímetro externo de mais de 3 km", "antes": "O guia ainda não confirmou preço nem horários. O acesso ao subsolo depende do tipo de visita: consulte o site do castelo." },
+    { "um": "O passeio dos plátanos, coração da cidade, sobre um córrego coberto.", "g": "centro", "guia": "No passeio do guia: almoço perto da Rambla", "meta": "Grátis · rota a pé de 3 km, 45 min" },
+    { "um": "A igreja gótica onde Dalí foi batizado e teve o funeral.", "g": "centro" },
+    { "um": "Casarões dos séculos XIX e XX, para ver as fachadas na Rambla.", "g": "centro" },
+    { "um": "Feira de frutas, verduras e produtos do Empordà sob a cobertura de 1886.", "g": "centro", "meta": "Terças, quintas e sábados", "antes": "Feira às terças, quintas e sábados; às quintas há também mercado de roupas no Passeig Nou. Vá pela manhã." },
+    { "um": "O triângulo com Portlligat e Púbol; não é trilha, e não cabe num dia.", "g": "dali", "meta": "Cerca de 40 km até Portlligat ou Púbol", "avisos": ["Portlligat exige reserva", "Púbol sem transporte público até a vila"], "antes": "Portlligat: cerca de 1 h de visita, com hora marcada e reserva obrigatória. Púbol: cerca de 75 minutos; a estação mais próxima é Flaçà, a uns 5 km." }
+  ],
+  "horarios": [
+    { "o": "Teatro-Museu, 1/1 a 22/3", "v": "ter–dom 10h30–18h" },
+    { "o": "Teatro-Museu, 23/3 a 31/5", "v": "ter–dom 9h30–18h" },
+    { "o": "Teatro-Museu, junho", "v": "ter–dom 10h30–18h" },
+    { "o": "Teatro-Museu, julho e agosto", "v": "todos os dias 9h–20h" },
+    { "o": "Teatro-Museu, setembro", "v": "ter–dom 9h30–18h" },
+    { "o": "Teatro-Museu, 1/10 a 31/12", "v": "ter–dom 10h30–18h", "n": "Última entrada 45 minutos antes." }
+  ],
+  "precos": [
+    { "o": "Centro e Rambla", "v": "grátis" },
+    { "o": "Teatro-Museu Dalí", "v": "a partir de 18,50 €", "ano": "dezembro de 2026", "n": "reduzido a partir de 15 €; grátis até os 8 anos" },
+    { "o": "Trem AVANT, ida", "v": "22,40 €" },
+    { "o": "Trem AVE, ida", "v": "a partir de 41,60 €" },
+    { "o": "Trem regional R11", "v": "—", "n": "o guia não tem o preço" },
+    { "o": "Castell de Sant Ferran", "v": "—", "n": "o guia não tem o preço" }
+  ],
+  "abas": ["Alta velocidade", "Trem regional R11"]
+}

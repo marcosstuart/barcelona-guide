@@ -11,6 +11,7 @@ import { PlaceLinks } from './Linked'
 import { Paged } from './Paged'
 import { Section } from './Section'
 import { Sources } from './SeeList'
+import { Fontes } from './Molde'
 import { Taste } from './Taste'
 import { Credit, Icon, Picture, Rich } from './ui'
 
@@ -34,6 +35,8 @@ export type FichaProps = {
   days?: { title: string; texts: string[] }[]
   kind?: 'passeio' | 'roteiro'
   info: Info
+  /** Fichas de lugar e de festa: o prático no molde novo, em cartões */
+  practical?: ReactNode
   /** `count`: quantos itens a seção tem */
   body: { title: 'O que ver ou fazer' | 'Programação'; content: ReactNode; count?: number }
   trails?: { count: number; content: ReactNode } | false
@@ -58,7 +61,7 @@ export const Prose = ({ text }: { text: string[] }) => <div className="prose">{t
 const hasPast = (s: Story) => !!(s.history?.length || s.curiosities?.length)
 
 /** Modelo único de ficha. A ordem das seções vive só aqui: nome e foto, história e contexto, o que ver, e então o prático (preço, horário, como chegar). O que não tem dado não aparece, e nenhuma seção muda de nome. */
-export function Ficha({ header, tabs, linked = [], summary, about, history, story, days, kind = 'roteiro', info, body, trails, gallery, arrive, tips, map, walk, taste, places, routes: allRoutes, sources, prev, next }: FichaProps) {
+export function Ficha({ header, tabs, linked = [], summary, about, history, story, days, kind = 'roteiro', info, practical, body, trails, gallery, arrive, tips, map, walk, taste, places, routes: allRoutes, sources, prev, next }: FichaProps) {
   // Um passeio e uma ideia de roteiro podem ter o mesmo nome ("Figueres e Dalí"): fica o primeiro, mais completo.
   const routes = allRoutes?.filter((r, n) => allRoutes.findIndex(x => x.title === r.title) === n)
   const stops = story?.links?.length ? days ? linksByDay(story.links, days) : [{ title: '', links: uniqueLinks(story.links) }] : []
@@ -71,7 +74,7 @@ export function Ficha({ header, tabs, linked = [], summary, about, history, stor
     ...linked.filter(l => l.cards.length > 0).map(l => ({ id: l.id, title: l.title, count: l.cards.length, content: <Cards items={l.cards} row /> })),
     { id: body.title === 'Programação' ? 'programacao' : 'o-que-ver', title: body.title, short: body.title === 'Programação' ? 'Dia a dia' : 'O que ver', count: body.count, content: body.content },
     // 2. O prático: preço, horário, como chegar, mapa.
-    { id: 'informacoes', title: 'Informações práticas', short: 'Prático', whole: <PracticalInfo info={info} /> },
+    { id: 'informacoes', title: 'Informações práticas', short: 'Prático', whole: practical ?? <PracticalInfo info={info} /> },
     arrive && { id: 'como-chegar', title: 'Como chegar', content: arrive },
     walk && { id: 'mapa', title: walk.title, content: walk.content },
     map && !walk && { id: 'mapa', title: 'Mapa', whole: <MapBlock {...map} /> },
@@ -97,7 +100,7 @@ export function Ficha({ header, tabs, linked = [], summary, about, history, stor
     },
     places?.length && { id: 'lugares', title: 'Lugares relacionados', count: places.length, content: <Cards items={places} row /> },
     routes?.length && { id: 'roteiros', title: 'Passeios e roteiros relacionados', short: 'Passeios e roteiros', count: routes.length, content: <Cards items={routes} row /> },
-    sources?.length && { id: 'fontes', title: 'Fontes', content: <ul className="sources">{sources.map(f => <li key={f.url + f.name}><a href={f.url} target="_blank" rel="noreferrer">{f.name}</a></li>)}</ul> },
+    sources?.length && { id: 'fontes', title: 'Fontes', content: <Fontes list={sources} /> },
   ] as (Part | false | 0 | '' | null | undefined)[]).filter((p): p is Part => !!p)
   return (
     <article className="ficha">

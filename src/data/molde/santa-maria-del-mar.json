@@ -1,0 +1,31 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "30 a 45 min", "s": "Cerca de 1 h com terraços. Só por fora, 10 min", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "8 € a visita cultural", "s": "Fora do horário da visita, a entrada na igreja é livre", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Prático sem carro", "s": "O guia não informa o metrô mais próximo", "para": "informacoes" },
+    { "r": "Reservar", "b": "Não informado", "s": "Consulte horários e ingressos no site oficial", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Consulte horários, visitas e ingressos no site oficial. O horário de culto está por confirmar." },
+    { "r": "Subidas", "t": "Escadas: não recomendadas para mobilidade reduzida, problemas cardíacos ou respiratórios ou vertigem. Calçado confortável." },
+    { "r": "Com crianças", "t": "Torres e terraços são proibidos para menores de 8 anos; dos 8 aos 17, só com um adulto." },
+    { "r": "Se chover", "t": "Com mau tempo, o acesso aos terraços pode ser suspenso." }
+  ],
+  "pontos": [
+    { "um": "Três naves quase da mesma altura e pilares afastados, como um único salão." },
+    { "um": "Vitrais de várias épocas, com destaque para a grande rosácea da fachada." },
+    { "um": "O presbitério moderno, a cripta e as capelas entre os contrafortes." },
+    { "um": "Gótico catalão compacto, com duas torres octogonais e a rosácea.", "meta": "Por fora: grátis" },
+    { "um": "A praça diante da igreja e o Fossar de les Moreres, ao lado.", "meta": "Grátis" },
+    { "um": "Os telhados de perto e vista de 360 graus sobre a cidade.", "meta": "8 €, na visita cultural", "avisos": ["Proibido para menores de 8 anos", "Pode fechar com mau tempo"], "antes": "Visita cultural: segunda a sábado 10h–18h, domingos 13h–18h, última entrada 17h30." }
+  ],
+  "horarios": [
+    { "o": "Visita cultural, seg a sáb", "v": "10h–18h", "n": "Última entrada 17h30. Fora do horário, entrada livre na igreja." },
+    { "o": "Visita cultural, domingo", "v": "13h–18h" }
+  ],
+  "precos": [
+    { "o": "Visita cultural completa", "v": "8 €", "ano": "2026", "n": "interior, cripta, tribunas, torres e terraços" },
+    { "o": "Visita guiada", "v": "—", "n": "o guia não tem o preço" },
+    { "o": "Só por fora", "v": "grátis", "n": "fachada, rosácea e portal, da praça" }
+  ]
+}

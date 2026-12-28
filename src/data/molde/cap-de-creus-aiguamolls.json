@@ -1,0 +1,46 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Meio dia em cada um", "s": "Em dias diferentes", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Quase tudo grátis", "s": "Traslado ao farol 7 € ida e volta (2026)", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Ônibus ou trem", "s": "O guia considera o carro quase indispensável", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Atividades, se preciso", "s": "Visitas guiadas e observação de aves, quando necessário", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Os dois parques ficam longe um do outro e pedem passeios diferentes. Escolha antes de sair e planeje um dia para cada." },
+    { "r": "Onde ficar para ver", "t": "Cap de Creus vem depois de Cadaqués, onde convém dormir. Os Aiguamolls exigem uma manhã só para eles, com binóculos." },
+    { "r": "Atenção", "t": "Terreno exposto: cuidado com o vento e o calor e leve água, chapéu e calçado firme. No verão, o risco de incêndio pode fechar acessos." },
+    { "r": "Melhor hora", "t": "Para aves, as migrações: de fevereiro a junho e de julho a outubro. Para fotos no cabo, começo e fim do dia." },
+    { "r": "Trilhas", "t": "Nas reservas integrais, fique no caminho sinalizado. Confirme o estado dos caminhos e a previsão do tempo." }
+  ],
+  "datas": [
+    "De 1/7 a 13/9 (regra de 2026): sem carros e motos na estrada do farol, das 9h30 às 21h30.",
+    "Entre 28/3 e 1/11 (2026): a estrada do farol também fecha em datas marcadas.",
+    "Datas de 2027 da restrição e do traslado: ainda não publicadas.",
+    "De abril ao fim do verão: fecha o esconderijo da Massona, nos Aiguamolls.",
+    "De 1º de abril a 30 de junho: praia da reserva de Les Llaunes proibida."
+  ],
+  "pontos": [
+    { "um": "No ponto mais oriental da Península Ibérica, funciona desde 1853.", "meta": "Reserve pelo menos 1 hora", "avisos": ["Verão 2026: estrada fechada a carros"], "antes": "Em 2026, carros e motos não passavam de 1/7 a 13/9, das 9h30 às 21h30, nem em datas marcadas entre 28/3 e 1/11. Havia traslado pago desde o Corral d'en Morell, em Cadaqués." },
+    { "um": "Rede de trilhas numeradas, da voltinha curta à travessia de um dia.", "meta": "De 45 minutos a um dia inteiro", "ir": "trilhas" },
+    { "um": "Penhascos, ilhotes e enseadas de água transparente, com pedra e cascalho." },
+    { "um": "Travessias a pé de Cadaqués ao farol, passando por Portlligat.", "meta": "9,2 km · cerca de 3h15 · moderada (pela costa)", "ir": "trilhas" },
+    { "um": "Xistos escuros, veios claros e arbustos adaptados à tramontana.", "antes": "Não arranque plantas nem leve pedras." },
+    { "um": "Zona plana e cheia de água, com 30 pontos de observação.", "meta": "Reserve meio dia", "antes": "Comece pelo Cortalet, o centro de informação, na estrada de Sant Pere Pescador. Leve binóculo." },
+    { "um": "Mosaico de lagoas salobras, pastos úmidos e canais na planície." },
+    { "um": "A principal razão para vir: 329 espécies já registradas no parque." },
+    { "um": "Onde pegar mapas e saber o que está aberto ou alagado.", "meta": "El Cortalet: 9h–18h30 ou 9h–17h, conforme a época", "antes": "El Cortalet: 9h–18h30 de 1 março a 24 outubro; 9h–17h de 25 outubro a 28 fevereiro." },
+    { "um": "Rocha, mar e luz no cabo; água parada e aves nos Aiguamolls.", "antes": "Use zoom, não saia das trilhas e respeite as áreas fechadas na época de ninhos. Cachorros só na coleira." }
+  ],
+  "horarios": [
+    { "o": "El Cortalet, 1/3 a 24/10", "v": "9h–18h30" },
+    { "o": "El Cortalet, 25/10 a 28/2", "v": "9h–17h" },
+    { "o": "Estrada do farol, 1/7 a 13/9", "v": "fechada 9h30–21h30", "n": "Regra de 2026 para carros e motos" }
+  ],
+  "precos": [
+    { "o": "Trilhas e mirantes", "v": "grátis", "n": "em geral" },
+    { "o": "Traslado ao farol, ida e volta", "v": "7 €", "ano": "2026", "n": "14 a 65 anos; 5 € de 6 a 14 e +65; grátis até 5 anos" },
+    { "o": "Estacionamento Corral d'en Morell", "v": "grátis", "n": "nos dias de restrição" },
+    { "o": "Estacionamento nos Aiguamolls", "v": "—", "n": "o guia não tem o preço" }
+  ],
+  "abas": ["Ônibus direto", "Trem + ônibus"]
+}

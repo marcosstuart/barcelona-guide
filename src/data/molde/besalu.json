@@ -1,0 +1,44 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "2–3 h na vila", "s": "Com a viagem, um dia", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Passeio grátis", "s": "Mikvé só com visita paga, cerca de 2,25 €", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Ônibus TEISA", "s": "Direto, cerca de 1 h 40, com poucos horários", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não para a vila", "s": "Reserve visitas guiadas, se quiser", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "São poucas partidas de ônibus. Convém a das 9h15 nos dias úteis ou a das 9h30 no fim de semana; confira também a volta." },
+    { "r": "Melhor hora", "t": "No fim da tarde o Pont Vell tem a melhor luz, e o sol bate de frente nas fachadas vistas da outra margem." },
+    { "r": "Reserva", "t": "Para o mikvé, procure o posto de turismo da Carrer del Pont e confirme preço e horário no dia." }
+  ],
+  "datas": [
+    "De 21/12/2026 a 4/1/2027: visitas guiadas de Natal, com reserva.",
+    "Começo de setembro: Besalú Medieval.",
+    "Semana Santa: Feira do Ferro.",
+    "Começo de dezembro: Feira da Ratafia."
+  ],
+  "grupos": [
+    { "id": "ponte", "nome": "Ponte e rio" },
+    { "id": "judaico", "nome": "Judaico" },
+    { "id": "centro", "nome": "Centro" },
+    { "id": "monumentos", "nome": "Monumentos" }
+  ],
+  "pontos": [
+    { "um": "Ponte de pedra em ângulo sobre o Fluvià, com torre no meio.", "g": "ponte", "meta": "Grátis · 30 a 45 minutos" },
+    { "um": "Arcos em torre que controlavam a entrada na vila.", "g": "ponte", "meta": "Uns 20 minutos" },
+    { "um": "Ruas de pedra, passagens, pórticos e a praça principal.", "g": "centro", "meta": "Uma a duas horas" },
+    { "um": "O call, entre a ponte e o rio, com os restos da sinagoga.", "g": "judaico", "meta": "Cerca de 45 minutos" },
+    { "um": "Sala românica abobadada onde se fazia a purificação ritual.", "g": "judaico", "meta": "Cerca de 2,25 € · visita guiada", "avisos": ["Só se entra em visita guiada"], "antes": "Visita paga, organizada pelo posto de turismo: cerca de 2,25 € por pessoa (folheto municipal sem data). Confirme preço e horário no dia." },
+    { "um": "Igreja românica de um antigo mosteiro, com leões na fachada.", "g": "monumentos", "meta": "Reserve 30 minutos" },
+    { "um": "Uma das igrejas mais antigas da vila, com portal lateral esculpido.", "g": "monumentos", "meta": "20 a 30 minutos" },
+    { "um": "Vestígios de muralhas, portais e a cabeceira da igreja de Santa Maria.", "g": "monumentos", "meta": "Cerca de 45 minutos" },
+    { "um": "A margem oposta mostra a ponte, as muralhas e as casas sobre a rocha.", "g": "ponte", "meta": "30 a 45 minutos" },
+    { "um": "Cerâmica, metal, ratafia e produtos da região nas ruas do centro.", "g": "centro", "meta": "30 minutos a uma hora" }
+  ],
+  "precos": [
+    { "o": "Passear pela vila e cruzar a ponte", "v": "grátis" },
+    { "o": "Mikvé, visita guiada", "v": "2,25 €", "n": "cerca; folheto municipal sem data" },
+    { "o": "Visitas guiadas", "v": "—", "n": "o guia não tem o preço" },
+    { "o": "Ônibus Barcelona–Besalú", "v": "—", "n": "o guia não tem o preço" },
+    { "o": "Estacionamento perto do centro", "v": "—", "n": "pode ser pago; o guia não tem o preço" }
+  ]
+}

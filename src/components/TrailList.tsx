@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import type { Photo, Trail } from '../data/types'
 import { placeUrl } from '../places'
-import { Figure, Fold, FoldList, Sources } from './SeeList'
+import { Fontes } from './Molde'
+import { Figure, Fold, FoldList } from './SeeList'
 import { CarHint } from './Transport'
 import { Icon } from './ui'
 
@@ -34,19 +35,22 @@ function TrailItem({ t, photo, id, link }: { t: Trail; photo?: Photo; id?: strin
         <a className="btn btn-quiet" href={t.infoUrl} target="_blank" rel="noreferrer">Onde se informar<Icon name="out" /></a>
         {link && <Link className="btn btn-quiet" to={`${placeUrl(t.place)}#trilha-${t.id}`}>Ver na página do lugar</Link>}
       </p>
-      <Sources list={t.sources} />
+      <Fontes list={t.sources} />
     </Fold>
   )
 }
 
 type Props = { trails: Trail[]; photos: Photo[] }
+/** Duração em minutos, para ordenar; sem duração, vai para o fim. */
+const mins = (t: Trail) => { const m = t.duracao?.match(/(?:(\d+)\s*h)?\s*(\d+)?/); const v = m ? +(m[1] ?? 0) * 60 + +(m[2] ?? 0) : 0; return v || 9999 }
 const photoOf = (photos: Photo[], t: Trail) => photos.find(p => p.id === t.photo)
 
 /** Conteúdo da seção "Trilhas" das fichas. */
 export const TrailList = ({ trails, photos }: Props) => (
   <>
-    <p className="fine">Dados consultados nas fontes em dezembro de 2026. O que a fonte não informa aparece como não informado. Confirme o estado dos caminhos e a previsão do tempo antes de sair.</p>
-    <FoldList count={trails.length}>{trails.map(t => <TrailItem key={t.id} t={t} photo={photoOf(photos, t)} id={`trilha-${t.id}`} />)}</FoldList>
+    <p className="md-sub">Da mais curta à mais longa. O que a fonte não informa aparece como não informado. Confirme o estado dos caminhos e a previsão do tempo antes de sair.</p>
+    <FoldList count={trails.length}>{[...trails].sort((a, b) => mins(a) - mins(b)).map(t => <TrailItem key={t.id} t={t} photo={photoOf(photos, t)} id={`trilha-${t.id}`} />)}</FoldList>
+    <p className="fine">Dados consultados nas fontes em dezembro de 2026.</p>
   </>
 )
 

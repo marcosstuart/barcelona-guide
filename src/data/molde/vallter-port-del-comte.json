@@ -1,0 +1,41 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Fim de semana", "s": "Pernoite recomendado", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "35 € a 45,50 €", "s": "1 dia, adulto. Vallter 35 €; Port del Comte 39–45,50 €", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Difícil", "s": "Carro recomendado. Ônibus verificado só para Vallter", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Passe, na alta", "s": "Vallter: compra online obrigatória na alta temporada", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Verifique neve, meteorologia e estradas. Não presuma que há neve ou que a estação está aberta só por ser inverno." },
+    { "r": "Atenção", "t": "Vallter e Port del Comte ficam longe um do outro, em regiões diferentes. Escolha um antes de sair." },
+    { "r": "Reserva", "t": "Reserve aulas e equipamento em datas de maior demanda." },
+    { "r": "Trilhas", "t": "Alta montanha: o tempo muda depressa. Com neve, siga só os percursos autorizados, de preferência com guia." }
+  ],
+  "datas": [
+    "De 4/12/2026 a 4/4/2027: inverno em Vallter, sujeito às condições de neve.",
+    "25/12: Vallter fechado."
+  ],
+  "pontos": [
+    { "um": "A estação mais oriental dos Pireneus catalães, pequena e familiar.", "meta": "35 € o dia · tarde 28 €", "antes": "Passe de 1 dia, adulto: 35 €; a partir das 13h, 28 €. Horário 9h–17h; fecha em 25/12. Na alta temporada, compre online com antecedência." },
+    { "um": "A concha de montanhas aberta pelo gelo, onde nasce o rio Ter." },
+    { "um": "Rotas de verão, de baixa a média dificuldade, saindo do alto ou da base.", "meta": "A cadeirinha só funciona em parte do verão", "ir": "trilhas" },
+    { "um": "Vistas da montanha e, em dias claros, até o litoral.", "meta": "Cadeirinha: cerca de 20 min", "avisos": ["Depende da cadeirinha em operação"] },
+    { "um": "O povoado logo abaixo da estação e a vila maior do mesmo vale.", "meta": "De 2 a 3 h para as duas" },
+    { "um": "A estação da Catalunha Central, com pistas largas entre pinheiros.", "meta": "45,50 € alta · 39 € baixa · seguro 4 €", "antes": "Passe de 1 dia, adulto: 45,50 € na alta temporada ou 39 € na baixa; seguro 4 €." },
+    { "um": "Várias pistas verdes juntas, escola e aluguel para quem está aprendendo." },
+    { "um": "Kids Park com boias e trenós, além de uma descida de trenó de 550 m.", "meta": "Passe cobre 1 h 30 de brincadeiras", "avisos": ["Fins de semana e feriados, conforme neve"] },
+    { "um": "Rotas de raquetes e passeios pelos bosques e cumes da serra.", "meta": "De menos de 1 h a várias horas", "ir": "trilhas" },
+    { "um": "A capital da comarca, com centro medieval compacto para ver a pé.", "meta": "Meio dia" }
+  ],
+  "horarios": [
+    { "o": "Vallter", "v": "9h–17h", "n": "Alta e baixa temporada. Fechado em 25 de dezembro." },
+    { "o": "Port del Comte", "v": "—", "n": "o guia não tem o horário" }
+  ],
+  "precos": [
+    { "o": "Vallter, passe de 1 dia, adulto", "v": "35 €", "ano": "dezembro de 2026", "n": "tarde, a partir das 13h: 28 €" },
+    { "o": "Port del Comte, passe, alta", "v": "45,50 €", "ano": "dezembro de 2026" },
+    { "o": "Port del Comte, passe, baixa", "v": "39 €", "ano": "dezembro de 2026" },
+    { "o": "Port del Comte, seguro", "v": "4 €" },
+    { "o": "Aulas e aluguel de equipamento", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

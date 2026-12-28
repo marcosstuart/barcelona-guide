@@ -1,0 +1,48 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "3 a 4 h", "s": "Nas duas vilas; com a viagem, um dia", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Passeio grátis", "s": "Torre de les Hores, em Pals: 3 €", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Só Pals no mesmo dia", "s": "Para Peratallada não há ida e volta no dia. Carro recomendado", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Passeio sem reserva", "s": "Reserve restaurantes em fins de semana e alta temporada", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Confira se a Torre de les Hores de Pals está aberta e o horário de ônibus da sua data." },
+    { "r": "Ordem do dia", "t": "São duas vilas separadas, cada uma com seu percurso a pé. Entre elas, vá de carro." },
+    { "r": "Melhor hora", "t": "Em Pals, vale voltar ao recinto no fim da tarde, quando a pedra fica dourada. O mirante é melhor em dia claro." },
+    { "r": "Subidas", "t": "Em Peratallada o piso é irregular: vá de calçado firme. Em Pals as ruas são estreitas e íngremes." },
+    { "r": "Reserva", "t": "Hospedagem também pede reserva em fins de semana e alta temporada. Confirme visitas guiadas e monumentos com horário." }
+  ],
+  "datas": [
+    "De 19/10/2026 a 14/3/2027: Torre de les Hores de Pals só sábados, domingos e feriados.",
+    "A partir de 2/1/2027: ônibus de Pals muda no planejador, ainda sem PDF publicado.",
+    "Primeiro fim de semana de outubro: feira medieval em Peratallada."
+  ],
+  "pontos": [
+    { "um": "Ruas estreitas e sinuosas sobre uma rocha de arenito talhada.", "meta": "Grátis · 1 a 2 h" },
+    { "um": "A praça com galerias de arcos de pedra no meio da vila.", "meta": "Visita rápida" },
+    { "um": "O coração da vila e centro da antiga baronia, sobre um bloco de rocha.", "meta": "30 a 45 min", "avisos": ["Propriedade particular"], "antes": "Veja principalmente por fora e pergunte no turismo, na Plaça del Castell, o que está aberto." },
+    { "um": "A torre principal do castelo, vista de fora de várias ruas.", "meta": "Poucos minutos" },
+    { "um": "A defesa tirada da própria rocha, com fossos, portais e trechos de muralha.", "meta": "Cerca de meia hora" },
+    { "um": "Restaurantes, pequenos comércios e ateliês nos becos do núcleo antigo." },
+    { "um": "Torre românica circular, símbolo de Pals e resto do antigo castelo.", "meta": "3 € · grátis para menores de 10 anos", "antes": "De 19/10/2026 a 14/3/2027: sábados, domingos e feriados, 10h30–14h30 e 15h–17h30." },
+    { "um": "O Pedró, bairro antigo no alto do morro, com ruas de arenito e arcos.", "meta": "1 h 30 a 2 h, com torre, igreja e mirante" },
+    { "um": "A paróquia gótica, com portada barroca e rosácea.", "meta": "Visita curta" },
+    { "um": "Vista da planície do Empordà, do Montgrí e das ilhas Medes.", "meta": "Poucos minutos" },
+    { "um": "Muralhas dos séculos XIII e XIV entre as mais bem conservadas do Empordà.", "meta": "Cerca de meia hora a mais" },
+    { "um": "Campos de arroz cultivados desde o século XV, em terreno quase plano.", "meta": "A pé ou de bicicleta", "avisos": ["Não pise nos cultivos"] }
+  ],
+  "horarios": [
+    { "o": "Torre de les Hores, 19/10 a 14/3/27", "v": "10h30–14h30 · 15h–17h30", "n": "Sábados, domingos e feriados." },
+    { "o": "Torre, primavera 2026 (até 14/6)", "v": "10h30–14h30 · 16h30–19h30", "n": "Quarta a domingo. Primavera e verão de 2027 não publicados." },
+    { "o": "Torre, verão 2026 (15/6 a 30/9)", "v": "10h30–14h30 · 17h–20h", "n": "Quarta a domingo." },
+    { "o": "Torre, 1 a 18/10/2026", "v": "10h30–14h30 · 15h–17h30", "n": "Quarta a domingo." },
+    { "o": "Ônibus de Barcelona a Pals", "v": "8h30 · 12h45 · 20h30", "n": "A partir de 2/1/2027, 8h30 e 15h45." },
+    { "o": "Última volta de Pals", "v": "18h", "n": "Chega às 20h45. A partir de 2/1/2027, 16h35 (chega às 19h20)." }
+  ],
+  "precos": [
+    { "o": "Passear pelas duas vilas", "v": "grátis" },
+    { "o": "Torre de les Hores, em Pals", "v": "3 €", "ano": "2026", "n": "grátis para menores de 10 anos" },
+    { "o": "Ônibus de Barcelona a Pals", "v": "—", "n": "o guia não tem o preço" },
+    { "o": "Estacionamento", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

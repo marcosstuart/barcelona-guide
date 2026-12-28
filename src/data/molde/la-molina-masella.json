@@ -1,0 +1,46 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Dia ou fim de semana", "s": "Para um dia de esqui, conte o dia inteiro", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Passe 57 € online", "s": "1 dia, as duas estações; 60 € na bilheteria", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Carro recomendado", "s": "Sem ele: ônibus e trem R3, cerca de 3 h", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Passe e aulas", "s": "Antes, em fins de semana e férias escolares", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Confira o boletim das duas estações, a meteorologia e as estradas: neve e pistas abertas mudam. Os operadores são diferentes." },
+    { "r": "Com crianças", "t": "Há escolas de esqui, o Fun Park na pista verde da La Molina e trenó. Alugue o equipamento na base para não carregar tudo de Barcelona." },
+    { "r": "Reserva", "t": "La Molina: comprar na bilheteria ou no quiosque produtos disponíveis online tem sobretaxa de 3 € (há exceções)." },
+    { "r": "Atenção", "t": "Raquetes: saia só com previsão favorável e fique nos percursos autorizados. Não se caminha nas pistas de esqui sem autorização." }
+  ],
+  "datas": [
+    "De 4/12/2026 a 4/4/2027: temporada de neve em La Molina, sujeita às condições.",
+    "De junho ao começo de outubro: teleférico e cadeirinha sobem em dias de operação."
+  ],
+  "grupos": [
+    { "id": "esqui", "nome": "Esqui" },
+    { "id": "lazer", "nome": "Sem esqui" },
+    { "id": "alto", "nome": "Montanha" }
+  ],
+  "pontos": [
+    { "um": "Duas estações vizinhas num só domínio, com cerca de 145 km de pistas.", "g": "esqui", "meta": "Passe conjunto 57 € online · dia inteiro", "antes": "Passe de 1 dia, adulto (25–64), inverno 2026-2027: 57 € online e 60 € na bilheteria; só Masella, 53 € online e 56 € na bilheteria, sem o seguro nem o cartão." },
+    { "um": "Escolas de esqui e snowboard nas duas estações.", "g": "esqui" },
+    { "um": "Pistas verdes e zonas de iniciantes para as primeiras descidas.", "g": "esqui", "meta": "Meio dia" },
+    { "um": "Trenó, parque de aventura e boias na neve para quem não esquia.", "g": "lazer", "meta": "Cada uma paga à parte · meia hora a 2 h" },
+    { "um": "A forma mais simples de ver a neve sem esquiar.", "g": "lazer", "avisos": ["Só com previsão favorável"] },
+    { "um": "O vale visto do alto da Tosa d'Alp, com teleférico quando há operação.", "g": "alto" },
+    { "um": "Trilhas, bicicleta e subida ao alto fora da temporada de neve.", "g": "alto", "meta": "Junho a começo de outubro (teleférico)" },
+    { "um": "A capital da Cerdanya e vilas próximas para combinar com a neve.", "g": "lazer", "meta": "Meio dia a mais" }
+  ],
+  "horarios": [
+    { "o": "La Molina, temporada de neve", "v": "9h–17h", "n": "No Natal, 9h–13h. Confirme o calendário." },
+    { "o": "Ônibus: último retorno das pistas", "v": "18h30" }
+  ],
+  "precos": [
+    { "o": "Passe 1 dia, La Molina + Masella", "v": "57 €", "ano": "online, 2026-2027", "n": "60 € na bilheteria" },
+    { "o": "Passe 1 dia, só Masella", "v": "53 €", "ano": "online, 2026-2027", "n": "56 € na bilheteria, sem seguro nem cartão" },
+    { "o": "Passe 1 dia, só La Molina", "v": "—", "n": "o guia não tem o preço" },
+    { "o": "Ônibus da estação às pistas, ida", "v": "5 €", "n": "grátis com Skitren ou passe de temporada" },
+    { "o": "Aluguel, aulas e estacionamento", "v": "—", "n": "pagos; o guia não tem o preço" },
+    { "o": "Trilhas da Natureza e das Minas", "v": "grátis" },
+    { "o": "Trem de Barcelona", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

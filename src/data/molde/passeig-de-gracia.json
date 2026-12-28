@@ -1,0 +1,35 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "1–2 h", "s": "Sem entrar nas casas", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Grátis", "s": "Passear é grátis; entrar nos edifícios é pago", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L2, L3 ou L4", "s": "Desça em Passeig de Gràcia", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Não para passear", "s": "Para as casas, consulte os sites oficiais", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Ordem do dia", "t": "Suba por um lado e volte pelo outro: de cada calçada você enxerga melhor as fachadas da frente. Desça até a Plaça de Catalunya para emendar o Gótico." }
+  ],
+  "datas": [
+    "Em 25 e 26 de dezembro e 6 de janeiro: Casa Amatller fechada."
+  ],
+  "grupos": [
+    { "id": "casas", "nome": "Casas" },
+    { "id": "rua", "nome": "Na rua" }
+  ],
+  "pontos": [
+    { "um": "A casa que Gaudí reformou, com fachada colorida e telhado ondulado.", "g": "casas", "meta": "Grátis por fora · interior com ingresso" },
+    { "um": "A Casa Milà, de fachada ondulada em pedra e grades de ferro retorcidas.", "g": "casas", "meta": "Grátis por fora · terraço com ingresso" },
+    { "um": "O quarteirão onde arquitetos modernistas reformaram casas quase vizinhas.", "g": "casas", "meta": "Ver as fachadas é rápido" },
+    { "um": "Reforma de Puig i Cadafalch com ar de palácio gótico e frontão em degraus.", "g": "casas", "meta": "Visita paga · todos os dias, 10h–20h", "antes": "Aberta todos os dias, 10h–20h; fecha em 25 e 26 de dezembro e 6 de janeiro. Ingressos em tickets.casessingulars.com." },
+    { "um": "Reforma de Domènech i Montaner, com leões e flores de amoreira.", "g": "casas" },
+    { "um": "Bancos com lampião de Pere Falqués e lajotas com desenho de Gaudí.", "g": "rua" },
+    { "um": "Varandas, vitrais e esculturas ao longo da avenida, olhando para cima.", "g": "rua", "meta": "Cerca de 1,6 quilômetro de avenida" },
+    { "um": "Descida até a praça que liga o Eixample ao centro antigo.", "g": "rua" }
+  ],
+  "horarios": [
+    { "o": "Casa Amatller", "v": "10h–20h", "n": "Todos os dias. Fecha em 25 e 26 de dezembro e 6 de janeiro" }
+  ],
+  "precos": [
+    { "o": "Passear pela avenida", "v": "grátis" },
+    { "o": "Visitas a edifícios e museus", "v": "—", "n": "pagas; o guia não tem o preço" }
+  ]
+}

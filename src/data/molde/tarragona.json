@@ -1,0 +1,54 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Dia inteiro", "s": "No passeio do guia, trem às 9h e volta às 17h", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Passeio grátis", "s": "Monumentos 5 € por recinto, 15 € o conjunto de 5", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Trem regional", "s": "Cerca de 1 h 15 desde Sants, direto", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Visitas e combinados", "s": "Em fins de semana e alta temporada", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "O trem de alta velocidade para em Camp de Tarragona, longe do centro: escolha o regional. Há obras no caminho: confira os avisos da Rodalies." },
+    { "r": "Atenção", "t": "Os monumentos romanos fecham às segundas (salvo feriados) e, no inverno, aos domingos só abrem de manhã até o começo da tarde." },
+    { "r": "Ordem do dia", "t": "Anfiteatro e circo, muralhas e catedral, almoço, Rambla Nova e Balcó. Se puder, o guia sugere ver o MNAT antes das ruínas." },
+    { "r": "Se chover", "t": "Circo e Catedral têm partes cobertas; o anfiteatro não." },
+    { "r": "Com crianças", "t": "Bom para quem gosta de gladiadores. Há praia bem ao lado." },
+    { "r": "Reserva", "t": "Se visitar durante o Tarraco Viva, consulte o programa e reserve as atividades com vagas limitadas." }
+  ],
+  "datas": [
+    "Até 6/1/2027: novas salas do museu arqueológico grátis, com reserva.",
+    "Segundas-feiras: recintos romanos fechados, salvo feriados programados.",
+    "Maio, por cerca de duas semanas: festival Tarraco Viva."
+  ],
+  "guia": "É o que o guia sugere para um dia: anfiteatro e circo, muralhas e catedral, almoço na Part Alta ou no Serrallo, Rambla Nova e Balcó.",
+  "grupos": [
+    { "id": "ruinas", "nome": "Romano" },
+    { "id": "cidade", "nome": "Cidade" },
+    { "id": "mar", "nome": "Mar" }
+  ],
+  "pontos": [
+    { "um": "A arena de gladiadores encostada ao mar, símbolo da cidade.", "g": "ruinas", "guia": "No passeio do guia", "meta": "5 € por recinto · 45 min a 1 h" },
+    { "um": "O estádio das corridas de carros, visitado por túneis sob o casco antigo.", "g": "ruinas", "guia": "No passeio do guia", "meta": "5 € por recinto · cerca de 1 h" },
+    { "um": "Um dos primeiros grandes paredões romanos da península, visto de perto.", "g": "ruinas", "guia": "No passeio do guia", "meta": "Cerca de 45 min" },
+    { "um": "As duas praças de Tarraco: a da cidade e a sede do governo da província.", "g": "ruinas" },
+    { "um": "Igreja românica e gótica, claustro e Museu Diocesano no alto da cidade.", "g": "cidade", "guia": "No passeio do guia", "meta": "Pelo menos 1h30" },
+    { "um": "O museu que explica o que se vê nas ruínas, reaberto em dezembro de 2026.", "g": "cidade", "meta": "Grátis até 6/1/2027 com reserva; depois 7 € · 2 h", "antes": "Entrada nas novas salas grátis até 6 de janeiro de 2027, com reserva no site do museu; depois, o ingresso geral é de 7 €." },
+    { "um": "Mirante no fim da Rambla, sobre o mar, o porto e o anfiteatro.", "g": "mar", "guia": "No passeio do guia", "meta": "10 a 15 min" },
+    { "um": "O grande passeio da cidade moderna, com terraços e lojas.", "g": "cidade", "guia": "No passeio do guia", "meta": "Grátis · cerca de 20 min até o Balcó" },
+    { "um": "O topo do morro, antigo fórum e cidade medieval, hoje bairro dos bares.", "g": "cidade", "guia": "No passeio do guia: opção para o almoço", "meta": "1 a 2 horas" },
+    { "um": "Cemitério do fim do mundo romano, com cerca de 2 mil tumbas.", "g": "ruinas", "meta": "Meia hora a 1 h" },
+    { "um": "Trecho do aqueduto romano, num parque nos arredores.", "g": "ruinas", "meta": "Cerca de 1 h no local, fora o deslocamento" },
+    { "um": "A praia do centro e outras mais tranquilas rumo a Tamarit.", "g": "mar", "meta": "Grátis" },
+    { "um": "Festival de reconstituição histórica romana entre as ruínas.", "g": "ruinas", "meta": "Em maio · cerca de duas semanas", "antes": "Consulte o programa da edição e reserve cedo o que tiver vagas limitadas." }
+  ],
+  "horarios": [
+    { "o": "Recintos romanos, 27/10 a 31/3", "v": "ter–sáb 9h/9h30 até 18h30–20h", "n": "Domingos e feriados 9h30–14h30. Varia conforme o recinto." },
+    { "o": "Recintos romanos, 1/4 a 26/10", "v": "ter–sáb 9h–20h45", "n": "Domingos e feriados 9h–14h30." }
+  ],
+  "precos": [
+    { "o": "Centro, Rambla Nova e litoral", "v": "grátis" },
+    { "o": "Monumento romano, por recinto", "v": "5 €" },
+    { "o": "Conjunto de 5 recintos", "v": "15 €" },
+    { "o": "Museu Arqueológico (MNAT)", "v": "7 €", "n": "novas salas grátis até 6/1/2027, com reserva" },
+    { "o": "Catedral", "v": "—", "n": "o guia não tem o preço" },
+    { "o": "Trem regional desde Barcelona", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

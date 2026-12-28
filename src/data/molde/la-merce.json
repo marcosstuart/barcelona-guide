@@ -1,0 +1,38 @@
+{
+  "quadro": [
+    { "r": "Quando", "b": "Em torno de 24/9", "s": "Em 2026 foi de 23 a 27/9. Datas de 2027 não publicadas", "para": "informacoes" },
+    { "r": "Onde", "b": "Barcelona", "s": "Praças e ruas; atos principais na Plaça Sant Jaume", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Quase tudo grátis", "s": "Alguns concertos ou espaços podem exigir ingresso", "para": "informacoes" },
+    { "r": "Reservar", "b": "Em geral não precisa", "s": "Atividades com lugares limitados: veja o programa", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "Confirme datas, horários e locais no programa oficial do ano. Várias ruas e praças ficam com acesso restrito." },
+    { "r": "Onde ficar para ver", "t": "Castellers: Plaça Sant Jaume, com bastante antecedência e duas a três horas de pé. Cortejos: chegue cedo, as ruas são estreitas." },
+    { "r": "Com crianças", "t": "Prefira manhã e tarde nos parques. Há correfoc infantil mais cedo e encontro matinal de falcons." },
+    { "r": "Atenção", "t": "Perto do fogo no correfoc: roupa de algodão que cubra o corpo, calçado fechado, proteja olhos e cabeça e siga as orientações." },
+    { "r": "Melhor hora", "t": "Piromusical: chegue bem antes, planeje a volta de metrô e conte a noite inteira para ir, assistir e sair." }
+  ],
+  "datas": [
+    "Em torno de 24/9: período habitual da festa.",
+    "De 23 a 27/9/2026: última edição.",
+    "2027: datas e programa ainda não publicados."
+  ],
+  "grupos": [
+    { "id": "tradicoes", "nome": "Tradições" },
+    { "id": "palcos", "nome": "Palcos e arte" }
+  ],
+  "pontos": [
+    { "um": "Águia, gigantes, dragão e outras figuras em cortejo pelas ruas.", "g": "tradicoes", "meta": "Uma a duas horas", "antes": "A abertura é no primeiro dia, pelas ruas da Ciutat Vella; os cortejos se repetem nos dias seguintes. Chegue cedo." },
+    { "um": "Gigantes e cabeçudos de bairros e entidades, que dançam e desfilam.", "g": "tradicoes", "meta": "Cerca de 1 h cada ato" },
+    { "um": "Torres humanas erguidas ao som de gralhas e tambores.", "g": "tradicoes", "meta": "Plaça Sant Jaume · 2 a 3 h de pé", "antes": "No dia 24, as colles de Barcelona se apresentam na Plaça Sant Jaume. No domingo mais próximo da festa há grupos convidados." },
+    { "um": "Grupos de diabos e bestas de fogo correm pela rua ao ritmo de tambores.", "g": "tradicoes", "meta": "À noite, num dos últimos dias", "avisos": ["Faíscas perto do público", "Local varia a cada edição"] },
+    { "um": "Palcos abertos com rumba, havaneras, rap, pop e música eletrônica.", "g": "palcos", "meta": "Sem ingresso em 2025" },
+    { "um": "Arte conforme o programa, de projeções em fachadas a instalações.", "g": "palcos", "avisos": ["Muda muito de um ano para outro"] },
+    { "um": "A despedida da festa, com fogos sincronizados a uma trilha sonora.", "g": "palcos", "meta": "Última noite · cerca de 1 h", "avisos": ["Só quando programado"] },
+    { "um": "Palcos, circo e música em parques e praças de vários distritos.", "g": "palcos", "meta": "Meio dia por área com crianças" }
+  ],
+  "precos": [
+    { "o": "Atividades de rua", "v": "grátis", "n": "grande parte delas" },
+    { "o": "Alguns concertos e espaços", "v": "—", "n": "podem exigir ingresso; o guia não tem o preço" }
+  ]
+}

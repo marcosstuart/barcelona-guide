@@ -1,0 +1,45 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "Fim de semana", "s": "Pernoite recomendado", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "Grátis", "s": "Estacionamento, barcos e algumas visitas são pagos", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Carro recomendado", "s": "Há ônibus direto até Begur, cerca de 2 h 35", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Na alta temporada", "s": "Hospedagem e atividades náuticas", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "As estradas até as enseadas são sinuosas e o estacionamento enche no verão. Escolha uma ou duas por dia e chegue cedo." },
+    { "r": "Melhor hora", "t": "Port Bo: melhor cedo ou no fim da tarde. O passeio marítimo de Llafranc é bom para o fim de tarde." },
+    { "r": "Com crianças", "t": "Aiguablava tem areia fina e água clara e rasa." },
+    { "r": "Subidas", "t": "A subida a pé até o castelo de Begur é curta, mas íngreme. Platja Fonda pede descer uma centena de degraus." },
+    { "r": "Trilhas", "t": "Caminhos com escadas e sobe e desce. Leve água e calçado fechado, evite trechos à beira d'água com mar agitado e veja se há interdições." },
+    { "r": "Reserva", "t": "Passagens de ônibus online na Moventis ou no Posto de Turismo de Begur." }
+  ],
+  "datas": [
+    "A partir de 2/1/2027: ônibus com novos horários no planejador, ainda sem PDF publicado.",
+    "Verão (em geral de junho a setembro): ônibus de praia em Begur.",
+    "Primeiro sábado de julho: cantada d'havaneres em Calella."
+  ],
+  "grupos": [
+    { "id": "vilas", "nome": "Vilas" },
+    { "id": "praias", "nome": "Praias" },
+    { "id": "livre", "nome": "Ar livre" }
+  ],
+  "pontos": [
+    { "um": "Ruínas no alto de um morro, com vista para a vila, a planície e o mar.", "g": "vilas", "meta": "Cerca de 1 hora" },
+    { "um": "Ruas inclinadas, casarões de quem voltou da América e torres medievais.", "g": "vilas", "meta": "1h30 a 2 horas" },
+    { "um": "Três enseadas bem diferentes do litoral de Begur.", "g": "praias", "meta": "Uma ou duas por dia" },
+    { "um": "Antigo povoado de pescadores, com ruas brancas e pequenas praias.", "g": "praias", "meta": "Meio dia, com banho e almoço" },
+    { "um": "O bairro marítimo de Calella, com arcadas e barcos na areia.", "g": "praias", "meta": "30 a 60 minutos" },
+    { "um": "Baía em meia-lua com passeio plano e arborizado.", "g": "praias" },
+    { "um": "Farol aceso desde 1857 e a melhor vista sobre Llafranc e Calella.", "g": "livre", "meta": "1 hora · torre com entrada paga" },
+    { "um": "Enseada tranquila de água clara, casas brancas e pinheiros.", "g": "praias", "meta": "2 a 3 horas, com banho e almoço" },
+    { "um": "A antiga trilha das patrulhas, hoje percorrida por trechos à beira-mar.", "g": "livre", "meta": "Grátis · trechos a partir de 1 hora", "ir": "trilhas" },
+    { "um": "Atividades na água clara e nas enseadas rochosas.", "g": "livre", "meta": "Meio dia · depende do mar e da temporada" },
+    { "um": "Duas vilas medievais de pedra, no interior.", "g": "vilas", "meta": "1 a 2 horas cada" }
+  ],
+  "precos": [
+    { "o": "Centros, praias e caminhos costeiros", "v": "grátis" },
+    { "o": "Jardins de Cap Roig", "v": "—", "n": "entrada paga; o guia não tem o preço" },
+    { "o": "Torre do farol de Sant Sebastià", "v": "—", "n": "entrada paga; o guia não tem o preço" },
+    { "o": "Ônibus de Barcelona a Begur", "v": "—", "n": "o guia não tem o preço" }
+  ]
+}

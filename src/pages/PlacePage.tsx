@@ -4,14 +4,13 @@ import { Stars } from '../components/Stars'
 import { ratings } from '../ratings'
 import { placeCard, shortName } from '../cards'
 import { dayCard } from '../city-cards'
-import { Ficha, Prose, around } from '../components/Ficha'
+import { Ficha, around } from '../components/Ficha'
 import { googleMaps } from '../components/MapBlock'
 import { Notice } from '../components/Notice'
 import type { Info } from '../components/PracticalInfo'
-import { SeeList } from '../components/SeeList'
+import { Dicas, Mais, Pontos, Pratico, Quadro } from '../components/Molde'
 import { TrailList } from '../components/TrailList'
-import { TransitSteps } from '../components/TransitSteps'
-import { TransportInfo, TransportList, fareFacts, hasTransport, transitIds } from '../components/Transport'
+import { Ways, WaysList, fareFacts, hasTransport, transitIds } from '../components/Transport'
 import { Blocks } from '../components/ui'
 import { WalkMap, walkTitle } from '../components/WalkMap'
 import { addToTrip, modeOf, plannerIds } from '../cost'
@@ -81,7 +80,7 @@ export default function PlacePage() {
 /** A ficha de um lugar. `embed`: dentro de um roteiro em andamento, sem trilha nem "anterior e próximo", e com o botão de seguir. */
 export function PlaceFicha({ id, embed }: { id: string; embed?: { kicker: string; first: ReactNode } }) {
   const place = findPlace(id)
-  const { sights, extras = [], trails, photos, walk } = useFichaData(id)
+  const { sights, extras = [], trails, photos, walk, molde } = useFichaData(id)
   useTitle(embed ? undefined : place?.name)
   if (!place) return <NotFound />
 
@@ -96,7 +95,7 @@ export function PlaceFicha({ id, embed }: { id: string; embed?: { kicker: string
   const points = separatePoints[id]
   const c = city[id], v = verifiedOf(id)
   const trip = addToTrip([id])
-  const steps = c?.stops ? <TransitSteps options={c.stops} /> : c?.metro && <p>{c.metro.text} <a className="src" href={c.metro.source} target="_blank" rel="noreferrer">Fonte</a></p>
+  const steps = c?.stops ? <Ways options={c.stops} abas={molde?.abas} /> : c?.metro && <p>{c.metro.text} <a className="src" href={c.metro.source} target="_blank" rel="noreferrer">Fonte</a></p>
   const ids = transitIds(id).filter(hasTransport)
   const general = v?.transport ? <p>{v.transport.text} <a className="src" href={v.transport.source} target="_blank" rel="noreferrer">Fonte</a></p> : away?.glance.transport && <p>{away.glance.transport}.</p>
 
@@ -105,24 +104,21 @@ export function PlaceFicha({ id, embed }: { id: string; embed?: { kicker: string
       header={{
         title: feast?.name ?? place.name,
         photo: heroOf(id),
-        tag: place.priceTag,
+        tag: molde ? undefined : place.priceTag,
         rating: ratings[id] && <Stars id={id} explain />,
         sub: cat ? cat.title : isFeast ? feast ? `Festa · ${feast.where} · ${feast.when[0].toLowerCase()}${feast.when.slice(1)}` : 'O que você vê nas festas' : away && [group?.title, away.region, away.km && `cerca de ${away.km} km de Barcelona por estrada${driveTime(plannerIds(id)[0] ?? id) ? ` (cerca de ${driveTime(plannerIds(id)[0] ?? id)} de carro, só a ida)` : ''}`].filter(Boolean).join(' · '),
         kicker: embed?.kicker,
         crumbs: embed ? undefined : cat ? [{ to: '/lugares', label: 'Barcelona' }] : isFeast ? [{ to: '/museus', label: 'Cultura' }, { to: '/festas', label: 'Festas' }] : [{ to: '/catalunha', label: 'Catalunha' }],
+        facts: molde && <Quadro items={molde.quadro} />,
         actions: { id, title: place.name, maps: points || (away && isFestival(away)) ? undefined : googleMaps(place), trip: !embed && trip ? { to: trip, kind: 'lugar' } : undefined, first: embed?.first },
       }}
       summary={place.description}
       info={inCity ? cityInfo(inCity) : awayInfo(away!)}
+      practical={<Pratico info={inCity ? cityInfo(inCity) : awayInfo(away!)} molde={molde} />}
       linked={linked}
       body={{
         title: 'O que ver ou fazer', count: place.see.length + extras.length,
-        content: away?.seeGroups
-          ? away.seeGroups.map((g, n, all) => <section key={g.title} className="see-group"><h3>{g.title}</h3><SeeList items={g.items} from={all.slice(0, n).reduce((sum, x) => sum + x.items.length, 0)} sights={sights} photos={photos} level={4} /></section>)
-          : <>
-            <SeeList items={place.see} sights={sights} photos={photos} />
-            {extras.length > 0 && <section className="see-group see-extras"><h3>Mais para ver por perto</h3><SeeList items={extras.map(e => e.line)} sights={extras.map((e, see) => ({ ...e, see }))} photos={photos} level={4} /></section>}
-          </>,
+        content: <Pontos items={place.see} sights={sights} extras={extras} photos={photos} molde={molde} seeGroups={away?.seeGroups} about={isFeast ? 'Sobre' : 'A história'} />,
       }}
       trails={trails.length > 0 && { count: trails.length, content: <TrailList trails={trails} photos={photos} /> }}
       gallery={galleryOf(id)}
@@ -136,21 +132,21 @@ export function PlaceFicha({ id, embed }: { id: string; embed?: { kicker: string
                 <div key={p.name} className="point">
                   <h3>{n + 1}. {p.name}</h3>
                   <p>{p.how} <a href={googleMaps(p)} target="_blank" rel="noreferrer">Abrir no Google Maps</a></p>
-                  {p.transport && <TransportInfo id={p.transport} />}
+                  {p.transport && <Ways id={p.transport} />}
                 </div>
               ))}
             </>
-          ) : ids.length ? <TransportList ids={ids}>{general}</TransportList> : general}
+          ) : ids.length ? <WaysList ids={ids} abas={molde?.abas}>{general}</WaysList> : general}
         </>
       )}
-      tips={(!!c?.notes.length || away?.glance.effort || (away && isFestival(away))) && (
-        <>
+      tips={(!!molde?.dicas?.length || !!molde?.datas?.length || !!c?.notes.length || away?.glance.effort || (away && isFestival(away))) && (
+        <Dicas molde={molde}>
           {away?.glance.effort && <Notice kind="atencao" title="Esforço e segurança">{away.glance.effort}</Notice>}
           {away && isFestival(away) && <Notice kind="confirmar" title="Datas">Período habitual. Confirme as datas e a programação oficial de cada edição.</Notice>}
           {c?.notes.map(n => <Notice key={n.text}>{n.text} {n.source && <a className="src" href={n.source} target="_blank" rel="noreferrer">Fonte</a>}</Notice>)}
-        </>
+        </Dicas>
       )}
-      walk={walk && { title: walkTitle(walk), content: <WalkMap walk={walk} place={shortName(place.name)} url={placeUrl(id)} sights={sights} extras={extras} seeOn={`${inCity ? '/mapa' : '/catalunha/mapa'}?lugar=${id}`} /> }}
+      walk={walk && { title: walkTitle(walk), content: <WalkMap count={place.see.length} walk={walk} place={shortName(place.name)} url={placeUrl(id)} sights={sights} extras={extras} seeOn={`${inCity ? '/mapa' : '/catalunha/mapa'}?lugar=${id}`} /> }}
       map={{
         label: `Mapa: ${place.name}`,
         fitZoom: inCity ? 15 : 11,
@@ -158,7 +154,7 @@ export function PlaceFicha({ id, embed }: { id: string; embed?: { kicker: string
         pins: points ? points.map((p, n) => ({ key: p.name, name: p.name, label: String(n + 1), lat: p.lat, lng: p.lng })) : [{ key: id, name: shortName(place.name), label: '•', lat: place.lat, lng: place.lng }],
         seeOn: `${inCity ? '/mapa' : '/catalunha/mapa'}?lugar=${id}`,
       }}
-      history={<Prose text={place.history} />}
+      history={<Mais text={place.history} prose />}
       taste={tasteAt([id])}
       places={place.nearby.filter(n => !linked.some(l => l.cards.some(c => c.id === n))).map(findPlace).filter(p => !!p).map(p => placeCard(p, place.nearbyNote?.[p.id]))}
       routes={[

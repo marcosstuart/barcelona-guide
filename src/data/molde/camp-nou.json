@@ -1,0 +1,35 @@
+{
+  "quadro": [
+    { "r": "Quanto tempo", "b": "1 h 30–2 h", "s": "Só por fora: cerca de 10 min", "para": "informacoes" },
+    { "r": "Quanto custa", "b": "A partir de 28 €", "s": "Museu e mirante das obras. Por fora é grátis", "para": "informacoes" },
+    { "r": "Sem carro", "b": "Metrô L3 ou L5", "s": "Palau Reial, Les Corts, Collblanc ou Badal", "para": "como-chegar" },
+    { "r": "Reservar", "b": "Online, antes", "s": "No site oficial; antecipar garante melhores preços", "para": "informacoes" }
+  ],
+  "dicas": [
+    { "r": "Antes de sair", "t": "O estádio continua em obras. Confirme no site oficial o que o seu ingresso deixa ver nesse dia e compare as modalidades." },
+    { "r": "Atenção", "t": "Durante a obra, não conte com gramado, túnel nem vestiários na visita comum." }
+  ],
+  "datas": [
+    "Em 25 dez. e 1 jan.: fechado.",
+    "Aos domingos, de 19/10 a 19/3: pode fechar às 15h, confirme."
+  ],
+  "pontos": [
+    { "um": "A história do clube em fotos, documentos, camisas, bolas e obras de arte.", "meta": "A partir de 28 € · com audioguia e mirante" },
+    { "um": "Vitrines com as taças do clube, entre elas as da Liga dos Campeões." },
+    { "um": "Os craques que marcaram o clube, de Kubala e Cruyff a Messi." },
+    { "um": "As áreas do estádio em reforma que estiverem abertas ao público.", "meta": "Vista de dentro: a partir de 69 €", "avisos": ["Sem gramado, túnel nem vestiários"], "antes": "Mirante das obras no ingresso do museu (a partir de 28 €); vista de dentro na Spotify Camp Nou Experience (a partir de 69 €); gramado em modalidades como a de dia de jogo (a partir de 249 €)." },
+    { "um": "Telas interativas e um cinema em 360 graus sobre a história do clube." }
+  ],
+  "horarios": [
+    { "o": "19/10 a 19/3", "v": "10h–18h", "n": "Segundo o clube; a Prefeitura indica 15h aos domingos" },
+    { "o": "20/3 a 18/10", "v": "9h30–19h" },
+    { "o": "Última entrada", "v": "45 minutos antes" }
+  ],
+  "precos": [
+    { "o": "Museu, com audioguia e mirante", "v": "28 €", "ano": "2026", "n": "a partir de" },
+    { "o": "Spotify Camp Nou Experience", "v": "69 €", "n": "a partir de" },
+    { "o": "Modalidade de dia de jogo", "v": "249 €", "n": "a partir de" },
+    { "o": "Ver o estádio por fora", "v": "grátis" }
+  ],
+  "abas": ["Metrô L3", "Metrô L5"]
+}
