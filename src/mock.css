@@ -388,3 +388,17 @@ main .mv-submit .btn { min-width: 12rem; }
   .lp-folds .sight > details:not([open]) > summary :is(.sight-thumb, .sight-nophoto) { width: 100%; height: 170px; border-radius: 12px; }
   .lp-folds .see-list > .sight:has(> details[open]) { grid-column: 1 / -1; padding: 6px 0 22px; border-block: 1px solid var(--line); }
 }
+/* Agenda no molde das listas */
+.fb-near { padding: 16px; gap: 14px; }
+.lp .day-date { margin: 16px 0 0; font-size: 15px; color: var(--soft); }
+.lp.today .day-notes { margin-top: 8px; }
+.lp .cal { margin: 0; padding: 0; list-style: none; }
+.lp .cal > li { margin-top: 22px; }
+.lp .cal h3.label { margin: 0; }
+.lp .agenda-list { margin-top: 6px; }
+.lp .agenda-pick { margin-top: 14px; }
+.lp .cal > li, .lp .cal > li:first-child { border: 0; padding-top: 0; }
+/* Extras que abrem pelos botões do alto, acima da lista */
+.lp-extra { padding: 16px; }
+.lp-extra .label { margin: 0 0 6px; }
+.lp-folds > section, .lp-folds > .section { grid-column: 1 / -1; }

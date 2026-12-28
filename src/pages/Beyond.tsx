@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { placeCard } from '../cards'
 import { Card, Cards } from '../components/Card'
@@ -104,31 +105,44 @@ function Category({ c }: { c: (typeof regionCategories)[number] }) {
   )
 }
 
+const monthSeason = ['inverno', 'inverno', 'primavera', 'primavera', 'primavera', 'verao', 'verao', 'verao', 'outono', 'outono', 'outono', 'inverno'] as const
+const yearSeasons = { primavera: 'Primavera', verao: 'Verão', outono: 'Outono', inverno: 'Inverno' }
+/** As festas do ano, mês a mês, no molde das outras listas: as caixas das estações filtram os meses. */
 export function Calendar() {
   useTitle('Calendário de festas')
+  const [when, setWhen] = useState('')
+  const months = calendar.map((m, i) => ({ ...m, season: monthSeason[i] })).filter(m => m.entries.length > 0 && (!when || m.season === when))
+  const count = (list: typeof months) => new Set(list.flatMap(m => m.entries.map(e => e.id))).size
+  const all = calendar.map((m, i) => ({ ...m, season: monthSeason[i] }))
   return (
     <>
-      <PageHeader cover title="Agenda" sub="Calendário de festas: o ano em festas" photo={heroOf('sant-jordi')}>
-        <p className="lead">Datas habituais, de janeiro a dezembro. Algumas mudam todos os anos: confirme a programação oficial da edição atual antes de marcar viagem.</p>
-      </PageHeader>
-      <Paged parts={calendar.map(m => ({ id: m.month.toLowerCase(), title: m.month }))}>
-      <div className="wrap">
-        <nav className="months" aria-label="Meses">{calendar.map(m => m.entries.length
-          ? <a key={m.month} href={`#${m.month.toLowerCase()}`}>{m.month.slice(0, 3)}</a>
-          : <span key={m.month}>{m.month.slice(0, 3)}</span>)}</nav>
+      <PageHeader cover title="Agenda" sub="Calendário de festas: o ano em festas" photo={heroOf('sant-jordi')} />
+      <div className="wrap lp lp-side">
+        <div className="fb">
+          <div className="lp-cats lp-tiles" role="group" aria-label="Quando você vem?">
+            <p className="label">Quando você vem?</p>
+            <div className="lp-cats-in">
+              <button type="button" className="lp-all" aria-pressed={!when} onClick={() => setWhen('')}>Todos <small>{count(all)}</small></button>
+              {Object.entries(yearSeasons).map(([v, label]) => { const n = count(all.filter(m => m.season === v)); return <button type="button" key={v} aria-pressed={when === v} onClick={() => setWhen(when === v ? '' : v)}><span>{label}</span> <small>{n}<i> {n === 1 ? 'festa' : 'festas'}</i></small></button> })}
+            </div>
+          </div>
+          <div className="lp-quick"><Link className="chip" to="/festas"><Icon name="rays" />As festas, uma a uma</Link><Link className="chip" to="/agenda">Agenda da cidade</Link></div>
+          <h2 className="sr">Meses</h2>
+          <p className="count"><span aria-live="polite">{count(months)} {count(months) === 1 ? 'festa' : 'festas'}</span>{when && <button type="button" onClick={() => setWhen('')}>Limpar filtros</button>}</p>
+          <p className="lp-note">Datas habituais, de janeiro a dezembro. Algumas mudam todos os anos: confirme a programação oficial da edição atual antes de marcar viagem.</p>
+        </div>
         <ol className="cal">
-          {calendar.map(m => (
+          {months.map(m => (
             <li key={m.month} id={m.month.toLowerCase()} tabIndex={-1}>
-              <h2>{m.month}</h2>
-              {m.entries.length ? (
-                <ul className="rows rows-1">{m.entries.map(e => <Card key={e.id} {...festaCard(festaOf(e.id)!)} title={e.name} kicker={`${e.when} · ${festaOf(e.id)!.where}`} row />)}</ul>
-              ) : <p className="cal-none">Nenhuma das festas deste guia. Há festas locais pela Catalunha: consulte a programação de cada cidade.</p>}
+              <h3 className="label">{m.month}</h3>
+              <ul className="cards">{m.entries.map(e => <Card key={e.id} {...festaCard(festaOf(e.id)!)} title={e.name} kicker={`${e.when} · ${festaOf(e.id)!.where}`} />)}</ul>
             </li>
           ))}
         </ol>
+      </div>
+      <div className="wrap lp">
         <Notice title="Em qualquer época do ano"><Link to="/catalunha/tradicoes">castells, gegants, correfocs e outros elementos</Link> aparecem em muitas destas festas. A ficha de cada festa mostra o que se vê nela.</Notice>
       </div>
-      </Paged>
     </>
   )
 }

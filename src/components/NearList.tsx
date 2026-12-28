@@ -5,7 +5,7 @@ import { AskHere, HereButton, useHere, type Here } from '../here'
 import { FAR, howFar, nearPlaces, straight, type NearPlace } from '../near'
 import { Cards, type CardData } from './Card'
 import { Icon } from './ui'
-import { Group, Paged } from './Paged'
+import { Group } from './Paged'
 
 const filters: { id: string; label: string; keep: (p: NearPlace) => boolean; /** o guia não tem o dado */ unknown?: (p: NearPlace) => boolean; note?: string }[] = [
   { id: 'gratis', label: 'Grátis', keep: p => p.free, unknown: p => !p.free && p.adult === undefined },
@@ -66,7 +66,7 @@ export function FirstCards({ list, first }: { list: CardData[]; first: number })
   const rest = list.length - first
   return (
     <>
-      <Cards row items={all ? list : list.slice(0, first)} />
+      <Cards items={all ? list : list.slice(0, first)} />
       {rest > 0 && <p className="actions"><button type="button" className="btn btn-quiet" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Mostrar menos' : `Mostrar mais ${rest}`}</button></p>}
     </>
   )
@@ -87,21 +87,37 @@ export default function NearSections() {
   const groups = bands.map(b => ({ ...b, list: list.filter(p => bandOf(p.m) === b.id) })).filter(b => b.list.length > 0)
   // Outra escolha, outra lista: volta às primeiras.
   const choice = `${on.map(f => f.id)}/${size}/${from}`
+  const [band, setBand] = useState(''), [filters, setFilters] = useState(false)
+  const shown = groups.filter(g => !band || g.id === band)
   return (
-    <Paged parts={[{ id: 'escolhas', title: 'De onde e o quê' }, ...groups.map(g => ({ id: g.id, title: `${g.title} (${g.list.length})` })), { id: 'servicos', title: 'Serviços por perto' }, { id: 'mais', title: 'Veja também' }]}>
-      <div className="wrap today near">
-        <section id="escolhas" tabIndex={-1} aria-label="De onde e o quê">
-          <DistanceFrom near={near} hint />
-          <Choices near={near} />
-          <p className="count" aria-live="polite">{list.length} {list.length === 1 ? 'lugar' : 'lugares'}, do mais perto ao mais longe {from}{unknown > 0 && ` · ${unknown} sem essa informação no guia ficaram de fora`}</p>
+    <>
+      <div className="wrap lp lp-side today near">
+        <div className="fb">
+          <div className="lp-cats lp-tiles" role="group" aria-label="A que distância?">
+            <p className="label">A que distância?</p>
+            <div className="lp-cats-in">
+              <button type="button" className="lp-all" aria-pressed={!band} onClick={() => setBand('')}>Todos <small>{list.length}</small></button>
+              {groups.map(g => <button type="button" key={g.id} aria-pressed={band === g.id} onClick={() => setBand(band === g.id ? '' : g.id)}><span>{g.title}</span> <small>{g.list.length}<i> {g.list.length === 1 ? 'lugar' : 'lugares'}</i></small></button>)}
+            </div>
+          </div>
+          <div className="lp-quick">
+            <button type="button" className="chip fb-open" aria-expanded={filters} onClick={() => setFilters(!filters)}><Icon name="sliders" />Filtros{active > 0 && <span className="fb-n">{active}<span className="sr"> {active === 1 ? 'ativo' : 'ativos'}</span></span>}<Icon name="chevron" /></button>
+            <Link className="chip" to="/mapa"><Icon name="map" />Ver no mapa</Link>
+          </div>
+          {filters && <div className="fb-panel fb-near" role="group" aria-label="Filtros"><DistanceFrom near={near} hint /><Choices near={near} /></div>}
+          <h2 className="sr">Lugares</h2>
+          <p className="count" aria-live="polite"><span>{list.length} {list.length === 1 ? 'lugar' : 'lugares'}, do mais perto ao mais longe {from}{unknown > 0 && ` · ${unknown} sem essa informação no guia ficaram de fora`}</span></p>
           <p className="fine">Distância aproximada, medida em linha reta. Andando pelas ruas, é um pouco mais. {notes}</p>
           {!list.length && <NothingFits near={near}>Nenhum lugar junta todas estas escolhas.</NothingFits>}
-        </section>
-        {groups.map(g => (
-          <Group key={`${g.id}/${choice}`} id={g.id} title={g.title}>
+        </div>
+        {shown.map(g => (
+          <section key={`${g.id}/${choice}`} id={g.id} tabIndex={-1} aria-label={g.title}>
+            <p className="label">{g.title}</p>
             <FirstCards first={6} list={g.list.map(p => ({ ...p.card, kicker: `${howFar(p.m)} ${from} · ${p.card.kicker}`.replace(/^c/, 'C') }))} />
-          </Group>
+          </section>
         ))}
+      </div>
+      <div className="wrap lp today near">
         <Group id="servicos" title="Serviços por perto">
           <p>O guia não lista esses serviços: o Google Maps procura perto de onde você está.</p>
           <p className="actions">{services.map(([label, query]) => <a key={query} className="btn btn-quiet" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`} target="_blank" rel="noreferrer" aria-label={`Procurar ${label.toLowerCase()} no Google Maps`}><Icon name="out" />{label}</a>)}</p>
@@ -111,6 +127,6 @@ export default function NearSections() {
           <p className="actions"><Link className="btn btn-quiet" to="/hoje">O que está aberto hoje</Link><Link className="btn btn-quiet" to="/mapa">Ver no mapa</Link><Link className="btn btn-quiet" to="/fora">Sair de Barcelona</Link></p>
         </Group>
       </div>
-    </Paged>
+    </>
   )
 }

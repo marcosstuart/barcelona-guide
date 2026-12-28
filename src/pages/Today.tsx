@@ -1,6 +1,6 @@
 import { Suspense, lazy } from 'react'
 import { PageHeader } from '../components/PageHeader'
-import { useTitle } from '../lib'
+import { heroOf, useTitle } from '../lib'
 import './start.css'
 
 /** À parte: traz o motor e os horários do planejador, que "Perto" não usa. */
@@ -15,7 +15,7 @@ export default function Today() {
   useTitle('O que fazer hoje')
   return (
     <>
-      <PageHeader title="Agenda" sub="O que há para fazer, por dia" />
+      <PageHeader cover title="Agenda" sub="O que há para fazer, por dia" photo={heroOf('gracia')} />
       <Suspense fallback={<Wait>Vendo o que está aberto hoje…</Wait>}><DayBlocks /></Suspense>
     </>
   )
@@ -25,7 +25,7 @@ export function AgendaPage() {
   useTitle('Agenda da cidade')
   return (
     <>
-      <PageHeader title="Agenda" sub="Feiras, festas, música e outras atividades com data marcada, hoje, no fim de semana ou no dia que você escolher." />
+      <PageHeader cover title="Agenda" sub="Feiras, festas, música e outras atividades com data marcada" photo={heroOf('parc-de-la-ciutadella')} />
       <Suspense fallback={<Wait>Abrindo a agenda…</Wait>}><AgendaSections /></Suspense>
     </>
   )
@@ -34,7 +34,7 @@ export function Near() {
   useTitle('Perto')
   return (
     <>
-      <PageHeader title="Agenda" sub="O que há por perto, de casa ou de onde você está agora." />
+      <PageHeader cover title="Agenda" sub="O que há por perto, de casa ou de onde você está agora" photo={heroOf('passeig-de-sant-joan')} />
       <Suspense fallback={<Wait>Medindo as distâncias…</Wait>}><NearSections /></Suspense>
     </>
   )

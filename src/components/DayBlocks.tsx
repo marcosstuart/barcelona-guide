@@ -9,7 +9,8 @@ import { tripUrl, useTrips } from '../planner/store'
 import { blocksFor, dayNotes, dayTitle, momentOf, plannerId, tripToday, type Entry, type Item, type Moment } from '../today'
 import { Agenda } from './Agenda'
 import { Choices, DistanceFrom, FirstCards, NothingFits, useNear } from './NearList'
-import { Group, Paged } from './Paged'
+import { Group } from './Paged'
+import { Icon } from './ui'
 
 type Place = NearPlace & Item
 const cap = (s: string) => s.replace(/^./, c => c.toUpperCase())
@@ -45,7 +46,7 @@ const places = (n: number) => `${n} ${n === 1 ? 'lugar' : 'lugares'}`
 
 export default function DayBlocks() {
   const now = useMoment(), here = useHere(), near = useNear(here), trips = useTrips(), { seen } = useSaved(), { search } = useLocation()
-  const [showSeen, setShowSeen] = useState(false)
+  const [showSeen, setShowSeen] = useState(false), [pick, setPick] = useState(''), [filters, setFilters] = useState(false)
   const { sorted, keep, lacks, active, from } = near
 
   const trip = useMemo(() => { try { return tripToday(trips, now) } catch (e) { console.warn(e); return null } }, [trips, now])
@@ -65,28 +66,41 @@ export default function DayBlocks() {
   const unknown = active ? sorted.filter(p => ok(p.key) && lacks(p)).length : 0
 
   const late = !blocks.open.length, noFit = active > 0 && !count
-  // A barra lista só os blocos que existem agora, pela ordem da página.
-  const parts = [
-    trip && { id: 'viagem', title: 'Hoje na sua viagem' },
-    { id: 'agenda', title: 'Agenda da cidade' },
-    { id: 'lugares', title: 'Escolher lugares' },
-    nowOpen.length > 0 && { id: 'aberto', title: 'Aberto agora' },
-    later.length > 0 && { id: 'abre', title: laterTitle },
-    outdoors.length > 0 && { id: 'livre', title: 'Ao ar livre' },
-    free.length > 0 && { id: 'gratis', title: 'Grátis hoje' },
-    closed.length + over.length > 0 && { id: 'fechado', title: closedTitle },
-    events.length > 0 && { id: 'mes', title: 'Festas do mês' },
-    check.length > 0 && { id: 'confira', title: 'Confira o horário' },
-    { id: 'tudo', title: 'Todos os lugares' },
-  ]
-
+  // As caixas listam só os blocos que existem agora, com a quantidade; a escolhida mostra só o seu bloco.
+  const tiles = [
+    nowOpen.length > 0 && { id: 'aberto', title: 'Aberto agora', n: nowOpen.length },
+    later.length > 0 && { id: 'abre', title: laterTitle, n: later.length },
+    outdoors.length > 0 && { id: 'livre', title: 'Ao ar livre', n: outdoors.length },
+    free.length > 0 && { id: 'gratis', title: 'Grátis hoje', n: free.length },
+    events.length > 0 && { id: 'mes', title: 'Festas do mês', n: events.length },
+  ].filter(t => !!t)
+  const show = (id: string) => !pick || pick === id
   return (
-    <Paged parts={parts}>
-    <div className="wrap today">
-      <p className="day-date"><time dateTime={now.date}>{dayTitle(now.date)}</time></p>
-      {notes.length > 0 && <ul className="day-notes">{notes.map(n => <li key={n}>{n}</li>)}</ul>}
+    <div className="wrap lp lp-side today">
+      <div className="fb">
+        <div className="lp-cats lp-tiles" role="group" aria-label="O que você quer fazer hoje?">
+          <p className="label">O que você quer fazer hoje?</p>
+          <div className="lp-cats-in">
+            <button type="button" className="lp-all" aria-pressed={!pick} onClick={() => setPick('')}>Tudo</button>
+            {tiles.map(t => <button type="button" key={t.id} aria-pressed={pick === t.id} onClick={() => setPick(pick === t.id ? '' : t.id)}><span>{t.title}</span> <small>{t.n}<i> {t.id === 'mes' ? (t.n === 1 ? 'festa' : 'festas') : t.n === 1 ? 'lugar' : 'lugares'}</i></small></button>)}
+          </div>
+        </div>
+        <p className="day-date"><time dateTime={now.date}>{dayTitle(now.date)}</time></p>
+        {notes.length > 0 && <ul className="day-notes">{notes.map(n => <li key={n}>{n}</li>)}</ul>}
+        <div className="lp-quick">
+          <button type="button" className="chip fb-open" aria-expanded={filters} onClick={() => setFilters(!filters)}><Icon name="sliders" />Filtros{active > 0 && <span className="fb-n">{active}<span className="sr"> {active === 1 ? 'ativo' : 'ativos'}</span></span>}<Icon name="chevron" /></button>
+          <Link className="chip" to="/agenda"><Icon name="agenda" />Agenda da cidade</Link>
+          <Link className="chip" to={{ pathname: '/perto', search }}>Tudo por distância</Link>
+        </div>
+        {filters && <div className="fb-panel fb-near" role="group" aria-label="Filtros"><DistanceFrom near={near} /><Choices near={near} /></div>}
+        <h2 className="sr">Hoje</h2>
+        {active > 0 && <p className="count" aria-live="polite">{places(count)} para hoje com {active === 1 ? 'essa escolha' : 'essas escolhas'}{unknown > 0 && ` · ${unknown} sem essa informação no guia ficaram de fora`}. {near.notes}</p>}
+        {hidden > 0 && <p className="day-seen"><span>{hidden === 1 ? '1 lugar que você já viu' : `${hidden} lugares que você já viu`} {showSeen ? (hidden === 1 ? 'está' : 'estão') : (hidden === 1 ? 'não aparece' : 'não aparecem')}{showSeen && ' na lista'}.</span><button type="button" className="day-link" aria-pressed={showSeen} onClick={() => setShowSeen(!showSeen)}>{showSeen ? 'Esconder' : 'Mostrar'}</button></p>}
+        {noFit && <NothingFits near={near}>Nada aberto hoje junta todas estas escolhas.</NothingFits>}
+        {late && <p className="day-late">{blocks.over.length ? 'A esta hora, os lugares com horário já fecharam.' : 'Hoje o guia não tem nenhum lugar com horário certo para abrir.'}</p>}
+      </div>
 
-      {trip && (
+      {trip && !pick && (
         <section id="viagem" tabIndex={-1} className="day-trip" aria-labelledby="h-viagem"><h2 id="h-viagem">Hoje na sua viagem</h2>
           <p>{trip.name}, dia {trip.day + 1} de {trip.days}. {stops.length ? 'As paradas que você planejou para hoje:' : trip.stops.length ? 'Você já viu todas as paradas de hoje.' : 'Sem paradas marcadas para hoje.'}</p>
           {stops.length > 0 && <ul>{stops.map(s => <li key={s.k}><span>{s.start}</span><Link to={s.url}>{s.name}{s.status && ` (${s.status === 'feito' ? 'feito' : 'pulado'})`}</Link></li>)}</ul>}
@@ -94,55 +108,47 @@ export default function DayBlocks() {
         </section>
       )}
 
-      <Agenda today={now.date} />
+      {!pick && <Agenda today={now.date} />}
 
-      <Block id="lugares" title="Escolher lugares" why="Meça a distância de casa ou de onde você está, e diga o que procura. Os blocos abaixo seguem a sua escolha.">
-        <DistanceFrom near={near} />
-        <details className="fold"><summary>Escolher por preço, tempo ou chuva{active > 0 && ` (${active} ${active === 1 ? 'ligada' : 'ligadas'})`}</summary><Choices near={near} /></details>
-        {active > 0 && <p className="count" aria-live="polite">{places(count)} para hoje com {active === 1 ? 'essa escolha' : 'essas escolhas'}{unknown > 0 && ` · ${unknown} sem essa informação no guia ficaram de fora`}. {near.notes}</p>}
-        {hidden > 0 && <p className="day-seen"><span>{hidden === 1 ? '1 lugar que você já viu' : `${hidden} lugares que você já viu`} {showSeen ? (hidden === 1 ? 'está' : 'estão') : (hidden === 1 ? 'não aparece' : 'não aparecem')}{showSeen && ' na lista'}.</span><button type="button" className="day-link" aria-pressed={showSeen} onClick={() => setShowSeen(!showSeen)}>{showSeen ? 'Esconder' : 'Mostrar'}</button></p>}
-        {noFit && <NothingFits near={near}>Nada aberto hoje junta todas estas escolhas.</NothingFits>}
-        {late && <p className="day-late">{blocks.over.length ? 'A esta hora, os lugares com horário já fecharam.' : 'Hoje o guia não tem nenhum lugar com horário certo para abrir.'}</p>}
-      </Block>
 
-      {nowOpen.length > 0 && (
+      {nowOpen.length > 0 && show('aberto') && (
         <Block id="aberto" title="Aberto agora" why={`Lugares com horário, abertos a esta hora. Do mais perto ao mais longe ${from}.`}>
           <Places list={nowOpen} first={6} from={from} say={e => `${cap(e.status.text)}.`} />
         </Block>
       )}
-      {later.length > 0 && (
+      {later.length > 0 && show('abre') && (
         <Block id="abre" title={laterTitle} why={`A esta hora está fechado, mas abre mais tarde. Do mais perto ao mais longe ${from}.`}>
           <Places list={later} first={Math.max(3, 6 - nowOpen.length)} from={from} say={e => `${cap(e.status.text)}.`} />
         </Block>
       )}
 
-      {outdoors.length > 0 && (
+      {outdoors.length > 0 && show('livre') && (
         <Block id="livre" title="Sempre aberto, ao ar livre" why="Ruas, bairros e praças: dá para ir a qualquer hora, e passear é grátis.">
           <Places list={outdoors} first={3} from={from} say={e => e.status.text} />
         </Block>
       )}
 
-      {free.length > 0 && (
+      {free.length > 0 && show('gratis') && (
         <Block id="gratis" title="Grátis hoje" why={<>Lugares com horário em que hoje dá para entrar sem pagar, o dia todo ou em parte dele{outdoors.length > 0 && ', além dos passeios ao ar livre'}. Alguns pedem reserva mesmo assim: <Link to="/museus">veja em Museus</Link>.</>}>
           <Places list={free} first={4} from={from} say={e => `${cap(e.free!.text)}. ${cap(e.status.text)}.`} />
         </Block>
       )}
 
-      {closed.length + over.length > 0 && (
+      {closed.length + over.length > 0 && !pick && (
         <Block id="fechado" title={closedTitle} why="Para você não ir à toa.">
           {closed.length > 0 && <Fold label={`Ver ${places(closed.length)} que não ${closed.length === 1 ? 'abre' : 'abrem'} hoje`} list={closed} />}
           {over.length > 0 && <Fold label={`Ver ${places(over.length)} que já ${over.length === 1 ? 'fechou ou está para fechar' : 'fecharam ou estão para fechar'}`} list={over} />}
         </Block>
       )}
 
-      {events.length > 0 && (
+      {events.length > 0 && show('mes') && (
         <Block id="mes" title="Acontece neste mês" why={<>As festas de {month.month.toLowerCase()} que têm página no guia. Veja a data de cada uma.</>}>
           <ul className="day-list">{events.map(e => <li key={e.name}><Link to={e.to}>{e.name}</Link> <span>{e.when}</span></li>)}</ul>
           <p className="actions"><Link className="btn btn-quiet" to="/catalunha/calendario">Calendário do ano</Link></p>
         </Block>
       )}
 
-      {check.length > 0 && (
+      {check.length > 0 && !pick && (
         <Block id="confira" title="Confira o horário na ficha" why="O guia não tem um horário certo para hoje nestes lugares. Antes de ir, veja a ficha e o site oficial.">
           <Fold label={`Ver ${places(check.length)}`} list={check} />
         </Block>
@@ -152,6 +158,5 @@ export default function DayBlocks() {
         <p className="actions"><Link className="btn btn-quiet" to={{ pathname: '/perto', search }}>Ver tudo por distância</Link></p>
       </Block>
     </div>
-    </Paged>
   )
 }

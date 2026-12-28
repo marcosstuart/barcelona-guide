@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Stars } from '../components/Stars'
 import { ratings } from '../ratings'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
@@ -84,13 +84,17 @@ export default function Museums() {
   const { search } = useLocation()
   const navigate = useNavigate()
   const [ask, setAsk] = useState<{ key: string } | null>(null)
+  // Mapa, dias grátis e monumentos abrem pelos botões do alto, acima da lista: nada fica solto depois dela.
+  const { hash } = useLocation()
+  const [panel, setPanel] = useState(() => ['mapa', 'gratis', 'monumentos'].find(p => `#${p}` === hash) ?? '')
+  useEffect(() => { const p = ['mapa', 'gratis', 'monumentos'].find(p => `#${p}` === hash); if (p) setPanel(p) }, [hash])
   const type = f.get('tipo'), sunday = f.flag('domingo'), left = f.flag('falta'), byZone = f.flag('bairro'), zone = f.get('zona')
   const near = f.get('ordem') === 'perto' ? nearOrder(museums) : null
   const { seen } = useSaved()
   const data = useDataFilters(f, ['gratis', 'ate15', 'criancas'], true, { gratis: 'Sempre grátis' })
   const { list, missing } = data.apply(museums, m => `museu/${m.id}`, m => (!type || m.type === type) && (!zone || m.zone === zone) && (!sunday.on || m.free.firstSunday) && (!left.on || !seen.includes(`museu/${m.id}`)) && found(f.q, text(m)))
   const n = (m: Museum) => museums.indexOf(m) + 1
-  const toMap = (key: string) => { setAsk({ key }); navigate({ search, hash: 'mapa' }) }
+  const toMap = (key: string) => { setAsk({ key }); setPanel('mapa'); navigate({ search, hash: 'mapa' }) }
   // Limpar tira os filtros e a busca, mas mantém a ordem escolhida.
   const clear = () => f.clear('bairro', 'ordem')
   const sortBy = (v: string) => { f.set('ordem', v === 'perto' ? 'perto' : ''); f.set('bairro', v === 'bairro' ? '1' : '') }
@@ -101,24 +105,24 @@ export default function Museums() {
       <div className="wrap lp lp-side lp-folds" id="museus">
       <FilterBar q={f.q} onQ={f.onQ} place="Museus" cats={{ label: 'Que museu você quer ver?', total: museums.length, value: type, onChange: v => f.set('tipo', v), items: Object.entries(museumTypes).map(([value, label]) => ({ value, label, count: museums.filter(m => m.type === value).length })).filter(c => c.count > 0) }}
           duration={data.duration} durationLabel="Tempo de visita" dims={[{ label: 'Bairro', chips: museumZones.map(z => ({ label: z.title, on: zone === z.id, toggle: () => f.set('zona', zone === z.id ? '' : z.id) })) }]}
-          extra={<><Link className="chip" to={{ search, hash: 'mapa' }}><Icon name="map" />Ver no mapa</Link><Link className="chip" to={{ search, hash: 'gratis' }}>Quando é grátis</Link></>}
+          extra={<>{([['mapa', 'Ver no mapa'], ['gratis', 'Quando é grátis'], ['monumentos', 'Gaudí e monumentos']] as const).map(([id, label]) => <button type="button" key={id} className="chip" aria-expanded={panel === id} onClick={() => setPanel(panel === id ? '' : id)}>{id === 'mapa' && <Icon name="map" />}{label}</button>)}</>}
           note={[near && `do mais perto ao mais longe ${near.from}, em linha reta`, missing].filter(Boolean).join(' · ') || undefined}
           toggles={[data.toggles[0], { label: 'Grátis no 1.º domingo', ...sunday }, ...data.toggles.slice(1), { label: 'Ainda não vi', group: 'Seus', ...left }]}
           order={{ value: near ? 'perto' : byZone.on ? 'bairro' : 'tema', onChange: sortBy, options: [{ value: 'tema', label: 'Por tema' }, { value: 'bairro', label: 'Por bairro' }, { value: 'perto', label: 'Mais perto primeiro' }] }}
           count={list.length} noun={['museu', 'museus']} clear={clear} />
-        {near ? list.length > 0 && items(near.sort(list)) : byZone.on ? museumZones.map(z => ({ z, some: list.filter(m => m.zone === z.id) })).filter(g => g.some.length > 0).map(({ z, some }) => (
-          <section key={z.id} className="museum-zone"><h3>{z.title}</h3><p className="fine">{z.note} <QuietMark state="recomendacao" /></p>{items(some, 4)}</section>
-        )) : list.length > 0 && items(list)}
-      </div>
-      {list.length > 0 && (
+      {panel === 'mapa' && list.length > 0 && (
         <MapBlock key={list.map(m => m.id).join()} label="Mapa dos museus de Barcelona" ask={ask} fitZoom={14} focusZoom={17} cluster="page"
           pins={list.map(m => ({ key: m.id, name: m.name.split(' — ')[0], label: String(n(m)), lat: m.lat, lng: m.lng }))}
           note="Os números são os mesmos da lista. Onde os museus ficam juntos, o mapa mostra quantos são: toque no grupo para aproximar. Coordenadas do OpenStreetMap." />
       )}
-      <Free />
-      <Section id="monumentos" title="Gaudí e monumentos">
+      {panel === 'gratis' && <Free />}
+      {panel === 'monumentos' && <Section id="monumentos" title="Gaudí e monumentos">
         <p>Casas de Gaudí e grandes monumentos também têm exposições, mas já contam com ficha própria no guia e por isso não entram nesta lista: <Link to="/lugar/sagrada-familia">Sagrada Família</Link>, <Link to="/lugar/casa-batllo">Casa Batlló</Link>, <Link to="/lugar/la-pedrera">La Pedrera</Link>, <Link to="/lugar/park-guell">Park Güell</Link>, <Link to="/lugar/palau-de-la-musica">Palau de la Música</Link> e <Link to="/lugar/santa-maria-del-mar">Santa Maria del Mar</Link>.</p>
-      </Section>
+      </Section>}
+        {near ? list.length > 0 && items(near.sort(list)) : byZone.on ? museumZones.map(z => ({ z, some: list.filter(m => m.zone === z.id) })).filter(g => g.some.length > 0).map(({ z, some }) => (
+          <section key={z.id} className="museum-zone"><h3>{z.title}</h3><p className="fine">{z.note} <QuietMark state="recomendacao" /></p>{items(some, 4)}</section>
+        )) : list.length > 0 && items(list)}
+      </div>
     </article>
   )
 }

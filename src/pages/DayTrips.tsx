@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import type { CardData } from '../components/Card'
 import { Link, useParams } from 'react-router-dom'
 import { placeCard } from '../cards'
 import { Cards } from '../components/Card'
@@ -7,7 +9,6 @@ import { FilterBar, noFavourites, options, useFilters } from '../components/Filt
 import { DayRoute, KmlDownload } from '../components/GoogleMaps'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
-import { Group } from '../components/Paged'
 import { plansCount } from '../tab-counts'
 import { Plan } from '../components/Plan'
 import { checkedNote, type InfoFact } from '../components/PracticalInfo'
@@ -33,32 +34,28 @@ const kindsOf = (t: (typeof dayTrips)[number]): string[] => beyond.find(b => b.i
 export default function DayTrips() {
   useTitle('Passeios')
   const f = useFilters()
+  const [levels, setLevels] = useState(false)
   const { fav } = useSaved()
   const when = f.get('epoca') as SeasonId | '', size = f.get('duracao'), favs = f.flag('favoritos'), kind = f.get('tipo')
   const data = useDataFilters(f, ['gratis', 'ate15', 'criancas', 'coberto'])
   const { list, missing } = data.apply(dayTrips, t => `passeio/${t.id}`, t => f.byCar(t.access) && (!when || !t.seasons.length || t.seasons.includes(when)) && (!size || t.total === size) && (!kind || kindsOf(t).includes(kind))
     && (!favs.on || fav.includes(`passeio/${t.id}`)) && f.hit(`/passeios/${t.id}`, t.title, t.summary, ...t.stops.map(s => s.name)))
+  // Os destinos que pedem noite fora entram na mesma lista, com a etiqueta; somem quando um filtro de passeio de um dia está ligado.
+  const plain = !when && !size && !favs.on && !f.car.value && !data.toggles.some(t => t.on)
+  const nights: CardData[] = !plain ? [] : overnight.filter(o => (!kind || (beyond.find(b => b.id === o.place)?.categories ?? [] as string[]).includes(kind)) && f.hit(placeUrl(o.place), o.name, o.why)).map(o => ({
+    ...placeCard(findPlace(o.place)!), title: o.name, kicker: 'Melhor com uma noite fora', text: o.why, facts: ['2 dias ou mais'],
+    more: { label: o.trips.length === 1 ? 'Roteiro' : 'Roteiros', text: o.trips.map(id => trips.find(x => x.id === id)!.title).join(' · ') },
+  }))
   return (
     <>
       <PageHeader cover title="Passeios" sub="Ir e voltar no mesmo dia" photo={heroOf('sitges')} counts={plansCount} />
       <div className="wrap lp lp-side">
         <FilterBar q={f.q} onQ={f.onQ} place="Passeios"
           cats={{ label: 'O que você está a fim de fazer?', total: dayTrips.length, value: kind, onChange: v => f.set('tipo', v), items: regionCategories.map(c => ({ value: c.id, label: c.title, count: dayTrips.filter(t => kindsOf(t).includes(c.id)).length })).filter(c => c.count > 0) }}
-          duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} toggles={data.toggles} fav={favs} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} count={list.length} noun={['passeio', 'passeios']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
-        <Cards items={list.map(outingCard)} />
-      </div>
-      <div className="wrap lp">
-        <Group id="noite" title="Melhor com uma noite fora">
-          <p>Dá para ir e voltar no mesmo dia, mas não compensa. Estes lugares pedem um dos roteiros mais longos.</p>
-          <dl className="facts-dl">{overnight.map(o => (
-            <div key={o.name}><dt><Link to={placeUrl(o.place)}>{o.name}</Link></dt>
-              <dd>{o.why} {o.trips.map((id, i) => { const t = trips.find(x => x.id === id)!; return <span key={id}>{i ? ' ou ' : 'Roteiro: '}<Link to={`/roteiros/${id}`}>{t.title}</Link></span> })}.</dd></div>
-          ))}</dl>
-        </Group>
-        <Group id="niveis" title="Sem carro?">
-          <p>Em todo o guia usamos os mesmos quatro níveis:</p>
-          <ol className="levels">{([1, 2, 3, 4] as Access[]).map(n => <li key={n}>{access[n]}</li>)}</ol>
-        </Group>
+          duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} toggles={data.toggles} fav={favs} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} count={list.length + nights.length} noun={['passeio', 'passeios']}
+          extra={<button type="button" className="chip" aria-expanded={levels} onClick={() => setLevels(!levels)}>Sem carro?</button>} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+        {levels && <div className="fb-panel lp-extra" id="niveis"><p className="label">Sem carro?</p><p>Em todo o guia usamos os mesmos quatro níveis:</p><ol className="levels">{([1, 2, 3, 4] as Access[]).map(n => <li key={n}>{access[n]}</li>)}</ol></div>}
+        <Cards items={[...list.map(outingCard), ...nights]} />
       </div>
     </>
   )
