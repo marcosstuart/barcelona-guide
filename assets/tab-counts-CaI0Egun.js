@@ -1,0 +1,1 @@
+import{r}from"./day-trips-BOUnV3-c.js";import{o as t}from"./museums-B1qrgrWB.js";import{o as n}from"./festas-YfYJVe3i.js";import{o as e}from"./trips-ChxTqaxb.js";var i={"/passeios":r.length,"/roteiros":e.length},a={"/museus":t.length,"/festas":n.length};export{i as n,a as t};
