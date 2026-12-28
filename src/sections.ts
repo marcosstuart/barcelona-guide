@@ -15,7 +15,7 @@ export const sections: Section[] = [
 /** Minha viagem fica no alto, ao lado da busca. */
 export const mine: Section = {
   to: '/minha-viagem', label: 'Minha viagem', icon: 'bag', has: /^\/(minha-viagem|andamento|favoritos|ja-vi)(\/|$)/,
-  tabs: [{ to: '/minha-viagem', label: 'Meu roteiro' }, { to: '/favoritos', label: 'Favoritos' }, { to: '/ja-vi', label: 'Já vi' }],
+  tabs: [{ to: '/minha-viagem', label: 'Viagens' }, { to: '/favoritos', label: 'Favoritos' }, { to: '/ja-vi', label: 'Já vi' }],
 }
 const agenda = sections[5]
 /** A seção de um endereço. A Agenda vem antes: o calendário de festas mora em /catalunha. */

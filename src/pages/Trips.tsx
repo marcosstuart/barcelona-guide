@@ -44,7 +44,7 @@ function Mine() {
     <div className="yours" id="feitos-por-voce">
       <p className="label">Feitos por você</p>
       {ready && <MineList />}
-      <Link className="yours-new" to="/minha-viagem#nova-viagem">+ Montar um roteiro meu</Link>
+      <Link className="yours-new" to="/minha-viagem?montar=1">+ Montar um roteiro meu</Link>
     </div>
   )
 }

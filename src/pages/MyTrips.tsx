@@ -7,9 +7,10 @@ import { Shortcuts } from '../components/Shortcuts'
 import { Icon, Picture } from '../components/ui'
 import { access, type Access } from '../data/day-trips'
 import { museumPhoto } from '../data/museums'
-import { heroOf, normalise, useTitle } from '../lib'
+import { heroOf, normalise, useSaved, useTitle } from '../lib'
 import { activeTrip, addStop, bases, closedOn, createTrip, fromRoute, isDate, isoDate as iso, lastDate, museumPlaces, places, startRoutes as routes, stations, ticket } from '../planner/engine'
-import { ActiveTripBanner } from '../planner/ActiveTripBanner'
+import { NowCard, hojeOf } from '../planner/ui/Hoje'
+import { safe, useNow } from '../planner/ui/hooks'
 import { baseLabel, dateRange, shortDate } from '../planner/ui/common'
 import StoreNotice from '../planner/ui/StoreNotice'
 import { deleteTrip, duplicateTrip, saveTrip, tripUrl, useTrips } from '../planner/store'
@@ -44,22 +45,43 @@ const paces: [Pace, string, string][] = [
 ]
 
 export default function MyTrips() {
-  useTitle('Minha viagem')
   useAsked()
   const trips = useTrips(), none = !trips.length
-  return (
+  const { hash } = useLocation(), [params] = useSearchParams()
+  // Montar é uma tela à parte: abre pelo botão, pelo endereço (#nova-viagem) ou para quem chega de um roteiro (?roteiro=).
+  const forming = hash === '#nova-viagem' || params.has('montar') || params.has('roteiro')
+  useTitle(forming ? 'Montar uma viagem' : 'Minha viagem')
+  const now = useNow(), { seen } = useSaved()
+  const active = activeTrip(trips, now), h = active ? safe(() => hojeOf(active, seen, now), null) : null
+  if (forming) return (
     <>
-      <PageHeader title="Minha viagem" sub="Monte a sua viagem ou siga um roteiro pronto" />
+      <PageHeader title="Montar uma viagem" sub="Quatro passos curtos. Você pode mudar tudo depois." backTo="/minha-viagem" crumbs={[{ to: '/minha-viagem', label: 'Minha viagem' }]} />
       <div className="wrap mv">
         <StoreNotice />
-        <div className="opts">
-          <Link className="opt opt-strong" to={{ hash: 'nova-viagem' }}><span><b>Montar a minha viagem</b>Você escolhe os lugares e as datas, e o guia distribui tudo pelos dias.</span><i aria-hidden="true">›</i></Link>
-          <Link className="opt" to="/roteiros"><span><b>Seguir um roteiro pronto</b>Os dias e os lugares já vêm escolhidos: é só abrir e seguir.</span><i aria-hidden="true">›</i></Link>
-        </div>
-        <ActiveTripBanner key={trips.map(t => t.id + t.date).join()} />
+        <NewTripForm />
+      </div>
+    </>
+  )
+  const start = (
+    <section className="grp mv-section" aria-labelledby="h-comecar">
+      <div className="hm-h"><h2 id="h-comecar">{none ? 'Começar uma viagem' : 'Começar outra viagem'}</h2></div>
+      <div className="opts">
+        <Link className={none ? 'opt opt-strong' : 'opt'} to="/roteiros"><span><b>Seguir um roteiro pronto</b>Os dias e os lugares já vêm escolhidos. Você começa e vai marcando o que visitou.</span><i aria-hidden="true">›</i></Link>
+        <Link className="opt" to="/minha-viagem?montar=1"><span><b>Montar a minha viagem</b>Você escolhe os lugares e as datas, e o guia reparte tudo pelos dias, com horários.</span><i aria-hidden="true">›</i></Link>
+      </div>
+    </section>
+  )
+  return (
+    <>
+      <PageHeader title="Minha viagem" sub={h ? 'O dia de hoje, as suas viagens e como começar outra' : 'Siga um roteiro pronto ou monte a sua viagem'} />
+      <div className="wrap mv">
+        <StoreNotice />
+        {active && h && <NowCard trip={active} h={h} />}
+        {!none && <p className="hj-saved">✓ Tudo salvo neste aparelho</p>}
+        {none && start}
         <Saved />
-        <NewTrip closed={!none} />
-        <p className="fine mv-kept">{none ? 'A viagem que você montar' : 'Ela'} fica salva só neste aparelho, e você pode compartilhar por link.</p>
+        {!none && start}
+        <p className="fine mv-kept">{none ? 'A viagem que você montar' : 'Cada viagem'} fica salva só neste aparelho. Para levar a outro, abra a viagem e toque em «Enviar ou baixar».</p>
       </div>
     </>
   )
@@ -109,7 +131,7 @@ function Saved() {
       {ids.length > 0 && (
         <Notice title={`Você escolheu: ${namesOf(ids)}.`}>
           {first ? <>Pôr na viagem “{first.name}”? <PutIn trip={first} add={add} />{trips.length > 1 && 'Ou escolha outra das viagens abaixo.'}</>
-            : <span className="actions mvh-ask"><Link className="btn" to={{ hash: 'nova-viagem' }}>Montar viagem</Link></span>}
+            : <span className="actions mvh-ask"><Link className="btn" to="/minha-viagem?montar=1">Montar viagem</Link></span>}
           <button type="button" className="btn btn-quiet" onClick={() => setPending(noPending)}>Desistir da escolha</button>
         </Notice>
       )}
@@ -145,24 +167,35 @@ function SavedTrip({ t, today, asking, ask, duplicate, remove, add }: { t: Trip;
   const now = today >= t.date && today <= end
   const trigger = useRef<HTMLButtonElement>(null)
   const cancel = () => { ask(false); setTimeout(() => trigger.current?.focus()) }
+  const soon = !now && today < t.date
   return (
-    <li className={now ? 'mv-trip mv-now' : 'mv-trip'}>
-      <h3><Link to={tripUrl(t.id)}>{t.name}</Link></h3>
-      <p className="mv-when">{dateRange(t.date, end)}</p>
-      <p className="mv-facts"><span>{plural(t.days.length, 'dia', 'dias')}</span><span>{plural(stops, 'parada', 'paradas')}</span><span>{t.mode === 'carro' ? 'De carro' : 'Transporte público'}</span></p>
+    <li className={now ? 'mv-trip mv-now hj-trip' : 'mv-trip hj-trip'}>
+      <div>
+        {now ? <span className="hj-tag">Em curso</span> : soon ? null : <span className="hj-tag hj-tag-quiet">Já passou</span>}
+        <h3><Link to={tripUrl(t.id)}>{t.name}</Link></h3>
+        <p>{dateRange(t.date, end)}</p>
+        <p>{plural(t.days.length, 'dia', 'dias')} · {plural(stops, 'parada', 'paradas')} · {t.mode === 'carro' ? 'de carro' : 'transporte público'}</p>
+      </div>
+      <Link className={now ? 'btn' : 'btn btn-quiet'} to={tripUrl(t.id)} aria-label={`${now ? 'Continuar' : 'Abrir'} ${t.name}`}>{now ? 'Continuar' : 'Abrir'}</Link>
+      {add && <PutIn trip={t} add={add} />}
       {asking ? (
         // As chaves impedem que o botão “Apagar” vire “Sim, apagar”: um clique duplo apagaria a viagem.
-        <div key="confirmar" className="mvh-actions" role="group" aria-label={`Apagar ${t.name}`}>
+        <div key="confirmar" className="mvh-actions hj-more" role="group" aria-label={`Apagar ${t.name}`}>
           <p>Apagar “{t.name}”? Não dá para desfazer.</p>
           <button type="button" className="btn" onClick={remove}>Sim, apagar</button>
           <button type="button" className="btn btn-quiet" autoFocus onClick={cancel}>Cancelar</button>
         </div>
       ) : (
-        <div key="acoes" className="mvh-actions">
-          {add && <PutIn trip={t} add={add} />}
-          <button type="button" className="btn btn-quiet" onClick={duplicate} aria-label={`Duplicar ${t.name}`}>Duplicar</button>
-          <button type="button" className="btn btn-quiet" ref={trigger} onClick={() => ask(true)} aria-label={`Apagar ${t.name}`}>Apagar</button>
-        </div>
+        <details key="acoes" className="hj-more">
+          <summary aria-label={`Opções de ${t.name}`}>Opções</summary>
+          <p className="fine">Nada acontece só de abrir. Apagar pede confirmação.</p>
+          <div className="mvh-actions">
+            <Link className="btn btn-quiet" to={`${tripUrl(t.id)}&editar=1`}>Editar ou renomear</Link>
+            <Link className="btn btn-quiet" to={tripUrl(t.id)} state={{ ver: 'dia' }}>Enviar ou baixar</Link>
+            <button type="button" className="btn btn-quiet" onClick={duplicate} aria-label={`Duplicar ${t.name}`}>Duplicar</button>
+            <button type="button" className="btn btn-quiet" ref={trigger} onClick={() => ask(true)} aria-label={`Apagar ${t.name}`}>Apagar</button>
+          </div>
+        </details>
       )}
     </li>
   )
@@ -195,21 +228,6 @@ const Search = ({ label, value, onChange }: { label: string; value: string; onCh
   </label>
 )
 
-/** Com viagem salva, o formulário só abre a pedido: pelo botão, pelo índice da página ou por quem chega de um roteiro. */
-function NewTrip({ closed }: { closed: boolean }) {
-  const { hash } = useLocation(), [params] = useSearchParams()
-  const [open, setOpen] = useState(false)
-  const show = !closed || open || hash === '#nova-viagem' || params.has('roteiro')
-  // aberto uma vez, fica aberto: mexer no endereço não apaga o que já se preencheu
-  useEffect(() => { if (show) setOpen(true) }, [show])
-  return show ? <NewTripForm /> : (
-    <section className="grp mv-section mv-new" id="nova-viagem" tabIndex={-1} aria-labelledby="h-nova">
-      <h2 id="h-nova">Nova viagem</h2>
-      <p><button type="button" className="btn btn-quiet" onClick={() => setOpen(true)}><Icon name="plus" />Montar outra viagem</button></p>
-    </section>
-  )
-}
-
 function NewTripForm() {
   const navigate = useNavigate()
   const trips = useTrips()
@@ -234,6 +252,7 @@ function NewTripForm() {
   const endOk = (id: string, base: string) => !!id && (base === 'barcelona' || !(allPlaces.find(p => p.id === id) ?? stations.find(p => p.id === id))?.bcn)
   const [error, setError] = useState('')
   const top = useRef<HTMLElement>(null)
+  const [step, setStep] = useState(1)
   const route = routes.find(r => r.id === routeId)
   /** O botão só aparece quando há o que montar */
   const ready = start === 'branco' || (start === 'roteiro' ? !!route : picked.length > 0)
@@ -250,13 +269,22 @@ function NewTripForm() {
     if (!routes.some(r => r.id === wanted)) return
     setStart('roteiro')
     pickRoute(wanted!)
+    setStep(2)
     const timer = setTimeout(() => top.current?.scrollIntoView(), 60)
     return () => clearTimeout(timer)
   }, [wanted])
 
+  const steps = start === 'livre' ? 4 : 3
+  const goStep = (n: number) => { setError(''); setStep(n); setTimeout(() => top.current?.scrollIntoView(), 30) }
   const submit = (e: FormEvent) => {
     e.preventDefault()
     setError('')
+    if (step < steps) {
+      if (step === 1 && start === 'roteiro' && !route) return setError('Escolha um roteiro ou passeio.')
+      if (step === 2 && !isDate(date)) return setError('Escolha uma data válida para o primeiro dia.')
+      if (step === 2 && start !== 'roteiro' && !(Number.isInteger(days) && days >= 1 && days <= MAX_DAYS)) return setError(`A viagem pode ter de 1 a ${MAX_DAYS} dias.`)
+      return goStep(step + 1)
+    }
     if (!isDate(date)) return setError('Escolha uma data válida para o primeiro dia.')
     if (start === 'roteiro' && !route) return setError('Escolha um roteiro ou passeio.')
     if (start !== 'roteiro' && !(Number.isInteger(days) && days >= 1 && days <= MAX_DAYS)) return setError(`A viagem pode ter de 1 a ${MAX_DAYS} dias.`)
@@ -280,15 +308,17 @@ function NewTripForm() {
 
   return (
     <section className="grp mv-section mv-new" id="nova-viagem" tabIndex={-1} ref={top} aria-labelledby="h-nova">
-      <h2 id="h-nova">Nova viagem</h2>
+      <h2 id="h-nova" className="sr">Nova viagem</h2>
+      <p className="hj-label hj-step">Passo {Math.min(step, steps)} de {steps}</p>
+      <div className="hj-steps" aria-hidden="true">{Array.from({ length: steps }, (_, i) => <i key={i} className={i < step ? 'on' : undefined} />)}</div>
       <form onSubmit={submit} noValidate>
         <ol>
-          <Step title="1. Como começar">
+          {step === 1 && <Step title="1. Como começar">
             <Choice name="mv-start" legend="Ponto de partida" options={starts} value={start} onChange={v => { setStart(v); setError('') }} />
             {start === 'roteiro' && <RoutePicker value={routeId} onChange={pickRoute} />}
-          </Step>
+          </Step>}
 
-          <Step title="2. Datas">
+          {step === 2 && <Step title="2. Datas">
             <div className="mv-inputs">
               <label className="mv-input">Primeiro dia<input type="date" required value={date} onChange={e => setDate(e.target.value)} /></label>
               <div className="mv-soon">
@@ -302,9 +332,9 @@ function NewTripForm() {
                   : <input type="number" min={1} max={MAX_DAYS} inputMode="numeric" value={Number.isNaN(days) ? '' : days} onChange={e => setDays(e.target.valueAsNumber)} />}
               </label>
             </div>
-          </Step>
+          </Step>}
 
-          <Step title="3. Como viajar">
+          {step === 3 && <Step title="3. Como viajar">
             {start === 'roteiro' ? (
               <p className="fine">A saída e a chegada vêm do roteiro. Você pode mudar depois.</p>
             ) : (
@@ -334,9 +364,9 @@ function NewTripForm() {
             )}
             <Choice name="mv-mode" legend="Transporte" options={modes} value={mode} onChange={setMode} />
             <Choice name="mv-pace" legend="Ritmo" options={paces} value={pace} onChange={setPace} />
-          </Step>
+          </Step>}
 
-          {start === 'livre' && (
+          {start === 'livre' && step === 4 && (
             <Step title="4. Lugares">
               <PlacePicker picked={picked} mode={mode} outside={outside} setOutside={setOutside} toggle={id => { setPicked(picked.includes(id) ? picked.filter(x => x !== id) : [...picked, id]); setError('') }} pickMany={ids => { setPicked([...new Set([...picked, ...ids])]); setError('') }} clear={() => setPicked([])} />
             </Step>
@@ -344,8 +374,10 @@ function NewTripForm() {
         </ol>
         <div className="mv-submit">
           <p className="mvh-error" role="alert">{error}</p>
-          {start === 'livre' && <p className="mv-total" aria-live="polite">{plural(picked.length, 'lugar', 'lugares')}</p>}
-          {ready ? <button type="submit" className="btn">Montar viagem</button> : <p className="fine">{start === 'roteiro' ? 'Escolha um roteiro para continuar.' : 'Escolha pelo menos um lugar para continuar.'}</p>}
+          {start === 'livre' && step === steps && <p className="mv-total" aria-live="polite">{plural(picked.length, 'lugar', 'lugares')}</p>}
+          {step > 1 && <button type="button" className="btn btn-quiet" onClick={() => goStep(step - 1)}>Voltar</button>}
+          {step < steps ? <button type="submit" className="btn">Continuar</button>
+            : ready ? <button type="submit" className="btn">Montar viagem{start === 'livre' ? ` · ${plural(picked.length, 'lugar', 'lugares')}` : ''}</button> : <p className="fine">{start === 'roteiro' ? 'Escolha um roteiro para continuar.' : 'Escolha pelo menos um lugar para continuar.'}</p>}
         </div>
       </form>
     </section>

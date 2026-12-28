@@ -224,7 +224,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
           <section className="mv-today" aria-label="Hoje">
             <h2>Hoje · dia {td.day + 1}</h2>
             {td.warns.length > 0 && <ul className="mv-today-warns">{td.warns.map(w => <li key={w.text}>{w.text}</li>)}</ul>}
-            {td.missed.length > 0 && <p>Já passou da hora prevista, sem marca: {td.missed.map(v => v.place.nome).join(', ')}. Marque como feito, pule ou adie.</p>}
+            {td.missed.length > 0 && <p>Já passou da hora prevista, sem marca: {td.missed.map(v => v.place.nome).join(', ')}. Marque como visitado, pule ou passe para outro dia.</p>}
             {td.next ? (
               <>
                 <p className="mv-next"><span>{td.now ? 'Agora' : td.next.start}</span><strong>{td.next.place.nome}</strong></p>
@@ -236,9 +236,9 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
                   <Link className="btn btn-light" to={td.next.place.url}>Abrir a ficha</Link>
                   {!readOnly && (
                     <>
-                      <button type="button" className="btn btn-light" onClick={() => apply(t => mark(t, nextKey!, 'feito'), `${next!.place.nome}: feito.`)}>Feito</button>
+                      <button type="button" className="btn btn-light" onClick={() => apply(t => mark(t, nextKey!, 'feito'), `${next!.place.nome}: marcado como visitado.`)}>Já visitei</button>
                       <button type="button" className="btn btn-light" onClick={() => apply(t => mark(t, nextKey!, 'pulado'), `${next!.place.nome}: pulado.`)}>Pular</button>
-                      {td.day < trip.days.length - 1 && <button type="button" className="btn btn-light" onClick={() => postponeStop(apply, nextKey!, next!.place.nome)}>Adiar</button>}
+                      {td.day < trip.days.length - 1 && <button type="button" className="btn btn-light" onClick={() => postponeStop(apply, nextKey!, next!.place.nome)}>Passar para outro dia</button>}
                     </>
                   )}
                 </div>

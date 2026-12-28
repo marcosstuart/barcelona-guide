@@ -81,7 +81,7 @@ export default function Run() {
   if (!run || !pages.length) return (
     <>
       <PageHeader title="Nenhum roteiro em andamento" sub="Escolha um roteiro pronto ou monte o seu, e toque em «Começar o roteiro»." />
-      <div className="wrap"><p className="actions"><Link className="btn" to="/roteiros">Ver os roteiros prontos</Link><Link className="btn btn-quiet" to="/minha-viagem">Meus roteiros</Link></p></div>
+      <div className="wrap"><p className="actions"><Link className="btn" to="/roteiros">Ver os roteiros prontos</Link><Link className="btn btn-quiet" to="/minha-viagem">Minhas viagens</Link></p></div>
     </>
   )
 

@@ -1,0 +1,71 @@
+/* Minha viagem: o cartão «Hoje» da entrada e as telas de seguir o dia. */
+.hj-now { margin-top: 18px; padding: 18px; border-radius: 16px; background: var(--sea); color: #fff; }
+.hj-now .hj-k { margin: 0; font: 600 12px/1.4 var(--text); letter-spacing: .07em; text-transform: uppercase; opacity: .8; }
+.hj-now h2 { margin: 6px 0 0; font-size: 27px; color: #fff; }
+.hj-now p { margin: 6px 0 0; opacity: .94; }
+.hj-now .actions { margin-top: 14px; }
+.hj-now .hj-ghost { background: none; border-color: rgb(255 255 255 / .55); color: #fff; }
+.hj-now .hj-next { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / .2); font-size: 15px; }
+.hj-now .hj-next a { color: #fff; }
+.hj-now .hj-count { font-size: 14px; }
+.hj-prog { height: 6px; margin-top: 12px; border-radius: 3px; background: rgb(255 255 255 / .2); }
+.hj-prog i { display: block; height: 6px; border-radius: 3px; background: #fff; }
+.hj-saved { margin: 12px 0 0; font-size: 14px; font-weight: 600; color: #2f6b46; }
+
+.hj { margin-top: 6px; }
+.hj h2 { margin: 4px 0 0; font-size: 30px; }
+.hj h2 a { text-decoration: none; }
+.hj h3 { margin: 4px 0 0; font-size: 21px; }
+.hj-sub { margin: 6px 0 0; color: var(--soft); }
+.hj-fine { margin: 12px 0 0; font-size: 13.5px; color: var(--soft); }
+.hj-label { margin: 18px 0 0; font: 600 12px/1.4 var(--text); letter-spacing: .07em; text-transform: uppercase; color: var(--soft); }
+.hj .actions { margin-top: 12px; }
+.hj-seg { display: inline-flex; gap: 2px; margin-top: 10px; padding: 4px; border-radius: 999px; background: var(--sand); }
+.hj-seg button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: none; font-size: 14.5px; color: var(--soft); }
+.hj-seg button[aria-selected='true'] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / .13); }
+.hj-photo { display: block; margin-top: 14px; border-radius: 14px; overflow: hidden; background: var(--sand); }
+.hj-photo img { display: block; width: 100%; height: 200px; object-fit: cover; }
+.hj-three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
+.hj-three .btn { min-height: 48px; padding: 8px 6px; font-size: 14.5px; }
+.hj-three .btn:disabled { opacity: .45; }
+.hj-sm { min-height: 44px; padding: 6px 16px; font-size: 15px; }
+.hj-card { margin-top: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.hj-card .hj-label { margin-top: 0; }
+.hj-card > p { margin: 6px 0 0; }
+.hj-warn { white-space: normal; text-align: left; border-color: #e5c3b3; background: var(--clay-tint); }
+.hj-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); font-size: 14.5px; }
+.hj-opt { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); text-align: left; }
+.hj-opt span { flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.45; color: var(--soft); }
+.hj-opt b { display: block; margin-bottom: 3px; font: 500 22px/1.15 var(--display); color: var(--ink); }
+.hj-opt em { display: inline-block; margin-bottom: 5px; padding: 2px 9px; border-radius: 999px; background: var(--clay-tint); color: var(--clay); font: 600 12px var(--text); }
+.hj-opt i { font-style: normal; font-size: 26px; line-height: 1; color: var(--soft); }
+.hj-opt-strong { background: var(--ink); border-color: var(--ink); }
+.hj-opt-strong b, .hj-opt-strong i { color: #fff; }
+.hj-opt-strong span { color: rgb(255 255 255 / .84); }
+.hj-fix { margin-top: 16px; }
+.hj-why { margin: 0; padding: 14px; border: 1px solid #e5c3b3; border-radius: 14px; background: var(--clay-tint); }
+.hj-why strong { display: block; }
+.hj-names { margin: 10px 0 0; padding: 0; list-style: none; font-size: 15px; }
+.hj-names li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.hj-names b { flex: none; min-width: 84px; font-size: 13px; font-weight: 600; color: var(--soft); }
+.hj-link { min-height: 32px; margin-left: 6px; padding: 0; border: 0; background: none; color: var(--clay); font-size: 14px; text-decoration: underline; }
+.hj-toast p { box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
+
+/* A lista de viagens da entrada */
+main .hj-trip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+main .hj-trip > div { flex: 1 1 200px; min-width: 0; }
+main .hj-trip p { margin: 0; font-size: 14px; color: var(--soft); }
+main .hj-tag { display: inline-block; margin-bottom: 4px; padding: 2px 9px; border-radius: 999px; background: var(--clay-tint); color: var(--clay); font: 600 12px var(--text); }
+main .hj-more { flex: 1 1 100%; }
+main .hj-more .mvh-actions { margin-top: 4px; }
+main .hj-tag-quiet { background: var(--sand); color: var(--soft); }
+main .hj-more > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 15px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 14.5px; cursor: pointer; list-style: none; }
+main .hj-more > summary::-webkit-details-marker { display: none; }
+main .hj-more[open] > summary { background: var(--ink); border-color: var(--ink); color: #fff; }
+main .hj-more .fine { margin: 8px 0 0; }
+.hj-step { margin-top: 8px; }
+.hj-steps { display: flex; gap: 6px; margin: 8px 0 4px; }
+.hj-steps i { flex: 1; height: 5px; border-radius: 3px; background: var(--line); }
+.hj-steps i.on { background: var(--clay); }
+/* Montar: o botão de seguir fica sempre à mão, mesmo com a lista de lugares comprida. */
+.mv-new .mv-submit { position: sticky; bottom: calc(var(--tabbar) + 6px); z-index: 5; padding: 10px 0; background: linear-gradient(rgb(251 248 242 / 0), var(--paper) 30%); }

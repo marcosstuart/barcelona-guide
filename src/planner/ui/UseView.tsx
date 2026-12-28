@@ -21,6 +21,7 @@ import StoreNotice from './StoreNotice'
 import TripMap, { dayColours } from './TripMap'
 import { CostBox, Moves, countStops, dateRange, dur, howName, inText, legExtra, placeName, shortDate, visitsOf, type LegRow, type VisitRow } from './common'
 import { safe, sessionKey, useNow, useOnline, useShare } from './hooks'
+import { HojeTabs, HojeView, hojeOf, useActions, type Ver } from './Hoje'
 
 /** Viagens abertas desde que a página carregou: ao voltar de uma ficha, fica o dia em que se estava; ao abrir ou recarregar, é o de hoje. */
 const opened = new Set<string>()
@@ -126,6 +127,12 @@ export default function UseView({ trip }: { trip: Trip }) {
   const day = picked < 0 ? -1 : Math.min(picked, trip.days.length - 1)
   const goDay = (i: number) => { setPicked(i); safe(() => sessionStorage.setItem(sessionKey(trip.id), String(i)), undefined) }
   const [text, say] = useState('')
+  // Em viagem hoje, a página abre em «Agora»: a parada em que se está e o que fazer a seguir. «O dia» é a lista completa.
+  const h = useMemo(() => safe(() => hojeOf(trip, seen, now), null), [trip, seen, now])
+  const [ver, setVer] = useState<Ver>(() => (fresh && typeof state?.ver === 'string' ? state.ver : fresh && typeof state?.dia === 'number' ? 'dia' : 'agora'))
+  const view: Ver = h ? ver : 'dia'
+  const go = (v: Ver) => { setVer(v); if (v === 'dia' && h) goDay(h.day); scrollTo(0, 0) }
+  const { act, bar } = useActions(trip)
   const [hello, setHello] = useState(fresh)
   const { link, share } = useShare(() => trip, say, say)
   useEffect(() => {
@@ -153,7 +160,7 @@ export default function UseView({ trip }: { trip: Trip }) {
     <div className="mv mvu">
       <div className="mv-screen">
         <PageHeader title={trip.name} crumbs={[{ to: '/minha-viagem', label: 'Minha viagem' }]} backTo="/minha-viagem" sub={<>{dateRange(trip.date, end)} · {summary}</>}>
-          <p className="actions"><StartButton source={tripSource(trip)} /></p>
+          {view === 'dia' && <p className="actions"><StartButton source={tripSource(trip)} /></p>}
         </PageHeader>
         <div className="wrap">
           <StoreNotice />
@@ -161,8 +168,12 @@ export default function UseView({ trip }: { trip: Trip }) {
             <div role="status"><Notice title={state.nova ? 'Sua viagem está pronta.' : 'Pronto.'}>{state.aviso} {state.nova && <>Quer ajustar? {edit}. </>}
               <span className="actions">{before && <button type="button" className="btn btn-quiet" onClick={undo}><Icon name="undo" />Desfazer</button>}<button type="button" className="btn btn-quiet" onClick={() => setHello(false)}>Fechar</button></span></Notice></div>
           )}
-          {!trip.semrev && outdated(trip) && <Notice title="Este roteiro foi corrigido.">Há uma versão com os tempos de visita revistos. Para atualizar, toque em {edit}.</Notice>}
+          {view === 'dia' && !trip.semrev && outdated(trip) && <Notice title="Este roteiro foi corrigido.">Há uma versão com os tempos de visita revistos. Para atualizar, toque em {edit}.</Notice>}
           {!online && <Notice kind="atencao" title="Sem internet.">A programação e as suas marcas continuam funcionando nesta página aberta. Fotos, mapa e fichas que ainda não abriu precisam de rede; não recarregue a página.</Notice>}
+          {bar}
+          {h && view !== 'dia' && <HojeView trip={trip} h={h} ver={view} go={go} act={act} editTo={editTo} />}
+          {view === 'dia' && <>
+          {h && <HojeTabs ver="dia" go={go} />}
           <div className="mv-head">
             <ExportActions trip={trip} plan={p} readOnly={false} say={say} share={share}>
               <Link className="btn btn-quiet" to={editTo} state={editState}><Icon name="edit" />Editar viagem</Link>
@@ -212,6 +223,7 @@ export default function UseView({ trip }: { trip: Trip }) {
               }} />
             </aside>
           </div>
+          </>}
         </div>
       </div>
       <PrintView trip={trip} plan={p} summary={summary} end={end} />
