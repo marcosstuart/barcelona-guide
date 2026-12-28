@@ -69,3 +69,12 @@ main .hj-more .fine { margin: 8px 0 0; }
 .hj-steps i.on { background: var(--clay); }
 /* Montar: o botão de seguir fica sempre à mão, mesmo com a lista de lugares comprida. */
 .mv-new .mv-submit { position: sticky; bottom: calc(var(--tabbar) + 6px); z-index: 5; padding: 10px 0; background: linear-gradient(rgb(251 248 242 / 0), var(--paper) 30%); }
+/* A ficha do lugar, aberta dentro do dia: ocupa a largura da tela, como na página dela. */
+.hj-ficha { margin: 16px -18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
+/* Editar, no simples: uma parada por cartão, com o que dá para fazer nela. */
+.hj-ed { margin-top: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.hj-ed h3 { margin: 0; font-size: 19px; }
+.hj-ed > p { margin: 4px 0 0; font-size: 14.5px; color: var(--soft); }
+.hj-ed .actions { margin-top: 10px; }
+.hj-ed-off { background: none; }
+@media (min-width: 900px) { .hj-ficha { margin-inline: 0; border: 1px solid var(--line); border-radius: 14px; overflow: clip; } }

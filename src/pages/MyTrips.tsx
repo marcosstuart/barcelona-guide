@@ -9,7 +9,7 @@ import { access, type Access } from '../data/day-trips'
 import { museumPhoto } from '../data/museums'
 import { heroOf, normalise, useSaved, useTitle } from '../lib'
 import { activeTrip, addStop, bases, closedOn, createTrip, fromRoute, isDate, isoDate as iso, lastDate, museumPlaces, places, startRoutes as routes, stations, ticket } from '../planner/engine'
-import { NowCard, hojeOf } from '../planner/ui/Hoje'
+import { NowCard, hojeOf, useLive } from '../planner/ui/Hoje'
 import { safe, useNow } from '../planner/ui/hooks'
 import { baseLabel, dateRange, shortDate } from '../planner/ui/common'
 import StoreNotice from '../planner/ui/StoreNotice'
@@ -52,6 +52,7 @@ export default function MyTrips() {
   const forming = hash === '#nova-viagem' || params.has('montar') || params.has('roteiro')
   useTitle(forming ? 'Montar uma viagem' : 'Minha viagem')
   const now = useNow(), { seen } = useSaved()
+  useLive()
   const active = activeTrip(trips, now), h = active ? safe(() => hojeOf(active, seen, now), null) : null
   if (forming) return (
     <>
@@ -190,7 +191,8 @@ function SavedTrip({ t, today, asking, ask, duplicate, remove, add }: { t: Trip;
           <summary aria-label={`Opções de ${t.name}`}>Opções</summary>
           <p className="fine">Nada acontece só de abrir. Apagar pede confirmação.</p>
           <div className="mvh-actions">
-            <Link className="btn btn-quiet" to={`${tripUrl(t.id)}&editar=1`}>Editar ou renomear</Link>
+            <Link className="btn btn-quiet" to={`${tripUrl(t.id)}&editar=1`}>Editar</Link>
+            <Link className="btn btn-quiet" to={`${tripUrl(t.id)}&editar=tudo`}>Renomear e ajustes</Link>
             <Link className="btn btn-quiet" to={tripUrl(t.id)} state={{ ver: 'dia' }}>Enviar ou baixar</Link>
             <button type="button" className="btn btn-quiet" onClick={duplicate} aria-label={`Duplicar ${t.name}`}>Duplicar</button>
             <button type="button" className="btn btn-quiet" ref={trigger} onClick={() => ask(true)} aria-label={`Apagar ${t.name}`}>Apagar</button>

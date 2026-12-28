@@ -44,6 +44,8 @@ export type Day = {
   acts?: Act[]
   /** O dia segue as horas publicadas pelo roteiro, incluindo a de saída */
   prog?: true
+  /** A pessoa parou para almoçar: antes de chegar à parada `k` ou, com `em`, nela, depois da visita. O almoço do dia fica aí, a qualquer hora. */
+  alm?: { k: string; em?: true }
   /** Ponto de partida e de chegada do dia, quando não são a casa nem a base: id de um lugar do guia. Um lugar de Barcelona só vale num dia que começa (ou acaba) em Barcelona. */
   de?: string
   ate?: string

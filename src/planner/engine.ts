@@ -495,8 +495,10 @@ const planDay = (trip0: Trip, i: number): PlanDay => {
   const acts = (day.acts ?? []).map(a => ({ ...a, s: stepOf(trip, a.d, a.n)! })).filter(a => a.s && (trip.lunch || !(a.s.t === 'p' && MEAL.test(a.s.x)))).sort((a, b) => mm(a.s.h) - mm(b.s.h) || a.n - b.n)
   const paced = (m: number) => (trip.pace === 'equilibrado' ? m : r5(m * FACTOR[trip.pace]))
   const gap = (until: number, text: string) => { if (until > t) { const last = rows[rows.length - 1]; if (last?.type === 'free') { last.end = hh(until); last.min += until - t; last.text = text } else rows.push({ type: 'free', start: hh(t), end: hh(until), min: until - t, text }); free += until - t; t = until } }
-  const lunch = (tip?: string) => {
-    if (lunched || t < 765 || t > 960 || acts.some(a => MEAL.test(a.s.x))) return
+  // a pessoa disse onde almoçou: o almoço fica aí, e não antes
+  const alm = day.alm && day.stops.some(s => s.k === day.alm!.k && trip.done[s.k] !== 'pulado') ? day.alm : undefined
+  const lunch = (tip?: string, force = false) => {
+    if (lunched || (!force && (alm || t < 765 || t > 960 || acts.some(a => MEAL.test(a.s.x))))) return
     lunched = true
     rows.push({ type: 'lunch', start: hh(t), end: hh(t + LUNCH[trip.pace]), min: LUNCH[trip.pace], state: 'recomendacao', text: `Almoço perto de ${nameOf(cur)}${tip ? `. No roteiro: ${tip}` : ''}` })
     t += LUNCH[trip.pace]
@@ -587,6 +589,7 @@ const planDay = (trip0: Trip, i: number): PlanDay => {
     const rat = at_ ? undefined : tm(s.rat) ?? undefined, target = at_ ? mm(at_) : rat
     if (target !== undefined) flush(target - 1, s.p); else flush(t, s.p)
     const door = () => (viaOf(s.p) && cur !== viaOf(s.p) ? viaOf(s.p)! : s.p)
+    if (alm?.k === s.k && !alm.em) lunch(undefined, true)
     // o almoço não passa por cima de uma hora marcada nem faz perder uma partida
     let pre = leg(cur, door(), t, trip, date, !rows.length && cur === from)
     const L = LUNCH[trip.pace]
@@ -667,6 +670,7 @@ const planDay = (trip0: Trip, i: number): PlanDay => {
     if (!lunched && step?.t === 'p' && MEAL.test(step.x)) { lunched = true; why += ' É também a pausa para o lanche.' }
     rows.push({ type: 'visit', options, start: hh(begin), end: hh(begin + min), min, state: v.state, why, stop: s, place: p, open: { state: o.state, text: o.text }, booking: book, fixed: !!at_ || undefined, status, fora, cost, roteiro })
     visited += min; t = begin + min
+    if (alm?.k === s.k && alm.em) lunch(undefined, true)
     if (t > LATE && !status && !at_) over ??= s.k
   }
   aim = active.findLast(s => !trip.done[s.k])?.k
@@ -1516,6 +1520,8 @@ export const patchTrip = (t0: Trip, p: Partial<Pick<Trip, 'name' | 'date' | 'fro
   // só o nome ou o número de pessoas não mexe nos horários
   return Object.keys(p).every(k => k === 'name' || k === 'people' || k === 'kids' || k === 'volante') ? t : review(t, firstOpen(t, hoje))
 }
+/** Almoço tomado agora: antes de chegar à parada `k` ou, com `em`, nela. Sem `k`, a hora do almoço volta a ser a do guia. */
+export const lunchAt = (t0: Trip, i: number, k?: string, em = false): Trip => { const t = clone(t0); if (!t.days[i]) return t0; if (k) t.days[i].alm = em ? { k, em: true } : { k }; else delete t.days[i].alm; return t }
 export const mark = (t0: Trip, k: string, s: 'feito' | 'pulado' | null): Trip => { const t = clone(t0); if (s) t.done[k] = s; else delete t.done[k]; return t }
 /** Repõe o que ficou de fora, com os ajustes que tinha. Sem dia, só entra onde couber. */
 export const restore = (t0: Trip, place: string, day?: number, hoje?: string): Trip => {

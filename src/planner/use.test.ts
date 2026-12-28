@@ -30,5 +30,17 @@ check('escolha: sobrevive a guardar e ler', J(parsePending(J(one))) === J(one))
 for (const x of [null, '', '{', '[]', '3', '{"ids":"x"}', '{"ids":[1,"nada"]}', '{"ids":[],"days":4}']) check('escolha: guardado estragado não derruba', parsePending(x) === noPending, x)
 check('escolha: dias fora do limite não valem', parsePending('{"ids":["gracia"],"days":99}').days === 0)
 
+// almoço onde a pessoa parou
+const rowsOf = (x: typeof t) => e.plan(x).days[0].rows, lunchIdx = (x: typeof t) => rowsOf(x).findIndex(r => r.type === 'lunch')
+const k0 = t.days[0].stops[0].k, k1 = t.days[0].stops[1].k
+const antes = e.lunchAt(t, 0, k1), em = e.lunchAt(t, 0, k0, true)
+const visitIdx = (x: typeof t, k: string) => rowsOf(x).findIndex(r => r.type === 'visit' && r.stop.k === k)
+check('almoço: um só por dia, onde a pessoa parou', rowsOf(antes).filter(r => r.type === 'lunch').length === 1 && rowsOf(em).filter(r => r.type === 'lunch').length === 1)
+check('almoço a caminho: fica entre as duas paradas', lunchIdx(antes) > visitIdx(antes, k0) && lunchIdx(antes) < visitIdx(antes, k1), lunchIdx(antes))
+check('almoço na parada: vem logo depois da visita', lunchIdx(em) === visitIdx(em, k0) + 1, lunchIdx(em))
+check('almoço: a viagem de antes não muda', J(t) === before)
+check('almoço: tirar volta ao plano do guia', J(rowsOf(e.lunchAt(antes, 0))) === J(rowsOf(t)))
+check('almoço: parada pulada devolve a hora ao guia', J(rowsOf(e.mark(antes, k1, 'pulado')).filter(r => r.type === 'lunch')) === J(rowsOf(e.mark(t, k1, 'pulado')).filter(r => r.type === 'lunch')))
+
 console.log(`${n - bad}/${n} verificações passaram`)
 if (bad) process.exit(1)

@@ -21,7 +21,7 @@ import StoreNotice from './StoreNotice'
 import TripMap, { dayColours } from './TripMap'
 import { CostBox, Moves, countStops, dateRange, dur, howName, inText, legExtra, placeName, shortDate, visitsOf, type LegRow, type VisitRow } from './common'
 import { safe, sessionKey, useNow, useOnline, useShare } from './hooks'
-import { HojeTabs, HojeView, hojeOf, useActions, type Ver } from './Hoje'
+import { HojeTabs, HojeView, hojeOf, useActions, useLive, type Ver } from './Hoje'
 
 /** Viagens abertas desde que a página carregou: ao voltar de uma ficha, fica o dia em que se estava; ao abrir ou recarregar, é o de hoje. */
 const opened = new Set<string>()
@@ -128,7 +128,8 @@ export default function UseView({ trip }: { trip: Trip }) {
   const goDay = (i: number) => { setPicked(i); safe(() => sessionStorage.setItem(sessionKey(trip.id), String(i)), undefined) }
   const [text, say] = useState('')
   // Em viagem hoje, a página abre em «Agora»: a parada em que se está e o que fazer a seguir. «O dia» é a lista completa.
-  const h = useMemo(() => safe(() => hojeOf(trip, seen, now), null), [trip, seen, now])
+  const live = useLive()
+  const h = useMemo(() => safe(() => hojeOf(trip, seen, now), null), [trip, seen, now, live])
   const [ver, setVer] = useState<Ver>(() => (fresh && typeof state?.ver === 'string' ? state.ver : fresh && typeof state?.dia === 'number' ? 'dia' : 'agora'))
   const view: Ver = h ? ver : 'dia'
   const go = (v: Ver) => { setVer(v); if (v === 'dia' && h) goDay(h.day); scrollTo(0, 0) }
@@ -168,7 +169,7 @@ export default function UseView({ trip }: { trip: Trip }) {
             <div role="status"><Notice title={state.nova ? 'Sua viagem está pronta.' : 'Pronto.'}>{state.aviso} {state.nova && <>Quer ajustar? {edit}. </>}
               <span className="actions">{before && <button type="button" className="btn btn-quiet" onClick={undo}><Icon name="undo" />Desfazer</button>}<button type="button" className="btn btn-quiet" onClick={() => setHello(false)}>Fechar</button></span></Notice></div>
           )}
-          {view === 'dia' && !trip.semrev && outdated(trip) && <Notice title="Este roteiro foi corrigido.">Há uma versão com os tempos de visita revistos. Para atualizar, toque em {edit}.</Notice>}
+          {view === 'dia' && !trip.semrev && outdated(trip) && <Notice title="Este roteiro foi corrigido.">Há uma versão com os tempos de visita revistos. Para atualizar, toque em <Link to={`${tripUrl(trip.id)}&editar=tudo`} state={editState}>Atualizar o roteiro</Link>.</Notice>}
           {!online && <Notice kind="atencao" title="Sem internet.">A programação e as suas marcas continuam funcionando nesta página aberta. Fotos, mapa e fichas que ainda não abriu precisam de rede; não recarregue a página.</Notice>}
           {bar}
           {h && view !== 'dia' && <HojeView trip={trip} h={h} ver={view} go={go} act={act} editTo={editTo} />}
@@ -193,7 +194,7 @@ export default function UseView({ trip }: { trip: Trip }) {
                     <DayRoute day={mapDay(trip, d)} of={`dia ${day + 1}`} label="Abrir este dia no Google Maps" fold />
                     {td?.day === day && !next && visitsOf(d).length > 0 && <Notice>Não falta nenhuma parada por hoje.</Notice>}
                     {advice && <Notice kind="dica" title="Conselho do roteiro">{advice}</Notice>}
-                    {moved.length > 0 && <div className="mv-moved"><Notice kind="dica" title={moved.every(x => x.day === d.i && x.from === d.i) ? 'A ordem deste dia mudou.' : 'Há paradas que mudaram de dia.'}><Moves list={moved} /> <span className="mv-moved-back">Para voltar à sua ordem, toque em {edit}.</span></Notice></div>}
+                    {moved.length > 0 && <div className="mv-moved"><Notice kind="dica" title={moved.every(x => x.day === d.i && x.from === d.i) ? 'A ordem deste dia mudou.' : 'Há paradas que mudaram de dia.'}><Moves list={moved} /> <span className="mv-moved-back">Para voltar à sua ordem, toque em <Link to={`${tripUrl(trip.id)}&editar=tudo`} state={editState}>Todos os ajustes</Link>.</span></Notice></div>}
                     {general.map(w => <Notice key={w.text} kind="atencao">{w.text}</Notice>)}
                   </header>
                   {!d.rows.length && <Notice title="Este dia ainda está vazio.">Para pôr lugares, toque em {edit}.</Notice>}

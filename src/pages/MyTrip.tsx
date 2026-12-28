@@ -14,6 +14,7 @@ import StoreNotice from '../planner/ui/StoreNotice'
 import PrintView from '../planner/ui/PrintView'
 import Settings from '../planner/ui/Settings'
 import TripMap from '../planner/ui/TripMap'
+import EditSimple from '../planner/ui/EditSimple'
 import UseView, { DayTabs, Overview } from '../planner/ui/UseView'
 import { safe, sessionKey, useNow, useOnline, useShare } from '../planner/ui/hooks'
 import { CostBox, Legend, Warns, countStops, dateRange, dur, longDate, placeName, shortDate, visitsOf, type Apply } from '../planner/ui/common'
@@ -55,8 +56,8 @@ export default function MyTrip() {
       ? <Problem title="Viagem não encontrada">Ela não está salva neste aparelho. Peça o link de compartilhamento a quem a criou ou escolha outra viagem.</Problem>
       : <Problem title="Link inválido">Este link de viagem está incompleto ou foi alterado. Peça um link novo.</Problem>
   }
-  // A viagem salva abre para usar; editar é um passo à parte. A que chega por link continua só para leitura.
-  return <Guard key={trip.id}>{code === null && !params.has('editar') ? <UseView trip={trip} /> : <Editor trip={trip} readOnly={code !== null} />}</Guard>
+  // A viagem salva abre para usar; editar é um passo à parte, primeiro no simples (editar=1) e, para os ajustes finos, no editor completo (editar=tudo). A que chega por link continua só para leitura.
+  return <Guard key={trip.id}>{code === null && !params.has('editar') ? <UseView trip={trip} /> : code === null && params.get('editar') !== 'tudo' ? <EditSimple trip={trip} /> : <Editor trip={trip} readOnly={code !== null} />}</Guard>
 }
 
 const paceName = { rapido: 'ritmo rápido', equilibrado: 'ritmo equilibrado', tranquilo: 'ritmo tranquilo' }

@@ -76,6 +76,7 @@ export function clean(v: any): Trip | null {
     ...(endpointOk(d?.ate) ? { ate: d.ate } : {}),
     ...(d?.modo === 'carro' || d?.modo === 'tp' ? { modo: d.modo } : {}),
     ...(d?.fixa ? { fixa: true } : {}),
+    ...(typeof d?.alm?.k === 'string' && d.alm.k ? { alm: { k: d.alm.k, ...(d.alm.em ? { em: true as const } : {}) } } : {}),
     ...(d?.pedida ? { pedida: true } : {}),
     ...(Array.isArray(d?.choice) ? { choice: d.choice.filter(okPlace) } : {}),
     stops: (Array.isArray(d?.stops) ? d.stops : []).filter((s: any) => s && okPlace(s.p)).slice(0, 100).map((s: any, j: number) => {
