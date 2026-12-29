@@ -29,11 +29,12 @@ done
 # 2b. «Começar o roteiro»: percorre todas as páginas do inventário e os roteiros de Minha viagem, do começo ao fim. Falhou, não publica.
 INV=$(mktemp); AUD=$(mktemp)
 node scripts/inventario-comecar.ts > "$INV"
-BASE_PATH="/$NAME/" npx vite preview --port 5233 --strictPort >/dev/null 2>&1 &
+BASE_PATH="/$NAME/" npx vite preview --port 5233 --strictPort --bypass-lock >/dev/null 2>&1 &
 PV=$!
-sleep 4
-RAIZ="http://localhost:5233/$NAME/" node scripts/check-comecar.mjs "$INV" "$AUD" 390x844 2>/dev/null || { kill $PV 2>/dev/null; rm -f "$INV" "$AUD"; echo "«Começar o roteiro» falhou na auditoria. Não publicado."; exit 1; }
-kill $PV 2>/dev/null; rm -f "$INV" "$AUD"
+fim() { kill $PV 2>/dev/null || true; rm -f "$INV" "$AUD"; }
+i=0; until curl -sf -o /dev/null "http://localhost:5233/$NAME/"; do i=$((i+1)); [ $i -lt 30 ] || { fim; echo "O servidor de teste não subiu na porta 5233. Não publicado."; exit 1; }; sleep 1; done
+RAIZ="http://localhost:5233/$NAME/" node scripts/check-comecar.mjs "$INV" "$AUD" 390x844 2>/dev/null || { fim; echo "«Começar o roteiro» falhou na auditoria. Não publicado."; exit 1; }
+fim
 
 # 3. Enviar o código e o site gerado, sem forçar.
 push push -q origin main
