@@ -1,5 +1,5 @@
 import type { CardData } from './components/Card'
-import { access, type Access, type DayTrip } from './data/day-trips'
+import { access, outingVisits, type Access, type DayTrip } from './data/day-trips'
 import type { BeyondRoute } from './data/beyond-routes'
 import { nightsOf, seasons, type SeasonId, type Trip } from './data/trips'
 import { routeVisits, ticketShort } from './cost'
@@ -10,11 +10,7 @@ export const seasonText = (list: SeasonId[]) => (list.length ? list.map(s => sea
 export const totals = { 'meio dia': 'Meio dia', 'dia inteiro': 'Dia inteiro', 'dia longo': 'Dia longo' }
 
 /* Passeios de um dia */
-const visited: Record<string, string[]> = {
-  montblanc: ['montblanc', 'poblet'], 'santes-creus': ['santes-creus', 'valls'], 'besalu-garrotxa': ['besalu', 'garrotxa', 'santa-pau'], 'la-molina': ['la-molina-masella'],
-  'colonia-guell': ['cripta-gaudi-colonia-guell'], penedes: ['sant-sadurni-d-anoia'], vic: ['placa-major-de-vic'], cardona: ['cardona', 'parque-cultural-da-montanha-de-sal'],
-}
-export const outingPlaces = (t: DayTrip) => visited[t.id] ?? (t.place ? [t.place] : [])
+export const outingPlaces = (t: DayTrip) => outingVisits[t.id] ?? (t.place ? [t.place] : [])
 export const outingPhoto = (t: DayTrip) => heroOf(t.cover) ?? photoById(t.cover)
 export const outingCard = (t: DayTrip): CardData => ({
   to: `/passeios/${t.id}`, title: t.title, kicker: `Passeio de um dia, ${seasonText(t.seasons).toLowerCase()}`, text: t.summary, photo: outingPhoto(t), id: `passeio/${t.id}`,

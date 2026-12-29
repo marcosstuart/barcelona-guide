@@ -13,7 +13,7 @@ import { asset, heroOf, photoById, useTitle } from '../lib'
 import { isFestival } from '../region'
 import { savedTrip, type SavedTrip } from '../saved-trip'
 import { outingCard, tripCard } from '../trip-cards'
-import { useRun } from '../run'
+import { useRun, runAlive } from '../run'
 import './start.css'
 
 const ready = [threeDaysCard(), ...['sem-gastar-muito', 'com-criancas'].map(id => tripCard(trips.find(t => t.id === id)!))]
@@ -57,7 +57,7 @@ export default function Home() {
       </section>
       <div className="wrap">
         {cover && <p className="hm-credit"><Credit photo={cover} /></p>}
-        {run && <Link className="hm-arrive going" to="/andamento"><div><small>{run.paused ? 'Roteiro em pausa' : 'Roteiro em andamento'} · {run.name}</small><b>{run.paused ? 'Retomar o roteiro' : 'Continuar o roteiro'}</b></div><span aria-hidden="true">›</span></Link>}
+        {runAlive(run) && <Link className="hm-arrive going" to="/andamento"><div><small>{run.paused ? 'Roteiro em pausa' : 'Roteiro em andamento'} · {run.name}</small><b>{run.paused ? 'Retomar o roteiro' : 'Continuar o roteiro'}</b></div><span aria-hidden="true">›</span></Link>}
         {!run && trip && <Link className="hm-arrive going" to={trip.to}><div><small>{trip.note}</small><b>Sua viagem: {trip.name}</b></div><span aria-hidden="true">›</span></Link>}
         <section className="hm-welcome" aria-label="Boas-vindas">
           <p>Este guia é para os amigos que vêm ficar aqui em casa. Tem o que vale a pena ver em Barcelona, três dias já organizados e ideias para sair da cidade. Use o que quiser, na ordem que quiser, e me pergunte o resto no café da manhã.</p>

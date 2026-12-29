@@ -402,3 +402,35 @@ main .mv-submit .btn { min-width: 12rem; }
 .lp-extra { padding: 16px; }
 .lp-extra .label { margin: 0 0 6px; }
 .lp-folds > section, .lp-folds > .section { grid-column: 1 / -1; }
+
+/* Computador igual ao celular: o menu com ícone em cima do nome, Buscar e Minha viagem com ícone, e os botões redondos das páginas. */
+@media (min-width: 1024px) {
+  :root { --top: 76px; }
+  .top nav { gap: 6px; font-size: 13.5px; }
+  .top nav a, .top nav a.active { position: relative; display: grid; align-content: center; justify-items: center; gap: 4px; min-width: 92px; min-height: var(--top); padding: 0 8px; border: 0; color: var(--soft); }
+  .top nav a:hover { color: var(--ink); }
+  .top nav a.active { color: var(--clay); font-weight: 600; }
+  .top nav a.active::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--clay); }
+  .top nav .icon { display: block; width: 24px; height: 24px; stroke-width: 1.5; }
+  .top .find, .top .find.mine, .top .find.mine.active { display: grid; align-content: center; justify-items: center; gap: 4px; min-width: 76px; min-height: var(--top); padding: 0 6px; border: 0; border-radius: 0; background: none; color: var(--ink); font-size: 13.5px; font-weight: 400; }
+  .top .find span, .top .find.mine span { font-size: 13.5px; }
+  .top .find .icon { width: 24px; height: 24px; }
+  .top .find:hover { color: var(--clay); }
+  .top .find[aria-current], .top .find.mine.active { color: var(--clay); font-weight: 600; }
+  .acts-round { gap: 14px 22px; margin-top: 16px; }
+  .acts-round .btn, .acts-round .btn.btn-quiet { flex-direction: column; gap: 6px; width: 72px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: 13.5px; }
+  .acts-round .btn .icon { width: 48px; height: 48px; padding: 13px; border: 1px solid var(--line); border-radius: 50%; background: #fff; }
+  .acts-round .btn[aria-pressed='true'] { background: none; border: 0; color: var(--clay); }
+  .acts-round .btn[aria-pressed='true'] .icon { background: var(--clay); border-color: var(--clay); color: #fff; }
+}
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .top { padding: 0 16px; gap: 8px; }
+  .top .brand-name small { display: none; }
+  .top nav { gap: 0; }
+  .top nav a, .top nav a.active { min-width: 78px; padding: 0 4px; }
+  .top .find, .top .find.mine, .top .find.mine.active { min-width: 68px; padding: 0 2px; }
+}
+/* Cinco botões redondos (fichas com «Como ir» e «Acrescentar») cabem numa linha no celular. */
+@media (max-width: 1023px) { .acts-round:has(> :nth-child(5)) { gap: 14px 6px; justify-content: space-between; } }
+/* Em Minha viagem, o botão de começar ocupa a largura, como os outros do cabeçalho da viagem. */
+@media (max-width: 1023px) { .mv-screen .actions:has(> .btn:only-child) > .btn { display: flex; justify-content: center; width: 100%; } }

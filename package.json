@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "check": "node scripts/check-content.ts",
-    "build": "tsc --noEmit && node scripts/check-content.ts && vite build && node scripts/prerender.ts",
+    "build": "tsc --noEmit && node scripts/check-content.ts && node scripts/inventario-comecar.ts --conferir && vite build && node scripts/prerender.ts",
     "preview": "vite preview",
     "notas": "node scripts/build-ratings.ts",
     "routes": "node scripts/build-routes.ts",

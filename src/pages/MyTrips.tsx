@@ -127,7 +127,7 @@ function Saved() {
   return (
     <section id="suas-viagens" tabIndex={-1} className="grp mv-section" aria-labelledby="h-viagens">
       <div className="hm-h"><h2 id="h-viagens" ref={heading} tabIndex={-1}>{trips.length ? 'Suas viagens' : 'Lugares que você escolheu'}</h2><span className="fine">{trips.length || ids.length}</span></div>
-      {!trips.length && !ids.length && <p className="empty-note">Nenhum ainda. Abra um lugar e toque em «Acrescentar à minha viagem».</p>}
+      {!trips.length && !ids.length && <p className="empty-note">Nenhum ainda. Abra um lugar e toque em «Acrescentar».</p>}
       <p className="fine mv-status" aria-live="polite">{msg}</p>
       {ids.length > 0 && (
         <Notice title={`Você escolheu: ${namesOf(ids)}.`}>

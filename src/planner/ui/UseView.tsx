@@ -161,7 +161,7 @@ export default function UseView({ trip }: { trip: Trip }) {
     <div className="mv mvu">
       <div className="mv-screen">
         <PageHeader title={trip.name} crumbs={[{ to: '/minha-viagem', label: 'Minha viagem' }]} backTo="/minha-viagem" sub={<>{dateRange(trip.date, end)} · {summary}</>}>
-          {view === 'dia' && <p className="actions"><StartButton source={tripSource(trip)} /></p>}
+          <p className="actions"><StartButton source={tripSource(trip)} /></p>
         </PageHeader>
         <div className="wrap">
           <StoreNotice />

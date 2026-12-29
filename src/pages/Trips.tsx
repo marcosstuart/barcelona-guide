@@ -1,6 +1,7 @@
 import { tripSource } from '../planner/run-source'
 import { tripUrl, useTrips } from '../planner/store'
 import { StartButton } from '../run'
+import { tripSourceOf } from '../run-sources'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { shortName } from '../cards'
@@ -124,7 +125,7 @@ export function TripPage() {
         facts: <Quadro items={quadroDe({ tempo: `${t.days.length} dias`, tempoMais: nights.length ? `Dormindo fora ${nights.reduce((a, n) => a + n.nights, 0)} ${nights.reduce((a, n) => a + n.nights, 0) === 1 ? 'noite' : 'noites'}` : 'Dormindo em casa', custo: entryCost(tripVisits(t)), carro: access[carLevel[t.car]], reserva: t.book.join('; ') || 'Nada a reservar' })} />,
         title: t.title, sub: `Roteiro de ${t.days.length} dias`, photo: tripPhoto(t),
         crumbs: [{ to: '/passeios', label: 'Passeios' }, { to: '/roteiros', label: 'Roteiros' }],
-        actions: { id: `roteiro/${t.id}`, title: t.title, trip: { to: `/minha-viagem?roteiro=${t.id}`, kind: 'itinerario' }, first: <StartButton source={{ src: `roteiro/${t.id}`, name: t.title, back: `/roteiros/${t.id}`, days: t.days.map(d => ({ title: d.title, sleep: d.sleep ? zones[d.sleep].name.split(',')[0] : undefined, stops: [...d.stops.filter(s => findPlace(s)).map(s => ({ id: s, name: shortName(findPlace(s)!.name) })), ...(d.spots ?? []).map(s => (s.place && findPlace(s.place) ? { id: s.place, name: shortName(findPlace(s.place)!.name) } : { name: s.name, url: `/roteiros/${t.id}#dia-${t.days.indexOf(d) + 1}` }))] })) }} /> },
+        actions: { id: `roteiro/${t.id}`, title: t.title, trip: { to: `/minha-viagem?roteiro=${t.id}`, kind: 'itinerario' }, first: <StartButton source={tripSourceOf(t)} /> },
       }}
       summary={[t.summary]} story={story}
       days={t.days.map((d, i) => { const e = tripPlans[t.id][i], plan = typeof e === 'string' ? dayTrips.find(x => x.id === e)!.plan : e; return { title: d.title, texts: [d.title, d.text, ...plan.steps.map(s => s.what)] } })}

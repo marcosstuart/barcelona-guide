@@ -54,7 +54,7 @@ export function Actions({ id, title, trip, maps, anchor, first }: ActionsProps) 
         <SaveButtons id={id} name={title} />
         <ShareButton title={title} anchor={anchor} />
         {maps && <a className="btn btn-quiet acts-maps" href={maps} target="_blank" rel="noreferrer" aria-label="Como ir: abrir no Google Maps"><Icon name="pin" />Como ir</a>}
-        {trip && first && <Link className="btn btn-quiet" to={trip.to} aria-label="Copiar e mudar em Minha viagem"><Icon name="lines" />Copiar e mudar</Link>}
+        {trip && first && (trip.kind === 'lugar' ? <Link className="btn btn-quiet" to={trip.to} aria-label="Acrescentar à minha viagem"><Icon name="plus" />Acrescentar</Link> : <Link className="btn btn-quiet" to={trip.to} aria-label="Copiar e mudar em Minha viagem"><Icon name="lines" />Copiar e mudar</Link>)}
       </div>
     </div>
   )

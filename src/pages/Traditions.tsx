@@ -6,7 +6,9 @@ import { Ficha, Prose } from '../components/Ficha'
 import { FilterBar, noFavourites, useFilters } from '../components/FilterBar'
 import { PageHeader } from '../components/PageHeader'
 import { cultureCount } from '../tab-counts'
-import { Fontes, Linhas, Mais, Pontos, Pratico, Quadro } from '../components/Molde'
+import type { ReactNode } from 'react'
+import { Fontes, Linhas, Mais, Ponto, Pontos, Pratico, Quadro } from '../components/Molde'
+import { StartButton } from '../run'
 import quadros from '../data/molde-festas.json'
 import type { Molde } from '../data/types'
 import { calendar } from '../data/calendar'
@@ -57,8 +59,19 @@ export default function Traditions() {
 
 export function TraditionPage() {
   const { id } = useParams()
-  const t = byId(id ?? '')
-  useTitle(t?.name)
+  return <TraditionFicha id={id ?? ''} />
+}
+
+/** Um ponto de «O que ver ou fazer» da festa, numa tela só: para o roteiro em andamento. */
+export function TraditionPonto({ id, i }: { id: string; i: number }) {
+  const t = byId(id)
+  return t ? <Ponto i={i} items={t.ver} /> : null
+}
+
+/** A ficha de uma festa. `embed`: dentro de um roteiro em andamento, sem trilha nem "anterior e próximo", e com o botão de seguir. */
+export function TraditionFicha({ id, embed }: { id: string; embed?: { kicker: string; first: ReactNode } }) {
+  const t = byId(id)
+  useTitle(embed ? undefined : t?.name)
   if (!t) return <NotFound />
   const { title, gloss } = nameParts(t.name)
   const second = traditionPhoto(t.id, 2)
@@ -72,9 +85,10 @@ export function TraditionPage() {
     <Ficha key={t.id}
       header={{
         title, sub: [gloss, `${feast ? 'festa' : 'tradição'} ${t.alcance === 'toda a Catalunha' ? 'de toda a Catalunha' : t.alcance}`].filter(Boolean).join(' · ').replace(/^./, c => c.toUpperCase()), photo: traditionPhoto(t.id),
-        crumbs: [ver, { to: '/festas', label: 'Festas' }],
+        kicker: embed?.kicker,
+        crumbs: embed ? undefined : [ver, { to: '/festas', label: 'Festas' }],
         facts: quadro && <Quadro items={quadro} />,
-        actions: { id: `tradicao/${t.id}`, title },
+        actions: { id: `tradicao/${t.id}`, title, first: embed?.first ?? <StartButton source={{ src: `festa/${t.id}`, name: title, back: `/festas/${t.id}`, days: [{ title: '', stops: [{ festa: t.id, name: title, pts: t.ver.length }] }] }} /> },
       }}
       summary={[t.resumo, ...(t.alcanceNota ? [/[.!?]$/.test(t.alcanceNota) ? t.alcanceNota : `${t.alcanceNota}.`] : [])]}
       about={{ title: 'Como é', text: t.descricao }}
@@ -101,8 +115,8 @@ export function TraditionPage() {
       )}
       places={places.map(p => placeCard(p))}
       sources={t.fontes.map(f => ({ url: f.url, name: f.titulo }))}
-      prev={prev}
-      next={next}
+      prev={embed ? undefined : prev}
+      next={embed ? undefined : next}
     />
   )
 }

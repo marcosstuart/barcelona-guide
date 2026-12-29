@@ -8,7 +8,8 @@ import { Ficha, around } from '../components/Ficha'
 import { googleMaps } from '../components/MapBlock'
 import { Notice } from '../components/Notice'
 import type { Info } from '../components/PracticalInfo'
-import { Dicas, Mais, Pontos, Pratico, Quadro } from '../components/Molde'
+import { Dicas, Mais, Ponto, Pontos, Pratico, Quadro } from '../components/Molde'
+import { StartButton, placeSource } from '../run'
 import { TrailList } from '../components/TrailList'
 import { Ways, WaysList, fareFacts, hasTransport, transitIds } from '../components/Transport'
 import { Blocks } from '../components/ui'
@@ -77,6 +78,14 @@ export default function PlacePage() {
   return <PlaceFicha id={id} />
 }
 
+/** Um ponto de «O que ver» da ficha, numa tela só: para o roteiro em andamento. */
+export function PlacePonto({ id, i }: { id: string; i: number }) {
+  const place = findPlace(id), away = beyond.find(b => b.id === id)
+  const { sights, extras = [], photos, molde } = useFichaData(id)
+  if (!place) return null
+  return <Ponto i={i} items={place.see} sights={sights} extras={extras} photos={photos} molde={molde} seeGroups={away?.seeGroups} about={away && isFestival(away) ? 'Sobre' : 'A história'} />
+}
+
 /** A ficha de um lugar. `embed`: dentro de um roteiro em andamento, sem trilha nem "anterior e próximo", e com o botão de seguir. */
 export function PlaceFicha({ id, embed }: { id: string; embed?: { kicker: string; first: ReactNode } }) {
   const place = findPlace(id)
@@ -110,7 +119,7 @@ export function PlaceFicha({ id, embed }: { id: string; embed?: { kicker: string
         kicker: embed?.kicker,
         crumbs: embed ? undefined : cat ? [{ to: '/lugares', label: 'Barcelona' }] : isFeast ? [{ to: '/museus', label: 'Cultura' }, { to: '/festas', label: 'Festas' }] : [{ to: '/catalunha', label: 'Catalunha' }],
         facts: molde && <Quadro items={molde.quadro} />,
-        actions: { id, title: place.name, maps: points || (away && isFestival(away)) ? undefined : googleMaps(place), trip: !embed && trip ? { to: trip, kind: 'lugar' } : undefined, first: embed?.first },
+        actions: { id, title: place.name, maps: points || (away && isFestival(away)) ? undefined : googleMaps(place), trip: !embed && trip ? { to: trip, kind: 'lugar' } : undefined, first: embed?.first ?? <StartButton source={placeSource(id)} /> },
       }}
       summary={place.description}
       info={inCity ? cityInfo(inCity) : awayInfo(away!)}

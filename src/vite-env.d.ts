@@ -15,3 +15,7 @@ declare module 'virtual:trilhas' {
   const data: { trails: import('./data/types').Trail[]; photos: import('./data/types').Photo[] }
   export default data
 }
+declare module 'virtual:pontos' {
+  const data: Record<string, number>
+  export default data
+}

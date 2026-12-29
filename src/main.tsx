@@ -17,6 +17,6 @@ window.addEventListener('vite:preloadError', e => {
 
 const root = document.getElementById('root')!
 const app = <StrictMode><BrowserRouter basename={import.meta.env.BASE_URL}><App /></BrowserRouter></StrictMode>
-// As páginas publicadas já trazem o texto (scripts/prerender.ts). Com filtros no endereço, a lista gerada não serve: monta de novo.
-if (root.firstElementChild && !location.search) hydrateRoot(root, app)
+// As páginas publicadas já trazem o texto (scripts/prerender.ts). Com filtros no endereço, ou com uma viagem recebida por link (#d=), a página gerada não serve: monta de novo.
+if (root.firstElementChild && !location.search && !location.hash.startsWith('#d=')) hydrateRoot(root, app)
 else createRoot(root).render(app)

@@ -13,6 +13,7 @@ import { beyondRoutes } from '../src/data/beyond-routes.ts'
 import { itineraries } from '../src/data/itineraries.ts'
 import { dayTrips } from '../src/data/day-trips.ts'
 import { trips } from '../src/data/trips.ts'
+import { inventario } from './inventario-comecar.ts'
 import type { Photo, Place } from '../src/data/types.ts'
 
 const root = join(import.meta.dirname, '..')
@@ -231,6 +232,11 @@ if (site)
     if ((quadro.match(/<a href="#/g) ?? []).length !== 4 || html.includes('class="info"')) fora.push(p.route || '/')
   }
   if (fora.length) { console.error(`Fora do molde das fichas (${fora.length}): ${fora.join(', ')}`); process.exit(1) }
+}
+// Trava do «Começar o roteiro»: toda página do inventário sai com o botão, o primeiro da linha de ações do cabeçalho.
+{
+  const fora = inventario.filter(x => !/<div class="acts"><button type="button" class="btn">(?:<svg.*?<\/svg>)?Começar o roteiro<\/button>/s.test(existsSync(join(dist, x.url, 'index.html')) ? readFileSync(join(dist, x.url, 'index.html'), 'utf8') : '')).map(x => x.url)
+  if (fora.length) { console.error(`Sem o botão «Começar o roteiro» no lugar certo (${fora.length}): ${fora.join(', ')}`); process.exit(1) }
 }
 rmSync(join(dist, '.vite'), { recursive: true, force: true })
 console.log(`Prerender: ${pages.length} páginas e ${moved.length} endereços antigos${site ? '' : ' (sem SITE_URL: sem canonical, og:image nem sitemap)'}.`)

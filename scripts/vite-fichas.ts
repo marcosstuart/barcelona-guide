@@ -18,7 +18,7 @@ const PRE = '\0virtual:'
 export function fichas(): Plugin {
   return {
     name: 'fichas',
-    resolveId: id => (id === 'virtual:fichas' || id === 'virtual:trilhas' || id === 'virtual:historias' || id.startsWith('virtual:historia/') || id.startsWith('virtual:ficha/') ? `\0${id}` : undefined),
+    resolveId: id => (id === 'virtual:fichas' || id === 'virtual:pontos' || id === 'virtual:trilhas' || id === 'virtual:historias' || id.startsWith('virtual:historia/') || id.startsWith('virtual:ficha/') ? `\0${id}` : undefined),
     load(id) {
       if (!id.startsWith(PRE)) return
       const name = id.slice(PRE.length)
@@ -29,6 +29,8 @@ export function fichas(): Plugin {
         const places = new Set([...readdirSync(dir).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)), ...readdirSync(moldeDir).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)), ...trails.map(t => t.place)])
         return `export default {${[...places].sort().map(p => `${JSON.stringify(p)}: () => import(${JSON.stringify(`virtual:ficha/${p}`)})`).join(',')}}`
       }
+      // Quantos pontos de «O que ver» cada ficha tem além da lista do lugar: o roteiro em andamento conta as telas sem pedir a ficha.
+      if (name === 'pontos') return code(Object.fromEntries(readdirSync(dir).filter(f => f.endsWith('.json')).map(f => [f.slice(0, -5), json<SightFile>(join(dir, f)).extras?.length ?? 0]).filter(([, n]) => n)))
       if (name === 'trilhas') return code({ trails, photos: pick(trails.map(t => t.photo)) })
       if (name.startsWith('ficha/')) {
         const place = name.slice(6), file = join(dir, `${place}.json`), moldeFile = join(moldeDir, `${place}.json`)

@@ -310,3 +310,9 @@ export const overnight: { place: string; name: string; why: string; trips: strin
   { place: 'vallter-port-del-comte', name: 'Vallter e Port del Comte', why: 'São duas estações em zonas diferentes, ambas a mais de duas horas. Escolha uma e durma por perto.', trips: ['neve-fim-de-semana'] },
 ]
 export const dayTripOf = (place: string) => dayTrips.filter(t => t.place === place || (place === 'besalu' && t.id === 'besalu-garrotxa'))
+
+/** Fichas visitadas em cada passeio, quando são mais de uma ou diferem da ficha principal. */
+export const outingVisits: Record<string, string[]> = {
+  montblanc: ['montblanc', 'poblet'], 'santes-creus': ['santes-creus', 'valls'], 'besalu-garrotxa': ['besalu', 'garrotxa', 'santa-pau'], 'la-molina': ['la-molina-masella'],
+  'colonia-guell': ['cripta-gaudi-colonia-guell'], penedes: ['sant-sadurni-d-anoia'], vic: ['placa-major-de-vic'], cardona: ['cardona', 'parque-cultural-da-montanha-de-sal'],
+}

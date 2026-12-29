@@ -38,6 +38,8 @@ export type TripDay = {
   title: string
   /** ids das fichas, por ordem */
   stops: string[]
+  /** Fichas deste dia que o texto dá como alternativas: escolhe-se uma */
+  pick?: string[]
   /** Terras sem ficha própria no guia */
   spots?: Spot[]
   text: string
@@ -114,7 +116,7 @@ export const trips: Trip[] = [
     when: 'Qualquer fim de semana cinzento.',
     days: [
       { title: 'Vidro e pedra', stops: ['sagrada-familia', 'sant-pau', 'palau-de-la-musica', 'santa-maria-del-mar'], text: 'Os vitrais da Sagrada Família, os pavilhões de Sant Pau e a sala do Palau. Santa Maria del Mar fecha o dia.', move: 'Metrô entre visitas.' },
-      { title: 'Museu e casas', stops: ['placa-espanya-mnac', 'la-pedrera', 'casa-batllo'], text: 'O MNAC enche uma manhã. À tarde, escolha uma das duas casas de Gaudí, não as duas.', move: 'Metrô.' },
+      { title: 'Museu e casas', stops: ['placa-espanya-mnac', 'la-pedrera', 'casa-batllo'], pick: ['la-pedrera', 'casa-batllo'], text: 'O MNAC enche uma manhã. À tarde, escolha uma das duas casas de Gaudí, não as duas.', move: 'Metrô.' },
     ],
     book: ['Sagrada Família, Palau de la Música e a casa de Gaudí que você escolher'],
   },
@@ -394,7 +396,7 @@ export const trips: Trip[] = [
       { title: 'Montserrat', stops: ['montserrat'], text: 'Mosteiro e montanha.', move: 'Trem e depois trem de cremalheira ou teleférico.' },
       { title: 'Park Güell, Gràcia e mirante', stops: ['park-guell', 'gracia', 'bunkers-del-carmel'], text: 'Um dia mais curto no meio da semana, terminando com vista.', move: 'Ônibus, metrô e a pé.' },
       { title: 'Girona', stops: ['girona'], text: 'Para ir cedo e voltar depois das muralhas.', move: 'Trem; na cidade, a pé.' },
-      { title: 'Tarragona ou Sitges', stops: ['tarragona', 'sitges'], text: 'Ruínas romanas ou praia: escolha uma. As duas ficam ao sul, mas, juntas, deixam gosto de pouco.', move: 'Trem.' },
+      { title: 'Tarragona ou Sitges', stops: ['tarragona', 'sitges'], pick: ['tarragona', 'sitges'], text: 'Ruínas romanas ou praia: escolha uma. As duas ficam ao sul, mas, juntas, deixam gosto de pouco.', move: 'Trem.' },
       { title: 'Montjuïc e despedida', stops: ['placa-espanya-mnac', 'montjuic', 'barceloneta'], text: 'Museu, jardins e o último mergulho.', move: 'Metrô e a pé.' },
     ],
     book: ['Sagrada Família e Park Güell', 'Trem rápido para Girona', 'Transporte combinado para Montserrat'],

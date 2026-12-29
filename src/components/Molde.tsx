@@ -137,7 +137,7 @@ type Row = { id: string; num: number; name: string; rest: string; /** linha solt
 const top = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior }))
 
 /** O miolo de um ponto aberto: foto, o que saber antes, o que reparar, o texto inteiro, o que há dentro e as fontes. */
-function Corpo({ row, photoOf, about }: { row: Row; photoOf: (id?: string | null) => Photo | undefined; about: string }) {
+function Corpo({ row, photoOf, about, solo }: { row: Row; photoOf: (id?: string | null) => Photo | undefined; about: string; /** numa tela só, fora da ficha: sem links para outras seções */ solo?: boolean }) {
   const [pick, setPick] = useState<number | null>(null)
   const s = row.sight!, photo = photoOf(s.photo), inside = s.highlights ?? [], on = pick === null ? undefined : inside[pick]
   return (
@@ -161,10 +161,25 @@ function Corpo({ row, photoOf, about }: { row: Row; photoOf: (id?: string | null
           <div hidden>{inside.map(h => <div key={h.name}><h4>{h.name}</h4>{h.text.map(t => <p key={t}>{t}</p>)}</div>)}</div>
         </>
       )}
-      {row.p?.ir && <p className="md-row"><a className="btn btn-quiet md-sm" href={`#${row.p.ir}`}>{row.p.ir === 'trilhas' ? 'Ver em Trilhas' : 'Ver como chegar, preços e última volta'}</a></p>}
+      {row.p?.ir && !solo && <p className="md-row"><a className="btn btn-quiet md-sm" href={`#${row.p.ir}`}>{row.p.ir === 'trilhas' ? 'Ver em Trilhas' : 'Ver como chegar, preços e última volta'}</a></p>}
       <Fontes list={s.sources} />
     </>
   )
+}
+
+type PontosData = { items: string[]; sights?: Sight[]; extras?: ExtraSight[]; photos?: Photo[]; molde?: Molde; seeGroups?: { title: string; items: string[] }[] }
+/** Os pontos de «O que ver» de uma ficha, na ordem: os da lista do lugar e depois os extras. */
+function rowsOf({ items, sights = [], extras = [], molde, seeGroups }: PontosData): Row[] {
+  const groupOf = (i: number) => { let n = 0; for (const g of seeGroups ?? []) { n += g.items.length; if (i < n) return g.title } return undefined }
+  const lines = [...items.map((line, i) => ({ line, sight: sights.find(s => s.see === i) as Sight | ExtraSight | undefined })), ...extras.map(e => ({ line: e.line, sight: e as Sight | ExtraSight | undefined }))]
+  return lines.map(({ line, sight }, i) => {
+    const k = line.indexOf(': '), named = k > 0 && k < 80, bare = line.replace(/\.$/, '')
+    const name = named ? line.slice(0, k) : sight?.name ?? bare
+    // Só a frase de "Nome: frase" segue para dentro; uma linha que apenas repete o nome não volta a aparecer.
+    const rest = named ? line.slice(k + 2, k + 3).toUpperCase() + line.slice(k + 3) : sight ? '' : bare === name ? '' : line
+    const p = molde?.pontos[i]
+    return { id: seeId(sight?.name ?? name), num: i + 1, name, rest, plain: !sight && !named && bare.length > 60, sight, p, g: seeGroups ? groupOf(i) ?? 'Mais para ver por perto' : p?.g }
+  })
 }
 
 /** "O que ver ou fazer": a lista inteira primeiro, curta; cada ponto abre no toque. Fechar e Próximo deixam o título do ponto no alto da tela. */
@@ -179,16 +194,7 @@ export function Pontos({ items, sights = [], extras = [], photos = [], molde, se
   const [filter, setFilter] = useState('todos')
   const { hash } = useLocation()
   const photoOf = (id?: string | null) => (id ? photos.find(p => p.id === id) : undefined)
-  const groupOf = (i: number) => { let n = 0; for (const g of seeGroups ?? []) { n += g.items.length; if (i < n) return g.title } return undefined }
-  const lines = [...items.map((line, i) => ({ line, sight: sights.find(s => s.see === i) as Sight | ExtraSight | undefined })), ...extras.map(e => ({ line: e.line, sight: e as Sight | ExtraSight | undefined }))]
-  const rows: Row[] = lines.map(({ line, sight }, i) => {
-    const k = line.indexOf(': '), named = k > 0 && k < 80, bare = line.replace(/\.$/, '')
-    const name = named ? line.slice(0, k) : sight?.name ?? bare
-    // Só a frase de "Nome: frase" segue para dentro; uma linha que apenas repete o nome não volta a aparecer.
-    const rest = named ? line.slice(k + 2, k + 3).toUpperCase() + line.slice(k + 3) : sight ? '' : bare === name ? '' : line
-    const p = molde?.pontos[i]
-    return { id: seeId(sight?.name ?? name), num: i + 1, name, rest, plain: !sight && !named && bare.length > 60, sight, p, g: seeGroups ? groupOf(i) ?? 'Mais para ver por perto' : p?.g }
-  })
+  const rows = rowsOf({ items, sights, extras, molde, seeGroups })
   const groups = seeGroups ? [...seeGroups.map(g => ({ id: g.title, nome: g.title })), ...(extras.length ? [{ id: 'Mais para ver por perto', nome: 'Mais por perto' }] : [])] : molde?.grupos ?? []
   const guia = rows.filter(r => r.p?.guia).length
   const filters = [{ id: 'todos', nome: 'Tudo', n: rows.length }, ...(guia ? [{ id: 'guia', nome: 'Passeio do guia', n: guia }] : []), ...groups.map(g => ({ ...g, n: rows.filter(r => r.g === g.id).length }))]
@@ -272,5 +278,21 @@ export function Abre({ items, next = 'Próximo' }: { items: { id: string; title:
         )
       })}
     </ul>
+  )
+}
+
+/** Um ponto de «O que ver» numa tela só, para o roteiro em andamento: o mesmo conteúdo que a lista abre no toque. */
+export function Ponto({ i, about = 'A história', ...data }: PontosData & { i: number; about?: string }) {
+  const r = rowsOf(data)[i], photoOf = (id?: string | null) => (id ? data.photos?.find(p => p.id === id) : undefined)
+  if (!r) return <p>Este ponto saiu da ficha.</p>
+  return (
+    <div className="md-um">
+      {r.plain ? <h1 className="md-um-plain"><Rich text={r.name} /></h1> : <h1>{r.name}</h1>}
+      {r.plain ? null : (r.p?.um ?? (!r.sight && r.rest)) ? <p className="md-line"><Rich text={r.p?.um ?? r.rest} /></p> : null}
+      {r.p?.guia && <p className="md-star">★ {r.p.guia}</p>}
+      {r.p?.meta && <p className="md-meta">{r.p.meta}</p>}
+      {!!r.p?.avisos?.length && <p className="md-tags">{r.p.avisos.map(a => <i key={a}>{a}</i>)}</p>}
+      {r.sight && <Corpo row={r} photoOf={photoOf} about={about} solo />}
+    </div>
   )
 }

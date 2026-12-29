@@ -4,6 +4,7 @@ import { placeCard } from '../cards'
 import { Card, Cards } from '../components/Card'
 import { Ficha, around } from '../components/Ficha'
 import { StartButton } from '../run'
+import { routeSource } from '../run-sources'
 import { useDataFilters } from '../components/data-filters'
 import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
 import type { MapBlockProps } from '../components/MapBlock'
@@ -209,7 +210,7 @@ export function RegionRoute() {
         facts: <Quadro items={quadroDe({ tempo: r.duration, tempoMais: `Pernoite: ${r.overnight}`, custo: entryCost(r.places), carro: access[routeLevel(r)], reserva: r.booking })} />,
         title: r.title, sub: 'Roteiro na Catalunha, sem horários', photo: heroOf(r.places[0]),
         crumbs: [catalonia, { to: '/catalunha/rotas', label: 'Roteiros na Catalunha' }],
-        actions: { id: `rota/${r.n}`, title: r.title, trip: trip ? { to: trip, kind: 'itinerario' } : undefined, first: <StartButton source={{ src: `rota/${r.n}`, name: r.title, back: `/catalunha/rotas/${r.n}`, days: [{ title: r.title, stops: r.places.filter(s => findPlace(s)).map(s => ({ id: s, name: findPlace(s)!.name.split(' — ')[0] })) }] }} /> },
+        actions: { id: `rota/${r.n}`, title: r.title, trip: trip ? { to: trip, kind: 'itinerario' } : undefined, first: <StartButton source={routeSource(r)} /> },
       }}
       story={story}
       summary={[r.profile ?? `${r.mode === 'escolha' ? 'À escolha' : 'Na ordem'}: ${places.map(p => p.name.split(' — ')[0]).join(', ')}.`]}
