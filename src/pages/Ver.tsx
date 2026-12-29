@@ -46,9 +46,9 @@ export default function Ver() {
         </MainList>
         <Group id="agora" title="Para hoje">
           <ul className="goes">
-            <Go to="/hoje" icon="sun" title="O que fazer hoje" text="O que está aberto agora, o que é grátis e o que fecha hoje" />
+            <Go to="/aberto-hoje" icon="sun" title="O que fazer hoje" text="O que está aberto agora, o que é grátis e o que fecha hoje" />
             <Go to="/agenda" icon="later" title="Agenda da cidade" text="Feiras, festas e música com data marcada" />
-            <Go to="/perto" icon="pin" title="Perto" text="Do mais perto ao mais longe, de casa ou de onde você está" />
+            <Go to="/lugares-perto" icon="pin" title="Perto" text="Do mais perto ao mais longe, de casa ou de onde você está" />
           </ul>
         </Group>
         <Group id="planejar" title="Mapas e roteiros">

@@ -13,7 +13,7 @@ export const agendaTypes: { id: AgendaType; title: string }[] = [
   { id: 'teatro', title: 'Teatro, dança e circo' },
   { id: 'exposicoes', title: 'Exposições' },
   { id: 'cinema', title: 'Cinema' },
-  { id: 'criancas', title: 'Com crianças' },
+  { id: 'criancas', title: 'Oficinas e jogos' },
   { id: 'arlivre', title: 'Ar livre e esporte' },
   { id: 'comida', title: 'Comida e bebida' },
 ]

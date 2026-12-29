@@ -1,0 +1,187 @@
+{
+  "sobre": "A imagem de cada evento da Agenda, por id. \"divulgacao\": imagem oficial do evento, só permitida em public/images/agenda/ e só na Agenda; \"lugar\" e \"ilustrativa\": foto do acervo do guia, pelo id; \"sem-foto\": quadro com a data.",
+  "events": {
+    "placa-de-nadal": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/placa-de-nadal.jpg",
+      "organizador": "Ajuntament de Barcelona",
+      "origem": "https://www.barcelona.cat/nadal/themes/ajbcn/minerva_subtheme/images/xxss_2026.png",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "campanades-cap-dany": {
+      "tipo": "lugar",
+      "foto": "placa-espanya-mnac",
+      "de": "Montjuïc",
+      "arquivo": "images/attractions/placa-espanya-mnac-400.jpg",
+      "grande": "images/attractions/placa-espanya-mnac-800.jpg",
+      "autor": "Juanedc from Zaragoza, España",
+      "licenca": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Palau_Nacional,_Barcelona.jpg"
+    },
+    "cap-dany-barceloneta": {
+      "tipo": "lugar",
+      "foto": "barceloneta",
+      "de": "Barceloneta",
+      "arquivo": "images/attractions/barceloneta-400.jpg",
+      "grande": "images/attractions/barceloneta-800.jpg",
+      "autor": "dronepicr",
+      "licenca": "CC BY 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Barceloneta_Beach_and_Port_Vell_in_Barcelona,_Spain_(51226238126).jpg"
+    },
+    "pessebre-sant-jaume": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/pessebre-sant-jaume.jpg",
+      "organizador": "Ajuntament de Barcelona",
+      "origem": "https://estatics-nasia.dtibcn.cat/nasia-pro/media/251213PessebreICUB56.760x428.6ba8da5c.jpg",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "nadal-sant-jaume": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/nadal-sant-jaume.jpg",
+      "organizador": "Ajuntament de Barcelona",
+      "origem": "https://estatics-nasia.dtibcn.cat/nasia-pro/media/01_20261127-2045-SRL-3129.a0edd17bb.jpg",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "llums-sant-pau": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/llums-sant-pau.jpg",
+      "organizador": "Els Llums de Sant Pau",
+      "origem": "https://elsllumsdesantpau.com/wp-content/themes/elsllums/assets/og.jpg",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)",
+      "fit": "contain",
+      "fundo": "#0a1038"
+    },
+    "nadal-palau-robert": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/nadal-palau-robert.jpg",
+      "organizador": "Palau Robert (Generalitat de Catalunya)",
+      "origem": "https://palaurobert.gencat.cat/web/.content/00_NOTICIES/any_2026/11_Novembre/Imatges/nadal-330-x-227.png",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "fira-reis-gran-via": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/fira-reis-gran-via.jpg",
+      "organizador": "Ajuntament de Barcelona",
+      "origem": "https://estatics-nasia.dtibcn.cat/nasia-pro/media/181227-fira-reis-granvia.760x428.782dad33.760x428.c5fa802f.jpg",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "fira-artesans-gracia": {
+      "tipo": "lugar",
+      "foto": "gracia-praca",
+      "de": "Gràcia",
+      "arquivo": "images/attractions/gracia-praca-400.jpg",
+      "grande": "images/attractions/gracia-praca-800.jpg",
+      "autor": "Alain Rouiller",
+      "licenca": "CC BY-SA 2.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Barcelona_Gr%C3%A0cia_097_(8337672113).jpg"
+    },
+    "fira-nadal-via-julia": {
+      "tipo": "ilustrativa",
+      "foto": "sight-natal-fira",
+      "arquivo": "images/sights/natal/fira-400.jpg",
+      "grande": "images/sights/natal/fira.jpg",
+      "autor": "Enric",
+      "licenca": "CC BY 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:077_Fira_de_Santa_Ll%C3%BAcia,_av._de_la_Catedral_(Barcelona),_tions.jpg"
+    },
+    "nadal-al-port": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/nadal-al-port.jpg",
+      "organizador": "Port de Barcelona",
+      "origem": "https://www.portdebarcelona.cat/sites/default/files/styles/wide/public/content/image/2024/11/11/98/nadalalport.jpg",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "nadal-mnac": {
+      "tipo": "lugar",
+      "foto": "museum-mnac",
+      "de": "MNAC",
+      "arquivo": "images/museums/mnac-400.jpg",
+      "grande": "images/museums/mnac-800.jpg",
+      "autor": "Rafa Esteve",
+      "licenca": "CC BY-SA 4.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Museu_Nacional_d%27Art_de_Catalunya_02_2017-12-27.jpg"
+    },
+    "festival-infancia": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/festival-infancia.jpg",
+      "organizador": "Festival de la Infància",
+      "origem": "https://festivalinfancia.com/wp-content/uploads/2025/07/festival-de-la-infancia-barcelona-2025.webp",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)",
+      "fit": "contain",
+      "fundo": "#ffffff"
+    },
+    "jocs-ciencia": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/jocs-ciencia.jpg",
+      "organizador": "Museu de Ciències Naturals de Barcelona",
+      "origem": "https://museuciencies.cat/wp-content/uploads/2024/10/2025-12_amb_la_ciencia_no_shi_juga_interior_ample.jpg",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "circ-raluy": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/circ-raluy.jpg",
+      "organizador": "Circ Raluy Legacy",
+      "origem": "https://circoraluy.com/wp-content/uploads/2023/05/Slider-Saludo-Circo-Raluy-Legacy-3.jpg",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "biennal-arts-digitals": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/biennal-arts-digitals.jpg",
+      "organizador": "Ajuntament de Barcelona",
+      "origem": "https://www.barcelona.cat/biennalartsdigitals/sites/default/files/styles/facebook/public/2026-11/H-Banners-Web-BAD-1920x525px.jpg?itok=trTyeVRX",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "razz-cap-dany": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/razz-cap-dany.jpg",
+      "organizador": "Sala Razzmatazz",
+      "origem": "https://cdn.salarazzmatazz.com/web01/image-5d270271993e6583aaeefe5b544555ead1628ac3-2000x1350-webp-1200.webp",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "poble-espanyol-cap-dany": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/poble-espanyol-cap-dany.jpg",
+      "organizador": "Poble Espanyol",
+      "origem": "https://poble-espanyol.com/wp-content/uploads/2022/03/Cap-dAny-Poble-Espanyol-5-1024x683.jpg",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "alianca-cap-dany": {
+      "tipo": "sem-foto"
+    },
+    "beckett-forat-blanc": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/beckett-forat-blanc.jpg",
+      "organizador": "Sala Beckett",
+      "origem": "https://www.salabeckett.cat/wp-content/uploads/2026/06/foratblanc-web-1000x600-1.jpg",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "beckett-a-cada-pas": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/beckett-a-cada-pas.jpg",
+      "organizador": "Sala Beckett",
+      "origem": "https://www.salabeckett.cat/wp-content/uploads/2026/06/a-cada-pas-web-1000x600-1.jpg",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "beckett-les-distancies": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/beckett-les-distancies.jpg",
+      "organizador": "Sala Beckett",
+      "origem": "https://www.salabeckett.cat/wp-content/uploads/2026/06/les-distancies-web-1000x600-1.jpg",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "beckett-el-castell": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/beckett-el-castell.jpg",
+      "organizador": "Sala Beckett",
+      "origem": "https://www.salabeckett.cat/wp-content/uploads/2026/06/castell-baixa-web.jpg",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    },
+    "macba-aurelia-munoz": {
+      "tipo": "divulgacao",
+      "arquivo": "images/agenda/macba-aurelia-munoz.jpg",
+      "organizador": "MACBA",
+      "origem": "https://img.macba.cat/wp-content/uploads/2026/11/am-1.png",
+      "licenca": "não verificada (autorizado pelo dono só para eventos da Agenda)"
+    }
+  }
+}

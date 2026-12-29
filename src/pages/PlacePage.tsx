@@ -110,6 +110,7 @@ export function PlaceFicha({ id, embed }: { id: string; embed?: { kicker: string
 
   return (
     <Ficha key={id}
+      happens={embed ? undefined : id}
       header={{
         title: feast?.name ?? place.name,
         photo: heroOf(id),

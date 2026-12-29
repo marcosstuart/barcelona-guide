@@ -34,7 +34,8 @@ const Seen = lazy(() => import('./pages/Seen'))
 const verPage = () => import('./pages/Ver')
 const Ver = lazy(verPage), Away = page(verPage, 'Away')
 const todayPage = () => import('./pages/Today')
-const Today = lazy(todayPage), Near = page(todayPage, 'Near'), AgendaPage = page(todayPage, 'AgendaPage')
+const Today = lazy(todayPage), Near = page(todayPage, 'Near')
+const AgendaPage = lazy(() => import('./pages/AgendaPage')), AgendaEvent = lazy(() => import('./pages/AgendaEvent'))
 const Favorites = lazy(() => import('./pages/Favorites'))
 const MapPage = lazy(() => import('./pages/MapPage'))
 const MyTrips = lazy(() => import('./pages/MyTrips'))
@@ -89,9 +90,13 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/ver" element={<Ver />} />
               <Route path="/fora" element={<Away />} />
-              <Route path="/hoje" element={<Today />} />
               <Route path="/agenda" element={<AgendaPage />} />
-              <Route path="/perto" element={<Near />} />
+              <Route path="/agenda/:id" element={<AgendaEvent />} />
+              {/* Endereços de antes: a mesma Agenda, em hoje e por distância. */}
+              <Route path="/hoje" element={<AgendaPage key="hoje" />} />
+              <Route path="/perto" element={<AgendaPage key="perto" />} />
+              <Route path="/aberto-hoje" element={<Today />} />
+              <Route path="/lugares-perto" element={<Near />} />
               <Route path="/lugares" element={<Explore />} />
               <Route path="/mapa" element={<MapPage key="city" scope="city" />} />
               <Route path="/catalunha/mapa" element={<MapPage key="beyond" scope="beyond" />} />

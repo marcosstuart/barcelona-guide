@@ -63,8 +63,8 @@ export function Heart({ id, name }: { id: string; name: string }) {
   return <><button className="heart" title="Guardar nos favoritos" {...props}><Icon name="heart" /></button>{note}</>
 }
 
-/** A mesma marcação em todo o guia: "Já vi"; num prato, "Já provei". */
-export const seenWord = (id: string) => (id.startsWith('prato/') ? 'Já provei' : 'Já vi')
+/** A mesma marcação em todo o guia: "Já vi"; num prato, "Já provei"; numa atividade da Agenda, "Já fui". */
+export const seenWord = (id: string) => (id.startsWith('prato/') ? 'Já provei' : id.startsWith('agenda/') ? 'Já fui' : 'Já vi')
 
 export function SaveButtons({ id, name }: { id: string; name: string }) {
   const { seen } = useSaved()
@@ -77,15 +77,15 @@ export function SaveButtons({ id, name }: { id: string; name: string }) {
   )
 }
 
-export function ShareButton({ title, anchor }: { title: string; anchor?: string }) {
+export function ShareButton({ title, anchor, text, link }: { title: string; anchor?: string; /** O que vai junto do link: dia, horário, lugar */ text?: string; /** O endereço a enviar, quando não é o da barra */ link?: string }) {
   const [msg, setMsg] = useState('')
   const share = async () => {
-    const url = anchor ? `${location.href.split('#')[0]}#${anchor}` : location.href
+    const url = link ?? (anchor ? `${location.href.split('#')[0]}#${anchor}` : location.href)
     if (navigator.share) {
-      try { await navigator.share({ title, url }) } catch { /* cancelado */ }
+      try { await navigator.share({ title, ...(text && { text }), url }) } catch { /* cancelado */ }
       return
     }
-    try { await navigator.clipboard.writeText(url); setMsg('Link copiado') } catch { setMsg('Copie o link da barra de endereço') }
+    try { await navigator.clipboard.writeText(text ? `${text}\n${url}` : url); setMsg(text ? 'Copiado' : 'Link copiado') } catch { setMsg('Copie o link da barra de endereço') }
     setTimeout(() => setMsg(''), 2500)
   }
   return <button type="button" className="btn btn-quiet" onClick={share}><Icon name="share" /><span aria-live="polite">{msg || 'Enviar'}</span></button>

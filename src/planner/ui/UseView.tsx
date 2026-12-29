@@ -1,6 +1,7 @@
 /** A viagem para usar no caminho: só leitura, dia a dia. A única coisa que se altera aqui é “Já vi”. */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
+import { AgendaOfDay } from '../../components/AgendaKept'
 import { DayRoute } from '../../components/GoogleMaps'
 import { googleMaps } from '../../components/MapBlock'
 import { Notice } from '../../components/Notice'
@@ -173,6 +174,7 @@ export default function UseView({ trip }: { trip: Trip }) {
           {!online && <Notice kind="atencao" title="Sem internet.">A programação e as suas marcas continuam funcionando nesta página aberta. Fotos, mapa e fichas que ainda não abriu precisam de rede; não recarregue a página.</Notice>}
           {bar}
           {h && view !== 'dia' && <HojeView trip={trip} h={h} ver={view} go={go} act={act} editTo={editTo} />}
+          {h && view === 'agora' && <AgendaOfDay date={h.d.date} />}
           {view === 'dia' && <>
           {h && <HojeTabs ver="dia" go={go} />}
           <div className="mv-head">
@@ -203,6 +205,7 @@ export default function UseView({ trip }: { trip: Trip }) {
                       : r.type === 'visit' ? <Stop key={r.stop.k} row={r} n={++n} day={d} edit={edit} now={next?.stop.k === r.stop.k ? (td!.now ? 'Agora' : 'A seguir') : undefined} />
                       : <li key={`x${x}`} className="mvu-leg"><p>{r.type === 'act' ? <><strong>{r.start}</strong> · {r.text}</> : <><strong>{r.start}</strong> · {r.type === 'lunch' ? 'Almoço' : 'Tempo livre'}, {dur(r.min)}{r.text && r.text !== 'Tempo livre' && <small>{r.text}</small>}</>}</p></li>)}
                   </ol>
+                  <AgendaOfDay date={d.date} />
                   <CostBox label="Ingressos do dia" cost={d.cost} days={[d]} people={trip.people} kids={trip.kids} />
                 </section>
               ) : (

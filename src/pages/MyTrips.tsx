@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type Dispatch, type FormEvent, type ReactNode, type SetStateAction } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { AgendaLoose } from '../components/AgendaKept'
 import { Notice } from '../components/Notice'
 import { PageHeader } from '../components/PageHeader'
 import { Paged } from '../components/Paged'
@@ -141,6 +142,7 @@ function Saved() {
           {trips.map(t => <SavedTrip key={t.id} t={t} today={today} asking={asking === t.id} ask={v => setAsking(v ? t.id : null)} duplicate={() => duplicate(t)} remove={() => remove(t)} add={ids.length && t !== first ? add : undefined} />)}
         </ul>
       )}
+      <AgendaLoose trips={trips} />
     </section>
   )
 }

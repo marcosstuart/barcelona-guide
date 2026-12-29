@@ -94,12 +94,11 @@ const off = ev('o', '2027-01-02', '2027-01-02', { status: 'cancelado' })
 eq([eventsOn([off], ['2027-01-02'], true).length, badgeOf(off, ['2027-01-02'])], [0, 'cancelado'], 'cancelado: fora de hoje e rotulado')
 eq(factsOf(ev('n', '2027-01-02', '2027-01-02', { checked: null }), '2027-01-02').at(-1), 'não conferido na página oficial', 'página que recusou acesso aparece como não conferida')
 // ── registros reais ──
-const by = (id: string) => agenda.events.find(e => e.id === id)!
 eq(agenda.events.every(e => e.checked === null || (/^\d{4}-\d{2}-\d{2}$/.test(e.checked?.date ?? '') && /^https:\/\//.test(e.checked?.url ?? ''))), true, 'cada registro guarda data e página da conferência')
-eq([openOn(by('nadal-palau-robert'), '2027-01-09'), timeText(by('nadal-palau-robert'), '2027-01-02', ['2027-01-02'])], [false, '16h–19h'], 'Palau Robert: 9/1 lotado, horários oficiais')
-eq(/14,90 €/.test(by('llums-sant-pau').price ?? ''), true, 'Sant Pau: preço oficial')
-eq(/^público geral 50 €.*sócios 30 €/.test(by('alianca-cap-dany').price ?? ''), true, 'Aliança: público geral separado dos sócios')
-eq(/segundas e quintas/i.test(readFileSync(new URL('./components/Agenda.tsx', import.meta.url), 'utf8')), false, 'sem promessa de dias fixos de conferência')
+// Nenhum teste cita uma atividade pelo nome: ela vence, sai da lista, e o teste cairia com ela. Os casos com dados fixos estão acima (`s`) e aqui.
+const paid = ev('paid', '2027-01-02', '2027-01-02', { price: 'público geral 50 € (camarote) ou 60 € (plateia); sócios 30 € ou 40 €' })
+eq(factsOf(paid, '2027-01-02').includes(paid.price!), true, 'o preço aparece por inteiro, como no registro')
+eq(/segundas e quintas/i.test(readFileSync(new URL('./pages/AgendaPage.tsx', import.meta.url), 'utf8')), false, 'sem promessa de dias fixos de conferência')
 
 console.log(`${n - bad}/${n} verificações passaram`)
 if (bad) process.exit(1)

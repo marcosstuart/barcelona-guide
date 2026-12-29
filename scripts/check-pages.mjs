@@ -65,7 +65,7 @@ const inspect = async () => {
   const sections = [...main.querySelectorAll('h2')].filter(h => box(h).width > 0).length
   const rail = document.querySelector('.rail'), links = [...document.querySelectorAll('.rail-list a')]
   // Desenho do mock: as listas e Minha viagem não têm barra de seções; nas páginas com abas de seção, o celular também não.
-  const plain = !!document.querySelector('.lp, .opts, .hm-hero'), hidden = !!rail && box(document.querySelector('.paged-side')).height === 0
+  const plain = !!document.querySelector('.lp, .opts, .hm-hero, .ag-list, .ag-ficha'), hidden = !!rail && box(document.querySelector('.paged-side')).height === 0
   if (sections >= 2 && !rail && !plain) out.push(`sem barra das seções (${sections} seções)`)
   if (rail && !hidden) {
     if (links.length < 2) out.push('barra das seções com um item só')
@@ -108,7 +108,7 @@ const inspect = async () => {
       if (r.height < 43.5) small.add(`${label(b)} (${Math.round(r.width)}×${Math.round(r.height)})`)
     }
     if (small.size) out.push(`toque com menos de 44 px: ${[...small].slice(0, 5).join('; ')}${small.size > 5 ? ` e mais ${small.size - 5}` : ''}`)
-    const edge = [...main.querySelectorAll('p, h1, h2, h3, li, dt, dd, button, summary')].find(e => seen(e) && e.innerText?.trim() && !e.closest('.sr, .leaflet-container, .chips, .mv-tabs, .sheet, .map-tools, .rail-list, .seg, .run-nav, .lp-cats-in, .lp-quick') && (box(e).left < 12 || box(e).right > W + 1))
+    const edge = [...main.querySelectorAll('p, h1, h2, h3, li, dt, dd, button, summary')].find(e => seen(e) && e.innerText?.trim() && !e.closest('.sr, .leaflet-container, .chips, .ag-days, .ag-next, .ag-rail, .mv-tabs, .sheet, .map-tools, .rail-list, .seg, .run-nav, .lp-cats-in, .lp-quick') && (box(e).left < 12 || box(e).right > W + 1))
     if (edge) out.push(`colado na borda ou cortado: ${edge.tagName} "${label(edge)}"`)
   }
 

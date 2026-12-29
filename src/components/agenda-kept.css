@@ -1,0 +1,11 @@
+/* Eventos da Agenda em Minha viagem: bloco à parte, com filete azul, para não se confundir com as paradas. */
+.agk { margin: 18px 0; padding: 14px; border: 1px solid var(--line); border-left: 4px solid var(--sea); border-radius: 12px; background: #fff; }
+.agk h3 { margin: 0; font-size: 21px; line-height: 1.15; }
+.agk > p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--soft); }
+.agk-list { margin: 8px 0 0; padding: 0; list-style: none; }
+.agk-list li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.agk-list div { flex: 1; min-width: 0; line-height: 1.35; overflow-wrap: break-word; }
+.agk-list a { display: block; padding-block: 11px; margin-block: -7px -5px; font-weight: 600; }
+.agk-list span { display: block; font-size: 14px; color: var(--soft); }
+.agk-list button { flex: none; min-width: 44px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--clay); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media print { .agk-list button { display: none; } }

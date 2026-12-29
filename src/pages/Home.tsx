@@ -26,7 +26,7 @@ const doors = [
   { to: '/passeios', title: 'Passeios', text: 'Planos prontos, de um dia ou de vários', photo: heroOf('sitges') },
   { to: '/museus', title: 'Cultura', text: 'Museus, festas e comida local', photo: heroOf('placa-espanya-mnac') },
   { to: '/onde-comer', title: 'Onde comer', text: 'Restaurantes escolhidos pelo guia', photo: photoById('home') },
-  { to: '/hoje', title: 'Agenda', text: 'O que há para fazer, por dia', photo: photoById('home') },
+  { to: '/agenda', title: 'Agenda', text: 'O que há para fazer, por dia', photo: photoById('home') },
 ]
 
 const Head = ({ id, title, to, more }: { id: string; title: string; to?: string; more?: string }) => (
@@ -69,9 +69,9 @@ export default function Home() {
         </section>
 
         <section className="hm-sec" aria-labelledby="h-hoje">
-          <Head id="hoje" title="Hoje" to="/hoje" more="Ver a agenda" />
+          <Head id="hoje" title="Hoje" to="/agenda" more="Ver a agenda" />
           <div className="hm-today">
-            <Link to="/hoje"><b>O que fazer hoje</b><span>Aberto agora, grátis e o que fecha hoje</span></Link>
+            <Link to="/aberto-hoje"><b>O que fazer hoje</b><span>Aberto agora, grátis e o que fecha hoje</span></Link>
             <Link to="/agenda"><b>Agenda da cidade</b><span>Feiras, festas e música com data marcada</span></Link>
           </div>
         </section>

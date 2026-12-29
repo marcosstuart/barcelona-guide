@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { Photo } from '../data/types'
 import { glue } from '../lib'
-import { mine, tabsOf } from '../sections'
+import { mine, tabPath, tabsOf } from '../sections'
 import { useSaved } from '../lib'
 import { Credit, Icon, Picture, SaveButtons, ShareButton } from './ui'
 
@@ -64,7 +64,7 @@ export function Actions({ id, title, trip, maps, anchor, first }: ActionsProps) 
 export function PageHeader({ title, kicker, sub, tag, rating, crumbs, backTo, photo, cover, counts, actions, facts, children }: PageHeaderProps) {
   const navigate = useNavigate()
   const { key, pathname } = useLocation()
-  const path = pathname.replace(/\/+$/, '') || '/', tabs = tabsOf(path)
+  const path = tabPath(pathname.replace(/\/+$/, '') || '/'), tabs = tabsOf(path)
   // Em Minha viagem, as abas dizem quanto já se guardou e se viu.
   const saved = useSaved(), [live, setLive] = useState(false)
   useEffect(() => setLive(true), [])

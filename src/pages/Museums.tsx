@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useDataFilters } from '../components/data-filters'
 import { FilterBar, useFilters } from '../components/FilterBar'
 import { MapBlock, googleMaps } from '../components/MapBlock'
+import { HappeningAt } from '../components/AgendaHere'
 import { PageHeader } from '../components/PageHeader'
 import { Section } from '../components/Section'
 import { Figure, Fold, FoldList, Sources } from '../components/SeeList'
@@ -65,6 +66,7 @@ function Item({ m, n, onMap, level = 3, far }: { m: Museum; n: number; onMap: ()
       <StateLegend states={['recomendacao', ...Object.values(m.states)]} />
       {m.note && <p className="fine">{m.note}</p>}
       {m.guide?.map(g => <p key={g.to}>Veja também o que há em volta: <Link to={g.to}>{g.label}</Link>.</p>)}
+      <HappeningAt id={`museu/${m.id}`} />
       <p className="actions">
         <button type="button" className="btn btn-quiet" aria-pressed={seen} onClick={() => setSeen([`museu/${m.id}`], !seen)}><Icon name="check" />Já vi</button>
         <Link className="btn btn-quiet" to={`/minha-viagem?lugar=${museumPlaceId(m.id)}`} aria-label={`Pôr ${m.name} na minha viagem`}><Icon name="plus" />Pôr na minha viagem</Link>

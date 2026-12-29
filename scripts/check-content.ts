@@ -17,6 +17,8 @@ import { itineraries } from '../src/data/itineraries.ts'
 import { nameWords, sameSight, seeId, slug } from '../src/slug.ts'
 import { formatWalk, walkTotal } from '../src/walk-distance.ts'
 import { areas, intro, organiseIntro, tips } from '../src/data/practical-tips.ts'
+import { agenda } from '../src/agenda.ts'
+import { basedOn } from '../src/agenda-view.ts'
 import type { Block, Photo, Place, SightFile, Story, Trail, WalkFile } from '../src/data/types.ts'
 
 const root = join(import.meta.dirname, '..')
@@ -539,7 +541,7 @@ if (JSON.stringify(routeStops()) !== readFileSync(join(root, 'src/data/route-sto
     const kinds = ['festas', 'feiras', 'musica', 'teatro', 'exposicoes', 'cinema', 'criancas', 'arlivre', 'comida']
     if (!iso(ag.updated)) fail('agenda.json: data de atualização inválida.')
     const chk = (ag as { checked?: unknown }).checked
-    if (chk !== undefined && (!iso(chk) || chk < ag.updated)) fail('agenda.json: data de conferência inválida ou anterior à atualização.')
+    if (!iso(chk) || chk < ag.updated) fail('agenda.json: data de conferência ausente, inválida ou anterior à atualização.')
     const seenIds = new Set<string>()
     for (const e of ag.events) {
       const w = `agenda.json: "${e.id}"`
@@ -554,6 +556,47 @@ if (JSON.stringify(routeStops()) !== readFileSync(join(root, 'src/data/route-sto
       for (const k of ['title', 'place', 'text', 'source']) if (typeof e[k] !== 'string' || !(e[k] as string).trim()) fail(`${w}: falta "${k}".`)
       if (typeof e.url !== 'string' || !/^https:\/\//.test(e.url) || /instagram|facebook|tiktok|twitter|\/\/(www\.)?x\.com|fever\.pxf|[?&](utm_|aff|ref=|partner)/.test(e.url)) fail(`${w}: precisa de página oficial em https, sem rede social nem link de afiliado.`)
     }
+    // Complemento e imagens, por id. Evento sem eles não trava: a página se vira com o registro.
+    const read = (f: string) => JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8')) as { events: Record<string, Record<string, unknown>> }
+    for (const [id, x] of Object.entries(read('agenda-extra.json').events)) {
+      const w = `agenda-extra.json: "${id}"`, e = agenda.events.find((v) => v.id === id)
+      // Atividade que já saiu de agenda.json (venceu): a sobra não trava a atualização automática, só avisa.
+      if (!e) { console.warn(`Aviso: ${w}: a atividade saiu de agenda.json; a entrada pode ser apagada.`); continue }
+      const now = basedOn(e), old = x.based as typeof now | undefined
+      if (!old) fail(`${w}: falta "based" (os dias, o horário, o preço e o lugar do registro).`)
+      else for (const k of ['days', 'time', 'price', 'place'] as const) if (old[k] !== now[k]) console.warn(`Aviso: ${w}: "${k}" mudou em agenda.json; o complemento que dependia dele não é usado até ser revisto.`)
+      const { lat, lng, coordSource, guide } = x as { lat?: number; lng?: number; coordSource?: string; guide?: string }
+      if (lat !== undefined || lng !== undefined) {
+        if (!(lat! > 41.25 && lat! < 41.6 && lng! > 1.9 && lng! < 2.35)) fail(`${w}: coordenada fora da área metropolitana.`)
+        if (!/^https:\/\/www\.openstreetmap\.org\/(node|way|relation)\/\d+$/.test(coordSource ?? '')) fail(`${w}: coordenada sem "coordSource" do OpenStreetMap.`)
+      }
+      if (guide && !(guide.startsWith('museu/') ? museums.some((m) => `museu/${m.id}` === guide) : attractions.some((p) => p.id === guide))) fail(`${w}: ficha inexistente "${guide}".`)
+      for (const h of [x.time, ...Object.values((x.week ?? {}) as object), ...Object.values((x.special ?? {}) as object)]) if (h !== undefined && h !== null && !/\d{1,2}h/.test(String(h))) fail(`${w}: horário fora do padrão "${h}".`)
+      if (Object.keys((x.week ?? {}) as object).some((d) => !/^[0-6]$/.test(d)) || Object.keys((x.special ?? {}) as object).some((d) => !iso(d))) fail(`${w}: dia inválido em "week" ou "special".`)
+    }
+    // A imagem de divulgação, sem licença conferida, foi autorizada pelo dono só para a Agenda: fica na pasta própria, com organizador e origem.
+    const bank = ['photos.json', 'photos-sights.json', 'photos-museums.json', 'photos-traditions.json', 'photos-beyond.json'].flatMap((f) => JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8')) as Photo[])
+    const used = new Set<string>()
+    for (const [id, p] of Object.entries(read('agenda-photos.json').events)) {
+      const w = `agenda-photos.json: "${id}"`
+      if (!agenda.events.some((v) => v.id === id)) { if (p.tipo === 'divulgacao') used.add(String(p.arquivo ?? '')); console.warn(`Aviso: ${w}: a atividade saiu de agenda.json; a entrada e a imagem podem ser apagadas.`); continue }
+      if (p.tipo === 'sem-foto') continue
+      if (p.tipo === 'divulgacao') {
+        const file = String(p.arquivo ?? '')
+        used.add(file)
+        if (!/^images\/agenda\/[a-z0-9-]+\.jpg$/.test(file) || !existsSync(join(root, 'public', file))) fail(`${w}: imagem de divulgação só em public/images/agenda/, e o arquivo tem de existir.`)
+        if (!p.organizador || !/^https:\/\//.test(String(p.origem ?? '')) || !p.licenca) fail(`${w}: imagem de divulgação sem organizador, origem em https ou licença registrada.`)
+      } else if (p.tipo === 'lugar' || p.tipo === 'ilustrativa') {
+        const from = bank.find((v) => v.id === p.foto)
+        if (!from || !from.author || !from.license || !/^https:\/\//.test(from.source)) fail(`${w}: a foto "${p.foto}" não está no acervo com autor, licença e fonte.`)
+        else if (p.autor !== from.author || p.licenca !== from.license || p.fonte !== from.source || p.arquivo !== `${from.file}-400.jpg` || ![`${from.file}-800.jpg`, `${from.file}.jpg`].includes(String(p.grande))) fail(`${w}: o crédito ou o arquivo não é o do acervo.`)
+        for (const f of [p.arquivo, p.grande]) if (!existsSync(join(root, 'public', String(f)))) fail(`${w}: falta o arquivo ${f}.`)
+      } else fail(`${w}: tipo de imagem desconhecido "${p.tipo}".`)
+    }
+    const folder = join(root, 'public/images/agenda')
+    for (const f of existsSync(folder) ? readdirSync(folder) : []) if (!f.startsWith('.') && !used.has(`images/agenda/${f}`)) fail(`public/images/agenda/${f}: imagem sem registro em agenda-photos.json.`)
+    // Fora da Agenda, a imagem de divulgação continua proibida.
+    for (const f of readdirSync(join(root, 'src/data')).filter((f) => f.endsWith('.json') && f !== 'agenda-photos.json')) if (readFileSync(join(root, 'src/data', f), 'utf8').includes('images/agenda/')) fail(`${f}: usa imagem de divulgação da Agenda; ela só vale nas atividades.`)
   }
   // Nota do guia: calculada por critério fixo; o arquivo tem de ser o que o script produz hoje.
   if (JSON.stringify(guideRatings()) !== readFileSync(join(root, 'src/data/ratings.json'), 'utf8')) fail('ratings.json está desatualizado: execute node scripts/build-ratings.ts.')

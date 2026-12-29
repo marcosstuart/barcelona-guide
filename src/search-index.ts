@@ -1,5 +1,7 @@
 /** Busca do guia inteiro. Carregado só quando alguém busca: ver useIndex em FilterBar.tsx e pages/Search.tsx. */
 import trilhas from 'virtual:trilhas'
+import { liveItems, openDay, overnight, overnightText, typeTitle, whenLine } from './agenda-view'
+import { momentOf } from './moment'
 import { attractions } from './data/attractions'
 import { beyond, regionCategories } from './data/beyond'
 import { beyondRoutes } from './data/beyond-routes'
@@ -25,7 +27,7 @@ import { isFestival, verifiedOf } from './region'
 import { asText, inText, prepare, rank, wordsOf, type Entry, type Hit as Found } from './search'
 import { seeId } from './slug'
 
-export type Doc = Entry & { group: 'Lugares em Barcelona' | 'Catalunha' | 'Festas' | 'O que ver ou fazer' | 'Trilhas' | 'Passeios' | 'Roteiros' | 'Museus' | 'Comida' | 'Tradições' | 'Dicas' }
+export type Doc = Entry & { group: 'Lugares em Barcelona' | 'Catalunha' | 'Festas' | 'O que ver ou fazer' | 'Trilhas' | 'Passeios' | 'Roteiros' | 'Museus' | 'Comida' | 'Tradições' | 'Dicas' | 'Agenda' }
 export type Hit = Found<Doc>
 
 const skip = new Set(['id', 'photo', 'photoId', 'cover', 'url', 'href', 'to', 'source', 'sources', 'fontes', 'website', 'infoUrl', 'place', 'placeId', 'kind', 'visit', 'categories', 'themes', 'nearby', 'info', 'festasDoGuia', 'lugaresDoGuia', 'state'])
@@ -44,6 +46,8 @@ const story = (key: string) => { const { links: _, ...text } = (stories[key] ?? 
 const placeNames = (ids: string[]) => ids.map(id => findPlace(id)?.name ?? '')
 const items = (list: FoodItem[], sub: string, page: string): Doc[] => list.map(i => ({ group: 'Comida', title: i.name, sub, to: `${page}#${itemId(i.name)}`, lines: strings(i.text) }))
 
+const now = momentOf(new Date())
+
 const docs: Doc[] = [
   ...attractions.map((a): Doc => ({ group: 'Lugares em Barcelona', title: a.name, sub: 'Lugar em Barcelona', key: a.id, to: placeUrl(a.id), tags: [a.priceTag, categories.find(c => c.id === a.category)!.title, ...a.themes.map(t => themes.find(x => x.id === t)!.title)], summary: [...a.description, ...a.see], lines: strings([a, city[a.id]]) })),
   ...beyond.map((b): Doc => ({ group: isFestival(b) ? 'Festas' : 'Catalunha', title: b.name, sub: isFestival(b) ? `Festa, ${b.region}` : `Catalunha, ${b.region}`, key: b.id, to: placeUrl(b.id), tags: [b.priceTag, ...b.categories.map(c => regionCategories.find(x => x.id === c)!.title)], summary: [...b.description, ...b.see], lines: strings([b, verifiedOf(b.id)]) })),
@@ -54,6 +58,8 @@ const docs: Doc[] = [
   ...itineraries.map((d): Doc => ({ group: 'Roteiros', title: d.title, sub: `Barcelona em três dias, dia ${d.day}`, to: `/tres-dias/${d.day}`, summary: [d.theme, ...d.stops.map(s => s.name)], lines: [...strings(d), ...story(`dias:${d.day}`)] })),
   ...trips.map((t): Doc => ({ group: 'Roteiros', title: t.title, sub: `Roteiro de ${t.days.length} dias`, key: `roteiro/${t.id}`, to: `/roteiros/${t.id}`, tags: t.kinds.filter(k => k !== 'regional').map(k => kinds[k]), summary: [t.summary, ...t.days.map(d => d.title)], lines: [...strings([t.summary, t.when, t.book, t.care, t.days.map(d => [d.title, d.text, d.move, placeNames(d.stops), (d.spots ?? []).map(s => s.name)])]), ...strings(tripPlans[t.id]), ...story(`roteiro:${t.id}`), t.seasons.map(s => seasons[s]).join(', ')] })),
   ...beyondRoutes.map((r): Doc => ({ group: 'Roteiros', title: r.title, sub: 'Roteiro na Catalunha, sem horários', to: `/catalunha/rotas/${r.n}`, summary: r.stops.map(s => s.name), lines: [...strings([r.steps, r.stops.map(s => s.name), r.profile, r.booking, r.transport, placeNames(r.places)]), ...story(`rota:${r.n}`)] })),
+  // Só o que ainda não terminou, no dia em que o site é aberto; o título leva à ficha no próximo dia em que acontece.
+  ...liveItems(now).flatMap((e): Doc[] => { const d = openDay(e, now), last = overnight(e, now); return d ? [{ group: 'Agenda', title: e.title, sub: `Agenda · ${last ? overnightText(e, last) : whenLine(e, d)} · ${e.spot}`, to: `/agenda/${e.id}`, tags: [typeTitle(e.type), e.free ? 'Grátis' : ''].filter(Boolean), summary: [e.short, e.text], lines: [e.place, e.words ?? '', e.zone ?? ''] }] : [] }),
   ...museums.map((m): Doc => ({ group: 'Museus', title: m.name, sub: `Museu · ${museumTypes[m.type]}, ${m.area}`, key: `museu/${m.id}`, to: `/museus#${m.id}`, summary: [...m.text, ...m.look], lines: strings([m.text, m.look, m.address, m.free.text]) })),
   ...dishes.map((d): Doc => ({ group: 'Comida', title: d.name, sub: 'Prato', to: `/comida/pratos#${d.id}`, lines: strings([d.facts, d.notes]) })),
   ...items(sweets.items, 'Doce', '/comida/pratos'),
@@ -124,7 +130,7 @@ export function find(q: string): Result {
   let rest = normalise(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(' ')
   const alone = (words: RegExp) => words.test(rest) && !rest.replace(words, '').split(' ').some(w => w && !filler.has(w))
 
-  if (alone(/\b(perto|proxim[oa]s?)\b/)) return { meaning: 'Perto de casa, até 2 km em linha reta', shortcuts: [{ to: '/perto', label: 'Ver tudo por distância' }], main: near().map(x => asHit(x.key, `A cerca de ${formatDistance(x.m)} de casa, em linha reta.`)), cited: [] }
+  if (alone(/\b(perto|proxim[oa]s?)\b/)) return { meaning: 'Perto de casa, até 2 km em linha reta', shortcuts: [{ to: '/lugares-perto', label: 'Ver tudo por distância' }], main: near().map(x => asHit(x.key, `A cerca de ${formatDistance(x.m)} de casa, em linha reta.`)), cited: [] }
   if (alone(/\b(museus?)\b/)) return { shortcuts: [{ to: '/museus', label: `Museus de Barcelona (${museums.length})` }, ...toList('museus', 'Museus com crianças', ['criancas']), { to: '/museus?domingo=1', label: 'Grátis no 1.º domingo do mês' }], ...plain(search(q)) }
   if (alone(/\b(praias?)\b/)) return { shortcuts: [{ to: '/lugar/barceloneta', label: 'Praia em Barcelona: Barceloneta' }, { to: '/catalunha/categoria/costa', label: `Costa Brava e praias (${coast.length})` }], ...plain(search(q)) }
   if (alone(/\b(vistas?|mirantes?|miradou?ros?)\b/)) return { meaning: 'Mirantes de Barcelona', shortcuts: [{ to: '/lugares?tema=mirantes', label: `Lugares com vista (${views.length})` }], main: views.map(a => asHit(a.id, a.see.find(s => /vista|mirante/i.test(s)) ?? a.description[0])), cited: [] }
@@ -143,7 +149,7 @@ export function find(q: string): Result {
   // "sagrada familia", "chocolate barato": se os dados não têm nada, valem as palavras.
   if (!main.length) return { shortcuts: [], ...plain(search(q)) }
   // Quem escreve só "família" também pode querer a Sagrada Família.
-  if (/^familias?$/.test(normalise(q).trim())) main.unshift(...search(q).filter(h => h.score <= 0 && !main.some(m => m.to === h.to)))
+  if (/^familias?$/.test(normalise(q).trim())) main.unshift(...search(q).filter(h => h.group !== 'Agenda' && h.score <= 0 && !main.some(m => m.to === h.to)))
   const what = `${asked.map(a => a.means).join(' e ')}${more.length ? `, só para “${more.join(' ')}”` : ''}`
   return {
     meaning: `Segundo os dados do guia, ${what}`, main, cited: [],

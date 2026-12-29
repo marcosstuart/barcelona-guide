@@ -395,8 +395,6 @@ main .mv-submit .btn { min-width: 12rem; }
 .lp .cal { margin: 0; padding: 0; list-style: none; }
 .lp .cal > li { margin-top: 22px; }
 .lp .cal h3.label { margin: 0; }
-.lp .agenda-list { margin-top: 6px; }
-.lp .agenda-pick { margin-top: 14px; }
 .lp .cal > li, .lp .cal > li:first-child { border: 0; padding-top: 0; }
 /* Extras que abrem pelos botões do alto, acima da lista */
 .lp-extra { padding: 16px; }

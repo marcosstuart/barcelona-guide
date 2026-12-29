@@ -1,5 +1,6 @@
 /** O que se marca no guia ("Já vi") e o que se guarda (favoritos), com o progresso por seção e por roteiro. Usado em /ja-vi e /favoritos. */
 import { cityCard, dayCard } from './city-cards'
+import { agendaPhotos, itemById, openDay, overnight, overnightText, startsIn, whenLine } from './agenda-view'
 import { addToTrip } from './cost'
 import { attractions } from './data/attractions'
 import { beyond } from './data/beyond'
@@ -13,6 +14,7 @@ import { elements, festaKey, festaUrl, festas, shortTraditions } from './data/fe
 import { trips } from './data/trips'
 import type { Photo } from './data/types'
 import { foodPhoto } from './food'
+import { momentOf } from './moment'
 import { heroOf, photoById } from './lib'
 import { samePlace } from './saved'
 import { outingCard, routeCard, stopsOf, totals, tripCard } from './trip-cards'
@@ -65,7 +67,7 @@ const ranked = [...city.filter(i => first.has(i.id)), ...city.filter(i => !first
 export const nextToSee = (seen: string[], n = 6) => ranked.filter(i => !seen.includes(i.id)).slice(0, n)
 
 /** `trip`: endereço do planejador com este item, e se é um lugar (entra numa viagem) ou um roteiro (vira viagem). */
-export type FavItem = Item & { trip?: { to: string; kind: 'lugar' | 'itinerario' } }
+export type FavItem = Item & { /** imagem sem os tamanhos das fotos do guia */ thumb?: string; trip?: { to: string; kind: 'lugar' | 'itinerario' } }
 export type FavGroup = { id: string; title: string; items: FavItem[] }
 const withPlace = (i: Item): FavItem => { const to = addToTrip([i.id]); return { ...i, ...(to && { trip: { to, kind: 'lugar' as const } }) } }
 const copy = (route: string) => ({ to: `/minha-viagem?roteiro=${route}`, kind: 'itinerario' as const })
@@ -81,5 +83,14 @@ const favGroups: FavGroup[] = [
   { id: 'elementos', title: 'O que se vê nas festas', items: [...beyond.filter(b => b.id === 'tradicoes').map(placeItem), ...sights] },
   { id: 'pratos', title: 'Pratos para provar', items: food },
 ]
+/** As atividades da Agenda favoritas: quando é a próxima, ou que já terminou. A que saiu da lista continua aparecendo, para poder ser tirada. */
+const agendaFavs = (fav: string[]): FavItem[] => {
+  const now = momentOf(new Date())
+  return [...new Set(fav)].filter(id => id.startsWith('agenda/')).map(id => {
+    const e = itemById(id.slice(7)), day = e && openDay(e, now), last = e && overnight(e, now), p = agendaPhotos[id.slice(7)]
+    const note = day ? [startsIn(e, now.date), last ? overnightText(e, last) : whenLine(e, day, ' · '), e.spot].filter(Boolean).join(' · ') : e ? `Já terminou · ${e.spot}` : 'Já terminou e saiu da Agenda'
+    return { id, name: e?.title ?? 'Atividade da Agenda', to: `/${id}`, note, thumb: p && p.tipo !== 'sem-foto' ? p.arquivo : undefined }
+  })
+}
 /** Os favoritos por tipo, sem os grupos vazios. Uma chave que o guia já não tem fica guardada, mas não aparece. */
-export const favouritesOf = (fav: string[]): FavGroup[] => favGroups.map(g => ({ ...g, items: g.items.filter(i => fav.includes(i.id)) })).filter(g => g.items.length > 0)
+export const favouritesOf = (fav: string[]): FavGroup[] => [...favGroups.map(g => ({ ...g, items: g.items.filter(i => fav.includes(i.id)) })), { id: 'agenda', title: 'Agenda', items: agendaFavs(fav) }].filter(g => g.items.length > 0)

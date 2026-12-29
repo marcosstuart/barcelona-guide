@@ -90,22 +90,6 @@
 .day-list span { display: block; margin-top: -8px; color: var(--soft); }
 .day-late { margin: 18px 0 0; }
 
-/* Agenda da cidade */
-.agenda-tabs { grid-template-columns: 1fr auto 1fr; max-width: 480px; margin-top: 14px; }
-.agenda-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
-.agenda-pick label { font-weight: 550; }
-.agenda-pick input { min-height: 48px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--field); font: inherit; color: inherit; }
-.agenda-group { border-top: 1px solid var(--line); }
-.count + .agenda-group { margin-top: 10px; }
-.fold.agenda-group > summary { width: auto; min-height: 48px; color: inherit; }
-.agenda-group > summary h3 { font-size: 1.125rem; }
-.agenda-group > summary span { margin-left: auto; color: var(--soft); font-weight: 400; }
-.agenda-list { margin-top: 0; }
-.grp > .agenda-list { margin-top: 14px; }
-.agenda-list li { padding-block: 4px 12px; border-top: 1px solid var(--line); line-height: 1.45; }
-.agenda-list a { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
-.agenda-list span { display: block; max-width: 44em; }
-.agenda-list .agenda-facts { margin-top: -6px; color: var(--soft); font-size: .9375rem; }
 .grp > .fine { margin-top: 16px; }
 
 

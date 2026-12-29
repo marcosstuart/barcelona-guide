@@ -14,7 +14,7 @@ function Row({ i, on, say }: { i: FavItem; on: boolean; say: (text: string) => v
   const button = useRef<HTMLButtonElement>(null)
   const press = () => { setFav(i.id, !on); say(on ? `${i.name}: tirado dos favoritos.` : `${i.name}: de volta aos favoritos.`) }
   return (
-    <SavedRow name={i.name} to={i.to} note={i.note} photo={i.photo} off={!on}
+    <SavedRow name={i.name} to={i.to} note={i.note} photo={i.photo} thumb={i.thumb} off={!on}
       action={<button type="button" className="saved-act" ref={button} onClick={press} aria-label={on ? `Tirar dos favoritos: ${i.name}` : `Desfazer: ${i.name} volta aos favoritos`}>{on ? 'Tirar' : 'Desfazer'}</button>}>
       {/* Tirado: as ações somem, mas o lugar delas fica, para a lista não pular. */}
       <div className="saved-links" style={on ? undefined : { visibility: 'hidden' }}>

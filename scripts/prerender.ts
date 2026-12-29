@@ -13,6 +13,8 @@ import { beyondRoutes } from '../src/data/beyond-routes.ts'
 import { itineraries } from '../src/data/itineraries.ts'
 import { dayTrips } from '../src/data/day-trips.ts'
 import { trips } from '../src/data/trips.ts'
+import { agenda } from '../src/agenda.ts'
+import { agendaPhotos } from '../src/agenda-view.ts'
 import { inventario } from './inventario-comecar.ts'
 import type { Photo, Place } from '../src/data/types.ts'
 
@@ -59,9 +61,17 @@ const pages: Page[] = [
   },
   page('ver', 'O que ver', 'Por onde começar: Barcelona, museus, passeios e destinos fora da cidade, e festas.'),
   page('fora', 'Fora de Barcelona', 'Passeios de um dia e destinos na Catalunha, com ou sem carro.'),
-  { ...page('hoje', 'O que fazer hoje', 'O que está aberto, o que é grátis e o que acontece hoje em Barcelona.'), hidden: true },
-  { ...page('agenda', 'Agenda da cidade', 'Feiras, festas, música e outras atividades com data marcada em Barcelona: hoje, no fim de semana ou no dia que você escolher.'), hidden: true },
-  { ...page('perto', 'Perto', 'Os lugares do guia, do mais perto ao mais longe.'), hidden: true },
+  { ...page('agenda', 'Agenda', 'O que acontece em Barcelona, dia a dia: feiras, festas, música, teatro e exposições, hoje, no fim de semana ou no dia que você escolher.'), hidden: true },
+  // Uma página por atividade da lista, para o link enviado abrir com o nome e a imagem. Saem da lista, saem daqui: o aplicativo diz que já terminou (404.html).
+  ...agenda.events.map((e) => {
+    const p = agendaPhotos[e.id]
+    return { ...page(`agenda/${e.id}`, `${e.title}, na Agenda`, summary(e.text)), hidden: true as const, ...(p && p.tipo !== 'sem-foto' && { image: p.tipo === 'divulgacao' ? p.arquivo : p.grande, alt: p.tipo === 'divulgacao' ? `Imagem de divulgação de ${e.title}` : undefined }) }
+  }),
+  // Endereços de antes: a Agenda em hoje e por distância.
+  { ...page('hoje', 'Agenda de hoje', 'O que acontece hoje em Barcelona.'), hidden: true },
+  { ...page('perto', 'Agenda perto de você', 'O que acontece em Barcelona, do mais perto ao mais longe.'), hidden: true },
+  { ...page('aberto-hoje', 'Abertos hoje', 'O que está aberto, o que é grátis e o que acontece hoje em Barcelona.'), hidden: true },
+  { ...page('lugares-perto', 'Lugares perto', 'Os lugares do guia, do mais perto ao mais longe.'), hidden: true },
   page('lugares', 'Barcelona, 22 lugares', 'Os 22 lugares do guia de Barcelona, por categoria e por tema.'),
   page('mapa', 'Mapa', 'Os lugares do guia no mapa de Barcelona.'),
   page('tres-dias', 'Barcelona em três dias', 'Três dias prontos para conhecer o centro histórico, o Modernismo e Montjuïc.'),
@@ -128,7 +138,7 @@ const manifestFile = join(dist, '.vite/manifest.json')
 const manifest = JSON.parse(readFileSync(manifestFile, 'utf8')) as Record<string, Chunk>
 const base = /<script type="module"[^>]* src="(.*?)assets\//.exec(shell)?.[1] ?? '/'
 const sources: [RegExp, string][] = [
-  [/^$/, 'Home'], [/^(ver|fora)$/, 'Ver'], [/^(hoje|agenda|perto)$/, 'Today'], [/^favoritos$/, 'Favorites'], [/^lugares$/, 'Explore'], [/^(catalunha\/)?mapa$/, 'MapPage'], [/^tres-dias/, 'Days'], [/^lugar\//, 'PlacePage'], [/^chegar$/, 'Arrive'], [/^passeios/, 'DayTrips'], [/^roteiros/, 'Trips'],
+  [/^$/, 'Home'], [/^(ver|fora)$/, 'Ver'], [/^(hoje|agenda|perto)$/, 'AgendaPage'], [/^agenda\//, 'AgendaEvent'], [/^(aberto-hoje|lugares-perto)$/, 'Today'], [/^favoritos$/, 'Favorites'], [/^lugares$/, 'Explore'], [/^(catalunha\/)?mapa$/, 'MapPage'], [/^tres-dias/, 'Days'], [/^lugar\//, 'PlacePage'], [/^chegar$/, 'Arrive'], [/^passeios/, 'DayTrips'], [/^roteiros/, 'Trips'],
   [/^minha-viagem$/, 'MyTrips'], [/^minha-viagem\//, 'MyTrip'], [/^comida/, 'Food'], [/^onde-comer$/, 'OndeComer'], [/^andamento$/, 'Run'], [/^museus$/, 'Museums'], [/^ja-vi$/, 'Seen'], [/^festas/, 'Traditions'], [/^dicas$/, 'Tips'], [/^buscar$/, 'Search'], [/^creditos$/, 'Credits'], [/^catalunha($|\/(categoria|rotas|calendario))/, 'Beyond'], [/^catalunha\//, 'PlacePage'],
 ]
 function links(route: string) {
@@ -160,7 +170,7 @@ function links(route: string) {
   ]
 }
 /** Páginas que dependem do que está no aparelho (o planejador) ou que não devem ter o texto no HTML (o endereço de casa e as distâncias a partir dela). */
-const clientOnly = /^(minha-viagem|andamento|chegar|hoje|agenda|perto)/
+const clientOnly = /^(minha-viagem|andamento|chegar|hoje|agenda|perto|aberto-hoje|lugares-perto)/
 
 async function render(p: Page) {
   const image = site ? `${site}/${p.image ?? 'images/og.jpg'}` : ''

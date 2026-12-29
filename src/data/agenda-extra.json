@@ -1,0 +1,518 @@
+{
+  "sobre": "Complemento de agenda.json, por id: o que a página da Agenda mostra além do registro. Tudo é opcional; evento sem complemento funciona. \"based\" guarda os dias, o horário, o preço e o lugar do registro de que o complemento foi tirado: se agenda.json mudar um deles, o que dependia dele deixa de valer (vale o registro), e a verificação avisa. Quando um evento sai de agenda.json, a verificação avisa e a entrada pode ser apagada. \"when\" só traz o que não envelhece (\"de terça a domingo\"): as datas saem dos dados. \"kids\": só com base no texto ou no tipo do registro. \"daysUnknown\": o registro dá o período, mas não os dias. \"time\": null: o registro não dá o horário.",
+  "events": {
+    "placa-de-nadal": {
+      "based": {
+        "days": "2026-12-27 2026-12-30",
+        "time": "11h–14h e 17h–20h45",
+        "price": "",
+        "place": "Plaça de Catalunya"
+      },
+      "org": "Ajuntament de Barcelona",
+      "short": "Palco de Natal ao ar livre",
+      "zone": "Centro",
+      "where": "na Plaça de Catalunya",
+      "outdoor": true,
+      "words": "natal",
+      "lat": 41.38685,
+      "lng": 2.16889,
+      "coordSource": "https://www.openstreetmap.org/relation/22599544"
+    },
+    "campanades-cap-dany": {
+      "based": {
+        "days": "2026-12-31 2026-12-31",
+        "time": "23h50",
+        "price": "Grátis",
+        "place": "Avinguda de la Reina Maria Cristina, Montjuïc"
+      },
+      "org": "Ajuntament de Barcelona",
+      "short": "A virada oficial, com fogos",
+      "zone": "Montjuïc",
+      "where": "na Avinguda de la Reina Maria Cristina, em Montjuïc",
+      "outdoor": true,
+      "duration": 0.35,
+      "words": "réveillon reveillon ano novo ano-novo virada",
+      "lat": 41.37295,
+      "lng": 2.15061,
+      "coordSource": "https://www.openstreetmap.org/way/967901340"
+    },
+    "cap-dany-barceloneta": {
+      "based": {
+        "days": "2026-12-31 2026-12-31",
+        "time": "11h–14h",
+        "price": "Grátis",
+        "place": "Mercat de la Barceloneta"
+      },
+      "org": "Ajuntament de Barcelona",
+      "short": "Contagem regressiva ao meio-dia",
+      "zone": "Barceloneta",
+      "where": "no Mercat de la Barceloneta",
+      "words": "réveillon reveillon ano novo ano-novo virada",
+      "lat": 41.3804,
+      "lng": 2.18919,
+      "coordSource": "https://www.openstreetmap.org/way/122432799",
+      "guide": "barceloneta",
+      "guideName": "Barceloneta",
+      "guideLead": "Fica na"
+    },
+    "pessebre-sant-jaume": {
+      "based": {
+        "days": "2026-12-27 2027-01-05 menos 2027-01-01",
+        "time": "10h–20h",
+        "price": "Grátis",
+        "place": "Plaça de Sant Jaume, Barri Gòtic"
+      },
+      "org": "Ajuntament de Barcelona",
+      "short": "O presépio da cidade",
+      "zone": "Bairro Gótico",
+      "where": "na Plaça de Sant Jaume, no Bairro Gótico",
+      "outdoor": true,
+      "words": "natal",
+      "lat": 41.38265,
+      "lng": 2.17699,
+      "coordSource": "https://www.openstreetmap.org/relation/18708575",
+      "guide": "barri-gotic",
+      "guideName": "Bairro Gótico",
+      "guideLead": "Fica no"
+    },
+    "nadal-sant-jaume": {
+      "based": {
+        "days": "2026-12-27 2027-01-05",
+        "time": "das 18h30 às 22h (sextas, sábados e feriados, até 23h); com som às 18h30, 19h30 e 20h30",
+        "price": "Grátis",
+        "place": "Plaça de Sant Jaume, Barri Gòtic"
+      },
+      "org": "Ajuntament de Barcelona",
+      "short": "Arte projetada nas fachadas",
+      "zone": "Bairro Gótico",
+      "where": "na Plaça de Sant Jaume, no Bairro Gótico",
+      "outdoor": true,
+      "week": {
+        "0": "18h30–22h",
+        "1": "18h30–22h",
+        "2": "18h30–22h",
+        "3": "18h30–22h",
+        "4": "18h30–22h",
+        "5": "18h30–23h",
+        "6": "18h30–23h"
+      },
+      "special": {
+        "2027-01-01": "18h30–23h"
+      },
+      "timeNote": "Com som às 18h30, 19h30 e 20h30. Às sextas, sábados e feriados vai até as 23h.",
+      "words": "natal",
+      "lat": 41.38265,
+      "lng": 2.17699,
+      "coordSource": "https://www.openstreetmap.org/relation/18708575",
+      "guide": "barri-gotic",
+      "guideName": "Bairro Gótico",
+      "guideLead": "Fica no"
+    },
+    "llums-sant-pau": {
+      "based": {
+        "days": "2026-12-27 2027-01-17 menos 2026-12-31 2027-01-05",
+        "time": "",
+        "price": "adulto 14,90 € ou 17,90 €, conforme o dia; reduzido (3 a 17 anos, estudantes, maiores de 65, pessoas com deficiência) 12,40 € ou 15,40 €",
+        "place": "Recinte Modernista de Sant Pau"
+      },
+      "org": "Els Llums de Sant Pau",
+      "short": "Percurso de luzes de Natal",
+      "zone": "Sant Pau",
+      "where": "no Recinte Modernista de Sant Pau",
+      "outdoor": true,
+      "price": "a partir de 14,90 €",
+      "priceNote": "Adulto 14,90 € ou 17,90 €, conforme o dia. Reduzido (3 a 17 anos, estudantes, maiores de 65, pessoas com deficiência) 12,40 € ou 15,40 €. Pista de gelo à parte, a partir de 6 €.",
+      "words": "natal",
+      "lat": 41.41267,
+      "lng": 2.17434,
+      "coordSource": "https://www.openstreetmap.org/relation/7422814",
+      "guide": "sant-pau",
+      "guideName": "Recinte Modernista de Sant Pau",
+      "guideLead": "Acontece no"
+    },
+    "nadal-palau-robert": {
+      "based": {
+        "days": "2027-01-02 2027-01-14 só 2027-01-02 2027-01-09 2027-01-14",
+        "time": "2027-01-02 16h–19h; 2027-01-09 17h lotado; 2027-01-14 18h",
+        "price": "Grátis",
+        "place": "Palau Robert, Passeig de Gràcia"
+      },
+      "org": "Palau Robert (Generalitat de Catalunya)",
+      "short": "Oficina e atividades de Natal",
+      "zone": "Eixample",
+      "where": "no Palau Robert, no Passeig de Gràcia",
+      "book": "2 de janeiro: sem reserva. 14 de janeiro: com inscrição prévia. 9 de janeiro: lotado.",
+      "words": "natal",
+      "lat": 41.39607,
+      "lng": 2.15936,
+      "coordSource": "https://www.openstreetmap.org/way/124189501",
+      "guide": "passeig-de-gracia",
+      "guideName": "Passeig de Gràcia",
+      "kidsOn": [
+        "2027-01-02",
+        "2027-01-09"
+      ],
+      "guideLead": "Fica no"
+    },
+    "fira-reis-gran-via": {
+      "based": {
+        "days": "2026-12-27 2027-01-06",
+        "time": "10h–21h",
+        "price": "Entrada livre",
+        "place": "Gran Via de les Corts Catalanes"
+      },
+      "org": "Ajuntament de Barcelona",
+      "short": "Feira de brinquedos e presentes",
+      "zone": "Eixample",
+      "where": "na Gran Via de les Corts Catalanes",
+      "kids": true,
+      "outdoor": true,
+      "price": "Grátis",
+      "priceNote": "Entrada livre.",
+      "lat": 41.38249,
+      "lng": 2.15889,
+      "coordSource": "https://www.openstreetmap.org/node/5318185973"
+    },
+    "fira-artesans-gracia": {
+      "based": {
+        "days": "2027-01-02 2027-01-05",
+        "time": "12h–21h",
+        "price": "Entrada livre",
+        "place": "Plaça del Diamant, Gràcia"
+      },
+      "org": "Ajuntament de Barcelona",
+      "short": "Feira de artesãos",
+      "zone": "Gràcia",
+      "where": "na Plaça del Diamant, em Gràcia",
+      "outdoor": true,
+      "price": "Grátis",
+      "priceNote": "Entrada livre.",
+      "lat": 41.40406,
+      "lng": 2.15585,
+      "coordSource": "https://www.openstreetmap.org/way/9984157",
+      "guide": "gracia",
+      "guideName": "Gràcia",
+      "guideLead": "Fica em"
+    },
+    "fira-nadal-via-julia": {
+      "based": {
+        "days": "2026-12-27 2027-01-05",
+        "time": "10h–21h",
+        "price": "Entrada livre",
+        "place": "Via Júlia, Nou Barris"
+      },
+      "org": "Ajuntament de Barcelona",
+      "short": "Feira de artesãos de Natal",
+      "zone": "Nou Barris",
+      "where": "na Via Júlia, em Nou Barris",
+      "kids": true,
+      "outdoor": true,
+      "price": "Grátis",
+      "priceNote": "Entrada livre.",
+      "words": "natal",
+      "lat": 41.44385,
+      "lng": 2.1786,
+      "coordSource": "https://www.openstreetmap.org/node/5314022321"
+    },
+    "nadal-al-port": {
+      "based": {
+        "days": "2026-12-27 2027-01-06",
+        "time": "luzes e música às 18h30, 20h30 e 22h30",
+        "price": "",
+        "place": "Moll de la Fusta, Port Vell"
+      },
+      "org": "Port de Barcelona",
+      "short": "Feira de Natal no porto, com pista de gelo",
+      "zone": "Port Vell",
+      "where": "no Moll de la Fusta, no Port Vell",
+      "outdoor": true,
+      "time": null,
+      "timeNote": "Luzes e música às 18h30, 20h30 e 22h30.",
+      "words": "natal",
+      "lat": 41.37812,
+      "lng": 2.1808,
+      "coordSource": "https://www.openstreetmap.org/way/74074065"
+    },
+    "nadal-mnac": {
+      "based": {
+        "days": "2026-12-27 2027-01-03 só 2026-12-27 2026-12-29 2026-12-30 2026-12-31 2027-01-02 2027-01-03",
+        "time": "2026-12-27 10h–15h; 2026-12-29 10h–18h; 2026-12-30 10h–18h; 2026-12-31 10h–14h; 2027-01-02 10h–18h; 2027-01-03 10h–15h",
+        "price": "6 €; grátis para menores de 3 anos",
+        "place": "Museu Nacional d’Art de Catalunya, Montjuïc"
+      },
+      "org": "Museu Nacional d’Art de Catalunya",
+      "short": "Oficinas e histórias para famílias",
+      "zone": "Montjuïc",
+      "where": "no Museu Nacional d’Art de Catalunya, em Montjuïc",
+      "kids": true,
+      "price": "6 €",
+      "priceNote": "6 €; grátis para menores de 3 anos.",
+      "words": "natal",
+      "lat": 41.3686,
+      "lng": 2.15346,
+      "coordSource": "https://www.openstreetmap.org/node/14075577293",
+      "guide": "museu/mnac",
+      "guideName": "MNAC",
+      "guideLead": "Acontece no"
+    },
+    "festival-infancia": {
+      "based": {
+        "days": "2026-12-27 2026-12-31",
+        "time": "",
+        "price": "entrada geral 11 €; pacote família 38 €",
+        "place": "Fira de Barcelona, Montjuïc"
+      },
+      "org": "Festival de la Infància",
+      "short": "Festival para crianças até 12 anos",
+      "zone": "Montjuïc",
+      "where": "na Fira de Barcelona, em Montjuïc",
+      "kids": true,
+      "price": "11 €",
+      "priceNote": "Entrada geral 11 €; pacote família 38 €.",
+      "lat": 41.37193,
+      "lng": 2.15179,
+      "coordSource": "https://www.openstreetmap.org/way/132433186",
+      "daysUnknown": true
+    },
+    "jocs-ciencia": {
+      "based": {
+        "days": "2026-12-29 2027-01-05 só 2026-12-29 2027-01-05",
+        "time": "11h–14h",
+        "price": "Grátis",
+        "place": "Museu de Ciències Naturals, Fòrum"
+      },
+      "org": "Museu de Ciències Naturals de Barcelona",
+      "short": "Jogos de tabuleiro sobre a natureza",
+      "zone": "Fòrum",
+      "where": "no Museu de Ciències Naturals, no Fòrum",
+      "kids": true,
+      "lat": 41.41081,
+      "lng": 2.2205,
+      "coordSource": "https://www.openstreetmap.org/node/11040287225",
+      "guide": "museu/blau",
+      "guideName": "Museu de Ciències Naturals (Museu Blau)",
+      "guideLead": "Acontece no"
+    },
+    "circ-raluy": {
+      "based": {
+        "days": "2026-12-27 2027-03-14",
+        "time": "",
+        "price": "",
+        "place": "Moll de la Barceloneta, Port Vell"
+      },
+      "org": "Circ Raluy Legacy",
+      "short": "Circo",
+      "zone": "Port Vell",
+      "where": "no Moll de la Barceloneta, no Port Vell",
+      "lat": 41.37918,
+      "lng": 2.18715,
+      "coordSource": "https://www.openstreetmap.org/way/359739474",
+      "daysUnknown": true
+    },
+    "biennal-arts-digitals": {
+      "based": {
+        "days": "2026-12-27 2027-03-14",
+        "time": "",
+        "price": "",
+        "place": "Vários espaços da cidade"
+      },
+      "org": "Ajuntament de Barcelona",
+      "short": "Arte digital e tecnologia",
+      "zone": "Vários lugares",
+      "where": "em vários espaços da cidade",
+      "daysUnknown": true
+    },
+    "razz-cap-dany": {
+      "based": {
+        "days": "2026-12-31 2026-12-31",
+        "time": "a partir das 22h30",
+        "price": "65 € a 85 €, conforme o lote de venda",
+        "place": "Sala Razzmatazz, Poblenou"
+      },
+      "org": "Sala Razzmatazz",
+      "short": "Festa de Ano-Novo, maiores de 18",
+      "zone": "Poblenou",
+      "where": "na Sala Razzmatazz, no Poblenou",
+      "price": "a partir de 65 €",
+      "priceNote": "65 € a 85 €, conforme o lote de venda.",
+      "words": "réveillon reveillon ano novo ano-novo virada",
+      "lat": 41.39759,
+      "lng": 2.19125,
+      "coordSource": "https://www.openstreetmap.org/way/426162558"
+    },
+    "poble-espanyol-cap-dany": {
+      "based": {
+        "days": "2026-12-31 2026-12-31",
+        "time": "22h30–6h",
+        "price": "a partir de 45 €",
+        "place": "Poble Espanyol, Montjuïc"
+      },
+      "org": "Poble Espanyol",
+      "short": "Festa de Ano-Novo",
+      "zone": "Montjuïc",
+      "where": "no Poble Espanyol, em Montjuïc",
+      "priceNote": "A partir de 45 €.",
+      "words": "réveillon reveillon ano novo ano-novo virada",
+      "lat": 41.36854,
+      "lng": 2.14826,
+      "coordSource": "https://www.openstreetmap.org/way/40547571",
+      "guide": "placa-espanya-mnac",
+      "guideName": "Poble Espanyol",
+      "guideLead": "Fica no",
+      "guideIn": "Plaça d’Espanya e MNAC"
+    },
+    "alianca-cap-dany": {
+      "based": {
+        "days": "2026-12-31 2026-12-31",
+        "time": "a partir das 23h30",
+        "price": "público geral 50 € (camarote) ou 60 € (plateia); sócios 30 € ou 40 €, só na bilheteria",
+        "place": "Casino l’Aliança, Poblenou"
+      },
+      "org": "Casino l’Aliança del Poblenou",
+      "short": "Baile de Ano-Novo com orquestra",
+      "zone": "Poblenou",
+      "where": "no Casino l’Aliança, no Poblenou",
+      "price": "a partir de 50 €",
+      "priceNote": "Público geral 50 € (camarote) ou 60 € (plateia). Sócios 30 € ou 40 €, só na bilheteria.",
+      "words": "réveillon reveillon ano novo ano-novo virada",
+      "lat": 41.39986,
+      "lng": 2.20336,
+      "coordSource": "https://www.openstreetmap.org/relation/8940717"
+    },
+    "beckett-forat-blanc": {
+      "based": {
+        "days": "2026-12-28 2027-01-17 menos 2026-12-31 2027-01-04 2027-01-05 2027-01-11",
+        "time": "terça a sábado e segunda 28/12, 19h30; domingo, 18h",
+        "price": "a partir de 14 €",
+        "place": "Sala Beckett, Poblenou"
+      },
+      "org": "Sala Beckett",
+      "short": "Musical, em catalão",
+      "zone": "Poblenou",
+      "where": "na Sala Beckett, no Poblenou",
+      "when": "de terça a domingo",
+      "week": {
+        "0": "18h",
+        "2": "19h30",
+        "3": "19h30",
+        "4": "19h30",
+        "5": "19h30",
+        "6": "19h30"
+      },
+      "special": {
+        "2026-12-28": "19h30"
+      },
+      "duration": 3.25,
+      "lat": 41.40458,
+      "lng": 2.19945,
+      "coordSource": "https://www.openstreetmap.org/relation/8911229"
+    },
+    "beckett-a-cada-pas": {
+      "based": {
+        "days": "2026-12-29 2027-01-10 menos 2026-12-31 2027-01-04 2027-01-05",
+        "time": "terça a sábado, 19h; domingo, 17h30",
+        "price": "a partir de 12 €",
+        "place": "Sala Beckett, Poblenou"
+      },
+      "org": "Sala Beckett",
+      "short": "Teatro de palhaça, 1 hora",
+      "zone": "Poblenou",
+      "where": "na Sala Beckett, no Poblenou",
+      "when": "de terça a domingo",
+      "week": {
+        "0": "17h30",
+        "2": "19h",
+        "3": "19h",
+        "4": "19h",
+        "5": "19h",
+        "6": "19h"
+      },
+      "duration": 1,
+      "lat": 41.40458,
+      "lng": 2.19945,
+      "coordSource": "https://www.openstreetmap.org/relation/8911229"
+    },
+    "beckett-les-distancies": {
+      "based": {
+        "days": "2027-01-20 2027-02-14 menos 2027-01-25 2027-01-26 2027-02-01 2027-02-02 2027-02-08 2027-02-09",
+        "time": "quarta a sábado, 19h30; domingo, 18h",
+        "price": "a partir de 10 €",
+        "place": "Sala Beckett, Poblenou"
+      },
+      "org": "Sala Beckett",
+      "short": "Peça de teatro",
+      "zone": "Poblenou",
+      "where": "na Sala Beckett, no Poblenou",
+      "when": "de quarta a domingo",
+      "week": {
+        "0": "18h",
+        "3": "19h30",
+        "4": "19h30",
+        "5": "19h30",
+        "6": "19h30"
+      },
+      "lat": 41.40458,
+      "lng": 2.19945,
+      "coordSource": "https://www.openstreetmap.org/relation/8911229"
+    },
+    "beckett-el-castell": {
+      "based": {
+        "days": "2027-02-03 2027-03-14 menos 2027-02-08 2027-02-09 2027-02-15 2027-02-16 2027-02-22 2027-02-23 2027-03-01 2027-03-02 2027-03-08 2027-03-09",
+        "time": "quarta a sábado, 19h; domingo, 17h30",
+        "price": "a partir de 12 €",
+        "place": "Sala Beckett, Poblenou"
+      },
+      "org": "Sala Beckett",
+      "short": "Teatro, adaptação de Kafka",
+      "zone": "Poblenou",
+      "where": "na Sala Beckett, no Poblenou",
+      "when": "de quarta a domingo",
+      "week": {
+        "0": "17h30",
+        "3": "19h",
+        "4": "19h",
+        "5": "19h",
+        "6": "19h"
+      },
+      "lat": 41.40458,
+      "lng": 2.19945,
+      "coordSource": "https://www.openstreetmap.org/relation/8911229"
+    },
+    "macba-aurelia-munoz": {
+      "based": {
+        "days": "2026-12-28 2027-05-02 menos 2026-12-29 2027-01-01 2027-01-05 2027-01-12 2027-01-19 2027-01-26 2027-02-02 2027-02-09 2027-02-16 2027-02-23 2027-03-02 2027-03-09 2027-03-16 2027-03-23 2027-03-30 2027-04-06 2027-04-13 2027-04-20 2027-04-27",
+        "time": "segunda, quarta, quinta e sexta, 11h–19h30; sábado, 10h–20h; domingo, 10h–15h; feriados e 31/12, horário próprio",
+        "price": "entrada geral do museu: 13,50 € pela internet, 15 € na recepção",
+        "place": "MACBA, Raval"
+      },
+      "org": "MACBA",
+      "short": "Exposição de arte têxtil",
+      "zone": "Raval",
+      "where": "no MACBA, no Raval",
+      "when": "fecha às terças",
+      "week": {
+        "0": "10h–15h",
+        "1": "11h–19h30",
+        "3": "11h–19h30",
+        "4": "11h–19h30",
+        "5": "11h–19h30",
+        "6": "10h–20h"
+      },
+      "special": {
+        "2026-12-31": null,
+        "2027-01-06": null,
+        "2027-03-26": null,
+        "2027-03-29": null,
+        "2027-05-01": null
+      },
+      "price": "13,50 €",
+      "priceNote": "Entrada geral do museu: 13,50 € pela internet, 15 € na recepção.",
+      "lat": 41.3831,
+      "lng": 2.16677,
+      "coordSource": "https://www.openstreetmap.org/way/36930946",
+      "guide": "museu/macba",
+      "guideName": "MACBA",
+      "guideLead": "Acontece no"
+    }
+  }
+}

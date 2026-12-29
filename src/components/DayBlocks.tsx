@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { calendar } from '../data/calendar'
 import { useHere } from '../here'
@@ -6,26 +6,14 @@ import { useSaved } from '../lib'
 import { howFar, type NearPlace } from '../near'
 import { festaKey, festaOf, festaUrl } from '../data/festas'
 import { tripUrl, useTrips } from '../planner/store'
-import { blocksFor, dayNotes, dayTitle, momentOf, plannerId, tripToday, type Entry, type Item, type Moment } from '../today'
-import { Agenda } from './Agenda'
+import { blocksFor, dayNotes, dayTitle, plannerId, tripToday, type Entry, type Item } from '../today'
+import { useMoment } from '../use-moment'
 import { Choices, DistanceFrom, FirstCards, NothingFits, useNear } from './NearList'
 import { Group } from './Paged'
 import { Icon } from './ui'
 
 type Place = NearPlace & Item
 const cap = (s: string) => s.replace(/^./, c => c.toUpperCase())
-
-/** A hora de Barcelona, de minuto em minuto e ao voltar para a página. */
-function useMoment(): Moment {
-  const [now, setNow] = useState(() => new Date())
-  useEffect(() => {
-    const again = () => setNow(new Date()), timer = setInterval(again, 30_000)
-    document.addEventListener('visibilitychange', again)
-    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', again) }
-  }, [])
-  const { date, min } = momentOf(now)
-  return useMemo(() => ({ date, min }), [date, min])
-}
 
 const Block = ({ id, title, why, children }: { id: string; title: string; why: ReactNode; children?: ReactNode }) => <Group id={id} title={title}><p>{why}</p>{children}</Group>
 
@@ -90,7 +78,7 @@ export default function DayBlocks() {
         <div className="lp-quick">
           <button type="button" className="chip fb-open" aria-expanded={filters} onClick={() => setFilters(!filters)}><Icon name="sliders" />Filtros{active > 0 && <span className="fb-n">{active}<span className="sr"> {active === 1 ? 'ativo' : 'ativos'}</span></span>}<Icon name="chevron" /></button>
           <Link className="chip" to="/agenda"><Icon name="agenda" />Agenda da cidade</Link>
-          <Link className="chip" to={{ pathname: '/perto', search }}>Tudo por distância</Link>
+          <Link className="chip" to={{ pathname: '/lugares-perto', search }}>Tudo por distância</Link>
         </div>
         {filters && <div className="fb-panel fb-near" role="group" aria-label="Filtros"><DistanceFrom near={near} /><Choices near={near} /></div>}
         <h2 className="sr">Hoje</h2>
@@ -107,9 +95,6 @@ export default function DayBlocks() {
           <p className="actions"><Link className="btn btn-light" to={tripUrl(trip.id)} state={{ dia: trip.day }}>Abrir o dia na viagem</Link></p>
         </section>
       )}
-
-      {!pick && <Agenda today={now.date} />}
-
 
       {nowOpen.length > 0 && show('aberto') && (
         <Block id="aberto" title="Aberto agora" why={`Lugares com horário, abertos a esta hora. Do mais perto ao mais longe ${from}.`}>
@@ -155,7 +140,7 @@ export default function DayBlocks() {
       )}
 
       <Block id="tudo" title="Todos os lugares" why="A lista completa de Barcelona, aberta ou não hoje, com o que você já viu.">
-        <p className="actions"><Link className="btn btn-quiet" to={{ pathname: '/perto', search }}>Ver tudo por distância</Link></p>
+        <p className="actions"><Link className="btn btn-quiet" to={{ pathname: '/lugares-perto', search }}>Ver tudo por distância</Link></p>
       </Block>
     </div>
   )

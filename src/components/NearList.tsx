@@ -124,7 +124,7 @@ export default function NearSections() {
         </Group>
         <Group id="mais" title="Veja também">
           <p>Veja o horário na ficha antes de sair.</p>
-          <p className="actions"><Link className="btn btn-quiet" to="/hoje">O que está aberto hoje</Link><Link className="btn btn-quiet" to="/mapa">Ver no mapa</Link><Link className="btn btn-quiet" to="/fora">Sair de Barcelona</Link></p>
+          <p className="actions"><Link className="btn btn-quiet" to="/aberto-hoje">O que está aberto hoje</Link><Link className="btn btn-quiet" to="/mapa">Ver no mapa</Link><Link className="btn btn-quiet" to="/fora">Sair de Barcelona</Link></p>
         </Group>
       </div>
     </>

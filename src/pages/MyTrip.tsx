@@ -8,6 +8,7 @@ import { costText, dayChanges, downgrade, fewerDays, forget, isoDate, lastDate, 
 import { compareTrips, markText } from '../planner/compare'
 import { decodeTrip, saveTrip, tripUrl, useTrip } from '../planner/store'
 import type { Plan, Trip } from '../planner/types'
+import { AgendaOfDay } from '../components/AgendaKept'
 import DayView, { PutOff, postponeStop, stopDomId } from '../planner/ui/DayView'
 import ExportActions from '../planner/ExportActions'
 import StoreNotice from '../planner/ui/StoreNotice'
@@ -349,6 +350,7 @@ function Editor({ trip, readOnly }: { trip: Trip; readOnly: boolean }) {
 
         <div className="mv-grid">
           <div className="mv-main">
+            {planDay && <AgendaOfDay date={planDay.date} />}
             {planDay ? (
               <DayView key={day} day={planDay} trip={trip} apply={apply} readOnly={readOnly} hoje={hoje} live={!!td} goDay={goDay} refocus={id => { focusId.current = id }} />
             ) : (
