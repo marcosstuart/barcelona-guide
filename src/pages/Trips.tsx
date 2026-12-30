@@ -94,7 +94,7 @@ export default function Trips() {
             <Cards items={ideas.map(routeCard)} />
           </>
         )}
-        <div className="one-day"><Notice title="Só tem um dia?">Veja os <Link to="/passeios">passeios</Link>, com programação hora a hora.</Notice></div>
+        <div className="one-day"><Notice title="Só tem um dia?">Veja os <Link to={`/passeios?onde=${where || 'barcelona'}`}>roteiros de um dia</Link>, com programação hora a hora.</Notice></div>
       </div>
     </>
   )

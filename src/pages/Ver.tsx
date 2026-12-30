@@ -83,7 +83,7 @@ export function Away() {
       <Paged parts={[outings.length > 0 && { id: 'passeios', title: 'Passeios de um dia' }, towns.length > 0 && { id: 'destinos', title: 'Destinos na Catalunha' }]}>
         <div className="wrap">
           <FilterBar q={f.q} onQ={f.onQ} car={f.car} count={outings.length + towns.length} noun={['opção', 'opções']} clear={f.clear} />
-          {outings.length > 0 && <Group id="passeios" title="Passeios de um dia"><Cards items={outings.map(outingCard)} /><p className="actions"><Link className="btn btn-quiet" to="/passeios">Escolher por época e duração</Link></p></Group>}
+          {outings.length > 0 && <Group id="passeios" title="Passeios de um dia"><Cards items={outings.map(outingCard)} /><p className="actions"><Link className="btn btn-quiet" to="/passeios?onde=catalunha">Escolher por época e duração</Link></p></Group>}
           {towns.length > 0 && <Group id="destinos" title="Destinos na Catalunha"><Cards items={towns.map(b => placeCard(b))} /><p className="actions"><Link className="btn btn-quiet" to="/catalunha">Escolher por tipo: praia, neve, vilas…</Link></p></Group>}
         </div>
       </Paged>

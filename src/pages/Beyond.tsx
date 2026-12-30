@@ -165,7 +165,7 @@ export function RegionRoutes() {
     <>
       <PageHeader cover title="Roteiros na Catalunha" sub="De um dia a uma semana" crumbs={[catalonia]} photo={heroOf('besalu')}>
         <p className="lead">São propostas editoriais, não horários fechados. Confirme os transportes antes de sair.</p>
-        <Shortcuts links={[{ to: '/roteiros', icon: 'days', label: 'Todos os roteiros' }, { to: '/passeios', icon: 'sun', label: 'Passeios de um dia' }]} />
+        <Shortcuts links={[{ to: '/roteiros', icon: 'days', label: 'Todos os roteiros' }, { to: '/passeios?onde=catalunha', icon: 'sun', label: 'Passeios de um dia' }]} />
       </PageHeader>
       <Paged parts={[list.length > 0 && { id: 'ideias', title: 'Um ou dois dias' }, long.length > 0 && { id: 'longos', title: 'Até sete dias, hora a hora' }]}>
       <div className="wrap">
@@ -220,7 +220,7 @@ export function RegionRoute() {
         content: (
           <>
             <Timeline items={r.steps.map((s, i) => ({ key: s, at: <Block8>{r.mode === 'escolha' ? '•' : i + 1}</Block8>, text: texts[i] }))} />
-            <p className="fine">Proposta editorial, sem horários. Para uma programação com horários, veja os <Link to="/passeios">passeios</Link>. {total > 0 && 'As distâncias vêm do OpenStreetMap e não incluem a viagem a partir de Barcelona. '}Confirme transportes, estradas e horários de abertura na véspera.</p>
+            <p className="fine">Proposta editorial, sem horários. Para uma programação com horários, veja os <Link to="/passeios?onde=catalunha">passeios</Link>. {total > 0 && 'As distâncias vêm do OpenStreetMap e não incluem a viagem a partir de Barcelona. '}Confirme transportes, estradas e horários de abertura na véspera.</p>
           </>
         ),
       }}

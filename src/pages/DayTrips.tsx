@@ -54,13 +54,13 @@ export default function DayTrips() {
   }))
   // Os três dias prontos dentro de Barcelona abrem a lista: são passeios de um dia, sem sair da cidade.
   const { where } = usePlan(), inCity = where === 'barcelona'
-  const city: CardData[] = !inCity ? [] : itineraries.filter(d => f.hit(`/tres-dias/${d.day}`, d.title, d.theme, 'um dia em Barcelona', ...d.stops.map(s => s.name))).map(d => ({ ...dayCard(d), kicker: 'Um dia em Barcelona', title: `Um dia em Barcelona: ${d.title}` }))
+  const city: CardData[] = !inCity ? [] : itineraries.filter(d => f.hit(`/tres-dias/${d.day}`, d.title, d.theme, 'um dia em Barcelona', ...d.stops.map(s => s.name)) && (!favs.on || fav.includes(`tres-dias/${d.day}`))).map(d => ({ ...dayCard(d), kicker: 'Um dia em Barcelona', title: `Um dia em Barcelona: ${d.title}` }))
   return (
     <>
       <PageHeader cover title="Passeios" sub="Roteiros prontos, em Barcelona e pela Catalunha" photo={heroOf('sitges')} counts={plansCount} />
       <div className="wrap lp lp-side">
         <PlanPicker />
-        {inCity ? <p className="lp-count pp-count">{city.length} roteiros de um dia em Barcelona</p> : <FilterBar q={f.q} onQ={f.onQ} place="Passeios"
+        {inCity ? <FilterBar q={f.q} onQ={f.onQ} place="Roteiros de um dia" fav={favs} count={city.length} noun={['roteiro', 'roteiros']} clear={() => f.clear('onde')} empty={favs.on ? noFavourites : undefined} /> : <FilterBar q={f.q} onQ={f.onQ} place="Passeios"
           cats={{ label: 'O que você está a fim de fazer?', total: dayTrips.length, value: kind, onChange: v => f.set('tipo', v), items: regionCategories.map(c => ({ value: c.id, label: c.title, count: dayTrips.filter(t => kindsOf(t).includes(c.id)).length })).filter(c => c.count > 0) }}
           duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} toggles={data.toggles} fav={favs} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} count={list.length + nights.length} noun={['passeio', 'passeios']}
           extra={<button type="button" className="chip" aria-expanded={levels} onClick={() => setLevels(!levels)}>Sem carro?</button>} clear={() => f.clear('onde')} empty={favs.on ? noFavourites : undefined} />}
@@ -99,7 +99,7 @@ export function DayTripPage() {
       header={{
         title: t.title, sub: 'Passeio de um dia, com saída e volta para casa', photo: outingPhoto(t),
         facts: <Quadro items={quadroDe({ tempo: totals[t.total], tempoMais: `No destino: ${t.there}`, custo: entryCost(routeVisits(t.id) ?? inside), carro: access[t.access], reserva: t.book })} />,
-        crumbs: [{ to: '/passeios', label: 'Passeios' }],
+        crumbs: [{ to: '/passeios?onde=catalunha', label: 'Passeios' }],
         actions: { id: card.id, title: t.title, trip: { to: `/minha-viagem?roteiro=${t.id}`, kind: 'itinerario' }, first: <StartButton source={outingSource(t)} /> },
       }}
       summary={[t.summary]} story={story} kind="passeio"

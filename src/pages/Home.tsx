@@ -80,7 +80,7 @@ export default function Home() {
           <Cards items={ready} />
         </section>
         <section className="hm-sec" aria-labelledby="h-passeios">
-          <Head id="passeios" title="Passeios de um dia" to="/passeios" more={`Ver os ${dayTrips.length}`} />
+          <Head id="passeios" title="Passeios de um dia" to="/passeios?onde=catalunha" more={`Ver os ${dayTrips.length}`} />
           <Cards items={outings} />
         </section>
         <section className="hm-sec" aria-labelledby="h-guia">

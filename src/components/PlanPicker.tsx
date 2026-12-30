@@ -20,11 +20,12 @@ const spans: Record<Where, { id: Span; label: string; text: string }[]> = {
 /** Na Catalunha, de três dias em diante já é roteiro longo. */
 const fit = (where: Where, span: Span): Span => (where === 'catalunha' && span === '3-dias' ? 'longos' : span)
 export const planUrl = (where: Where, span: Span) => (fit(where, span) === 'dia' ? `/passeios?onde=${where}` : `/roteiros?onde=${where}&dias=${fit(where, span)}`)
-/** A escolha que o endereço guarda. Em /passeios, sem escolha, vale a Catalunha: é o que a página sempre mostrou. */
+/** A escolha que o endereço guarda. Em /passeios, sem escolha, vale Barcelona; um endereço antigo que só traz filtros dos passeios fora da cidade continua na Catalunha. */
+const old = ['tipo', 'duracao', 'epoca', 'acesso', 'semcarro', 'gratis', 'ate15', 'criancas', 'coberto']
 export function usePlan(): { where: Where | ''; span: Span | '' } {
   const [params] = useSearchParams(), day = /^\/passeios\/?$/.test(useLocation().pathname)
   const w = params.get('onde'), d = params.get('dias')
-  return { where: w === 'barcelona' || w === 'catalunha' ? w : day ? 'catalunha' : '', span: day ? 'dia' : d === 'fim-de-semana' || d === '3-dias' || d === 'longos' ? d : d === '5-dias' || d === '7-dias' ? 'longos' : '' }
+  return { where: w === 'barcelona' || w === 'catalunha' ? w : !day ? '' : old.some(k => params.has(k)) ? 'catalunha' : 'barcelona', span: day ? 'dia' : d === 'fim-de-semana' || d === '3-dias' || d === 'longos' ? d : d === '5-dias' || d === '7-dias' ? 'longos' : '' }
 }
 
 export function PlanPicker() {
