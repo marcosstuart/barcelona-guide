@@ -513,6 +513,45 @@
       "guide": "museu/macba",
       "guideName": "MACBA",
       "guideLead": "Acontece no"
+    },
+    "cccb-era-atomica": {
+      "based": {
+        "days": "2026-11-26 2027-05-17 menos 2027-01-01 2027-01-04 2027-01-11 2027-01-18 2027-01-25 2027-02-01 2027-02-08 2027-02-15 2027-02-22 2027-03-01 2027-03-08 2027-03-15 2027-03-22 2027-04-05 2027-04-12 2027-04-19 2027-04-26 2027-05-03 2027-05-10",
+        "time": "10h–20h",
+        "price": "uma exposição: 8 € pela internet, 10 € na bilheteria; grátis aos domingos das 15h às 20h, com reserva",
+        "place": "CCCB, Raval"
+      },
+      "org": "CCCB",
+      "zone": "Raval",
+      "where": "no CCCB, no Raval",
+      "when": "fecha às segundas",
+      "special": {
+        "2026-12-31": "10h–15h",
+        "2027-01-05": "10h–15h",
+        "2027-01-06": "10h–15h"
+      }
+    },
+    "cavalcada-reis-2027": {
+      "based": {
+        "days": "2027-01-05 2027-01-05",
+        "time": "a partir das 16h30",
+        "price": "",
+        "place": "Do Port Vell à Font Màgica de Montjuïc"
+      },
+      "org": "Ajuntament de Barcelona",
+      "where": "do Port Vell à Font Màgica de Montjuïc",
+      "outdoor": true
+    },
+    "sons-de-nadal": {
+      "based": {
+        "days": "2026-12-04 2027-01-08",
+        "time": "",
+        "price": "Grátis",
+        "place": "Praças e ruas dos dez distritos"
+      },
+      "org": "Ajuntament de Barcelona",
+      "where": "em praças e ruas dos dez distritos",
+      "outdoor": true
     }
   }
 }

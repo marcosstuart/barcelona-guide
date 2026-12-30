@@ -516,6 +516,237 @@
     "date": "2026-12-28",
     "url": "https://www.macba.cat/en/exhibitions/aurelia-munoz-beings/"
    }
+  },
+  {
+   "id": "cavalcada-reis-2027",
+   "title": "Cavalcada de Reis",
+   "type": "festas",
+   "from": "2027-01-05",
+   "to": "2027-01-05",
+   "time": "a partir das 16h30",
+   "place": "Do Port Vell à Font Màgica de Montjuïc",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/nadal/ca/els-reis-dorient/la-cavalcada-de-reis"
+   },
+   "text": "Os Reis chegam pelo mar ao Portal de la Pau às 16h30 e, a partir das 18h, atravessam o centro num desfile de cerca de seis quilômetros.",
+   "url": "https://www.barcelona.cat/nadal/ca/els-reis-dorient/la-cavalcada-de-reis",
+   "source": "What's On Barcelona"
+  },
+  {
+   "id": "orfeo-catala-catedral",
+   "title": "Concerto de Natal do Orfeó Català",
+   "type": "musica",
+   "from": "2026-12-30",
+   "to": "2026-12-30",
+   "time": "19h30",
+   "place": "Pla de la Seu, Barri Gòtic",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://guia.barcelona.cat/ca/detall/concert-de-nadal-de-l-orfeo-catala_99400793155.html"
+   },
+   "text": "Canto coral ao ar livre diante da Catedral. Os lugares são limitados, por isso convém chegar cedo.",
+   "url": "https://guia.barcelona.cat/ca/detall/concert-de-nadal-de-l-orfeo-catala_99400793155.html",
+   "source": "What's On Barcelona"
+  },
+  {
+   "id": "primer-bany-2027",
+   "title": "Primeiro banho de mar do ano",
+   "type": "arlivre",
+   "from": "2027-01-01",
+   "to": "2027-01-01",
+   "time": "12h",
+   "place": "Platja de Sant Sebastià, Barceloneta",
+   "price": "4 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.cnab.cat/ca/primer-bano-del-ano-solidario-2027/"
+   },
+   "text": "Mergulho coletivo e solidário do Club Natació Atlètic-Barceloneta, com inscrição prévia. O valor inclui vestiário, armário e um caldo quente.",
+   "url": "https://www.cnab.cat/ca/primer-bano-del-ano-solidario-2027/",
+   "source": "What's On Barcelona"
+  },
+  {
+   "id": "home-dels-nassos",
+   "title": "L’Home dels Nassos",
+   "type": "festas",
+   "from": "2026-12-31",
+   "to": "2026-12-31",
+   "time": "a partir das 11h",
+   "place": "Plaça de les Beates e Plaça de Sant Jaume, Ciutat Vella",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://guia.barcelona.cat/ca/detall/lhome-dels-nassos-arriba-a-la-casa_99400770877.html"
+   },
+   "text": "O personagem popular do último dia do ano percorre o centro com seu cortejo. Há chocolate quente ao meio-dia e música para crianças em seguida.",
+   "url": "https://guia.barcelona.cat/ca/detall/lhome-dels-nassos-arriba-a-la-casa_99400770877.html",
+   "source": "What's On Barcelona"
+  },
+  {
+   "id": "sol-de-nadal-gracia",
+   "title": "Sol de Nadal: jogos para famílias",
+   "type": "criancas",
+   "from": "2026-12-29",
+   "to": "2026-12-31",
+   "place": "Plaça del Sol, Gràcia",
+   "price": "Grátis",
+   "sessions": [
+    {
+     "date": "2026-12-29",
+     "time": "10h–14h e 16h–19h"
+    },
+    {
+     "date": "2026-12-30",
+     "time": "10h–14h e 16h–19h"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "10h–14h"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://guia.barcelona.cat/ca/detall/fira-dels-jocs-infantils-nadalencs-sol-de-nadal_99400472431.html"
+   },
+   "text": "Praça com jogos, oficinas criativas e espetáculos para crianças e adultos.",
+   "url": "https://guia.barcelona.cat/ca/detall/fira-dels-jocs-infantils-nadalencs-sol-de-nadal_99400472431.html",
+   "source": "What's On Barcelona"
+  },
+  {
+   "id": "campament-reial-nou-barris",
+   "title": "Acampamento real de Nou Barris",
+   "type": "criancas",
+   "from": "2027-01-02",
+   "to": "2027-01-04",
+   "time": "17h–21h",
+   "place": "Plaça Major de Nou Barris, Nou Barris",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://guia.barcelona.cat/ca/detall/campament-reial-a-l-oasi-de-nou-barris-2027_99400660526.html"
+   },
+   "text": "As crianças conhecem os ajudantes dos Reis antes da chegada deles. Há visitas adaptadas nos dias 2 e 4, às 18h.",
+   "url": "https://guia.barcelona.cat/ca/detall/campament-reial-a-l-oasi-de-nou-barris-2027_99400660526.html",
+   "source": "What's On Barcelona"
+  },
+  {
+   "id": "mercat-gotic-nadal-reis",
+   "title": "Mercado de antiguidades de Natal e Reis",
+   "type": "feiras",
+   "from": "2026-12-27",
+   "to": "2027-01-04",
+   "time": "10h–20h",
+   "place": "Avinguda de la Catedral, Barri Gòtic",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://guia.barcelona.cat/ca/detall/fira-de-brocanters-mercat-gotic-d-antiguitats-per-nadal-i-reis-a-la-placa-de-la-catedral_99400236725.html"
+   },
+   "text": "Edição de fim de ano da feira de antiguidades da Catedral, com louças, livros, joias e objetos de coleção.",
+   "url": "https://guia.barcelona.cat/ca/detall/fira-de-brocanters-mercat-gotic-d-antiguitats-per-nadal-i-reis-a-la-placa-de-la-catedral_99400236725.html",
+   "source": "What's On Barcelona"
+  },
+  {
+   "id": "sons-de-nadal",
+   "title": "Sons de Nadal: concertos de rua",
+   "type": "musica",
+   "from": "2026-12-04",
+   "to": "2027-01-08",
+   "place": "Praças e ruas dos dez distritos",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/sonsdeciutat/ca"
+   },
+   "text": "Cerca de trinta concertos ao ar livre nos bairros, de jazz e flamenco a ópera e eletrônica. Dias e horários variam; consulte a programação.",
+   "url": "https://www.barcelona.cat/sonsdeciutat/ca",
+   "source": "What's On Barcelona"
+  },
+  {
+   "id": "cccb-era-atomica",
+   "title": "A era atômica",
+   "type": "exposicoes",
+   "from": "2026-11-26",
+   "to": "2027-05-17",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08",
+    "2027-02-15",
+    "2027-02-22",
+    "2027-03-01",
+    "2027-03-08",
+    "2027-03-15",
+    "2027-03-22",
+    "2027-04-05",
+    "2027-04-12",
+    "2027-04-19",
+    "2027-04-26",
+    "2027-05-03",
+    "2027-05-10"
+   ],
+   "time": "10h–20h",
+   "place": "CCCB, Raval",
+   "price": "uma exposição: 8 € pela internet, 10 € na bilheteria; grátis aos domingos das 15h às 20h, com reserva",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.cccb.org/ca/w/exposicions/lera-atomica"
+   },
+   "text": "Cerca de 250 obras e documentos sobre como a arte e a cultura representaram o átomo, a radioatividade e a energia nuclear. Em 31/12, 5/01 e 6/01 fecha às 15h.",
+   "url": "https://www.cccb.org/ca/w/exposicions/lera-atomica",
+   "source": "CCCB"
+  },
+  {
+   "id": "macba-prisoners-of-love",
+   "title": "Basel Abbas e Ruanne Abou-Rahme: Prisoners of Love",
+   "type": "exposicoes",
+   "from": "2026-02-14",
+   "to": "2027-01-17",
+   "place": "MACBA, Raval",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.macba.cat/en/exhibitions/basel-abbas-and-ruanne-abou-rahme/"
+   },
+   "text": "Instalação audiovisual de dois artistas palestinos sobre a resistência de ex-prisioneiros por meio do canto e da poesia.",
+   "url": "https://www.macba.cat/en/exhibitions/basel-abbas-and-ruanne-abou-rahme/",
+   "source": "MACBA"
+  },
+  {
+   "id": "warhol-palau-martorell",
+   "title": "Andy Warhol: Pop Icons",
+   "type": "exposicoes",
+   "from": "2026-11-13",
+   "to": "2027-04-04",
+   "time": "10h–20h",
+   "place": "Palau Martorell, Barri Gòtic",
+   "price": "geral 16 €; reduzida (estudantes, maiores de 65, Carnet Jove) 14 €; crianças de 6 a 12 anos 9 €; grátis até 5 anos",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.palaumartorell.com/en/visit/"
+   },
+   "text": "Mais de 180 obras, entre pinturas, serigrafias, desenhos e fotografias, incluindo as latas de sopa Campbell e retratos de celebridades.",
+   "url": "https://www.palaumartorell.com/en/exhibition/andy-warhol-pop-icons/",
+   "source": "What's On Barcelona"
+  },
+  {
+   "id": "caixaforum-forca-do-passado",
+   "title": "Una fuerza del pasado",
+   "type": "exposicoes",
+   "from": "2026-09-23",
+   "to": "2027-01-10",
+   "place": "CaixaForum Barcelona, Montjuïc",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://mediahub.fundacionlacaixa.org/es/cultura/arte/2026-09-22/caixaforum-barcelona-huella-historia-arte-creacion-contemporanea-8636.html"
+   },
+   "text": "Trinta e sete peças de arte contemporânea que dialogam com a história da arte, em pintura, escultura, fotografia e vídeo.",
+   "url": "https://mediahub.fundacionlacaixa.org/es/cultura/arte/2026-09-22/caixaforum-barcelona-huella-historia-arte-creacion-contemporanea-8636.html",
+   "source": "CaixaForum"
   }
  ]
 }
