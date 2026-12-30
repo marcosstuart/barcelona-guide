@@ -8,6 +8,7 @@ import { StartButton } from '../run'
 import { outingSource } from '../run-sources'
 import { useDataFilters } from '../components/data-filters'
 import { dayCard } from '../city-cards'
+import { PlanPicker, usePlan } from '../components/PlanPicker'
 import { itineraries } from '../data/itineraries'
 import { FilterBar, noFavourites, options, useFilters } from '../components/FilterBar'
 import { DayRoute, KmlDownload } from '../components/GoogleMaps'
@@ -52,17 +53,19 @@ export default function DayTrips() {
     more: { label: o.trips.length === 1 ? 'Roteiro' : 'Roteiros', text: o.trips.map(id => trips.find(x => x.id === id)!.title).join(' · ') },
   }))
   // Os três dias prontos dentro de Barcelona abrem a lista: são passeios de um dia, sem sair da cidade.
-  const city: CardData[] = !plain || kind ? [] : itineraries.filter(d => f.hit(`/tres-dias/${d.day}`, d.title, d.theme, 'um dia em Barcelona', ...d.stops.map(s => s.name))).map(d => ({ ...dayCard(d), kicker: 'Um dia em Barcelona', title: `Um dia em Barcelona: ${d.title}` }))
+  const { where } = usePlan(), inCity = where === 'barcelona'
+  const city: CardData[] = !inCity ? [] : itineraries.filter(d => f.hit(`/tres-dias/${d.day}`, d.title, d.theme, 'um dia em Barcelona', ...d.stops.map(s => s.name))).map(d => ({ ...dayCard(d), kicker: 'Um dia em Barcelona', title: `Um dia em Barcelona: ${d.title}` }))
   return (
     <>
-      <PageHeader cover title="Passeios" sub="Roteiros prontos de um dia, em Barcelona e fora" photo={heroOf('sitges')} counts={plansCount} />
+      <PageHeader cover title="Passeios" sub="Roteiros prontos, em Barcelona e pela Catalunha" photo={heroOf('sitges')} counts={plansCount} />
       <div className="wrap lp lp-side">
-        <FilterBar q={f.q} onQ={f.onQ} place="Passeios"
+        <PlanPicker />
+        {inCity ? <p className="lp-count pp-count">{city.length} roteiros de um dia em Barcelona</p> : <FilterBar q={f.q} onQ={f.onQ} place="Passeios"
           cats={{ label: 'O que você está a fim de fazer?', total: dayTrips.length, value: kind, onChange: v => f.set('tipo', v), items: regionCategories.map(c => ({ value: c.id, label: c.title, count: dayTrips.filter(t => kindsOf(t).includes(c.id)).length })).filter(c => c.count > 0) }}
-          duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} toggles={data.toggles} fav={favs} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} count={city.length + list.length + nights.length} noun={['passeio', 'passeios']}
-          extra={<button type="button" className="chip" aria-expanded={levels} onClick={() => setLevels(!levels)}>Sem carro?</button>} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+          duration={f.pick('duracao', options(totals))} season={f.pick('epoca', options(seasons))} car={f.car} toggles={data.toggles} fav={favs} note={[(f.on('gratis') || f.on('ate15')) && 'transporte à parte', missing].filter(Boolean).join(' · ') || undefined} count={list.length + nights.length} noun={['passeio', 'passeios']}
+          extra={<button type="button" className="chip" aria-expanded={levels} onClick={() => setLevels(!levels)}>Sem carro?</button>} clear={() => f.clear('onde')} empty={favs.on ? noFavourites : undefined} />}
         {levels && <div className="fb-panel lp-extra" id="niveis"><p className="label">Sem carro?</p><p>Em todo o guia usamos os mesmos quatro níveis:</p><ol className="levels">{([1, 2, 3, 4] as Access[]).map(n => <li key={n}>{access[n]}</li>)}</ol></div>}
-        <Cards items={[...city, ...list.map(outingCard), ...nights]} />
+        <Cards items={inCity ? city : [...list.map(outingCard), ...nights]} />
       </div>
     </>
   )

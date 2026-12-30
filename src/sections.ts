@@ -7,7 +7,7 @@ export type Section = { to: string; label: string; icon: IconName; /** as págin
 export const sections: Section[] = [
   { to: '/lugares', label: 'Barcelona', icon: 'city', has: /^\/(lugares|lugar|mapa)(\/|$)/ },
   { to: '/catalunha', label: 'Catalunha', icon: 'hills', has: /^\/(catalunha|fora)(\/|$)/ },
-  { to: '/passeios', label: 'Passeios', icon: 'rays', has: /^\/(passeios|roteiros|tres-dias)(\/|$)/, tabs: [{ to: '/passeios', label: 'De um dia' }, { to: '/roteiros', label: 'Roteiros' }] },
+  { to: '/passeios', label: 'Passeios', icon: 'rays', has: /^\/(passeios|roteiros|tres-dias)(\/|$)/ },
   { to: '/museus', label: 'Cultura', icon: 'temple', has: /^\/(museus|festas|tradicoes|comida|comer)(\/|$)/, tabs: [{ to: '/museus', label: 'Museus' }, { to: '/festas', label: 'Festas' }, { to: '/comida', label: 'Comida local' }] },
   { to: '/onde-comer', label: 'Onde comer', icon: 'fork', has: /^\/onde-comer$/ },
   { to: '/agenda', label: 'Agenda', icon: 'agenda', has: /^\/(hoje|agenda(\/[^/]+)?|perto|aberto-hoje|lugares-perto|catalunha\/calendario)$/, tabs: [{ to: '/agenda', label: 'Agenda' }, { to: '/aberto-hoje', label: 'Abertos hoje' }, { to: '/lugares-perto', label: 'Lugares perto' }, { to: '/catalunha/calendario', label: 'Festas do ano' }] },

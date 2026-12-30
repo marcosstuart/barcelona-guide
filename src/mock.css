@@ -432,3 +432,14 @@ main .mv-submit .btn { min-width: 12rem; }
 @media (max-width: 1023px) { .acts-round:has(> :nth-child(5)) { gap: 14px 6px; justify-content: space-between; } }
 /* Em Minha viagem, o botão de começar ocupa a largura, como os outros do cabeçalho da viagem. */
 @media (max-width: 1023px) { .mv-screen .actions:has(> .btn:only-child) > .btn { display: flex; justify-content: center; width: 100%; } }
+
+/* Passeios: onde e por quanto tempo, antes da lista */
+.pp { margin-top: 4px; }
+.pp .label { margin-top: 16px; }
+.pp-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 10px; }
+.pp-tile { display: grid; align-content: center; gap: 2px; min-height: 64px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); text-decoration: none; font-size: 15.5px; line-height: 1.25; }
+.pp-tile small { font-size: 13px; color: var(--soft); }
+.pp-tile[aria-current='true'] { background: var(--clay); border-color: var(--clay); color: #fff; }
+.pp-tile[aria-current='true'] small { color: #fff; opacity: .9; }
+.pp-count { margin-top: 18px; }
+@media (min-width: 900px) { .pp-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

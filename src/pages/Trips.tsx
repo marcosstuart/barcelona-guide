@@ -19,6 +19,7 @@ import { plansCount } from '../tab-counts'
 import { checkedNote } from '../components/PracticalInfo'
 import { OpenAll } from '../components/SeeList'
 import { Plan } from '../components/Plan'
+import { PlanPicker, usePlan } from '../components/PlanPicker'
 import { CarInfo, Point, Transit, transitIds } from '../components/Transport'
 import { Block8, Icon, Picture } from '../components/ui'
 import { entryCost } from '../entry-cost'
@@ -64,23 +65,28 @@ export default function Trips() {
   const { fav } = useSaved()
   const size = f.get('dias'), when = f.get('epoca') as SeasonId | '', kind = f.get('tema') as KindId | ''
   const favs = f.flag('favoritos')
+  // Onde: em Barcelona, os roteiros de tema «Barcelona»; na Catalunha, os outros e os que saem da cidade. Longos: 5 e 7 dias na cidade, de 3 em diante fora.
+  const { where } = usePlan(), long = where === 'catalunha' ? 3 : 5
+  const inSize = (days: number) => !size || (size === 'longos' ? days >= long : lengths.find(l => l.days === days)?.id === size)
+  const inPlace = (t: (typeof trips)[number]) => !where || (where === 'barcelona' ? t.kinds.includes('cidade') : t.kinds.includes('regional') || !t.kinds.includes('cidade'))
   const list = trips.filter(t =>
-    (!size || lengthOf(t).id === size) && (!when || !t.seasons.length || t.seasons.includes(when)) &&
+    inSize(t.days.length) && inPlace(t) && (!when || !t.seasons.length || t.seasons.includes(when)) &&
     (!kind || t.kinds.includes(kind)) && f.byCar(carLevel[t.car]) && (!favs.on || fav.includes(`roteiro/${t.id}`)) &&
     f.hit(`/roteiros/${t.id}`, t.title, t.summary, ...t.days.map(d => d.title), ...stopsOf(t).map(s => findPlace(s)?.name)))
   const three = threeDaysCard()
-  const classic = (!kind || kind === 'cidade' || kind === 'cultura') && (!size || size === '3-dias') && (!favs.on || [1, 2, 3].some(n => fav.includes(`tres-dias/${n}`))) && f.byCar(1) && itineraries.some(d => f.hit(`/tres-dias/${d.day}`, three.title, three.text))
+  const classic = (!kind || kind === 'cidade' || kind === 'cultura') && inSize(3) && where !== 'catalunha' && (!favs.on || [1, 2, 3].some(n => fav.includes(`tres-dias/${n}`))) && f.byCar(1) && itineraries.some(d => f.hit(`/tres-dias/${d.day}`, three.title, three.text))
   // As ideias da Catalunha não têm época nem número de dias fixo: saem da lista quando se filtra por um deles.
-  const ideas = size || when || (kind && kind !== 'regional') ? [] : beyondRoutes.filter(r => f.byCar(routeLevel(r)) && (!favs.on || fav.includes(`rota/${r.n}`)) && f.hit(`/catalunha/rotas/${r.n}`, r.title, ...r.steps, ...r.places.map(p => findPlace(p)?.name)))
+  const ideas = where === 'barcelona' || (size && size !== 'longos') || when || (kind && kind !== 'regional') ? [] : beyondRoutes.filter(r => f.byCar(routeLevel(r)) && (!favs.on || fav.includes(`rota/${r.n}`)) && f.hit(`/catalunha/rotas/${r.n}`, r.title, ...r.steps, ...r.places.map(p => findPlace(p)?.name)))
   const groups = lengths.map(l => ({ ...l, items: [...(l.id === '3-dias' && classic ? [three] : []), ...list.filter(t => lengthOf(t).id === l.id).map(tripCard)] })).filter(g => g.items.length > 0)
   return (
     <>
-      <PageHeader cover title="Passeios" sub="Viagens prontas, de dois a sete dias" photo={heroOf('girona')} counts={plansCount} />
+      <PageHeader cover title="Passeios" sub="Roteiros prontos, em Barcelona e pela Catalunha" photo={heroOf('girona')} counts={plansCount} />
       <div className="wrap lp lp-side">
-        <FilterBar q={f.q} onQ={f.onQ} place="Roteiros" duration={f.pick('dias', lengths.map(l => ({ value: l.id, label: l.title })))} season={f.pick('epoca', options(seasons))} car={f.car} fav={favs}
+        <PlanPicker />
+        <FilterBar q={f.q} onQ={f.onQ} place="Roteiros" season={f.pick('epoca', options(seasons))} car={f.car} fav={favs}
           cats={{ label: 'Que viagem você quer fazer?', total: trips.length, value: kind, onChange: v => f.set('tema', v), items: Object.entries(kinds).map(([value, label]) => ({ value, label, count: trips.filter(t => t.kinds.includes(value as KindId)).length })) }}
           before={<><Mine /><p className="label">Prontos</p></>}
-          count={list.length + (classic ? 1 : 0) + ideas.length} noun={['roteiro', 'roteiros']} clear={f.clear} empty={favs.on ? noFavourites : undefined} />
+          count={list.length + (classic ? 1 : 0) + ideas.length} noun={['roteiro', 'roteiros']} clear={() => f.clear('onde', 'dias')} empty={favs.on ? noFavourites : undefined} />
         <Cards items={groups.flatMap(g => g.items)} />
         {ideas.length > 0 && (
           <>
