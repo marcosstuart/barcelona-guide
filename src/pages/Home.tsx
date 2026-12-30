@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { threeDaysCard } from '../city-cards'
+import { dayCard } from '../city-cards'
+import { planUrl } from '../components/PlanPicker'
+import { itineraries } from '../data/itineraries'
 import { Cards } from '../components/Card'
 import { Credit, Icon, Picture } from '../components/ui'
 import { attractions } from '../data/attractions'
@@ -8,22 +10,22 @@ import { beyond } from '../data/beyond'
 import { dayTrips } from '../data/day-trips'
 import { museums } from '../data/museums'
 import { intro } from '../data/practical-tips'
-import { trips } from '../data/trips'
 import { asset, heroOf, photoById, useTitle } from '../lib'
 import { isFestival } from '../region'
 import { savedTrip, type SavedTrip } from '../saved-trip'
-import { outingCard, tripCard } from '../trip-cards'
+import { outingCard } from '../trip-cards'
 import { useRun, runAlive } from '../run'
 import './start.css'
 
-const ready = [threeDaysCard(), ...['sem-gastar-muito', 'com-criancas'].map(id => tripCard(trips.find(t => t.id === id)!))]
+// Os mesmos cartões que abrem a seção Passeios: um dia em Barcelona e bate e volta pela Catalunha.
+const ready = itineraries.map(d => ({ ...dayCard(d), kicker: 'Um dia em Barcelona', title: `Um dia em Barcelona: ${d.title}` }))
 const outings = ['sitges', 'montserrat', 'girona'].map(id => outingCard(dayTrips.find(t => t.id === id)!))
 
 /** As seis seções, na ordem da barra. */
 const doors = [
   { to: '/lugares', title: 'Barcelona', text: 'Os lugares da cidade', photo: heroOf('sagrada-familia') },
   { to: '/catalunha', title: 'Catalunha', text: 'Além de Barcelona', photo: heroOf('tossa-de-mar') },
-  { to: '/passeios', title: 'Passeios', text: 'Planos prontos, de um dia ou de vários', photo: heroOf('sitges') },
+  { to: '/passeios', title: 'Passeios', text: 'Roteiros prontos, em Barcelona e pela Catalunha', photo: heroOf('sitges') },
   { to: '/museus', title: 'Cultura', text: 'Museus, festas e comida local', photo: heroOf('placa-espanya-mnac') },
   { to: '/onde-comer', title: 'Onde comer', text: 'Restaurantes escolhidos pelo guia', photo: photoById('home') },
   { to: '/agenda', title: 'Agenda', text: 'O que há para fazer, por dia', photo: photoById('home') },
@@ -76,12 +78,14 @@ export default function Home() {
           </div>
         </section>
         <section className="hm-sec" aria-labelledby="h-roteiros">
-          <Head id="roteiros" title="Roteiros" to="/roteiros" more={`Ver os ${trips.length}`} />
+          <Head id="roteiros" title="Roteiros em Barcelona" to="/passeios" more="Ver todos" />
           <Cards items={ready} />
+          <p className="actions hm-more"><Link className="chip" to={planUrl('barcelona', 'fim-de-semana')}>2 dias</Link><Link className="chip" to={planUrl('barcelona', '3-dias')}>3 dias</Link><Link className="chip" to={planUrl('barcelona', 'longos')}>Mais longos</Link></p>
         </section>
         <section className="hm-sec" aria-labelledby="h-passeios">
-          <Head id="passeios" title="Passeios de um dia" to="/passeios?onde=catalunha" more={`Ver os ${dayTrips.length}`} />
+          <Head id="passeios" title="Pela Catalunha, bate e volta" to="/passeios?onde=catalunha" more={`Ver os ${dayTrips.length}`} />
           <Cards items={outings} />
+          <p className="actions hm-more"><Link className="chip" to={planUrl('catalunha', 'fim-de-semana')}>Fim de semana</Link><Link className="chip" to={planUrl('catalunha', 'longos')}>Roteiros longos</Link></p>
         </section>
         <section className="hm-sec" aria-labelledby="h-guia">
           <Head id="guia" title="O guia" />
