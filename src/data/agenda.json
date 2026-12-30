@@ -747,6 +747,1967 @@
    "text": "Trinta e sete peças de arte contemporânea que dialogam com a história da arte, em pintura, escultura, fotografia e vídeo.",
    "url": "https://mediahub.fundacionlacaixa.org/es/cultura/arte/2026-09-22/caixaforum-barcelona-huella-historia-arte-creacion-contemporanea-8636.html",
    "source": "CaixaForum"
+  },
+  {
+   "id": "festa-major-sant-antoni-2027",
+   "title": "Festa Major de Sant Antoni",
+   "type": "festas",
+   "from": "2027-01-15",
+   "to": "2027-01-24",
+   "place": "Ruas do bairro de Sant Antoni",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://fmsantantoni.com/"
+   },
+   "text": "Festa de rua do bairro, com concertos, atividades para famílias, torneios e cultura popular. O programa detalhado com horários ainda não tinha sido publicado.",
+   "url": "https://fmsantantoni.com/",
+   "source": "Comissão da Festa Major de Sant Antoni"
+  },
+  {
+   "id": "carnaval-sarria-2027",
+   "title": "Carnaval de Sarrià",
+   "type": "festas",
+   "from": "2027-02-04",
+   "to": "2027-02-10",
+   "dates": [
+    "2027-02-04",
+    "2027-02-05",
+    "2027-02-06",
+    "2027-02-10"
+   ],
+   "place": "Centre Cívic Sarrià e Casa Orlandai, Sarrià",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://guia.barcelona.cat/ca/detall/carnaval-de-sarria-2027_99400648421.html"
+   },
+   "text": "Chegada do Rei Carnestoltes no dia 4, desfile de comparsas no dia 6 e enterro da sardinha no dia 10. A programação começa às 17h nos dias 4 e 6.",
+   "url": "https://guia.barcelona.cat/ca/detall/carnaval-de-sarria-2027_99400648421.html",
+   "source": "Agenda da prefeitura"
+  },
+  {
+   "id": "llum-bcn-2027",
+   "title": "Llum BCN",
+   "type": "festas",
+   "from": "2027-02-05",
+   "to": "2027-02-07",
+   "place": "Ruas e espaços do Poblenou",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/llumbcn/ca"
+   },
+   "text": "Festival de artes luminosas, com cerca de trinta instalações de artistas e escolas de arte.",
+   "url": "https://www.barcelona.cat/llumbcn/ca",
+   "source": "Ajuntament de Barcelona"
+  },
+  {
+   "id": "palo-market-fest-janeiro-2027",
+   "title": "Palo Market Fest",
+   "type": "feiras",
+   "from": "2027-01-09",
+   "to": "2027-01-10",
+   "time": "12h–22h",
+   "place": "Palo Alto, Poblenou",
+   "price": "7 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palomarketfest.com/en/tickets"
+   },
+   "text": "Mercado no recinto de Palo Alto, em dois turnos por dia: das 12h às 17h e das 17h30 às 22h.",
+   "url": "https://palomarketfest.com/en/tickets",
+   "source": "Palo Market Fest"
+  },
+  {
+   "id": "mercat-dominical-sant-antoni",
+   "title": "Mercado dominical de livros de Sant Antoni",
+   "type": "feiras",
+   "from": "2027-01-03",
+   "to": "2027-02-28",
+   "dates": [
+    "2027-01-03",
+    "2027-01-10",
+    "2027-01-17",
+    "2027-01-24",
+    "2027-01-31",
+    "2027-02-07",
+    "2027-02-14",
+    "2027-02-21",
+    "2027-02-28"
+   ],
+   "time": "8h–15h",
+   "place": "Carrer Comte d'Urgell, Sant Antoni",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://guia.barcelona.cat/en/detall/mercat-dominical-de-sant-antoni_99400322549.html"
+   },
+   "text": "Mercado de domingo junto ao Mercat de Sant Antoni, tradicional em livros, revistas e coleções.",
+   "url": "https://guia.barcelona.cat/en/detall/mercat-dominical-de-sant-antoni_99400322549.html",
+   "source": "Agenda da prefeitura"
+  },
+  {
+   "id": "brocanters-drassanes-inverno",
+   "title": "Feira de antiguidades do Moll de les Drassanes",
+   "type": "feiras",
+   "from": "2027-01-02",
+   "to": "2027-02-28",
+   "dates": [
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-16",
+    "2027-01-17",
+    "2027-01-23",
+    "2027-01-24",
+    "2027-01-30",
+    "2027-01-31",
+    "2027-02-06",
+    "2027-02-07",
+    "2027-02-13",
+    "2027-02-14",
+    "2027-02-20",
+    "2027-02-21",
+    "2027-02-27",
+    "2027-02-28"
+   ],
+   "time": "10h–19h",
+   "place": "Moll de les Drassanes, Port Vell",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://guia.barcelona.cat/es/detall/fira-de-brocanters-del-moll-de-les-drassanes_99400322559.html"
+   },
+   "text": "Bancas de antiguidades e objetos usados ao lado das Golondrinas, no porto, aos sábados e domingos no inverno.",
+   "url": "https://guia.barcelona.cat/es/detall/fira-de-brocanters-del-moll-de-les-drassanes_99400322559.html",
+   "source": "Agenda da prefeitura"
+  },
+  {
+   "id": "tnc-la-rabia",
+   "title": "La ràbia",
+   "type": "teatro",
+   "from": "2027-01-09",
+   "to": "2027-01-31",
+   "except": [
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-25",
+    "2027-01-26"
+   ],
+   "place": "Teatre Nacional de Catalunya, Glòries",
+   "price": "de 12 € a 24 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.tnc.cat/ca/la-rabia"
+   },
+   "text": "Drama de Josep Julien sobre quatro amigos e a escalada de ódio após uma agressão. De quarta a sábado às 19h e domingo às 18h; a partir de 14 anos.",
+   "url": "https://www.tnc.cat/ca/la-rabia",
+   "source": "Teatre Nacional de Catalunya"
+  },
+  {
+   "id": "tnc-roig-i-violeta",
+   "title": "Roig i violeta",
+   "type": "teatro",
+   "from": "2027-01-16",
+   "to": "2027-02-14",
+   "except": [
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-25",
+    "2027-01-26",
+    "2027-02-01",
+    "2027-02-02",
+    "2027-02-08",
+    "2027-02-09"
+   ],
+   "place": "Teatre Nacional de Catalunya, Glòries",
+   "price": "de 14 € a 24 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.tnc.cat/ca/roig-i-violeta"
+   },
+   "text": "Adaptação de dois romances de Montserrat Roig sobre mulheres na Barcelona do século XX. De quarta a sábado às 19h e domingo às 18h; a partir de 16 anos.",
+   "url": "https://www.tnc.cat/ca/roig-i-violeta",
+   "source": "Teatre Nacional de Catalunya"
+  },
+  {
+   "id": "tnc-la-tercera-fuga",
+   "title": "La tercera fuga",
+   "type": "teatro",
+   "from": "2027-01-28",
+   "to": "2027-02-28",
+   "place": "Teatre Nacional de Catalunya, Glòries",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://entrades.tnc.cat/ca/la-tercera-fuga-1"
+   },
+   "text": "Peça de Victoria Szpunberg sobre o exílio de uma família, da Ucrânia à Argentina e a Barcelona. A sessão de estreia aparece esgotada; confira os dias disponíveis na bilheteria.",
+   "url": "https://entrades.tnc.cat/ca/la-tercera-fuga-1",
+   "source": "Teatre Nacional de Catalunya"
+  },
+  {
+   "id": "tnc-descobrim-familias-2027",
+   "title": "Visita em família ao Teatre Nacional",
+   "type": "criancas",
+   "from": "2027-01-17",
+   "to": "2027-02-28",
+   "dates": [
+    "2027-01-17",
+    "2027-01-31",
+    "2027-02-14",
+    "2027-02-28"
+   ],
+   "time": "11h",
+   "place": "Teatre Nacional de Catalunya, Glòries",
+   "price": "6 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.tnc.cat/ca/el-tnc-petit-2026-2027"
+   },
+   "text": "Visita guiada ao teatro para crianças de 6 a 12 anos, com pausa para lanche e vagas limitadas.",
+   "url": "https://www.tnc.cat/ca/el-tnc-petit-2026-2027",
+   "source": "Teatre Nacional de Catalunya"
+  },
+  {
+   "id": "lliure-dimanche",
+   "title": "Dimanche",
+   "type": "teatro",
+   "from": "2027-01-08",
+   "to": "2027-01-17",
+   "dates": [
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-14",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-17"
+   ],
+   "place": "Teatre Lliure de Montjuïc, Poble-sec",
+   "price": "de 8 € a 32 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.teatrelliure.com/ca/dimanche"
+   },
+   "text": "Espetáculo sem falas das companhias belgas Focus e Chaliwaté, de teatro físico e visual. Quinta a sábado às 19h e domingo às 18h; recomendado a partir de 9 anos.",
+   "url": "https://www.teatrelliure.com/ca/dimanche",
+   "source": "Teatre Lliure"
+  },
+  {
+   "id": "lliure-lexikon",
+   "title": "Lexikon",
+   "type": "teatro",
+   "from": "2027-01-20",
+   "to": "2027-01-31",
+   "except": [
+    "2027-01-25",
+    "2027-01-26"
+   ],
+   "place": "Teatre Lliure de Gràcia",
+   "price": "de 14 € a 32 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.teatrelliure.com/ca/lexikon"
+   },
+   "text": "Cenas de El Conde de Torrefiel sobre a comunicação humana, em espanhol. De quarta a sábado às 19h e domingo às 18h.",
+   "url": "https://www.teatrelliure.com/ca/lexikon",
+   "source": "Teatre Lliure"
+  },
+  {
+   "id": "lliure-un-drama-romantic",
+   "title": "Un drama romàntic",
+   "type": "teatro",
+   "from": "2027-02-11",
+   "to": "2027-03-14",
+   "except": [
+    "2027-02-15",
+    "2027-02-16",
+    "2027-02-22",
+    "2027-02-23",
+    "2027-03-01",
+    "2027-03-02",
+    "2027-03-08",
+    "2027-03-09"
+   ],
+   "place": "Teatre Lliure de Montjuïc, Poble-sec",
+   "price": "de 14 € a 32 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.teatrelliure.com/ca/un-drama-romantic"
+   },
+   "text": "Comédia dramática de Lucía Carballal em catalão, com legendas em espanhol e inglês aos sábados às 17h a partir de 20 de fevereiro. Quarta a sexta às 19h, sábado às 17h e 20h30, domingo às 18h.",
+   "url": "https://www.teatrelliure.com/ca/un-drama-romantic",
+   "source": "Teatre Lliure"
+  },
+  {
+   "id": "lliure-reliquia",
+   "title": "Relíquia",
+   "type": "teatro",
+   "from": "2027-02-18",
+   "to": "2027-03-21",
+   "except": [
+    "2027-02-22",
+    "2027-02-23",
+    "2027-03-01",
+    "2027-03-02",
+    "2027-03-08",
+    "2027-03-09",
+    "2027-03-15",
+    "2027-03-16"
+   ],
+   "place": "Teatre Lliure de Gràcia",
+   "price": "de 14 € a 32 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.teatrelliure.com/ca/reliquia"
+   },
+   "text": "Adaptação em catalão do romance autobiográfico de Pol Guasch sobre o luto. Quarta a sexta às 19h, sábado às 17h e 20h, domingo às 18h.",
+   "url": "https://www.teatrelliure.com/ca/reliquia",
+   "source": "Teatre Lliure"
+  },
+  {
+   "id": "poliorama-gaudi-musical",
+   "title": "Gaudí: el despertar del geni",
+   "type": "criancas",
+   "from": "2026-12-30",
+   "to": "2027-01-05",
+   "dates": [
+    "2026-12-30",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05"
+   ],
+   "time": "12h",
+   "place": "Teatre Poliorama, La Rambla",
+   "price": "a partir de 12 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.teatrepoliorama.com/ca/programacio/c/911-gaudi-el-despertar-del-geni.html"
+   },
+   "text": "Musical em catalão sobre a infância de Gaudí, a partir de 6 anos. A temporada vai até 24 de janeiro; consulte as demais datas na bilheteria.",
+   "url": "https://www.teatrepoliorama.com/ca/programacio/c/911-gaudi-el-despertar-del-geni.html",
+   "source": "Teatre Poliorama"
+  },
+  {
+   "id": "poliorama-les-dones-pineiro",
+   "title": "Les dones Piñeiro",
+   "type": "teatro",
+   "from": "2027-01-29",
+   "to": "2027-04-18",
+   "place": "Teatre Poliorama, La Rambla",
+   "price": "a partir de 12 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.teatrepoliorama.com/ca/programacio/c/906-les-dones-pineiro.html"
+   },
+   "text": "Comédia em catalão de T de Teatre e La Calòrica sobre operárias de várias gerações de uma família. Os horários variam conforme o dia.",
+   "url": "https://www.teatrepoliorama.com/ca/programacio/c/906-les-dones-pineiro.html",
+   "source": "Teatre Poliorama"
+  },
+  {
+   "id": "poliorama-cyrano",
+   "title": "Cyrano",
+   "type": "teatro",
+   "from": "2027-02-08",
+   "to": "2027-02-22",
+   "dates": [
+    "2027-02-08",
+    "2027-02-09",
+    "2027-02-15",
+    "2027-02-16",
+    "2027-02-22"
+   ],
+   "time": "19h30",
+   "place": "Teatre Poliorama, La Rambla",
+   "price": "a partir de 12 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.teatrepoliorama.com/ca/programacio/c/923-cyrano.html"
+   },
+   "text": "Versão de 90 minutos da peça de Rostand, em catalão, dirigida por Paco Mir com seis atores.",
+   "url": "https://www.teatrepoliorama.com/ca/programacio/c/923-cyrano.html",
+   "source": "Teatre Poliorama"
+  },
+  {
+   "id": "apolo-los-chicos-del-coro",
+   "title": "Los chicos del coro, o musical",
+   "type": "teatro",
+   "from": "2026-12-30",
+   "to": "2027-01-31",
+   "except": [
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-25",
+    "2027-01-26"
+   ],
+   "place": "Teatre Apolo, Paral·lel",
+   "price": "a partir de 34 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://teatreapolo.com/ca/cartellera/los-chicos-del-coro-2/"
+   },
+   "text": "Adaptação musical do filme francês. Quarta e quinta às 20h, sexta às 19h, sábado às 17h e 20h, domingo às 12h e 17h.",
+   "url": "https://teatreapolo.com/ca/cartellera/los-chicos-del-coro-2/",
+   "source": "Teatre Apolo"
+  },
+  {
+   "id": "apolo-tadeo-jones",
+   "title": "Tadeo Jones e a lâmpada maravilhosa",
+   "type": "criancas",
+   "from": "2027-01-09",
+   "to": "2027-01-30",
+   "dates": [
+    "2027-01-09",
+    "2027-01-16",
+    "2027-01-23",
+    "2027-01-30"
+   ],
+   "time": "12h30",
+   "place": "Teatre Apolo, Paral·lel",
+   "price": "a partir de 20 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://teatreapolo.com/ca/cartellera/tadeo-jones-y-la-lampara-maravillosa-2/"
+   },
+   "text": "Musical familiar de cerca de 90 minutos com o personagem Tadeo Jones. A página não informa a língua do espetáculo.",
+   "url": "https://teatreapolo.com/ca/cartellera/tadeo-jones-y-la-lampara-maravillosa-2/",
+   "source": "Teatre Apolo"
+  },
+  {
+   "id": "disney-on-ice-2027",
+   "title": "Disney On Ice: uma viagem mágica",
+   "type": "criancas",
+   "from": "2027-02-18",
+   "to": "2027-02-21",
+   "place": "Palau Sant Jordi, Montjuïc",
+   "price": "de 19,20 € a 72,10 €",
+   "sessions": [
+    {
+     "date": "2027-02-18",
+     "time": "19h"
+    },
+    {
+     "date": "2027-02-20",
+     "time": "16h"
+    },
+    {
+     "date": "2027-02-20",
+     "time": "19h45"
+    },
+    {
+     "date": "2027-02-21",
+     "time": "12h"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://guia.barcelona.cat/es/detall/espectacle-disney-on-ice-vive-tus-suenos_99400616888.html"
+   },
+   "text": "Espetáculo de patinação no gelo com personagens da Disney. A página não traz o horário de sexta, dia 19; há taxas sobre o ingresso.",
+   "url": "https://guia.barcelona.cat/es/detall/espectacle-disney-on-ice-vive-tus-suenos_99400616888.html",
+   "source": "Agenda da prefeitura"
+  },
+  {
+   "id": "circ-hivern-9barris-peix-daurat",
+   "title": "Circo de inverno de Nou Barris: El peix daurat",
+   "type": "teatro",
+   "from": "2026-12-12",
+   "to": "2027-01-17",
+   "except": [
+    "2026-12-24",
+    "2026-12-31",
+    "2027-01-05",
+    "2027-01-09",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14"
+   ],
+   "place": "Ateneu Popular 9 Barris, Nou Barris",
+   "price": "geral 14 €; menores de 14 anos 7 €; desempregados 10,50 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/nadal/ca/activitats/llistat/31e-circ-d-hivern-de-l-ateneu-popular-de-nou-barris-el-peix-daurat-99400640465"
+   },
+   "text": "31ª edição do circo de inverno do ateneu. De segunda a sábado às 19h e domingo às 18h, mais taxas de reserva.",
+   "url": "https://www.barcelona.cat/nadal/ca/activitats/llistat/31e-circ-d-hivern-de-l-ateneu-popular-de-nou-barris-el-peix-daurat-99400640465",
+   "source": "Ajuntament de Barcelona"
+  },
+  {
+   "id": "mercat-flors-les-idees-volen",
+   "title": "les idees volen!",
+   "type": "criancas",
+   "from": "2026-12-30",
+   "to": "2027-01-10",
+   "dates": [
+    "2026-12-30",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-09",
+    "2027-01-10"
+   ],
+   "time": "12h",
+   "place": "Mercat de les Flors, Poble-sec",
+   "price": "8 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://mercatflors.cat/en/espectacle/les-idees-volen/"
+   },
+   "text": "Circo imersivo e participativo de 30 minutos, da companhia Animal Religion, a partir de 2 anos. O acesso à sala é só por escadas.",
+   "url": "https://mercatflors.cat/en/espectacle/les-idees-volen/",
+   "source": "Mercat de les Flors"
+  },
+  {
+   "id": "mercat-flors-kaamos",
+   "title": "Kaamos",
+   "type": "criancas",
+   "from": "2026-12-30",
+   "to": "2027-01-10",
+   "dates": [
+    "2026-12-30",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-09",
+    "2027-01-10"
+   ],
+   "time": "17h",
+   "place": "Mercat de les Flors, Poble-sec",
+   "price": "geral 12 €; menores de 14 anos 8 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://mercatflors.cat/en/espectacle/kaamos/"
+   },
+   "text": "Peça de Anna Rubirola sobre a escuridão e a imaginação, de cerca de uma hora, recomendada de 8 a 12 anos.",
+   "url": "https://mercatflors.cat/en/espectacle/kaamos/",
+   "source": "Mercat de les Flors"
+  },
+  {
+   "id": "mercat-flors-rush",
+   "title": "RUSH, de Mette Ingvartsen",
+   "type": "teatro",
+   "from": "2027-01-15",
+   "to": "2027-01-16",
+   "time": "20h",
+   "place": "Mercat de les Flors, Poble-sec",
+   "price": "20 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://mercatflors.cat/en/espectacle/rush/"
+   },
+   "text": "Solo de dança e performance com Manon Santkin, com texto em inglês. A partir de 16 anos; há nudez, luzes estroboscópicas e som alto.",
+   "url": "https://mercatflors.cat/en/espectacle/rush/",
+   "source": "Mercat de les Flors"
+  },
+  {
+   "id": "mercat-flors-la-protagonista",
+   "title": "La protagonista, de Lorena Nogal",
+   "type": "teatro",
+   "from": "2027-01-22",
+   "to": "2027-01-24",
+   "place": "Mercat de les Flors, Poble-sec",
+   "price": "geral 20 €",
+   "sessions": [
+    {
+     "date": "2027-01-22",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-23",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-24",
+     "time": "18h"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://mercatflors.cat/en/espectacle/la-protagonista/"
+   },
+   "text": "Solo de dança de cerca de uma hora, com texto em espanhol, recomendado a partir de 16 anos.",
+   "url": "https://mercatflors.cat/en/espectacle/la-protagonista/",
+   "source": "Mercat de les Flors"
+  },
+  {
+   "id": "mercat-flors-la-casa-intemperie",
+   "title": "La casa intempèrie",
+   "type": "teatro",
+   "from": "2027-01-28",
+   "to": "2027-01-30",
+   "time": "19h",
+   "place": "Mercat de les Flors, Poble-sec",
+   "price": "geral 16 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://mercatflors.cat/en/espectacle/la-casa-intemperie/"
+   },
+   "text": "Espetáculo de circo da companhia PSiRC com dois acrobatas veteranos, a partir de 6 anos.",
+   "url": "https://mercatflors.cat/en/espectacle/la-casa-intemperie/",
+   "source": "Mercat de les Flors"
+  },
+  {
+   "id": "filmoteca-david-lynch",
+   "title": "Ciclo David Lynch na Filmoteca",
+   "type": "cinema",
+   "from": "2026-12-30",
+   "to": "2027-01-31",
+   "dates": [
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-19",
+    "2027-01-21",
+    "2027-01-22",
+    "2027-01-23",
+    "2027-01-24",
+    "2027-01-27",
+    "2027-01-28",
+    "2027-01-30",
+    "2027-01-31"
+   ],
+   "place": "Filmoteca de Catalunya, Raval",
+   "price": "geral 4 €; reduzida 3 €",
+   "sessions": [
+    {
+     "date": "2026-12-30",
+     "time": "17h"
+    },
+    {
+     "date": "2026-12-30",
+     "time": "21h"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "17h30"
+    },
+    {
+     "date": "2027-01-02",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-03",
+     "time": "18h"
+    },
+    {
+     "date": "2027-01-05",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-06",
+     "time": "18h"
+    },
+    {
+     "date": "2027-01-07",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-08",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-09",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-13",
+     "time": "21h"
+    },
+    {
+     "date": "2027-01-14",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-15",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-16",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-19",
+     "time": "21h"
+    },
+    {
+     "date": "2027-01-21",
+     "time": "21h"
+    },
+    {
+     "date": "2027-01-22",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-23",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-24",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-27",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-28",
+     "time": "18h"
+    },
+    {
+     "date": "2027-01-28",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-30",
+     "time": "18h"
+    },
+    {
+     "date": "2027-01-31",
+     "time": "21h"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.filmoteca.cat/web/ca/cicle/david-lynch"
+   },
+   "text": "Retrospectiva com longas e curtas do diretor. Confira na ficha de cada sessão a versão e as legendas.",
+   "url": "https://www.filmoteca.cat/web/ca/cicle/david-lynch",
+   "source": "Filmoteca de Catalunya"
+  },
+  {
+   "id": "filmoteca-pere-portabella",
+   "title": "Afins: Pere Portabella",
+   "type": "cinema",
+   "from": "2027-01-12",
+   "to": "2027-06-30",
+   "place": "Filmoteca de Catalunya, Raval",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.filmoteca.cat/web/ca/cicle/afins-pere-portabella"
+   },
+   "text": "Ciclo do centenário de Portabella como produtor e diretor, em novas digitalizações. A exposição ligada ao ciclo abre em 11 de fevereiro; as sessões têm datas próprias.",
+   "url": "https://www.filmoteca.cat/web/ca/cicle/afins-pere-portabella",
+   "source": "Filmoteca de Catalunya"
+  },
+  {
+   "id": "picasso-arquitetura",
+   "title": "Picasso e a arquitetura",
+   "type": "exposicoes",
+   "from": "2026-11-20",
+   "to": "2027-03-07",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08",
+    "2027-02-15",
+    "2027-02-22"
+   ],
+   "place": "Museu Picasso, Born",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://museupicassobcn.cat/en/whats-on/exhibition/picasso-and-architecture"
+   },
+   "text": "Mostra sobre a relação de Picasso com a arquitetura e o espaço, das vistas de cidades e interiores às esculturas vazadas.",
+   "url": "https://museupicassobcn.cat/en/whats-on/exhibition/picasso-and-architecture",
+   "source": "Museu Picasso"
+  },
+  {
+   "id": "miro-charlotte-perriand",
+   "title": "Charlotte Perriand: liberdade para repensar o mundo",
+   "type": "exposicoes",
+   "from": "2026-10-06",
+   "to": "2027-03-28",
+   "except": [
+    "2027-01-04",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08",
+    "2027-02-15",
+    "2027-02-22"
+   ],
+   "place": "Fundació Joan Miró, Montjuïc",
+   "price": "geral 18 €; reduzida 12 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://guia.barcelona.cat/en/detall/_99400772024.html"
+   },
+   "text": "Quatro décadas de trabalho da designer e arquiteta francesa, com móveis, fotografias e documentos de arquivo.",
+   "url": "https://guia.barcelona.cat/en/detall/_99400772024.html",
+   "source": "Agenda da prefeitura"
+  },
+  {
+   "id": "mnac-jujol-400-metros",
+   "title": "Jujol 400 metros",
+   "type": "exposicoes",
+   "from": "2026-12-16",
+   "to": "2027-04-11",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08",
+    "2027-02-15",
+    "2027-02-22"
+   ],
+   "place": "Museu Nacional d’Art de Catalunya, Montjuïc",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.museunacional.cat/en/jujol-400-meters"
+   },
+   "text": "Exposição sobre o arquiteto Josep Maria Jujol concebida pelo artista Perejaume. O museu abre de terça a sábado das 10h às 18h e domingo das 10h às 15h; em 31/12, até as 14h.",
+   "url": "https://www.museunacional.cat/en/jujol-400-meters",
+   "source": "MNAC"
+  },
+  {
+   "id": "mnac-viagem-de-volta",
+   "title": "Ona Balló: a viagem de volta",
+   "type": "exposicoes",
+   "from": "2026-11-13",
+   "to": "2027-04-30",
+   "except": [
+    "2027-01-01",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-07",
+    "2027-02-08",
+    "2027-02-15",
+    "2027-02-22"
+   ],
+   "place": "Museu Nacional d’Art de Catalunya, Montjuïc",
+   "price": "6 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.museunacional.cat/en/reverse-journey-sound-fresco-through-romanesque-art"
+   },
+   "text": "Sons ligados às igrejas e aos vales dos Pireneus acompanham as pinturas românicas que saíram de lá. As ativações sonoras têm horários próprios; a mostra fecha nos dias de entrada grátis e no primeiro domingo do mês.",
+   "url": "https://www.museunacional.cat/en/reverse-journey-sound-fresco-through-romanesque-art",
+   "source": "MNAC"
+  },
+  {
+   "id": "caixaforum-assurbanipal",
+   "title": "Sou Assurbanípal, rei do mundo, rei da Assíria",
+   "type": "exposicoes",
+   "from": "2026-11-18",
+   "to": "2027-03-29",
+   "place": "CaixaForum Barcelona, Montjuïc",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://mediahub.fundacionlacaixa.org/es/cultura/exposiciones/2026-10-19/rueda-prensa-asurbanipal-caixaforum-barcelona-1791444231-8728.html"
+   },
+   "text": "Objetos assírios da coleção do British Museum contam a vida e o reinado de Assurbanípal.",
+   "url": "https://mediahub.fundacionlacaixa.org/es/cultura/exposiciones/2026-10-19/rueda-prensa-asurbanipal-caixaforum-barcelona-1791444231-8728.html",
+   "source": "Fundação “la Caixa”"
+  },
+  {
+   "id": "cosmocaixa-tubaroes",
+   "title": "Tubarões, os guardiões do oceano",
+   "type": "exposicoes",
+   "from": "2026-10-22",
+   "to": "2027-09-26",
+   "place": "CosmoCaixa, Sarrià-Sant Gervasi",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://mediahub.fundacionlacaixa.org/es/cultura/exposiciones/2026-09-01/exposiciones-otono-2026-caixaforum-barcelona-cosmocaixa-8583.html"
+   },
+   "text": "Réplicas em tamanho real, recursos interativos e peças para tocar explicam o papel dos tubarões no mar.",
+   "url": "https://mediahub.fundacionlacaixa.org/es/cultura/exposiciones/2026-09-01/exposiciones-otono-2026-caixaforum-barcelona-cosmocaixa-8583.html",
+   "source": "Fundação “la Caixa”"
+  },
+  {
+   "id": "pedrera-anselm-kiefer",
+   "title": "Anselm Kiefer na Coleção Grothe",
+   "type": "exposicoes",
+   "from": "2026-10-02",
+   "to": "2027-01-24",
+   "time": "10h–19h30",
+   "place": "La Pedrera, Eixample",
+   "price": "geral 16 €; reduzida 12 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://fundaciocatalunya-lapedrera.com/es/experiencias-expositivas/exposicion-anselm-kiefer"
+   },
+   "text": "Primeira individual do artista alemão em Barcelona, com pinturas, esculturas, instalações e livros de artista. Em 1º de janeiro abre às 11h.",
+   "url": "https://fundaciocatalunya-lapedrera.com/es/experiencias-expositivas/exposicion-anselm-kiefer",
+   "source": "Fundació Catalunya La Pedrera"
+  },
+  {
+   "id": "virreina-american-story",
+   "title": "Marion Scemama e David Wojnarowicz: An American Story",
+   "type": "exposicoes",
+   "from": "2026-10-31",
+   "to": "2027-03-28",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08",
+    "2027-02-15",
+    "2027-02-22"
+   ],
+   "time": "11h–20h",
+   "place": "La Virreina Centre de la Imatge, La Rambla",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://ajuntament.barcelona.cat/lavirreina/en/exhibitions/american-story/1005"
+   },
+   "text": "Obras feitas em colaboração pela fotógrafa e pelo artista na Nova York dos anos 1980. Em 31/12 fecha às 18h.",
+   "url": "https://ajuntament.barcelona.cat/lavirreina/en/exhibitions/american-story/1005",
+   "source": "La Virreina Centre de la Imatge"
+  },
+  {
+   "id": "virreina-arquivo-icaria",
+   "title": "Arquivo Icária: Poblenou (1987–1992)",
+   "type": "exposicoes",
+   "from": "2026-10-31",
+   "to": "2027-03-28",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08",
+    "2027-02-15",
+    "2027-02-22"
+   ],
+   "time": "11h–20h",
+   "place": "La Virreina Centre de la Imatge, La Rambla",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://ajuntament.barcelona.cat/lavirreina/en/exhibitions/icarian-archive-poblenou-1987-1992/1109"
+   },
+   "text": "Fotografias, objetos e documentos ligados a Martí Llorens sobre a transformação do Poblenou antes das Olimpíadas. Em 31/12 fecha às 18h.",
+   "url": "https://ajuntament.barcelona.cat/lavirreina/en/exhibitions/icarian-archive-poblenou-1987-1992/1109",
+   "source": "La Virreina Centre de la Imatge"
+  },
+  {
+   "id": "virreina-de-calor",
+   "title": "De Calor (1993–1996)",
+   "type": "exposicoes",
+   "from": "2026-11-14",
+   "to": "2027-03-28",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08",
+    "2027-02-15",
+    "2027-02-22"
+   ],
+   "time": "11h–20h",
+   "place": "La Virreina Centre de la Imatge, La Rambla",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://ajuntament.barcelona.cat/lavirreina/en/exhibitions/de-calor-1993-1996/1003"
+   },
+   "text": "Materiais de uma revista barcelonesa que circulou à margem do modelo de cidade pós-olímpico. Em 31/12 fecha às 18h.",
+   "url": "https://ajuntament.barcelona.cat/lavirreina/en/exhibitions/de-calor-1993-1996/1003",
+   "source": "La Virreina Centre de la Imatge"
+  },
+  {
+   "id": "palau-robert-pau-casals",
+   "title": "Pau Casals, música pela paz",
+   "type": "exposicoes",
+   "from": "2026-10-21",
+   "to": "2027-01-10",
+   "except": [
+    "2027-01-01",
+    "2027-01-06"
+   ],
+   "place": "Palau Robert, Passeig de Gràcia",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palaurobert.gencat.cat/ca/exposicions/sala1/2026/pau-casals-musica-per-la-pau/"
+   },
+   "text": "A trajetória do violoncelista, regente e compositor e sua defesa da paz e dos direitos humanos. Segunda a sábado, 9h–20h; domingo, 9h–14h30; em 31/12 e 5/1, até 14h30.",
+   "url": "https://palaurobert.gencat.cat/ca/exposicions/sala1/2026/pau-casals-musica-per-la-pau/",
+   "source": "Palau Robert"
+  },
+  {
+   "id": "palau-robert-teatre-lliure",
+   "title": "Um teatro Lliure",
+   "type": "exposicoes",
+   "from": "2026-09-22",
+   "to": "2027-01-17",
+   "except": [
+    "2027-01-01",
+    "2027-01-06"
+   ],
+   "place": "Palau Robert, Passeig de Gràcia",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palaurobert.gencat.cat/ca/exposicions/sala3/2026/un-teatre-lliure/"
+   },
+   "text": "Meio século do Teatre Lliure em instalações de cenógrafos ligados à casa. Segunda a sábado, 9h–20h; domingo, 9h–14h30; em 31/12 e 5/1, até 14h30.",
+   "url": "https://palaurobert.gencat.cat/ca/exposicions/sala3/2026/un-teatre-lliure/",
+   "source": "Palau Robert"
+  },
+  {
+   "id": "disseny-andre-ricard",
+   "title": "André Ricard: design em uso",
+   "type": "exposicoes",
+   "from": "2026-10-28",
+   "to": "2027-03-14",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08",
+    "2027-02-15",
+    "2027-02-22"
+   ],
+   "time": "10h–20h",
+   "place": "Museu del Disseny, Glòries",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/museusbarcelona/es/exposicion/exhibition-andre-ricard-disseny-en-us-99400772411"
+   },
+   "text": "Objetos conhecidos do designer catalão e as ideias que orientam seu trabalho.",
+   "url": "https://www.barcelona.cat/museusbarcelona/es/exposicion/exhibition-andre-ricard-disseny-en-us-99400772411",
+   "source": "Museu del Disseny"
+  },
+  {
+   "id": "disseny-asuncion-bastida",
+   "title": "Asunción Bastida: Barcelona e a alta-costura",
+   "type": "exposicoes",
+   "from": "2026-11-04",
+   "to": "2027-03-14",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08",
+    "2027-02-15",
+    "2027-02-22"
+   ],
+   "time": "10h–20h",
+   "place": "Museu del Disseny, Glòries",
+   "price": "geral 6 €; reduzida 4 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/museusbarcelona/ca/exposicio/exposicio-asuncion-bastida-99400772412"
+   },
+   "text": "Tecidos, fotografias e desenhos recuperam a costureira barcelonesa do núcleo da alta-costura espanhola. Em 31/12, 10h–15h.",
+   "url": "https://www.barcelona.cat/museusbarcelona/ca/exposicio/exposicio-asuncion-bastida-99400772412",
+   "source": "Museu del Disseny"
+  },
+  {
+   "id": "disseny-cozinha-frankfurt",
+   "title": "A Cozinha de Frankfurt (1926–2026)",
+   "type": "exposicoes",
+   "from": "2025-11-18",
+   "to": "2027-03-14",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08",
+    "2027-02-15",
+    "2027-02-22"
+   ],
+   "time": "10h–20h",
+   "place": "Museu del Disseny, Glòries",
+   "price": "geral 6,20 €; reduzida 4,20 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/museusbarcelona/ca/exposicio/exposicio-la-cuina-de-frankfurt-1926-2026-disseny-i-genere-a-lespai-domestic-99400765407"
+   },
+   "text": "Cem anos da cozinha desenhada por Margarete Schütte-Lihotzky e o que ela mudou no trabalho doméstico. Em 31/12, 10h–15h.",
+   "url": "https://www.barcelona.cat/museusbarcelona/ca/exposicio/exposicio-la-cuina-de-frankfurt-1926-2026-disseny-i-genere-a-lespai-domestic-99400765407",
+   "source": "Museu del Disseny"
+  },
+  {
+   "id": "santa-monica-boom-crash",
+   "title": "Boom Crash Candy Crush",
+   "type": "exposicoes",
+   "from": "2026-10-28",
+   "to": "2027-01-31",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25"
+   ],
+   "time": "11h–20h30",
+   "place": "Santa Mònica, La Rambla",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.santamonica.cat/en/exposicions-i-activitats/exposicions/2026/boom-crash-candy-crush"
+   },
+   "text": "Dezenove artistas tratam do corpo, da tecnologia e das ligações entre jogos de celular, dados e indústria militar. Em 31/12, 11h–17h.",
+   "url": "https://www.santamonica.cat/en/exposicions-i-activitats/exposicions/2026/boom-crash-candy-crush",
+   "source": "Santa Mònica"
+  },
+  {
+   "id": "kbr-dana-lixenberg",
+   "title": "Dana Lixenberg: American Images",
+   "type": "exposicoes",
+   "from": "2026-10-01",
+   "to": "2027-01-17",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-11"
+   ],
+   "time": "11h–19h",
+   "place": "KBr Fundación MAPFRE, Vila Olímpica",
+   "price": "geral 5 €; reduzida 3 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.fundacionmapfre.org/en/art-and-culture/exhibitions/kbr-photography-center/"
+   },
+   "text": "Retratos da fotógrafa holandesa sobre a sociedade norte-americana; o mesmo ingresso vale para a mostra de fotógrafos emergentes KBr Flama. Em 31/12, 11h–15h.",
+   "url": "https://www.fundacionmapfre.org/en/art-and-culture/exhibitions/kbr-photography-center/",
+   "source": "Fundación MAPFRE"
+  },
+  {
+   "id": "can-framis-robert-llimos",
+   "title": "Robert Llimós: ainda não há olhos suficientes no rosto?",
+   "type": "exposicoes",
+   "from": "2026-11-10",
+   "to": "2027-02-07",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01"
+   ],
+   "place": "Museu Can Framis, Poblenou",
+   "price": "geral 10 €; reduzida 5 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.fundaciovilacasas.com/en/exhibition/are-there-still-not-enough-eyes-on-the-face"
+   },
+   "text": "Escultura, pintura, ações e textos do artista no conceitualismo catalão do fim dos anos 1960. Terça a sábado, 11h–18h; domingo e 31/12, 11h–14h.",
+   "url": "https://www.fundaciovilacasas.com/en/exhibition/are-there-still-not-enough-eyes-on-the-face",
+   "source": "Fundació Vila Casas"
+  },
+  {
+   "id": "volart-roma-valles",
+   "title": "Romà Vallès: o horizonte abstrato",
+   "type": "exposicoes",
+   "from": "2026-09-16",
+   "to": "2027-01-17",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-11"
+   ],
+   "place": "Espais Volart, Eixample",
+   "price": "geral 10 €; reduzida 5 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.fundaciovilacasas.com/en/exhibition/the-abstract-horizon"
+   },
+   "text": "Mais de sessenta anos de obra de um pioneiro do informalismo catalão. Terça a sábado, 11h–19h; domingo e 31/12, 11h–14h.",
+   "url": "https://www.fundaciovilacasas.com/en/exhibition/the-abstract-horizon",
+   "source": "Fundació Vila Casas"
+  },
+  {
+   "id": "muhba-cases-del-saber",
+   "title": "As casas do saber: Barcelona e a universidade",
+   "type": "exposicoes",
+   "from": "2026-12-12",
+   "to": "2027-03-28",
+   "except": [
+    "2027-01-04",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08",
+    "2027-02-15",
+    "2027-02-22"
+   ],
+   "place": "MUHBA Plaça del Rei, Barri Gòtic",
+   "price": "geral 4 €; reduzida 2,80 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/museuhistoria/ca/exposicions-temporals/les-cases-del-saber-barcelona-i-la-universitat"
+   },
+   "text": "A história da universidade em Barcelona, do século XV ao XXI. Terça a sábado, 10h–19h; domingo, 10h–20h.",
+   "url": "https://www.barcelona.cat/museuhistoria/ca/exposicions-temporals/les-cases-del-saber-barcelona-i-la-universitat",
+   "source": "MUHBA"
+  },
+  {
+   "id": "maritim-mapas-e-mares",
+   "title": "Mapas e mares",
+   "type": "exposicoes",
+   "from": "2026-12-17",
+   "to": "2027-09-12",
+   "place": "Museu Marítim, Drassanes",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.mmb.cat/en/exhibitions/maps-and-seas/"
+   },
+   "text": "Cartas náuticas da coleção do museu, dos portulanos medievais à cartografia digital.",
+   "url": "https://www.mmb.cat/en/exhibitions/maps-and-seas/",
+   "source": "Museu Marítim de Barcelona"
+  },
+  {
+   "id": "ideal-dinosaurium",
+   "title": "Dinosaurium",
+   "type": "exposicoes",
+   "from": "2026-11-06",
+   "to": "2027-02-28",
+   "except": [
+    "2027-01-05",
+    "2027-01-12",
+    "2027-01-19",
+    "2027-01-26",
+    "2027-02-02",
+    "2027-02-09",
+    "2027-02-16",
+    "2027-02-23"
+   ],
+   "time": "10h–22h",
+   "place": "IDEAL Centre d’Arts Digitals, Poblenou",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://idealbarcelona.com/en/agenda/dinosaurium/"
+   },
+   "text": "Exposição imersiva com dinossauros em tamanho real, projeções e realidade virtual.",
+   "url": "https://idealbarcelona.com/en/agenda/dinosaurium/",
+   "source": "IDEAL"
+  },
+  {
+   "id": "musica-baschet",
+   "title": "Instrumental Baschet: a utopia ressonante",
+   "type": "exposicoes",
+   "from": "2026-04-17",
+   "to": "2027-01-31",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25"
+   ],
+   "place": "Museu de la Música, L’Auditori",
+   "price": "entrada do museu: geral 6 €; reduzida 4,50 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://ajuntament.barcelona.cat/museumusica/ca/exposicions/instrumental-baschet-la-utopia-ressonant"
+   },
+   "text": "Esculturas sonoras dos irmãos Baschet, feitas para explorar e tocar. O horário varia conforme o dia.",
+   "url": "https://ajuntament.barcelona.cat/museumusica/ca/exposicions/instrumental-baschet-la-utopia-ressonant",
+   "source": "Museu de la Música"
+  },
+  {
+   "id": "musica-for-a-problem",
+   "title": "Music for a Problem",
+   "type": "exposicoes",
+   "from": "2026-10-29",
+   "to": "2027-02-14",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08"
+   ],
+   "place": "Museu de la Música, L’Auditori",
+   "price": "entrada do museu: geral 6 €; reduzida 4,50 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://ajuntament.barcelona.cat/museumusica/ca/exposicions/music-for-a-problem"
+   },
+   "text": "Instalação em que o visitante altera em tempo real gravações de música contemporânea feitas em Barcelona em 1989. O horário varia conforme o dia.",
+   "url": "https://ajuntament.barcelona.cat/museumusica/ca/exposicions/music-for-a-problem",
+   "source": "Museu de la Música"
+  },
+  {
+   "id": "etnologic-gaudi-origens",
+   "title": "Gaudí, origens: forjando a tradição",
+   "type": "exposicoes",
+   "from": "2026-07-16",
+   "to": "2027-05-25",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01",
+    "2027-02-08",
+    "2027-02-15",
+    "2027-02-22"
+   ],
+   "place": "Museu Etnològic i de Cultures del Món, Montjuïc",
+   "price": "geral 5,20 €; reduzida 3,70 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/museusbarcelona/en/exhibition/exposicio-gaudi-origens-forjant-la-tradicio-99400789145"
+   },
+   "text": "Como o ofício de caldeireiro da família ajudou a formar o modo de Gaudí pensar o espaço e os materiais. Terça a sábado, 10h–19h; domingo, 10h–20h.",
+   "url": "https://www.barcelona.cat/museusbarcelona/en/exhibition/exposicio-gaudi-origens-forjant-la-tradicio-99400789145",
+   "source": "Agenda da prefeitura"
+  },
+  {
+   "id": "etnologic-presepios-muns",
+   "title": "Os presépios dos Muns",
+   "type": "exposicoes",
+   "from": "2026-12-15",
+   "to": "2027-02-02",
+   "except": [
+    "2027-01-01",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-11",
+    "2027-01-18",
+    "2027-01-25",
+    "2027-02-01"
+   ],
+   "place": "Museu Etnològic i de Cultures del Món, Montjuïc",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/museusbarcelona/en/exhibition/display-case-exhibition-el-pessebrisme-dels-muns-99400793027"
+   },
+   "text": "Figuras de presépio do ateliê Muns em uma vitrine da reserva visitável. Terça a sábado, 10h–19h; domingo, 10h–20h.",
+   "url": "https://www.barcelona.cat/museusbarcelona/en/exhibition/display-case-exhibition-el-pessebrisme-dels-muns-99400793027",
+   "source": "Agenda da prefeitura"
+  },
+  {
+   "id": "ciencies-animals-invisiveis",
+   "title": "Animais invisíveis",
+   "type": "exposicoes",
+   "from": "2025-05-17",
+   "to": "2027-01-10",
+   "except": [
+    "2027-01-04"
+   ],
+   "place": "Museu de Ciències Naturals, Fòrum",
+   "price": "geral 6,50 €; reduzida 4,50 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://museuciencies.cat/exposicions/animals-invisibles/"
+   },
+   "text": "Animais de lenda, raramente vistos, extintos ou que a ciência tenta trazer de volta. Terça a sexta, 10h–17h; sábado, 10h–19h; domingo e feriados, 10h–20h.",
+   "url": "https://museuciencies.cat/exposicions/animals-invisibles/",
+   "source": "Museu de Ciències Naturals"
+  },
+  {
+   "id": "casa-batllo-mapping-2027",
+   "title": "Projeção na fachada da Casa Batlló",
+   "type": "arlivre",
+   "from": "2027-01-30",
+   "to": "2027-01-31",
+   "time": "a partir das 19h30",
+   "place": "Casa Batlló, Passeig de Gràcia",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://contemporary.casabatllo.es/en/news/mapping-casa-batllo-contemporary-announces-joanie-lemercier-juliette-bibasse-and-maria-arnal-as-the-artists-for-the-2027-edition/"
+   },
+   "text": "Obra de luz do Studio Lemercier na fachada, com música de Maria Arnal. Sessões a cada 30 minutos até as 22h30.",
+   "url": "https://contemporary.casabatllo.es/en/news/mapping-casa-batllo-contemporary-announces-joanie-lemercier-juliette-bibasse-and-maria-arnal-as-the-artists-for-the-2027-edition/",
+   "source": "Casa Batlló Contemporary"
+  },
+  {
+   "id": "palau-any-nou-2027",
+   "title": "Concerto de Ano-Novo no Palau",
+   "type": "musica",
+   "from": "2026-12-31",
+   "to": "2027-01-09",
+   "dates": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-05",
+    "2027-01-08",
+    "2027-01-09"
+   ],
+   "place": "Palau de la Música Catalana, Sant Pere",
+   "price": "de 45 € a 68 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.palaumusica.cat/ca/concert-d-any-nou_1623745"
+   },
+   "text": "Valsas e polcas da família Strauss com a Orquestra Simfònica del Vallès. Horários: dia 31 e dia 5 às 12h; dia 1 às 21h; dias 2 e 3 às 18h e 21h; dias 8 e 9 às 18h.",
+   "url": "https://www.palaumusica.cat/ca/concert-d-any-nou_1623745",
+   "source": "Palau de la Música Catalana"
+  },
+  {
+   "id": "liceu-boheme-2027",
+   "title": "La bohème, de Puccini",
+   "type": "musica",
+   "from": "2026-12-30",
+   "to": "2027-01-19",
+   "dates": [
+    "2026-12-30",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-05",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-16",
+    "2027-01-17",
+    "2027-01-18",
+    "2027-01-19"
+   ],
+   "place": "Gran Teatre del Liceu, La Rambla",
+   "sessions": [
+    {
+     "date": "2026-12-30",
+     "time": "19h30"
+    },
+    {
+     "date": "2027-01-02",
+     "time": "19h"
+    },
+    {
+     "date": "2027-01-03",
+     "time": "18h"
+    },
+    {
+     "date": "2027-01-05",
+     "time": "19h30"
+    },
+    {
+     "date": "2027-01-07",
+     "time": "19h30"
+    },
+    {
+     "date": "2027-01-08",
+     "time": "19h30"
+    },
+    {
+     "date": "2027-01-09",
+     "time": "18h"
+    },
+    {
+     "date": "2027-01-11",
+     "time": "19h30"
+    },
+    {
+     "date": "2027-01-12",
+     "time": "19h30"
+    },
+    {
+     "date": "2027-01-13",
+     "time": "19h30"
+    },
+    {
+     "date": "2027-01-14",
+     "time": "19h30"
+    },
+    {
+     "date": "2027-01-16",
+     "time": "18h"
+    },
+    {
+     "date": "2027-01-17",
+     "time": "17h"
+    },
+    {
+     "date": "2027-01-18",
+     "time": "19h30"
+    },
+    {
+     "date": "2027-01-19",
+     "time": "19h30"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.liceubarcelona.cat/en/boheme"
+   },
+   "text": "Ópera de Puccini sobre jovens artistas na Paris do século XIX, com elencos que se alternam. Duração aproximada de 2h40.",
+   "url": "https://www.liceubarcelona.cat/en/boheme",
+   "source": "Gran Teatre del Liceu"
+  },
+  {
+   "id": "liceu-pecheurs-de-perles",
+   "title": "Les pêcheurs de perles, de Bizet",
+   "type": "musica",
+   "from": "2027-01-10",
+   "to": "2027-01-10",
+   "time": "17h",
+   "place": "Gran Teatre del Liceu, La Rambla",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.liceubarcelona.cat/en/pecheurs-de-perles"
+   },
+   "text": "Ópera de Bizet em uma única apresentação, com duração aproximada de 2h30.",
+   "url": "https://www.liceubarcelona.cat/en/pecheurs-de-perles",
+   "source": "Gran Teatre del Liceu"
+  },
+  {
+   "id": "palau-andsnes-salonen",
+   "title": "Philharmonia Orchestra com Salonen e Andsnes",
+   "type": "musica",
+   "from": "2027-01-13",
+   "to": "2027-01-13",
+   "time": "20h",
+   "place": "Palau de la Música Catalana, Sant Pere",
+   "price": "de 38 € a 180 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.palaumusica.cat/ca/andsnes-philharmonia-orchestra-salonen_1586393"
+   },
+   "text": "A orquestra londrina toca com o pianista Leif Ove Andsnes sob a regência de Esa-Pekka Salonen.",
+   "url": "https://www.palaumusica.cat/ca/andsnes-philharmonia-orchestra-salonen_1586393",
+   "source": "Palau de la Música Catalana"
+  },
+  {
+   "id": "jamboree-shuteen-erdenebaatar",
+   "title": "Shuteen Erdenebaatar Quartet",
+   "type": "musica",
+   "from": "2027-01-13",
+   "to": "2027-01-13",
+   "place": "Jamboree, Plaça Reial",
+   "price": "geral 20 €; sócios 16 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://jamboreejazz.com/evento/shuteen-erdenebaatar-quartet/"
+   },
+   "text": "Jazz moderno em quarteto, liderado pela pianista mongol. Duas sessões, às 19h e às 21h.",
+   "url": "https://jamboreejazz.com/evento/shuteen-erdenebaatar-quartet/",
+   "source": "Jamboree"
+  },
+  {
+   "id": "apolo-nitsa-kolsch",
+   "title": "Noite Nitsa com Kölsch e Mara Bravo",
+   "type": "musica",
+   "from": "2027-01-15",
+   "to": "2027-01-15",
+   "place": "Sala Apolo, Paral·lel",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.sala-apolo.com/es/evento/nitsa-kolsch-mara-bravo-20270115-7820"
+   },
+   "text": "Noite de música eletrônica do clube Nitsa. As portas abrem à 0h30, já na madrugada de sábado, e a festa vai até as 6h.",
+   "url": "https://www.sala-apolo.com/es/evento/nitsa-kolsch-mara-bravo-20270115-7820",
+   "source": "Sala Apolo"
+  },
+  {
+   "id": "auditori-maria-de-buenos-aires",
+   "title": "María de Buenos Aires, de Piazzolla",
+   "type": "musica",
+   "from": "2027-01-17",
+   "to": "2027-01-17",
+   "time": "18h",
+   "place": "L’Auditori, Eixample",
+   "price": "de 13 € a 18 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.auditori.cat/ca/esdeveniment/bmb-piazzolla-maria-buenos-aires/"
+   },
+   "text": "A ópera-tango de Piazzolla apresentada pela Banda Municipal de Barcelona.",
+   "url": "https://www.auditori.cat/ca/esdeveniment/bmb-piazzolla-maria-buenos-aires/",
+   "source": "L’Auditori"
+  },
+  {
+   "id": "palau-trifonov",
+   "title": "Recital do pianista Daniil Trifonov",
+   "type": "musica",
+   "from": "2027-01-22",
+   "to": "2027-01-22",
+   "time": "20h",
+   "place": "Palau de la Música Catalana, Sant Pere",
+   "price": "de 30 € a 96 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.palaumusica.cat/en/daniil-trifonov_1617831"
+   },
+   "text": "Recital de piano solo na temporada da Ibercamera.",
+   "url": "https://www.palaumusica.cat/en/daniil-trifonov_1617831",
+   "source": "Palau de la Música Catalana"
+  },
+  {
+   "id": "auditori-valquiria",
+   "title": "A Valquíria, de Wagner, com a OBC",
+   "type": "musica",
+   "from": "2027-01-22",
+   "to": "2027-01-23",
+   "time": "19h",
+   "place": "L’Auditori, Eixample",
+   "price": "a partir de 25 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.auditori.cat/ca/esdeveniment/obc-la-valquiria-de-wagner/"
+   },
+   "text": "A Orquestra Sinfônica de Barcelona toca Wagner sob a regência de Ludovic Morlot.",
+   "url": "https://www.auditori.cat/ca/esdeveniment/obc-la-valquiria-de-wagner/",
+   "source": "L’Auditori"
+  },
+  {
+   "id": "palau-nadine-sierra",
+   "title": "Nadine Sierra canta Mozart e Donizetti",
+   "type": "musica",
+   "from": "2027-01-24",
+   "to": "2027-01-24",
+   "time": "17h30",
+   "place": "Palau de la Música Catalana, Sant Pere",
+   "price": "de 45 € a 98 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.palaumusica.cat/ca/nadine-sierra-orquestra-de-l-opera-royal-de-versalles_1586541"
+   },
+   "text": "A soprano se apresenta com a orquestra da Ópera Real de Versalhes.",
+   "url": "https://www.palaumusica.cat/ca/nadine-sierra-orquestra-de-l-opera-royal-de-versalles_1586541",
+   "source": "Palau de la Música Catalana"
+  },
+  {
+   "id": "palau-missa-solemnis-savall",
+   "title": "Missa Solemnis de Beethoven com Jordi Savall",
+   "type": "musica",
+   "from": "2027-01-29",
+   "to": "2027-01-29",
+   "time": "20h",
+   "place": "Palau de la Música Catalana, Sant Pere",
+   "price": "de 30 € a 150 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.palaumusica.cat/en/missa-solemnis-by-beethoven_1587351"
+   },
+   "text": "Savall rege Le Concert des Nations e La Capella Nacional de Catalunya na grande missa de Beethoven.",
+   "url": "https://www.palaumusica.cat/en/missa-solemnis-by-beethoven_1587351",
+   "source": "Palau de la Música Catalana"
+  },
+  {
+   "id": "liceu-ouro-do-reno",
+   "title": "O ouro do Reno, de Wagner",
+   "type": "musica",
+   "from": "2027-02-07",
+   "to": "2027-02-21",
+   "dates": [
+    "2027-02-07",
+    "2027-02-10",
+    "2027-02-13",
+    "2027-02-15",
+    "2027-02-18",
+    "2027-02-21"
+   ],
+   "place": "Gran Teatre del Liceu, La Rambla",
+   "sessions": [
+    {
+     "date": "2027-02-07",
+     "time": "17h"
+    },
+    {
+     "date": "2027-02-10",
+     "time": "19h30"
+    },
+    {
+     "date": "2027-02-13",
+     "time": "19h"
+    },
+    {
+     "date": "2027-02-15",
+     "time": "19h30"
+    },
+    {
+     "date": "2027-02-18",
+     "time": "19h30"
+    },
+    {
+     "date": "2027-02-21",
+     "time": "18h"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.liceubarcelona.cat/en/das-rheingold"
+   },
+   "text": "Primeira parte do ciclo O anel do Nibelungo, regida por Jonathan Nott. Duração aproximada de 2h35.",
+   "url": "https://www.liceubarcelona.cat/en/das-rheingold",
+   "source": "Gran Teatre del Liceu"
+  },
+  {
+   "id": "p62-elliott-murphy",
+   "title": "Elliott Murphy no festival BCNegra",
+   "type": "musica",
+   "from": "2027-02-08",
+   "to": "2027-02-08",
+   "time": "21h",
+   "place": "Paral·lel 62, Paral·lel",
+   "price": "10 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://paral-lel62.cat/event/bcnegra-2027-just-a-story-from-america-concert-elliott-murphy-cat/"
+   },
+   "text": "O músico nova-iorquino toca na íntegra o disco Just a Story from America, que completa 50 anos, e depois outras canções da carreira.",
+   "url": "https://paral-lel62.cat/event/bcnegra-2027-just-a-story-from-america-concert-elliott-murphy-cat/",
+   "source": "Paral·lel 62"
+  },
+  {
+   "id": "apolo-seun-kuti",
+   "title": "Seun Kuti & Egypt 80",
+   "type": "musica",
+   "from": "2027-02-17",
+   "to": "2027-02-17",
+   "time": "20h30",
+   "place": "Sala Apolo, Paral·lel",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.sala-apolo.com/es/evento/seun-kuty-%26-egypt-80-20270217-7781"
+   },
+   "text": "Afrobeat com o filho mais novo de Fela Kuti e a banda histórica do pai, no festival Empremtes. Portas às 19h30.",
+   "url": "https://www.sala-apolo.com/es/evento/seun-kuty-%26-egypt-80-20270217-7781",
+   "source": "Sala Apolo"
+  },
+  {
+   "id": "liceu-ryoan-ji",
+   "title": "Ryoan-ji, de John Cage e Frederic Amat",
+   "type": "musica",
+   "from": "2027-02-19",
+   "to": "2027-02-19",
+   "time": "19h30",
+   "place": "Gran Teatre del Liceu, La Rambla",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.liceubarcelona.cat/en/ryoan-ji"
+   },
+   "text": "Espetáculo inspirado no jardim japonês de pedras, com música de John Cage. Dura cerca de 1h05.",
+   "url": "https://www.liceubarcelona.cat/en/ryoan-ji",
+   "source": "Gran Teatre del Liceu"
+  },
+  {
+   "id": "palau-marina-rossell",
+   "title": "Marina Rossell",
+   "type": "musica",
+   "from": "2027-02-19",
+   "to": "2027-02-19",
+   "time": "21h",
+   "place": "Palau de la Música Catalana, Sant Pere",
+   "price": "de 23 € a 58 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.palaumusica.cat/ca/marina-rossell_1798775"
+   },
+   "text": "Concerto da cantora catalã, com cerca de 1h45 sem intervalo.",
+   "url": "https://www.palaumusica.cat/ca/marina-rossell_1798775",
+   "source": "Palau de la Música Catalana"
+  },
+  {
+   "id": "jamboree-avishai-cohen",
+   "title": "Avishai Cohen e Yonathan Avishai em duo",
+   "type": "musica",
+   "from": "2027-02-21",
+   "to": "2027-02-21",
+   "place": "Jamboree (Sala 3), Plaça Reial",
+   "price": "geral 25 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://jamboreejazz.com/evento/avishai-cohen-yonathan-avishai/"
+   },
+   "text": "Trompete e piano com dois músicos que tocam juntos desde a infância. Duas sessões, às 19h e às 21h.",
+   "url": "https://jamboreejazz.com/evento/avishai-cohen-yonathan-avishai/",
+   "source": "Jamboree"
+  },
+  {
+   "id": "jamboree-jazz-as-escuras",
+   "title": "Jazz às escuras com o Ignasi Terraza Trio",
+   "type": "musica",
+   "from": "2027-02-24",
+   "to": "2027-02-27",
+   "place": "Jamboree (Sala 3), Plaça Reial",
+   "price": "geral 25 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://jamboreejazz.com/evento/ignasi-terraza-jazz-a-les-fosques/"
+   },
+   "text": "O trio do pianista Ignasi Terraza propõe ouvir jazz no escuro. Duas sessões por noite, às 19h e às 21h.",
+   "url": "https://jamboreejazz.com/evento/ignasi-terraza-jazz-a-les-fosques/",
+   "source": "Jamboree"
+  },
+  {
+   "id": "auditori-eroica-weigle",
+   "title": "Sinfonia Heroica de Beethoven com a OBC",
+   "type": "musica",
+   "from": "2027-02-26",
+   "to": "2027-02-28",
+   "dates": [
+    "2027-02-26",
+    "2027-02-28"
+   ],
+   "place": "L’Auditori, Eixample",
+   "price": "a partir de 20 €",
+   "sessions": [
+    {
+     "date": "2027-02-26",
+     "time": "19h"
+    },
+    {
+     "date": "2027-02-28",
+     "time": "11h"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.auditori.cat/en/events/obc-eroica-symphony/"
+   },
+   "text": "A Orquestra Sinfônica de Barcelona toca a Terceira de Beethoven sob a regência de Sebastian Weigle.",
+   "url": "https://www.auditori.cat/en/events/obc-eroica-symphony/",
+   "source": "L’Auditori"
+  },
+  {
+   "id": "millenni-ginebras",
+   "title": "Ginebras no Festival Mil·lenni",
+   "type": "musica",
+   "from": "2027-02-27",
+   "to": "2027-02-27",
+   "time": "21h",
+   "place": "Razzmatazz, Poblenou",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://festival-millenni.com/concert/ginebras-2/"
+   },
+   "text": "Quarteto de Madri de pop com toques de indie e rock.",
+   "url": "https://festival-millenni.com/concert/ginebras-2/",
+   "source": "Festival Mil·lenni"
+  },
+  {
+   "id": "palau-gran-gala-flamenco",
+   "title": "Gran Gala Flamenco no Palau",
+   "type": "musica",
+   "from": "2027-01-01",
+   "to": "2027-02-28",
+   "dates": [
+    "2027-01-01",
+    "2027-02-28"
+   ],
+   "place": "Palau de la Música Catalana, Sant Pere",
+   "price": "de 35 € a 75 €",
+   "sessions": [
+    {
+     "date": "2027-01-01",
+     "time": "17h"
+    },
+    {
+     "date": "2027-02-28",
+     "time": "21h30"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.palaumusica.cat/en/gran-gala-flamenco_927626"
+   },
+   "text": "Espetáculo de flamenco na sala modernista do Palau.",
+   "url": "https://www.palaumusica.cat/en/gran-gala-flamenco_927626",
+   "source": "Palau de la Música Catalana"
+  },
+  {
+   "id": "apolo-jazz-swing-bjo",
+   "title": "Baile de swing com a Barcelona Jazz Orquestra",
+   "type": "musica",
+   "from": "2027-01-03",
+   "to": "2027-01-03",
+   "time": "19h",
+   "place": "Sala Apolo, Paral·lel",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.sala-apolo.com/es/evento/jazz-swing-con-la-barcelona-jazz-orquestra-20270103-7849"
+   },
+   "text": "Tarde dançante com big band. Portas e DJ às 19h; a orquestra começa às 20h.",
+   "url": "https://www.sala-apolo.com/es/evento/jazz-swing-con-la-barcelona-jazz-orquestra-20270103-7849",
+   "source": "Sala Apolo"
+  },
+  {
+   "id": "razz-los-zigarros",
+   "title": "Los Zigarros",
+   "type": "musica",
+   "from": "2027-01-09",
+   "to": "2027-01-09",
+   "time": "21h",
+   "place": "Razzmatazz, Poblenou",
+   "price": "antecipado 30 € mais taxas; bilheteria 35 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.salarazzmatazz.com/agenda/09-01-2027-los-zigarros/"
+   },
+   "text": "Rock em espanhol na turnê do disco Carne con patatas. Portas às 19h30; maiores de 16 anos ou menores acompanhados.",
+   "url": "https://www.salarazzmatazz.com/agenda/09-01-2027-los-zigarros/",
+   "source": "Sala Razzmatazz"
+  },
+  {
+   "id": "harlem-cap-dany",
+   "title": "Réveillon no Harlem Jazz Club",
+   "type": "musica",
+   "from": "2026-12-31",
+   "to": "2026-12-31",
+   "time": "23h",
+   "place": "Harlem Jazz Club, Barri Gòtic",
+   "price": "22 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.harlemjazzclub.es/events/2300h-gran-concierto-de-fin-de-ano-con-ray-cuza-y-quinteto-sazonando-de-cuba-musica-cubana-son-bolero-gauracha-uvas-guardarropa-black-music-dance-session-salsa-soul-funk-brasilera-r/"
+   },
+   "text": "Música cubana ao vivo com Ray Cuza e quinteto, uvas da virada e pista de dança depois do show.",
+   "url": "https://www.harlemjazzclub.es/events/2300h-gran-concierto-de-fin-de-ano-con-ray-cuza-y-quinteto-sazonando-de-cuba-musica-cubana-son-bolero-gauracha-uvas-guardarropa-black-music-dance-session-salsa-soul-funk-brasilera-r/",
+   "source": "Harlem Jazz Club"
   }
  ]
 }
