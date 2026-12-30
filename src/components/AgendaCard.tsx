@@ -57,7 +57,7 @@ export function EventCard({ item, date, now, origin, days, all, n, state, dated 
           <h3>{n !== undefined && `${n}. `}{item.title}</h3>
           <p className="ag-when"><b>{when}</b> · <Price item={item} /></p>
           <p className="ag-line">{item.short}</p>
-          <p className="ag-line">{item.spot}{far && ` · ${far}`}</p>
+          <p className="ag-line">{item.spot}{item.city && item.city !== item.spot && ` · ${item.city}`}{far && ` · ${far}`}</p>
           {note && <p className="ag-state">{note}</p>}
         </div>
       </Link>

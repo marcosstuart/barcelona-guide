@@ -91,7 +91,7 @@ eq(icsOf(f, '2026-12-29', url, stamp).split('\r\n').every(l => new TextEncoder()
 const sj = itemById('nadal-sant-jaume')
 if (sj) eq([hoursOn(sj, '2026-12-31'), hoursOn(sj, '2027-01-01'), hoursOn(sj, '2027-01-02'), hoursOn(sj, '2027-01-03')], ['18h30–22h', '18h30–23h', '18h30–23h', '18h30–22h'], 'projeções: sexta, sábado e feriado até as 23h')
 eq(items.length, agenda.events.length, 'toda atividade do registro vira item')
-eq(agenda.events.every(e => { const i = itemOf(e, undefined), d = nextDay(i, e.from); return !!i.short && !!i.spot && !!d && answer(i, d, at(d, 12)).text.length > 10 }), true, 'todas funcionam também sem complemento')
+eq(agenda.events.every(e => { const i = itemOf(e, undefined), d = nextDay(i, e.from); return !!i.short && !!i.spot && !!d && answer(i, d, at(d, 12)).text.length > 5 }), true, 'todas funcionam também sem complemento') // a resposta mais curta é «Lotado.»
 
 // ── depois da meia-noite: 31/12 vista à 0h30 de 1/1 ──
 const party = item(ev('party', '2026-12-31', '2026-12-31', { time: '22h30–6h' })), open = item(ev('open', '2026-12-31', '2026-12-31', { time: 'a partir das 22h30' })), play = item(ev('play', '2026-12-31', '2026-12-31', { time: '19h' }))
@@ -137,6 +137,15 @@ const k = (id: string, date: string, time?: string) => ({ id, date, title: id, .
 eq(withKept(withKept([], k('a', '2026-12-30', '19h')), k('a', '2026-12-31')).map(x => x.date), ['2026-12-31'], 'escolher outro dia troca, não duplica')
 eq(withKept([k('a', '2026-12-30', '19h')], k('b', '2026-12-30', '9h30')).map(x => x.id), ['b', 'a'], 'em ordem de horário')
 eq([parseKept('lixo'), parseKept('{}'), parseKept(JSON.stringify([k('a', '2026-12-30'), { id: 1 }, { ...k('c', '2026-12-30'), url: 'https://fora' }])).length], [[], [], 1], 'armazenamento estragado não derruba a página')
+
+// ── destaques e fora de Barcelona ──
+{
+  const big = itemOf({ ...agenda.events[0], id: 'x-big', featured: true, city: 'Girona', place: 'Centro histórico, Girona' }, undefined), small = itemOf({ ...agenda.events[0], id: 'x-small' }, undefined)
+  const d = nextDay(big, big.from)!, now = at(d, 12)
+  eq([passes(big, d, { ...noFilters, featured: true }, now), passes(small, d, { ...noFilters, featured: true }, now)], [true, false], 'destaques: só o que está marcado')
+  eq([passes(big, d, { ...noFilters, away: true }, now), passes(small, d, { ...noFilters, away: true }, now), big.zone], [true, false, 'Girona'], 'fora de Barcelona: só o que tem cidade, e a cidade vale como zona')
+  eq(filterCount({ ...noFilters, featured: true, away: true }, 'hora'), 2, 'destaques e fora contam como filtros')
+}
 
 console.log(`${n - bad}/${n} verificações passaram`)
 if (bad) process.exit(1)

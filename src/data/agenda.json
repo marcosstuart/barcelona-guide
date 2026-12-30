@@ -531,7 +531,8 @@
    },
    "text": "Os Reis chegam pelo mar ao Portal de la Pau às 16h30 e, a partir das 18h, atravessam o centro num desfile de cerca de seis quilômetros.",
    "url": "https://www.barcelona.cat/nadal/ca/els-reis-dorient/la-cavalcada-de-reis",
-   "source": "What's On Barcelona"
+   "source": "What's On Barcelona",
+   "featured": true
   },
   {
    "id": "orfeo-catala-catedral",
@@ -731,7 +732,8 @@
    },
    "text": "Mais de 180 obras, entre pinturas, serigrafias, desenhos e fotografias, incluindo as latas de sopa Campbell e retratos de celebridades.",
    "url": "https://www.palaumartorell.com/en/exhibition/andy-warhol-pop-icons/",
-   "source": "What's On Barcelona"
+   "source": "What's On Barcelona",
+   "featured": true
   },
   {
    "id": "caixaforum-forca-do-passado",
@@ -761,7 +763,8 @@
    },
    "text": "Festa de rua do bairro, com concertos, atividades para famílias, torneios e cultura popular. O programa detalhado com horários ainda não tinha sido publicado.",
    "url": "https://fmsantantoni.com/",
-   "source": "Comissão da Festa Major de Sant Antoni"
+   "source": "Comissão da Festa Major de Sant Antoni",
+   "featured": true
   },
   {
    "id": "carnaval-sarria-2027",
@@ -798,7 +801,8 @@
    },
    "text": "Festival de artes luminosas, com cerca de trinta instalações de artistas e escolas de arte.",
    "url": "https://www.barcelona.cat/llumbcn/ca",
-   "source": "Ajuntament de Barcelona"
+   "source": "Ajuntament de Barcelona",
+   "featured": true
   },
   {
    "id": "palo-market-fest-janeiro-2027",
@@ -1210,7 +1214,8 @@
    },
    "text": "Espetáculo de patinação no gelo com personagens da Disney. A página não traz o horário de sexta, dia 19; há taxas sobre o ingresso.",
    "url": "https://guia.barcelona.cat/es/detall/espectacle-disney-on-ice-vive-tus-suenos_99400616888.html",
-   "source": "Agenda da prefeitura"
+   "source": "Agenda da prefeitura",
+   "featured": true
   },
   {
    "id": "circ-hivern-9barris-peix-daurat",
@@ -1520,14 +1525,15 @@
     "2027-02-15",
     "2027-02-22"
    ],
-   "place": "Museu Picasso, Born",
+   "place": "Museu Picasso, El Born",
    "checked": {
     "date": "2026-12-30",
     "url": "https://museupicassobcn.cat/en/whats-on/exhibition/picasso-and-architecture"
    },
    "text": "Mostra sobre a relação de Picasso com a arquitetura e o espaço, das vistas de cidades e interiores às esculturas vazadas.",
    "url": "https://museupicassobcn.cat/en/whats-on/exhibition/picasso-and-architecture",
-   "source": "Museu Picasso"
+   "source": "Museu Picasso",
+   "featured": true
   },
   {
    "id": "miro-charlotte-perriand",
@@ -1623,7 +1629,8 @@
    },
    "text": "Objetos assírios da coleção do British Museum contam a vida e o reinado de Assurbanípal.",
    "url": "https://mediahub.fundacionlacaixa.org/es/cultura/exposiciones/2026-10-19/rueda-prensa-asurbanipal-caixaforum-barcelona-1791444231-8728.html",
-   "source": "Fundação “la Caixa”"
+   "source": "Fundação “la Caixa”",
+   "featured": true
   },
   {
    "id": "cosmocaixa-tubaroes",
@@ -1631,7 +1638,7 @@
    "type": "exposicoes",
    "from": "2026-10-22",
    "to": "2027-09-26",
-   "place": "CosmoCaixa, Sarrià-Sant Gervasi",
+   "place": "CosmoCaixa, Sarrià",
    "checked": {
     "date": "2026-12-30",
     "url": "https://mediahub.fundacionlacaixa.org/es/cultura/exposiciones/2026-09-01/exposiciones-otono-2026-caixaforum-barcelona-cosmocaixa-8583.html"
@@ -1655,7 +1662,8 @@
    },
    "text": "Primeira individual do artista alemão em Barcelona, com pinturas, esculturas, instalações e livros de artista. Em 1º de janeiro abre às 11h.",
    "url": "https://fundaciocatalunya-lapedrera.com/es/experiencias-expositivas/exposicion-anselm-kiefer",
-   "source": "Fundació Catalunya La Pedrera"
+   "source": "Fundació Catalunya La Pedrera",
+   "featured": true
   },
   {
    "id": "virreina-american-story",
@@ -1994,7 +2002,7 @@
    "type": "exposicoes",
    "from": "2026-12-17",
    "to": "2027-09-12",
-   "place": "Museu Marítim, Drassanes",
+   "place": "Museu Marítim, Raval",
    "checked": {
     "date": "2026-12-30",
     "url": "https://www.mmb.cat/en/exhibitions/maps-and-seas/"
@@ -2043,7 +2051,7 @@
     "2027-01-18",
     "2027-01-25"
    ],
-   "place": "Museu de la Música, L’Auditori",
+   "place": "Museu de la Música, Glòries",
    "price": "entrada do museu: geral 6 €; reduzida 4,50 €",
    "checked": {
     "date": "2026-12-30",
@@ -2069,7 +2077,7 @@
     "2027-02-01",
     "2027-02-08"
    ],
-   "place": "Museu de la Música, L’Auditori",
+   "place": "Museu de la Música, Glòries",
    "price": "entrada do museu: geral 6 €; reduzida 4,50 €",
    "checked": {
     "date": "2026-12-30",
@@ -2166,7 +2174,8 @@
    },
    "text": "Obra de luz do Studio Lemercier na fachada, com música de Maria Arnal. Sessões a cada 30 minutos até as 22h30.",
    "url": "https://contemporary.casabatllo.es/en/news/mapping-casa-batllo-contemporary-announces-joanie-lemercier-juliette-bibasse-and-maria-arnal-as-the-artists-for-the-2027-edition/",
-   "source": "Casa Batlló Contemporary"
+   "source": "Casa Batlló Contemporary",
+   "featured": true
   },
   {
    "id": "palau-any-nou-2027",
@@ -2191,7 +2200,8 @@
    },
    "text": "Valsas e polcas da família Strauss com a Orquestra Simfònica del Vallès. Horários: dia 31 e dia 5 às 12h; dia 1 às 21h; dias 2 e 3 às 18h e 21h; dias 8 e 9 às 18h.",
    "url": "https://www.palaumusica.cat/ca/concert-d-any-nou_1623745",
-   "source": "Palau de la Música Catalana"
+   "source": "Palau de la Música Catalana",
+   "featured": true
   },
   {
    "id": "liceu-boheme-2027",
@@ -2285,7 +2295,8 @@
    },
    "text": "Ópera de Puccini sobre jovens artistas na Paris do século XIX, com elencos que se alternam. Duração aproximada de 2h40.",
    "url": "https://www.liceubarcelona.cat/en/boheme",
-   "source": "Gran Teatre del Liceu"
+   "source": "Gran Teatre del Liceu",
+   "featured": true
   },
   {
    "id": "liceu-pecheurs-de-perles",
@@ -2326,7 +2337,7 @@
    "type": "musica",
    "from": "2027-01-13",
    "to": "2027-01-13",
-   "place": "Jamboree, Plaça Reial",
+   "place": "Jamboree, Barri Gòtic",
    "price": "geral 20 €; sócios 16 €",
    "checked": {
     "date": "2026-12-30",
@@ -2483,7 +2494,8 @@
    },
    "text": "Primeira parte do ciclo O anel do Nibelungo, regida por Jonathan Nott. Duração aproximada de 2h35.",
    "url": "https://www.liceubarcelona.cat/en/das-rheingold",
-   "source": "Gran Teatre del Liceu"
+   "source": "Gran Teatre del Liceu",
+   "featured": true
   },
   {
    "id": "p62-elliott-murphy",
@@ -2557,7 +2569,7 @@
    "type": "musica",
    "from": "2027-02-21",
    "to": "2027-02-21",
-   "place": "Jamboree (Sala 3), Plaça Reial",
+   "place": "Jamboree (Sala 3), Barri Gòtic",
    "price": "geral 25 €",
    "checked": {
     "date": "2026-12-30",
@@ -2573,7 +2585,7 @@
    "type": "musica",
    "from": "2027-02-24",
    "to": "2027-02-27",
-   "place": "Jamboree (Sala 3), Plaça Reial",
+   "place": "Jamboree (Sala 3), Barri Gòtic",
    "price": "geral 25 €",
    "checked": {
     "date": "2026-12-30",
@@ -2708,6 +2720,1559 @@
    "text": "Música cubana ao vivo com Ray Cuza e quinteto, uvas da virada e pista de dança depois do show.",
    "url": "https://www.harlemjazzclub.es/events/2300h-gran-concierto-de-fin-de-ano-con-ray-cuza-y-quinteto-sazonando-de-cuba-musica-cubana-son-bolero-gauracha-uvas-guardarropa-black-music-dance-session-salsa-soul-funk-brasilera-r/",
    "source": "Harlem Jazz Club"
+  },
+  {
+   "id": "toquinho-camilla-faustino",
+   "title": "Toquinho e Camilla Faustino",
+   "type": "musica",
+   "from": "2027-02-05",
+   "to": "2027-02-05",
+   "time": "20h30",
+   "place": "Palau de la Música Catalana, Sant Pere",
+   "price": "de 45 € a 65 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.palaumusica.cat/en/toquinho-and-camilla-faustino_1708972"
+   },
+   "text": "O violonista brasileiro Toquinho celebra 60 anos de carreira ao lado da cantora brasileira Camilla Faustino, dentro do festival Guitar BCN.",
+   "url": "https://www.palaumusica.cat/en/toquinho-and-camilla-faustino_1708972",
+   "source": "Palau de la Música Catalana"
+  },
+  {
+   "id": "jorge-vercillo-2027",
+   "title": "Jorge Vercillo",
+   "type": "musica",
+   "from": "2027-02-23",
+   "to": "2027-02-23",
+   "time": "21h",
+   "place": "Paral·lel 62, Paral·lel",
+   "price": "a partir de 42,20 € mais taxa de gestão",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://paral-lel62.cat/es/programacio/jorge-vercillo-barcelona-parallel62-es/"
+   },
+   "text": "O cantor e compositor brasileiro, do Rio de Janeiro, faz o que a sala anuncia como sua primeira apresentação na Espanha.",
+   "url": "https://paral-lel62.cat/es/programacio/jorge-vercillo-barcelona-parallel62-es/",
+   "source": "Paral·lel 62"
+  },
+  {
+   "id": "dominguinho-2027",
+   "title": "Dominguinho",
+   "type": "musica",
+   "from": "2027-02-25",
+   "to": "2027-02-25",
+   "time": "19h30",
+   "place": "Sant Jordi Club, Montjuïc",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/dominguinho"
+   },
+   "text": "Projeto dos brasileiros João Gomes, Mestrinho e Jota.pê, de volta a Barcelona.",
+   "url": "https://palausantjordi.barcelona/es/dominguinho",
+   "source": "Palau Sant Jordi"
+  },
+  {
+   "id": "elba-ramalho-2027",
+   "title": "Elba Ramalho",
+   "type": "musica",
+   "from": "2027-04-28",
+   "to": "2027-04-28",
+   "time": "19h30",
+   "place": "La (2) de Apolo, Paral·lel",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.sala-apolo.com/es/evento/elba-ramalho-20270428-7476"
+   },
+   "text": "A cantora brasileira, referência do forró, do baião e de outros ritmos do Nordeste, se apresenta na sala menor do Apolo.",
+   "url": "https://www.sala-apolo.com/es/evento/elba-ramalho-20270428-7476",
+   "source": "Sala Apolo"
+  },
+  {
+   "id": "zeca-pagodinho-2027",
+   "title": "Zeca Pagodinho: 40 anos",
+   "type": "musica",
+   "from": "2027-06-11",
+   "to": "2027-06-11",
+   "time": "21h",
+   "place": "Razzmatazz (Sala 1), Poblenou",
+   "price": "44 € antecipado, mais taxas",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.salarazzmatazz.com/agenda/11-06-2027-zeca-pagodinho/"
+   },
+   "text": "O sambista brasileiro traz à Europa o espetáculo que celebra 40 anos de carreira.",
+   "url": "https://www.salarazzmatazz.com/agenda/11-06-2027-zeca-pagodinho/",
+   "source": "Sala Razzmatazz",
+   "featured": true
+  },
+  {
+   "id": "tini-futttura-2027",
+   "title": "Tini: Futttura Tour",
+   "type": "musica",
+   "from": "2027-01-22",
+   "to": "2027-01-24",
+   "dates": [
+    "2027-01-22",
+    "2027-01-23",
+    "2027-01-24"
+   ],
+   "time": "20h",
+   "place": "Palau Sant Jordi, Montjuïc",
+   "sessions": [
+    {
+     "date": "2027-01-22",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-23",
+     "time": "20h"
+    },
+    {
+     "date": "2027-01-24",
+     "time": "20h"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/tini-0"
+   },
+   "text": "A cantora argentina apresenta a turnê Futttura em três noites.",
+   "url": "https://palausantjordi.barcelona/es/tini-0",
+   "source": "Palau Sant Jordi"
+  },
+  {
+   "id": "aespa-2027",
+   "title": "aespa",
+   "type": "musica",
+   "from": "2027-01-31",
+   "to": "2027-01-31",
+   "time": "20h",
+   "place": "Palau Sant Jordi, Montjuïc",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/aespa"
+   },
+   "text": "Show do grupo feminino de K-pop.",
+   "url": "https://palausantjordi.barcelona/es/aespa",
+   "source": "Palau Sant Jordi"
+  },
+  {
+   "id": "scorpions-2027",
+   "title": "Scorpions",
+   "type": "musica",
+   "from": "2027-04-29",
+   "to": "2027-04-29",
+   "time": "19h",
+   "place": "Palau Sant Jordi, Montjuïc",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/scorpions"
+   },
+   "text": "A banda alemã de rock, formada em 1965, em turnê.",
+   "url": "https://palausantjordi.barcelona/es/scorpions",
+   "source": "Palau Sant Jordi"
+  },
+  {
+   "id": "olivia-rodrigo-2027",
+   "title": "Olivia Rodrigo: The Unraveled Tour",
+   "type": "musica",
+   "from": "2027-05-01",
+   "to": "2027-05-06",
+   "dates": [
+    "2027-05-01",
+    "2027-05-02",
+    "2027-05-05",
+    "2027-05-06"
+   ],
+   "time": "20h30",
+   "place": "Palau Sant Jordi, Montjuïc",
+   "sessions": [
+    {
+     "date": "2027-05-01",
+     "time": "20h30"
+    },
+    {
+     "date": "2027-05-02",
+     "time": "20h30"
+    },
+    {
+     "date": "2027-05-05",
+     "time": "20h30"
+    },
+    {
+     "date": "2027-05-06",
+     "time": "20h30"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/olivia-rodrigo-1-2-5-y-6-de-mayo"
+   },
+   "text": "A cantora norte-americana faz quatro noites em Barcelona.",
+   "url": "https://palausantjordi.barcelona/es/olivia-rodrigo-1-2-5-y-6-de-mayo",
+   "source": "Palau Sant Jordi",
+   "featured": true
+  },
+  {
+   "id": "hans-zimmer-2027",
+   "title": "The World of Hans Zimmer: A New Dimension",
+   "type": "musica",
+   "from": "2027-05-08",
+   "to": "2027-05-08",
+   "time": "20h",
+   "place": "Palau Sant Jordi, Montjuïc",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/world-hans-zimmer-2027"
+   },
+   "text": "Concerto com uma seleção de trilhas de cinema do compositor Hans Zimmer.",
+   "url": "https://palausantjordi.barcelona/es/world-hans-zimmer-2027",
+   "source": "Palau Sant Jordi"
+  },
+  {
+   "id": "u2-barcelona-2027",
+   "title": "U2",
+   "type": "musica",
+   "from": "2027-05-13",
+   "to": "2027-05-17",
+   "dates": [
+    "2027-05-13",
+    "2027-05-15",
+    "2027-05-17"
+   ],
+   "time": "20h30",
+   "place": "Estadi Olímpic Lluís Companys, Montjuïc",
+   "sessions": [
+    {
+     "date": "2027-05-13",
+     "time": "20h30"
+    },
+    {
+     "date": "2027-05-15",
+     "time": "20h30"
+    },
+    {
+     "date": "2027-05-17",
+     "time": "20h30"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/u2-carnaval-de-luz-presents"
+   },
+   "text": "A banda irlandesa traz a Barcelona sua turnê mundial de estádios, em três noites.",
+   "url": "https://palausantjordi.barcelona/es/u2-carnaval-de-luz-presents",
+   "source": "Palau Sant Jordi",
+   "featured": true
+  },
+  {
+   "id": "gracie-abrams-2027",
+   "title": "Gracie Abrams",
+   "type": "musica",
+   "from": "2027-05-27",
+   "to": "2027-05-28",
+   "dates": [
+    "2027-05-27",
+    "2027-05-28"
+   ],
+   "time": "21h",
+   "place": "Palau Sant Jordi, Montjuïc",
+   "sessions": [
+    {
+     "date": "2027-05-27",
+     "time": "21h"
+    },
+    {
+     "date": "2027-05-28",
+     "time": "21h"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/gracie-abrams"
+   },
+   "text": "A cantora norte-americana apresenta a turnê The Look at My Life.",
+   "url": "https://palausantjordi.barcelona/es/gracie-abrams",
+   "source": "Palau Sant Jordi"
+  },
+  {
+   "id": "quevedo-2027",
+   "title": "Quevedo: El Baifo Tour",
+   "type": "musica",
+   "from": "2027-05-31",
+   "to": "2027-07-07",
+   "dates": [
+    "2027-05-31",
+    "2027-06-01",
+    "2027-07-01",
+    "2027-07-02",
+    "2027-07-03",
+    "2027-07-05",
+    "2027-07-06",
+    "2027-07-07"
+   ],
+   "time": "20h30",
+   "place": "Palau Sant Jordi, Montjuïc",
+   "sessions": [
+    {
+     "date": "2027-05-31",
+     "time": "20h30"
+    },
+    {
+     "date": "2027-06-01",
+     "time": "20h30"
+    },
+    {
+     "date": "2027-07-01",
+     "time": "20h30"
+    },
+    {
+     "date": "2027-07-02",
+     "time": "20h30"
+    },
+    {
+     "date": "2027-07-03",
+     "time": "20h30"
+    },
+    {
+     "date": "2027-07-05",
+     "time": "20h30"
+    },
+    {
+     "date": "2027-07-06",
+     "time": "20h30"
+    },
+    {
+     "date": "2027-07-07",
+     "time": "20h30"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/quevedo"
+   },
+   "text": "O cantor espanhol das Canárias, um dos nomes da música urbana, faz oito noites.",
+   "url": "https://palausantjordi.barcelona/es/quevedo",
+   "source": "Palau Sant Jordi",
+   "featured": true
+  },
+  {
+   "id": "karol-g-2027",
+   "title": "Karol G: Viajando por el Mundo Tropitour",
+   "type": "musica",
+   "from": "2027-06-03",
+   "to": "2027-06-04",
+   "dates": [
+    "2027-06-03",
+    "2027-06-04"
+   ],
+   "time": "20h",
+   "place": "Estadi Olímpic Lluís Companys, Montjuïc",
+   "sessions": [
+    {
+     "date": "2027-06-03",
+     "time": "20h"
+    },
+    {
+     "date": "2027-06-04",
+     "time": "20h"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/karol-g"
+   },
+   "text": "A cantora colombiana leva sua turnê de estádios a Montjuïc.",
+   "url": "https://palausantjordi.barcelona/es/karol-g",
+   "source": "Palau Sant Jordi",
+   "featured": true
+  },
+  {
+   "id": "david-bisbal-2027",
+   "title": "David Bisbal: Tour Eternos",
+   "type": "musica",
+   "from": "2027-06-11",
+   "to": "2027-06-11",
+   "time": "21h",
+   "place": "Palau Sant Jordi, Montjuïc",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/david-bisbal-0"
+   },
+   "text": "Show do cantor espanhol de pop.",
+   "url": "https://palausantjordi.barcelona/es/david-bisbal-0",
+   "source": "Palau Sant Jordi"
+  },
+  {
+   "id": "estopa-2027",
+   "title": "Estopa: La gira de La MKT",
+   "type": "musica",
+   "from": "2027-06-18",
+   "to": "2027-06-20",
+   "dates": [
+    "2027-06-18",
+    "2027-06-20"
+   ],
+   "time": "20h30",
+   "place": "Estadi Olímpic Lluís Companys, Montjuïc",
+   "sessions": [
+    {
+     "date": "2027-06-18",
+     "time": "20h30",
+     "status": "lotado"
+    },
+    {
+     "date": "2027-06-20",
+     "time": "20h30"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/estopa-0"
+   },
+   "text": "A dupla de rumba-rock de Cornellà toca em casa. A sessão do dia 18 aparece como esgotada.",
+   "url": "https://palausantjordi.barcelona/es/estopa-0",
+   "source": "Palau Sant Jordi",
+   "featured": true
+  },
+  {
+   "id": "oasis-live-27",
+   "title": "Oasis Live ’27",
+   "type": "musica",
+   "from": "2027-07-10",
+   "to": "2027-07-11",
+   "dates": [
+    "2027-07-10",
+    "2027-07-11"
+   ],
+   "time": "20h30",
+   "place": "Estadi Olímpic Lluís Companys, Montjuïc",
+   "status": "lotado",
+   "sessions": [
+    {
+     "date": "2027-07-10",
+     "time": "20h30"
+    },
+    {
+     "date": "2027-07-11",
+     "time": "20h30"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/oasis-live-27"
+   },
+   "text": "A banda britânica em duas noites, anunciadas como esgotadas.",
+   "url": "https://palausantjordi.barcelona/es/oasis-live-27",
+   "source": "Palau Sant Jordi",
+   "featured": true
+  },
+  {
+   "id": "stray-kids-2027",
+   "title": "Stray Kids",
+   "type": "musica",
+   "from": "2027-07-24",
+   "to": "2027-07-24",
+   "time": "19h30",
+   "place": "Estadi Olímpic Lluís Companys, Montjuïc",
+   "status": "lotado",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://palausantjordi.barcelona/es/stray-kids"
+   },
+   "text": "Show do grupo sul-coreano de K-pop, anunciado como esgotado.",
+   "url": "https://palausantjordi.barcelona/es/stray-kids",
+   "source": "Palau Sant Jordi"
+  },
+  {
+   "id": "primavera-sound-2027",
+   "title": "Primavera Sound Barcelona 2027",
+   "type": "musica",
+   "from": "2027-06-02",
+   "to": "2027-06-06",
+   "place": "Parc del Fòrum, Fòrum",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.primaverasound.com/es/barcelona"
+   },
+   "text": "Grande festival de música à beira-mar, com Massive Attack, Phoebe Bridgers, The Chemical Brothers, Doechii e Robyn no cartaz. Os dias principais são de 3 a 5 de junho.",
+   "url": "https://www.primaverasound.com/es/barcelona",
+   "source": "Primavera Sound",
+   "featured": true
+  },
+  {
+   "id": "sonar-2027",
+   "title": "Sónar 2027",
+   "type": "musica",
+   "from": "2027-06-17",
+   "to": "2027-06-19",
+   "place": "Fira Gran Via, L’Hospitalet de Llobregat",
+   "price": "passes a partir de 135 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://sonar.es/es"
+   },
+   "text": "Festival de música eletrônica e cultura digital, com Carl Cox, Peggy Gou, Bonobo e Jessie Ware entre os nomes anunciados. As noites são na Fira Gran Via; o programa de dia tem outra sede, na página oficial.",
+   "url": "https://sonar.es/es",
+   "source": "Sónar",
+   "featured": true
+  },
+  {
+   "id": "barcelona-rock-fest-2027",
+   "title": "Barcelona Rock Fest 2027",
+   "type": "musica",
+   "from": "2027-07-01",
+   "to": "2027-07-04",
+   "place": "Parc de Can Zam, Santa Coloma de Gramenet",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelonarockfest.com/"
+   },
+   "text": "Quatro dias de rock e metal, com Mötley Crüe, Alice Cooper, Saxon e Kreator no cartaz.",
+   "url": "https://www.barcelonarockfest.com/",
+   "source": "Barcelona Rock Fest"
+  },
+  {
+   "id": "cruilla-2027",
+   "title": "Festival Cruïlla 2027",
+   "type": "musica",
+   "from": "2027-07-07",
+   "to": "2027-07-10",
+   "place": "Parc del Fòrum, Fòrum",
+   "price": "de 55 € a 130 €, mais taxas",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.cruillabarcelona.cat/es/tickets/"
+   },
+   "text": "Festival com música, comédia e artes, com Jungle, Daniel Caesar, Jorge Drexler e Hot Chip no cartaz.",
+   "url": "https://www.cruillabarcelona.cat/es/",
+   "source": "Festival Cruïlla"
+  },
+  {
+   "id": "share-festival-2027",
+   "title": "Share Festival 2027",
+   "type": "musica",
+   "from": "2027-07-23",
+   "to": "2027-07-25",
+   "place": "Parc del Fòrum, Fòrum",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://sharefestival.org/"
+   },
+   "text": "Festival de música urbana e latina, com Ozuna, Saiko e Trueno entre os anunciados.",
+   "url": "https://sharefestival.org/",
+   "source": "Share Festival"
+  },
+  {
+   "id": "mamma-mia-tivoli",
+   "title": "Mamma Mia!, o musical",
+   "type": "teatro",
+   "from": "2026-12-30",
+   "to": "2027-02-28",
+   "place": "Teatre Tívoli, Eixample",
+   "price": "a partir de 18,45 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.balanaenviu.com/es/espectaculo/mamma-mia"
+   },
+   "text": "O musical com canções do ABBA, em espanhol. Há sessões só em dias certos; o período é o do calendário de vendas publicado.",
+   "url": "https://www.balanaenviu.com/es/espectaculo/mamma-mia",
+   "source": "Balañá en viu",
+   "featured": true
+  },
+  {
+   "id": "cabaret-coliseum",
+   "title": "Cabaret",
+   "type": "teatro",
+   "from": "2027-02-10",
+   "to": "2027-04-11",
+   "place": "Teatre Coliseum, Eixample",
+   "price": "a partir de 27,20 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.balanaenviu.com/es/espectaculo/cabaret"
+   },
+   "text": "O musical de Kander e Ebb ambientado no Kit Kat Klub, em espanhol. Há sessões só em dias certos.",
+   "url": "https://www.balanaenviu.com/es/espectaculo/cabaret",
+   "source": "Balañá en viu"
+  },
+  {
+   "id": "germans-de-sang-condal",
+   "title": "Germans de sang",
+   "type": "teatro",
+   "from": "2027-02-12",
+   "to": "2027-03-21",
+   "place": "Teatre Condal, Paral·lel",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.teatrecondal.cat/ca/ex/germans-de-sang/"
+   },
+   "text": "Versão em catalão do musical Blood Brothers, de Willy Russell, sobre gêmeos separados ao nascer. Há sessões só em dias certos.",
+   "url": "https://www.teatrecondal.cat/ca/ex/germans-de-sang/",
+   "source": "Teatre Condal"
+  },
+  {
+   "id": "busco-pis-apolo",
+   "title": "Busco pis!",
+   "type": "teatro",
+   "from": "2027-01-01",
+   "to": "2027-01-22",
+   "dates": [
+    "2027-01-01",
+    "2027-01-08",
+    "2027-01-15",
+    "2027-01-22"
+   ],
+   "time": "22h30",
+   "place": "Teatre Apolo, Paral·lel",
+   "price": "a partir de 20 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://teatreapolo.com/cartelera/busco-pis/"
+   },
+   "text": "Comédia musical em catalão sobre a procura de apartamento, às sextas-feiras.",
+   "url": "https://teatreapolo.com/cartelera/busco-pis/",
+   "source": "Teatre Apolo"
+  },
+  {
+   "id": "cursa-nassos-2026",
+   "title": "Cursa dels Nassos",
+   "type": "arlivre",
+   "from": "2026-12-31",
+   "to": "2026-12-31",
+   "time": "17h15",
+   "place": "Carrer de Selva de Mar, Poblenou",
+   "price": "18,50 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://cursadenassos.barcelona/ca/la-cursa/reglament2"
+   },
+   "text": "Corrida popular de 10 km que encerra o ano esportivo da cidade, com largada e chegada no Poblenou. A inscrição é paga; confira na página oficial se ainda há vagas.",
+   "url": "https://cursadenassos.barcelona/ca",
+   "source": "Ajuntament de Barcelona"
+  },
+  {
+   "id": "cursa-sant-antoni-2027",
+   "title": "Cursa Moritz Sant Antoni",
+   "type": "arlivre",
+   "from": "2027-01-31",
+   "to": "2027-01-31",
+   "time": "9h",
+   "place": "Floridablanca com Borrell, Sant Antoni",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://cursasantantoni.cat/inscripcions/"
+   },
+   "text": "Uma das corridas populares pioneiras de Barcelona, com 10 km, 5 km, milha e provas infantis. As inscrições dos 10 km vão até 27 de janeiro ou até completar 5.000 inscritos.",
+   "url": "https://cursasantantoni.cat/10k/",
+   "source": "Cursa Moritz Sant Antoni"
+  },
+  {
+   "id": "mitja-marato-barcelona-2027",
+   "title": "Meia Maratona de Barcelona",
+   "type": "arlivre",
+   "from": "2027-02-14",
+   "to": "2027-02-14",
+   "time": "8h30",
+   "place": "Ruas de Barcelona",
+   "price": "Grátis para quem assiste na rua",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.mitjamarato.barcelona/soc-corredor-a/reglament/"
+   },
+   "text": "A meia maratona da cidade, para acompanhar na rua. As inscrições estão encerradas: os 40.000 dorsais se esgotaram.",
+   "url": "https://www.mitjamarato.barcelona/",
+   "source": "Ajuntament de Barcelona e RPM Sports",
+   "featured": true
+  },
+  {
+   "id": "marato-barcelona-2027",
+   "title": "Maratona de Barcelona",
+   "type": "arlivre",
+   "from": "2027-03-14",
+   "to": "2027-03-14",
+   "time": "8h30",
+   "place": "Ruas de Barcelona",
+   "price": "Grátis para quem assiste na rua",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://zurichmaratobarcelona.es/soc-corredor-a/reglament/"
+   },
+   "text": "Os 42 km passam pelas principais avenidas da cidade. A página oficial mostra lista de espera para novas inscrições.",
+   "url": "https://zurichmaratobarcelona.es/",
+   "source": "Ajuntament de Barcelona e RPM Sports",
+   "featured": true
+  },
+  {
+   "id": "barcelona-open-godo-2027",
+   "title": "Barcelona Open Banc Sabadell (Trofeu Comte de Godó)",
+   "type": "arlivre",
+   "from": "2027-04-10",
+   "to": "2027-04-18",
+   "place": "Real Club de Tenis Barcelona, Pedralbes",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelonaopenbancsabadell.com/tickets-info"
+   },
+   "text": "Torneio ATP 500 de tênis, em sua 74ª edição. O preço varia conforme a procura e a venda oficial é só pela página do torneio.",
+   "url": "https://www.barcelonaopenbancsabadell.com/tickets-info",
+   "source": "Barcelona Open Banc Sabadell",
+   "featured": true
+  },
+  {
+   "id": "volta-catalunya-2027",
+   "title": "Volta Ciclista a Catalunya",
+   "type": "arlivre",
+   "from": "2027-03-22",
+   "to": "2027-03-28",
+   "place": "Catalunha (etapas em várias cidades)",
+   "price": "Grátis para quem assiste na rua",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.voltacatalunya.cat/ca"
+   },
+   "text": "Uma das grandes provas de ciclismo de estrada, para ver passar de graça. O percurso detalhado de 2027, incluindo Barcelona, ainda não está na página oficial.",
+   "url": "https://www.voltacatalunya.cat/ca",
+   "source": "Volta Ciclista a Catalunya",
+   "city": "Catalunha"
+  },
+  {
+   "id": "elms-4h-barcelona-2027",
+   "title": "4 Horas de Barcelona (European Le Mans Series)",
+   "type": "arlivre",
+   "from": "2027-03-13",
+   "to": "2027-03-14",
+   "place": "Circuit de Barcelona-Catalunya, Montmeló",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.circuitcat.com/es/eventos/european-le-mans-series-2027/"
+   },
+   "text": "Abertura da temporada europeia de resistência, com protótipos e carros GT.",
+   "url": "https://www.circuitcat.com/es/eventos/european-le-mans-series-2027/",
+   "source": "Circuit de Barcelona-Catalunya",
+   "city": "Montmeló"
+  },
+  {
+   "id": "motogp-catalunya-2027",
+   "title": "MotoGP: Grande Prêmio da Catalunha",
+   "type": "arlivre",
+   "from": "2027-06-11",
+   "to": "2027-06-13",
+   "place": "Circuit de Barcelona-Catalunya, Montmeló",
+   "price": "a partir de 39 € (um dia)",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://catalunyamotogp.circuitcat.com/"
+   },
+   "text": "Fim de semana do Mundial de motovelocidade, a cerca de meia hora de Barcelona. Os ingressos já estão à venda.",
+   "url": "https://catalunyamotogp.circuitcat.com/",
+   "source": "Circuit de Barcelona-Catalunya",
+   "featured": true,
+   "city": "Montmeló"
+  },
+  {
+   "id": "mwc-barcelona-2027",
+   "title": "Mobile World Congress (MWC27)",
+   "type": "feiras",
+   "from": "2027-03-01",
+   "to": "2027-03-04",
+   "place": "Fira Gran Via, L’Hospitalet de Llobregat",
+   "price": "a partir de 890 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.mwcbarcelona.com/passes"
+   },
+   "text": "A maior feira mundial de conectividade e telefonia móvel. É um evento profissional, com ingresso caro, e lota hotéis na cidade.",
+   "url": "https://www.mwcbarcelona.com/",
+   "source": "GSMA",
+   "featured": true
+  },
+  {
+   "id": "4yfn-barcelona-2027",
+   "title": "4YFN, o encontro de startups do MWC",
+   "type": "feiras",
+   "from": "2027-03-01",
+   "to": "2027-03-04",
+   "place": "Fira Gran Via, L’Hospitalet de Llobregat",
+   "price": "a partir de 399 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.4yfn.com/passes"
+   },
+   "text": "Evento profissional de startups e investidores, realizado junto com o MWC.",
+   "url": "https://www.4yfn.com/",
+   "source": "GSMA"
+  },
+  {
+   "id": "barcelona-wine-week-2027",
+   "title": "Barcelona Wine Week",
+   "type": "comida",
+   "from": "2027-02-08",
+   "to": "2027-02-10",
+   "place": "Fira de Montjuïc",
+   "price": "40 € por dia",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelonawineweek.com/compra-tu-entrada/"
+   },
+   "text": "Salão dedicado ao vinho espanhol de qualidade, voltado ao setor, com degustações e palestras.",
+   "url": "https://www.barcelonawineweek.com/",
+   "source": "Fira de Barcelona"
+  },
+  {
+   "id": "b-travel-2027",
+   "title": "B-Travel, salão de turismo",
+   "type": "feiras",
+   "from": "2027-03-12",
+   "to": "2027-03-14",
+   "place": "Fira de Montjuïc",
+   "price": "8 € online; 10 € na bilheteria",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.b-travel.com/visitar/entradas/"
+   },
+   "text": "Feira de viagens aberta ao público, com destinos, atividades e ofertas. Há também uma área profissional em 11 e 12 de março.",
+   "url": "https://www.b-travel.com/",
+   "source": "Fira de Barcelona"
+  },
+  {
+   "id": "automobile-barcelona-2027",
+   "title": "Salão do Automóvel de Barcelona",
+   "type": "feiras",
+   "from": "2027-04-10",
+   "to": "2027-04-18",
+   "place": "Fira Gran Via, L’Hospitalet de Llobregat",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.automobilebarcelona.com/visitante/"
+   },
+   "text": "O salão do automóvel muda para o recinto da Gran Via, com lançamentos e test drive. Os dias 8 e 9 são só para profissionais e imprensa. Abre das 11h às 20h nos dias úteis e das 10h às 20h no fim de semana.",
+   "url": "https://www.automobilebarcelona.com/visitante/",
+   "source": "Fira de Barcelona",
+   "featured": true
+  },
+  {
+   "id": "comic-barcelona-2027",
+   "title": "Comic Barcelona (Salão do Quadrinho)",
+   "type": "feiras",
+   "from": "2027-05-07",
+   "to": "2027-05-09",
+   "time": "10h–20h",
+   "place": "Fira de Montjuïc",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.comic-barcelona.com/es/info.cfm"
+   },
+   "text": "Salão de quadrinhos com exposições, autores e lojas. Os preços publicados ainda são da edição anterior.",
+   "url": "https://www.comic-barcelona.com/es/info.cfm",
+   "source": "FICOMIC"
+  },
+  {
+   "id": "santa-eulalia-2027",
+   "title": "Santa Eulàlia, a festa de inverno da cidade",
+   "type": "festas",
+   "from": "2027-02-12",
+   "to": "2027-02-12",
+   "place": "Plaça de Sant Jaume e Ciutat Vella",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/culturapopular/ca/festes-i-tradicions/festes-de-santa-eulalia"
+   },
+   "text": "Dia da copadroeira de Barcelona, com gigantes, sardanas e outras tradições em torno de 12 de fevereiro. O programa de 2027 ainda não foi publicado.",
+   "url": "https://www.barcelona.cat/culturapopular/ca/festes-i-tradicions/festes-de-santa-eulalia",
+   "source": "Ajuntament de Barcelona",
+   "featured": true
+  },
+  {
+   "id": "sant-jordi-2027",
+   "title": "Sant Jordi, o dia dos livros e das rosas",
+   "type": "festas",
+   "from": "2027-04-23",
+   "to": "2027-04-23",
+   "place": "Ruas do centro e do Eixample",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/culturapopular/ca/festes-i-tradicions/sant-jordi"
+   },
+   "text": "Todo 23 de abril as ruas se enchem de bancas de livros e rosas. O programa de 2027 sai perto da data.",
+   "url": "https://www.barcelona.cat/culturapopular/ca/festes-i-tradicions/sant-jordi",
+   "source": "Ajuntament de Barcelona",
+   "featured": true
+  },
+  {
+   "id": "revetlla-sant-joan-2027",
+   "title": "Noite de Sant Joan",
+   "type": "festas",
+   "from": "2027-06-23",
+   "to": "2027-06-23",
+   "place": "Plaça de Sant Jaume e praias da cidade",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/culturapopular/ca/noticia/infobarcelonacala-nit-de-sant-joan-torna-a-encendre-barcelona_1647015"
+   },
+   "text": "A noite mais curta do ano, com a chegada da Flama del Canigó, fogueiras e fogos pela cidade. O programa de 2027 ainda não foi publicado.",
+   "url": "https://www.barcelona.cat/culturapopular/ca/noticia/infobarcelonacala-nit-de-sant-joan-torna-a-encendre-barcelona_1647015",
+   "source": "Ajuntament de Barcelona"
+  },
+  {
+   "id": "biennal-ciutat-ciencia-2027",
+   "title": "Bienal Cidade e Ciência",
+   "type": "festas",
+   "from": "2027-02-23",
+   "to": "2027-02-28",
+   "place": "Várias sedes da cidade",
+   "price": "Grátis",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.barcelona.cat/biennalartsdigitals/en/more-biennal/city-and-science-biennial-2027"
+   },
+   "text": "Quinta edição da bienal de divulgação científica, com atividades gratuitas em catalão, espanhol e inglês.",
+   "url": "https://www.barcelona.cat/biennalartsdigitals/en/more-biennal/city-and-science-biennial-2027",
+   "source": "Ajuntament de Barcelona"
+  },
+  {
+   "id": "bcn-film-fest-2027",
+   "title": "BCN Film Fest",
+   "type": "cinema",
+   "from": "2027-04-15",
+   "to": "2027-04-22",
+   "place": "Cinemes Verdi e outras salas, Gràcia",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.bcnfilmfest.com/ca/node/3020"
+   },
+   "text": "Festival internacional de cinema de Barcelona na semana de Sant Jordi, em sua 11ª edição. Os ingressos começam a ser vendidos em 1º de abril.",
+   "url": "https://www.bcnfilmfest.com/ca",
+   "source": "BCN Film Fest"
+  },
+  {
+   "id": "filmoteca-claire-denis-2027",
+   "title": "Ciclo Claire Denis na Filmoteca",
+   "type": "cinema",
+   "from": "2027-01-10",
+   "to": "2027-02-16",
+   "place": "Filmoteca de Catalunya, Raval",
+   "price": "4 € por sessão",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.filmoteca.cat/web/ca/cicle/claire-denis"
+   },
+   "text": "Retrospectiva da cineasta francesa, autora de Beau travail.",
+   "url": "https://www.filmoteca.cat/web/ca/cicle/claire-denis",
+   "source": "Filmoteca de Catalunya"
+  },
+  {
+   "id": "filmoteca-asta-nielsen-2027",
+   "title": "Ciclo Asta Nielsen na Filmoteca",
+   "type": "cinema",
+   "from": "2027-01-20",
+   "to": "2027-06-30",
+   "place": "Filmoteca de Catalunya, Raval",
+   "price": "4 € por sessão",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.filmoteca.cat/web/ca/cicle/asta-nielsen"
+   },
+   "text": "Retrospectiva de uma das primeiras estrelas do cinema mudo, a começar por Hamlet, de 1921.",
+   "url": "https://www.filmoteca.cat/web/ca/cicle/asta-nielsen",
+   "source": "Filmoteca de Catalunya"
+  },
+  {
+   "id": "filmoteca-jacques-tati",
+   "title": "Ciclo Jacques Tati na Filmoteca",
+   "type": "cinema",
+   "from": "2026-12-30",
+   "to": "2027-01-12",
+   "place": "Filmoteca de Catalunya, Raval",
+   "price": "4 € por sessão",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.filmoteca.cat/web/ca/cicle/jacques-tati"
+   },
+   "text": "As comédias de Tati, com quase nada de diálogo, boas para quem não fala catalão nem espanhol.",
+   "url": "https://www.filmoteca.cat/web/ca/cicle/jacques-tati",
+   "source": "Filmoteca de Catalunya"
+  },
+  {
+   "id": "reis-girona-2027",
+   "title": "Cavalcada de Reis de Girona",
+   "type": "festas",
+   "from": "2027-01-05",
+   "to": "2027-01-05",
+   "time": "18h–20h",
+   "place": "Do Camp de Mart (Parc de la Devesa) à Plaça U d’Octubre, Girona",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://web.girona.cat/nadal/reis/cavalcada"
+   },
+   "text": "Os Reis montam acampamento no Parc de la Devesa das 16h às 18h e depois desfilam pelo centro, primeiro em carros e no trecho final a pé.",
+   "url": "https://web.girona.cat/nadal/reis/cavalcada",
+   "source": "Ajuntament de Girona",
+   "city": "Girona"
+  },
+  {
+   "id": "reis-tarragona-2027",
+   "title": "Chegada e Cavalcada de Reis de Tarragona",
+   "type": "festas",
+   "from": "2027-01-05",
+   "to": "2027-01-05",
+   "time": "a partir das 18h15",
+   "place": "Do bairro do Serrallo ao centro, Tarragona",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://inscripcions.tarragona.cat/ca/cavalcada-2027-inscripcio-de-joves-per-a-lacompanyament-reial"
+   },
+   "text": "Os Reis chegam de barco ao porto do Serrallo, com fogos, e seguem em carros alegóricos pelas ruas da cidade. A chegada é às 18h15 e o desfile começa às 19h.",
+   "url": "https://agenda.tarragona.cat/agenda/arribada-cavalcada-reis-dorient-tarragona?UID=f62079df-5bd6-4be0-be30-a51314647148",
+   "source": "Ajuntament de Tarragona",
+   "featured": true,
+   "city": "Tarragona"
+  },
+  {
+   "id": "reis-sitges-2027",
+   "title": "Cavalcada de Reis de Sitges",
+   "type": "festas",
+   "from": "2027-01-05",
+   "to": "2027-01-05",
+   "time": "a partir das 17h",
+   "place": "Da Plaça de la Fragata à Plaça de l’Ajuntament, Sitges",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.visitsitges.com/en/agenda/cabalgata-de-los-reyes-magos-sitges-2027/"
+   },
+   "text": "O cortejo sai da beira-mar e percorre o centro até a prefeitura, onde os Reis recebem as chaves da cidade.",
+   "url": "https://www.visitsitges.com/en/agenda/cabalgata-de-los-reyes-magos-sitges-2027/",
+   "source": "Turismo de Sitges",
+   "city": "Sitges"
+  },
+  {
+   "id": "reis-vilanova-2027",
+   "title": "Cavalcada de Reis de Vilanova i la Geltrú",
+   "type": "festas",
+   "from": "2027-01-05",
+   "to": "2027-01-05",
+   "place": "Centro histórico, Vilanova i la Geltrú",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.vilanovaturisme.cat/que_fer/calendari_festiu"
+   },
+   "text": "Desfile dos Reis pelo centro, com música ao vivo, até a Plaça de la Vila.",
+   "url": "https://www.vilanovaturisme.cat/que_fer/calendari_festiu",
+   "source": "Turismo de Vilanova i la Geltrú",
+   "city": "Vilanova i la Geltrú"
+  },
+  {
+   "id": "mitja-marato-sitges-2027",
+   "title": "Meia maratona de Sitges",
+   "type": "arlivre",
+   "from": "2027-01-10",
+   "to": "2027-01-10",
+   "time": "9h–12h",
+   "place": "Ruas do município, Sitges",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.visitsitges.com/en/agenda/43-a-media-maraton-y-15-o-cuarto-de-maraton-sitges-2027/"
+   },
+   "text": "43ª edição da meia maratona, com uma prova de 10 km no mesmo dia e corridas infantis e adaptadas na véspera.",
+   "url": "https://www.visitsitges.com/en/agenda/43-a-media-maraton-y-15-o-cuarto-de-maraton-sitges-2027/",
+   "source": "Turismo de Sitges",
+   "city": "Sitges"
+  },
+  {
+   "id": "tres-tombs-valls-2027",
+   "title": "Tres Tombs de Valls",
+   "type": "festas",
+   "from": "2027-01-08",
+   "to": "2027-01-10",
+   "place": "Centro histórico, Valls",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.valls.cat/la-ciutat/noticies/8254-valls-celebrara-els-populars-tres-tombs-commemorant-els-40-anys-del-mitic-carro-gran"
+   },
+   "text": "Festa de Sant Antoni com desfile de cavalos e carros agrícolas históricos e bênção dos animais. A festa vai de 8 a 10 de janeiro; o desfile é no domingo, 10, a partir das 11h30.",
+   "url": "https://www.valls.cat/la-ciutat/noticies/8254-valls-celebrara-els-populars-tres-tombs-commemorant-els-40-anys-del-mitic-carro-gran",
+   "source": "Ajuntament de Valls",
+   "city": "Valls"
+  },
+  {
+   "id": "tres-tombs-vilanova-2027",
+   "title": "Tres Tombs e festa de inverno de Vilanova",
+   "type": "festas",
+   "from": "2027-01-09",
+   "to": "2027-01-17",
+   "dates": [
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-16",
+    "2027-01-17"
+   ],
+   "place": "Rambla e centro, Vilanova i la Geltrú",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.vilanova.cat/noticies/detall?id=99998826"
+   },
+   "text": "Cortejos, bailes e correfoc; no dia 17, cavalos e carruagens são benzidos e desfilam pela cidade. No dia 17, a concentração é às 11h e a bênção às 12h.",
+   "url": "https://www.vilanova.cat/noticies/detall?id=99998826",
+   "source": "Ajuntament de Vilanova i la Geltrú",
+   "city": "Vilanova i la Geltrú"
+  },
+  {
+   "id": "calcotada-valls-2027",
+   "title": "Gran Festa de la Calçotada de Valls",
+   "type": "comida",
+   "from": "2027-01-31",
+   "to": "2027-01-31",
+   "place": "Centro histórico, Valls",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://festacalcotadavalls.cat/premsa/es-presenta-la-45a-gran-festa-de-la-calcotada/"
+   },
+   "text": "A festa do calçot na cidade onde a tradição nasceu, com degustação e concursos.",
+   "url": "https://festacalcotadavalls.cat/premsa/es-presenta-la-45a-gran-festa-de-la-calcotada/",
+   "source": "Cambra de Comerç de Valls",
+   "featured": true,
+   "city": "Valls"
+  },
+  {
+   "id": "candelera-molins-2027",
+   "title": "Fira de la Candelera",
+   "type": "feiras",
+   "from": "2027-02-05",
+   "to": "2027-02-07",
+   "place": "Centro, Molins de Rei",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.candelera.cat/"
+   },
+   "text": "176ª edição de uma das feiras agrícolas e comerciais mais antigas da Catalunha, perto de Barcelona.",
+   "url": "https://www.candelera.cat/",
+   "source": "Fira de la Candelera (Ajuntament de Molins de Rei)",
+   "city": "Molins de Rei"
+  },
+  {
+   "id": "carnaval-sitges-2027",
+   "title": "Carnaval de Sitges",
+   "type": "festas",
+   "from": "2027-02-04",
+   "to": "2027-02-10",
+   "place": "Ruas do centro, Sitges",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.visitsitges.com/en/agenda/carnaval-de-sitges-2027/"
+   },
+   "text": "Chegada do Rei Carnestoltes na quinta (4), Rua de la Disbauxa no domingo (7), Rua de l’Extermini na terça (9) e enterro na quarta (10). A abertura é no dia 4, às 19h.",
+   "url": "https://www.visitsitges.com/en/agenda/carnaval-de-sitges-2027/",
+   "source": "Turismo de Sitges",
+   "featured": true,
+   "city": "Sitges"
+  },
+  {
+   "id": "carnaval-vilanova-2027",
+   "title": "Carnaval de Vilanova i la Geltrú",
+   "type": "festas",
+   "from": "2027-02-04",
+   "to": "2027-02-10",
+   "place": "Ruas do centro, Vilanova i la Geltrú",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.vilanovaturisme.cat/que_fer/calendari_festiu"
+   },
+   "text": "Carnaval de tradição própria, com a Merengada na quinta (4), a chegada do Carnestoltes na sexta (5) e as Comparses no domingo (7).",
+   "url": "https://www.vilanovaturisme.cat/que_fer/calendari_festiu",
+   "source": "Turismo de Vilanova i la Geltrú",
+   "featured": true,
+   "city": "Vilanova i la Geltrú"
+  },
+  {
+   "id": "carnaval-solsona-2027",
+   "title": "Carnaval de Solsona",
+   "type": "festas",
+   "from": "2027-02-04",
+   "to": "2027-02-10",
+   "place": "Centro histórico, Solsona",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://carnavalsolsona.com/programa/programa-2027/"
+   },
+   "text": "Carnaval de interior conhecido pela irreverência, com bailes, concertos e brincadeiras organizadas pelas comparsas.",
+   "url": "https://carnavalsolsona.com/programa/programa-2027/",
+   "source": "Carnaval de Solsona",
+   "city": "Solsona"
+  },
+  {
+   "id": "carnaval-platja-daro-2027",
+   "title": "Carnaval de Platja d’Aro",
+   "type": "festas",
+   "from": "2027-01-30",
+   "to": "2027-02-10",
+   "place": "Ruas do centro, Platja d’Aro",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://ciutada.platjadaro.com/carnaval-de-platja-daro-2027/"
+   },
+   "text": "50ª edição do carnaval da Costa Brava, com o desfile de carros e comparsas no dia 6.",
+   "url": "https://ciutada.platjadaro.com/carnaval-de-platja-daro-2027/",
+   "source": "Ajuntament de Castell d’Aro, Platja d’Aro i S’Agaró",
+   "city": "Platja d’Aro"
+  },
+  {
+   "id": "mocadera-vic-2027",
+   "title": "La Mocadera, feira do embutido artesanal",
+   "type": "comida",
+   "from": "2027-02-20",
+   "to": "2027-02-21",
+   "place": "Plaça dels Sants Màrtirs, Vic",
+   "sessions": [
+    {
+     "date": "2027-02-20",
+     "time": "10h–20h"
+    },
+    {
+     "date": "2027-02-21",
+     "time": "10h–19h"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.vicfires.cat/la-mocadera-2027"
+   },
+   "text": "Feira de embutidos artesanais, com bancas, degustações guiadas, oficinas e visitas.",
+   "url": "https://www.vicfires.cat/la-mocadera-2027",
+   "source": "Vicfires",
+   "city": "Vic",
+   "dates": [
+    "2027-02-20",
+    "2027-02-21"
+   ]
+  },
+  {
+   "id": "xatonada-cubelles-2027",
+   "title": "Xatonada popular de Cubelles",
+   "type": "comida",
+   "from": "2027-03-07",
+   "to": "2027-03-07",
+   "place": "Cubelles",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.cubelles.cat/cubelles-facil/promocio-economica/ruta-del-xato.html"
+   },
+   "text": "25ª Xatonada, festa do xató, a salada típica do Garraf e do Penedès, com concursos de molho.",
+   "url": "https://www.cubelles.cat/cubelles-facil/promocio-economica/ruta-del-xato.html",
+   "source": "Ajuntament de Cubelles",
+   "city": "Cubelles"
+  },
+  {
+   "id": "passio-esparreguera-2027",
+   "title": "La Passió de Esparreguera",
+   "type": "teatro",
+   "from": "2027-03-07",
+   "to": "2027-05-01",
+   "place": "Teatre de La Passió, Esparreguera",
+   "price": "20 €",
+   "sessions": [
+    {
+     "date": "2027-03-07",
+     "time": "10h30 e 15h30"
+    },
+    {
+     "date": "2027-03-14",
+     "time": "10h30 e 15h30"
+    },
+    {
+     "date": "2027-03-21",
+     "time": "10h30 e 15h30"
+    },
+    {
+     "date": "2027-03-26",
+     "time": "10h30 e 15h30"
+    },
+    {
+     "date": "2027-04-03",
+     "time": "18h"
+    },
+    {
+     "date": "2027-04-04",
+     "time": "10h30"
+    },
+    {
+     "date": "2027-04-11",
+     "time": "10h30"
+    },
+    {
+     "date": "2027-04-17",
+     "time": "18h"
+    },
+    {
+     "date": "2027-04-25",
+     "time": "10h30"
+    },
+    {
+     "date": "2027-05-01",
+     "time": "10h30"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.lapassio.net/passio2027/"
+   },
+   "text": "Encenação centenária da Paixão, com orquestra e coro ao vivo, em catalão; há versão de dia inteiro e versão de 2h30.",
+   "url": "https://www.lapassio.net/passio2027/",
+   "source": "La Passió d’Esparreguera",
+   "featured": true,
+   "city": "Esparreguera",
+   "dates": [
+    "2027-03-07",
+    "2027-03-14",
+    "2027-03-21",
+    "2027-03-26",
+    "2027-04-03",
+    "2027-04-04",
+    "2027-04-11",
+    "2027-04-17",
+    "2027-04-25",
+    "2027-05-01"
+   ]
+  },
+  {
+   "id": "passio-olesa-2027",
+   "title": "La Passió de Olesa de Montserrat",
+   "type": "teatro",
+   "from": "2027-03-14",
+   "to": "2027-05-01",
+   "place": "Teatre de La Passió, Olesa de Montserrat",
+   "price": "22 €",
+   "sessions": [
+    {
+     "date": "2027-03-14",
+     "time": "11h"
+    },
+    {
+     "date": "2027-03-20",
+     "time": "18h"
+    },
+    {
+     "date": "2027-03-26",
+     "time": "11h"
+    },
+    {
+     "date": "2027-04-04",
+     "time": "11h"
+    },
+    {
+     "date": "2027-04-10",
+     "time": "18h"
+    },
+    {
+     "date": "2027-04-17",
+     "time": "18h"
+    },
+    {
+     "date": "2027-04-25",
+     "time": "11h"
+    },
+    {
+     "date": "2027-05-01",
+     "time": "11h"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.lapassio.cat/temporada-2026-de-la-passio-dolesa/preus-i-dates/"
+   },
+   "text": "Nova montagem de uma tradição de quase 500 anos, com cerca de 2h15 e legendas em espanhol e inglês.",
+   "url": "https://www.lapassio.cat/temporada-2026-de-la-passio-dolesa/preus-i-dates/",
+   "source": "La Passió d’Olesa",
+   "city": "Olesa de Montserrat",
+   "dates": [
+    "2027-03-14",
+    "2027-03-20",
+    "2027-03-26",
+    "2027-04-04",
+    "2027-04-10",
+    "2027-04-17",
+    "2027-04-25",
+    "2027-05-01"
+   ]
+  },
+  {
+   "id": "girona-radvanovsky-2027",
+   "title": "Sondra Radvanovsky em recital",
+   "type": "musica",
+   "from": "2027-02-11",
+   "to": "2027-02-11",
+   "time": "20h30",
+   "place": "Auditori de Girona, Girona",
+   "price": "de 20 € a 45 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://auditori.girona.cat/cat/programacio_fitxa.php?idReg=5695"
+   },
+   "text": "Recital da soprano, referência em Verdi e no bel canto, acompanhada ao piano.",
+   "url": "https://auditori.girona.cat/cat/programacio_fitxa.php?idReg=5695",
+   "source": "Auditori de Girona",
+   "city": "Girona"
+  },
+  {
+   "id": "girona-ara-malikian-2027",
+   "title": "Ara Malikian em Girona",
+   "type": "musica",
+   "from": "2027-03-13",
+   "to": "2027-03-13",
+   "time": "20h",
+   "place": "Auditori de Girona, Girona",
+   "price": "de 45 € a 56 €",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://auditori.girona.cat/cat/programacio_fitxa.php?idReg=5713"
+   },
+   "text": "Concerto do violinista, com um repertório sobre identidade e pertencimento.",
+   "url": "https://auditori.girona.cat/cat/programacio_fitxa.php?idReg=5713",
+   "source": "Auditori de Girona",
+   "city": "Girona"
+  },
+  {
+   "id": "strenes-girona-auditori-2027",
+   "title": "Festival Strenes no Auditori de Girona",
+   "type": "musica",
+   "from": "2027-04-03",
+   "to": "2027-04-23",
+   "dates": [
+    "2027-04-03",
+    "2027-04-10",
+    "2027-04-17",
+    "2027-04-23"
+   ],
+   "time": "21h",
+   "place": "Auditori de Girona, Girona",
+   "price": "de 25 € a 52 €",
+   "sessions": [
+    {
+     "date": "2027-04-03",
+     "time": "21h"
+    },
+    {
+     "date": "2027-04-10",
+     "time": "21h"
+    },
+    {
+     "date": "2027-04-17",
+     "time": "21h"
+    },
+    {
+     "date": "2027-04-23",
+     "time": "21h"
+    }
+   ],
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://auditori.girona.cat/cat/programacio_fitxa.php?idReg=5827"
+   },
+   "text": "Shows do festival: Guillem Gisbert (3), Els Amics de les Arts (10), Sau (17) e a banda madrilenha Los Secretos (23).",
+   "url": "https://auditori.girona.cat/cat/programacio.php?tota=1",
+   "source": "Festival Strenes / Auditori de Girona",
+   "featured": true,
+   "city": "Girona"
+  },
+  {
+   "id": "sant-jordi-sitges-2027",
+   "title": "Sant Jordi em Sitges",
+   "type": "festas",
+   "from": "2027-04-23",
+   "to": "2027-04-23",
+   "time": "10h–20h",
+   "place": "Ruas e praças do centro, Sitges",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.visitsitges.com/en/agenda/sant-jordi-en-sitges-2027/"
+   },
+   "text": "Dia do livro e da rosa, com bancas e atividades nas ruas à beira-mar.",
+   "url": "https://www.visitsitges.com/en/agenda/sant-jordi-en-sitges-2027/",
+   "source": "Turismo de Sitges",
+   "city": "Sitges"
+  },
+  {
+   "id": "temps-de-flors-girona-2027",
+   "title": "Girona, Temps de Flors",
+   "type": "exposicoes",
+   "from": "2027-05-08",
+   "to": "2027-05-16",
+   "place": "Centro histórico, Girona",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://tempsdeflors.girona.cat/cat/participants.php"
+   },
+   "text": "72ª exposição de flores, com instalações em pátios, jardins, monumentos e escadarias do centro antigo.",
+   "url": "https://tempsdeflors.girona.cat/cat/participants.php",
+   "source": "Ajuntament de Girona",
+   "featured": true,
+   "city": "Girona"
+  },
+  {
+   "id": "aplec-caragol-lleida-2027",
+   "title": "Aplec del Caragol",
+   "type": "comida",
+   "from": "2027-05-28",
+   "to": "2027-05-30",
+   "place": "Recinto da festa, Lleida",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.aplec.org/"
+   },
+   "text": "Três dias de festa em torno do caracol, com refeições das agremiações, área aberta ao público, música e desfiles.",
+   "url": "https://www.aplec.org/",
+   "source": "FECOLL",
+   "featured": true,
+   "city": "Lleida"
+  },
+  {
+   "id": "corpus-sitges-2027",
+   "title": "Corpus de Sitges e tapetes de flores",
+   "type": "festas",
+   "from": "2027-05-28",
+   "to": "2027-06-06",
+   "place": "Ruas do centro, Sitges",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.visitsitges.com/en/agenda/corpus-sitges-2027/"
+   },
+   "text": "Moradores e entidades cobrem ruas e praças com tapetes de flores. A programação vai de 28 de maio a 6 de junho; o dia dos tapetes ainda não foi publicado.",
+   "url": "https://www.visitsitges.com/en/agenda/corpus-sitges-2027/",
+   "source": "Turismo de Sitges",
+   "city": "Sitges"
+  },
+  {
+   "id": "temps-de-vi-vilanova-2027",
+   "title": "Fira Temps de Vi",
+   "type": "comida",
+   "from": "2027-06-10",
+   "to": "2027-06-13",
+   "place": "Vilanova i la Geltrú",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.vilanovaturisme.cat/que_fer/calendari_festiu"
+   },
+   "text": "Feira de vinhos de Vilanova, a uma viagem curta de trem de Barcelona.",
+   "url": "https://www.vilanovaturisme.cat/que_fer/calendari_festiu",
+   "source": "Turismo de Vilanova i la Geltrú",
+   "city": "Vilanova i la Geltrú"
+  },
+  {
+   "id": "sant-pere-vilanova-2027",
+   "title": "Festes de Sant Pere em Vilanova",
+   "type": "festas",
+   "from": "2027-06-11",
+   "to": "2027-07-04",
+   "place": "Bairro marítimo, Vilanova i la Geltrú",
+   "checked": {
+    "date": "2026-12-30",
+    "url": "https://www.vilanovaturisme.cat/que_fer/calendari_festiu"
+   },
+   "text": "Festas à beira-mar, com véspera de São João, castellers, concurso de all cremat e procissão marítima. A noite de São João é no dia 23 e a procissão marítima no dia 26.",
+   "url": "https://www.vilanovaturisme.cat/que_fer/calendari_festiu",
+   "source": "Turismo de Vilanova i la Geltrú",
+   "city": "Vilanova i la Geltrú"
   }
  ]
 }

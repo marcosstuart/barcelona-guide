@@ -42,6 +42,10 @@ export type AgendaEvent = {
   url: string
   /** Newsletter de onde veio a pista */
   source: string
+  /** Grande atividade, das que valem planejar com antecedência: entra na visão «Destaques» */
+  featured?: boolean
+  /** Só para o que é fora de Barcelona: a cidade */
+  city?: string
 }
 /** updated: última vez que a lista mudou. checked: última vez que as atividades foram conferidas nas páginas oficiais, com ou sem mudança. */
 export const agenda = agendaJson as { updated: string; checked?: string; events: AgendaEvent[] }

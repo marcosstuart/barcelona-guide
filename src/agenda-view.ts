@@ -269,7 +269,7 @@ export const farText = (e: Item, o: Origin): string | null => { const km = dista
 // ── filtros ──
 export type DayPart = 'manha' | 'tarde' | 'noite'
 export const dayParts: Record<DayPart, { label: string; from: number; to: number }> = { manha: { label: 'De manhã', from: 6, to: 13 }, tarde: { label: 'À tarde', from: 13, to: 18.5 }, noite: { label: 'À noite', from: 18.5, to: 30 } }
-export type Filters = { types: AgendaType[]; free: boolean; kids: boolean; outdoor: boolean; part: DayPart | ''; now: boolean; zone: string; q: string }
+export type Filters = { types: AgendaType[]; free: boolean; kids: boolean; outdoor: boolean; part: DayPart | ''; now: boolean; zone: string; q: string; featured?: boolean; away?: boolean }
 export const noFilters: Filters = { types: [], free: false, kids: false, outdoor: false, part: '', now: false, zone: '', q: '' }
 export type Sort = 'hora' | 'perto'
 export const typeTitle = (t: AgendaType) => agendaTypes.find(x => x.id === t)?.title ?? ''
@@ -282,6 +282,7 @@ export function passes(e: Item, d: string, f: Filters, now: Moment): boolean {
   if (f.types.length && !f.types.includes(e.type)) return false
   if ((f.free && !e.free) || (f.kids && !kidsFor(e, d)) || (f.outdoor && !e.outdoor)) return false
   if (f.zone && e.zone !== f.zone) return false
+  if ((f.featured && !e.featured) || (f.away && !e.city)) return false
   if (f.q && !matches(e, f.q)) return false
   if (f.part || f.now) {
     const r = rangeOn(e, d)
@@ -296,7 +297,7 @@ export function passes(e: Item, d: string, f: Filters, now: Moment): boolean {
   return true
 }
 /** Quantos filtros estão ligados. */
-export const filterCount = (f: Filters, sort: Sort) => f.types.length + [f.free, f.kids, f.outdoor, f.part, f.now, f.zone, f.q, sort === 'perto'].filter(Boolean).length
+export const filterCount = (f: Filters, sort: Sort) => f.types.length + [f.free, f.kids, f.outdoor, f.part, f.now, f.zone, f.q, f.featured, f.away, sort === 'perto'].filter(Boolean).length
 
 export type Query = { filters: Filters; sort: Sort; now: Moment; from: Point }
 /** As atividades de um dia: o que já terminou vai para o fim; depois, pela distância ou pelo horário, e sem horário por último. */

@@ -61,7 +61,7 @@ function AgendaList() {
   const filters: Filters = {
     types: (params.get('tipo') ?? '').split(',').filter((t): t is AgendaType => (allTypes as string[]).includes(t)),
     free: params.has('gratis'), kids: params.has('criancas'), outdoor: params.has('arlivre'),
-    part: part && part in dayParts ? part : '', now: isToday && params.has('agora'), zone: params.get('zona') ?? '', q: q.trim(),
+    part: part && part in dayParts ? part : '', now: isToday && params.has('agora'), zone: params.get('zona') ?? '', q: q.trim(), featured: params.has('destaques'), away: params.has('fora'),
   }
   const query: Query = { filters, sort, now, from: origin.from }
   const active = filterCount(filters, sort), inButton = active - (filters.q ? 1 : 0), panel = params.has('filtros')
@@ -74,7 +74,7 @@ function AgendaList() {
   /** Outro dia: o "Agora" só vale para hoje, e o mapa mostra um dia de cada vez. */
   const go = (a: string, b = a, more: Record<string, string | false> = {}) => change({ dia: a !== today && a, ate: b !== a && b, ponto: false, ...(!(a === today && b === today) && { agora: false }), ...(view === 'mapa' && b !== a && { vista: false }), ...more })
   const show = (v: 'mapa' | 'calendario') => { setPick(null); change({ vista: view !== v && v, ponto: false, ...(v === 'mapa' && { ate: false }) }) }
-  const clear = () => { setQ(''); sent.current = ''; change({ ...Object.fromEntries(['tipo', 'gratis', 'criancas', 'arlivre', 'parte', 'agora', 'zona', 'q'].map(k => [k, false])), ordem: near && 'hora' }) }
+  const clear = () => { setQ(''); sent.current = ''; change({ ...Object.fromEntries(['tipo', 'gratis', 'criancas', 'arlivre', 'parte', 'agora', 'zona', 'q', 'destaques', 'fora'].map(k => [k, false])), ordem: near && 'hora' }) }
   const order = (s: Sort) => { change({ ordem: s === (near ? 'perto' : 'hora') ? false : s }); if (s === 'perto' && !origin.mine) here.explain() }
   // Quem chega por /perto quer a lista a partir de onde está: a explicação já vem aberta, e o navegador só pergunta depois do toque.
   useEffect(() => { if (near && !lastHere()) here.explain() }, [near]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -100,7 +100,9 @@ function AgendaList() {
         <button type="button" className="chip ag-open" aria-expanded={panel} onClick={() => change({ filtros: !panel && '1' })}><Icon name="sliders" />Filtros{inButton > 0 && ` (${inButton})`}<Icon name="chevron" /></button>
         <button type="button" className="chip" aria-pressed={view === 'mapa'} onClick={() => show('mapa')}><Icon name="map" />Ver no mapa</button>
         <span className="ag-brk" />
-        <span className="ag-short" role="group" aria-label="Tipo de atividade">
+        <span className="ag-short" role="group" aria-label="Destaques e tipo de atividade">
+          {/* Destaques: o que é grande nos próximos meses, cada atividade uma vez, da mais próxima à mais distante */}
+          <Chip on={!!filters.featured} press={() => change(filters.featured ? { destaques: false, ate: false } : { destaques: '1', dia: false, ate: addDays(today, 240), agora: false, ponto: false, ...(view === 'mapa' && { vista: false }) })}>★ Destaques</Chip>
           {types.map(t => { const on = filters.types.includes(t); return <Chip key={t} on={on} press={() => change({ tipo: (on ? filters.types.filter(x => x !== t) : [...filters.types, t]).join(',') })}>{SHORT[t]}</Chip> })}
         </span>
       </div>
@@ -110,6 +112,7 @@ function AgendaList() {
           <Dim label="Preço">{flag('gratis', filters.free, 'Grátis')}</Dim>
           <Dim label="Ocasião">{flag('criancas', filters.kids, 'Com crianças')}{flag('arlivre', filters.outdoor, 'Ao ar livre')}</Dim>
           <Dim label="Tipo">{types.map(t => { const on = filters.types.includes(t); return <Chip key={t} on={on} press={() => change({ tipo: (on ? filters.types.filter(x => x !== t) : [...filters.types, t]).join(',') })}>{typeTitle(t)}</Chip> })}</Dim>
+          <Dim label="Onde">{flag('fora', !!filters.away, 'Fora de Barcelona')}</Dim>
           <Dim label="Zona da cidade">{zones.map(z => <Chip key={z} on={filters.zone === z} press={() => change({ zona: filters.zone !== z && z })}>{z}</Chip>)}</Dim>
           <Dim label="Ordem"><Chip on={sort === 'hora'} press={() => order('hora')}>Por horário</Chip><Chip on={sort === 'perto'} press={() => order('perto')}>Mais perto de mim</Chip></Dim>
           {active > 0 && <div className="ag-dim ag-end"><button type="button" className="btn btn-quiet" onClick={clear}>Limpar os filtros</button></div>}
@@ -120,7 +123,7 @@ function AgendaList() {
       {view === 'calendario' && <Calendar live={live} today={today} from={from} to={to} pick={pick} setPick={setPick} go={(a, b, keep) => go(a, b, keep ? {} : { vista: false })} />}
 
       <div className="ag-sel">
-        <h2>{rangeTitle(from, to, today)}</h2>
+        <h2>{filters.featured && from === today && to >= addDays(today, 200) ? 'Destaques dos próximos meses' : rangeTitle(from, to, today)}</h2>
         <p className="ag-count" aria-live="polite">{plural(total)}{active > 0 && ' com os filtros escolhidos'}{whole && ' · cada uma aparece uma vez, com os dias em que acontece'}{sort === 'perto' && ` · da mais perto à mais longe${origin.mine ? '' : ' do centro'}`}</p>
       </div>
 
