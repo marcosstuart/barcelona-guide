@@ -19,6 +19,8 @@ const allTypes: AgendaType[] = ['festas', 'feiras', 'musica', 'teatro', 'exposic
 const plural = (n: number) => `${n} ${n === 1 ? 'atividade' : 'atividades'}`
 const clock = (min: number) => { const m = min % 1440, h = Math.floor(m / 60); return `${h === 1 ? 'a' : 'as'} ${h}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}` }
 
+/** Nome curto de cada tipo, para os botões à vista */
+const SHORT: Record<AgendaType, string> = { festas: 'Festas', feiras: 'Feiras', musica: 'Música', teatro: 'Teatro e circo', exposicoes: 'Exposições', cinema: 'Cinema', criancas: 'Oficinas e jogos', arlivre: 'Ar livre', comida: 'Comida' }
 const Chip = ({ on, press, children }: { on: boolean; press: () => void; children: ReactNode }) => <button type="button" className="chip" aria-pressed={on} onClick={press}>{children}</button>
 const Dim = ({ label, children }: { label: string; children: ReactNode }) => <div className="ag-dim" role="group" aria-label={label}><p className="label" aria-hidden="true">{label}</p><div className="ag-row">{children}</div></div>
 
@@ -98,8 +100,8 @@ function AgendaList() {
         <button type="button" className="chip ag-open" aria-expanded={panel} onClick={() => change({ filtros: !panel && '1' })}><Icon name="sliders" />Filtros{inButton > 0 && ` (${inButton})`}<Icon name="chevron" /></button>
         <button type="button" className="chip" aria-pressed={view === 'mapa'} onClick={() => show('mapa')}><Icon name="map" />Ver no mapa</button>
         <span className="ag-brk" />
-        <span className="ag-short">
-          {isToday && flag('agora', filters.now, 'Agora')}{flag('gratis', filters.free, 'Grátis')}{flag('criancas', filters.kids, 'Com crianças')}{inPart('noite')}
+        <span className="ag-short" role="group" aria-label="Tipo de atividade">
+          {types.map(t => { const on = filters.types.includes(t); return <Chip key={t} on={on} press={() => change({ tipo: (on ? filters.types.filter(x => x !== t) : [...filters.types, t]).join(',') })}>{SHORT[t]}</Chip> })}
         </span>
       </div>
       {panel && (
