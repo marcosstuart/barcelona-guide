@@ -20,7 +20,7 @@ const plural = (n: number) => `${n} ${n === 1 ? 'atividade' : 'atividades'}`
 const clock = (min: number) => { const m = min % 1440, h = Math.floor(m / 60); return `${h === 1 ? 'a' : 'as'} ${h}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}` }
 
 /** Nome curto de cada tipo, para os botões à vista */
-const SHORT: Record<AgendaType, string> = { festas: 'Festas', feiras: 'Feiras', musica: 'Música', teatro: 'Teatro e circo', exposicoes: 'Exposições', cinema: 'Cinema', criancas: 'Oficinas e jogos', arlivre: 'Ar livre', comida: 'Comida' }
+const SHORT: Record<AgendaType, string> = { festas: 'Festas', feiras: 'Feiras', musica: 'Shows e concertos', teatro: 'Teatro e circo', exposicoes: 'Exposições', cinema: 'Cinema', criancas: 'Oficinas e jogos', arlivre: 'Ar livre', comida: 'Comida' }
 const Chip = ({ on, press, children }: { on: boolean; press: () => void; children: ReactNode }) => <button type="button" className="chip" aria-pressed={on} onClick={press}>{children}</button>
 const Dim = ({ label, children }: { label: string; children: ReactNode }) => <div className="ag-dim" role="group" aria-label={label}><p className="label" aria-hidden="true">{label}</p><div className="ag-row">{children}</div></div>
 
@@ -61,7 +61,7 @@ function AgendaList() {
   const filters: Filters = {
     types: (params.get('tipo') ?? '').split(',').filter((t): t is AgendaType => (allTypes as string[]).includes(t)),
     free: params.has('gratis'), kids: params.has('criancas'), outdoor: params.has('arlivre'),
-    part: part && part in dayParts ? part : '', now: isToday && params.has('agora'), zone: params.get('zona') ?? '', q: q.trim(), featured: params.has('destaques'), away: params.has('fora'),
+    part: part && part in dayParts ? part : '', now: isToday && params.has('agora'), zone: params.get('zona') ?? '', q: q.trim(), featured: params.has('destaques'), away: params.has('fora'), fest: params.has('festivais'),
   }
   const query: Query = { filters, sort, now, from: origin.from }
   const active = filterCount(filters, sort), inButton = active - (filters.q ? 1 : 0), panel = params.has('filtros')
@@ -74,7 +74,10 @@ function AgendaList() {
   /** Outro dia: o "Agora" só vale para hoje, e o mapa mostra um dia de cada vez. */
   const go = (a: string, b = a, more: Record<string, string | false> = {}) => change({ dia: a !== today && a, ate: b !== a && b, ponto: false, ...(!(a === today && b === today) && { agora: false }), ...(view === 'mapa' && b !== a && { vista: false }), ...more })
   const show = (v: 'mapa' | 'calendario') => { setPick(null); change({ vista: view !== v && v, ponto: false, ...(v === 'mapa' && { ate: false }) }) }
-  const clear = () => { setQ(''); sent.current = ''; change({ ...Object.fromEntries(['tipo', 'gratis', 'criancas', 'arlivre', 'parte', 'agora', 'zona', 'q', 'destaques', 'fora'].map(k => [k, false])), ordem: near && 'hora' }) }
+  /** Escolher um tipo no dia de hoje abre os próximos meses: shows, festivais e exposições quase nunca são hoje. Tirar o último tipo volta para hoje. */
+  const months = addDays(today, 240)
+  const ahead = (on: boolean, others: boolean): Record<string, string | false> => (on ? (isToday && to === today ? { ate: months, agora: false, ponto: false, ...(view === 'mapa' && { vista: false }) } : {}) : !others && !filters.featured && from === today && to === months ? { ate: false } : {})
+  const clear = () => { setQ(''); sent.current = ''; change({ ...Object.fromEntries(['tipo', 'gratis', 'criancas', 'arlivre', 'parte', 'agora', 'zona', 'q', 'destaques', 'fora', 'festivais'].map(k => [k, false])), ordem: near && 'hora' }) }
   const order = (s: Sort) => { change({ ordem: s === (near ? 'perto' : 'hora') ? false : s }); if (s === 'perto' && !origin.mine) here.explain() }
   // Quem chega por /perto quer a lista a partir de onde está: a explicação já vem aberta, e o navegador só pergunta depois do toque.
   useEffect(() => { if (near && !lastHere()) here.explain() }, [near]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -103,7 +106,8 @@ function AgendaList() {
         <span className="ag-short" role="group" aria-label="Destaques e tipo de atividade">
           {/* Destaques: o que é grande nos próximos meses, cada atividade uma vez, da mais próxima à mais distante */}
           <Chip on={!!filters.featured} press={() => change(filters.featured ? { destaques: false, ate: false } : { destaques: '1', dia: false, ate: addDays(today, 240), agora: false, ponto: false, ...(view === 'mapa' && { vista: false }) })}>★ Destaques</Chip>
-          {types.map(t => { const on = filters.types.includes(t); return <Chip key={t} on={on} press={() => change({ tipo: (on ? filters.types.filter(x => x !== t) : [...filters.types, t]).join(',') })}>{SHORT[t]}</Chip> })}
+          <Chip on={!!filters.fest} press={() => change({ festivais: !filters.fest && '1', ...ahead(!filters.fest, filters.types.length > 0) })}>Festivais</Chip>
+          {[...types].sort((a, b) => Number(b === 'musica') - Number(a === 'musica')).map(t => { const on = filters.types.includes(t), rest = filters.types.filter(x => x !== t); return <Chip key={t} on={on} press={() => change({ tipo: (on ? rest : [...filters.types, t]).join(','), ...ahead(!on, rest.length > 0 || !!filters.fest) })}>{SHORT[t]}</Chip> })}
         </span>
       </div>
       {panel && (
@@ -123,7 +127,7 @@ function AgendaList() {
       {view === 'calendario' && <Calendar live={live} today={today} from={from} to={to} pick={pick} setPick={setPick} go={(a, b, keep) => go(a, b, keep ? {} : { vista: false })} />}
 
       <div className="ag-sel">
-        <h2>{filters.featured && from === today && to >= addDays(today, 200) ? 'Destaques dos próximos meses' : rangeTitle(from, to, today)}</h2>
+        <h2>{from === today && to >= addDays(today, 200) ? (filters.featured ? 'Destaques dos próximos meses' : 'Nos próximos meses') : rangeTitle(from, to, today)}</h2>
         <p className="ag-count" aria-live="polite">{plural(total)}{active > 0 && ' com os filtros escolhidos'}{whole && ' · cada uma aparece uma vez, com os dias em que acontece'}{sort === 'perto' && ` · da mais perto à mais longe${origin.mine ? '' : ' do centro'}`}</p>
       </div>
 

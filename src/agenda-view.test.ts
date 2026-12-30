@@ -145,6 +145,8 @@ eq([parseKept('lixo'), parseKept('{}'), parseKept(JSON.stringify([k('a', '2026-1
   eq([passes(big, d, { ...noFilters, featured: true }, now), passes(small, d, { ...noFilters, featured: true }, now)], [true, false], 'destaques: só o que está marcado')
   eq([passes(big, d, { ...noFilters, away: true }, now), passes(small, d, { ...noFilters, away: true }, now), big.zone], [true, false, 'Girona'], 'fora de Barcelona: só o que tem cidade, e a cidade vale como zona')
   eq(filterCount({ ...noFilters, featured: true, away: true }, 'hora'), 2, 'destaques e fora contam como filtros')
+  const fest = itemOf({ ...agenda.events[0], id: 'x-fest', title: 'Festival de teste' }, undefined), plain = itemOf({ ...agenda.events[0], id: 'x-plain', title: 'Concerto de teste' }, undefined)
+  eq([passes(fest, d, { ...noFilters, fest: true }, now), passes(plain, d, { ...noFilters, fest: true }, now)], [true, false], 'festivais: só o que traz festival no nome')
 }
 
 console.log(`${n - bad}/${n} verificações passaram`)
