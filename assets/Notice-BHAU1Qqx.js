@@ -1,1 +1,0 @@
-import{c as e}from"./index-CzIBtjlx.js";var t=e(),n={dica:`Dica`,atencao:`Atenção`,confirmar:`Por confirmar`},r=({kind:e=`dica`,title:r,children:i})=>{let a=r??n[e];return t.jsxs(`div`,{className:`notice notice-${e}`,children:[t.jsxs(`strong`,{children:[a,/[.?!:]$/.test(a)?``:`:`]}),` `,i]})};export{r as t};
