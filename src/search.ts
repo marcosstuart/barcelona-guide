@@ -116,5 +116,7 @@ export function rank<T extends Entry>(q: string, all: Ready<T>[]): Hit<T>[] {
     return [{ hit: { ...d.doc, score, cited, excerpt: excerpt(worst < SUMMARY && d.doc.summary?.length ? d.doc.summary : d.doc.lines, list) }, times }]
   })
   // No mesmo nível vale a ordem do guia (lugares primeiro); entre os que só citam, quem fala mais.
-  return hits.sort((a, b) => a.hit.score - b.hit.score || (a.hit.score >= 10 ? b.times - a.times : 0)).map(h => h.hit)
+  // Empate: o lugar permanente vem antes da atividade passageira da Agenda («picasso» abre no Museu Picasso, não na exposição do mês).
+  const passing = (h: Hit<T>) => ((h as { group?: string }).group === 'Agenda' ? 1 : 0)
+  return hits.sort((a, b) => a.hit.score - b.hit.score || (a.hit.score >= 10 ? b.times - a.times : 0) || passing(a.hit) - passing(b.hit)).map(h => h.hit)
 }
