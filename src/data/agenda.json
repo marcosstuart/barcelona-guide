@@ -1,23 +1,7 @@
 {
- "updated": "2026-12-28",
- "checked": "2026-12-28",
+ "updated": "2026-12-31",
+ "checked": "2026-12-31",
  "events": [
-  {
-   "id": "placa-de-nadal",
-   "title": "La Plaça de Nadal",
-   "type": "festas",
-   "from": "2026-12-27",
-   "to": "2026-12-30",
-   "place": "Plaça de Catalunya",
-   "text": "Palco ao ar livre com circo, música, dança e teatro de bonecos.",
-   "url": "https://www.barcelona.cat/nadal/es/navidad-en-plaza-catalunya",
-   "source": "What's On Barcelona",
-   "time": "11h–14h e 17h–20h45",
-   "checked": {
-    "date": "2026-12-28",
-    "url": "https://www.barcelona.cat/nadal/es/navidad-en-plaza-catalunya"
-   }
-  },
   {
    "id": "campanades-cap-dany",
    "title": "Campanades de Cap d’Any",
@@ -31,7 +15,7 @@
    "time": "23h50",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/nadal/ca/campanades-de-cap-dany"
    }
   },
@@ -48,7 +32,7 @@
    "time": "11h–14h",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/nadal/en/activities/list/cap-d-any-al-mercat-de-la-barceloneta-99400768854"
    }
   },
@@ -68,7 +52,7 @@
     "2027-01-01"
    ],
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://guia.barcelona.cat/ca/detall/pessebre-tradicional-de-barcelona_99400746452.html"
    }
   },
@@ -85,7 +69,7 @@
    "price": "Grátis",
    "time": "das 18h30 às 22h (sextas, sábados e feriados, até 23h); com som às 18h30, 19h30 e 20h30",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://guia.barcelona.cat/ca/detall/nadal-a-sant-jaume_1325111455.html"
    }
   },
@@ -105,7 +89,7 @@
     "2027-01-05"
    ],
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://elsllumsdesantpau.com/en/"
    }
   },
@@ -126,7 +110,7 @@
     "2027-01-14"
    ],
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://palaurobert.gencat.cat/ca/detall/noticia/Activitats-de-nadal"
    },
    "sessions": [
@@ -158,7 +142,7 @@
    "price": "Entrada livre",
    "time": "10h–21h",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://guia.barcelona.cat/ca/detall/fira-de-sant-tomas-i-reis-a-la-gran-via_99400017123.html"
    }
   },
@@ -174,7 +158,7 @@
    "source": "What's On Barcelona",
    "price": "Entrada livre",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://ajuntament.barcelona.cat/comerc/es/actualidad/agenda/fira-d-artesans-de-nadal-i-reis-de-gracia-99400259757"
    },
    "time": "12h–21h"
@@ -192,7 +176,7 @@
    "price": "Entrada livre",
    "time": "10h–21h",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://guia.barcelona.cat/en/detall/fira-de-nadal-de-via-julia_1303173352.html"
    }
   },
@@ -208,7 +192,7 @@
    "source": "What's On Barcelona",
    "time": "luzes e música às 18h30, 20h30 e 22h30",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://www.portdebarcelona.cat/es/port-vell/nadal-al-port"
    }
   },
@@ -232,7 +216,7 @@
    ],
    "price": "6 €; grátis para menores de 3 anos",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://www.museunacional.cat/en/christmas-mnac-2026"
    },
    "sessions": [
@@ -274,7 +258,7 @@
    "source": "What's On Barcelona",
    "price": "entrada geral 11 €; pacote família 38 €",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://festivalinfancia.com"
    }
   },
@@ -295,7 +279,7 @@
    ],
    "time": "11h–14h",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://museuciencies.cat/activitats/amb-la-ciencia-no-shi-juga-2027-01-05/"
    }
   },
@@ -310,8 +294,8 @@
    "url": "https://circoraluy.com/gira/",
    "source": "What's On Barcelona",
    "checked": {
-    "date": "2026-12-27",
-    "url": "https://www.portdebarcelona.cat/es/port-vell/nadal-al-port"
+    "date": "2026-12-31",
+    "url": "https://circoraluy.com/gira/"
    }
   },
   {
@@ -325,7 +309,7 @@
    "url": "https://www.barcelona.cat/biennalartsdigitals/en",
    "source": "What's On Barcelona",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/biennalartsdigitals/en"
    }
   },
@@ -340,9 +324,9 @@
    "url": "https://www.salarazzmatazz.com/agenda/31-12-2026-new-years-eve-razz-311226-main-room/",
    "source": "What's On Barcelona",
    "time": "a partir das 22h30",
-   "price": "65 € a 85 €, conforme o lote de venda",
+   "price": "75 €, gastos incluídos (último lote de venda)",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://www.salarazzmatazz.com/agenda/31-12-2026-new-years-eve-razz-311226-main-room/"
    }
   },
@@ -359,7 +343,7 @@
    "time": "22h30–6h",
    "price": "a partir de 45 €",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://poble-espanyol.com/en/activity/new-years-eve-party/"
    }
   },
@@ -376,7 +360,7 @@
    "time": "a partir das 23h30",
    "price": "público geral 50 € (camarote) ou 60 € (plateia); sócios 30 € ou 40 €, só na bilheteria",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://casinoalianca.cat/gran-revetlla-de-cap-dany-2026/"
    }
   },
@@ -399,7 +383,7 @@
    "url": "https://www.salabeckett.cat/espectacle/el-forat-blanc/",
    "source": "Sala Beckett",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://www.salabeckett.cat/espectacle/el-forat-blanc/"
    }
   },
@@ -421,7 +405,7 @@
    "url": "https://www.salabeckett.cat/espectacle/a-cada-pas/",
    "source": "Sala Beckett",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://www.salabeckett.cat/espectacle/a-cada-pas/"
    }
   },
@@ -446,7 +430,7 @@
    "url": "https://www.salabeckett.cat/espectacle/les-distancies/",
    "source": "Sala Beckett",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://www.salabeckett.cat/espectacle/les-distancies/"
    }
   },
@@ -475,7 +459,7 @@
    "url": "https://www.salabeckett.cat/espectacle/el-castell/",
    "source": "Sala Beckett",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://www.salabeckett.cat/espectacle/el-castell/"
    }
   },
@@ -513,7 +497,7 @@
    "url": "https://www.macba.cat/en/exhibitions/aurelia-munoz-beings/",
    "source": "MACBA",
    "checked": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "url": "https://www.macba.cat/en/exhibitions/aurelia-munoz-beings/"
    }
   },
@@ -526,30 +510,13 @@
    "time": "a partir das 16h30",
    "place": "Do Port Vell à Font Màgica de Montjuïc",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/nadal/ca/els-reis-dorient/la-cavalcada-de-reis"
    },
    "text": "Os Reis chegam pelo mar ao Portal de la Pau às 16h30 e, a partir das 18h, atravessam o centro num desfile de cerca de seis quilômetros.",
    "url": "https://www.barcelona.cat/nadal/ca/els-reis-dorient/la-cavalcada-de-reis",
    "source": "What's On Barcelona",
    "featured": true
-  },
-  {
-   "id": "orfeo-catala-catedral",
-   "title": "Concerto de Natal do Orfeó Català",
-   "type": "musica",
-   "from": "2026-12-30",
-   "to": "2026-12-30",
-   "time": "19h30",
-   "place": "Pla de la Seu, Barri Gòtic",
-   "price": "Grátis",
-   "checked": {
-    "date": "2026-12-30",
-    "url": "https://guia.barcelona.cat/ca/detall/concert-de-nadal-de-l-orfeo-catala_99400793155.html"
-   },
-   "text": "Canto coral ao ar livre diante da Catedral. Os lugares são limitados, por isso convém chegar cedo.",
-   "url": "https://guia.barcelona.cat/ca/detall/concert-de-nadal-de-l-orfeo-catala_99400793155.html",
-   "source": "What's On Barcelona"
   },
   {
    "id": "primer-bany-2027",
@@ -561,7 +528,7 @@
    "place": "Platja de Sant Sebastià, Barceloneta",
    "price": "4 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.cnab.cat/ca/primer-bano-del-ano-solidario-2027/"
    },
    "text": "Mergulho coletivo e solidário do Club Natació Atlètic-Barceloneta, com inscrição prévia. O valor inclui vestiário, armário e um caldo quente.",
@@ -578,7 +545,7 @@
    "place": "Plaça de les Beates e Plaça de Sant Jaume, Ciutat Vella",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://guia.barcelona.cat/ca/detall/lhome-dels-nassos-arriba-a-la-casa_99400770877.html"
    },
    "text": "O personagem popular do último dia do ano percorre o centro com seu cortejo. Há chocolate quente ao meio-dia e música para crianças em seguida.",
@@ -608,7 +575,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://guia.barcelona.cat/ca/detall/fira-dels-jocs-infantils-nadalencs-sol-de-nadal_99400472431.html"
    },
    "text": "Praça com jogos, oficinas criativas e espetáculos para crianças e adultos.",
@@ -625,7 +592,7 @@
    "place": "Plaça Major de Nou Barris, Nou Barris",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://guia.barcelona.cat/ca/detall/campament-reial-a-l-oasi-de-nou-barris-2027_99400660526.html"
    },
    "text": "As crianças conhecem os ajudantes dos Reis antes da chegada deles. Há visitas adaptadas nos dias 2 e 4, às 18h.",
@@ -641,7 +608,7 @@
    "time": "10h–20h",
    "place": "Avinguda de la Catedral, Barri Gòtic",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://guia.barcelona.cat/ca/detall/fira-de-brocanters-mercat-gotic-d-antiguitats-per-nadal-i-reis-a-la-placa-de-la-catedral_99400236725.html"
    },
    "text": "Edição de fim de ano da feira de antiguidades da Catedral, com louças, livros, joias e objetos de coleção.",
@@ -657,7 +624,7 @@
    "place": "Praças e ruas dos dez distritos",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/sonsdeciutat/ca"
    },
    "text": "Cerca de trinta concertos ao ar livre nos bairros, de jazz e flamenco a ópera e eletrônica. Dias e horários variam; consulte a programação.",
@@ -695,7 +662,7 @@
    "place": "CCCB, Raval",
    "price": "uma exposição: 8 € pela internet, 10 € na bilheteria; grátis aos domingos das 15h às 20h, com reserva",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.cccb.org/ca/w/exposicions/lera-atomica"
    },
    "text": "Cerca de 250 obras e documentos sobre como a arte e a cultura representaram o átomo, a radioatividade e a energia nuclear. Em 31/12, 5/01 e 6/01 fecha às 15h.",
@@ -710,7 +677,7 @@
    "to": "2027-01-17",
    "place": "MACBA, Raval",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.macba.cat/en/exhibitions/basel-abbas-and-ruanne-abou-rahme/"
    },
    "text": "Instalação audiovisual de dois artistas palestinos sobre a resistência de ex-prisioneiros por meio do canto e da poesia.",
@@ -727,7 +694,7 @@
    "place": "Palau Martorell, Barri Gòtic",
    "price": "geral 16 €; reduzida (estudantes, maiores de 65, Carnet Jove) 14 €; crianças de 6 a 12 anos 9 €; grátis até 5 anos",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.palaumartorell.com/en/visit/"
    },
    "text": "Mais de 180 obras, entre pinturas, serigrafias, desenhos e fotografias, incluindo as latas de sopa Campbell e retratos de celebridades.",
@@ -743,7 +710,7 @@
    "to": "2027-01-10",
    "place": "CaixaForum Barcelona, Montjuïc",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://mediahub.fundacionlacaixa.org/es/cultura/arte/2026-09-22/caixaforum-barcelona-huella-historia-arte-creacion-contemporanea-8636.html"
    },
    "text": "Trinta e sete peças de arte contemporânea que dialogam com a história da arte, em pintura, escultura, fotografia e vídeo.",
@@ -758,7 +725,7 @@
    "to": "2027-01-24",
    "place": "Ruas do bairro de Sant Antoni",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://fmsantantoni.com/"
    },
    "text": "Festa de rua do bairro, com concertos, atividades para famílias, torneios e cultura popular. O programa detalhado com horários ainda não tinha sido publicado.",
@@ -781,7 +748,7 @@
    "place": "Centre Cívic Sarrià e Casa Orlandai, Sarrià",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://guia.barcelona.cat/ca/detall/carnaval-de-sarria-2027_99400648421.html"
    },
    "text": "Chegada do Rei Carnestoltes no dia 4, desfile de comparsas no dia 6 e enterro da sardinha no dia 10. A programação começa às 17h nos dias 4 e 6.",
@@ -796,7 +763,7 @@
    "to": "2027-02-07",
    "place": "Ruas e espaços do Poblenou",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/llumbcn/ca"
    },
    "text": "Festival de artes luminosas, com cerca de trinta instalações de artistas e escolas de arte.",
@@ -814,7 +781,7 @@
    "place": "Palo Alto, Poblenou",
    "price": "7 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palomarketfest.com/en/tickets"
    },
    "text": "Mercado no recinto de Palo Alto, em dois turnos por dia: das 12h às 17h e das 17h30 às 22h.",
@@ -841,7 +808,7 @@
    "time": "8h–15h",
    "place": "Carrer Comte d'Urgell, Sant Antoni",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://guia.barcelona.cat/en/detall/mercat-dominical-de-sant-antoni_99400322549.html"
    },
    "text": "Mercado de domingo junto ao Mercat de Sant Antoni, tradicional em livros, revistas e coleções.",
@@ -877,7 +844,7 @@
    "time": "10h–19h",
    "place": "Moll de les Drassanes, Port Vell",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://guia.barcelona.cat/es/detall/fira-de-brocanters-del-moll-de-les-drassanes_99400322559.html"
    },
    "text": "Bancas de antiguidades e objetos usados ao lado das Golondrinas, no porto, aos sábados e domingos no inverno.",
@@ -901,7 +868,7 @@
    "place": "Teatre Nacional de Catalunya, Glòries",
    "price": "de 12 € a 24 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.tnc.cat/ca/la-rabia"
    },
    "text": "Drama de Josep Julien sobre quatro amigos e a escalada de ódio após uma agressão. De quarta a sábado às 19h e domingo às 18h; a partir de 14 anos.",
@@ -927,7 +894,7 @@
    "place": "Teatre Nacional de Catalunya, Glòries",
    "price": "de 14 € a 24 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.tnc.cat/ca/roig-i-violeta"
    },
    "text": "Adaptação de dois romances de Montserrat Roig sobre mulheres na Barcelona do século XX. De quarta a sábado às 19h e domingo às 18h; a partir de 16 anos.",
@@ -942,7 +909,7 @@
    "to": "2027-02-28",
    "place": "Teatre Nacional de Catalunya, Glòries",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://entrades.tnc.cat/ca/la-tercera-fuga-1"
    },
    "text": "Peça de Victoria Szpunberg sobre o exílio de uma família, da Ucrânia à Argentina e a Barcelona. A sessão de estreia aparece esgotada; confira os dias disponíveis na bilheteria.",
@@ -965,7 +932,7 @@
    "place": "Teatre Nacional de Catalunya, Glòries",
    "price": "6 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.tnc.cat/ca/el-tnc-petit-2026-2027"
    },
    "text": "Visita guiada ao teatro para crianças de 6 a 12 anos, com pausa para lanche e vagas limitadas.",
@@ -990,7 +957,7 @@
    "place": "Teatre Lliure de Montjuïc, Poble-sec",
    "price": "de 8 € a 32 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.teatrelliure.com/ca/dimanche"
    },
    "text": "Espetáculo sem falas das companhias belgas Focus e Chaliwaté, de teatro físico e visual. Quinta a sábado às 19h e domingo às 18h; recomendado a partir de 9 anos.",
@@ -1010,7 +977,7 @@
    "place": "Teatre Lliure de Gràcia",
    "price": "de 14 € a 32 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.teatrelliure.com/ca/lexikon"
    },
    "text": "Cenas de El Conde de Torrefiel sobre a comunicação humana, em espanhol. De quarta a sábado às 19h e domingo às 18h.",
@@ -1036,7 +1003,7 @@
    "place": "Teatre Lliure de Montjuïc, Poble-sec",
    "price": "de 14 € a 32 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.teatrelliure.com/ca/un-drama-romantic"
    },
    "text": "Comédia dramática de Lucía Carballal em catalão, com legendas em espanhol e inglês aos sábados às 17h a partir de 20 de fevereiro. Quarta a sexta às 19h, sábado às 17h e 20h30, domingo às 18h.",
@@ -1062,7 +1029,7 @@
    "place": "Teatre Lliure de Gràcia",
    "price": "de 14 € a 32 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.teatrelliure.com/ca/reliquia"
    },
    "text": "Adaptação em catalão do romance autobiográfico de Pol Guasch sobre o luto. Quarta a sexta às 19h, sábado às 17h e 20h, domingo às 18h.",
@@ -1086,7 +1053,7 @@
    "place": "Teatre Poliorama, La Rambla",
    "price": "a partir de 12 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.teatrepoliorama.com/ca/programacio/c/911-gaudi-el-despertar-del-geni.html"
    },
    "text": "Musical em catalão sobre a infância de Gaudí, a partir de 6 anos. A temporada vai até 24 de janeiro; consulte as demais datas na bilheteria.",
@@ -1102,7 +1069,7 @@
    "place": "Teatre Poliorama, La Rambla",
    "price": "a partir de 12 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.teatrepoliorama.com/ca/programacio/c/906-les-dones-pineiro.html"
    },
    "text": "Comédia em catalão de T de Teatre e La Calòrica sobre operárias de várias gerações de uma família. Os horários variam conforme o dia.",
@@ -1126,7 +1093,7 @@
    "place": "Teatre Poliorama, La Rambla",
    "price": "a partir de 12 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.teatrepoliorama.com/ca/programacio/c/923-cyrano.html"
    },
    "text": "Versão de 90 minutos da peça de Rostand, em catalão, dirigida por Paco Mir com seis atores.",
@@ -1152,7 +1119,7 @@
    "place": "Teatre Apolo, Paral·lel",
    "price": "a partir de 34 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://teatreapolo.com/ca/cartellera/los-chicos-del-coro-2/"
    },
    "text": "Adaptação musical do filme francês. Quarta e quinta às 20h, sexta às 19h, sábado às 17h e 20h, domingo às 12h e 17h.",
@@ -1175,7 +1142,7 @@
    "place": "Teatre Apolo, Paral·lel",
    "price": "a partir de 20 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://teatreapolo.com/ca/cartellera/tadeo-jones-y-la-lampara-maravillosa-2/"
    },
    "text": "Musical familiar de cerca de 90 minutos com o personagem Tadeo Jones. A página não informa a língua do espetáculo.",
@@ -1209,11 +1176,11 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
-    "url": "https://guia.barcelona.cat/es/detall/espectacle-disney-on-ice-vive-tus-suenos_99400616888.html"
+    "date": "2026-12-31",
+    "url": "https://guia.barcelona.cat/ca/detall/espectacle-disney-on-ice-vive-tus-suenos_99400616888.html"
    },
    "text": "Espetáculo de patinação no gelo com personagens da Disney. A página não traz o horário de sexta, dia 19; há taxas sobre o ingresso.",
-   "url": "https://guia.barcelona.cat/es/detall/espectacle-disney-on-ice-vive-tus-suenos_99400616888.html",
+   "url": "https://guia.barcelona.cat/ca/detall/espectacle-disney-on-ice-vive-tus-suenos_99400616888.html",
    "source": "Agenda da prefeitura",
    "featured": true
   },
@@ -1236,7 +1203,7 @@
    "place": "Ateneu Popular 9 Barris, Nou Barris",
    "price": "geral 14 €; menores de 14 anos 7 €; desempregados 10,50 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/nadal/ca/activitats/llistat/31e-circ-d-hivern-de-l-ateneu-popular-de-nou-barris-el-peix-daurat-99400640465"
    },
    "text": "31ª edição do circo de inverno do ateneu. De segunda a sábado às 19h e domingo às 18h, mais taxas de reserva.",
@@ -1250,7 +1217,6 @@
    "from": "2026-12-30",
    "to": "2027-01-10",
    "dates": [
-    "2026-12-30",
     "2027-01-02",
     "2027-01-03",
     "2027-01-09",
@@ -1260,12 +1226,31 @@
    "place": "Mercat de les Flors, Poble-sec",
    "price": "8 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://mercatflors.cat/en/espectacle/les-idees-volen/"
    },
    "text": "Circo imersivo e participativo de 30 minutos, da companhia Animal Religion, a partir de 2 anos. O acesso à sala é só por escadas.",
    "url": "https://mercatflors.cat/en/espectacle/les-idees-volen/",
-   "source": "Mercat de les Flors"
+   "source": "Mercat de les Flors",
+   "sessions": [
+    {
+     "date": "2027-01-02",
+     "time": "12h"
+    },
+    {
+     "date": "2027-01-03",
+     "time": "12h"
+    },
+    {
+     "date": "2027-01-09",
+     "time": "12h"
+    },
+    {
+     "date": "2027-01-10",
+     "time": "12h",
+     "status": "lotado"
+    }
+   ]
   },
   {
    "id": "mercat-flors-kaamos",
@@ -1284,7 +1269,7 @@
    "place": "Mercat de les Flors, Poble-sec",
    "price": "geral 12 €; menores de 14 anos 8 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://mercatflors.cat/en/espectacle/kaamos/"
    },
    "text": "Peça de Anna Rubirola sobre a escuridão e a imaginação, de cerca de uma hora, recomendada de 8 a 12 anos.",
@@ -1301,7 +1286,7 @@
    "place": "Mercat de les Flors, Poble-sec",
    "price": "20 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://mercatflors.cat/en/espectacle/rush/"
    },
    "text": "Solo de dança e performance com Manon Santkin, com texto em inglês. A partir de 16 anos; há nudez, luzes estroboscópicas e som alto.",
@@ -1331,7 +1316,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://mercatflors.cat/en/espectacle/la-protagonista/"
    },
    "text": "Solo de dança de cerca de uma hora, com texto em espanhol, recomendado a partir de 16 anos.",
@@ -1348,7 +1333,7 @@
    "place": "Mercat de les Flors, Poble-sec",
    "price": "geral 16 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://mercatflors.cat/en/espectacle/la-casa-intemperie/"
    },
    "text": "Espetáculo de circo da companhia PSiRC com dois acrobatas veteranos, a partir de 6 anos.",
@@ -1486,7 +1471,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.filmoteca.cat/web/ca/cicle/david-lynch"
    },
    "text": "Retrospectiva com longas e curtas do diretor. Confira na ficha de cada sessão a versão e as legendas.",
@@ -1501,7 +1486,7 @@
    "to": "2027-06-30",
    "place": "Filmoteca de Catalunya, Raval",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.filmoteca.cat/web/ca/cicle/afins-pere-portabella"
    },
    "text": "Ciclo do centenário de Portabella como produtor e diretor, em novas digitalizações. A exposição ligada ao ciclo abre em 11 de fevereiro; as sessões têm datas próprias.",
@@ -1527,7 +1512,7 @@
    ],
    "place": "Museu Picasso, El Born",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://museupicassobcn.cat/en/whats-on/exhibition/picasso-and-architecture"
    },
    "text": "Mostra sobre a relação de Picasso com a arquitetura e o espaço, das vistas de cidades e interiores às esculturas vazadas.",
@@ -1554,7 +1539,7 @@
    "place": "Fundació Joan Miró, Montjuïc",
    "price": "geral 18 €; reduzida 12 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://guia.barcelona.cat/en/detall/_99400772024.html"
    },
    "text": "Quatro décadas de trabalho da designer e arquiteta francesa, com móveis, fotografias e documentos de arquivo.",
@@ -1580,7 +1565,7 @@
    ],
    "place": "Museu Nacional d’Art de Catalunya, Montjuïc",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.museunacional.cat/en/jujol-400-meters"
    },
    "text": "Exposição sobre o arquiteto Josep Maria Jujol concebida pelo artista Perejaume. O museu abre de terça a sábado das 10h às 18h e domingo das 10h às 15h; em 31/12, até as 14h.",
@@ -1609,7 +1594,7 @@
    "place": "Museu Nacional d’Art de Catalunya, Montjuïc",
    "price": "6 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.museunacional.cat/en/reverse-journey-sound-fresco-through-romanesque-art"
    },
    "text": "Sons ligados às igrejas e aos vales dos Pireneus acompanham as pinturas românicas que saíram de lá. As ativações sonoras têm horários próprios; a mostra fecha nos dias de entrada grátis e no primeiro domingo do mês.",
@@ -1624,7 +1609,7 @@
    "to": "2027-03-29",
    "place": "CaixaForum Barcelona, Montjuïc",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://mediahub.fundacionlacaixa.org/es/cultura/exposiciones/2026-10-19/rueda-prensa-asurbanipal-caixaforum-barcelona-1791444231-8728.html"
    },
    "text": "Objetos assírios da coleção do British Museum contam a vida e o reinado de Assurbanípal.",
@@ -1640,7 +1625,7 @@
    "to": "2027-09-26",
    "place": "CosmoCaixa, Sarrià",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://mediahub.fundacionlacaixa.org/es/cultura/exposiciones/2026-09-01/exposiciones-otono-2026-caixaforum-barcelona-cosmocaixa-8583.html"
    },
    "text": "Réplicas em tamanho real, recursos interativos e peças para tocar explicam o papel dos tubarões no mar.",
@@ -1657,7 +1642,7 @@
    "place": "La Pedrera, Eixample",
    "price": "geral 16 €; reduzida 12 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://fundaciocatalunya-lapedrera.com/es/experiencias-expositivas/exposicion-anselm-kiefer"
    },
    "text": "Primeira individual do artista alemão em Barcelona, com pinturas, esculturas, instalações e livros de artista. Em 1º de janeiro abre às 11h.",
@@ -1687,7 +1672,7 @@
    "place": "La Virreina Centre de la Imatge, La Rambla",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://ajuntament.barcelona.cat/lavirreina/en/exhibitions/american-story/1005"
    },
    "text": "Obras feitas em colaboração pela fotógrafa e pelo artista na Nova York dos anos 1980. Em 31/12 fecha às 18h.",
@@ -1716,7 +1701,7 @@
    "place": "La Virreina Centre de la Imatge, La Rambla",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://ajuntament.barcelona.cat/lavirreina/en/exhibitions/icarian-archive-poblenou-1987-1992/1109"
    },
    "text": "Fotografias, objetos e documentos ligados a Martí Llorens sobre a transformação do Poblenou antes das Olimpíadas. Em 31/12 fecha às 18h.",
@@ -1745,7 +1730,7 @@
    "place": "La Virreina Centre de la Imatge, La Rambla",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://ajuntament.barcelona.cat/lavirreina/en/exhibitions/de-calor-1993-1996/1003"
    },
    "text": "Materiais de uma revista barcelonesa que circulou à margem do modelo de cidade pós-olímpico. Em 31/12 fecha às 18h.",
@@ -1765,7 +1750,7 @@
    "place": "Palau Robert, Passeig de Gràcia",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palaurobert.gencat.cat/ca/exposicions/sala1/2026/pau-casals-musica-per-la-pau/"
    },
    "text": "A trajetória do violoncelista, regente e compositor e sua defesa da paz e dos direitos humanos. Segunda a sábado, 9h–20h; domingo, 9h–14h30; em 31/12 e 5/1, até 14h30.",
@@ -1785,7 +1770,7 @@
    "place": "Palau Robert, Passeig de Gràcia",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palaurobert.gencat.cat/ca/exposicions/sala3/2026/un-teatre-lliure/"
    },
    "text": "Meio século do Teatre Lliure em instalações de cenógrafos ligados à casa. Segunda a sábado, 9h–20h; domingo, 9h–14h30; em 31/12 e 5/1, até 14h30.",
@@ -1812,7 +1797,7 @@
    "time": "10h–20h",
    "place": "Museu del Disseny, Glòries",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/museusbarcelona/es/exposicion/exhibition-andre-ricard-disseny-en-us-99400772411"
    },
    "text": "Objetos conhecidos do designer catalão e as ideias que orientam seu trabalho.",
@@ -1840,7 +1825,7 @@
    "place": "Museu del Disseny, Glòries",
    "price": "geral 6 €; reduzida 4 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/museusbarcelona/ca/exposicio/exposicio-asuncion-bastida-99400772412"
    },
    "text": "Tecidos, fotografias e desenhos recuperam a costureira barcelonesa do núcleo da alta-costura espanhola. Em 31/12, 10h–15h.",
@@ -1868,7 +1853,7 @@
    "place": "Museu del Disseny, Glòries",
    "price": "geral 6,20 €; reduzida 4,20 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/museusbarcelona/ca/exposicio/exposicio-la-cuina-de-frankfurt-1926-2026-disseny-i-genere-a-lespai-domestic-99400765407"
    },
    "text": "Cem anos da cozinha desenhada por Margarete Schütte-Lihotzky e o que ela mudou no trabalho doméstico. Em 31/12, 10h–15h.",
@@ -1893,7 +1878,7 @@
    "place": "Santa Mònica, La Rambla",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.santamonica.cat/en/exposicions-i-activitats/exposicions/2026/boom-crash-candy-crush"
    },
    "text": "Dezenove artistas tratam do corpo, da tecnologia e das ligações entre jogos de celular, dados e indústria militar. Em 31/12, 11h–17h.",
@@ -1916,7 +1901,7 @@
    "place": "KBr Fundación MAPFRE, Vila Olímpica",
    "price": "geral 5 €; reduzida 3 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.fundacionmapfre.org/en/art-and-culture/exhibitions/kbr-photography-center/"
    },
    "text": "Retratos da fotógrafa holandesa sobre a sociedade norte-americana; o mesmo ingresso vale para a mostra de fotógrafos emergentes KBr Flama. Em 31/12, 11h–15h.",
@@ -1941,7 +1926,7 @@
    "place": "Museu Can Framis, Poblenou",
    "price": "geral 10 €; reduzida 5 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.fundaciovilacasas.com/en/exhibition/are-there-still-not-enough-eyes-on-the-face"
    },
    "text": "Escultura, pintura, ações e textos do artista no conceitualismo catalão do fim dos anos 1960. Terça a sábado, 11h–18h; domingo e 31/12, 11h–14h.",
@@ -1963,7 +1948,7 @@
    "place": "Espais Volart, Eixample",
    "price": "geral 10 €; reduzida 5 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.fundaciovilacasas.com/en/exhibition/the-abstract-horizon"
    },
    "text": "Mais de sessenta anos de obra de um pioneiro do informalismo catalão. Terça a sábado, 11h–19h; domingo e 31/12, 11h–14h.",
@@ -1989,7 +1974,7 @@
    "place": "MUHBA Plaça del Rei, Barri Gòtic",
    "price": "geral 4 €; reduzida 2,80 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/museuhistoria/ca/exposicions-temporals/les-cases-del-saber-barcelona-i-la-universitat"
    },
    "text": "A história da universidade em Barcelona, do século XV ao XXI. Terça a sábado, 10h–19h; domingo, 10h–20h.",
@@ -2004,7 +1989,7 @@
    "to": "2027-09-12",
    "place": "Museu Marítim, Raval",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.mmb.cat/en/exhibitions/maps-and-seas/"
    },
    "text": "Cartas náuticas da coleção do museu, dos portulanos medievais à cartografia digital.",
@@ -2030,7 +2015,7 @@
    "time": "10h–22h",
    "place": "IDEAL Centre d’Arts Digitals, Poblenou",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://idealbarcelona.com/en/agenda/dinosaurium/"
    },
    "text": "Exposição imersiva com dinossauros em tamanho real, projeções e realidade virtual.",
@@ -2054,7 +2039,7 @@
    "place": "Museu de la Música, Glòries",
    "price": "entrada do museu: geral 6 €; reduzida 4,50 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://ajuntament.barcelona.cat/museumusica/ca/exposicions/instrumental-baschet-la-utopia-ressonant"
    },
    "text": "Esculturas sonoras dos irmãos Baschet, feitas para explorar e tocar. O horário varia conforme o dia.",
@@ -2080,7 +2065,7 @@
    "place": "Museu de la Música, Glòries",
    "price": "entrada do museu: geral 6 €; reduzida 4,50 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://ajuntament.barcelona.cat/museumusica/ca/exposicions/music-for-a-problem"
    },
    "text": "Instalação em que o visitante altera em tempo real gravações de música contemporânea feitas em Barcelona em 1989. O horário varia conforme o dia.",
@@ -2108,7 +2093,7 @@
    "place": "Museu Etnològic i de Cultures del Món, Montjuïc",
    "price": "geral 5,20 €; reduzida 3,70 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/museusbarcelona/en/exhibition/exposicio-gaudi-origens-forjant-la-tradicio-99400789145"
    },
    "text": "Como o ofício de caldeireiro da família ajudou a formar o modo de Gaudí pensar o espaço e os materiais. Terça a sábado, 10h–19h; domingo, 10h–20h.",
@@ -2133,7 +2118,7 @@
    "place": "Museu Etnològic i de Cultures del Món, Montjuïc",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/museusbarcelona/en/exhibition/display-case-exhibition-el-pessebrisme-dels-muns-99400793027"
    },
    "text": "Figuras de presépio do ateliê Muns em uma vitrine da reserva visitável. Terça a sábado, 10h–19h; domingo, 10h–20h.",
@@ -2152,7 +2137,7 @@
    "place": "Museu de Ciències Naturals, Fòrum",
    "price": "geral 6,50 €; reduzida 4,50 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://museuciencies.cat/exposicions/animals-invisibles/"
    },
    "text": "Animais de lenda, raramente vistos, extintos ou que a ciência tenta trazer de volta. Terça a sexta, 10h–17h; sábado, 10h–19h; domingo e feriados, 10h–20h.",
@@ -2169,7 +2154,7 @@
    "place": "Casa Batlló, Passeig de Gràcia",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://contemporary.casabatllo.es/en/news/mapping-casa-batllo-contemporary-announces-joanie-lemercier-juliette-bibasse-and-maria-arnal-as-the-artists-for-the-2027-edition/"
    },
    "text": "Obra de luz do Studio Lemercier na fachada, com música de Maria Arnal. Sessões a cada 30 minutos até as 22h30.",
@@ -2195,7 +2180,7 @@
    "place": "Palau de la Música Catalana, Sant Pere",
    "price": "de 45 € a 68 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.palaumusica.cat/ca/concert-d-any-nou_1623745"
    },
    "text": "Valsas e polcas da família Strauss com a Orquestra Simfònica del Vallès. Horários: dia 31 e dia 5 às 12h; dia 1 às 21h; dias 2 e 3 às 18h e 21h; dias 8 e 9 às 18h.",
@@ -2290,7 +2275,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.liceubarcelona.cat/en/boheme"
    },
    "text": "Ópera de Puccini sobre jovens artistas na Paris do século XIX, com elencos que se alternam. Duração aproximada de 2h40.",
@@ -2307,7 +2292,7 @@
    "time": "17h",
    "place": "Gran Teatre del Liceu, La Rambla",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.liceubarcelona.cat/en/pecheurs-de-perles"
    },
    "text": "Ópera de Bizet em uma única apresentação, com duração aproximada de 2h30.",
@@ -2324,7 +2309,7 @@
    "place": "Palau de la Música Catalana, Sant Pere",
    "price": "de 38 € a 180 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.palaumusica.cat/ca/andsnes-philharmonia-orchestra-salonen_1586393"
    },
    "text": "A orquestra londrina toca com o pianista Leif Ove Andsnes sob a regência de Esa-Pekka Salonen.",
@@ -2340,7 +2325,7 @@
    "place": "Jamboree, Barri Gòtic",
    "price": "geral 20 €; sócios 16 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://jamboreejazz.com/evento/shuteen-erdenebaatar-quartet/"
    },
    "text": "Jazz moderno em quarteto, liderado pela pianista mongol. Duas sessões, às 19h e às 21h.",
@@ -2355,7 +2340,7 @@
    "to": "2027-01-15",
    "place": "Sala Apolo, Paral·lel",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.sala-apolo.com/es/evento/nitsa-kolsch-mara-bravo-20270115-7820"
    },
    "text": "Noite de música eletrônica do clube Nitsa. As portas abrem à 0h30, já na madrugada de sábado, e a festa vai até as 6h.",
@@ -2372,7 +2357,7 @@
    "place": "L’Auditori, Eixample",
    "price": "de 13 € a 18 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.auditori.cat/ca/esdeveniment/bmb-piazzolla-maria-buenos-aires/"
    },
    "text": "A ópera-tango de Piazzolla apresentada pela Banda Municipal de Barcelona.",
@@ -2389,7 +2374,7 @@
    "place": "Palau de la Música Catalana, Sant Pere",
    "price": "de 30 € a 96 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.palaumusica.cat/en/daniil-trifonov_1617831"
    },
    "text": "Recital de piano solo na temporada da Ibercamera.",
@@ -2406,7 +2391,7 @@
    "place": "L’Auditori, Eixample",
    "price": "a partir de 25 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.auditori.cat/ca/esdeveniment/obc-la-valquiria-de-wagner/"
    },
    "text": "A Orquestra Sinfônica de Barcelona toca Wagner sob a regência de Ludovic Morlot.",
@@ -2423,7 +2408,7 @@
    "place": "Palau de la Música Catalana, Sant Pere",
    "price": "de 45 € a 98 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.palaumusica.cat/ca/nadine-sierra-orquestra-de-l-opera-royal-de-versalles_1586541"
    },
    "text": "A soprano se apresenta com a orquestra da Ópera Real de Versalhes.",
@@ -2440,7 +2425,7 @@
    "place": "Palau de la Música Catalana, Sant Pere",
    "price": "de 30 € a 150 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.palaumusica.cat/en/missa-solemnis-by-beethoven_1587351"
    },
    "text": "Savall rege Le Concert des Nations e La Capella Nacional de Catalunya na grande missa de Beethoven.",
@@ -2489,7 +2474,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.liceubarcelona.cat/en/das-rheingold"
    },
    "text": "Primeira parte do ciclo O anel do Nibelungo, regida por Jonathan Nott. Duração aproximada de 2h35.",
@@ -2507,7 +2492,7 @@
    "place": "Paral·lel 62, Paral·lel",
    "price": "10 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://paral-lel62.cat/event/bcnegra-2027-just-a-story-from-america-concert-elliott-murphy-cat/"
    },
    "text": "O músico nova-iorquino toca na íntegra o disco Just a Story from America, que completa 50 anos, e depois outras canções da carreira.",
@@ -2523,7 +2508,7 @@
    "time": "20h30",
    "place": "Sala Apolo, Paral·lel",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.sala-apolo.com/es/evento/seun-kuty-%26-egypt-80-20270217-7781"
    },
    "text": "Afrobeat com o filho mais novo de Fela Kuti e a banda histórica do pai, no festival Empremtes. Portas às 19h30.",
@@ -2539,7 +2524,7 @@
    "time": "19h30",
    "place": "Gran Teatre del Liceu, La Rambla",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.liceubarcelona.cat/en/ryoan-ji"
    },
    "text": "Espetáculo inspirado no jardim japonês de pedras, com música de John Cage. Dura cerca de 1h05.",
@@ -2556,7 +2541,7 @@
    "place": "Palau de la Música Catalana, Sant Pere",
    "price": "de 23 € a 58 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.palaumusica.cat/ca/marina-rossell_1798775"
    },
    "text": "Concerto da cantora catalã, com cerca de 1h45 sem intervalo.",
@@ -2572,7 +2557,7 @@
    "place": "Jamboree (Sala 3), Barri Gòtic",
    "price": "geral 25 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://jamboreejazz.com/evento/avishai-cohen-yonathan-avishai/"
    },
    "text": "Trompete e piano com dois músicos que tocam juntos desde a infância. Duas sessões, às 19h e às 21h.",
@@ -2588,7 +2573,7 @@
    "place": "Jamboree (Sala 3), Barri Gòtic",
    "price": "geral 25 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://jamboreejazz.com/evento/ignasi-terraza-jazz-a-les-fosques/"
    },
    "text": "O trio do pianista Ignasi Terraza propõe ouvir jazz no escuro. Duas sessões por noite, às 19h e às 21h.",
@@ -2618,7 +2603,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.auditori.cat/en/events/obc-eroica-symphony/"
    },
    "text": "A Orquestra Sinfônica de Barcelona toca a Terceira de Beethoven sob a regência de Sebastian Weigle.",
@@ -2634,7 +2619,7 @@
    "time": "21h",
    "place": "Razzmatazz, Poblenou",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://festival-millenni.com/concert/ginebras-2/"
    },
    "text": "Quarteto de Madri de pop com toques de indie e rock.",
@@ -2664,7 +2649,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.palaumusica.cat/en/gran-gala-flamenco_927626"
    },
    "text": "Espetáculo de flamenco na sala modernista do Palau.",
@@ -2680,7 +2665,7 @@
    "time": "19h",
    "place": "Sala Apolo, Paral·lel",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.sala-apolo.com/es/evento/jazz-swing-con-la-barcelona-jazz-orquestra-20270103-7849"
    },
    "text": "Tarde dançante com big band. Portas e DJ às 19h; a orquestra começa às 20h.",
@@ -2697,7 +2682,7 @@
    "place": "Razzmatazz, Poblenou",
    "price": "antecipado 30 € mais taxas; bilheteria 35 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.salarazzmatazz.com/agenda/09-01-2027-los-zigarros/"
    },
    "text": "Rock em espanhol na turnê do disco Carne con patatas. Portas às 19h30; maiores de 16 anos ou menores acompanhados.",
@@ -2714,7 +2699,7 @@
    "place": "Harlem Jazz Club, Barri Gòtic",
    "price": "22 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.harlemjazzclub.es/events/2300h-gran-concierto-de-fin-de-ano-con-ray-cuza-y-quinteto-sazonando-de-cuba-musica-cubana-son-bolero-gauracha-uvas-guardarropa-black-music-dance-session-salsa-soul-funk-brasilera-r/"
    },
    "text": "Música cubana ao vivo com Ray Cuza e quinteto, uvas da virada e pista de dança depois do show.",
@@ -2731,7 +2716,7 @@
    "place": "Palau de la Música Catalana, Sant Pere",
    "price": "de 45 € a 65 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.palaumusica.cat/en/toquinho-and-camilla-faustino_1708972"
    },
    "text": "O violonista brasileiro Toquinho celebra 60 anos de carreira ao lado da cantora brasileira Camilla Faustino, dentro do festival Guitar BCN.",
@@ -2748,7 +2733,7 @@
    "place": "Paral·lel 62, Paral·lel",
    "price": "a partir de 42,20 € mais taxa de gestão",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://paral-lel62.cat/es/programacio/jorge-vercillo-barcelona-parallel62-es/"
    },
    "text": "O cantor e compositor brasileiro, do Rio de Janeiro, faz o que a sala anuncia como sua primeira apresentação na Espanha.",
@@ -2764,7 +2749,7 @@
    "time": "19h30",
    "place": "Sant Jordi Club, Montjuïc",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/dominguinho"
    },
    "text": "Projeto dos brasileiros João Gomes, Mestrinho e Jota.pê, de volta a Barcelona.",
@@ -2780,7 +2765,7 @@
    "time": "19h30",
    "place": "La (2) de Apolo, Paral·lel",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.sala-apolo.com/es/evento/elba-ramalho-20270428-7476"
    },
    "text": "A cantora brasileira, referência do forró, do baião e de outros ritmos do Nordeste, se apresenta na sala menor do Apolo.",
@@ -2797,7 +2782,7 @@
    "place": "Razzmatazz (Sala 1), Poblenou",
    "price": "44 € antecipado, mais taxas",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.salarazzmatazz.com/agenda/11-06-2027-zeca-pagodinho/"
    },
    "text": "O sambista brasileiro traz à Europa o espetáculo que celebra 40 anos de carreira.",
@@ -2833,7 +2818,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/tini-0"
    },
    "text": "A cantora argentina apresenta a turnê Futttura em três noites.",
@@ -2849,7 +2834,7 @@
    "time": "20h",
    "place": "Palau Sant Jordi, Montjuïc",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/aespa"
    },
    "text": "Show do grupo feminino de K-pop.",
@@ -2865,7 +2850,7 @@
    "time": "19h",
    "place": "Palau Sant Jordi, Montjuïc",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/scorpions"
    },
    "text": "A banda alemã de rock, formada em 1965, em turnê.",
@@ -2905,7 +2890,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/olivia-rodrigo-1-2-5-y-6-de-mayo"
    },
    "text": "A cantora norte-americana faz quatro noites em Barcelona.",
@@ -2922,7 +2907,7 @@
    "time": "20h",
    "place": "Palau Sant Jordi, Montjuïc",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/world-hans-zimmer-2027"
    },
    "text": "Concerto com uma seleção de trilhas de cinema do compositor Hans Zimmer.",
@@ -2957,7 +2942,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/u2-carnaval-de-luz-presents"
    },
    "text": "A banda irlandesa traz a Barcelona sua turnê mundial de estádios, em três noites.",
@@ -2988,7 +2973,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/gracie-abrams"
    },
    "text": "A cantora norte-americana apresenta a turnê The Look at My Life.",
@@ -3048,7 +3033,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/quevedo"
    },
    "text": "O cantor espanhol das Canárias, um dos nomes da música urbana, faz oito noites.",
@@ -3071,7 +3056,8 @@
    "sessions": [
     {
      "date": "2027-06-03",
-     "time": "20h"
+     "time": "20h",
+     "status": "lotado"
     },
     {
      "date": "2027-06-04",
@@ -3079,10 +3065,10 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/karol-g"
    },
-   "text": "A cantora colombiana leva sua turnê de estádios a Montjuïc.",
+   "text": "A cantora colombiana leva sua turnê de estádios a Montjuïc. A noite do dia 3 aparece como esgotada.",
    "url": "https://palausantjordi.barcelona/es/karol-g",
    "source": "Palau Sant Jordi",
    "featured": true
@@ -3096,7 +3082,7 @@
    "time": "21h",
    "place": "Palau Sant Jordi, Montjuïc",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/david-bisbal-0"
    },
    "text": "Show do cantor espanhol de pop.",
@@ -3127,7 +3113,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/estopa-0"
    },
    "text": "A dupla de rumba-rock de Cornellà toca em casa. A sessão do dia 18 aparece como esgotada.",
@@ -3159,7 +3145,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/oasis-live-27"
    },
    "text": "A banda britânica em duas noites, anunciadas como esgotadas.",
@@ -3177,7 +3163,7 @@
    "place": "Estadi Olímpic Lluís Companys, Montjuïc",
    "status": "lotado",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://palausantjordi.barcelona/es/stray-kids"
    },
    "text": "Show do grupo sul-coreano de K-pop, anunciado como esgotado.",
@@ -3192,7 +3178,7 @@
    "to": "2027-06-06",
    "place": "Parc del Fòrum, Fòrum",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.primaverasound.com/es/barcelona"
    },
    "text": "Grande festival de música à beira-mar, com Massive Attack, Phoebe Bridgers, The Chemical Brothers, Doechii e Robyn no cartaz. Os dias principais são de 3 a 5 de junho.",
@@ -3209,7 +3195,7 @@
    "place": "Fira Gran Via, L’Hospitalet de Llobregat",
    "price": "passes a partir de 135 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://sonar.es/es"
    },
    "text": "Festival de música eletrônica e cultura digital, com Carl Cox, Peggy Gou, Bonobo e Jessie Ware entre os nomes anunciados. As noites são na Fira Gran Via; o programa de dia tem outra sede, na página oficial.",
@@ -3225,7 +3211,7 @@
    "to": "2027-07-04",
    "place": "Parc de Can Zam, Santa Coloma de Gramenet",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelonarockfest.com/"
    },
    "text": "Quatro dias de rock e metal, com Mötley Crüe, Alice Cooper, Saxon e Kreator no cartaz.",
@@ -3241,7 +3227,7 @@
    "place": "Parc del Fòrum, Fòrum",
    "price": "de 55 € a 130 €, mais taxas",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.cruillabarcelona.cat/es/tickets/"
    },
    "text": "Festival com música, comédia e artes, com Jungle, Daniel Caesar, Jorge Drexler e Hot Chip no cartaz.",
@@ -3256,7 +3242,7 @@
    "to": "2027-07-25",
    "place": "Parc del Fòrum, Fòrum",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://sharefestival.org/"
    },
    "text": "Festival de música urbana e latina, com Ozuna, Saiko e Trueno entre os anunciados.",
@@ -3272,7 +3258,7 @@
    "place": "Teatre Tívoli, Eixample",
    "price": "a partir de 18,45 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.balanaenviu.com/es/espectaculo/mamma-mia"
    },
    "text": "O musical com canções do ABBA, em espanhol. Há sessões só em dias certos; o período é o do calendário de vendas publicado.",
@@ -3289,7 +3275,7 @@
    "place": "Teatre Coliseum, Eixample",
    "price": "a partir de 27,20 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.balanaenviu.com/es/espectaculo/cabaret"
    },
    "text": "O musical de Kander e Ebb ambientado no Kit Kat Klub, em espanhol. Há sessões só em dias certos.",
@@ -3304,7 +3290,7 @@
    "to": "2027-03-21",
    "place": "Teatre Condal, Paral·lel",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.teatrecondal.cat/ca/ex/germans-de-sang/"
    },
    "text": "Versão em catalão do musical Blood Brothers, de Willy Russell, sobre gêmeos separados ao nascer. Há sessões só em dias certos.",
@@ -3327,7 +3313,7 @@
    "place": "Teatre Apolo, Paral·lel",
    "price": "a partir de 20 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://teatreapolo.com/cartelera/busco-pis/"
    },
    "text": "Comédia musical em catalão sobre a procura de apartamento, às sextas-feiras.",
@@ -3344,7 +3330,7 @@
    "place": "Carrer de Selva de Mar, Poblenou",
    "price": "18,50 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://cursadenassos.barcelona/ca/la-cursa/reglament2"
    },
    "text": "Corrida popular de 10 km que encerra o ano esportivo da cidade, com largada e chegada no Poblenou. A inscrição é paga; confira na página oficial se ainda há vagas.",
@@ -3360,7 +3346,7 @@
    "time": "9h",
    "place": "Floridablanca com Borrell, Sant Antoni",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://cursasantantoni.cat/inscripcions/"
    },
    "text": "Uma das corridas populares pioneiras de Barcelona, com 10 km, 5 km, milha e provas infantis. As inscrições dos 10 km vão até 27 de janeiro ou até completar 5.000 inscritos.",
@@ -3377,7 +3363,7 @@
    "place": "Ruas de Barcelona",
    "price": "Grátis para quem assiste na rua",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.mitjamarato.barcelona/soc-corredor-a/reglament/"
    },
    "text": "A meia maratona da cidade, para acompanhar na rua. As inscrições estão encerradas: os 40.000 dorsais se esgotaram.",
@@ -3395,7 +3381,7 @@
    "place": "Ruas de Barcelona",
    "price": "Grátis para quem assiste na rua",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://zurichmaratobarcelona.es/soc-corredor-a/reglament/"
    },
    "text": "Os 42 km passam pelas principais avenidas da cidade. A página oficial mostra lista de espera para novas inscrições.",
@@ -3411,7 +3397,7 @@
    "to": "2027-04-18",
    "place": "Real Club de Tenis Barcelona, Pedralbes",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelonaopenbancsabadell.com/tickets-info"
    },
    "text": "Torneio ATP 500 de tênis, em sua 74ª edição. O preço varia conforme a procura e a venda oficial é só pela página do torneio.",
@@ -3428,7 +3414,7 @@
    "place": "Catalunha (etapas em várias cidades)",
    "price": "Grátis para quem assiste na rua",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.voltacatalunya.cat/ca"
    },
    "text": "Uma das grandes provas de ciclismo de estrada, para ver passar de graça. O percurso detalhado de 2027, incluindo Barcelona, ainda não está na página oficial.",
@@ -3444,7 +3430,7 @@
    "to": "2027-03-14",
    "place": "Circuit de Barcelona-Catalunya, Montmeló",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.circuitcat.com/es/eventos/european-le-mans-series-2027/"
    },
    "text": "Abertura da temporada europeia de resistência, com protótipos e carros GT.",
@@ -3461,7 +3447,7 @@
    "place": "Circuit de Barcelona-Catalunya, Montmeló",
    "price": "a partir de 39 € (um dia)",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://catalunyamotogp.circuitcat.com/"
    },
    "text": "Fim de semana do Mundial de motovelocidade, a cerca de meia hora de Barcelona. Os ingressos já estão à venda.",
@@ -3479,7 +3465,7 @@
    "place": "Fira Gran Via, L’Hospitalet de Llobregat",
    "price": "a partir de 890 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.mwcbarcelona.com/passes"
    },
    "text": "A maior feira mundial de conectividade e telefonia móvel. É um evento profissional, com ingresso caro, e lota hotéis na cidade.",
@@ -3496,7 +3482,7 @@
    "place": "Fira Gran Via, L’Hospitalet de Llobregat",
    "price": "a partir de 399 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.4yfn.com/passes"
    },
    "text": "Evento profissional de startups e investidores, realizado junto com o MWC.",
@@ -3512,7 +3498,7 @@
    "place": "Fira de Montjuïc",
    "price": "40 € por dia",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelonawineweek.com/compra-tu-entrada/"
    },
    "text": "Salão dedicado ao vinho espanhol de qualidade, voltado ao setor, com degustações e palestras.",
@@ -3528,7 +3514,7 @@
    "place": "Fira de Montjuïc",
    "price": "8 € online; 10 € na bilheteria",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.b-travel.com/visitar/entradas/"
    },
    "text": "Feira de viagens aberta ao público, com destinos, atividades e ofertas. Há também uma área profissional em 11 e 12 de março.",
@@ -3543,7 +3529,7 @@
    "to": "2027-04-18",
    "place": "Fira Gran Via, L’Hospitalet de Llobregat",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.automobilebarcelona.com/visitante/"
    },
    "text": "O salão do automóvel muda para o recinto da Gran Via, com lançamentos e test drive. Os dias 8 e 9 são só para profissionais e imprensa. Abre das 11h às 20h nos dias úteis e das 10h às 20h no fim de semana.",
@@ -3560,7 +3546,7 @@
    "time": "10h–20h",
    "place": "Fira de Montjuïc",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.comic-barcelona.com/es/info.cfm"
    },
    "text": "Salão de quadrinhos com exposições, autores e lojas. Os preços publicados ainda são da edição anterior.",
@@ -3575,7 +3561,7 @@
    "to": "2027-02-12",
    "place": "Plaça de Sant Jaume e Ciutat Vella",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/culturapopular/ca/festes-i-tradicions/festes-de-santa-eulalia"
    },
    "text": "Dia da copadroeira de Barcelona, com gigantes, sardanas e outras tradições em torno de 12 de fevereiro. O programa de 2027 ainda não foi publicado.",
@@ -3592,7 +3578,7 @@
    "place": "Ruas do centro e do Eixample",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/culturapopular/ca/festes-i-tradicions/sant-jordi"
    },
    "text": "Todo 23 de abril as ruas se enchem de bancas de livros e rosas. O programa de 2027 sai perto da data.",
@@ -3625,7 +3611,7 @@
    "place": "Várias sedes da cidade",
    "price": "Grátis",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.barcelona.cat/biennalartsdigitals/en/more-biennal/city-and-science-biennial-2027"
    },
    "text": "Quinta edição da bienal de divulgação científica, com atividades gratuitas em catalão, espanhol e inglês.",
@@ -3640,7 +3626,7 @@
    "to": "2027-04-22",
    "place": "Cinemes Verdi e outras salas, Gràcia",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.bcnfilmfest.com/ca/node/3020"
    },
    "text": "Festival internacional de cinema de Barcelona na semana de Sant Jordi, em sua 11ª edição. Os ingressos começam a ser vendidos em 1º de abril.",
@@ -3656,7 +3642,7 @@
    "place": "Filmoteca de Catalunya, Raval",
    "price": "4 € por sessão",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.filmoteca.cat/web/ca/cicle/claire-denis"
    },
    "text": "Retrospectiva da cineasta francesa, autora de Beau travail.",
@@ -3672,7 +3658,7 @@
    "place": "Filmoteca de Catalunya, Raval",
    "price": "4 € por sessão",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.filmoteca.cat/web/ca/cicle/asta-nielsen"
    },
    "text": "Retrospectiva de uma das primeiras estrelas do cinema mudo, a começar por Hamlet, de 1921.",
@@ -3688,7 +3674,7 @@
    "place": "Filmoteca de Catalunya, Raval",
    "price": "4 € por sessão",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.filmoteca.cat/web/ca/cicle/jacques-tati"
    },
    "text": "As comédias de Tati, com quase nada de diálogo, boas para quem não fala catalão nem espanhol.",
@@ -3704,7 +3690,7 @@
    "time": "18h–20h",
    "place": "Do Camp de Mart (Parc de la Devesa) à Plaça U d’Octubre, Girona",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://web.girona.cat/nadal/reis/cavalcada"
    },
    "text": "Os Reis montam acampamento no Parc de la Devesa das 16h às 18h e depois desfilam pelo centro, primeiro em carros e no trecho final a pé.",
@@ -3721,7 +3707,7 @@
    "time": "a partir das 18h15",
    "place": "Do bairro do Serrallo ao centro, Tarragona",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://inscripcions.tarragona.cat/ca/cavalcada-2027-inscripcio-de-joves-per-a-lacompanyament-reial"
    },
    "text": "Os Reis chegam de barco ao porto do Serrallo, com fogos, e seguem em carros alegóricos pelas ruas da cidade. A chegada é às 18h15 e o desfile começa às 19h.",
@@ -3739,7 +3725,7 @@
    "time": "a partir das 17h",
    "place": "Da Plaça de la Fragata à Plaça de l’Ajuntament, Sitges",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.visitsitges.com/en/agenda/cabalgata-de-los-reyes-magos-sitges-2027/"
    },
    "text": "O cortejo sai da beira-mar e percorre o centro até a prefeitura, onde os Reis recebem as chaves da cidade.",
@@ -3755,7 +3741,7 @@
    "to": "2027-01-05",
    "place": "Centro histórico, Vilanova i la Geltrú",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.vilanovaturisme.cat/que_fer/calendari_festiu"
    },
    "text": "Desfile dos Reis pelo centro, com música ao vivo, até a Plaça de la Vila.",
@@ -3772,7 +3758,7 @@
    "time": "9h–12h",
    "place": "Ruas do município, Sitges",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.visitsitges.com/en/agenda/43-a-media-maraton-y-15-o-cuarto-de-maraton-sitges-2027/"
    },
    "text": "43ª edição da meia maratona, com uma prova de 10 km no mesmo dia e corridas infantis e adaptadas na véspera.",
@@ -3788,7 +3774,7 @@
    "to": "2027-01-10",
    "place": "Centro histórico, Valls",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.valls.cat/la-ciutat/noticies/8254-valls-celebrara-els-populars-tres-tombs-commemorant-els-40-anys-del-mitic-carro-gran"
    },
    "text": "Festa de Sant Antoni com desfile de cavalos e carros agrícolas históricos e bênção dos animais. A festa vai de 8 a 10 de janeiro; o desfile é no domingo, 10, a partir das 11h30.",
@@ -3810,7 +3796,7 @@
    ],
    "place": "Rambla e centro, Vilanova i la Geltrú",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.vilanova.cat/noticies/detall?id=99998826"
    },
    "text": "Cortejos, bailes e correfoc; no dia 17, cavalos e carruagens são benzidos e desfilam pela cidade. No dia 17, a concentração é às 11h e a bênção às 12h.",
@@ -3826,7 +3812,7 @@
    "to": "2027-01-31",
    "place": "Centro histórico, Valls",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://festacalcotadavalls.cat/premsa/es-presenta-la-45a-gran-festa-de-la-calcotada/"
    },
    "text": "A festa do calçot na cidade onde a tradição nasceu, com degustação e concursos.",
@@ -3843,7 +3829,7 @@
    "to": "2027-02-07",
    "place": "Centro, Molins de Rei",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.candelera.cat/"
    },
    "text": "176ª edição de uma das feiras agrícolas e comerciais mais antigas da Catalunha, perto de Barcelona.",
@@ -3859,7 +3845,7 @@
    "to": "2027-02-10",
    "place": "Ruas do centro, Sitges",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.visitsitges.com/en/agenda/carnaval-de-sitges-2027/"
    },
    "text": "Chegada do Rei Carnestoltes na quinta (4), Rua de la Disbauxa no domingo (7), Rua de l’Extermini na terça (9) e enterro na quarta (10). A abertura é no dia 4, às 19h.",
@@ -3876,7 +3862,7 @@
    "to": "2027-02-10",
    "place": "Ruas do centro, Vilanova i la Geltrú",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.vilanovaturisme.cat/que_fer/calendari_festiu"
    },
    "text": "Carnaval de tradição própria, com a Merengada na quinta (4), a chegada do Carnestoltes na sexta (5) e as Comparses no domingo (7).",
@@ -3893,7 +3879,7 @@
    "to": "2027-02-10",
    "place": "Centro histórico, Solsona",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://carnavalsolsona.com/programa/programa-2027/"
    },
    "text": "Carnaval de interior conhecido pela irreverência, com bailes, concertos e brincadeiras organizadas pelas comparsas.",
@@ -3909,7 +3895,7 @@
    "to": "2027-02-10",
    "place": "Ruas do centro, Platja d’Aro",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://ciutada.platjadaro.com/carnaval-de-platja-daro-2027/"
    },
    "text": "50ª edição do carnaval da Costa Brava, com o desfile de carros e comparsas no dia 6.",
@@ -3935,7 +3921,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.vicfires.cat/la-mocadera-2027"
    },
    "text": "Feira de embutidos artesanais, com bancas, degustações guiadas, oficinas e visitas.",
@@ -3955,7 +3941,7 @@
    "to": "2027-03-07",
    "place": "Cubelles",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.cubelles.cat/cubelles-facil/promocio-economica/ruta-del-xato.html"
    },
    "text": "25ª Xatonada, festa do xató, a salada típica do Garraf e do Penedès, com concursos de molho.",
@@ -4014,7 +4000,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.lapassio.net/passio2027/"
    },
    "text": "Encenação centenária da Paixão, com orquestra e coro ao vivo, em catalão; há versão de dia inteiro e versão de 2h30.",
@@ -4078,7 +4064,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.lapassio.cat/temporada-2026-de-la-passio-dolesa/preus-i-dates/"
    },
    "text": "Nova montagem de uma tradição de quase 500 anos, com cerca de 2h15 e legendas em espanhol e inglês.",
@@ -4106,7 +4092,7 @@
    "place": "Auditori de Girona, Girona",
    "price": "de 20 € a 45 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://auditori.girona.cat/cat/programacio_fitxa.php?idReg=5695"
    },
    "text": "Recital da soprano, referência em Verdi e no bel canto, acompanhada ao piano.",
@@ -4124,7 +4110,7 @@
    "place": "Auditori de Girona, Girona",
    "price": "de 45 € a 56 €",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://auditori.girona.cat/cat/programacio_fitxa.php?idReg=5713"
    },
    "text": "Concerto do violinista, com um repertório sobre identidade e pertencimento.",
@@ -4166,7 +4152,7 @@
     }
    ],
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://auditori.girona.cat/cat/programacio_fitxa.php?idReg=5827"
    },
    "text": "Shows do festival: Guillem Gisbert (3), Els Amics de les Arts (10), Sau (17) e a banda madrilenha Los Secretos (23).",
@@ -4184,7 +4170,7 @@
    "time": "10h–20h",
    "place": "Ruas e praças do centro, Sitges",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.visitsitges.com/en/agenda/sant-jordi-en-sitges-2027/"
    },
    "text": "Dia do livro e da rosa, com bancas e atividades nas ruas à beira-mar.",
@@ -4200,7 +4186,7 @@
    "to": "2027-05-16",
    "place": "Centro histórico, Girona",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://tempsdeflors.girona.cat/cat/participants.php"
    },
    "text": "72ª exposição de flores, com instalações em pátios, jardins, monumentos e escadarias do centro antigo.",
@@ -4217,7 +4203,7 @@
    "to": "2027-05-30",
    "place": "Recinto da festa, Lleida",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.aplec.org/"
    },
    "text": "Três dias de festa em torno do caracol, com refeições das agremiações, área aberta ao público, música e desfiles.",
@@ -4234,7 +4220,7 @@
    "to": "2027-06-06",
    "place": "Ruas do centro, Sitges",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.visitsitges.com/en/agenda/corpus-sitges-2027/"
    },
    "text": "Moradores e entidades cobrem ruas e praças com tapetes de flores. A programação vai de 28 de maio a 6 de junho; o dia dos tapetes ainda não foi publicado.",
@@ -4250,7 +4236,7 @@
    "to": "2027-06-13",
    "place": "Vilanova i la Geltrú",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.vilanovaturisme.cat/que_fer/calendari_festiu"
    },
    "text": "Feira de vinhos de Vilanova, a uma viagem curta de trem de Barcelona.",
@@ -4266,13 +4252,363 @@
    "to": "2027-07-04",
    "place": "Bairro marítimo, Vilanova i la Geltrú",
    "checked": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://www.vilanovaturisme.cat/que_fer/calendari_festiu"
    },
    "text": "Festas à beira-mar, com véspera de São João, castellers, concurso de all cremat e procissão marítima. A noite de São João é no dia 23 e a procissão marítima no dia 26.",
    "url": "https://www.vilanovaturisme.cat/que_fer/calendari_festiu",
    "source": "Turismo de Vilanova i la Geltrú",
    "city": "Vilanova i la Geltrú"
+  },
+  {
+   "id": "beckett-urinaris-angels",
+   "title": "Urinaris Àngels",
+   "type": "teatro",
+   "from": "2027-02-24",
+   "to": "2027-03-21",
+   "except": [
+    "2027-03-01",
+    "2027-03-02",
+    "2027-03-08",
+    "2027-03-09",
+    "2027-03-15",
+    "2027-03-16"
+   ],
+   "time": "quarta a sábado, 21h; domingo, 19h30",
+   "price": "de 10 € a 22 €",
+   "place": "Sala Beckett, Poblenou",
+   "text": "Comédia musical do coletivo Pedant a Missa i Repicant sobre os antigos mictórios da Plaça dels Àngels e o que some com a reforma da praça.",
+   "url": "https://www.salabeckett.cat/espectacle/urinaris-angels/",
+   "source": "Sala Beckett",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.salabeckett.cat/espectacle/urinaris-angels/"
+   }
+  },
+  {
+   "id": "beckett-verbagalia",
+   "title": "Verbagàlia",
+   "type": "teatro",
+   "from": "2027-04-01",
+   "to": "2027-04-18",
+   "except": [
+    "2027-04-05",
+    "2027-04-06",
+    "2027-04-12",
+    "2027-04-13"
+   ],
+   "time": "quarta a sábado, 19h30; domingo, 18h",
+   "price": "de 10 € a 22 €",
+   "place": "Sala Beckett, Poblenou",
+   "text": "Duas peças curtas de Víctor Català, pseudônimo da escritora Caterina Albert, com Oriol Genís e Paula Blanco. Dura 1h10.",
+   "url": "https://www.salabeckett.cat/espectacle/verbagalia/",
+   "source": "Sala Beckett",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.salabeckett.cat/espectacle/verbagalia/"
+   }
+  },
+  {
+   "id": "beckett-un-home-bo",
+   "title": "Un home bo",
+   "type": "teatro",
+   "from": "2027-04-14",
+   "to": "2027-05-30",
+   "except": [
+    "2027-04-19",
+    "2027-04-20",
+    "2027-04-26",
+    "2027-04-27",
+    "2027-05-03",
+    "2027-05-04",
+    "2027-05-10",
+    "2027-05-11",
+    "2027-05-17",
+    "2027-05-18",
+    "2027-05-24",
+    "2027-05-25"
+   ],
+   "time": "quarta a sábado, 20h; domingo, 18h30",
+   "price": "de 12 € a 26 €",
+   "place": "Sala Beckett, Poblenou",
+   "text": "Peça de Victoria Szpunberg sobre um homem de cinquenta anos em crise depois de uma separação, e a relação entre pai e filha.",
+   "url": "https://www.salabeckett.cat/espectacle/un-home-bo/",
+   "source": "Sala Beckett",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.salabeckett.cat/espectacle/un-home-bo/"
+   }
+  },
+  {
+   "id": "lliure-enric-iv",
+   "title": "Enric IV",
+   "type": "teatro",
+   "from": "2027-04-15",
+   "to": "2027-05-16",
+   "except": [
+    "2027-04-19",
+    "2027-04-26",
+    "2027-05-03",
+    "2027-05-10"
+   ],
+   "time": "terça a sábado, 19h; domingo, 18h",
+   "price": "de 8 € a 32 €",
+   "place": "Teatre Lliure, Montjuïc",
+   "text": "Montagem em catalão na sala Fabià Puigserver. Aos sábados, a partir de 24/4, há legendas em espanhol e inglês.",
+   "url": "https://www.teatrelliure.com/ca/enric-iv",
+   "source": "Teatre Barcelona",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.teatrelliure.com/ca/enric-iv"
+   }
+  },
+  {
+   "id": "villarroel-i-say-potato",
+   "title": "I Say Potato",
+   "type": "teatro",
+   "from": "2027-02-12",
+   "to": "2027-03-14",
+   "place": "La Villarroel, Eixample",
+   "text": "Comédia de Joan Yago sobre a solidão e o passar do tempo, continuação de You Say Tomato. Em catalão, 70 minutos. A estreia, em 12/2, aparece esgotada; confira os dias de sessão no site.",
+   "url": "https://www.lavillarroel.cat/ca/ex/i-say-potato/",
+   "source": "Teatre Barcelona",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.lavillarroel.cat/ca/ex/i-say-potato/"
+   }
+  },
+  {
+   "id": "eixample-otro-lado-de-la-cama",
+   "title": "El otro lado de la cama",
+   "type": "teatro",
+   "from": "2027-01-27",
+   "to": "2027-02-21",
+   "price": "a partir de 24 €",
+   "place": "Eixample Teatre, Eixample",
+   "text": "Comédia musical em espanhol sobre dois casais de amigos e as mentiras entre eles. Os horários mudam conforme o dia; confira no site.",
+   "url": "https://www.eixampleteatre.cat/es/programacion/c/106-el-otro-lado-de-la-cama.html",
+   "source": "Teatre Barcelona",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.eixampleteatre.cat/es/programacion/c/106-el-otro-lado-de-la-cama.html"
+   }
+  },
+  {
+   "id": "apolo-jordi-ganchitos",
+   "title": "Jordi Ganchitos",
+   "type": "musica",
+   "from": "2027-01-15",
+   "to": "2027-01-15",
+   "time": "20h",
+   "place": "La (2) de Apolo, Paral·lel",
+   "text": "Show que mistura punk, pop, rap e eletrônica.",
+   "url": "https://www.sala-apolo.com/es/evento/jordi-ganchitos-20270115-7852",
+   "source": "Sala Apolo",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.sala-apolo.com/es/evento/jordi-ganchitos-20270115-7852"
+   }
+  },
+  {
+   "id": "apolo-afers-olivias-rakel",
+   "title": "Afers: Ölivias e Rakel",
+   "type": "musica",
+   "from": "2027-01-21",
+   "to": "2027-01-21",
+   "time": "19h30",
+   "place": "La Cinc de Apolo, Paral·lel",
+   "text": "Ciclo de shows em formato pequeno, com um nome local e outro europeu: o folclore experimental do duo catalão Ölivias e as canções de Rakel.",
+   "url": "https://www.sala-apolo.com/es/evento/afers-olivias-%26-rakel-20270121-7528",
+   "source": "Sala Apolo",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.sala-apolo.com/es/evento/afers-olivias-%26-rakel-20270121-7528"
+   }
+  },
+  {
+   "id": "apolo-balthvs",
+   "title": "Balthvs",
+   "type": "musica",
+   "from": "2027-01-22",
+   "to": "2027-01-22",
+   "time": "19h30",
+   "place": "La (2) de Apolo, Paral·lel",
+   "text": "Trio de Bogotá de música quase toda instrumental, que apresenta o disco Manifest.",
+   "url": "https://www.sala-apolo.com/es/evento/balthvs-20270122-7742",
+   "source": "Sala Apolo",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.sala-apolo.com/es/evento/balthvs-20270122-7742"
+   }
+  },
+  {
+   "id": "apolo-udo",
+   "title": "U.D.O.",
+   "type": "musica",
+   "from": "2027-01-23",
+   "to": "2027-01-23",
+   "time": "18h",
+   "place": "Sala Apolo, Paral·lel",
+   "text": "Heavy metal alemão: a banda de Udo Dirkschneider comemora 40 anos de estrada.",
+   "url": "https://www.sala-apolo.com/es/evento/u-d-o-20270123-7328",
+   "source": "Sala Apolo",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.sala-apolo.com/es/evento/u-d-o-20270123-7328"
+   }
+  },
+  {
+   "id": "apolo-jersey",
+   "title": "Jersey",
+   "type": "musica",
+   "from": "2027-01-28",
+   "to": "2027-01-28",
+   "time": "20h",
+   "place": "Sala Apolo, Paral·lel",
+   "text": "Duo eletrônico francês dos irmãos Carl e Renaud Amiard, com o primeiro álbum, Nothing’s Fake.",
+   "url": "https://www.sala-apolo.com/es/evento/jersey-20270128-7670",
+   "source": "Sala Apolo",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.sala-apolo.com/es/evento/jersey-20270128-7670"
+   }
+  },
+  {
+   "id": "apolo-fillas-de-cassandra",
+   "title": "Fillas de Cassandra",
+   "type": "musica",
+   "from": "2027-01-29",
+   "to": "2027-01-29",
+   "time": "20h",
+   "place": "Sala Apolo, Paral·lel",
+   "text": "Duo que une música tradicional e eletrônica e apresenta o segundo disco, Tertúlia.",
+   "url": "https://www.sala-apolo.com/es/evento/fillas-de-casandra-20270129-7665",
+   "source": "Sala Apolo",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.sala-apolo.com/es/evento/fillas-de-casandra-20270129-7665"
+   }
+  },
+  {
+   "id": "apolo-yendry",
+   "title": "Yendry",
+   "type": "musica",
+   "from": "2027-02-10",
+   "to": "2027-02-10",
+   "time": "19h30",
+   "place": "La (2) de Apolo, Paral·lel",
+   "text": "Cantora de origem dominicana e italiana, entre pop, R&B e ritmos caribenhos, com o álbum de estreia.",
+   "url": "https://www.sala-apolo.com/es/evento/yendry-20270210-7714",
+   "source": "Sala Apolo",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.sala-apolo.com/es/evento/yendry-20270210-7714"
+   }
+  },
+  {
+   "id": "hoquei-reis-polo-2027",
+   "title": "Torneio Internacional de Hóquei de Reis",
+   "type": "arlivre",
+   "from": "2027-01-02",
+   "to": "2027-01-04",
+   "price": "Grátis",
+   "sessions": [
+    {
+     "date": "2027-01-02",
+     "time": "9h30–18h45"
+    },
+    {
+     "date": "2027-01-03",
+     "time": "10h–19h15"
+    },
+    {
+     "date": "2027-01-04",
+     "time": "9h–14h20"
+    }
+   ],
+   "place": "Reial Club de Polo, Les Corts",
+   "text": "Hóquei sobre grama com 26 equipes juvenis, femininas e masculinas, em mais de cinquenta partidas.",
+   "url": "https://guia.barcelona.cat/ca/detall/78e-torneig-internacional-de-hoquei-de-reis-al-reial-club-polo-de-barcelona-76a-copa-ajuntament-de-barcelona-60e-trofeo-monegal-62e-trofeo-luis-de-caralt_2024134250.html",
+   "source": "What's On Barcelona",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://guia.barcelona.cat/ca/detall/78e-torneig-internacional-de-hoquei-de-reis-al-reial-club-polo-de-barcelona-76a-copa-ajuntament-de-barcelona-60e-trofeo-monegal-62e-trofeo-luis-de-caralt_2024134250.html"
+   }
+  },
+  {
+   "id": "massa-critica-janeiro-2027",
+   "title": "Massa Crítica: passeio coletivo de bicicleta",
+   "type": "arlivre",
+   "from": "2027-01-01",
+   "to": "2027-01-01",
+   "time": "20h",
+   "place": "Arc de Triomf, Passeig de Sant Joan",
+   "text": "Pedalada mensal pela cidade, na primeira sexta-feira do mês. O encontro é às 20h e a saída, por volta das 20h30.",
+   "url": "https://barcelona.bicicritica.com/en",
+   "source": "What's On Barcelona",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://barcelona.bicicritica.com/en"
+   }
+  },
+  {
+   "id": "comedy-clubhouse-cap-dany",
+   "title": "Réveillon no Comedy Clubhouse",
+   "type": "festas",
+   "from": "2026-12-31",
+   "to": "2026-12-31",
+   "time": "19h–3h",
+   "price": "18 € pela internet; 25 € na porta, se houver lugar",
+   "place": "Via Laietana, 6, Barri Gòtic",
+   "text": "Noite em inglês com jogo de perguntas, karaokê e DJ. O ingresso inclui uma taça de cava e as doze uvas.",
+   "url": "https://thecomedyclubhouse.es/event/pub-quiz-show-nye-party-special/",
+   "source": "What's On Barcelona",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://thecomedyclubhouse.es/event/pub-quiz-show-nye-party-special/"
+   }
+  },
+  {
+   "id": "borras-sindrome-natalia",
+   "title": "La síndrome Natàlia",
+   "type": "teatro",
+   "from": "2027-02-12",
+   "to": "2027-03-14",
+   "dates": [
+    "2027-02-12",
+    "2027-02-13",
+    "2027-02-14",
+    "2027-02-16",
+    "2027-02-17",
+    "2027-02-18",
+    "2027-02-19",
+    "2027-02-21",
+    "2027-02-23",
+    "2027-02-24",
+    "2027-02-25",
+    "2027-02-26",
+    "2027-02-27",
+    "2027-02-28",
+    "2027-03-03",
+    "2027-03-04",
+    "2027-03-05",
+    "2027-03-06",
+    "2027-03-07",
+    "2027-03-10",
+    "2027-03-11",
+    "2027-03-12",
+    "2027-03-13",
+    "2027-03-14"
+   ],
+   "price": "a partir de 20,80 €",
+   "place": "Teatre Borràs, Eixample",
+   "text": "Comédia agridoce sobre amor, dor e o direito de decidir o próprio destino. Os horários mudam conforme o dia; confira no site.",
+   "url": "https://www.balanaenviu.com/es/espectaculo/la-sindrome-natalia",
+   "source": "Teatre Barcelona",
+   "checked": {
+    "date": "2026-12-31",
+    "url": "https://www.balanaenviu.com/es/espectaculo/la-sindrome-natalia"
+   }
   }
  ]
 }
