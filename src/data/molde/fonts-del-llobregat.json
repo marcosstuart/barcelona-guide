@@ -1,0 +1,116 @@
+{
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira o calendário do Tren del Ciment, porque em 2026 ele só circulou de 28 de março a 1 de novembro em dias marcados."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Faça Castellar e as Fonts em um bloco e La Pobla, Jardins Artigas e trem em outro, sem tentar encaixar tudo a pé."
+    },
+    {
+      "r": "Com crianças",
+      "t": "As Fonts têm escadas e os Jardins Artigas não aceitam bem carrinho, segundo o turismo local, que sugere mochila porta-bebê."
+    },
+    {
+      "r": "Trilhas",
+      "t": "De Castellar às Fonts são 1 km e cerca de 20 minutos de descida por trecho, com volta de subida pelo mesmo caminho."
+    },
+    {
+      "r": "Atenção",
+      "t": "A força da água nas Fonts varia com chuva e degelo, e os Jardins fecham a bilheteria 30 minutos antes do encerramento."
+    }
+  ],
+  "pontos": [
+    {
+      "avisos": [
+        "Escadas e piso que pode estar molhado"
+      ],
+      "meta": "1 km e 20 minutos desde Castellar, por trecho",
+      "um": "Água saindo da rocha no nascimento do rio Llobregat."
+    },
+    {
+      "avisos": [
+        "Volta das Fonts é de subida"
+      ],
+      "meta": "Base para descer a pé até as Fonts",
+      "um": "Vila de pedra com ruas estreitas e inclinadas."
+    },
+    {
+      "avisos": [
+        "Sem acesso para mobilidade reduzida"
+      ],
+      "meta": "Visita recomendada de 40 minutos",
+      "um": "Jardim de Gaudí com pontes, fontes e trencadís."
+    },
+    {
+      "avisos": [
+        "Só em dias do calendário da temporada"
+      ],
+      "meta": "3,5 km em 20 minutos, com parada nos Jardins",
+      "um": "Trem turístico entre La Pobla e o Museu del Ciment."
+    },
+    {
+      "avisos": [
+        "Confira o fechamento de inverno"
+      ],
+      "meta": "Funcionou de 1904 a 1975",
+      "um": "Antiga fábrica Asland transformada em museu."
+    },
+    {
+      "avisos": [
+        "Interior depende das chaves do turismo"
+      ],
+      "meta": "Cerca de 2 km da vila",
+      "um": "Mosteiro românico em área de prados perto de La Pobla."
+    }
+  ],
+  "precos": [
+    {
+      "n": "Bilheteria no local",
+      "o": "Jardins Artigas, entrada geral",
+      "v": "5,50 euros"
+    },
+    {
+      "n": "De 0 a 5 anos, grátis",
+      "o": "Jardins Artigas, 6 a 13 anos",
+      "v": "2,80 euros"
+    },
+    {
+      "n": "FGC mostra os dois valores (2026)",
+      "o": "Trem, Jardins e Museu combinados",
+      "v": "15,50 ou 20,50 euros"
+    },
+    {
+      "n": "Sem ingresso citado nas fontes oficiais",
+      "o": "Fonts del Llobregat",
+      "v": "-"
+    }
+  ],
+  "quadro": [
+    {
+      "b": "Um dia inteiro",
+      "para": "informacoes",
+      "r": "Quanto tempo",
+      "s": "240 a 480 minutos no conjunto, sem contar a estrada"
+    },
+    {
+      "b": "Jardins 5,50 euros",
+      "para": "informacoes",
+      "r": "Quanto custa",
+      "s": "Combinado: 15,50 ou 20,50 euros em 2026"
+    },
+    {
+      "b": "Difícil de montar",
+      "para": "como-chegar",
+      "r": "Sem carro",
+      "s": "Há ônibus regional, mas a frequência não foi confirmada"
+    },
+    {
+      "b": "Trem pela internet",
+      "para": "informacoes",
+      "r": "Reservar",
+      "s": "Jardins só na bilheteria, sem venda antecipada"
+    }
+  ]
+}

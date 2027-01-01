@@ -1,0 +1,691 @@
+{
+  "aiguestortes": {
+    "transport": {
+      "text": "Há autocar ALSA desde Barcelona para a região; no verão o Bus del Parc liga Espot e Boí pelo Val d'Aran. O carro fica nos acessos, fora do parque.",
+      "source": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguestortes/gaudeix-del-parc/com-accedir-hi/"
+    },
+    "needsCar": "recomendado",
+    "season": {
+      "text": "De fim de novembro a começo de maio quase todo o parque tem neve.",
+      "source": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/itineraris/"
+    },
+    "price": {
+      "text": "Táxi 4x4 de Boí: adulto 7,50 € o trecho, 15 € ida e volta.",
+      "source": "https://www.vallboi.cat/ca/entitats-i-serveis/associacio-de-taxistes-vall-de-boi"
+    },
+    "hours": {
+      "text": "Táxis de Boí: de 1º de novembro a 31 de março, das 10h às 17h, se o tempo permitir.",
+      "source": "https://www.vallboi.cat/ca/taxis-al-parc-daiguestortes"
+    },
+    "booking": null,
+    "pending": [
+      "Ingresso do parque",
+      "Horários atuais do Bus del Parc para 2027"
+    ],
+    "corrections": []
+  },
+  "vall-de-boi": {
+    "transport": {
+      "text": "Há autocar ALSA de Barcelona e de Lleida até El Pont de Suert. Há estacionamento na entrada de Taüll, Erill e Boí.",
+      "source": "https://www.vallboi.cat/ca/com-arribar-i-mobilitat-la-vall-de-boi"
+    },
+    "needsCar": "recomendado",
+    "season": {
+      "text": "Sant Climent fechada para obras até o fim da primavera de 2027.",
+      "source": "https://www.centreromanic.com/noticia/obres-de-restauracio-a-sant-climent-de-taull/"
+    },
+    "price": {
+      "text": "Sant Climent 5 €; Santa Maria grátis; demais igrejas 3 €.",
+      "source": "https://www.centreromanic.com/visita/"
+    },
+    "hours": {
+      "text": "Horários mensais por igreja publicados pelo Centre del Romànic.",
+      "source": "https://www.centreromanic.com/visita/"
+    },
+    "booking": {
+      "text": "O Centre del Romànic pede reserva de dia e hora.",
+      "source": "https://www.vallboi.cat/ca/centre-del-romanic"
+    },
+    "pending": [
+      "Horários de 2027 das igrejas",
+      "Preço do Centre del Romànic"
+    ],
+    "corrections": []
+  },
+  "val-d-aran": {
+    "transport": {
+      "text": "Alsa com linhas regulares e serviços diários de Barcelona e Lleida ao vale, parada em Vielha na Av. Alcalde Calbetó Barra. Sem trem direto. Horário, duração e preço não confirmados.",
+      "source": "https://www.visitvaldaran.com/descubre-la-val-daran/como-llegar/"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": {
+      "text": "Museu de Vielha 3 euros. Trem da Artiga 4 euros adulto no verão de 2026.",
+      "source": "https://www.visitvaldaran.com/wp-content/uploads/2026/11/Activitats-setmana-16-ath-22-de-noveme.pdf"
+    },
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Horários e preço do ônibus Barcelona a Vielha.",
+      "Ônibus local no vale.",
+      "Estacionamento gratuito ou pago.",
+      "Piscinas termais de Arties, funcionamento e preço atuais.",
+      "Licença exata, versão, das fotos do Wikimedia Commons."
+    ],
+    "corrections": [
+      "Altura do Saut deth Pish diverge nas fontes oficiais, 12 m na ficha e 15 a 20 m mais cerca de 5 m no folheto."
+    ]
+  },
+  "neve-pirineus-de-lleida": {
+    "transport": {
+      "text": "Fontes oficiais citam ônibus e serviços de neve de temporada, mas horários completos desde Barcelona não foram confirmados em operadora aberta. Não inventar horários.",
+      "source": "https://www.baqueira.es/es/como-llegar"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": {
+      "text": "Dia adulto confirmado: Espot 39 € online, Boí Taüll 49 € online. Baqueira e Port Ainé não confirmados.",
+      "source": "https://pirineu365.cat/espotesqui/estacio/tarifes/"
+    },
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Preço do dia de Port Ainé e reconferência das tabelas de Espot e Boí Taüll.",
+      "Horários de remontes, estacionamento e fechamento de temporada de Baqueira.",
+      "Transporte sem carro completo desde Barcelona, com horários e volta.",
+      "Fotos livres confirmadas de Boí Taüll e Espot e licenças exatas das fotos usadas."
+    ],
+    "corrections": [
+      "A ficha não usa um preço único de destino porque cada estação tem forfait próprio. O intervalo confirmado é 39 € a 49 €, sem Baqueira e Port Ainé."
+    ]
+  },
+  "pedraforca": {
+    "booking": null,
+    "corrections": [
+      "O cume do Pedraforca não deve ser descrito como passeio familiar.",
+      "A ascensão clássica e a volta 360° são percursos diferentes, com distâncias e características próprias."
+    ],
+    "hours": null,
+    "needsCar": "recomendado",
+    "pending": [
+      "Tempo de viagem desde Barcelona.",
+      "Transporte público até Saldes e Gósol.",
+      "Preços de pernoite e refeições do refúgio.",
+      "Condições atuais da trilha e eventuais restrições.",
+      "Coordenadas oficiais dos pontos de início em Gósol e Saldes."
+    ],
+    "price": {
+      "text": "Estacionamento do Mirador de Gresolet gratuito, com 25 vagas, conforme ficha oficial da rota.",
+      "source": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/gaudeix_del_parc/equipaments-i-itineraris/itinerari/a-peu/22.PNCM-PEDRAFORCA-PEL-REFUGI-LLUIS-ESTASEN-cast.pdf"
+    },
+    "season": null,
+    "transport": {
+      "source": "https://parcsnaturals.gencat.cat/es/detalls/Article/mirador_del_pedraforca",
+      "text": "O acesso oficial indicado é pela B-400 até Saldes e depois por estrada local sinalizada até o estacionamento do Mirador de Gresolet. Não foi confirmada conexão pública até o início das trilhas."
+    }
+  },
+  "cadi-moixero": {
+    "transport": {
+      "text": "O plano guia do parque cita a ALSA entre os transportes públicos, sem detalhar linha, parada ou horário. Ônibus até Bagà não confirmado.",
+      "source": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/el-parc/mapa_parc/AAFF_PLANOL_GUIA_CADI_GEN_26_MOB_ACCESSIBLE_CA_PDFA.pdf"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Horário regular atual do ônibus e preço não confirmados.",
+      "Entrada do parque, centro de visitantes e exposição dos cátaros sem preço confirmado.",
+      "GR-150 sem distância total, duração e desnível oficiais confirmados.",
+      "Estacionamento grátis ou pago não confirmado."
+    ],
+    "corrections": []
+  },
+  "fonts-del-llobregat": {
+    "booking": null,
+    "corrections": [
+      "A página da FGC mistura tabelas de temporadas e preços divergentes para o trem sozinho, e também para o combinado, por isso confirme na loja oficial."
+    ],
+    "hours": null,
+    "needsCar": "recomendado",
+    "pending": [
+      "Calendário e preços do Tren del Ciment para 2027 não confirmados na página aberta.",
+      "Horários exatos dos Jardins Artigas por temporada não estavam listados na página aberta do turismo local."
+    ],
+    "price": {
+      "text": "Jardins Artigas a 5,50 euros na entrada geral. Ingresso combinado do Tren del Ciment a 15,50 ou 20,50 euros (dois valores na FGC) para maiores de 16 anos nos preços até 1 de novembro de 2026.",
+      "source": "https://turismelillet.cat/tour-item/jardins-artigas/"
+    },
+    "season": null,
+    "transport": {
+      "source": "https://t-mobilitat.cat/web/t-mobilitat/corona7",
+      "text": "A T-mobilitat cita linhas regionais como Barcelona-Berga-Llívia e Manresa-Castellar de n'Hug no Berguedà. O Tren del Ciment, da FGC, liga La Pobla de Lillet ao Museu del Ciment em 3,5 km e 20 minutos, com parada nos Jardins Artigas, apenas nos dias do calendário."
+    }
+  },
+  "esqui-nordico-cerdanya": {
+    "booking": null,
+    "corrections": [],
+    "hours": null,
+    "needsCar": "recomendado",
+    "pending": [
+      "Preço e horário atuais de Guils Fontanera, Aransa e Tuixent-La Vansa em página oficial.",
+      "Preço atual de Sant Joan de l'Erm, pois a página aberta mostrava preços da temporada 2025-26.",
+      "Estacionamento e custo de acesso em Guils Fontanera, Aransa e Tuixent-La Vansa."
+    ],
+    "price": {
+      "text": "Forfait adulto de 17,50 € por dia em Lles, na página oficial da estação.",
+      "source": "https://lles.net/esqui-nordic-cerdanya/"
+    },
+    "season": null,
+    "transport": {
+      "source": "http://rodalies.gencat.cat/web/.content/01_Actualitat/2026/02_02_PAT_R3/R3-Horaris-tren-fins-La-Tor-de-Querol-a-partir-06.07_V7.pdf",
+      "text": "A R3 passa por La Molina e Puigcerdà. O trecho final até as bases de esqui nórdico não foi confirmado em fonte oficial aberta."
+    }
+  },
+  "via-verda-carrilet": {
+    "transport": {
+      "text": "A linha TEISA Girona–Olot por Amer serve as vilas do percurso; há também Bici-Bus com reboque em sábados, domingos e feriados.",
+      "source": "https://www.teisa-bus.com/pdf/pdf_linies13.pdf"
+    },
+    "needsCar": "não",
+    "season": null,
+    "price": {
+      "text": "Bicicleta por dia: 33 a 39 €; elétrica: 70 €; traslado Girona–Olot a partir de 91 €.",
+      "source": "https://garrotxambici.com/tarifes-lloguer-bicicletes-a-la-garrotxa/"
+    },
+    "hours": null,
+    "booking": {
+      "text": "Aluguel na Garrotxa amb Bici com reserva de ao menos 15 dias.",
+      "source": "https://ohgarrotxa.com/en/empresa/garrotxa-amb-bici/"
+    },
+    "pending": [
+      "Horários do Bici-Bus e meses em que opera",
+      "Avisos atuais de cortes na via",
+      "Estado da escadaria na Font Picant"
+    ],
+    "corrections": []
+  },
+  "alta-garrotxa": {
+    "transport": {
+      "text": "Estacionamento pago com reserva em Sadernes (6 € por veículo nas datas marcadas); de carro, chega-se por Montagut.",
+      "source": "https://altagarrotxa.org/reserva-previa-aparcament/"
+    },
+    "needsCar": "sim",
+    "season": {
+      "text": "Primavera e outono são as melhores épocas para caminhar; no verão, saia cedo.",
+      "source": "https://altagarrotxa.org/normatives/normes-i-recomanacions/"
+    },
+    "price": {
+      "text": "Estacionamento com reserva: 6 € por veículo.",
+      "source": "https://altagarrotxa.org/reserva-previa-aparcament/"
+    },
+    "hours": {
+      "text": "Pista fechada a veículos não autorizados 24 horas por dia, de 1º de março a 15 de dezembro.",
+      "source": "https://altagarrotxa.org/regulacio-de-lacces-motoritzat-a-la-pista-de-sadernes/"
+    },
+    "booking": {
+      "text": "Reserva do estacionamento obrigatória da Semana Santa a 12 de outubro, nas datas do calendário.",
+      "source": "https://altagarrotxa.org/reserva-previa-aparcament/"
+    },
+    "pending": [
+      "Datas exatas do calendário do ano",
+      "Horários do ponto de acolhida",
+      "Transporte de Montagut a Sadernes"
+    ],
+    "corrections": []
+  },
+  "serra-albera": {
+    "transport": {
+      "text": "O parque avisa que o transporte público é difícil; há estação em Vilajuïga e ônibus de povoados.",
+      "source": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/albera/gaudeix-del-paratge/com-accedir-hi/"
+    },
+    "needsCar": "sim",
+    "season": null,
+    "price": {
+      "text": "Castelo de Requesens: 10 € adulto; 5 € de 8 a 12 anos; grátis abaixo de 8.",
+      "source": "https://empordaturisme.com/en/?p=26697"
+    },
+    "hours": {
+      "text": "Centro de tartarugas: 21/3 a 30/6 e 1/9 a 31/10, 10h às 13h, exceto segundas; julho e agosto, 10h às 15h.",
+      "source": "https://www.tortugues.cat/horari-timetable/"
+    },
+    "booking": {
+      "text": "Castelo de Requesens com visita guiada e reserva obrigatória.",
+      "source": "https://empordaturisme.com/en/?p=26697"
+    },
+    "pending": [
+      "Horário e preço de Sant Quirze de Colera",
+      "Calendário de visitas do castelo",
+      "Estado das pistas"
+    ],
+    "corrections": []
+  },
+  "monells-ullastret": {
+    "booking": null,
+    "corrections": [],
+    "hours": null,
+    "needsCar": "recomendado",
+    "pending": [
+      "Valor atual com redução temporária do MAC não confirmado.",
+      "Estacionamento não confirmado.",
+      "Horários de ônibus de 2027 não confirmados."
+    ],
+    "price": {
+      "text": "7 euros entrada geral, 5 euros reduzida, menores de 16 anos grátis, com redução temporária não confirmada.",
+      "source": "https://patrimoni.gencat.cat/ca/coleccio/ciutat-iberica-dullastret"
+    },
+    "season": null,
+    "transport": {
+      "source": "https://www.cmss.cat/ca/actualitat/noticies/cruilles-monells-i-sant-sadurni-de-l-heura-disposara-de-clic-cat-a-partir-de-dilluns-serveis-de-transport-a-demanda-digitalitzats/",
+      "text": "Linha 55 passa por Monells em dias úteis e linha 21 passa por Ullastret em dias úteis, segundo quadros do operador Moventis encontrados na busca. Clic.cat R3 liga La Bisbal a Monells sob demanda de segunda a sábado útil, segundo a prefeitura."
+    }
+  },
+  "calas-de-palamos": {
+    "transport": {
+      "text": "A Moventis Sarfa informa linha regular ligando a Costa Brava à cidade de Barcelona e aos aeroportos do Prat e de Girona. Horários, preço e duração até Palamós não foram confirmados em página oficial aberta.",
+      "source": "https://www.moventis.es/es/Marcas/moventis-sarfa"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Tarifa exata do estacionamento de Castell e regra fora da temporada para visitantes.",
+      "Horários e preço do ônibus e do transporte local até a Fosca.",
+      "Visita ao povoado ibérico com horário, preço e guia."
+    ],
+    "corrections": [
+      "Comprimento de El Crit diverge: Visit Empordà registra 65 m e Costa Brava oficial registra 150 m. A ficha não fixa um valor único.",
+      "Acessibilidade de Castell diverge: Costa Brava oficial cita passarelas para mobilidade reduzida e Visit Palamós marca não adaptada. Confira a condição atual.",
+      "Salva-vidas em Estreta diverge: Visit Palamós diz sem serviço e Costa Brava oficial cita fins de semana de julho e agosto. A ficha segue o Visit Palamós e pede cautela."
+    ]
+  },
+  "cami-de-ronda": {
+    "transport": {
+      "text": "Rodalies vende ingresso combinado de trem até Blanes e ônibus até Blanes ou Lloret, válido todo o ano. Para o norte, o documento da Moventis de 2025 lista ônibus desde Barcelona Estació del Nord para S'Agaró, Palamós, Palafrugell e Begur, mas horários atuais não foram confirmados.",
+      "source": "https://rodalies.gencat.cat/es/nou-bitllets-combinats/tren-bus-blanes---lloret---tossa-de-mar"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Horários atuais de ônibus e do trecho local final.",
+      "Data de reabertura do trecho entre Cala Pedrosa e els Liris, em Tamariu."
+    ],
+    "corrections": []
+  },
+  "illes-medes": {
+    "booking": null,
+    "corrections": [],
+    "hours": null,
+    "needsCar": "recomendado",
+    "pending": [
+      "Preço, idade mínima e temporada de barco, snorkel e mergulho",
+      "Horário regular atual do Espai Medes e gratuidade fora da visita comentada",
+      "Ônibus direto Barcelona a L'Estartit e horários por data",
+      "Parada exata em L'Estartit e caminhada ao porto",
+      "Estacionamento grátis em L'Estartit"
+    ],
+    "price": {
+      "text": "Espai Medes 6 euros na visita comentada de 2026, reduzida 4 euros, menores de 12 grátis naquela atividade. Barco, snorkel e mergulho sem preço confirmado.",
+      "source": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/montgri-illes-medes-baix-ter/novetats/2026/apropat-estiu-acc.pdf"
+    },
+    "season": null,
+    "transport": {
+      "source": "https://ampsa.org/files/pdf/Carta_de_serveis.pdf",
+      "text": "R11 Barcelona Sants a Portbou por Girona, segundo Rodalies. AMPSA publica linhas Girona a L'Estartit e L'Estartit a Flaçà, com reforço e2 desde 1 de julho de 2026."
+    }
+  },
+  "montseny": {
+    "transport": {
+      "text": "Bus Parc aos sábados, domingos e feriados o ano todo, exceto Natal e Ano-Novo; Santa Fe tem estacionamento de acesso livre no km 21 da BV-5114. Quem usa o trem pelo estacionamento de La Forestal, em Sant Celoni, também pega o ônibus na estação.",
+      "source": "https://parcs.diba.cat/ca/web/montseny/transport-public-integrat"
+    },
+    "needsCar": "recomendado",
+    "season": {
+      "text": "Em 2026 os horários foram ampliados nos fins de semana de 10 de outubro a 8 de dezembro. A linha 573 tem horário novo desde 12/12/2026.",
+      "source": "https://parcs.diba.cat/ca/web/montseny/transport-public-integrat"
+    },
+    "price": {
+      "text": "Passagem especial do Bus Parc: 2,65 €.",
+      "source": "https://parcs.diba.cat/ca/web/montseny/transport-public-integrat"
+    },
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Horários atuais das linhas 573 e 576",
+      "Tempo de carro desde Barcelona"
+    ],
+    "corrections": []
+  },
+  "sant-llorenc-del-munt": {
+    "transport": {
+      "text": "Aos sábados, domingos e feriados, exceto Natal e Ano-Novo, há trem da linha do Vallès da FGC e ônibus ao parque; o parque indica usar as áreas de estacionamento habilitadas.",
+      "source": "https://parcs.diba.cat/web/santllorenc/transport-public-integrat"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": {
+      "text": "M11: 2,40 € até o Coll d'Estenalles, 4,50 € até Mura e Talamanca; combinado 11,65 €.",
+      "source": "https://parcs.diba.cat/web/santllorenc/transport-public-integrat"
+    },
+    "hours": {
+      "text": "Mosteiro, segundo nota de 2025: 10h às 16h no outono e inverno, 9h às 19h na primavera e verão. Outras páginas do parque mostram horários diferentes.",
+      "source": "https://parcs.diba.cat/ca/web/l-informatiu/-/sant-lloren%C3%A7-la-diputacio-de-barcelona-garanteix-l-acces-sostenible-i-per-a-tothom-al-conjunt-monumental-del-monestir-de-sant-lloren%C3%A7-del-munt"
+    },
+    "booking": null,
+    "pending": [
+      "Horário atual do mosteiro",
+      "Serviços de água e banheiro no cume em 2027",
+      "Preço do estacionamento"
+    ],
+    "corrections": [
+      "O restaurante do cume não existe mais desde 2024."
+    ]
+  },
+  "sau-guilleries": {
+    "transport": {
+      "text": "Ônibus 488 Vic–Vilanova de Sau sob demanda, com reserva prévia. De carro, Vilanova de Sau pelas saídas 187 e 195 da C-25; Tavèrnoles e Casserres pela saída 183.",
+      "source": "https://www.sagales.com/linia/488"
+    },
+    "needsCar": "sim",
+    "season": null,
+    "price": {
+      "text": "Mosteiro de Casserres: 5 € geral, 3 € reduzida, grátis até 6 anos.",
+      "source": "https://santperedecasserres.cat/visitans/"
+    },
+    "hours": {
+      "text": "Casserres: quarta a domingo, a partir das 11h; fechamento varia por temporada. Fechado de 1º de janeiro a 2 de fevereiro de 2027.",
+      "source": "https://santperedecasserres.cat/"
+    },
+    "booking": null,
+    "pending": [
+      "Nível atual da represa",
+      "Horários do ônibus 488",
+      "Reabertura do Morro de l'Abella",
+      "Estacionamento na represa: preço e restrições"
+    ],
+    "corrections": [
+      "O Morro de l'Abella fica em Tavertet e a prefeitura o indica como fechado."
+    ]
+  },
+  "praias-do-garraf": {
+    "transport": {
+      "text": "Rodalies R2 Sud; a parada de Garraf fica a 25 m da praia. As obras de 2026 nos túneis entre Garraf e Sitges terminaram em junho daquele ano.",
+      "source": "https://rodalies.gencat.cat/ca/detalls/article/02_12_Garraf"
+    },
+    "needsCar": "não",
+    "season": null,
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Datas e horários de salva-vidas em 2027",
+      "Quais trens param em Garraf"
+    ],
+    "corrections": []
+  },
+  "praias-do-maresme": {
+    "transport": {
+      "text": "Rodalies R1. Na consulta de 1º/1/2027, a lista de obras programadas não trazia aviso para a R1, só para a RG1, além de Maçanet.",
+      "source": "https://rodalies.gencat.cat/es/alteracions_del_servei/afeccions_programades/"
+    },
+    "needsCar": "não",
+    "season": null,
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Horários e preço do trem",
+      "Temporada de salva-vidas de 2027"
+    ],
+    "corrections": []
+  },
+  "mont-rebei": {
+    "booking": null,
+    "corrections": [],
+    "hours": null,
+    "needsCar": "sim",
+    "pending": [
+      "Calendário completo do estacionamento de La Masieta depois de 6 de fevereiro de 2027",
+      "Data de reabertura das passarelas de Montfalcó",
+      "Data de reabertura da estrada entre Pont de Montanyana e La Masieta"
+    ],
+    "price": {
+      "text": "Trilha sem ingresso nas fontes consultadas. Estacionamento de La Masieta por 8 € online ou 10 € no local. Estacionamento de Montfalcó gratuito.",
+      "source": "https://fundaciocatalunya-lapedrera.com/ca/espais-natura/congost-mont-rebei/reserva-aparcament"
+    },
+    "season": null,
+    "transport": {
+      "source": "https://www.catalunya.com/ca/continguts/patrimoni-natural/reserva-natural-parcial-del-congost-de-mont-rebei-17-17004-9",
+      "text": "Ônibus até Tremp e veículo próprio no trecho final, segundo o turismo oficial da Catalunha. Montfalcó pede pista de 15 km desde Viacamp."
+    }
+  },
+  "montsec": {
+    "booking": null,
+    "corrections": [],
+    "hours": null,
+    "needsCar": "sim",
+    "pending": [
+      "Horários por data e calendário anual das sessões não confirmados.",
+      "Ônibus até Àger e estacionamento não confirmados em fonte oficial.",
+      "Horário e preço de visita a Sant Pere não confirmados."
+    ],
+    "price": {
+      "text": "Diurna 10 €, noturna 2D 18 €, noturna 3D 20 €, menores de 5 anos grátis.",
+      "source": "https://parcastronomic.cat/es/prepara-tu-visita/tarifas/"
+    },
+    "season": null,
+    "transport": {
+      "source": "https://parcastronomic.cat/es/prepara-tu-visita/preguntas-frecuentes/",
+      "text": "Parc Astronòmic informa que não se pode acessar o centro em transporte público, só em veículo particular ou ônibus contratado. Estação de Àger a 9 km da vila."
+    }
+  },
+  "geoparc-origens": {
+    "transport": {
+      "text": "Tremp tem estação na linha FGC Lleida a La Pobla de Segur e a Alsa publica serviço universitário La Pobla de Segur a Barcelona com parada em Tremp. Horários gerais e preços desde Barcelona não foram confirmados, e a rota de dinossauros de Isona combina veículo e caminhada.",
+      "source": "https://www.fgc.cat/es/red-fgc/linea-lleida-la-pobla/rl2-lleida-la-pobla/"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": {
+      "text": "Gerri de 4 a 10 euros. Isona e Epicentre não confirmados.",
+      "source": "https://museudegerri.cat/entrades-museu-de-gerri-de-la-sal/"
+    },
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Horários e preços atuais de transporte desde Barcelona.",
+      "Ônibus local entre Tremp, Isona e Gerri de la Sal.",
+      "Estacionamento gratuito ou pago nos três lugares.",
+      "Horário regular de abertura de Santa Maria de Covet.",
+      "Licença exata, versão, de algumas fotos do Wikimedia Commons."
+    ],
+    "corrections": []
+  },
+  "noguera-pallaresa": {
+    "booking": null,
+    "corrections": [],
+    "hours": null,
+    "needsCar": "recomendado",
+    "pending": [
+      "Ônibus oficial Alsa com horário, frequência, duração e preço.",
+      "Estacionamento em Sort, Rialp e Llavorsí.",
+      "Trilha oficial sinalizada em Collegats com distância, desnível e dificuldade confirmados em fonte oficial.",
+      "Versão exata da licença de algumas fotos do Commons, quando a página aberta não mostrou o nome da licença."
+    ],
+    "price": {
+      "text": "Rafting Llavorsí a Sort desde 50 € na La Rafting Company e Presó-Museu a 3 € para maiores de 12 anos.",
+      "source": "https://laraftingcompany.com/actividad/rafting-mananas-18km-llavorsi-sort-27766"
+    },
+    "season": null,
+    "transport": {
+      "source": "https://www.alsa.com/en/bus-stations/barcelona-nord-station",
+      "text": "Há eixo de ônibus Barcelona Nord a Sort com paradas no vale, mas horário, frequência, duração e preço oficiais ficaram não confirmados nesta consulta. Carro é recomendado para ligar as vilas."
+    }
+  },
+  "montsant": {
+    "transport": {
+      "text": "Turisme Priorat lista Plana Barcelona a Cornudella e La Granadella e Plana Reus a Cornudella e La Morera de Montsant. Horários não foram confirmados, por isso carro é muito recomendado.",
+      "source": "https://www.turismepriorat.org/ca/transports"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": {
+      "text": "Cartoixa a 7 euros, reduzida a 5 euros, guiada a 11 euros",
+      "source": "https://patrimoni.gencat.cat/ca/monuments/monuments/cartoixa-d-escaladei"
+    },
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Horários atuais de ônibus e trem",
+      "Estacionamento",
+      "Calor de verão quantificado por fonte oficial do parque"
+    ],
+    "corrections": []
+  },
+  "siurana": {
+    "booking": null,
+    "corrections": [
+      "O Turisme Priorat fala em mais de 1.700 vias de escalada. A página de zonas do Turisme de Siurana fala em mais de 800 vias. Esta ficha usa o número do Turisme Priorat e registra a divergência.",
+      "A conquista de Siurana aparece como 1153 em uma página e como 1153 ou 1154 em outra. Esta ficha mantém as duas datas."
+    ],
+    "hours": null,
+    "needsCar": "recomendado",
+    "pending": [
+      "Horários e bate-volta de ônibus a partir de Barcelona.",
+      "Datas e preços de 2027 da visita guiada e do caiaque.",
+      "Abertura do interior da igreja e eventual entrada do castelo.",
+      "Curso ou atividade guiada de escalada com operador, idade e preço publicados."
+    ],
+    "price": {
+      "text": "Estacionamento 3 € por dia. Visita guiada 12 € adulto. Caiaque 16 € por pessoa por 1 h em 2026.",
+      "source": "https://www.turismesiurana.org/ca/visites-guiades-siurana"
+    },
+    "season": null,
+    "transport": {
+      "source": "https://www.turismepriorat.org/ca/transports",
+      "text": "Turisme Priorat lista a linha Plana de Barcelona a Cornudella e La Granadella. A FEEC marca Siurana aos 4,82 km do PR-C 7 desde Cornudella. Horários não foram inventados e seguem pendentes."
+    }
+  },
+  "prades": {
+    "transport": {
+      "text": "R15 até Reus confirmada pela Rodalies. Rota de ônibus até Prades listada por página municipal de 2022. Horários atuais não confirmados.",
+      "source": "https://rodalies.gencat.cat/ca/sobre-rodalies/linies-i-estacions/servei_regionals/"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": {
+      "text": "Sem ingresso confirmado para vila e trilhas. Caução de 20 euros para a chave da Abellera.",
+      "source": "https://prades.cat/turisme/llocs-dinteres/"
+    },
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Horários e preço do transporte, parada do ônibus, estacionamento, preço e horário de visita guiada, horário da igreja e altitude exata do Tossal."
+    ],
+    "corrections": [
+      "Altitude do Tossal diverge entre páginas oficiais, 1.201 m e 1.203 m. Não usar a forma parque natural como fato fechado sem confirmar o estado atual da proteção."
+    ]
+  },
+  "els-ports": {
+    "transport": {
+      "text": "R16 liga Barcelona a Tortosa e a L1 liga Tortosa a Roquetes. Ônibus para Horta e Arnes existe segundo a HIFE, sem horário confirmado aqui. Pontos do parque são descritos pelo parque com acesso por estrada e estacionamento.",
+      "source": "https://rodalies.gencat.cat/ca/linies_estacions_i_trens"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Horários e preços atuais de trem e ônibus interurbano.",
+      "Acesso sem carro até inícios de trilha e mirante do Caro.",
+      "Capacidade e preço dos estacionamentos do Caro, de l'Esquirol, de Lliberós e de la Franqueta."
+    ],
+    "corrections": [
+      "Altitude das Roques de Benet diverge entre fontes. Esta ficha usa 1.013 m do turismo oficial das Terres de l'Ebre, enquanto a Wikipédia em catalão indica 1.017 m."
+    ]
+  },
+  "estrets-arnes": {
+    "booking": null,
+    "corrections": [],
+    "hours": null,
+    "needsCar": "recomendado",
+    "pending": [
+      "Valor atual dos estacionamentos regulados.",
+      "Multa específica por banho fora dos pontos permitidos não confirmada.",
+      "Horário de abertura ou fechamento do desfiladeiro não confirmado."
+    ],
+    "price": null,
+    "season": null,
+    "transport": {
+      "source": "https://govern.cat/gov/notes-premsa/732152/el-departament-millora-la-connexio-en-bus-entre-gandesa-i-municipis-de-la-terra-alta",
+      "text": "Ônibus HIFE ligam Arnes a Gandesa e a zona de Tortosa, com reforços em dias úteis citados pela Generalitat e pelo Consell Comarcal da Terra Alta. Não foi confirmada ligação direta Barcelona até Arnes nem transporte público até os estacionamentos do parque."
+    }
+  },
+  "terra-alta": {
+    "transport": {
+      "text": "Ônibus Hife Barcelona Gandesa com poucas saídas diárias e linhas locais TA1 e TA2 desde Gandesa. Sem ônibus confirmado até o santuário da Fontcalda.",
+      "source": "https://mou.cat/en/linies/bus/bus-gen-42725/barcelona-gandesa/"
+    },
+    "needsCar": "recomendado",
+    "season": null,
+    "price": {
+      "text": "Bicicleta Montsport a 15 euros por dia.",
+      "source": "https://turismehortadesantjoan.cat/es/via-verde"
+    },
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Banho na Fontcalda não confirmado como liberado em fonte oficial atual.",
+      "Preço atual do Centre Picasso.",
+      "Licença e dimensões finais das fotos do Wikimedia Commons."
+    ],
+    "corrections": [
+      "Fontes oficiais citam 23,6 km e também 27 km para o trecho da Terra Alta. A ficha usa 23,6 km do turismo de Horta e registra a divergência."
+    ]
+  },
+  "delta-de-lebre": {
+    "transport": {
+      "text": "Estacionamento no Trabucador: gratuito e só nas áreas marcadas. Na praia de la Marquesa, pago de 1/07 a 15/09. A linha expressa e9 (Riumar, Deltebre, Sant Jaume d'Enveja, Amposta, Tortosa) começou em 24 de novembro de 2026.",
+      "source": "https://www.diaridetarragona.com/ebre/276420/marxa-nova-linia-bus-expres-connecta-deltebre-amb-tortosa.html"
+    },
+    "needsCar": "recomendado",
+    "season": {
+      "text": "Zonas de nidificação no Fangar fechadas de abril a agosto.",
+      "source": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/delta_de_lebre/gaudeix_del_parc/equipaments_itineraris/itineraris_/a-peu/14.PNDE-PUNTA-DEL-FANGAR-cat.pdf"
+    },
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Horários de ônibus e trem",
+      "Situação atual do Trabucador e da Banya",
+      "Horários da Casa de Fusta e do Ecomuseu"
+    ],
+    "corrections": []
+  },
+  "bosc-de-la-marquesa": {
+    "transport": {
+      "text": "R16 liga Barcelona a Tarragona e a EMT lista a L12 por Platja Llarga até La Móra. Cala Fonda fica a 3 km a pé de Platja Llarga.",
+      "source": "https://rodalies.gencat.cat/web/.content/pdf/horaris/R16-R17.pdf"
+    },
+    "needsCar": "não",
+    "season": null,
+    "price": null,
+    "hours": null,
+    "booking": null,
+    "pending": [
+      "Horários, preços e última volta de trem e ônibus",
+      "Estacionamento e preço em Platja Llarga e La Móra",
+      "Água potável e sombra garantidas nas calas",
+      "Visita ao interior da Torre de la Móra"
+    ],
+    "corrections": []
+  }
+}

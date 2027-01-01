@@ -110,7 +110,7 @@ const covered = (tag: string, t: Trip, asked: string[], n: number) => {
 }
 
 // ───── A + B. roteiros publicados ─────
-check('dados: 47 roteiros', e.routes.length === 47, e.routes.length)
+check('dados: 56 roteiros', e.routes.length === 56, e.routes.length)
 for (const r of e.startRoutes) for (const mode of MODES) for (const date of DATES) group(`roteiro ${r.id} ${mode} ${date}`, () => {
   const sums: number[] = []
   const base = e.fromRoute(r.id, { date, mode })

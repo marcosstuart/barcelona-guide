@@ -1,0 +1,159 @@
+{
+  "place": "delta-de-lebre",
+  "items": [
+    {
+      "see": 0,
+      "name": "Arrozais",
+      "photo": null,
+      "text": [
+        "O arroz ocupa quase 21.000 hectares, cerca de 65% da superfície do delta. A água é captada no açude de Xerta, a uns 60 km da foz, e levada por dois canais, um em cada margem.",
+        "A paisagem depende do mês: em abril os campos são alagados e semeados, em junho estão verdes, em setembro começa a colheita e a partir de novembro ficam secos. Quem vai no inverno não encontra o espelho d'água das fotos."
+      ],
+      "sources": [
+        {
+          "name": "Viquipèdia em catalão: arrozais do Delta",
+          "url": "https://ca.wikipedia.org/wiki/Arrossars_del_delta_de_l'Ebre"
+        },
+        {
+          "name": "Parc Natural del Delta de l'Ebre: hidrologia e geologia",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/el-parc/patrimoni-natural-i-cultural/hidrologia-i-geologia/"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Encanyissada, Casa de Fusta e as lagoas",
+      "photo": null,
+      "text": [
+        "A Encanyissada é a maior lagoa do delta, com 1.192 hectares e cinco mirantes. Na primavera e no verão, os juncais abrigam as maiores colônias de garças da região.",
+        "A Casa de Fusta é o centro de interpretação do parque, na beira da lagoa, e dali sai uma ciclovia. É o melhor começo para quem nunca observou aves. Leve binóculos."
+      ],
+      "sources": [
+        {
+          "name": "Parc Natural: propostas de itinerários",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/gaudeix-del-parc/guia-de-visita/propostes-ditineraris-per-dies/"
+        },
+        {
+          "name": "Parc Natural: equipamentos",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/gaudeix-del-parc/equipaments-i-itineraris/equipaments/"
+        }
+      ],
+      "highlights": [
+        {
+          "name": "Tancada",
+          "text": [
+            "É a lagoa mais salgada do delta, com flamingos, patos e, muitas vezes, águia-pescadora vista do observatório. Dá para contorná-la a pé ou de bicicleta."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Canal Vell",
+          "text": [
+            "Uma torre de observação, com acesso pela estrada T-340, olha a parte sul da lagoa: flamingos, garças e tartaranhão-dos-pauis."
+          ],
+          "photo": null
+        },
+        {
+          "name": "Bassa de les Olles",
+          "text": [
+            "A menor lagoa, com 54 hectares e um itinerário curto. Do mirante se vê o Roquer, um degrau de 4 m que marca a antiga linha da costa."
+          ],
+          "photo": null
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Foz do Ebro e Garxal",
+      "photo": "sight-delta-de-lebre-garxal",
+      "text": [
+        "Em Riumar, uma pista de areia ao longo do Garxal leva à torre do Zigurat, com uns 7 metros, de onde se veem a foz, a Illa de Buda e a Illa de Sant Antoni. O começo da manhã e o pôr do sol são os melhores momentos.",
+        "O itinerário plano de Riumar ao Garxal tem 6,9 km. A lagoa nasceu depois que o rio abriu uma nova boca em 1937. É ponto de andorinhas-do-mar e aves limícolas. A praia de Riumar tem salva-vidas no verão e a vila tem aluguel de bicicleta."
+      ],
+      "sources": [
+        {
+          "name": "Terres de l'Ebre: praia de Riumar",
+          "url": "https://terresdelebre.travel/es/actividades-que-hacer/la-costa/playas-y-calas/playa-de-riumar"
+        },
+        {
+          "name": "Parc Natural: propostas de itinerários",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/gaudeix-del-parc/guia-de-visita/propostes-ditineraris-per-dies/"
+        },
+        {
+          "name": "Parc Natural: hidrologia e geologia",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/el-parc/patrimoni-natural-i-cultural/hidrologia-i-geologia/"
+        }
+      ],
+      "highlights": [
+        {
+          "name": "Passeio de barco até a foz",
+          "text": [
+            "A Creuers Delta de l'Ebre sai de Casa Nuri, diante da Illa de Buda: 45 minutos ida e volta, 12,50 € adulto e 10,50 € de 5 a 10 anos, com saídas informadas às 12h30 e 15h30 todos os dias. Confirme com o operador antes de ir."
+          ],
+          "photo": null
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Punta e Far del Fangar",
+      "photo": "sight-delta-de-lebre-fangar",
+      "text": [
+        "O Fangar é uma península de areia com as dunas mais bem conservadas do litoral catalão, e parece um pequeno deserto. O farol branco e vermelho, de uns 20 metros, é de 1972. Na rota oficial, chega-se a ele caminhando pela beira do mar desde a praia de la Marquesa: 8,4 km ida e volta.",
+        "É área de nidificação: de abril a agosto não entre nas zonas de cria cercadas, e nunca pise nas dunas. Só se chega à Punta a pé. Cães, apenas na coleira."
+      ],
+      "sources": [
+        {
+          "name": "Parc Natural: itinerário da Punta del Fangar (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/delta_de_lebre/gaudeix_del_parc/equipaments_itineraris/itineraris_/a-peu/14.PNDE-PUNTA-DEL-FANGAR-cat.pdf"
+        },
+        {
+          "name": "Parc Natural: como chegar",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/gaudeix-del-parc/com-accedir-hi/"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Praia do Trabucador",
+      "photo": "sight-delta-de-lebre-trabucador",
+      "text": [
+        "É um istmo de areia fina de uns 6,5 km por cerca de 100 metros de largura, que liga o delta à Punta de la Banya. De um lado está o Mediterrâneo, do outro a baía dels Alfacs, rasa, usada para kitesurf e stand up paddle. Há um passadiço de madeira procurado no pôr do sol.",
+        "De carro só se percorre o começo, cerca de 2 km; o resto é a pé ou de bicicleta. Temporais alagam e rompem a barra: em janeiro de 2026 o temporal Harry a inundou. Consulte a situação antes de sair."
+      ],
+      "sources": [
+        {
+          "name": "Terres de l'Ebre: praia do Trabucador",
+          "url": "https://terresdelebre.travel/es/actividades-que-hacer/la-costa/playas-y-calas/playa-del-trabucador"
+        },
+        {
+          "name": "Turisme La Ràpita: Trabucador",
+          "url": "https://turismelarapita.cat/en/trabucador/"
+        },
+        {
+          "name": "Diari de Tarragona: temporal de janeiro de 2026",
+          "url": "https://www.diaridetarragona.com/ebre/250017/borrasca-harry-inunda-puntos-fragiles-delta-l-ebre.html"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Punta de la Banya",
+      "photo": null,
+      "text": [
+        "No fim do Trabucador fica a Punta de la Banya, com as Salinas de la Trinitat. As salinas são propriedade privada, sem acesso ao público: respeite as placas e não conte com chegar até elas.",
+        "É uma das áreas mais sensíveis para a reprodução de aves. Em 2020, o parque fechou o acesso à praia a partir da cancela das salinas durante a nidificação. Trate a Banya como paisagem para olhar de longe, salvo se o parque informar que o trecho está aberto."
+      ],
+      "sources": [
+        {
+          "name": "Parc Natural: propostas de itinerários",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/gaudeix-del-parc/guia-de-visita/propostes-ditineraris-per-dies/"
+        },
+        {
+          "name": "Diari de Tarragona: zonas de nidificação em 2020",
+          "url": "https://www.diaridetarragona.com/ebre/127748/el-parc-natural-del-delta-de-lebre-senyalitza-les-zones-de-nidificacio-docells-20200601-0004-bhdt202006010004.html"
+        }
+      ]
+    }
+  ]
+}

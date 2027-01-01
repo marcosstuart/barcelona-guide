@@ -1,0 +1,115 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "1 a 2 dias",
+      "s": "Um dia para cada lado: Espot e Boí",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Táxi: 15 €",
+      "s": "Ida e volta por adulto, em Espot ou Boí",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Difícil",
+      "s": "Autocar ALSA e táxi local; horários variam",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Refúgios",
+      "s": "Em Carros de Foc, reserve com antecedência",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Veja o estado dos acessos no site do parque: neve e gelo podem fechar estradas e estacionamentos."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Escolha Espot ou Boí, suba de táxi e desça caminhando se sobrar energia."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Fique no circuito plano do Planell d'Aigüestortes ou na beira do Estany de Sant Maurici."
+    },
+    {
+      "r": "Reserva",
+      "t": "Travessias com pernoite dependem de vaga nos refúgios."
+    },
+    {
+      "r": "Atenção",
+      "t": "De fim de novembro a começo de maio há neve em quase todo o parque."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "O grande lago do lado de Espot, alcançado de táxi ou a pé.",
+      "meta": "A pé: 1h15 de ida, fácil",
+      "antes": "O táxi de Espot leva uns 20 minutos.",
+      "ir": "trilhas"
+    },
+    {
+      "um": "A montanha de dois cumes que é o símbolo do parque.",
+      "meta": "Vista a partir do Estany de Sant Maurici"
+    },
+    {
+      "um": "Cascata, mirante e lagos altos acima de Sant Maurici.",
+      "meta": "Cascata a 30 min; mirante em circuito de 2h30",
+      "ir": "trilhas"
+    },
+    {
+      "um": "Vales mais longos e tranquilos, para quem caminha bem.",
+      "meta": "Peguera: 3h30 de ida",
+      "avisos": [
+        "Peguera tem rampas fortes"
+      ]
+    },
+    {
+      "um": "O planalto de riachos e passarelas do lado de Boí.",
+      "meta": "Circuito plano de 1h",
+      "antes": "Suba de táxi a partir da Plaça del Treio, em Boí.",
+      "ir": "como-chegar"
+    },
+    {
+      "um": "Lagos altos e a passagem entre os dois lados do parque.",
+      "meta": "Planell ao Portarró: 3h de ida, moderada",
+      "ir": "trilhas"
+    },
+    {
+      "um": "Travessia de vários dias pelos refúgios do parque.",
+      "meta": "65 km · 5 a 7 dias",
+      "avisos": [
+        "Exigente: não é passeio familiar"
+      ],
+      "ir": "trilhas"
+    }
+  ],
+  "precos": [
+    {
+      "o": "Táxi Espot–Sant Maurici, ida e volta",
+      "v": "15 €",
+      "n": "adulto"
+    },
+    {
+      "o": "Táxi Boí–Planell, ida e volta",
+      "v": "15 €",
+      "n": "adulto"
+    },
+    {
+      "o": "Forfait Carros de Foc",
+      "v": "40 €",
+      "n": "inclui mapa"
+    },
+    {
+      "o": "Ingresso do parque",
+      "v": "—",
+      "n": "o guia não tem o preço"
+    }
+  ]
+}

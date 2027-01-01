@@ -1,0 +1,125 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Fim de semana",
+      "s": "Um dia só para Isona e Tremp, sem Gerri.",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "4 a 10 euros",
+      "s": "Gerri. Isona e Tremp sem preço confirmado.",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Difícil",
+      "s": "Trem e ônibus chegam a Tremp, sítios pedem carro.",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Salinas sim",
+      "s": "Gerri abre por temporada, confirme antes.",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confirme os dias e o horário do museu de Isona antes de sair, porque não foram confirmados nesta ficha."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Comece pelo museu de Isona, depois Orcau ou Basturs, e deixe o Epicentre de Tremp para fechar o dia."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Em Gerri, menores de 7 anos não pagam nas visitas indicadas."
+    },
+    {
+      "r": "Trilhas",
+      "t": "A volta das lagoas de Basturs tem 0,9 km e 5 m de desnível, segundo a georuta oficial."
+    },
+    {
+      "r": "Reserva",
+      "t": "A visita combinada de museu e salinas de Gerri custa 10 euros e depende da temporada."
+    },
+    {
+      "r": "Atenção",
+      "t": "Não conte com banho nas lagoas nem com nível de água certo, porque isso muda com a estação."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "Museu de Isona junta dinossauros e Roma antiga.",
+      "meta": "Preço não confirmado.",
+      "avisos": [
+        "Confirme dias e horário"
+      ]
+    },
+    {
+      "um": "Pegadas de titanossauro em Orcau.",
+      "meta": "Extensão do caminho não confirmada.",
+      "avisos": [
+        "Confirme visita guiada"
+      ]
+    },
+    {
+      "um": "Lagoas cársticas de Basturs.",
+      "meta": "Volta de 0,9 km e 5 m de desnível.",
+      "avisos": [
+        "Sem promessa de banho"
+      ]
+    },
+    {
+      "um": "Epicentre explica o Geoparc em Tremp.",
+      "meta": "Preço não confirmado.",
+      "avisos": [
+        "Confirme o horário"
+      ]
+    },
+    {
+      "um": "Portal românico de Santa Maria de Covet.",
+      "meta": "Igreja do século XII.",
+      "avisos": [
+        "Horário não confirmado"
+      ]
+    },
+    {
+      "um": "Museu e salinas de Gerri de la Sal.",
+      "meta": "Combinada de 10 euros.",
+      "avisos": [
+        "Abertura por temporada"
+      ]
+    }
+  ],
+  "precos": [
+    {
+      "o": "Museu de Isona, geral",
+      "v": "não confirmado",
+      "n": "Consulte o museu"
+    },
+    {
+      "o": "Epicentre de Tremp",
+      "v": "não confirmado",
+      "n": "Consulte o centro"
+    },
+    {
+      "o": "Gerri, museu livre",
+      "v": "4 euros",
+      "n": "Menores de 7 anos grátis"
+    },
+    {
+      "o": "Gerri, museu e salinas",
+      "v": "10 euros",
+      "n": "Visita guiada combinada"
+    },
+    {
+      "o": "Transporte de Barcelona",
+      "v": "-",
+      "n": "Preço não confirmado"
+    }
+  ]
+}

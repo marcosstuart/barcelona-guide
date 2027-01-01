@@ -1,0 +1,132 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "1 a 2 dias",
+      "s": "1 dia na vila, 2 dias com trilha longa",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Sem ingresso confirmado",
+      "s": "Vila e trilhas; chave da Abellera com caução",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Difícil",
+      "s": "Horários de ônibus a confirmar",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Chave da Abellera",
+      "s": "Pedida no posto de turismo",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confirme o ônibus de ida e de volta no mesmo dia antes de sair de Barcelona. Sem essa confirmação, trate Prades como passeio com pernoite ou de carro."
+    },
+    {
+      "r": "Melhor hora",
+      "t": "Comece pela Plaça Major de manhã e deixe Roca Foradada e Abellera para depois, com luz do dia para o caminho de volta."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Portal e cruz, Plaça Major, fonte, igreja por fora, muralhas e castelo. Depois, a pé, Roca Foradada e ermitas, se o tempo e o transporte permitirem."
+    },
+    {
+      "r": "Se chover",
+      "t": "Fique no núcleo antigo e no Centro de Interpretação das Muntanyes de Prades, na rua Muralla, 3, dentro do horário do posto de turismo."
+    },
+    {
+      "r": "Com crianças",
+      "t": "A rota urbana das fontes tem 1,1 km e 16 m de desnível. Para trilhas longas, a fonte oficial pede pessoas habituadas a caminhar na montanha."
+    },
+    {
+      "r": "Subidas",
+      "t": "Prades fica a cerca de 950 m de altitude. A Abellera está numa parede rochosa de 1.020 m e o Tossal de la Baltasana chega a 1.201 m."
+    },
+    {
+      "r": "Trilhas",
+      "t": "Não saia dos caminhos sinalizados. A prefeitura pede esse cuidado para proteger fauna e flora nas rotas de montanha."
+    },
+    {
+      "r": "Reserva",
+      "t": "Para entrar no recinto da Abellera, peça a chave no posto de turismo. Leve 20 euros em dinheiro para a caução reembolsável."
+    },
+    {
+      "r": "Atenção",
+      "t": "A água das fontes fora da vila não tem garantia sanitária, segundo a prefeitura. Leve a sua água para as trilhas."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "Praça porticada com fonte em forma de globo.",
+      "meta": "Começar aqui",
+      "avisos": [
+        "Pedra vermelha em tudo"
+      ]
+    },
+    {
+      "um": "Igreja citada em documento de 1194.",
+      "meta": "Ver por fora e na praça",
+      "avisos": [
+        "Horário não confirmado"
+      ]
+    },
+    {
+      "um": "Portal, cruz antiga, muralha e castelo.",
+      "meta": "Entender a vila medieval",
+      "avisos": [
+        "Restos, não castelo inteiro"
+      ]
+    },
+    {
+      "um": "Ermita numa cova da parede rochosa.",
+      "meta": "Pedir a chave antes",
+      "avisos": [
+        "Caução de 20 euros"
+      ]
+    },
+    {
+      "um": "Arco natural de rocha vermelha e lago.",
+      "meta": "Ir a pé da vila",
+      "avisos": [
+        "Levar água própria"
+      ]
+    },
+    {
+      "um": "Topo mais alto das Muntanyes de Prades.",
+      "meta": "Só com trilha planejada",
+      "avisos": [
+        "Altitude oficial diverge"
+      ]
+    }
+  ],
+  "precos": [
+    {
+      "o": "Vila e ruas",
+      "v": "—",
+      "n": "sem ingresso confirmado"
+    },
+    {
+      "o": "Chave da Abellera",
+      "v": "grátis",
+      "n": "caução de 20 euros em dinheiro, reembolsável"
+    },
+    {
+      "o": "Visita guiada",
+      "v": "—",
+      "n": "preço não confirmado"
+    },
+    {
+      "o": "Ônibus e trem",
+      "v": "—",
+      "n": "preço não confirmado"
+    }
+  ]
+}

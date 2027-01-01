@@ -1,0 +1,105 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Meio dia",
+      "s": "Uma praia; um dia para duas",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Praias grátis",
+      "s": "O trem e o estacionamento são pagos",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Trem R2 Sud",
+      "s": "Garraf: parada a 25 m da areia",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Sem reserva",
+      "s": "O guia não achou exigência",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira no site da Rodalies se o trem para em Garraf: nem todos param."
+    },
+    {
+      "r": "Melhor hora",
+      "t": "No verão, chegue cedo: as calas são estreitas."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Prefira a praia de Garraf, com trem ao lado e serviços."
+    },
+    {
+      "r": "Atenção",
+      "t": "Naturismo em Cala Morisca, Home Mort e Balmins. Não ande pela via do trem para cortar caminho."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "A praia mais fácil sem carro: a parada de trem fica a 25 metros.",
+      "meta": "Meio dia · trem a 25 m"
+    },
+    {
+      "um": "As 33 casinhas de praia e, no povoado, uma adega ligada ao círculo de Gaudí.",
+      "meta": "Passeio curto, a pé da praia",
+      "avisos": [
+        "Casinhas são moradias: não entre"
+      ]
+    },
+    {
+      "um": "Enseada semisselvagem onde o banho sem roupa é permitido e opcional.",
+      "meta": "Acesso a pé pela C-31",
+      "avisos": [
+        "Naturismo opcional",
+        "Estacionamento pago"
+      ]
+    },
+    {
+      "um": "Enseada ao sul de Sitges, naturista, alcançada por trilha íngreme.",
+      "meta": "Trilha de pouco mais de 1 km",
+      "avisos": [
+        "Descida íngreme",
+        "Naturista"
+      ]
+    },
+    {
+      "um": "Três enseadas entre o porto e o centro, em grande parte nudistas.",
+      "meta": "Menos de 10 min do centro antigo",
+      "avisos": [
+        "Nudismo comum"
+      ]
+    },
+    {
+      "um": "Praia natural ao pé dos penhascos, reservada a quem vai com animal.",
+      "meta": "Praia para quem leva animal",
+      "avisos": [
+        "Confira as regras antes de ir"
+      ]
+    }
+  ],
+  "precos": [
+    {
+      "o": "Acesso às praias",
+      "v": "grátis"
+    },
+    {
+      "o": "Trem",
+      "v": "—",
+      "n": "o guia não tem o preço"
+    },
+    {
+      "o": "Estacionamento em Cala Morisca",
+      "v": "—",
+      "n": "pago; sem o preço"
+    }
+  ]
+}

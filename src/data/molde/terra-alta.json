@@ -1,0 +1,111 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Fim de semana",
+      "s": "23,6 km de Via Verda pedem calma",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Bicicleta 15 euros/dia",
+      "s": "Centre da Fontcalda sem preço confirmado",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Ônibus e troca local",
+      "s": "Barcelona Gandesa, depois Horta ou Bot",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Bicicleta e horários",
+      "s": "Centre Picasso só fim de semana publicado",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confirme ônibus, bicicleta e se o banho na Fontcalda está liberado. Sem aviso oficial atual, planeje só a visita ao santuário."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Comece em Horta, pedale até Bot e siga para a Fontcalda. Deixe Pinell para o fim só com recolha combinada."
+    },
+    {
+      "r": "Trilhas",
+      "t": "Leve lanterna para os túneis e água própria. Bot é o ponto de abastecimento citado antes da Fontcalda."
+    },
+    {
+      "r": "Com crianças",
+      "t": "O trecho Bot Fontcalda tem 5 km adaptados. Mesmo assim, confirme luz, água e volta antes de sair."
+    },
+    {
+      "r": "Atenção",
+      "t": "Estação e vila nem sempre coincidem. Horta fica a 2 km da estação e Pinell a cerca de 6 km."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "Via Verda entre Horta e Bot, com túneis e viadutos.",
+      "meta": "Estação de Horta no km 5, Bot no km 13.",
+      "avisos": [
+        "Leve lanterna própria."
+      ]
+    },
+    {
+      "um": "Centro histórico de Horta, conjunto protegido desde 1997.",
+      "meta": "Vila a 542 metros, a 2 km da estação.",
+      "avisos": [
+        "Subidas nas ruas do centro."
+      ]
+    },
+    {
+      "um": "Centre Picasso, com reproduções das obras de Horta.",
+      "meta": "Estadias de 1898 a 1899 e de 1909.",
+      "avisos": [
+        "Horário publicado de fim de semana."
+      ]
+    },
+    {
+      "um": "Bot, estação dentro da vila e ermita de Sant Josep.",
+      "meta": "Trilha circular de 4 km desde a estação.",
+      "avisos": [
+        "Leve água, fonte sem promessa."
+      ]
+    },
+    {
+      "um": "Fontcalda, santuário e fontes a 28 graus.",
+      "meta": "Desvio no km 18,5 da Via Verda.",
+      "avisos": [
+        "Banho não confirmado como liberado."
+      ]
+    },
+    {
+      "um": "Pinell de Brai, fim do trecho e Celler Cooperatiu.",
+      "meta": "Estação a cerca de 6 km da vila.",
+      "avisos": [
+        "Combine a volta antes de pedalar."
+      ]
+    }
+  ],
+  "precos": [
+    {
+      "o": "Aluguel de bicicleta Montsport",
+      "v": "15 euros/dia",
+      "n": "Preço publicado pela operadora. Transfer a confirmar."
+    },
+    {
+      "o": "Centre da Fontcalda",
+      "v": "não confirmado",
+      "n": "Confirme com Gandesa."
+    },
+    {
+      "o": "Centre Picasso",
+      "v": "não confirmado",
+      "n": "Preço atual não aberto em fonte oficial."
+    }
+  ]
+}

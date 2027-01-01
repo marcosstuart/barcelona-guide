@@ -1,0 +1,104 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Um dia inteiro",
+      "s": "Caminhada longa e banho sem serviços nas calas.",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Acesso grátis",
+      "s": "Paga trem e ônibus. Preços não confirmados.",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Trem e ônibus",
+      "s": "Depois, 3 km a pé de Platja Llarga a Cala Fonda.",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Sem reserva",
+      "s": "Confira trem, ônibus e luz do dia antes de sair.",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Leve água e comida. Cala Fonda e Becs não têm bar, duchas, banheiros nem salva-vidas."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Comece por Platja Llarga, caminhe até Cala Fonda e decida ali se segue até Becs."
+    },
+    {
+      "r": "Com crianças",
+      "t": "A caminhada é longa e as calas não têm salvamento. Platja Llarga e La Móra têm mais serviços."
+    },
+    {
+      "r": "Atenção",
+      "t": "Cães são proibidos nas praias de 1 de abril a 15 de outubro, exceto cães-guia."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "Cala Fonda é nudista e tem 200 m de areia fina.",
+      "meta": "Chegar a pé pelo bosque",
+      "avisos": [
+        "Sem salva-vidas",
+        "Sem duchas nem banheiros"
+      ]
+    },
+    {
+      "um": "O bosque é espaço natural protegido junto ao mar.",
+      "meta": "Caminho costeiro entre praias",
+      "avisos": [
+        "Não acampe nem acenda fogo"
+      ]
+    },
+    {
+      "um": "Platja de Becs é a segunda cala nudista do bosque.",
+      "meta": "4 km desde Platja Llarga",
+      "avisos": [
+        "Sem salva-vidas",
+        "Sem duchas nem banheiros"
+      ]
+    },
+    {
+      "um": "A Torre de la Móra é torre de defesa sobre o mar.",
+      "meta": "Ver por fora na Punta de la Móra",
+      "avisos": [
+        "Interior não confirmado"
+      ]
+    },
+    {
+      "um": "Platja de la Móra tem serviços e bandeira azul.",
+      "meta": "Base no lado leste do bosque",
+      "avisos": [
+        "Confira a temporada de salvamento"
+      ]
+    },
+    {
+      "um": "Platja Llarga tem 3 km, dunas e transporte público.",
+      "meta": "Começo da caminhada às calas",
+      "avisos": [
+        "Confira o ônibus da volta"
+      ]
+    }
+  ],
+  "precos": [
+    {
+      "o": "Acesso ao bosque e às calas",
+      "v": "0 euros",
+      "n": "Sem ingresso nas fontes oficiais consultadas."
+    },
+    {
+      "o": "Reserva de entrada",
+      "v": "0 euros",
+      "n": "Não há reserva nas fontes oficiais consultadas."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "dicas": [
+    {
+      "r": "Atenção",
+      "t": "Banho só no Toll Blau, no Estrets, e no Toll del Vidre, no Algars. Nas outras poças, não entre na água."
+    },
+    {
+      "r": "Antes de sair",
+      "t": "Confira regulação de veículos, previsão do tempo e caudal. Com chuva forte, o rio pode mudar o plano."
+    },
+    {
+      "r": "Trilhas",
+      "t": "A ida e volta de 10,4 km tem dificuldade baixa e 70 m de desnível, mas leve água e calçado de montanha."
+    },
+    {
+      "r": "Reserva",
+      "t": "Em Lliberós, o pagamento é prévio e online, com antecedência máxima de 7 dias."
+    }
+  ],
+  "pontos": [
+    {
+      "avisos": [
+        "Não entre nas poças fora do Toll Blau."
+      ],
+      "meta": "Trilha de 10,4 km ida e volta desde a Franqueta.",
+      "um": "Desfiladeiro dos Estrets, entre paredões e poças do rio Estrets."
+    },
+    {
+      "avisos": [
+        "Sem protetor solar na pele ao entrar."
+      ],
+      "meta": "Ponto sinalizado dentro da regulação do parque.",
+      "um": "Toll Blau, único banho permitido no rio Estrets."
+    },
+    {
+      "avisos": [
+        "Valor do estacionamento não confirmado."
+      ],
+      "meta": "Acesso de veículos regulado por Arnes na temporada.",
+      "um": "Toll del Vidre, único banho permitido no rio Algars."
+    },
+    {
+      "avisos": [
+        "Veículos longos têm horários próprios."
+      ],
+      "meta": "A 9,5 km da T-330, em Horta de Sant Joan.",
+      "um": "Área da Franqueta, saída de 4 itinerários do parque."
+    },
+    {
+      "avisos": [
+        "Confira a sinalização antes do banho."
+      ],
+      "meta": "Área recreativa citada pelo parque.",
+      "um": "Santa Madrona e Palanca, junto ao rio Algars perto de Arnes."
+    },
+    {
+      "avisos": [
+        "Acampar e pernoitar proibidos em Arnes."
+      ],
+      "meta": "Ponto de informação do parque no Molí de l'Oli.",
+      "um": "Vila de Arnes, com prefeitura renascentista e Molí de l'Oli."
+    }
+  ],
+  "precos": [
+    {
+      "n": "Semana Santa e verão, também citado de 24 de junho a 30 de setembro.",
+      "o": "Estacionamento em Arnes",
+      "v": "não confirmado"
+    },
+    {
+      "n": "Pagamento online prévio, até 7 dias antes.",
+      "o": "Estacionamento Lliberós",
+      "v": "não confirmado"
+    },
+    {
+      "n": "Só Toll Blau e Toll del Vidre, nos pontos sinalizados.",
+      "o": "Banho nos tolls permitidos",
+      "v": "sem tarifa confirmada"
+    }
+  ],
+  "quadro": [
+    {
+      "b": "2 h 30 de trilha",
+      "para": "informacoes",
+      "r": "Quanto tempo",
+      "s": "Ida e volta de 10,4 km, sem contar paradas."
+    },
+    {
+      "b": "Pago na temporada",
+      "para": "informacoes",
+      "r": "Quanto custa",
+      "s": "Estacionamento regulado, valor atual não confirmado."
+    },
+    {
+      "b": "Não recomendado",
+      "para": "como-chegar",
+      "r": "Sem carro",
+      "s": "Sem ligação direta confirmada desde Barcelona."
+    },
+    {
+      "b": "Lliberós online",
+      "para": "informacoes",
+      "r": "Reservar",
+      "s": "Pagamento prévio online, até 7 dias antes."
+    }
+  ]
+}

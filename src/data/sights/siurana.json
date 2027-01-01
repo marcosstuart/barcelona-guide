@@ -1,0 +1,111 @@
+{
+  "items": [
+    {
+      "name": "Vila e mirantes",
+      "photo": null,
+      "see": 0,
+      "sources": [
+        {
+          "name": "Turisme de Siurana",
+          "url": "https://www.turismesiurana.org/ca/siurana"
+        },
+        {
+          "name": "Turisme Priorat",
+          "url": "https://www.turismepriorat.org/ca/comarca/municipis/siurana"
+        }
+      ],
+      "text": [
+        "A vila fica sobre o rio Siurana, em posição difícil de atacar, e hoje mostra casas e ruas empedradas. O Turisme de Siurana destaca as vistas para a Serra de Montsant, a Gritella e as Montanhas de Prades.",
+        "O terreno é irregular e a visita guiada avisa que o percurso não é adaptado para mobilidade reduzida. Use calçado confortável e trate a borda do penhasco com respeito."
+      ]
+    },
+    {
+      "name": "Castelo árabe de Siurana",
+      "photo": "sight-siurana-castelo",
+      "see": 1,
+      "sources": [
+        {
+          "name": "Turisme Priorat",
+          "url": "https://www.turismepriorat.org/ca/comarca/municipis/siurana"
+        }
+      ],
+      "text": [
+        "As ruínas ficam na entrada da vila. Era uma fortificação muçulmana de por volta do século IX, feita para controlar o território e fechar o acesso ao núcleo urbano.",
+        "Uma primeira fase de reabilitação permite identificar o perímetro e as torres de defesa. Foi conquistado em 1153 ou 1154 e depois teve usos bem diferentes, de dote a prisão."
+      ]
+    },
+    {
+      "name": "Igreja de Santa Maria",
+      "photo": "sight-siurana-igreja",
+      "see": 2,
+      "sources": [
+        {
+          "name": "Turisme Priorat",
+          "url": "https://www.turismepriorat.org/ca/comarca/municipis/siurana"
+        },
+        {
+          "name": "Turisme de Siurana",
+          "url": "https://www.turismesiurana.org/ca/siurana"
+        }
+      ],
+      "text": [
+        "É o edifício mais importante da vila, em estilo românico e conservado por inteiro. Foi construída entre os séculos XII e XIII, com nave única e abside semicircular.",
+        "O portal tem tímpano figurado emoldurado por arquivoltas de meio ponto sobre colunas com capitéis decorados. Horário de abertura do interior não foi confirmado."
+      ]
+    },
+    {
+      "name": "Salt de la Reina Mora e La Trona",
+      "photo": null,
+      "see": 3,
+      "sources": [
+        {
+          "name": "Turisme Priorat",
+          "url": "https://www.turismepriorat.org/ca/comarca/municipis/siurana"
+        }
+      ],
+      "text": [
+        "O Salt de la Reina Mora é o penhasco da lenda de Abdelazia. Perto da borda se mostra a marca atribuída à ferradura do cavalo que tentou frear antes da queda.",
+        "O Turisme Priorat também recomenda as vistas de La Trona. São pontos de borda de penhasco, bons para olhar e fotografar de longe da beira, não para passeio distraído com crianças."
+      ]
+    },
+    {
+      "name": "Pantano de Siurana",
+      "photo": null,
+      "see": 4,
+      "sources": [
+        {
+          "name": "Turisme de Siurana: pantano",
+          "url": "https://www.turismesiurana.org/ca/llocs-interes/embassament-de-siurana"
+        },
+        {
+          "name": "Turisme de Siurana: caiaque",
+          "url": "https://www.turismesiurana.org/es/descubierta-del-pantano"
+        }
+      ],
+      "text": [
+        "O pantano segura as águas do rio Siurana, entre a Serra de Montsant e as Montanhas de Prades, com a vila vigiando do alto da Gritella. Chega-se pela estrada C-242, logo depois de Cornudella, à direita.",
+        "Na margem, a Canoa Kayak Siurana aluga caiaques e canoas na temporada publicada. Em 2026 eram 16 € por pessoa por 1 h, com colete, remo e bolsa estanque, e crianças de 0 a 7 anos pagavam metade. Nível da água e banho não são promessa e dependem da época e das regras do momento."
+      ]
+    },
+    {
+      "name": "Setores de escalada",
+      "photo": null,
+      "see": 5,
+      "sources": [
+        {
+          "name": "Turisme Priorat: escalada",
+          "url": "https://www.turismepriorat.org/ca/escalada-siurana"
+        },
+        {
+          "name": "Turisme de Siurana: zonas de escalada",
+          "url": "https://www.turismesiurana.org/ca/zones-d-escalada-siurana"
+        }
+      ],
+      "text": [
+        "As primeiras vias esportivas foram equipadas há mais de 30 anos. O Turisme Priorat fala em mais de 1.700 vias, em calcário, com orientação sul que favorece escalar boa parte do ano, até no inverno, e dificuldade máxima de 9b.",
+        "Os setores destacados pela fonte oficial são Can Piqui Pugui, Grau dels Masets, L'Olla, Siuranella, Esperó Primavera e Aparador. Para quem não escala, o programa é observar de caminho seguro. Curso, idade mínima e preço de atividade guiada de escalada não foram confirmados em operador nesta ficha."
+      ]
+    }
+  ],
+  "place": "siurana"
+}

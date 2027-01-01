@@ -1,0 +1,123 @@
+{
+  "place": "calas-de-palamos",
+  "items": [
+    {
+      "see": 0,
+      "name": "Platja de Castell",
+      "photo": null,
+      "text": [
+        "É a praia grande do conjunto, com mais de 300 m de areia fina segundo o turismo oficial da Costa Brava, dentro do espaço natural Castell-Cap Roig. O Visit Palamós a descreve cercada de pinheiros e campos, como uma das últimas grandes praias não urbanizadas do litoral catalão.",
+        "É também a que tem mais estrutura. Na temporada de banho há salva-vidas, bar de praia, aluguel de espreguiçadeiras e guarda-sóis, chuveiros e banheiros, além de estacionamento pago por perto. O turismo da Costa Brava cita ainda escola de caiaque e passarelas para pessoas com mobilidade reduzida, mas o Visit Palamós marca a praia como não adaptada, então confira a condição atual antes de contar com acessibilidade."
+      ],
+      "sources": [
+        {
+          "name": "Visit Palamós: Platja de Castell",
+          "url": "https://visitpalamos.cat/platja-de-castell/"
+        },
+        {
+          "name": "Costa Brava oficial: Platja de Castell",
+          "url": "https://costabrava.org/que-fer/platges-i-cales/platja-del-castell/"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Cala s'Alguer",
+      "photo": "sight-calas-de-palamos-salguer",
+      "text": [
+        "Entre a Fosca e Castell, s'Alguer é uma calinha de pedras e rochas com pouco espaço de areia. O turismo oficial da Costa Brava fala em cerca de 30 m de comprimento e 4 m de largura, mudando conforme os temporais, e destaca as barracas brancas com aberturas de cores diferentes e os barcos na areia.",
+        "O conjunto das antigas barracas de pescadores foi declarado bem cultural de interesse nacional pela Generalitat. O Visit Palamós informa acesso a pé pelo camí de ronda desde a Fosca ou desde Castell, sem serviços, com escadas e sem adaptação, e estacionamento na Fosca ou em Castell."
+      ],
+      "sources": [
+        {
+          "name": "Costa Brava oficial: s'Alguer",
+          "url": "https://costabrava.org/que-fer/platges-i-cales/salguer/"
+        },
+        {
+          "name": "Visit Palamós: s'Alguer",
+          "url": "https://visitpalamos.cat/cala-salaguer/"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Cala Estreta",
+      "photo": "sight-calas-de-palamos-estreta",
+      "text": [
+        "Estreta fica dentro do espaço natural Castell-Cap Roig, cercada de pinheiros, falésias e vegetação mediterrânea, sem construções em volta. A Generalitat descreve o lugar como um conjunto de calinhas estreitas onde a água invade parte da areia.",
+        "O acesso é só a pé, pelo camí de ronda ou por pistas florestais sinalizadas, e o estacionamento mais perto fica na Platja de Castell. O Visit Palamós informa que não há salva-vidas, chuveiros nem outros serviços, e que não é adaptada para mobilidade reduzida. Leve água e comida, porque não conte com estrutura na cala."
+      ],
+      "sources": [
+        {
+          "name": "Visit Palamós: Cala Estreta",
+          "url": "https://visitpalamos.cat/cala-estreta/"
+        },
+        {
+          "name": "Generalitat: Castell-Cap Roig",
+          "url": "https://mediambient.gencat.cat/ca/05_ambits_dactuacio/patrimoni_natural/senp_catalunya/espais_sistema/girona/ctc/"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Cala El Crit",
+      "photo": "sight-calas-de-palamos-el-crit",
+      "text": [
+        "El Crit já fica em Mont-ras, entre Palamós e Calella de Palafrugell, e o turismo da Catalunha a descreve como a única saída para o mar desse município, só com acesso a pé ou de barco e sem nenhum serviço. Há antigas barracas de pescadores e o uso nudista é comum, segundo as fontes oficiais consultadas.",
+        "O Visit Empordà registra acesso a pé, a 1,7 km de onde se pode estacionar, sem estacionamento na cala. O nome vem de uma lenda de piratas e do grito da filha de um morador próximo, contada pelo turismo oficial da Costa Brava. As medidas divergem entre fontes, por isso esta ficha não fixa um comprimento único."
+      ],
+      "sources": [
+        {
+          "name": "Visit Empordà: Cala del Crit",
+          "url": "https://visitemporda.com/en/platja/cala-del-crit/"
+        },
+        {
+          "name": "Costa Brava oficial: Cala del Crit",
+          "url": "https://costabrava.org/que-fer/platges-i-cales/cala-del-crit/"
+        },
+        {
+          "name": "Turismo da Catalunha: Cala del Crit",
+          "url": "https://www.catalunya.com/ca/continguts/platges/cala-del-crit-17-17003-162"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Povoado ibérico de Castell",
+      "photo": null,
+      "text": [
+        "Numa ponta da Platja de Castell, sobre uma pequena península, ficam as ruínas do povoado ibérico de Castell, o sítio ibero-romano de Sa Cobertera. A Generalitat data o assentamento do século VI a.C. até a época romana, com maior esplendor nos séculos IV e III a.C.",
+        "O lugar controlava o território e participava das rotas comerciais em volta de Empúries, a cidade grega da costa. Horário de visita, preço e existência de visita guiada regular não foram confirmados nas fontes oficiais abertas, então trate a parada como vista das ruínas durante a caminhada e confira antes se quiser entrar com guia."
+      ],
+      "sources": [
+        {
+          "name": "Generalitat: Castell-Cap Roig",
+          "url": "https://mediambient.gencat.cat/ca/05_ambits_dactuacio/patrimoni_natural/senp_catalunya/espais_sistema/girona/ctc/"
+        },
+        {
+          "name": "Visit Palamós: Platja de Castell",
+          "url": "https://visitpalamos.cat/platja-de-castell/"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Camí de ronda da Fosca a Cap Roig",
+      "photo": null,
+      "text": [
+        "O caminho costeiro sai da Platja Gran de Palamós, sobe ao Pedró, passa pelo porto Marina e por Cala Margarida e chega à Fosca, seguindo depois para Castell e Cap Roig, em Calella de Palafrugell. É por ele que se ligam s'Alguer, Castell, Estreta e El Crit sem usar o carro.",
+        "O Visit Empordà também cita o GR 92 cruzando o espaço natural pelo interior, de sul a norte, e uma rede ampla de trilhas e vias de bicicleta. Distância, duração e dificuldade oficiais do trecho completo não foram confirmadas, então não prometa tempo fechado e confira o mapa oficial antes de sair."
+      ],
+      "sources": [
+        {
+          "name": "Visit Palamós: camí de ronda",
+          "url": "https://visitpalamos.cat/cami-de-ronda-de-la-fosca-a-castell/"
+        },
+        {
+          "name": "Visit Empordà: Castell-Cap Roig",
+          "url": "https://visitemporda.com/recomenacions/propostes/territori-i-natura/espais-naturals-protegits/espai-natural-castell-cap-roig/"
+        }
+      ]
+    }
+  ]
+}

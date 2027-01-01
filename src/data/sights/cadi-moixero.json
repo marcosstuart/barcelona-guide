@@ -1,0 +1,103 @@
+{
+  "place": "cadi-moixero",
+  "items": [
+    {
+      "see": 0,
+      "name": "Bagà medieval",
+      "photo": "sight-cadi-moixero-baga",
+      "text": [
+        "Bagà preserva uma vila medieval do século XIII, com praça com arcadas, trecho de muralha e a torre de la Portella. Na parte alta fica o antigo palácio dos barões de Pinós, com exposição permanente sobre os cátaros.",
+        "Fora das antigas muralhas, a igreja de Sant Esteve mostra a passagem do românico ao gótico nos séculos XIII e XIV. O centro histórico é para percorrer a pé."
+      ],
+      "sources": [
+        {
+          "name": "Turismo oficial da Catalunha, Bagà",
+          "url": "https://www.catalunya.com/en/continguts/territori/baga-2-1-80168"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Centro do Parque em Bagà",
+      "photo": null,
+      "text": [
+        "O Centro do Parque fica na rua de la Vinya, número 1, em Bagà. O plano guia do parque indica começar pelos centros de informação para escolher atividades conforme o tempo disponível.",
+        "Na primavera de 2025, o centro de Bagà abria de segunda a quinta das 9h às 14h, sexta também das 16h às 18h, sábado das 9h às 16h e domingo das 9h às 13h30. Confirme o horário atual antes de ir, pois esse registro é de 2025."
+      ],
+      "sources": [
+        {
+          "name": "Plano guia do parque, Parcs Naturals",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/el-parc/mapa_parc/AAFF_PLANOL_GUIA_CADI_GEN_26_MOB_ACCESSIBLE_CA_PDFA.pdf"
+        },
+        {
+          "name": "Horários primavera 2025, Parcs Naturals",
+          "url": "https://parcsnaturals.gencat.cat/ca/detalls/Noticia/250426-Horaris-centres-Primavera"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Coll de Pal",
+      "photo": "sight-cadi-moixero-coll-de-pal",
+      "text": [
+        "O coll de Pal é um passo de montanha a 2.106 m, no município de Bagà, entre o Puigllançada e o Cap del Serrat Gran. Separa bacias do Llobregat e do Segre.",
+        "Chega-se pela BV-4024, a 19 km de Bagà. A estrada fica aberta o ano todo no papel, mas depende das condições de inverno, com neve e vento podendo fechar o trecho final. Não trate como passeio garantido no inverno."
+      ],
+      "sources": [
+        {
+          "name": "Coll de Pal, Wikipédia em catalão",
+          "url": "https://ca.wikipedia.org/wiki/Coll_de_Pal_(Bag%C3%A0)"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Prat de Cadí desde Estana",
+      "photo": null,
+      "text": [
+        "O plano guia chama o Prat de Cadí de um dos lugares mais cênicos do parque, com vista próxima da grande parede norte do Cadí. A rota parte de Estana e segue por pista até o coll de Pallers, onde há estacionamento.",
+        "A mesma fonte classifica o itinerário como moderado, com 4,5 km de ida e volta, 430 m de desnível positivo e 1h10 de tempo estimado. É montanha, não passeio plano de família sem preparo."
+      ],
+      "sources": [
+        {
+          "name": "Plano guia do parque, Parcs Naturals",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/el-parc/mapa_parc/AAFF_PLANOL_GUIA_CADI_GEN_26_MOB_ACCESSIBLE_CA_PDFA.pdf"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "GR-107 Camí dels Bons Homes",
+      "photo": null,
+      "text": [
+        "O GR-107 segue rotas de exílio dos cátaros entre os séculos XIII e XIV e cruza o parque. É uma travessia de vários dias a pé, não um passeio de tarde.",
+        "A etapa de Bagà a Bellver de Cerdanya é de montanha. Distância, subida, tempo e dificuldade não foram confirmados nesta consulta."
+      ],
+      "sources": [
+        {
+          "name": "Camí dels Bons Homes, rota completa",
+          "url": "https://www.camidelsbonshomes.com/es/el-cami/el-cami-a-peu/etapes-a-peu/camino-de-los-buenos-hombres-la-ruta-entera-a-pie"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "GR-150 Volta al Cadí",
+      "photo": null,
+      "text": [
+        "O GR-150 é o caminho de contorno do Parque Natural del Cadí-Moixeró. No coll de Pal, ele termina a etapa 8 vinda de Alp e começa a etapa 9 rumo a Bagà.",
+        "É travessia de vários dias ao redor das serras, não trilha de um dia. Distância total, duração e desnível oficiais não foram confirmados nesta consulta, por isso ficam como pendência."
+      ],
+      "sources": [
+        {
+          "name": "Coll de Pal, Wikipédia em catalão",
+          "url": "https://ca.wikipedia.org/wiki/Coll_de_Pal_(Bag%C3%A0)"
+        },
+        {
+          "name": "Plano guia do parque, Parcs Naturals",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/el-parc/mapa_parc/AAFF_PLANOL_GUIA_CADI_GEN_26_MOB_ACCESSIBLE_CA_PDFA.pdf"
+        }
+      ]
+    }
+  ]
+}

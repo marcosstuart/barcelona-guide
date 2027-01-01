@@ -1,0 +1,107 @@
+{
+  "items": [
+    {
+      "name": "Rafting Llavorsí a Sort",
+      "photo": null,
+      "see": 0,
+      "sources": [
+        {
+          "name": "La Rafting Company",
+          "url": "https://laraftingcompany.com/actividad/rafting-mananas-18km-llavorsi-sort-27766"
+        },
+        {
+          "name": "Rubber River",
+          "url": "https://www.rubber-river.com/actividad/rafting-llavorsi-sort/"
+        }
+      ],
+      "text": [
+        "A La Rafting Company vende um descenso de 18 km de Llavorsí a Sort, com encontro às 09:50 na base de Sort, fim por volta das 13:30 e cerca de 2 horas no rio. A duração total publicada é de 3 h 30 min, o preço é desde 50 € e os rápidos são de classe III-IV.",
+        "A idade mínima publicada por esse operador é 12 anos, ou 10 anos em julho, agosto e setembro, com aviso de que pode variar na primavera com vazão forte. A Rubber River, também de Sort, publica temporada de 15 de março a 12 de outubro para suas atividades e reserva prévia obrigatória."
+      ]
+    },
+    {
+      "name": "Sort e castelo dos condes de Pallars",
+      "photo": "sight-noguera-pallaresa-sort",
+      "see": 1,
+      "sources": [
+        {
+          "name": "Turisme Sort",
+          "url": "https://turisme.sort.cat/fitxes/sort/"
+        },
+        {
+          "name": "Turisme Pallars Sobirà",
+          "url": "https://turisme.pallarssobira.cat/que-fer/cultura-i-patrimoni/pobles-amb-encant/"
+        }
+      ],
+      "text": [
+        "Sort está a 692 m de altitude e é apresentada pelo turismo local como vila medieval aos pés do castelo dos condes de Pallars. No centro ficam o Carrer Major, a praça Major com a igreja de Sant Feliu e a avenida Comtes del Pallars, conhecida como Terraplè.",
+        "O turismo do Pallars Sobirà destaca a vista do castelo sobre os telhados de ardósia e as casas ao longo do rio. É um passeio de vila, sem necessidade de transformar a subida ao castelo em trilha de montanha."
+      ]
+    },
+    {
+      "name": "Presó-Museu Camí de la Llibertat",
+      "photo": "sight-noguera-pallaresa-preso-museu",
+      "see": 2,
+      "sources": [
+        {
+          "name": "Turisme Sort, Presó-Museu",
+          "url": "https://turisme.sort.cat/fitxes/preso-museu/"
+        }
+      ],
+      "text": [
+        "O museu conta as evasões pelos Pirineus durante a Segunda Guerra Mundial, entre 1939 e 1944. Por Sort passava uma rota conhecida como Camí de la Llibertat, e a prisão da vila foi, em muitos casos, o destino de quem era detido depois da travessia.",
+        "Fora do verão, o horário publicado é sábado das 12:00 às 14:00 e das 18:00 às 20:00 e domingo das 12:00 às 14:00, com visitas sob demanda nos outros dias mediante reserva. A entrada custa 3 € para maiores de 12 anos."
+      ]
+    },
+    {
+      "name": "Rialp",
+      "photo": "sight-noguera-pallaresa-rialp",
+      "see": 3,
+      "sources": [
+        {
+          "name": "Ajuntament de Rialp",
+          "url": "https://www.rialp.cat/el-municipi/el-municipi-de-rialp/rialp-cultural"
+        },
+        {
+          "name": "Rialp Turisme",
+          "url": "https://www.turisrialp.cat/web/rialp/"
+        }
+      ],
+      "text": [
+        "Rialp fica a 725 m de altitude, a 5 km ao norte de Sort pela C-13, segundo o turismo de Rialp. O centro conserva ar medieval, sobretudo no Carrer del Mig, com arcadas ao longo do percurso.",
+        "A prefeitura cita os restos do castelo, a Torre d'en Virós da antiga muralha, a igreja de Valldeflors, a capela de Sant Cosme e Sant Damià e a ponte de Santa Caterina sobre o rio."
+      ]
+    },
+    {
+      "name": "Llavorsí",
+      "photo": null,
+      "see": 4,
+      "sources": [
+        {
+          "name": "Turisme Pallars Sobirà",
+          "url": "https://turisme.pallarssobira.cat/que-fer/cultura-i-patrimoni/pobles-amb-encant/"
+        }
+      ],
+      "text": [
+        "Llavorsí está na confluência do Noguera Pallaresa com o Noguera de Cardós. O turismo comarcal descreve ruas de pedra no centro antigo e casas nas encostas, com a vila voltada para o rio.",
+        "É também um ponto de saída de descensos do rio, mas cada trecho tem operador, idade mínima e temporada próprios. Confirme sempre no site do operador antes de contar com a atividade."
+      ]
+    },
+    {
+      "name": "Congost de Collegats",
+      "photo": null,
+      "see": 5,
+      "sources": [
+        {
+          "name": "Turisme Pallars Sobirà",
+          "url": "https://turisme.pallarssobira.cat/que-fer/cultura-i-patrimoni/pobles-amb-encant/"
+        }
+      ],
+      "text": [
+        "Ao sul, o rio entra na garganta de Collegats, entre paredes altas de rocha. O turismo comarcal descreve esse trecho como o ponto em que a água branca abre caminho pelas paredes, depois de passar sob a ponte de Gerri de la Sal.",
+        "Nesta ficha, Collegats entra como paisagem para ver com calma e com parada segura confirmada no local. Não há promessa de banho, trilha sinalizada ou acesso fácil a partir das fontes consultadas."
+      ]
+    }
+  ],
+  "place": "noguera-pallaresa"
+}

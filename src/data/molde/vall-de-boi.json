@@ -1,0 +1,108 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Fim de semana",
+      "s": "Um dia de igrejas e um de montanha",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Até 5 €",
+      "s": "Por igreja; Santa Maria de Taüll é grátis",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Autocar ALSA",
+      "s": "Até El Pont de Suert; depois transporte local",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Centro",
+      "s": "O Centre del Romànic pede reserva de dia e hora",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Sant Climent está em obras até o fim da primavera de 2027. Confira os horários mensais das outras igrejas."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Comece em Erill la Vall, no Centre del Romànic, suba a Taüll e termine em Boí."
+    },
+    {
+      "r": "Se chover",
+      "t": "Fique nas igrejas e no Centre del Romànic."
+    },
+    {
+      "r": "Com crianças",
+      "t": "As passarelas do Planell d'Aigüestortes, de táxi desde Boí, são o passeio de natureza mais fácil."
+    },
+    {
+      "r": "Atenção",
+      "t": "No inverno, o acesso ao parque pode fechar e a neve pede equipamento."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "A basílica do Pantocrator, com mapeamento de vídeo no interior.",
+      "meta": "5 € a entrada",
+      "avisos": [
+        "Fechada para obras até a primavera/2027"
+      ]
+    },
+    {
+      "um": "Igreja no alto de Taüll, com reproduções das pinturas murais.",
+      "meta": "Entrada gratuita"
+    },
+    {
+      "um": "Torre de seis andares e o centro que explica o românico do vale.",
+      "meta": "3 € a igreja",
+      "antes": "Reserve o Centre del Romànic com antecedência."
+    },
+    {
+      "um": "A igreja de Boí, onde se entende como eram as paredes pintadas.",
+      "meta": "3 € a entrada"
+    },
+    {
+      "um": "Bancos e plataformas com vista para os povoados e picos.",
+      "meta": "La Santeta: 15 minutos a pé de Taüll"
+    },
+    {
+      "um": "Barragem de alta montanha e início de trilhas entre granito.",
+      "meta": "Ao refúgio: 4,4 km de ida",
+      "avisos": [
+        "Estrada estreita depois de Caldes"
+      ],
+      "ir": "trilhas"
+    },
+    {
+      "um": "Balneário com dezenas de nascentes termais no fundo do vale.",
+      "meta": "1.470 m de altitude"
+    }
+  ],
+  "precos": [
+    {
+      "o": "Santa Maria de Taüll",
+      "v": "grátis"
+    },
+    {
+      "o": "Sant Climent de Taüll",
+      "v": "5 €",
+      "n": "fechada para obras"
+    },
+    {
+      "o": "Outras igrejas, cada uma",
+      "v": "3 €"
+    },
+    {
+      "o": "Visita guiada, por pessoa",
+      "v": "3 €",
+      "n": "mais a entrada"
+    }
+  ]
+}

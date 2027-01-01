@@ -1,0 +1,119 @@
+{
+  "place": "montseny",
+  "items": [
+    {
+      "see": 0,
+      "name": "Santa Fe e a fageda",
+      "photo": null,
+      "text": [
+        "Santa Fe fica no km 21 da estrada BV-5114, em Fogars de Montclús. Há estacionamento de acesso livre, remodelado em 2025, e o centro de informação Can Casades, de onde partem trilhas sinalizadas.",
+        "A faia daqui está entre as mais meridionais: a mata fica perto do limite do que a árvore suporta e mesmo assim é densa. No outono as folhas mudam de cor e o movimento cresce muito."
+      ],
+      "sources": [
+        {
+          "name": "Parc Natural del Montseny: Santa Fe",
+          "url": "https://parcs.diba.cat/web/montseny/detall/-/contingut/155678/santafe"
+        },
+        {
+          "name": "Diputació de Barcelona, patrimônio cultural: Fageda de Santa Fe",
+          "url": "https://patrimonicultural.diba.cat/element/fageda-de-santa-fe"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Font del Frare",
+      "photo": null,
+      "text": [
+        "O percurso começa em Can Casades, desce até o riacho de Santa Fe, sobe ao lado dele até a fonte e volta para o centro de informação.",
+        "O parque indica 1,1 km, cerca de 17 minutos e dificuldade baixa, em versão adaptada. É a opção para quem quer ver a floresta sem subir montanha. Não conte com a fonte como água para beber."
+      ],
+      "sources": [
+        {
+          "name": "Parques da Diputació: itinerário La Font del Frare",
+          "url": "https://parcs.diba.cat/en/web/accessibilitat/itinerari-la-font-del-frare"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Turó de l'Home e les Agudes",
+      "photo": "sight-montseny-turo",
+      "text": [
+        "O Turó de l'Home chega a 1.706 metros e les Agudes a 1.705. No cume há um observatório meteorológico em funcionamento desde 1932.",
+        "A trilha PR-C 208, a partir de Can Casades, tem 11,5 km, cerca de 5 horas e dificuldade média-alta. Há vento forte, encostas íngremes e frio no alto. Na descida passa-se pela mata de abetos de Passavets."
+      ],
+      "sources": [
+        {
+          "name": "Diputació de Barcelona: PR-C 208",
+          "url": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/2075?lang=es_ES"
+        },
+        {
+          "name": "Viquipèdia em catalão: Turó de l'Home",
+          "url": "https://ca.wikipedia.org/wiki/Tur%C3%B3_de_l%27Home"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Matagalls",
+      "photo": "sight-montseny-matagalls",
+      "text": [
+        "O Matagalls tem 1.697 metros. No alto há uma cruz grande dedicada ao poeta e padre Jacint Verdaguer e, em dia limpo, vista até os Pirineus.",
+        "O trecho oficial do GR 5.2 sai do estacionamento de Collformic, tem 3,6 km de subida, cerca de 2h04 e dificuldade alta. Some o tempo de descida. As marcas são duas faixas, branca em cima e vermelha embaixo."
+      ],
+      "sources": [
+        {
+          "name": "Diputació de Barcelona: GR 5.2 de Collformic ao Matagalls",
+          "url": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/gr-5-2-els-cims-del-montseny-de-collformic-a-matagalls"
+        },
+        {
+          "name": "Viquipèdia em catalão: Matagalls",
+          "url": "https://ca.wikipedia.org/wiki/Matagalls"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Sant Marçal",
+      "photo": null,
+      "text": [
+        "No território de Montseny fica o antigo priorado beneditino de Sant Marçal. O estacionamento de Sant Marçal, na estrada GIV-5201, é de acesso livre e marca o começo de dois trechos do GR 5.2.",
+        "Um deles vai a les Agudes e ao Turó de l'Home: 7,2 km, 4h10 e dificuldade alta, começando por uma encosta de pedras soltas muito inclinada."
+      ],
+      "sources": [
+        {
+          "name": "Parc del Montseny: Sant Marçal I",
+          "url": "https://parcs.diba.cat/en/web/montseny/detall/-/contingut/155678/sant-marcal-i"
+        },
+        {
+          "name": "Diputació de Barcelona: GR 5.2 de Sant Marçal",
+          "url": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/581?lang=es_ES"
+        },
+        {
+          "name": "Viquipèdia em catalão: Montseny (município)",
+          "url": "https://ca.wikipedia.org/wiki/Montseny"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Povoado de Montseny",
+      "photo": null,
+      "text": [
+        "É um município pequeno, de menos de 400 moradores, na vertente sul. O território sobe do povoado, no fundo do vale do rio Tordera, até os cumes do Matagalls e de les Agudes.",
+        "A linha 576 do Bus Parc liga o povoado à estação de trem de Santa Maria de Palautordera nos fins de semana e feriados. Serve como parada de almoço ou passeio tranquilo."
+      ],
+      "sources": [
+        {
+          "name": "Viquipèdia em catalão: Montseny (município)",
+          "url": "https://ca.wikipedia.org/wiki/Montseny"
+        },
+        {
+          "name": "Parc Natural del Montseny: transporte público integrado",
+          "url": "https://parcs.diba.cat/ca/web/montseny/transport-public-integrat"
+        }
+      ]
+    }
+  ]
+}

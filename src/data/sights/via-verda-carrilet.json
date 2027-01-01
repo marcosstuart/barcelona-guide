@@ -1,0 +1,108 @@
+{
+  "place": "via-verda-carrilet",
+  "items": [
+    {
+      "see": 0,
+      "name": "Olot a Sant Esteve d'en Bas",
+      "photo": null,
+      "text": [
+        "É o começo natural, porque Olot fica no alto, a 440 metros, e o percurso até Girona desce no conjunto. A saída é na antiga estação de Olot, e o caminho passa por Sant Privat, La Codella, no Parc de Pedra Tosca, e Les Preses.",
+        "Sant Esteve d'en Bas está no quilômetro 7. Perto dali é preciso cruzar a estrada C-152 com cuidado, e entre a vila e o Coll d'en Bas o caminho largo serpenteia entre campos. Serve para quem quer só um passeio curto."
+      ],
+      "sources": [
+        {
+          "name": "Vías Verdes: descrição da rota",
+          "url": "https://viasverdes.com/en/itineraries/carrilet-olot-girona/descripcion-de-la-ruta.asp"
+        },
+        {
+          "name": "Ecovies de Girona: via verde Carrilet I",
+          "url": "https://www.ecoviesdegirona.cat/en/greenways/carrilet-i-greenway"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Coll d'en Bas a Sant Feliu de Pallerols",
+      "photo": "sight-via-verda-carrilet-stfeliu",
+      "text": [
+        "Depois de Sant Esteve vem a única subida importante: cerca de 1,5 km de rampas leves até o Coll d'en Bas, no quilômetro 11 e a 589 metros, o ponto mais alto. O trem atravessava ali por um túnel, hoje ocupado pela estrada.",
+        "A descida passa por Sant Miquel de Pineda, no quilômetro 14, e fica mais inclinada até Sant Feliu de Pallerols, no quilômetro 17, onde a antiga estação funciona como bar e ponto de informação. Perto da vila o trajeto segue junto à estrada."
+      ],
+      "sources": [
+        {
+          "name": "Vías Verdes: descrição da rota",
+          "url": "https://viasverdes.com/en/itineraries/carrilet-olot-girona/descripcion-de-la-ruta.asp"
+        },
+        {
+          "name": "Ecovies de Girona: via verde Carrilet I",
+          "url": "https://www.ecoviesdegirona.cat/en/greenways/carrilet-i-greenway"
+        },
+        {
+          "name": "Vías Verdes: informações práticas",
+          "url": "https://viasverdes.com/en/itineraries/carrilet-olot-girona/datos-practicos.asp"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Sant Feliu a Amer",
+      "photo": "sight-via-verda-carrilet-amer",
+      "text": [
+        "O trecho acompanha o vale do rio Brugent por Les Planes, no quilômetro 22, e pela parada da Font Picant, no quilômetro 28. A descida no vale d'Hostoles é forte, e a descrição do Vías Verdes aponta uma escadaria grande na Font Picant.",
+        "Amer, no quilômetro 30, era o centro de operações da ferrovia. As oficinas viraram quartel de bombeiros e a estação abriga bar e informação turística. É um bom ponto para parar ou terminar o primeiro dia."
+      ],
+      "sources": [
+        {
+          "name": "Vías Verdes: descrição da rota",
+          "url": "https://viasverdes.com/en/itineraries/carrilet-olot-girona/descripcion-de-la-ruta.asp"
+        },
+        {
+          "name": "Ecovies de Girona: via verde Carrilet I",
+          "url": "https://www.ecoviesdegirona.cat/en/greenways/carrilet-i-greenway"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Amer a Anglès",
+      "photo": "sight-via-verda-carrilet-angles",
+      "text": [
+        "O caminho muda de vale e passa a seguir o rio Ter, por La Cellera de Ter e pela estação do Pasteral, no quilômetro 34. O antigo caminho real perto de Amer tinha rampas íngremes, que obras recentes suavizaram.",
+        "Anglès, no quilômetro 37, perdeu boa parte do leito da ferrovia para uma estrada, por isso o traçado não segue sempre os trilhos antigos. Siga a sinalização da via verde."
+      ],
+      "sources": [
+        {
+          "name": "Vías Verdes: descrição da rota",
+          "url": "https://viasverdes.com/en/itineraries/carrilet-olot-girona/descripcion-de-la-ruta.asp"
+        },
+        {
+          "name": "Ecovies de Girona: via verde Carrilet I",
+          "url": "https://www.ecoviesdegirona.cat/en/greenways/carrilet-i-greenway"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Anglès a Girona",
+      "photo": null,
+      "text": [
+        "A última etapa segue por Bonmatí, Bescanó e Salt, em boa parte ao lado da estrada. No quilômetro 49 há o passo de Pilastra, e no 52 o percurso deixa o traçado da ferrovia pouco antes de Salt.",
+        "A rota termina em Girona, a cerca de 70 metros de altitude, com aproximadamente 55 km desde Olot. As fontes divergem um pouco no total, de 54 a 57,45 km, conforme o ponto de chegada considerado. Para a cidade, veja a ficha de Girona."
+      ],
+      "sources": [
+        {
+          "name": "Vías Verdes: descrição da rota",
+          "url": "https://viasverdes.com/en/itineraries/carrilet-olot-girona/descripcion-de-la-ruta.asp"
+        },
+        {
+          "name": "Ecovies de Girona: via verde Carrilet I",
+          "url": "https://www.ecoviesdegirona.cat/en/greenways/carrilet-i-greenway"
+        },
+        {
+          "name": "Vías Verdes: apresentação da rota",
+          "url": "https://viasverdes.com/en/itineraries/carrilet-olot-girona/index.asp"
+        }
+      ]
+    }
+  ]
+}

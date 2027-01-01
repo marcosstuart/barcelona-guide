@@ -1,0 +1,127 @@
+{
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira ônibus, visita guiada e temporada do caiaque. Horários de volta no mesmo dia não foram confirmados nesta ficha."
+    },
+    {
+      "r": "Melhor hora",
+      "t": "Chegue de manhã para a vila e os mirantes com calma. A visita guiada regular é às 12 h no segundo sábado do mês."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Comece pelo castelo na entrada, siga para a igreja e os mirantes e deixe a represa para depois, se a temporada ajudar."
+    },
+    {
+      "r": "Se chover",
+      "t": "Pedra molhada e borda de penhasco pedem adiar mirantes e trilha. A vila continua curta, mas escorregadia."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Segure a mão perto dos penhascos e do Salt de la Reina Mora. Setores de escalada não são área de brincadeira."
+    },
+    {
+      "r": "Trilhas",
+      "t": "O PR-C 7 passa por Siurana aos 4,82 km desde Cornudella. Leve água e não conte com fonte no caminho."
+    },
+    {
+      "r": "Atenção",
+      "t": "Estacione só no local autorizado, por 3 € ao dia. Autocaravanas devem usar o camping de Siurana ou o campo de futebol de Cornudella."
+    }
+  ],
+  "pontos": [
+    {
+      "avisos": [
+        "Terreno irregular",
+        "Borda de penhasco"
+      ],
+      "meta": "Vila sobre o penhasco",
+      "um": "Ruas de pedra e vistas para Montsant, Gritella e Prades."
+    },
+    {
+      "avisos": [
+        "Só ruínas"
+      ],
+      "meta": "Fortificação do século IX",
+      "um": "Ruínas do castelo árabe na entrada da vila."
+    },
+    {
+      "avisos": [
+        "Interior não confirmado"
+      ],
+      "meta": "Séculos XII e XIII",
+      "um": "Igreja românica de Santa Maria e seu portal esculpido."
+    },
+    {
+      "avisos": [
+        "Não chegar à beira",
+        "Crianças pela mão"
+      ],
+      "meta": "Mirante exposto",
+      "um": "Penhasco da lenda da rainha mora e vistas de La Trona."
+    },
+    {
+      "avisos": [
+        "Temporada limitada",
+        "Água sem promessa"
+      ],
+      "meta": "Abaixo da vila",
+      "um": "Pantano entre Montsant e Prades, com caiaque na temporada."
+    },
+    {
+      "avisos": [
+        "Só observar sem preparo"
+      ],
+      "meta": "Setores oficiais citados",
+      "um": "Paredes de calcário com mais de 1.700 vias de escalada."
+    }
+  ],
+  "precos": [
+    {
+      "n": "por dia, local autorizado",
+      "o": "Estacionamento em Siurana",
+      "v": "3 €"
+    },
+    {
+      "n": "1 h 30, segundo sábado às 12 h",
+      "o": "Visita guiada, adulto",
+      "v": "12 €"
+    },
+    {
+      "n": "menores de 8 anos grátis",
+      "o": "Visita guiada, 8 a 12 anos",
+      "v": "5 €"
+    },
+    {
+      "n": "por pessoa, temporada de 2026",
+      "o": "Caiaque ou canoa, 1 h",
+      "v": "16 €"
+    }
+  ],
+  "quadro": [
+    {
+      "b": "Meio dia a um dia",
+      "para": "informacoes",
+      "r": "Quanto tempo",
+      "s": "Vila curta. Trilha e pantano pedem o dia todo."
+    },
+    {
+      "b": "3 € de estacionamento",
+      "para": "informacoes",
+      "r": "Quanto custa",
+      "s": "Visita guiada de adulto custa 12 €."
+    },
+    {
+      "b": "Ônibus até Cornudella",
+      "para": "como-chegar",
+      "r": "Sem carro",
+      "s": "Depois são 4,82 km a pé até Siurana pelo PR-C 7."
+    },
+    {
+      "b": "Guiada no 2.º sábado",
+      "para": "informacoes",
+      "r": "Reservar",
+      "s": "Às 12 h, por 1 h 30. Confirme antes de ir."
+    }
+  ]
+}

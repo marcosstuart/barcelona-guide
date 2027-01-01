@@ -1,0 +1,114 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Um dia inteiro",
+      "s": "Castell e s'Alguer com calma. O norte pede mais perna.",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Praia sem ingresso",
+      "s": "Estacionamento de Castell pago de 1 de maio ao fim do verão.",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Ônibus e caminhada",
+      "s": "Sarfa até Palamós e depois camí de ronda. Confira a volta.",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Sem reserva de praia",
+      "s": "Estacionamento com até 600 vagas. Painel avisa se lotar.",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira ônibus de ida e volta, tarifa do estacionamento e estado das praias. Horários e preço do ônibus não foram confirmados aqui."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Comece por Castell, volte a s'Alguer pelo camí de ronda e só siga a Estreta e El Crit se sobrar tempo e perna."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Castell tem serviços na temporada. s'Alguer tem escadas e pedras, e Estreta e El Crit não têm serviços nem salva-vidas confirmados."
+    },
+    {
+      "r": "Trilhas",
+      "t": "Estreta fica a 8 km da cidade segundo a Costa Brava oficial. El Crit fica a 1,7 km de onde se pode estacionar, segundo o Visit Empordà."
+    },
+    {
+      "r": "Atenção",
+      "t": "De 1 de maio ao fim do verão, carro sem autorização não entra no espaço natural. A pé e de bicicleta o acesso segue aberto."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "Areia larga, pinheiros e campos, sem prédios na beira do mar.",
+      "meta": "Mais de 300 m de areia fina",
+      "avisos": [
+        "Estacionamento pago na temporada"
+      ]
+    },
+    {
+      "um": "Casinhas brancas de pescadores numa calinha de pedras.",
+      "meta": "Bem cultural de interesse nacional",
+      "avisos": [
+        "Escadas",
+        "Sem serviços"
+      ]
+    },
+    {
+      "um": "Faixa estreita entre falésias e pinheiros, sem construções.",
+      "meta": "Só a pé, sem serviços",
+      "avisos": [
+        "Levar água",
+        "Sem salva-vidas"
+      ]
+    },
+    {
+      "um": "Areia grossa, pedras e barracas antigas em Mont-ras.",
+      "meta": "1,7 km a pé do estacionamento",
+      "avisos": [
+        "Sem serviços",
+        "Uso nudista comum"
+      ]
+    },
+    {
+      "um": "Ruínas ibéricas numa ponta da praia de Castell.",
+      "meta": "Século VI a.C. à época romana",
+      "avisos": [
+        "Visita guiada não confirmada"
+      ]
+    },
+    {
+      "um": "Caminho costeiro da Fosca a Castell e Cap Roig.",
+      "meta": "Liga as quatro calas a pé",
+      "avisos": [
+        "Distância oficial não confirmada"
+      ]
+    }
+  ],
+  "precos": [
+    {
+      "o": "Entrada nas praias",
+      "v": "Sem ingresso confirmado",
+      "n": "fontes oficiais consultadas"
+    },
+    {
+      "o": "Estacionamento de Castell",
+      "v": "Tarifa na temporada",
+      "n": "1 de maio ao fim do verão, valor não confirmado"
+    },
+    {
+      "o": "Ônibus Barcelona a Palamós",
+      "v": "Não confirmado",
+      "n": "conferir na Moventis Sarfa"
+    }
+  ]
+}

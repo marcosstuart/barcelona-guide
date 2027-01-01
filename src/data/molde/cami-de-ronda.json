@@ -1,0 +1,112 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Meio dia a 1 dia",
+      "s": "Um trecho por vez. Ligar vários pede mais dias.",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Caminhar é grátis",
+      "s": "Transporte e atrações no caminho são à parte.",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Trem ou ônibus",
+      "s": "A base muda por trecho. Confira a volta antes.",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Sem reserva",
+      "s": "Confira cortes e desvios antes de sair.",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira ida, volta e cortes do caminho. Horários atuais de ônibus e preço do ingresso combinado não foram confirmados nesta ficha."
+    },
+    {
+      "r": "Melhor hora",
+      "t": "Primavera e outono têm temperaturas mais equilibradas. No verão dá para combinar caminhada e banho, com mais visitantes."
+    },
+    {
+      "r": "Com crianças",
+      "t": "A Spain.info recomenda rotas de menor dificuldade para crianças, como a rota longa dividida em 3 dias. Evite trechos de escadas."
+    },
+    {
+      "r": "Subidas",
+      "t": "São trilhas estreitas, só a pé, com subidas e descidas contínuas em vários trechos. Não conte com água ou sombra no caminho."
+    },
+    {
+      "r": "Atenção",
+      "t": "O Visit Palafrugell avisa de corte por obras entre Cala Pedrosa e els Liris, em Tamariu, sem data de reabertura."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "Blanes a Lloret pelo GR 92, com Santa Cristina no caminho.",
+      "meta": "Acesso de trem e ônibus combinado",
+      "avisos": [
+        "Distância oficial não confirmada"
+      ]
+    },
+    {
+      "um": "S'Agaró entre Sant Pol e Sa Conca, sobre a rocha.",
+      "meta": "Trecho construído e protegido",
+      "avisos": [
+        "Degraus de pedra",
+        "Distância não confirmada"
+      ]
+    },
+    {
+      "um": "Palamós até la Fosca, s'Alguer e Castell.",
+      "meta": "Início do trecho mais selvagem",
+      "avisos": [
+        "Rota oficial não confirmada"
+      ]
+    },
+    {
+      "um": "Calella a Llafranc e Sant Sebastià, com escadas.",
+      "meta": "Dados municipais por subtrecho",
+      "avisos": [
+        "Escadas e túneis no Golfet"
+      ]
+    },
+    {
+      "um": "Sa Riera, maior praia de areia de Begur.",
+      "meta": "Ligação para Illa Roja e Racó",
+      "avisos": [
+        "Acesso final a confirmar"
+      ]
+    },
+    {
+      "um": "Sa Tuna, antigo bairro de pescadores de Begur.",
+      "meta": "Ao sul de Aiguafreda",
+      "avisos": [
+        "Volta sem carro a confirmar"
+      ]
+    }
+  ],
+  "precos": [
+    {
+      "o": "Caminhada pelo caminho",
+      "v": "grátis",
+      "n": "Sem ingresso nas fontes consultadas"
+    },
+    {
+      "o": "Transporte desde Barcelona",
+      "v": "não confirmado",
+      "n": "Preço atual não confirmado"
+    },
+    {
+      "o": "Atrações no caminho",
+      "v": "não confirmado",
+      "n": "Cobrança própria possível"
+    }
+  ]
+}

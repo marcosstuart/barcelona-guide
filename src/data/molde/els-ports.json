@@ -1,0 +1,94 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "2 dias",
+      "s": "Com calma, um setor por dia",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Acesso gratuito",
+      "s": "Exposições grátis; o gasto maior é transporte",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Só até as vilas",
+      "s": "Trem e ônibus; trilhas pedem carro",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Conferir antes",
+      "s": "Centro de visitantes e agenda do parque",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [],
+  "pontos": [
+    {
+      "um": "Mirador do Mont Caro.",
+      "meta": "Vista do delta do Ebro em dia claro",
+      "avisos": [
+        "Vento forte é comum",
+        "Estacionamento a poucos metros"
+      ]
+    },
+    {
+      "um": "Roques de Benet.",
+      "meta": "Paredes de conglomerado da Terra Alta",
+      "avisos": [
+        "Cume exposto, não é familiar",
+        "Escalada tem regulação própria"
+      ]
+    },
+    {
+      "um": "La Franqueta e Els Estrets.",
+      "meta": "Rio, área de lazer e trilhas leves",
+      "avisos": [
+        "Acesso de carro regulado no verão",
+        "Banho só no Toll Blau"
+      ]
+    },
+    {
+      "um": "Barranc de la Fou.",
+      "meta": "Fageda do Retaule e Faig Pare",
+      "avisos": [
+        "Setor sul, combine com La Sénia"
+      ]
+    },
+    {
+      "um": "Conheça la Vall e o Racó dels Capellans.",
+      "meta": "Área do setor de Tortosa",
+      "avisos": []
+    },
+    {
+      "um": "Passe por Paüls e a área de Sant Roc.",
+      "meta": "Vila de entrada do parque",
+      "avisos": []
+    }
+  ],
+  "precos": [
+    {
+      "o": "Exposições dos centros",
+      "v": "grátis",
+      "n": "segundo o parque"
+    },
+    {
+      "o": "Ônibus Tortosa a Roquetes",
+      "v": "1,90 euro",
+      "n": "ingresso simples, tarifa pode variar"
+    },
+    {
+      "o": "Estacionamentos regulados",
+      "v": "—",
+      "n": "alguns são pagos, valor a conferir"
+    },
+    {
+      "o": "Trem desde Barcelona",
+      "v": "—",
+      "n": "preço não confirmado"
+    }
+  ]
+}

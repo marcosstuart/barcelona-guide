@@ -1,0 +1,127 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Fim de semana ou mais",
+      "s": "Bate-volta de Barcelona não é promessa.",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "39 € a 49 € o dia",
+      "s": "Forfait adulto em Espot e Boí Taüll.",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Ônibus e ligação local",
+      "s": "Serviços de temporada. Reconfirme horários.",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Forfait oficial online",
+      "s": "Confira data, estação e parte de neve.",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira parte de neve, pistas abertas, estrada e ligação local da manhã. Neve e remontes não são promessa."
+    },
+    {
+      "r": "Melhor hora",
+      "t": "Chegue para a abertura dos remontes se o transporte permitir. Horários por estação seguem pendentes de reconferência."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Escolha uma estação por dia. Baqueira pede o dia todo. Espot e Port Ainé combinam pelo forfait Pallars de temporada."
+    },
+    {
+      "r": "Se chover",
+      "t": "Chuva e vento podem fechar remontes altos. Tenha plano de vila e não force fora de pista com visibilidade ruim."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Prefira zonas de iniciantes e parque lúdico onde houver. Fora de pista e esqui de montanha não são passeio em família."
+    },
+    {
+      "r": "Reserva",
+      "t": "Compre forfait só no canal oficial e confira se vale para a data. Às quartas, veja o Dia do Esquiador do FlexiPass."
+    },
+    {
+      "r": "Atenção",
+      "t": "Seguro de esqui não está incluído no forfait Pirineu365 consultado. Some aluguel, aulas e transporte ao orçamento."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "Maior domínio das quatro, entre Baqueira, Beret e Bonaigua.",
+      "meta": "Preço do dia não confirmado",
+      "avisos": [
+        "Neve sem promessa",
+        "Estacionamento não confirmado"
+      ]
+    },
+    {
+      "um": "Mais de 45 km de pistas e cota máxima de 2.751 m.",
+      "meta": "Alta Ribagorça, dia adulto 49 €",
+      "avisos": [
+        "Reconferir tarifas",
+        "Bus local pendente"
+      ]
+    },
+    {
+      "um": "Estação do Pallars com forfait Pallars junto a Port Ainé.",
+      "meta": "Dia adulto 39 € online",
+      "avisos": [
+        "Reconferir pistas e horários"
+      ]
+    },
+    {
+      "um": "25 pistas e 26,7 km no maciço do Orri, perfil familiar.",
+      "meta": "Pista verde Bellavista com mais de 3 km",
+      "avisos": [
+        "Preço do dia não confirmado"
+      ]
+    },
+    {
+      "um": "Compare 39 € e 49 € e confira as outras duas estações.",
+      "meta": "Baqueira e Port Ainé sem preço",
+      "avisos": [
+        "Seguro à parte"
+      ]
+    },
+    {
+      "um": "Ônibus até a região e ligação local de temporada até a neve.",
+      "meta": "Fim de semana é o formato seguro",
+      "avisos": [
+        "Horários não inventados",
+        "Volta no dia não confirmada"
+      ]
+    }
+  ],
+  "precos": [
+    {
+      "o": "Baqueira, dia adulto",
+      "v": "-",
+      "n": "não confirmado"
+    },
+    {
+      "o": "Boí Taüll, dia adulto online",
+      "v": "49 €",
+      "n": "reconferir tabela oficial"
+    },
+    {
+      "o": "Espot, dia adulto online",
+      "v": "39 €",
+      "n": "reconferir tabela oficial"
+    },
+    {
+      "o": "Port Ainé, dia adulto",
+      "v": "-",
+      "n": "não confirmado nesta pesquisa"
+    }
+  ]
+}

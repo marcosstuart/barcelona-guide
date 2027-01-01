@@ -1,0 +1,111 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Um dia",
+      "s": "Meio dia na floresta; dia inteiro para os cumes",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Acesso grátis",
+      "s": "Bus Parc: 2,65 € o dia; trem à parte",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Trem e Bus Parc",
+      "s": "Só em fins de semana e feriados",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Sem reserva",
+      "s": "O guia não achou exigência; chegue cedo no outono",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira no site da Sagalés o horário da linha 573 e a previsão do tempo. Leve dinheiro para o ônibus."
+    },
+    {
+      "r": "Melhor hora",
+      "t": "Saia cedo, sobretudo no outono, quando estacionamentos e ônibus lotam."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Fique na Font del Frare, de 1,1 km. As subidas aos cumes não são passeio familiar."
+    },
+    {
+      "r": "Subidas",
+      "t": "Matagalls e Turó de l'Home são montanha: calçado de trilha, água, agasalho e corta-vento."
+    },
+    {
+      "r": "Atenção",
+      "t": "Neblina, vento, gelo ou temporal são motivo para não subir. Em emergência, 112."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "Vale de floresta fechada, com faias e abetos, a porta mais prática do parque.",
+      "meta": "Meio dia · BV-5114, km 21",
+      "avisos": [
+        "Outono lota: chegue cedo"
+      ]
+    },
+    {
+      "um": "Volta fácil de 1,1 km ao longo do riacho, indicada também para acessibilidade.",
+      "meta": "1,1 km · cerca de 17 min",
+      "ir": "trilhas"
+    },
+    {
+      "um": "Os pontos mais altos do Montseny: subida de montanha, não é passeio curto.",
+      "meta": "11,5 km · cerca de 5 h",
+      "avisos": [
+        "Não é passeio familiar",
+        "Vento e frio no alto"
+      ],
+      "ir": "trilhas"
+    },
+    {
+      "um": "Subida tradicional desde Collformic até um cume aberto de 1.697 metros.",
+      "meta": "Desde Collformic: 3,6 km · 2h04 na ida",
+      "avisos": [
+        "Subida de montanha"
+      ],
+      "ir": "trilhas"
+    },
+    {
+      "um": "Antigo priorado beneditino e estacionamento de onde se sobe para os cumes.",
+      "meta": "GIV-5201 · estacionamento de acesso livre",
+      "avisos": [
+        "Encosta de pedras soltas"
+      ]
+    },
+    {
+      "um": "O único povoado do maciço que leva o nome dele, na vertente sul.",
+      "meta": "Acesso pela linha 576"
+    }
+  ],
+  "precos": [
+    {
+      "o": "Entrada no parque",
+      "v": "grátis"
+    },
+    {
+      "o": "Bus Parc, o dia todo",
+      "v": "2,65 €"
+    },
+    {
+      "o": "Crianças até 12 anos no Bus Parc",
+      "v": "grátis"
+    },
+    {
+      "o": "Trem até Sant Celoni",
+      "v": "—",
+      "n": "o guia não tem o preço"
+    }
+  ]
+}

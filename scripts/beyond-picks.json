@@ -1,0 +1,562 @@
+[
+  {
+    "id": "aiguestortes",
+    "place": "aiguestortes",
+    "role": "hero",
+    "title": "Els Encantats i l'Estany de Sant Maurici entre arbres.jpg",
+    "alt": "Els Encantats sobre o Estany de Sant Maurici, emoldurados por árvores",
+    "caption": "Estany de Sant Maurici e Els Encantats."
+  },
+  {
+    "id": "aiguestortes-lago",
+    "place": "aiguestortes",
+    "role": "gallery",
+    "title": "76 Estany de Sant Maurici 08082016.jpg",
+    "alt": "Estany de Sant Maurici entre montanhas e florestas",
+    "caption": "O Estany de Sant Maurici no verão."
+  },
+  {
+    "id": "vall-de-boi",
+    "place": "vall-de-boi",
+    "role": "hero",
+    "title": "Taüll - Sant Climent.jpg",
+    "alt": "Igreja de Sant Climent de Taüll com sua torre e o povoado ao fundo",
+    "caption": "Sant Climent de Taüll."
+  },
+  {
+    "id": "vall-de-boi-vale",
+    "place": "vall-de-boi",
+    "role": "gallery",
+    "title": "Panoramica desde Taüll.JPG",
+    "alt": "Vale de Boí com telhados nevados e picos brancos vistos de Taüll",
+    "caption": "O vale no inverno, visto de Taüll."
+  },
+  {
+    "id": "val-d-aran",
+    "place": "val-d-aran",
+    "role": "hero",
+    "title": "VIELHA - VAL D'ARAN - IB-399.JPG",
+    "alt": "Vielha vista do mirante de Salient, entre montanhas",
+    "caption": "Vielha do mirante de Salient. Foto de Isidre blanc, Wikimedia Commons, versão exata da licença não confirmada nesta consulta."
+  },
+  {
+    "id": "val-d-aran-gallery-val-d-aran-cascada",
+    "place": "val-d-aran",
+    "role": "gallery",
+    "title": "Artiga de lin cascada.jpg",
+    "alt": "Cascata na Artiga de Lin",
+    "caption": "Cascata na Artiga de Lin. Foto do Wikimedia Commons, confirmar se mostra os Uelhs deth Joeu e a versão da licença antes de publicar."
+  },
+  {
+    "id": "neve-pirineus-de-lleida",
+    "place": "neve-pirineus-de-lleida",
+    "role": "hero",
+    "title": "Pla de Beret.jpg",
+    "alt": "Pla de Beret com neve visto da Cabana de Gessa",
+    "caption": "Pla de Beret, em Baqueira Beret. Foto de Joan Simon, via Wikimedia Commons. Conferir licença exata antes de publicar."
+  },
+  {
+    "id": "neve-pirineus-de-lleida-gallery-baqueira-1800",
+    "place": "neve-pirineus-de-lleida",
+    "role": "gallery",
+    "title": "Baqueira 1800.jpg",
+    "alt": "Vista da Val d'Aran desde Baqueira",
+    "caption": "Val d'Aran desde Baqueira. Foto de Faras, via Wikimedia Commons. Conferir licença exata antes de publicar."
+  },
+  {
+    "id": "pedraforca",
+    "place": "pedraforca",
+    "role": "hero",
+    "title": "Pedraforca from Saldes.jpg",
+    "alt": "Vista panorâmica do Pedraforca a partir de Saldes.",
+    "caption": "Vista panorâmica do Pedraforca a partir de Saldes."
+  },
+  {
+    "id": "cadi-moixero",
+    "place": "cadi-moixero",
+    "role": "hero",
+    "title": "Serra de Moixeró and Comabona.jpg",
+    "alt": "Crista da serra do Moixeró com Comabona ao fundo",
+    "caption": "Serra do Moixeró vista de Penyes Altes, com Comabona ao fundo. Foto de Alan Mattingly, CC0, via Wikimedia Commons."
+  },
+  {
+    "id": "cadi-moixero-pedraforca",
+    "place": "cadi-moixero",
+    "role": "gallery",
+    "title": "COLÒNIES.jpg",
+    "alt": "Casa de colônias com o Pedraforca ao fundo",
+    "caption": "Pedraforca ao fundo. Foto de Esplai Natzaret, CC BY-SA 3.0, via Wikimedia Commons."
+  },
+  {
+    "id": "cadi-moixero-gosol",
+    "place": "cadi-moixero",
+    "role": "gallery",
+    "title": "Santa Maria del castell de Gòsol.jpg",
+    "alt": "Igreja de Santa Maria do castelo de Gósol",
+    "caption": "Santa Maria do castelo de Gósol. Foto de Pere López, CC BY-SA, via Wikimedia Commons."
+  },
+  {
+    "id": "fonts-del-llobregat",
+    "place": "fonts-del-llobregat",
+    "role": "hero",
+    "title": "Tren del Ciment in La Pobla de Lillet 01.JPG",
+    "alt": "Traçado do Tren del Ciment em La Pobla de Lillet",
+    "caption": "Tren del Ciment em La Pobla de Lillet, Wikimedia Commons."
+  },
+  {
+    "id": "fonts-del-llobregat-castellar",
+    "place": "fonts-del-llobregat",
+    "role": "gallery",
+    "title": "CastellardenHug-8087.JPG",
+    "alt": "Vista geral de Castellar de n'Hug",
+    "caption": "Castellar de n'Hug, Wikimedia Commons."
+  },
+  {
+    "id": "esqui-nordico-cerdanya",
+    "place": "esqui-nordico-cerdanya",
+    "role": "hero",
+    "title": "LliviaGeneral.jpg",
+    "alt": "Vista geral de Llívia, na Cerdanya, a partir do Turó del Castell",
+    "caption": "Llívia, na Cerdanya, em foto de paisagem da região. Não é uma estação de esqui. Marcbel, domínio público, Wikimedia Commons."
+  },
+  {
+    "id": "esqui-nordico-cerdanya-llivia-paisatge",
+    "place": "esqui-nordico-cerdanya",
+    "role": "gallery",
+    "title": "Llívia paisatge.jpg",
+    "alt": "Paisagem de Llívia, na Cerdanya",
+    "caption": "Paisagem de Llívia, na Cerdanya. MarkCat, CC BY-SA 3.0, Wikimedia Commons."
+  },
+  {
+    "id": "via-verda-carrilet",
+    "place": "via-verda-carrilet",
+    "role": "hero",
+    "title": "Estació d'Amer P1460526.JPG",
+    "alt": "Antiga estação do Carrilet em Amer",
+    "caption": "A antiga estação do Carrilet em Amer."
+  },
+  {
+    "id": "via-verda-carrilet-igreja",
+    "place": "via-verda-carrilet",
+    "role": "gallery",
+    "title": "Església parroquial de Sant Feliu de Pallerols 2020.jpg",
+    "alt": "Igreja paroquial de Sant Feliu de Pallerols",
+    "caption": "A igreja de Sant Feliu de Pallerols, vila no caminho."
+  },
+  {
+    "id": "alta-garrotxa",
+    "place": "alta-garrotxa",
+    "role": "hero",
+    "title": "Pont d'en Valentí.JPG",
+    "alt": "Ponte de pedra com dois arcos sobre a riera de Sant Aniol",
+    "caption": "Pont d'en Valentí, sobre a riera de Sant Aniol."
+  },
+  {
+    "id": "alta-garrotxa-absis",
+    "place": "alta-garrotxa",
+    "role": "gallery",
+    "title": "Santa Cecília de Sadernes absis.JPG",
+    "alt": "Abside de pedra da ermida de Santa Cecília",
+    "caption": "A abside de Santa Cecília de Sadernes."
+  },
+  {
+    "id": "serra-albera",
+    "place": "serra-albera",
+    "role": "hero",
+    "title": "Monestir de Sant Quirze de Colera.jpg",
+    "alt": "Mosteiro de Sant Quirze de Colera num vale da Albera",
+    "caption": "O mosteiro de Sant Quirze de Colera."
+  },
+  {
+    "id": "serra-albera-serra",
+    "place": "serra-albera",
+    "role": "gallery",
+    "title": "Espolla 005.jpg",
+    "alt": "Serra de l'Albera vista da estrada perto de Espolla",
+    "caption": "A serra de l'Albera vista de Espolla."
+  },
+  {
+    "id": "monells-ullastret",
+    "place": "monells-ullastret",
+    "role": "hero",
+    "title": "Ciudad Iberica de Ullastret (11).jpg",
+    "alt": "Vista ampla da cidade ibérica de Ullastret",
+    "caption": "Cidade ibérica de Ullastret, no Puig de Sant Andreu."
+  },
+  {
+    "id": "monells-ullastret-ruinas-ullastret",
+    "place": "monells-ullastret",
+    "role": "gallery",
+    "title": "Ullastret ruines.jpg",
+    "alt": "Ruínas da cidade ibérica de Ullastret",
+    "caption": "Ruínas de Ullastret."
+  },
+  {
+    "id": "monells-ullastret-cisterna-ullastret",
+    "place": "monells-ullastret",
+    "role": "gallery",
+    "title": "CisternaUllastret.JPG",
+    "alt": "Cisterna escavada na rocha em Ullastret",
+    "caption": "Cisterna do sítio ibérico de Ullastret."
+  },
+  {
+    "id": "calas-de-palamos",
+    "place": "calas-de-palamos",
+    "role": "hero",
+    "title": "Platja castellgr92.JPG",
+    "alt": "Platja de Castell em Palamós vista do camí de ronda",
+    "caption": "Platja de Castell, Palamós. Foto de Seruba, via Wikimedia Commons."
+  },
+  {
+    "id": "calas-de-palamos-gallery-calas-de-palamos-corbs",
+    "place": "calas-de-palamos",
+    "role": "gallery",
+    "title": "Cala Corbs.jpg",
+    "alt": "Cala Corbs, calinha de pedras entre a Punta de Canyers e a Cala Estreta",
+    "caption": "Cala Corbs, entre a Punta de Canyers e a Cala Estreta. Foto de Isidro Jabato, via Wikimedia Commons."
+  },
+  {
+    "id": "cami-de-ronda",
+    "place": "cami-de-ronda",
+    "role": "hero",
+    "title": "Callela de palafrugell - panoramio.jpg",
+    "alt": "Calella de Palafrugell vista da costa, com casas junto ao mar",
+    "caption": "Calella de Palafrugell. Foto de Olga Gairin, CC BY-SA, via Wikimedia Commons."
+  },
+  {
+    "id": "illes-medes",
+    "place": "illes-medes",
+    "role": "hero",
+    "title": "Panoràmica de les Illes Medes, l'Estartit (Costa Brava) - panoramio.jpg",
+    "alt": "Panorama das Illes Medes vistas de L'Estartit, na Costa Brava",
+    "caption": "Illes Medes de L'Estartit. Foto de klimmanet, CC BY, via Wikimedia Commons."
+  },
+  {
+    "id": "illes-medes-punta-mila",
+    "place": "illes-medes",
+    "role": "gallery",
+    "title": "135 Punta del Milà (Torroella de Montgrí), vista des de dalt del Montgó (l'Escala).jpg",
+    "alt": "Punta del Milà, em Torroella de Montgrí, vista do Montgó",
+    "caption": "Punta del Milà. Foto de Enric, via Wikimedia Commons."
+  },
+  {
+    "id": "montseny",
+    "place": "montseny",
+    "role": "hero",
+    "title": "La fageda al vessant del turó de l'Home.JPG",
+    "alt": "Floresta de faias na encosta do Turó de l'Home",
+    "caption": "Faias na encosta do Turó de l'Home."
+  },
+  {
+    "id": "montseny-macico",
+    "place": "montseny",
+    "role": "gallery",
+    "title": "Turó de l'Home - P1140021.jpg",
+    "alt": "Vista do Turó de l'Home no maciço do Montseny",
+    "caption": "O Turó de l'Home."
+  },
+  {
+    "id": "sant-llorenc-del-munt",
+    "place": "sant-llorenc-del-munt",
+    "role": "hero",
+    "title": "La Mola - P1080035.jpg",
+    "alt": "La Mola vista de longe, com os morros arredondados ao redor",
+    "caption": "La Mola e os morros vizinhos."
+  },
+  {
+    "id": "sant-llorenc-del-munt-paredoes",
+    "place": "sant-llorenc-del-munt",
+    "role": "gallery",
+    "title": "La Mola 2.jpg",
+    "alt": "Paredões de conglomerado de La Mola",
+    "caption": "As encostas de conglomerado."
+  },
+  {
+    "id": "sau-guilleries",
+    "place": "sau-guilleries",
+    "role": "hero",
+    "title": "Tavertet - Panta de Sau - Catalunya - Spain.jpg",
+    "alt": "Represa de Sau entre falésias e bosques",
+    "caption": "A represa de Sau vista do lado de Tavertet."
+  },
+  {
+    "id": "sau-guilleries-vale",
+    "place": "sau-guilleries",
+    "role": "gallery",
+    "title": "Pantà de Sau 2.jpg",
+    "alt": "Represa de Sau cercada por mata",
+    "caption": "A represa entre as Guilleries."
+  },
+  {
+    "id": "praias-do-garraf",
+    "place": "praias-do-garraf",
+    "role": "hero",
+    "title": "Platja del Garraf.jpg",
+    "alt": "Praia de Garraf com areia, mar e a serra atrás",
+    "caption": "A praia de Garraf."
+  },
+  {
+    "id": "praias-do-garraf-vista",
+    "place": "praias-do-garraf",
+    "role": "gallery",
+    "title": "Punta de la Desenrocada - P1040866.jpg",
+    "alt": "Costa rochosa com a Punta de la Desenrocada",
+    "caption": "A costa ao sul de Sitges, com a Home Mort."
+  },
+  {
+    "id": "praias-do-maresme",
+    "place": "praias-do-maresme",
+    "role": "hero",
+    "title": "08395 Sant Pol de Mar, Barcelona, Spain - panoramio - Mari0T (1).jpg",
+    "alt": "Sant Pol de Mar à beira do Mediterrâneo",
+    "caption": "Sant Pol de Mar, no Maresme."
+  },
+  {
+    "id": "praias-do-maresme-vila",
+    "place": "praias-do-maresme",
+    "role": "gallery",
+    "title": "Sant Pol de Mar (25446209481).jpg",
+    "alt": "Vista de Sant Pol de Mar",
+    "caption": "A vila de Sant Pol."
+  },
+  {
+    "id": "mont-rebei",
+    "place": "mont-rebei",
+    "role": "hero",
+    "title": "Congost de Mont-rebei - 8677116711.jpg",
+    "alt": "Paredões do Congost de Mont-rebei com o rio Noguera Ribagorçana entre a Catalunha e Aragão",
+    "caption": "Congost de Mont-rebei. Foto de Sílvia Martín, CC BY 2.0, via Wikimedia Commons."
+  },
+  {
+    "id": "mont-rebei-seguer",
+    "place": "mont-rebei",
+    "role": "gallery",
+    "title": "Congost de Mont-rebei 20201110 06.jpg",
+    "alt": "Vista do congost do Seguer e das paredes de Mont-rebei",
+    "caption": "Zona do Seguer. Foto de Oriol Sastre, CC BY-SA 4.0, via Wikimedia Commons."
+  },
+  {
+    "id": "montsec",
+    "place": "montsec",
+    "role": "hero",
+    "title": "Serra montsec.JPG",
+    "alt": "Parede calcária da Serra del Montsec vista de Talarn",
+    "caption": "Serra del Montsec vista de Talarn. Foto de Pallares1, CC BY-SA 3.0, via Wikimedia Commons."
+  },
+  {
+    "id": "montsec-observatori",
+    "place": "montsec",
+    "role": "gallery",
+    "title": "Observatori astronomic del Montsec, Àger.jpg",
+    "alt": "Observatório astronômico científico do Montsec na serra",
+    "caption": "Observatori Astronòmic del Montsec, parte científica, não é o centro de visitantes. Foto de Angela Llop, CC BY-SA 2.0, via Wikimedia Commons."
+  },
+  {
+    "id": "geoparc-origens",
+    "place": "geoparc-origens",
+    "role": "hero",
+    "title": "Collegats-Queralt - 2.jpg",
+    "alt": "Paredes de rocha do Congost de Collegats, no Geoparc Orígens",
+    "caption": "Congost de Collegats. Foto do Wikimedia Commons, autor e versão exata da licença não confirmados nesta consulta."
+  },
+  {
+    "id": "geoparc-origens-sight-geoparc-origens-santa-maria-gerri",
+    "place": "geoparc-origens",
+    "role": "gallery",
+    "title": "Gerridelasal-1062-01.jpg",
+    "alt": "Mosteiro de Santa Maria de Gerri",
+    "caption": "Santa Maria de Gerri. Foto de amadalvarez, CC BY 2.5, Wikimedia Commons."
+  },
+  {
+    "id": "noguera-pallaresa",
+    "place": "noguera-pallaresa",
+    "role": "hero",
+    "title": "El río Noguera Pallaresa por Llavorsí, en Lérida (España).jpg",
+    "alt": "Rio Noguera Pallaresa passando por Llavorsí entre montanhas",
+    "caption": "Llavorsí e o Noguera Pallaresa. Foto de EliziR, Wikimedia Commons, CC BY-SA 3.0."
+  },
+  {
+    "id": "montsant",
+    "place": "montsant",
+    "role": "hero",
+    "title": "ElMontsant.jpg",
+    "alt": "Parede sul da serra de Montsant perto de La Morera",
+    "caption": "Serra de Montsant perto de La Morera. Foto de Tabalot, domínio público, via Wikimedia Commons."
+  },
+  {
+    "id": "montsant-gallery-montsant-cartoixa-vista",
+    "place": "montsant",
+    "role": "gallery",
+    "title": "Cartoixa d'Escaladei - Vista.jpg",
+    "alt": "Vista da Cartoixa d'Escaladei",
+    "caption": "Vista da Cartoixa d'Escaladei. Foto de joan ggk, CC BY 2.0, via Wikimedia Commons."
+  },
+  {
+    "id": "siurana",
+    "place": "siurana",
+    "role": "hero",
+    "title": "Siurana Kirche edited.jpg",
+    "alt": "Vista panorâmica da igreja e da vila de Siurana sobre o penhasco",
+    "caption": "Siurana e sua igreja. Foto de Michael131977, CC BY-SA 3.0, via Wikimedia Commons."
+  },
+  {
+    "id": "siurana-gallery-rio-siurana",
+    "place": "siurana",
+    "role": "gallery",
+    "title": "El río Siurana, comarca del Priorat (Tarragona).jpg",
+    "alt": "Rio Siurana na comarca do Priorat",
+    "caption": "Rio Siurana no Priorat. Foto de Juan Emilio Prades Bel, licença com atribuição no Wikimedia Commons. Conferir a licença exata antes de publicar."
+  },
+  {
+    "id": "prades",
+    "place": "prades",
+    "role": "hero",
+    "title": "Calle Mayor de Prades.jpg",
+    "alt": "Rua principal da vila de Prades",
+    "caption": "Rua principal da vila de Prades"
+  },
+  {
+    "id": "prades-praca",
+    "place": "prades",
+    "role": "gallery",
+    "title": "Plaza Mayor de Prades.jpg",
+    "alt": "Plaça Major de Prades, no Baix Camp",
+    "caption": "Plaça Major de Prades, no Baix Camp"
+  },
+  {
+    "id": "prades-fonte",
+    "place": "prades",
+    "role": "gallery",
+    "title": "Prades PM 090510 E.jpg",
+    "alt": "Fonte da Plaça Major de Prades",
+    "caption": "Fonte da Plaça Major de Prades"
+  },
+  {
+    "id": "prades-brugent",
+    "place": "prades",
+    "role": "gallery",
+    "title": "Riu Brugent a prop del mas Fortet (Capafonts) P1110936.JPG",
+    "alt": "Rio Brugent perto de Capafonts, nas Muntanyes de Prades",
+    "caption": "Rio Brugent perto de Capafonts, nas Muntanyes de Prades"
+  },
+  {
+    "id": "prades-mont-ral",
+    "place": "prades",
+    "role": "gallery",
+    "title": "Mont-ral 174-7427 IMG.jpg",
+    "alt": "Paisagem das Muntanyes de Prades perto de Mont-ral",
+    "caption": "Paisagem das Muntanyes de Prades perto de Mont-ral"
+  },
+  {
+    "id": "els-ports",
+    "place": "els-ports",
+    "role": "hero",
+    "title": "Mont Caro (enhanced).jpg",
+    "alt": "Mont Caro, Ports de Tortosa-Beseit",
+    "caption": "Mont Caro, Ports de Tortosa-Beseit"
+  },
+  {
+    "id": "els-ports-els-ports-foto-2",
+    "place": "els-ports",
+    "role": "gallery",
+    "title": "Roques de Benet.jpg",
+    "alt": "Roques de Benet perto de Arnes, Terra Alta, pela legenda na Wikipédia",
+    "caption": "Roques de Benet perto de Arnes, Terra Alta, pela legenda na Wikipédia"
+  },
+  {
+    "id": "els-ports-els-ports-foto-3",
+    "place": "els-ports",
+    "role": "gallery",
+    "title": "El Faig Pare del Retaule.jpg",
+    "alt": "Copa do Faig Pare, fageda do Retaule",
+    "caption": "Copa do Faig Pare, fageda do Retaule"
+  },
+  {
+    "id": "els-ports-els-ports-foto-4",
+    "place": "els-ports",
+    "role": "gallery",
+    "title": "Bruc d'hivern entre el forat de la Vella i el barranc de la Galera P1070515.JPG",
+    "alt": "Els Ports, com localização indicada na página do arquivo",
+    "caption": "Els Ports, com localização indicada na página do arquivo"
+  },
+  {
+    "id": "els-ports-els-ports-foto-5",
+    "place": "els-ports",
+    "role": "gallery",
+    "title": "Façana del Museu de la Pauma. Fons Museu de la Pauma.jpg",
+    "alt": "Fachada do Museu de la Pauma, Mas de Barberans",
+    "caption": "Fachada do Museu de la Pauma, Mas de Barberans"
+  },
+  {
+    "id": "estrets-arnes",
+    "place": "estrets-arnes",
+    "role": "hero",
+    "title": "Toll del Vidre.JPG",
+    "alt": "Toll del Vidre, queda e poça no rio Algars",
+    "caption": "Toll del Vidre, queda e poça no rio Algars"
+  },
+  {
+    "id": "terra-alta",
+    "place": "terra-alta",
+    "role": "hero",
+    "title": "Horta de Sant Joan.jpg",
+    "alt": "Vista de Horta de Sant Joan na encosta, com casas agrupadas e campo em primeiro plano.",
+    "caption": "Horta de Sant Joan, base da visita à Terra Alta."
+  },
+  {
+    "id": "delta-de-lebre",
+    "place": "delta-de-lebre",
+    "role": "hero",
+    "title": "34 L'Encanyissada, amb flamencs, i la serra del Montsià des del pont del Través (Amposta).jpg",
+    "alt": "Lagoa da Encanyissada com flamingos e a serra do Montsià ao fundo",
+    "caption": "A Encanyissada vista da ponte do Través."
+  },
+  {
+    "id": "delta-de-lebre-arrozal",
+    "place": "delta-de-lebre",
+    "role": "gallery",
+    "title": "63 Delta de l'Ebre, arrossar inundat al terme municipal d'Amposta.jpg",
+    "alt": "Arrozal alagado no Delta do Ebro",
+    "caption": "Arrozal alagado em Amposta."
+  },
+  {
+    "id": "delta-de-lebre-flamingos",
+    "place": "delta-de-lebre",
+    "role": "gallery",
+    "title": "Vuelo de flamencos en el amanecer.jpg",
+    "alt": "Flamingos levantando voo ao amanhecer",
+    "caption": "Flamingos na zona do Garxal."
+  },
+  {
+    "id": "bosc-de-la-marquesa",
+    "place": "bosc-de-la-marquesa",
+    "role": "hero",
+    "title": "Cala Fonda, Waikiki - panoramio.jpg",
+    "alt": "Cala Fonda entre falésias e pinheiros em Tarragona",
+    "caption": "Cala Fonda. Foto de Jorge Franganillo, CC BY 3.0, via Wikimedia Commons."
+  },
+  {
+    "id": "bosc-de-la-marquesa-cala-fonda-waikiki",
+    "place": "bosc-de-la-marquesa",
+    "role": "gallery",
+    "title": "Cala Fonda Waikiki (16192803198).jpg",
+    "alt": "Areia e mar em Cala Fonda, Tarragona",
+    "caption": "Cala Fonda. Foto de Jorge Franganillo, CC BY 2.0, via Wikimedia Commons."
+  },
+  {
+    "id": "bosc-de-la-marquesa-platja-llarga",
+    "place": "bosc-de-la-marquesa",
+    "role": "gallery",
+    "title": "Platja Llarga, vista des de llevant.jpg",
+    "alt": "Platja Llarga vista do lado leste em Tarragona",
+    "caption": "Platja Llarga. Foto de Isidro Jabato, via Wikimedia Commons. Licença exata a conferir."
+  },
+  {
+    "id": "bosc-de-la-marquesa-caleta-petita-mora",
+    "place": "bosc-de-la-marquesa",
+    "role": "gallery",
+    "title": "Caleta Petita de la Móra.jpg",
+    "alt": "Pequena cala entre Punta de la Móra e Platja de la Móra",
+    "caption": "Caleta Petita de la Móra. Foto de Isidro Jabato, via Wikimedia Commons. Licença exata a conferir."
+  }
+]

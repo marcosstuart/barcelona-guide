@@ -1,0 +1,105 @@
+{
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Veja o comunicado de neve da estação escolhida. Sem abertura oficial confirmada, mude o plano em vez de subir no escuro."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Em Lles há zona de iniciação em Cap del Rec e preço reduzido de 9 € para crianças de 6 a 12 anos."
+    },
+    {
+      "r": "Reserva",
+      "t": "Em Sant Joan de l'Erm, aulas e raquetes guiadas pedem reserva com pelo menos 2 dias de antecedência."
+    },
+    {
+      "r": "Atenção",
+      "t": "Guils fica a 21 km de Puigcerdà de carro. Sem carro, confirme táxi ou ônibus local antes de comprar o trem."
+    }
+  ],
+  "pontos": [
+    {
+      "avisos": [
+        "Neve depende do comunicado oficial"
+      ],
+      "meta": "Bosque de pinheiro negro e pistas para o dia todo.",
+      "um": "Guils Fontanera, a mais perto de Puigcerdà entre as 5 estações."
+    },
+    {
+      "avisos": [
+        "Da vila são 7 km de estrada"
+      ],
+      "meta": "Boa primeira vez, com preço de dia confirmado.",
+      "um": "Lles, base em Cap del Rec com iniciação, aluguel e aulas."
+    },
+    {
+      "avisos": [
+        "Preço de dia não confirmado"
+      ],
+      "meta": "Para quem já desliza e quer circuito longo.",
+      "um": "Aransa, ligada a Lles num domínio de 60 km de pistas."
+    },
+    {
+      "avisos": [
+        "Transporte público não confirmado"
+      ],
+      "meta": "Esqui de fundo longe do vale da Cerdanya.",
+      "um": "Tuixent-La Vansa, com vistas do Pedraforca e do Cadí."
+    },
+    {
+      "avisos": [
+        "Preço atual não confirmado"
+      ],
+      "meta": "Floresta densa na entrada do Alt Pirineu.",
+      "um": "Sant Joan de l'Erm, junto ao refúgio de la Basseta."
+    }
+  ],
+  "precos": [
+    {
+      "n": "Por dia, preço oficial de Lles.",
+      "o": "Forfait adulto em Lles",
+      "v": "17,50 €"
+    },
+    {
+      "n": "Crianças de 6 a 12 anos e maiores de 65 anos.",
+      "o": "Forfait reduzido em Lles",
+      "v": "9 €"
+    },
+    {
+      "n": "Acesso por dia, sem aluguel.",
+      "o": "Raquetes em Lles",
+      "v": "7,50 €"
+    },
+    {
+      "n": "Esquis, botas e bastões por dia.",
+      "o": "Aluguel clássico em Lles",
+      "v": "19 €"
+    }
+  ],
+  "quadro": [
+    {
+      "b": "Um dia por estação",
+      "para": "informacoes",
+      "r": "Quanto tempo",
+      "s": "Fim de semana para Lles e Aransa ligadas."
+    },
+    {
+      "b": "17,50 € o dia em Lles",
+      "para": "informacoes",
+      "r": "Quanto custa",
+      "s": "Aluguel clássico a 19 € por dia em Lles."
+    },
+    {
+      "b": "R3 e trecho final",
+      "para": "como-chegar",
+      "r": "Sem carro",
+      "s": "Trecho final sem confirmação. Carro recomendado."
+    },
+    {
+      "b": "Confira a neve antes",
+      "para": "informacoes",
+      "r": "Reservar",
+      "s": "Abertura depende de neve e comunicado oficial."
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confirme ônibus, rafting e idade mínima na véspera. A vazão do rio pode mudar a atividade e a idade aceita."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Use Sort como base a pé, Rialp em passeio curto e Llavorsí ligado ao rafting ou a uma parada no rio."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Não presuma idade mínima única. Um operador cita 12 anos, ou 10 em julho, agosto e setembro."
+    },
+    {
+      "r": "Se chover",
+      "t": "Troque rio e garganta por Sort, Presó-Museu com reserva e centro antigo, sem forçar estrada de montanha."
+    },
+    {
+      "r": "Atenção",
+      "t": "Bate-volta de Barcelona fica pesado pelo deslocamento longo. Dormir na região deixa o plano mais simples."
+    }
+  ],
+  "pontos": [
+    {
+      "avisos": [
+        "idade mínima varia",
+        "depende da vazão"
+      ],
+      "meta": "desde 50 €, classe III-IV",
+      "um": "Rafting guiado de 18 km entre Llavorsí e Sort."
+    },
+    {
+      "avisos": [
+        "subida urbana"
+      ],
+      "meta": "Carrer Major e Sant Feliu",
+      "um": "Centro antigo de Sort sob o castelo dos condes."
+    },
+    {
+      "avisos": [
+        "horário curto",
+        "reserva fora de hora"
+      ],
+      "meta": "3 € para maiores de 12 anos",
+      "um": "Presó-Museu sobre fugas pelos Pirineus."
+    },
+    {
+      "avisos": [
+        "ligação por estrada"
+      ],
+      "meta": "5 km ao norte de Sort",
+      "um": "Rialp com Carrer del Mig e arcadas."
+    },
+    {
+      "avisos": [
+        "confirmar operador"
+      ],
+      "meta": "centro antigo de pedra",
+      "um": "Llavorsí na confluência de dois rios."
+    },
+    {
+      "avisos": [
+        "sem promessa de banho"
+      ],
+      "meta": "ao sul de Sort",
+      "um": "Collegats como paisagem de garganta."
+    }
+  ],
+  "precos": [
+    {
+      "n": "La Rafting Company, por pessoa",
+      "o": "Rafting Llavorsí a Sort",
+      "v": "desde 50 €"
+    },
+    {
+      "n": "maiores de 12 anos",
+      "o": "Presó-Museu adulto",
+      "v": "3 €"
+    },
+    {
+      "n": "preço oficial não confirmado",
+      "o": "Ônibus Barcelona a Sort",
+      "v": "-"
+    }
+  ],
+  "quadro": [
+    {
+      "b": "2 dias",
+      "para": "informacoes",
+      "r": "Quanto tempo",
+      "s": "Sort, Rialp, Llavorsí e rafting sem correr."
+    },
+    {
+      "b": "desde 50 €",
+      "para": "informacoes",
+      "r": "Quanto custa",
+      "s": "Rafting de 18 km por pessoa no operador citado."
+    },
+    {
+      "b": "ônibus direto",
+      "para": "como-chegar",
+      "r": "Sem carro",
+      "s": "Barcelona Nord a Sort, horários a confirmar."
+    },
+    {
+      "b": "rafting antes",
+      "para": "informacoes",
+      "r": "Reservar",
+      "s": "Idade mínima e vazão mudam por data."
+    }
+  ]
+}

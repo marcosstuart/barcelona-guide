@@ -1,0 +1,119 @@
+{
+  "place": "val-d-aran",
+  "items": [
+    {
+      "see": 0,
+      "name": "Vielha e Sant Miquèu",
+      "photo": null,
+      "text": [
+        "Vielha é a capital da Val d'Aran, a 974 m de altitude, onde os rios Garona e Nere se encontram e atravessam a vila. O centro antigo tem ruas estreitas e casas velhas, e na praça maior fica a igreja de Sant Miquèu.",
+        "Dentro de Sant Miquèu está o Cristo de Mijaran, escultura românica do século XII. Na mesma vila ficam o Museu dera Val d'Aran, na Carrer Major, 26, a casa senhorial Çò de Rodès e a Fábrica dera Lan, que a página oficial indicava aberta só no verão. O museu custa 3 euros a entrada geral, fecha na segunda e abre de terça a sábado das 10h às 13h30 e das 16h às 19h, e domingo das 10h às 13h30, segundo a agenda oficial de novembro de 2026."
+      ],
+      "sources": [
+        {
+          "name": "Turismo Val d'Aran, 5 vilarejos",
+          "url": "https://www.visitvaldaran.com/5-pueblos-cuento-visitar-la-val-daran/"
+        },
+        {
+          "name": "Turismo Val d'Aran, agenda novembro 2026",
+          "url": "https://www.visitvaldaran.com/wp-content/uploads/2026/11/Activitats-setmana-16-ath-22-de-noveme.pdf"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Arties e Santa Maria",
+      "photo": "sight-val-d-aran-arties",
+      "text": [
+        "Arties se espalha pela planície onde os rios Valarties e Garona se encontram, sob o pico Montardo, de 2833 m. Num pequeno promontório fica a igreja de Santa Maria, bem cultural de interesse nacional, de base românica, torre sineira gótica e pinturas renascentistas nas abóbadas e nas paredes.",
+        "O centro antigo guarda casas renascentistas, como Çò de Paulet. A cerca de 10 minutos a pé por caminho de pedestres ficam as piscinas termais, junto aos antigos banhos de águas sulfurosas de 1817. Funcionamento e preço atuais das piscinas não foram confirmados nesta consulta."
+      ],
+      "sources": [
+        {
+          "name": "Turismo Val d'Aran, 5 vilarejos",
+          "url": "https://www.visitvaldaran.com/5-pueblos-cuento-visitar-la-val-daran/"
+        },
+        {
+          "name": "Turismo Val d'Aran, Arties a Garòs",
+          "url": "https://www.visitvaldaran.com/item/arties-garos-arties/"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Bossòst e Era Purificacion",
+      "photo": "sight-val-d-aran-bossost",
+      "text": [
+        "Bossòst, no Baish Aran, a 924 m de altitude, tem uma das igrejas românicas mais citadas do vale, Era Mair de Diu dera Purificacion, do século XII, em estilo românico lombardo trazido por mestres da Vall de Boí. Da praça da igreja se entra no Cap dera Vila, a zona mais antiga, com um antigo lavadouro público.",
+        "Eth Grauèr é o passeio arborizado que acompanha o Garona pela vila, com comércio e restaurantes ao redor. A agenda oficial de novembro de 2026 indicava a igreja aberta todos os dias das 10h às 19h."
+      ],
+      "sources": [
+        {
+          "name": "Turismo Val d'Aran, Bossòst",
+          "url": "https://www.visitvaldaran.com/en/discover-val-daran/villages/bossost/"
+        },
+        {
+          "name": "Turismo Val d'Aran, agenda novembro 2026",
+          "url": "https://www.visitvaldaran.com/wp-content/uploads/2026/11/Activitats-setmana-16-ath-22-de-noveme.pdf"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Saut deth Pish",
+      "photo": null,
+      "text": [
+        "O Saut deth Pish fica na Val de Varradòs e se chega de carro por uma estrada asfaltada de 12 km ao lado do rio Varradòs, a partir de Pont d'Arròs. O folheto oficial descreve a pista como estreita e sinuosa, com vistas do Aneto e da Maladeta, e fala em duas quedas, mais fortes na primavera.",
+        "A altura não é fechada nas fontes oficiais: a ficha oficial diz 12 m e o folheto oficial fala em queda principal de 15 a 20 m e outra de cerca de 5 m. Trate como cachoeira de duas quedas e confirme a regulação de acesso da Ribera de Varradòs no verão, que em 2026 foi de 10 de julho a 2 de setembro."
+      ],
+      "sources": [
+        {
+          "name": "Turismo Val d'Aran, Sauth deth Pish",
+          "url": "https://www.visitvaldaran.com/en/item/sauth-deth-pish/"
+        },
+        {
+          "name": "Conselh Generau, regulação verão 2026",
+          "url": "https://www.conselharan.org/es/el-conselh-generau-daran-pone-en-marcha-el-dispositivo-de-regulacion-de-los-accesos-al-medio-natural-para-el-verano-de-2026/"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Artiga de Lin",
+      "photo": "sight-val-d-aran-artiga",
+      "text": [
+        "A Artiga de Lin é uma extensão de prados que ainda servem de pasto, cercados por bosques de faia e abeto e por picos como a Serra des Neres e a Forcanada. O folheto oficial chega lá por pista florestal asfaltada de cerca de 7 km desde Es Bòrdes.",
+        "No verão o acesso motorizado é regulado. Em 2026 a regulação da Artiga de Lin foi de 10 de julho a 2 de setembro, com trem turístico a 4 euros para maiores de 12 anos e 2 euros de 3 a 12 anos. Fora desse dispositivo, confirme como está o acesso e o estacionamento antes de ir."
+      ],
+      "sources": [
+        {
+          "name": "Turismo Val d'Aran, Artiga de Lin e Uelhs deth Joeu",
+          "url": "https://www.visitvaldaran.com/item/artiga-lin-uelhs-deth-joeu/"
+        },
+        {
+          "name": "Conselh Generau, regulação verão 2026",
+          "url": "https://www.conselharan.org/es/el-conselh-generau-daran-pone-en-marcha-el-dispositivo-de-regulacion-de-los-accesos-al-medio-natural-para-el-verano-de-2026/"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Uelhs deth Joeu",
+      "photo": null,
+      "text": [
+        "Os Uelhs deth Joeu são a surgência onde a água do degelo do glaciar do Aneto volta à luz. Segundo o folheto oficial, ela some no Forau d'Aigualluts, circula cerca de 4 km por baixo da terra e reaparece aqui, em cascatas e saltos. Em 1931, Norbert Casteret demonstrou a ligação com 60 kg de fluoresceína no Forau.",
+        "O circuito a pé oficial, de cerca de uma hora, liga a surgência aos prados da Artiga de Lin, cruzando ponte metálica e subindo por trilha com degraus de tronco no bosque. Não prometa força de água certa, porque ela muda com o degelo e com a chuva."
+      ],
+      "sources": [
+        {
+          "name": "Turismo Val d'Aran, Artiga de Lin e Uelhs deth Joeu",
+          "url": "https://www.visitvaldaran.com/item/artiga-lin-uelhs-deth-joeu/"
+        },
+        {
+          "name": "Turismo Val d'Aran, folheto Gran Tour",
+          "url": "https://www.visitvaldaran.com/wp-content/uploads/2025/04/GRAN-TOUR-folleto-castellano_compressed.pdf"
+        }
+      ]
+    }
+  ]
+}

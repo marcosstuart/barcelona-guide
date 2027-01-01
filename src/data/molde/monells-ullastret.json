@@ -1,0 +1,105 @@
+{
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira o dia da semana. O museu fecha segunda e os ônibus locais citados são de dias úteis."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Faça o sítio ibérico com tempo, pois a visita recomendada dura cerca de 1 hora e 30 minutos."
+    },
+    {
+      "r": "Com crianças",
+      "t": "O audioguia do MAC tem versão infantil e menores de 16 anos têm entrada gratuita."
+    },
+    {
+      "r": "Atenção",
+      "t": "Há percurso provisório no sítio por desabamento de trecho da muralha. Confirme preço e rota no site."
+    }
+  ],
+  "pontos": [
+    {
+      "avisos": [
+        "Ruas de pedra"
+      ],
+      "meta": "Praça central de Monells",
+      "um": "Comece pela praça Jaume I e olhe as arcadas dos três lados."
+    },
+    {
+      "avisos": [],
+      "meta": "Trecho gótico de Monells",
+      "um": "Passe pela plaça de l'Oli e pelo carrer dels Arcs."
+    },
+    {
+      "avisos": [
+        "Abertura não confirmada"
+      ],
+      "meta": "Igreja citada em 1019",
+      "um": "Veja Sant Genís por fora, no bairro da Riera."
+    },
+    {
+      "avisos": [
+        "Ruas inclinadas"
+      ],
+      "meta": "Vila medieval e llotja",
+      "um": "Ande pelas ruas estreitas dentro das muralhas de Ullastret."
+    },
+    {
+      "avisos": [
+        "Percurso provisório"
+      ],
+      "meta": "Cidade ibérica no Puig",
+      "um": "Atravesse a muralha ibérica e siga pelas casas e cisternas."
+    },
+    {
+      "avisos": [
+        "Fecha segunda"
+      ],
+      "meta": "Exposição permanente do MAC",
+      "um": "Termine no museu do topo para fechar a história do sítio."
+    }
+  ],
+  "precos": [
+    {
+      "n": "Sítio, museu e audioguia",
+      "o": "Entrada geral MAC",
+      "v": "7 euros"
+    },
+    {
+      "n": "Para quem tem direito",
+      "o": "Entrada reduzida MAC",
+      "v": "5 euros"
+    },
+    {
+      "n": "Segundo o MAC",
+      "o": "Menores de 16 anos",
+      "v": "Grátis"
+    }
+  ],
+  "quadro": [
+    {
+      "b": "1 dia inteiro",
+      "para": "informacoes",
+      "r": "Quanto tempo",
+      "s": "Duas vilas e o sítio ibérico pedem calma."
+    },
+    {
+      "b": "7 euros",
+      "para": "informacoes",
+      "r": "Quanto custa",
+      "s": "Entrada geral do sítio ibérico e do museu."
+    },
+    {
+      "b": "Muito difícil",
+      "para": "como-chegar",
+      "r": "Sem carro",
+      "s": "Ônibus locais são de dias úteis e raros."
+    },
+    {
+      "b": "Só grupos",
+      "para": "informacoes",
+      "r": "Reservar",
+      "s": "Visita individual pode comprar na bilheteria."
+    }
+  ]
+}

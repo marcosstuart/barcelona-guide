@@ -1,0 +1,103 @@
+{
+  "items": [
+    {
+      "name": "Desfiladeiro dos Estrets",
+      "photo": null,
+      "see": 0,
+      "sources": [
+        {
+          "name": "Terres de l'Ebre",
+          "url": "https://terresdelebre.travel/que-fer/espais-naturals/parc-natural-dels-ports/els-estrets-darnes"
+        },
+        {
+          "name": "Parc Natural dels Ports, La Franqueta",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan/"
+        }
+      ],
+      "text": [
+        "O rio Estrets corre entre formações rochosas que formam paredes curiosas, saltando de poça em poça. O espaço inclui mais de 450 hectares de paredões e barrancos no extremo oeste do parque.",
+        "A caminhada entre a Franqueta e o estacionamento dos Estrets tem 5,2 km em linha, ou 10,4 km ida e volta, com 70 m de desnível e dificuldade baixa segundo o parque. O tempo indicado é 1 h 15 min por trecho, sem contar paradas."
+      ]
+    },
+    {
+      "name": "Toll Blau",
+      "photo": null,
+      "see": 1,
+      "sources": [
+        {
+          "name": "Parc Natural dels Ports, regulação",
+          "url": "https://parcsnaturals.gencat.cat/ca/detalls/Article/Regulacio-dactivitats"
+        }
+      ],
+      "text": [
+        "O Toll Blau fica no rio Estrets e é um dos dois únicos lugares de banho permitido em todo o Parc Natural dels Ports. O outro é o Toll del Vidre, no Algars.",
+        "Entre na água só onde a sinalização permitir. O parque pede para evitar o banho com protetor solar ou hidratante na pele, pelo efeito nocivo sobre a biodiversidade, e o caudal pode variar com a chuva e a seca."
+      ]
+    },
+    {
+      "name": "Toll del Vidre, no rio Algars",
+      "photo": "sight-estrets-arnes-toll",
+      "see": 2,
+      "sources": [
+        {
+          "name": "Parc Natural dels Ports, regulação",
+          "url": "https://parcsnaturals.gencat.cat/ca/detalls/Article/Regulacio-dactivitats"
+        }
+      ],
+      "text": [
+        "O Toll del Vidre fica no rio Algars e é o único ponto de banho permitido nesse rio dentro da regulação do parque. Não confunda com outras poças do Algars nem com as poças do rio Estrets.",
+        "A prefeitura de Arnes regula o acesso de veículos ao Toll del Vidre na Semana Santa e no verão, com estacionamento pago. O valor atual não foi confirmado nas fontes oficiais consultadas."
+      ]
+    },
+    {
+      "name": "Área de lazer da Franqueta",
+      "photo": null,
+      "see": 3,
+      "sources": [
+        {
+          "name": "Parc Natural dels Ports, La Franqueta",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan/"
+        }
+      ],
+      "text": [
+        "A Franqueta fica junto ao rio Estrets, em Horta de Sant Joan, e é descrita pelo parque como zona de fácil acesso, com 4 itinerários e dois espaços interpretativos ao ar livre, o mas de Quiquet e a Marbrera.",
+        "Desde a T-330, na altura de Horta de Sant Joan, segue-se a placa para Els Ports e, depois de 9,5 km de caminho asfaltado, chega-se à área. Veículos com mais de 12 m têm horários próprios de entrada e saída."
+      ]
+    },
+    {
+      "name": "Santa Madrona e a Palanca",
+      "photo": "sight-estrets-arnes-santa-madrona",
+      "see": 4,
+      "sources": [
+        {
+          "name": "Parc Natural dels Ports, áreas de interesse",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/guia-de-visita/arees-interes/"
+        },
+        {
+          "name": "Parc Natural dels Ports, regulação",
+          "url": "https://parcsnaturals.gencat.cat/ca/detalls/Article/Regulacio-dactivitats"
+        }
+      ],
+      "text": [
+        "Perto de Arnes, junto ao rio Algars, fica a ermida de Santa Madrona, com área recreativa e o pequeno reservatório da Palanca. O parque diz que um itinerário simples aproxima o visitante da Palanca, onde se pode tomar banho, e que tradicionalmente o povo da vila se banha ali.",
+        "Confira a sinalização no local antes de entrar na água. Essa referência não muda a regra do parque para os trechos regulados, onde o banho fica limitado ao Toll Blau e ao Toll del Vidre."
+      ]
+    },
+    {
+      "name": "Vila de Arnes",
+      "photo": "sight-estrets-arnes-ajuntament",
+      "see": 5,
+      "sources": [
+        {
+          "name": "Parc Natural dels Ports, vilas",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/guia-de-visita/pobles/"
+        }
+      ],
+      "text": [
+        "Arnes é uma das portas de entrada do parque na Terra Alta. O parque recomenda passear pelas ruas da vila antiga, parar diante da fachada renascentista da prefeitura e visitar o centro de interpretação do mel.",
+        "O Molí de l'Oli é ponto de informação do parque. Arnes tinha 460 habitantes em 2025, fica a 506 m de altitude e tem 63,5 por cento do termo municipal dentro do parque, segundo a mesma página."
+      ]
+    }
+  ],
+  "place": "estrets-arnes"
+}

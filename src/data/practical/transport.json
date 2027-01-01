@@ -680,35 +680,6 @@
       }
     ]
   },
-  "delta-de-lebre": {
-    "mode": "carro (ou Hife / trem até L'Aldea)",
-    "from": "Barcelona",
-    "changes": "De transporte público: trem R16 até L'Aldea e ônibus HIFE L1602. A tabela oficial do ônibus que está publicada valeu até 1/12/2026 (vencida): confirme o horário vigente antes de ir.",
-    "local": "Deltebre e Sant Carles de la Ràpita (40.61781, 0.59001) são bases distintas.",
-    "class": 3,
-    "why": "Território extenso e disperso; mesmo com ônibus Hife ou trem, o carro é o que permite ver o delta.",
-    "pending": [
-      "horários e preços Hife (hife.es)",
-      "duração",
-      "conexão L'Aldea–Deltebre e Sant Carles de la Ràpita"
-    ],
-    "options": [
-      {
-        "from": "Barcelona-Sants, Passeig de Gràcia ou Estação de França",
-        "line": "Trem R16 + ônibus HIFE L1602",
-        "via": "Desça em L'Aldea - Amposta e pegue o L1602 na parada da estação",
-        "to": "Ajuntament (Av. Robert Graupera, 161), em Deltebre",
-        "back": "Deltebre, parada Ajuntament (Av. Robert Graupera, 123), até L'Aldea; depois R16",
-        "source": {
-          "from": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R16.pdf",
-          "line": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02160&project=001&network=cat&suplement=2&language=ca_ES",
-          "to": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02160&project=001&network=cat&suplement=2&language=ca_ES",
-          "back": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02160&project=001&network=cat&suplement=2&language=ca_ES",
-          "via": "https://mou-te.gencat.cat/MouteAPI/rest/infrastructure/line/timetable?liniaId=02160&project=001&network=cat&suplement=2&language=ca_ES"
-        }
-      }
-    ]
-  },
   "valls": {
     "mode": "trem R13 (ou carro)",
     "from": "Barcelona, Estació de França",
@@ -1429,6 +1400,1112 @@
           "line": "https://www.teisa-bus.com/pdf/pdf_linies22.pdf",
           "to": "https://www.teisa-bus.com/pdf/pdf_linies22.pdf",
           "back": "https://www.teisa-bus.com/pdf/pdf_linies22.pdf"
+        }
+      }
+    ]
+  },
+  "aiguestortes": {
+    "mode": "carro (ou autocar ALSA e táxi local)",
+    "from": "Barcelona",
+    "changes": "Sem ligação direta até dentro do parque.",
+    "local": "Táxi 4x4 em Espot e Boí.",
+    "class": 3,
+    "why": "O transporte público é escasso na região e não circula todos os dias nem o ano todo.",
+    "pending": [
+      "duração",
+      "preço do autocar",
+      "dias e horários da ALSA"
+    ],
+    "options": [
+      {
+        "from": "Barcelona",
+        "line": "ALSA até El Pont de Suert (lado Boí)",
+        "via": "Em El Pont de Suert, há algum autocar até Boí conforme a época",
+        "to": null,
+        "source": {
+          "from": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguestortes/gaudeix-del-parc/com-accedir-hi/",
+          "line": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguestortes/gaudeix-del-parc/com-accedir-hi/",
+          "via": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguestortes/gaudeix-del-parc/com-accedir-hi/"
+        }
+      },
+      {
+        "from": "Barcelona",
+        "line": "ALSA até o cruzamento de Espot (lado Sant Maurici)",
+        "lastLeg": "Do cruzamento são 7 km de subida; os táxis de Espot buscam com aviso prévio",
+        "to": null,
+        "source": {
+          "from": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguestortes/gaudeix-del-parc/com-accedir-hi/",
+          "line": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguestortes/gaudeix-del-parc/com-accedir-hi/",
+          "lastLeg": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguestortes/gaudeix-del-parc/com-accedir-hi/"
+        }
+      }
+    ]
+  },
+  "vall-de-boi": {
+    "mode": "carro (ou autocar ALSA e transporte local)",
+    "from": "Barcelona",
+    "changes": "Barcelona–El Pont de Suert e depois ligação local.",
+    "local": "Estrada L-500 entre os povoados; táxis em Boí.",
+    "class": 3,
+    "why": "Há autocar até a entrada do vale, mas os povoados são espalhados.",
+    "pending": [
+      "duração",
+      "preço",
+      "horários da ALSA"
+    ],
+    "options": [
+      {
+        "from": "Barcelona",
+        "line": "ALSA até El Pont de Suert",
+        "via": "Transporte local ALSA ou táxi até o vale, conforme a época",
+        "to": null,
+        "source": {
+          "from": "https://www.vallboi.cat/ca/com-arribar-i-mobilitat-la-vall-de-boi",
+          "line": "https://www.vallboi.cat/ca/com-arribar-i-mobilitat-la-vall-de-boi",
+          "via": "https://www.vallboi.cat/ca/com-arribar-i-mobilitat-la-vall-de-boi"
+        }
+      }
+    ]
+  },
+  "val-d-aran": {
+    "mode": "ônibus direto a Vielha e carro ou táxi na zona",
+    "from": "Barcelona",
+    "changes": "sem troca até Vielha, trecho local depois",
+    "local": "carro muito recomendado para Saut deth Pish e Artiga de Lin",
+    "class": 3,
+    "why": "O turismo oficial diz que a Alsa cobre o transporte público até a Val d'Aran com linhas regulares e serviços diários desde Barcelona e Lleida, com parada em Vielha na Av. Alcalde Calbetó Barra, em frente ao cinema, e saída da Estació del Nord, Alibei, 80. Não há trem direto ao vale. As cachoeiras ficam em vales laterais por estradas estreitas, por isso o conjunto pede carro.",
+    "pending": [
+      "Horários, duração e preço atuais do ônibus Barcelona a Vielha não confirmados em página oficial aberta.",
+      "Ônibus local entre Vielha, Arties e Bossòst, com parada e frequência, não confirmado.",
+      "Estacionamento gratuito ou pago em Vielha, Arties, Bossòst e nas cachoeiras não confirmado."
+    ],
+    "options": [
+      {
+        "from": "Barcelona, Estació del Nord, Alibei, 80",
+        "line": "Alsa, linha regular Barcelona a Val d'Aran, serviços diários",
+        "to": null,
+        "lastLeg": "Trecho local a Arties, Bossòst e cachoeiras não confirmado, carro recomendado",
+        "source": {
+          "from": "https://www.visitvaldaran.com/descubre-la-val-daran/como-llegar/",
+          "line": "https://www.visitvaldaran.com/descubre-la-val-daran/como-llegar/",
+          "lastLeg": "https://www.visitvaldaran.com/en/item/sauth-deth-pish/"
+        }
+      },
+      {
+        "from": "Barcelona, com troca em Lleida",
+        "line": "Trem até Lleida e ônibus Alsa Lleida a Val d'Aran",
+        "to": null,
+        "lastLeg": "Trecho local a Arties, Bossòst e cachoeiras não confirmado, carro recomendado",
+        "source": {
+          "from": "https://www.visitvaldaran.com/descubre-la-val-daran/como-llegar/",
+          "line": "https://www.alsa.es/regionales/cataluna",
+          "lastLeg": "https://www.visitvaldaran.com/item/artiga-lin-uelhs-deth-joeu/"
+        }
+      }
+    ]
+  },
+  "neve-pirineus-de-lleida": {
+    "mode": "Ônibus desde Barcelona com baldeação e ligação local de temporada, ou carro até a estação",
+    "from": "Barcelona",
+    "changes": 1,
+    "local": "A subida final depende de Ski Bus, ônibus local de neve ou táxi local de temporada. Paradas, caminhada até remontes e horários exatos não foram confirmados em página de operadora aberta. O Ski Bus de Lleida a Port Ainé aparece como temporariamente fora de serviço na página oficial.",
+    "class": 3,
+    "why": "Há rotas de ônibus para a região e serviços de neve citados por fontes oficiais, mas eles são sazonais e nem sempre diários. Sem carro é possível com planejamento e fim de semana. Bate-volta de Barcelona não foi confirmado.",
+    "pending": [
+      "Horários e paradas atuais da Alsa de Barcelona a Lleida e à Val d'Aran, tempo total e preço.",
+      "Calendário 2026-2027 do Ski Bus e das ligações Sort a Espot e Sort a Port Ainé, com reserva e preço.",
+      "Bus de la Neu para Boí Taüll em 2026-2027, paradas, preço e volta.",
+      "Ligação Vielha a Baqueira Beret, parada, caminhada até remontes e horários.",
+      "Estacionamento gratuito ou pago e número de vagas em cada estação."
+    ],
+    "options": [
+      {
+        "from": "Barcelona",
+        "line": "Alsa Barcelona a Lleida e Ski Bus de temporada",
+        "to": null,
+        "lastLeg": "Ligação local desde Sort citada em página oficial consultada. Horário e reserva não confirmados.",
+        "source": {
+          "from": "https://www.alsa.es/es/ibilbidea/bartzelona-lleida",
+          "line": "https://pirineu365.cat/espotesqui/estacio/informacio-practica/",
+          "lastLeg": "https://pirineu365.cat/espotesqui/estacio/informacio-practica/"
+        }
+      },
+      {
+        "from": "Barcelona",
+        "line": "Ônibus indicado pela estação para a Val d'Aran",
+        "to": null,
+        "lastLeg": "Ligação local até Baqueira 1500 não confirmada em operadora aberta.",
+        "source": {
+          "from": "https://www.baqueira.es/es/como-llegar",
+          "line": "https://www.baqueira.es/es/como-llegar",
+          "lastLeg": "https://www.baqueira.es/es/como-llegar"
+        }
+      }
+    ]
+  },
+  "pedraforca": {
+    "changes": "Não foi confirmada uma ligação direta de transporte público até o estacionamento do Mirador de Gresolet ou ao início das trilhas.",
+    "class": 3,
+    "from": "Barcelona",
+    "local": "Acesso rodoviário pela B-400 até Saldes. A partir da localidade, uma estrada local sinalizada segue por aproximadamente 4,5 km até o estacionamento do Mirador de Gresolet.",
+    "mode": "Carro",
+    "options": [
+      {
+        "from": "Barcelona",
+        "lastLeg": "Carro ou táxi até o Mirador de Gresolet. A ligação pública até o início da trilha não foi confirmada.",
+        "line": "Transporte público até Berga ou Guardiola de Berguedà; conexão final não confirmada",
+        "source": {
+          "from": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/el-parc/mapa_parc/AAFF_PLANOL_GUIA_CADI_GEN_26_MOB_ACCESSIBLE_ES_PDFA.pdf",
+          "lastLeg": "https://parcsnaturals.gencat.cat/es/detalls/Article/mirador_del_pedraforca",
+          "line": "https://www.alsa.es/"
+        },
+        "to": null
+      }
+    ],
+    "pending": [
+      "Tempo atual de carro desde Barcelona.",
+      "Linhas de ônibus atuais até Saldes e Gósol.",
+      "Possibilidade de táxi local entre Saldes, mirante e início das trilhas.",
+      "Condições de circulação e estacionamento em dias de grande movimento."
+    ],
+    "why": "O carro é muito recomendado porque os pontos de início das trilhas ficam fora dos núcleos urbanos e o acesso ao mirante é feito por estrada local."
+  },
+  "cadi-moixero": {
+    "mode": "carro muito recomendado; ônibus até Bagà não confirmado",
+    "from": "Barcelona",
+    "changes": "sem troca confirmada nesta consulta",
+    "local": "Bagà a pé no centro histórico. Coll de Pal a 19 km por estrada.",
+    "class": 3,
+    "why": "O ônibus de Barcelona a Bagà não foi confirmado. O parque é grande, o coll de Pal fica longe da vila e as travessias pedem logística.",
+    "pending": [
+      "Horário regular atual, duração e preço do ônibus Barcelona a Bagà não confirmados.",
+      "Parada exata em Bagà e distância a pé até o Centro do Parque não confirmadas.",
+      "Estacionamento em Bagà e no coll de Pal, grátis ou pago, não confirmado."
+    ],
+    "options": []
+  },
+  "fonts-del-llobregat": {
+    "changes": "Sem carro, o desenho provável é ônibus regional até o Berguedà e outro trecho até La Pobla de Lillet ou Castellar de n'Hug, mas a frequência e as baldeações exatas não foram confirmadas em fonte oficial aberta.",
+    "class": 3,
+    "from": "Barcelona",
+    "local": "Entre La Pobla de Lillet, Jardins Artigas e Museu del Ciment, o Tren del Ciment leva 20 minutos no trajeto total de 3,5 km, só nos dias de circulação. Entre Castellar de n'Hug e as Fonts, caminhe 1 km por trecho. A distância a pé entre a vila de Castellar e o Museu del Ciment não foi confirmada, por isso não monte esse trecho a pé sem verificar no local.",
+    "mode": "Carro recomendado; ônibus regional e trem turístico como apoio local",
+    "options": [
+      {
+        "from": "Barcelona",
+        "lastLeg": "Trecho final até La Pobla de Lillet ou Castellar de n'Hug a confirmar com a operadora, sem horário publicado nesta ficha.",
+        "line": "Ônibus regional Barcelona-Berga-Llívia, citado pela T-mobilitat",
+        "source": {
+          "from": "https://t-mobilitat.cat/web/t-mobilitat/corona7",
+          "lastLeg": "https://t-mobilitat.cat/web/t-mobilitat/corona7",
+          "line": "https://t-mobilitat.cat/web/t-mobilitat/corona7"
+        },
+        "to": null
+      },
+      {
+        "from": "Manresa",
+        "lastLeg": "Da vila às Fonts del Llobregat, 1 km a pé por trecho em caminho sinalizado com escadas.",
+        "line": "Ônibus regional Manresa-Castellar de n'Hug, citado pela T-mobilitat",
+        "source": {
+          "from": "https://t-mobilitat.cat/web/t-mobilitat/corona7",
+          "lastLeg": "https://www.elbergueda.cat/ca/pl156/descobreix/natura/gaudeix-de-l-aigua/id1667/les-fonts-del-llobregat.htm",
+          "line": "https://t-mobilitat.cat/web/t-mobilitat/corona7"
+        },
+        "to": null
+      },
+      {
+        "from": "La Pobla de Lillet",
+        "lastLeg": "Parada intermediária nos Jardins Artigas; trajeto total de 3,5 km em 20 minutos, só nos dias de circulação.",
+        "line": "Tren del Ciment da FGC",
+        "source": {
+          "from": "https://turistren.cat/es/trenes/tren-del-ciment/",
+          "lastLeg": "https://turistren.cat/es/trenes/tren-del-ciment/",
+          "line": "https://turistren.cat/es/trenes/tren-del-ciment/"
+        },
+        "to": null
+      }
+    ],
+    "pending": [
+      "Horários, frequência e baldeações do ônibus desde Barcelona não confirmados em página oficial aberta.",
+      "Tempo de estrada desde Barcelona não confirmado em fonte oficial aberta.",
+      "Preço e gratuidade dos estacionamentos de Castellar, das Fonts e da estação de La Pobla não confirmados em fonte oficial aberta."
+    ],
+    "why": "Existem linhas regionais citadas pela T-mobilitat, como Barcelona-Berga-Llívia e Manresa-Castellar de n'Hug, mas sem horários e frequência confirmados o bate-volta sem carro fica frágil. De carro, o passeio se organiza como dia inteiro entre Castellar, Fonts, La Pobla e Jardins."
+  },
+  "esqui-nordico-cerdanya": {
+    "changes": "A R3 passa por La Molina e Puigcerdà segundo o horário oficial da Rodalies. Obras e ônibus de substituição podem mudar a viagem, por isso confira o horário do dia e não conte com horário fixo desta ficha.",
+    "class": 3,
+    "from": "Barcelona",
+    "local": "Guils Fontanera fica a 21 km de Puigcerdà de carro. Lles fica a 7 km da vila de Lles de Cerdanya, com estacionamento em Cap del Rec. Sant Joan de l'Erm fica a 32 km de La Seu d'Urgell, com estacionamento. Ônibus local ou táxi até cada base não foi confirmado em fonte oficial aberta.",
+    "mode": "Carro recomendado. Sem carro, trem R3 até Puigcerdà ou La Molina e trecho final por confirmar.",
+    "options": [],
+    "pending": [
+      "Confirmar ônibus local ou táxi de Puigcerdà e de La Molina até Guils Fontanera, Lles e Aransa, com parada e horário oficiais.",
+      "Confirmar transporte público até Tuixent-La Vansa e Sant Joan de l'Erm, ou declarar carro necessário para essas duas.",
+      "Confirmar tempo total de Barcelona a cada estação sem inventar horário de trem ou de ônibus."
+    ],
+    "why": "O trem chega ao vale, mas nenhuma base de esqui nórdico fica junto à estação de trem. Sem trecho final confirmado, o bate-volta sem carro fica frágil e o fim de semana com carro rende mais."
+  },
+  "via-verda-carrilet": {
+    "mode": "ônibus TEISA",
+    "from": "Barcelona",
+    "changes": "Ônibus direto até Olot; para etapas a partir do outro lado, ônibus Girona–Olot.",
+    "local": "A pé ou de bicicleta pela via; volta de ônibus.",
+    "class": 2,
+    "why": "Há ônibus até Olot e uma linha que acompanha a via, mas bicicleta no ônibus tem vagas limitadas.",
+    "pending": [
+      "horários atuais",
+      "preço do ônibus",
+      "regras de bicicleta nos trens até Barcelona"
+    ],
+    "options": [
+      {
+        "from": "Barcelona, Gran Via ou Carrer Tarragona",
+        "line": "TEISA Barcelona–Olot",
+        "to": "Olot, estação de ônibus",
+        "back": "Estação de ônibus de Olot, TEISA até Barcelona",
+        "source": {
+          "from": "https://www.teisa-bus.com/pdf/pdf_linies80.pdf",
+          "line": "https://www.teisa-bus.com/pdf/pdf_linies80.pdf",
+          "to": "https://www.teisa-bus.com/pdf/pdf_linies80.pdf",
+          "back": "https://www.teisa-bus.com/pdf/pdf_linies80.pdf"
+        }
+      }
+    ]
+  },
+  "alta-garrotxa": {
+    "mode": "carro",
+    "from": "Barcelona",
+    "changes": "De carro até Montagut e dali pela estrada até Sadernes.",
+    "local": "A pé a partir do estacionamento.",
+    "class": 4,
+    "why": "O ônibus da TEISA chega no máximo ao povoado ou ao cruzamento de Montagut, e não foi confirmada ligação até Sadernes.",
+    "pending": [
+      "ligação de Montagut a Sadernes sem carro",
+      "duração de carro"
+    ],
+    "options": []
+  },
+  "serra-albera": {
+    "mode": "carro (trem até Vilajuïga só aproxima)",
+    "from": "Barcelona",
+    "changes": "De carro por Figueres. De trem, linha Barcelona–Portbou até Vilajuïga ou Figueres.",
+    "local": "Carro entre os pontos.",
+    "class": 4,
+    "why": "Os lugares são espalhados e longe das cidades; o parque considera difícil o transporte público.",
+    "pending": [
+      "ligação de Vilajuïga aos pontos",
+      "horários de ônibus de Figueres a Espolla e Rabós",
+      "duração de carro"
+    ],
+    "options": [
+      {
+        "from": "Barcelona",
+        "line": "Trem da linha Barcelona–Portbou",
+        "to": "Estação de Vilajuïga",
+        "lastLeg": "Dali até os dólmens, o castelo ou o mosteiro não há ligação confirmada",
+        "source": {
+          "from": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/lalbera/paratge/mapa/103_106725.pdf",
+          "line": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/lalbera/paratge/mapa/103_106725.pdf",
+          "to": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/lalbera/paratge/mapa/103_106725.pdf",
+          "lastLeg": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/albera/gaudeix-del-paratge/com-accedir-hi/"
+        }
+      }
+    ]
+  },
+  "monells-ullastret": {
+    "changes": "Não confirmado um roteiro simples e atual de Barcelona até as duas vilas e o sítio no mesmo dia.",
+    "class": 3,
+    "from": "Barcelona",
+    "local": "Linha 55 entre Girona, Monells e La Bisbal em dias úteis. Linha 21 entre La Bisbal, Ullastret e Torroella em dias úteis. Serviço sob demanda Clic.cat R3 entre La Bisbal e Monells de segunda a sábado útil, com reserva.",
+    "mode": "Carro muito recomendado. Sem carro, ônibus locais de dias úteis com poucas saídas.",
+    "options": [
+      {
+        "from": "Girona",
+        "lastLeg": "Parada em Monells, em dias úteis segundo o quadro do operador.",
+        "line": "Ônibus 55 Girona, Monells e La Bisbal",
+        "source": {
+          "from": "https://moventis.com/wp-content/uploads/2025/10/SERVEIS-VAGA-L55.pdf",
+          "lastLeg": "https://moventis.com/wp-content/uploads/2025/10/SERVEIS-VAGA-L55.pdf",
+          "line": "https://moventis.com/wp-content/uploads/2025/10/SERVEIS-VAGA-L55.pdf"
+        },
+        "to": null
+      },
+      {
+        "from": "La Bisbal d'Empordà",
+        "lastLeg": "Parada em Ullastret em dias úteis. O sítio fica a cerca de 2 km da vila.",
+        "line": "Ônibus 21 La Bisbal, Ullastret e Torroella",
+        "source": {
+          "from": "https://moventis.com/wp-content/uploads/2025/10/SERVEIS-VAGA-L20-21.pdf",
+          "lastLeg": "https://ullastret.cat/coneix/llocs-dinteres/poblat-prehistoric/",
+          "line": "https://moventis.com/wp-content/uploads/2025/10/SERVEIS-VAGA-L20-21.pdf"
+        },
+        "to": null
+      },
+      {
+        "from": "La Bisbal d'Empordà",
+        "lastLeg": "Reserva pelo aplicativo ou telefone, de segunda a sábado útil, segundo a prefeitura.",
+        "line": "Clic.cat R3 sob demanda",
+        "source": {
+          "from": "https://www.cmss.cat/ca/actualitat/noticies/cruilles-monells-i-sant-sadurni-de-l-heura-disposara-de-clic-cat-a-partir-de-dilluns-serveis-de-transport-a-demanda-digitalitzats/",
+          "lastLeg": "https://www.cmss.cat/ca/actualitat/noticies/cruilles-monells-i-sant-sadurni-de-l-heura-disposara-de-clic-cat-a-partir-de-dilluns-serveis-de-transport-a-demanda-digitalitzats/",
+          "line": "https://www.cmss.cat/ca/actualitat/noticies/cruilles-monells-i-sant-sadurni-de-l-heura-disposara-de-clic-cat-a-partir-de-dilluns-serveis-de-transport-a-demanda-digitalitzats/"
+        },
+        "to": null
+      }
+    ],
+    "pending": [
+      "Horários atuais de 2027 das linhas 55 e 21 não confirmados em página aberta do operador.",
+      "Trecho Barcelona a Girona ou La Bisbal, com tempo e preço, não confirmado nesta ficha.",
+      "Estacionamento gratuito ou pago em Monells, Ullastret e no MAC não confirmado."
+    ],
+    "why": "Os ônibus citados não cobrem bem fim de semana, têm poucas saídas e ainda deixam o deslocamento entre Monells, Ullastret e o sítio, a cerca de 2 km da vila de Ullastret."
+  },
+  "calas-de-palamos": {
+    "mode": "Ônibus regular Moventis Sarfa até Palamós e caminhada pelo camí de ronda, ou carro até o estacionamento de Castell",
+    "from": "Barcelona",
+    "changes": "Sem troca confirmada até Palamós. O trecho final até as calas é a pé.",
+    "local": "De Palamós, o camí de ronda sai da Platja Gran, passa pela Fosca e segue a s'Alguer e Castell, e depois a Estreta e El Crit. A Costa Brava oficial situa Estreta a 8 km da cidade. De carro, o estacionamento de Castell fica na parte alta da planície, perto da estrada asfaltada, com até 600 vagas e tarifa de 1 de maio ao fim do verão. A zona junto à praia, com 50 vagas, fica para mobilidade reduzida credenciada e serviços na temporada regulada.",
+    "class": 3,
+    "why": "Há linha regular da Moventis Sarfa ligando a Costa Brava a Barcelona, mas esta pesquisa não confirmou em página oficial aberta horários, preço, duração nem a volta no mesmo dia. Além disso, Estreta e El Crit ficam longe do centro e só têm acesso a pé, então o carro facilita muito, sem ser indispensável para Castell e s'Alguer com planejamento.",
+    "pending": [
+      "Horários, preço, duração e parada exata do ônibus Barcelona a Palamós na Moventis Sarfa, e se o bate-volta no mesmo dia funciona.",
+      "Ônibus local de Palamós até a Fosca com linha, parada e horários oficiais atuais.",
+      "Distância e tempo a pé oficiais da estação de Palamós até cada cala."
+    ],
+    "options": [
+      {
+        "from": "Barcelona",
+        "line": "Moventis Sarfa, linha regular Costa Brava a Barcelona",
+        "to": null,
+        "lastLeg": "A pé pelo camí de ronda desde a Platja Gran, passando pela Fosca, até s'Alguer e Castell. Estreta e El Crit seguem a pé para o norte.",
+        "source": {
+          "from": "https://www.moventis.es/es/Marcas/moventis-sarfa",
+          "line": "https://www.moventis.es/es/Marcas/moventis-sarfa",
+          "lastLeg": "https://visitpalamos.cat/cami-de-ronda-de-la-fosca-a-castell/"
+        }
+      }
+    ]
+  },
+  "cami-de-ronda": {
+    "mode": "Trem e ônibus, conforme o trecho",
+    "from": "Barcelona",
+    "changes": "Blanes e Lloret: trem até Blanes e troca para ônibus. S'Agaró, Palamós, Palafrugell e Begur: ônibus desde Barcelona no documento da Moventis de 2025, a reconfirmar.",
+    "local": "O trecho final até calas como Sa Riera e Sa Tuna não foi confirmado em fonte oficial atual. Não conte com ônibus local de praia fora de temporada sem confirmar.",
+    "class": 2,
+    "why": "Sem carro é possível chegar às bases principais, mas cada trecho tem uma base diferente e a volta de uma trilha linear precisa ser planejada. As calas finais de Begur são o ponto mais fraco sem carro.",
+    "pending": [
+      "Horários, frequências e preços atuais da Moventis e Sarfa.",
+      "Preço atual do ingresso combinado de trem e ônibus da Rodalies.",
+      "Ônibus locais atuais para Calella, Sa Riera e Sa Tuna."
+    ],
+    "options": [
+      {
+        "from": "Barcelona",
+        "line": "Trem Rodalies até Blanes e ônibus combinado",
+        "to": null,
+        "lastLeg": "Ônibus da estação de Blanes até o centro de Blanes ou de Lloret",
+        "source": {
+          "from": "https://rodalies.gencat.cat/es/nou-bitllets-combinats/tren-bus-blanes---lloret---tossa-de-mar",
+          "line": "https://rodalies.gencat.cat/es/nou-bitllets-combinats/tren-bus-blanes---lloret---tossa-de-mar",
+          "lastLeg": "https://rodalies.gencat.cat/es/nou-bitllets-combinats/tren-bus-blanes---lloret---tossa-de-mar"
+        }
+      },
+      {
+        "from": "Barcelona Estació del Nord",
+        "line": "Ônibus Moventis, linha 1 da Costa Brava Centre no documento de 2025",
+        "to": null,
+        "source": {
+          "from": "https://moventis.com/wp-content/uploads/2025/10/SERVEIS-VAGA-L1-I-L3.pdf",
+          "line": "https://moventis.com/wp-content/uploads/2025/10/SERVEIS-VAGA-L1-I-L3.pdf",
+          "lastLeg": "não confirmado"
+        }
+      },
+      {
+        "from": "Barcelona Estació del Nord",
+        "line": "Ônibus Moventis, linha 1 da Costa Brava Centre no documento de 2025",
+        "to": null,
+        "lastLeg": "Caminhada pela costa até la Fosca, s'Alguer e Castell",
+        "source": {
+          "from": "https://moventis.com/wp-content/uploads/2025/10/SERVEIS-VAGA-L1-I-L3.pdf",
+          "line": "https://moventis.com/wp-content/uploads/2025/10/SERVEIS-VAGA-L1-I-L3.pdf",
+          "lastLeg": "https://www.spain.info/es/rutas-senderismo/cami-ronda-costa-brava/"
+        }
+      },
+      {
+        "from": "Barcelona Estació del Nord",
+        "line": "Ônibus Moventis, linha 1 da Costa Brava Centre no documento de 2025",
+        "to": null,
+        "source": {
+          "from": "https://moventis.com/wp-content/uploads/2025/10/SERVEIS-VAGA-L1-I-L3.pdf",
+          "line": "https://moventis.com/wp-content/uploads/2025/10/SERVEIS-VAGA-L1-I-L3.pdf",
+          "lastLeg": "não confirmado"
+        }
+      },
+      {
+        "from": "Barcelona Estació del Nord",
+        "line": "Ônibus Moventis, linha 1 da Costa Brava Centre no documento de 2025",
+        "to": null,
+        "source": {
+          "from": "https://moventis.com/wp-content/uploads/2025/10/SERVEIS-VAGA-L1-I-L3.pdf",
+          "line": "https://moventis.com/wp-content/uploads/2025/10/SERVEIS-VAGA-L1-I-L3.pdf",
+          "lastLeg": "não confirmado"
+        }
+      }
+    ]
+  },
+  "illes-medes": {
+    "changes": "Uma troca, em Girona ou em Flaçà, do trem para o ônibus AMPSA",
+    "class": 2,
+    "from": "Barcelona",
+    "local": "Parada em L'Estartit e caminhada curta até porto, praia e Espai Medes, sem distância oficial confirmada nesta ficha",
+    "mode": "Trem e ônibus, ou carro até L'Estartit",
+    "options": [
+      {
+        "from": "Barcelona Sants, trem R11 até Girona",
+        "lastLeg": "Caminhada da parada ao porto e ao Espai Medes. Distância e tempo não confirmados em fonte oficial nesta ficha.",
+        "line": "Ônibus AMPSA e2, Girona, Torroella de Montgrí e L'Estartit",
+        "source": {
+          "from": "https://rodalies.gencat.cat/es/sobre-rodalies/linies-i-estacions/servei_regionals/",
+          "lastLeg": "http://www.espaimedes.cat/",
+          "line": "https://ampsa.org/files/pdf/Carta_de_serveis.pdf"
+        },
+        "to": null
+      },
+      {
+        "from": "Barcelona Sants, trem R11 até Flaçà",
+        "lastLeg": "Caminhada da parada ao porto. Frequência do ônibus de Flaçà não confirmada, confira antes de depender dele.",
+        "line": "Ônibus AMPSA entre Flaçà e L'Estartit",
+        "source": {
+          "from": "https://rodalies.gencat.cat/es/sobre-rodalies/linies-i-estacions/servei_regionals/",
+          "lastLeg": "http://www.espaimedes.cat/",
+          "line": "https://ampsa.org/files/pdf/Carta_de_serveis.pdf"
+        },
+        "to": null
+      },
+      {
+        "from": "Barcelona, de carro",
+        "lastLeg": "Zona azul regulada no verão, de 15 de junho a 30 de setembro, das 9 às 21 horas, com limite de 120 minutos. Estacionamento grátis não confirmado.",
+        "line": "Estrada até Torroella de Montgrí e L'Estartit",
+        "source": {
+          "from": "https://www.catalunya.com/en/continguts/empreses-turisme-actiu/laventura-del-nautilus-16-15004-29",
+          "lastLeg": "https://seu-e.cat/documents/6610772/17033362/AI_REGLAMENT+REGULADOR+ESTACIONAMENT+CONTROLAT+DE+VEHICLES.pdf/a35da1fd-8f8f-4cbb-8072-c3edd86a7326",
+          "line": "https://www.catalunya.com/en/continguts/empreses-turisme-actiu/laventura-del-nautilus-16-15004-29"
+        },
+        "to": null
+      }
+    ],
+    "pending": [
+      "Horários por data, ônibus direto Barcelona a L'Estartit, parada exata, tempo de caminhada ao porto e estacionamento grátis não confirmados."
+    ],
+    "why": "Há trem regional até Girona e Flaçà e ônibus regular AMPSA até L'Estartit, mas a conexão do dia precisa ser conferida e a volta limita o bate-volta."
+  },
+  "montseny": {
+    "mode": "trem Rodalies R2 e Bus Parc, ou carro",
+    "from": "Barcelona",
+    "changes": "Uma baldeação em Sant Celoni.",
+    "local": "Ônibus até Santa Fe; dali a pé.",
+    "class": 2,
+    "why": "Há ônibus da estação de Sant Celoni a Santa Fe, mas só em fins de semana e feriados.",
+    "pending": [
+      "horários de 2027",
+      "duração da viagem"
+    ],
+    "price": {
+      "text": "Bus Parc: 2,65 € o dia; trem à parte.",
+      "source": "https://parcs.diba.cat/ca/web/montseny/transport-public-integrat"
+    },
+    "options": [
+      {
+        "from": "Barcelona",
+        "line": "Rodalies R2 até Sant Celoni + ônibus 573",
+        "via": "Na estação de Sant Celoni o ônibus para na porta",
+        "to": "Santa Fe del Montseny",
+        "lastLeg": "As trilhas começam em Can Casades",
+        "back": "Mesmo caminho no sentido inverso",
+        "source": {
+          "from": "https://parcs.diba.cat/ca/web/montseny/transport-public-integrat",
+          "line": "https://parcs.diba.cat/ca/web/montseny/transport-public-integrat",
+          "via": "https://parcs.diba.cat/ca/web/montseny/transport-public-integrat",
+          "to": "https://www.sagales.com/linia/573",
+          "lastLeg": "https://parcs.diba.cat/web/montseny/detall/-/contingut/155678/santafe",
+          "back": "https://parcs.diba.cat/ca/web/montseny/transport-public-integrat"
+        }
+      }
+    ]
+  },
+  "sant-llorenc-del-munt": {
+    "mode": "FGC até Terrassa e ônibus M11",
+    "from": "Barcelona",
+    "changes": "Uma baldeação em Terrassa.",
+    "local": "A pé a partir do Coll d'Estenalles ou de Mura.",
+    "class": 2,
+    "why": "O ônibus do parque opera em fins de semana e feriados; em dia útil o carro é a opção prática.",
+    "pending": [
+      "horários do M11",
+      "duração da viagem"
+    ],
+    "price": {
+      "text": "Passagem combinada FGC + ônibus: 11,65 €.",
+      "source": "https://parcs.diba.cat/web/santllorenc/transport-public-integrat"
+    },
+    "options": [
+      {
+        "from": "Barcelona",
+        "line": "FGC S1 até Terrassa + ônibus M11",
+        "via": "Troque para o M11 em Terrassa",
+        "to": "Coll d'Estenalles, Mura ou Talamanca",
+        "lastLeg": "La Mola só a pé desde o Coll d'Estenalles",
+        "back": "Mesmo caminho no sentido inverso",
+        "source": {
+          "from": "https://parcs.diba.cat/en/web/santllorenc/com-s-hi-arriba",
+          "line": "https://parcs.diba.cat/en/web/santllorenc/com-s-hi-arriba",
+          "via": "https://parcs.diba.cat/en/web/santllorenc/com-s-hi-arriba",
+          "to": "https://parcs.diba.cat/web/santllorenc/transport-public-integrat",
+          "lastLeg": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/sl-c-54-a-la-mola-des-del-coll-d-estenalles",
+          "back": "https://parcs.diba.cat/web/santllorenc/transport-public-integrat"
+        }
+      }
+    ]
+  },
+  "sau-guilleries": {
+    "mode": "carro (ou trem até Vic e ônibus sob demanda)",
+    "from": "Barcelona",
+    "changes": "Barcelona–Vic de trem e ônibus 488 com reserva.",
+    "local": "Carro entre os pontos.",
+    "class": 3,
+    "why": "O ônibus é sob demanda e não liga os pontos entre si.",
+    "pending": [
+      "horários do 488",
+      "preço",
+      "duração"
+    ],
+    "options": [
+      {
+        "from": "Barcelona",
+        "line": "Rodalies R3 até Vic + ônibus 488 sob demanda",
+        "via": "Troque em Vic; reserve o 488 antes",
+        "to": "Vilanova de Sau e Sant Romà de Sau",
+        "source": {
+          "from": "https://parcs.diba.cat/ca/web/montseny/transport-public-integrat",
+          "line": "https://www.sagales.com/linia/488",
+          "via": "https://www.sagales.com/linia/488",
+          "to": "https://www.sagales.com/linia/488"
+        }
+      }
+    ]
+  },
+  "praias-do-garraf": {
+    "mode": "trem Rodalies R2 Sud",
+    "from": "Barcelona",
+    "changes": "Direto.",
+    "local": "A pé.",
+    "class": 1,
+    "why": "A praia de Garraf fica a 25 metros da parada de trem.",
+    "pending": [
+      "duração",
+      "preço",
+      "quais trens param em Garraf"
+    ],
+    "options": [
+      {
+        "from": "Barcelona (Sants, Passeig de Gràcia ou Estació de França)",
+        "line": "Rodalies R2 Sud",
+        "to": "Garraf ou Sitges",
+        "lastLeg": "Praia de Garraf a 25 m da parada; Balmins a pé desde o centro de Sitges",
+        "source": {
+          "from": "https://rodalies.gencat.cat/en/sobre-rodalies/linies-i-estacions/servei_rodalia_barcelona/r2s/index.html",
+          "line": "https://rodalies.gencat.cat/en/sobre-rodalies/linies-i-estacions/servei_rodalia_barcelona/r2s/index.html",
+          "to": "https://www.sitgesanytime.com/en/beaches/garraf-beach/",
+          "lastLeg": "https://www.sitgesanytime.com/en/beaches/garraf-beach/"
+        }
+      }
+    ]
+  },
+  "praias-do-maresme": {
+    "mode": "trem Rodalies R1",
+    "from": "Barcelona",
+    "changes": "Direto.",
+    "local": "A pé desde a estação.",
+    "class": 1,
+    "why": "A linha R1 para nas quatro vilas, junto à costa.",
+    "pending": [
+      "duração",
+      "preço",
+      "horários"
+    ],
+    "options": [
+      {
+        "from": "Barcelona (Plaça de Catalunya ou Arc de Triomf)",
+        "line": "Rodalies R1",
+        "to": "Vilassar de Mar, Canet de Mar, Sant Pol de Mar ou Calella",
+        "source": {
+          "from": "https://ca.wikipedia.org/wiki/L%C3%ADnia_R1_(Rodalia_de_Barcelona)",
+          "line": "https://rodalies.gencat.cat/en/sobre-rodalies/linies-i-estacions/servei_rodalia_barcelona/r1/index.html",
+          "to": "https://ca.wikipedia.org/wiki/L%C3%ADnia_R1_(Rodalia_de_Barcelona)"
+        }
+      }
+    ]
+  },
+  "mont-rebei": {
+    "changes": "Sem transporte público até La Masieta nem até Montfalcó nas fontes oficiais consultadas",
+    "class": 4,
+    "from": "Barcelona",
+    "local": "Trecho final sempre de carro, até La Masieta ou até Montfalcó",
+    "mode": "Carro",
+    "options": [
+      {
+        "from": "Barcelona",
+        "lastLeg": "Veículo próprio de Tremp até o congost, segundo o turismo oficial da Catalunha. Sem esse trecho, não se chega à trilha.",
+        "line": "Ônibus Alsina Graells em direção a Vielha, até Tremp",
+        "source": {
+          "from": "https://www.catalunya.com/ca/continguts/patrimoni-natural/reserva-natural-parcial-del-congost-de-mont-rebei-17-17004-9",
+          "lastLeg": "https://www.catalunya.com/ca/continguts/patrimoni-natural/reserva-natural-parcial-del-congost-de-mont-rebei-17-17004-9",
+          "line": "https://www.catalunya.com/ca/continguts/patrimoni-natural/reserva-natural-parcial-del-congost-de-mont-rebei-17-17004-9"
+        },
+        "to": null
+      },
+      {
+        "from": "Barcelona, de carro pela C-13 até Tremp",
+        "lastLeg": "Estacionamento pago com reserva, 8 € online ou 10 € no local, só nos dias do calendário oficial. Estrada entre Pont de Montanyana e La Masieta fechada na consulta.",
+        "line": "C-13, saída de Guàrdia de Noguera e LV-9124 por Sant Esteve de la Sarga e Alsamora",
+        "source": {
+          "from": "https://fundaciocatalunya-lapedrera.com/ca/espais-natura/congost-mont-rebei/reserva-aparcament",
+          "lastLeg": "https://fundaciocatalunya-lapedrera.com/ca/espais-natura/congost-mont-rebei/reserva-aparcament",
+          "line": "https://fundaciocatalunya-lapedrera.com/ca/espais-natura/congost-mont-rebei/reserva-aparcament"
+        },
+        "to": null
+      },
+      {
+        "from": "Barcelona, de carro até Viacamp",
+        "lastLeg": "Estacionamento gratuito em Montfalcó. Passarelas fechadas até novo aviso desde 7 de agosto de 2026, por isso esse acesso não completava a rota na consulta.",
+        "line": "Pista florestal de 15 km de Viacamp até Montfalcó",
+        "source": {
+          "from": "https://www.turismodearagon.com/ficha/congosto-de-mont-rebei/",
+          "lastLeg": "https://www.turismodearagon.com/ficha/congosto-de-mont-rebei/",
+          "line": "https://www.turismodearagon.com/ficha/congosto-de-mont-rebei/"
+        },
+        "to": null
+      }
+    ],
+    "pending": [
+      "Horários atuais do ônibus Barcelona e Tremp não confirmados em página oficial aberta",
+      "Táxi de Tremp ou de Pont de Montanyana até La Masieta não confirmado com operador e preço publicados",
+      "Transporte público até Viacamp e Montfalcó não confirmado"
+    ],
+    "why": "O turismo oficial da Catalunha indica ônibus da Alsina Graells em direção a Vielha até Tremp e diz que é preciso veículo próprio para chegar ao congost. La Terreta, em Tremp, fica a 188 km de Barcelona nessa mesma fonte. Para Montfalcó, o Turismo de Aragón indica pista florestal de 15 km desde Viacamp, sem transporte público confirmado. Bate-volta sem carro não é viável com o que foi confirmado. De carro, é um dia longo e funciona melhor como dia inteiro ou fim de semana."
+  },
+  "montsec": {
+    "changes": "Barcelona a Lleida-Pirineus de trem, depois FGC RL2 Lleida a La Pobla de Segur até Àger, ou ônibus Lleida e Balaguer a Àger em horários muito limitados não confirmados aqui.",
+    "class": 4,
+    "from": "Barcelona",
+    "local": "A estação de Àger fica a 9 km da vila e pode ser parada facultativa. O Parc Astronòmic fica a 3,5 km da vila e informa que não há transporte público até lá, só veículo particular ou ônibus contratado. O Tren dels Llacs é trem turístico sazonal da mesma linha Lleida a La Pobla e não resolve a chegada ao parque nem a volta da sessão noturna.",
+    "mode": "Carro recomendado. Sem carro, trem até Lleida e FGC ou ônibus esparso até Àger, sem ligação ao parque.",
+    "options": [
+      {
+        "from": "Barcelona",
+        "lastLeg": "Sem transporte público confirmado da estação à vila nem da vila ao Parc Astronòmic, a 3,5 km. Carro, táxi combinado ou ônibus contratado.",
+        "line": "Trem até Lleida-Pirineus e FGC RL2 até Àger",
+        "source": {
+          "from": "https://www.fgc.cat/en/tickets/lleida-la-pobla-tickets/",
+          "lastLeg": "https://parcastronomic.cat/es/prepara-tu-visita/preguntas-frecuentes/",
+          "line": "https://www.fgc.cat/en/tickets/lleida-la-pobla-tickets/"
+        },
+        "to": null
+      },
+      {
+        "from": "Barcelona",
+        "lastLeg": "O turismo oficial diz que o carro é a melhor opção para circular pelo município e pelas áreas naturais da serra.",
+        "line": "Carro até Àger e ao Parc Astronòmic",
+        "source": {
+          "from": "https://www.catalunya.com/en/continguts/territori/ager-2-1-250024",
+          "lastLeg": "https://parcastronomic.cat/es/prepara-tu-visita/preguntas-frecuentes/",
+          "line": "https://www.catalunya.com/en/continguts/territori/ager-2-1-250024"
+        },
+        "to": null
+      }
+    ],
+    "pending": [
+      "Horários atuais de ônibus ALSA Lleida, Balaguer e Àger não confirmados em fonte oficial aberta.",
+      "Estacionamento grátis ou pago em Àger e no Parc Astronòmic não confirmado.",
+      "Calendário e horários das sessões do parque por data não confirmados, conferir na compra."
+    ],
+    "why": "Bate-volta de Barcelona para a sessão noturna não funciona sem carro. Com pernoite e planejamento dá para chegar à vila sem carro, mas o trecho final ao parque continua sem transporte público."
+  },
+  "geoparc-origens": {
+    "mode": "ônibus ou trem até Tremp e carro na zona",
+    "from": "Barcelona",
+    "changes": "pelo menos 1 troca ou trecho local não confirmado",
+    "local": "carro muito recomendado para Orcau, Basturs, Covet e Gerri",
+    "class": 3,
+    "why": "A FGC confirma Tremp na linha Lleida a La Pobla de Segur e a Alsa publica linha de La Pobla de Segur a Barcelona passando por Tremp em serviço universitário, mas os sítios de dinossauros e Gerri ficam fora do eixo da estação e a rota oficial de Isona combina veículo e caminhada.",
+    "pending": [
+      "Horários e preços atuais da Alsa Barcelona a Tremp ou Isona não confirmados em página oficial aberta.",
+      "Horário de ônibus local Tremp a Isona e a Gerri de la Sal não confirmado.",
+      "Estacionamento gratuito ou pago em Isona, Tremp e Gerri não confirmado, salvo recomendação de estacionar no centro de Gerri."
+    ],
+    "options": [
+      {
+        "from": "Barcelona, Estació del Nord",
+        "line": "Alsa, linha La Pobla de Segur a Barcelona, serviço universitário publicado",
+        "to": null,
+        "lastLeg": "Trecho local até Isona, Orcau, Basturs e Gerri não confirmado, carro recomendado",
+        "source": {
+          "from": "https://www.alsa.es/universitarios/cataluna",
+          "line": "https://www.alsa.es/universitarios/cataluna",
+          "lastLeg": "https://www.geoparcorigens.cat/georutes/els-ultims-dinosaures-deuropa-2/"
+        }
+      },
+      {
+        "from": "Barcelona, com troca em Lleida Pirineus",
+        "line": "FGC RL2, Lleida a La Pobla de Segur",
+        "to": null,
+        "lastLeg": "Da estação de Tremp aos sítios, trecho local não confirmado, carro recomendado",
+        "source": {
+          "from": "https://www.fgc.cat/es/red-fgc/linea-lleida-la-pobla/rl2-lleida-la-pobla/",
+          "line": "https://www.fgc.cat/es/red-fgc/linea-lleida-la-pobla/rl2-lleida-la-pobla/",
+          "lastLeg": "https://www.geoparcorigens.cat/georutes/els-ultims-dinosaures-deuropa-2/"
+        }
+      }
+    ]
+  },
+  "noguera-pallaresa": {
+    "changes": "sem troca no ônibus direto citado, horário e frequência não confirmados em fonte oficial nesta consulta",
+    "class": 3,
+    "from": "Barcelona",
+    "local": "a pé em Sort, estrada C-13 para Rialp e Llavorsí",
+    "mode": "ônibus direto Barcelona Nord a Sort, com carro recomendado para Rialp, Llavorsí e Collegats",
+    "options": [
+      {
+        "from": "Barcelona Nord",
+        "lastLeg": "a pé pelo centro de Sort, distância da parada não confirmada",
+        "line": "Alsa para Sort, Rialp e Llavorsí, linha a confirmar no site da Alsa",
+        "source": {
+          "from": "https://www.alsa.com/en/bus-stations/barcelona-nord-station",
+          "lastLeg": "https://turisme.sort.cat/fitxes/sort/",
+          "line": "https://arribo.cat/es/linea/interurba/704"
+        },
+        "to": null
+      }
+    ],
+    "pending": [
+      "Horário, frequência, duração e preço oficiais do ônibus Alsa Barcelona a Sort não confirmados em página oficial aberta.",
+      "Estacionamento gratuito ou pago em Sort, Rialp e Llavorsí não confirmado.",
+      "Distância a pé da parada de ônibus de Sort até o centro e até bases de rafting não confirmada."
+    ],
+    "why": "Dá para chegar a Sort sem carro de ônibus, mas ligar vilas, base de rafting e garganta no mesmo fim de semana fica bem mais simples de carro. Bate-volta não é recomendado pelo deslocamento longo, e estacionamento gratuito ou pago não foi confirmado."
+  },
+  "montsant": {
+    "mode": "Ônibus até Cornudella ou trem até Marçà-Falset, com trecho final incerto, carro muito recomendado",
+    "from": "Barcelona",
+    "changes": "Pelo menos uma troca ou trecho final não confirmado",
+    "local": "Cornudella de Montsant, La Morera de Montsant e Escaladei não têm ligação simples confirmada para bate e volta",
+    "class": 3,
+    "why": "O turismo oficial do Priorat lista ônibus Plana de Barcelona a Cornudella e de Reus a Cornudella e La Morera, mas horários, dias e volta no mesmo dia não foram confirmados nesta consulta. Sem carro, o risco é ficar sem ligação prática entre Cornudella, Escaladei, La Morera e Albarca.",
+    "pending": [
+      "Horários e dias atuais dos ônibus Plana Barcelona a Cornudella e Reus a La Morera",
+      "Trecho final de Cornudella a Escaladei, La Morera e Albarca sem carro",
+      "Tempo total porta a porta desde Barcelona",
+      "Estacionamento grátis ou pago nas vilas"
+    ],
+    "options": [
+      {
+        "from": "Barcelona",
+        "line": "Plana Barcelona a Cornudella e La Granadella",
+        "to": null,
+        "lastLeg": "De Cornudella a Escaladei, La Morera ou Albarca não confirmado sem carro",
+        "source": {
+          "from": "https://www.turismepriorat.org/ca/transports",
+          "line": "https://www.turismepriorat.org/ca/transports",
+          "lastLeg": "https://www.turismepriorat.org/ca/transports"
+        }
+      },
+      {
+        "from": "Reus",
+        "line": "Plana Reus a Cornudella e La Morera de Montsant",
+        "to": null,
+        "lastLeg": "Chegar a Reus desde Barcelona e voltar no mesmo dia não confirmado",
+        "source": {
+          "from": "https://www.turismepriorat.org/ca/transports",
+          "line": "https://www.turismepriorat.org/ca/transports",
+          "lastLeg": "https://www.turismepriorat.org/ca/transports"
+        }
+      },
+      {
+        "from": "Barcelona",
+        "line": "Trem até a estação Marçà-Falset e ônibus até Falset",
+        "to": null,
+        "lastLeg": "De Falset a Escaladei, La Morera ou Albarca não confirmado sem carro",
+        "source": {
+          "from": "https://www.turismepriorat.org/ca/transports",
+          "line": "https://www.turismepriorat.org/ca/transports",
+          "lastLeg": "https://www.turismepriorat.org/ca/transports"
+        }
+      }
+    ]
+  },
+  "siurana": {
+    "changes": 0,
+    "class": 4,
+    "from": "Barcelona",
+    "local": "De Cornudella, o PR-C 7 chega a Siurana aos 4,82 km, em 1 h 30 segundo a FEEC. De carro, o acesso é pela C-242 até Cornudella e depois pela estrada de Siurana, com estacionamento pago de 3 € por dia.",
+    "mode": "Ônibus até Cornudella de Montsant e caminhada, ou carro até o estacionamento autorizado de Siurana",
+    "options": [
+      {
+        "from": "Barcelona",
+        "lastLeg": "A pé pelo PR-C 7 por 4,82 km até Siurana, 1 h 30 segundo a FEEC",
+        "line": "Plana, Barcelona a Cornudella e La Granadella",
+        "source": {
+          "from": "https://www.turismepriorat.org/ca/transports",
+          "lastLeg": "https://senders.feec.cat/etapa/pr-c-7/",
+          "line": "https://www.turismepriorat.org/ca/transports"
+        },
+        "to": null
+      }
+    ],
+    "pending": [
+      "Horários atuais da Plana entre Barcelona e Cornudella de Montsant e possibilidade de bate-volta no mesmo dia.",
+      "Tempo total de Barcelona a Siurana sem carro e de carro, não confirmado em fonte oficial aberta.",
+      "Se existe algum serviço regular ou sob demanda de Cornudella até a vila de Siurana fora de datas especiais."
+    ],
+    "why": "Há ônibus direto de Barcelona a Cornudella pela linha da Plana para La Granadella, mas não foi confirmado ônibus regular até a vila de Siurana. O último trecho confirmado é a pé, longo e em subida, e horários de ida e volta no mesmo dia precisam ser conferidos com a operadora."
+  },
+  "prades": {
+    "mode": "trem até Reus e ônibus, ou ônibus de longa rota, com horários a confirmar",
+    "from": "Barcelona",
+    "changes": "Pelo menos 1 troca se usar trem até Reus e depois ônibus, troca não confirmada em fonte oficial aberta",
+    "local": "Parada em Prades e distância a pé até a Plaça Major não confirmadas em fonte oficial aberta",
+    "class": 4,
+    "why": "A Rodalies confirma a linha R15 Barcelona Estació de França, Reus e Riba-roja d'Ebre. Uma página municipal de Vila-seca, de 2022, lista rotas de ônibus de Barcelona e Tarragona passando por Reus, Alforja, Cornudella, Albarca e Prades. Horários atuais, parada exata, tempo total e volta no mesmo dia não foram confirmados nas páginas oficiais abertas, por isso bate-volta sem carro não deve ser prometido.",
+    "pending": [
+      "Confirmar linha atual, horários de ida e volta, parada em Prades, tempo de viagem, preço e funcionamento em fins de semana e feriados na Empresa Plana e na Rodalies. Estacionamento em Prades também não confirmado em fonte oficial aberta."
+    ],
+    "options": [
+      {
+        "from": "Barcelona Estació de França",
+        "line": "R15 Rodalies até Reus, depois ônibus a confirmar",
+        "to": "Prades",
+        "lastLeg": "Ônibus de Reus a Prades, horário e parada não confirmados",
+        "source": {
+          "from": "https://rodalies.gencat.cat/ca/sobre-rodalies/linies-i-estacions/servei_regionals/",
+          "line": "https://rodalies.gencat.cat/ca/sobre-rodalies/linies-i-estacions/servei_regionals/",
+          "to": "https://rodalies.gencat.cat/ca/sobre-rodalies/linies-i-estacions/servei_regionals/",
+          "lastLeg": "https://rodalies.gencat.cat/ca/sobre-rodalies/linies-i-estacions/servei_regionals/"
+        }
+      },
+      {
+        "from": "Barcelona ou Tarragona",
+        "line": "Ônibus por Reus, Alforja, Cornudella e Albarca, rota listada em 2022",
+        "to": "Prades",
+        "lastLeg": "Descer em Prades, parada exata não confirmada",
+        "source": {
+          "from": "https://vila-seca.cat/es/blog/accessos-amb-autobus",
+          "line": "https://vila-seca.cat/es/blog/accessos-amb-autobus",
+          "to": "https://vila-seca.cat/es/blog/accessos-amb-autobus",
+          "lastLeg": "https://vila-seca.cat/es/blog/accessos-amb-autobus"
+        }
+      }
+    ]
+  },
+  "els-ports": {
+    "mode": "trem e ônibus até as vilas, carro para os pontos do parque",
+    "from": "Barcelona",
+    "changes": "Trem R16 até Tortosa. Depois ônibus L1 até Roquetes ou ônibus interurbano até Horta de Sant Joan e Arnes, com horários a conferir. Para mirante do Caro, la Franqueta e áreas de lazer, o acesso descrito pelo parque é por estrada.",
+    "local": "Estação de Tortosa para o trem. Em Tortosa, a linha L1 liga o centro a Jesús e Roquetes. O centro de visitantes do Baix Ebre fica em Roquetes, na Av. Val de Zafán. Distância a pé da estação ao centro de visitantes não confirmada nesta ficha.",
+    "class": 3,
+    "why": "O trem resolve Barcelona a Tortosa e há ônibus para vilas de entrada, mas os pontos principais ficam em estradas de montanha fora das vilas. O parque descreve o mirante do Caro com estacionamento a poucos metros e la Franqueta a 9,5 km de caminho asfaltado desde Horta de Sant Joan. A HIFE também anuncia ônibus regular entre Valderrobres, Arnes, Horta de Sant Joan, Prat de Comte e Tortosa, com horários a confirmar.",
+    "pending": [
+      "Horários atuais do ônibus Tortosa a Horta de Sant Joan e Arnes não confirmados em página oficial aberta.",
+      "Distância e tempo a pé entre estação de Tortosa, parada do L1 e centro de visitantes de Roquetes não confirmados.",
+      "Preço do trem R16 não confirmado.",
+      "Não foi confirmado ônibus regular até o mirante do Caro ou até la Franqueta."
+    ],
+    "options": [
+      {
+        "from": "Barcelona Estació de França",
+        "line": "R16 Rodalies até Tortosa",
+        "to": null,
+        "source": {
+          "from": "https://rodalies.gencat.cat/ca/linies_estacions_i_trens",
+          "line": "https://rodalies.gencat.cat/ca/linies_estacions_i_trens"
+        }
+      },
+      {
+        "from": "Tortosa",
+        "line": "Ônibus L1 (HIFE)",
+        "to": "Roquetes",
+        "source": {
+          "from": "https://www.hife.es/servicios-urbanos/tortosa",
+          "line": "https://www.hife.es/servicios-urbanos/tortosa",
+          "to": "https://www.hife.es/servicios-urbanos/tortosa"
+        }
+      },
+      {
+        "from": "Roquetes",
+        "line": "De carro pela T-342, em direção a Els Reguers, até o cume do Caro",
+        "to": "Mirante do Mont Caro",
+        "source": {
+          "from": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/zona-caro-alfara-roquetes-tortosa/",
+          "line": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/zona-caro-alfara-roquetes-tortosa/",
+          "to": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/zona-caro-alfara-roquetes-tortosa/"
+        }
+      }
+    ]
+  },
+  "estrets-arnes": {
+    "changes": "Sem ligação direta confirmada desde Barcelona. Há ônibus da HIFE entre Arnes, Gandesa e Tortosa, mas o último trecho até Biarnets, Lliberós, Franqueta ou Toll del Vidre não tem transporte público confirmado nas fontes consultadas.",
+    "class": 3,
+    "from": "Barcelona",
+    "local": "Acessos por pista até estacionamentos regulados. Da Franqueta são 9,5 km desde a T-330 em Horta de Sant Joan. Estacionar nos caminhos de acesso é proibido.",
+    "mode": "Carro recomendado, com ônibus regional até Arnes ou Horta de Sant Joan como alternativa parcial",
+    "options": [
+      {
+        "from": "Barcelona",
+        "lastLeg": "De Arnes até Biarnets ou Toll del Vidre, último trecho sem transporte público confirmado.",
+        "line": "Combinação não confirmada até Tortosa ou Gandesa, depois ônibus HIFE para Arnes",
+        "source": {
+          "from": "https://govern.cat/gov/notes-premsa/732152/el-departament-millora-la-connexio-en-bus-entre-gandesa-i-municipis-de-la-terra-alta",
+          "lastLeg": "https://parcsnaturals.gencat.cat/ca/detalls/Article/Regulacio-dactivitats",
+          "line": "https://www.hife.es/media/resources/85/86/horaris-clic-esp-1731074963-67964.pdf"
+        },
+        "to": null
+      },
+      {
+        "from": "Horta de Sant Joan, T-330",
+        "lastLeg": "9,5 km até a área da Franqueta, depois trilha a pé pelo rio Estrets.",
+        "line": "Pista asfaltada para Els Ports até a Franqueta",
+        "source": {
+          "from": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan/",
+          "lastLeg": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan/",
+          "line": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan/"
+        },
+        "to": null
+      }
+    ],
+    "pending": [
+      "Horários e tempos atuais Barcelona até Tortosa, Gandesa, Arnes e Horta de Sant Joan não confirmados em página oficial aberta.",
+      "Distância e tempo a pé desde a parada de Arnes até Biarnets e até o Toll del Vidre não confirmados.",
+      "Valor atual do estacionamento em Arnes e em Lliberós não confirmado."
+    ],
+    "why": "É destino de parque natural com acessos por pista e estacionamento regulado na temporada. Sem carro, a combinação desde Barcelona fica longa, com trocas e um último trecho a pé não confirmado em distância e tempo."
+  },
+  "terra-alta": {
+    "mode": "Ônibus direto Barcelona Gandesa e ônibus local, ou carro",
+    "from": "Barcelona",
+    "changes": "Há ônibus Hife de Barcelona, na rua Numància junto ao Illa Diagonal, até a estação de ônibus de Gandesa, com poucas saídas por dia. Em Gandesa, troque para a linha local TA2, que liga Gandesa, Bot, Horta de Sant Joan e Arnes, ou para a TA1, de Gandesa a Pinell de Brai e Prat de Comte. Confira horários do dia exato, porque há serviços a demanda e mudanças em feriados.",
+    "local": "Bot é o ponto mais simples sem carro, porque a estação da Via Verda fica dentro da vila. Horta fica a 2 km da sua estação antiga e Pinell de Brai a cerca de 6 km da estação. Para a Fontcalda não foi confirmado ônibus até o santuário. O acesso confirmado é pela Via Verda, com trecho adaptado de 5 km desde Bot, ou por estrada desde Gandesa. Estacionamento e preço junto às estações não confirmados.",
+    "class": 3,
+    "why": "Dá para ir sem carro, mas são duas pernas de ônibus, poucas saídas e distâncias reais entre estação e vila. Bate-volta desde Barcelona fica apertado e só deve ser tentado com horários conferidos e trecho curto, como Bot Fontcalda. Fim de semana é o formato seguro.",
+    "pending": [
+      "Preço e duração oficial atual do ônibus Barcelona Gandesa.",
+      "Horários locais exatos em fim de semana e feriado.",
+      "Estacionamento junto às estações e ao santuário da Fontcalda."
+    ],
+    "options": [
+      {
+        "from": "Barcelona, rua Numància Illa Diagonal",
+        "line": "Ônibus Hife Barcelona Gandesa",
+        "to": null,
+        "lastLeg": "Troca em Gandesa para ônibus local TA2 ou TA1.",
+        "source": {
+          "from": "https://mou.cat/en/linies/bus/bus-gen-42725/barcelona-gandesa/",
+          "line": "https://mou.cat/en/linies/bus/bus-gen-42725/barcelona-gandesa/",
+          "lastLeg": "https://www.hife.es/media/resources/85/86/horaris-clic-esp-1731074963-67964.pdf"
+        }
+      },
+      {
+        "from": "Gandesa",
+        "line": "TA2 Gandesa Bot Horta de Sant Joan Arnes",
+        "to": null,
+        "lastLeg": "Em Bot, a Via Verda passa junto à vila. Em Horta, são 2 km entre vila e estação antiga.",
+        "source": {
+          "from": "https://www.hife.es/media/resources/85/86/horaris-clic-esp-1731074963-67964.pdf",
+          "line": "https://www.hife.es/media/resources/85/86/horaris-clic-esp-1731074963-67964.pdf",
+          "lastLeg": "https://terresdelebre.travel/sites/terres/files/via_verde_es.pdf"
+        }
+      },
+      {
+        "from": "Gandesa",
+        "line": "TA1 Gandesa Pinell de Brai Prat de Comte",
+        "to": null,
+        "lastLeg": "A vila de Pinell fica a cerca de 6 km da estação da Via Verda.",
+        "source": {
+          "from": "https://www.hife.es/media/resources/85/86/horaris-clic-esp-1731074963-67964.pdf",
+          "line": "https://www.hife.es/media/resources/85/86/horaris-clic-esp-1731074963-67964.pdf",
+          "lastLeg": "https://turismehortadesantjoan.cat/es/via-verde"
+        }
+      }
+    ]
+  },
+  "delta-de-lebre": {
+    "mode": "carro (ou trem até L'Aldea e ônibus)",
+    "from": "Barcelona",
+    "changes": "Trem R16 até L'Aldea-Amposta-Tortosa e ônibus para Deltebre ou Riumar.",
+    "local": "Distâncias grandes entre os pontos; carro ou bicicleta.",
+    "class": 3,
+    "why": "Há ligação até as vilas do delta, mas praias, lagoas e farol ficam espalhados e mal servidos.",
+    "pending": [
+      "horários",
+      "preço das passagens",
+      "duração da viagem"
+    ],
+    "options": [
+      {
+        "from": "Barcelona (Estació de França, via Tarragona)",
+        "line": "Trem R16 até L'Aldea-Amposta-Tortosa",
+        "via": "De L'Aldea, ônibus da linha Tortosa–Riumar",
+        "to": null,
+        "source": {
+          "from": "https://ca.wikipedia.org/wiki/L%C3%ADnia_R16",
+          "line": "https://ca.wikipedia.org/wiki/L%C3%ADnia_R16",
+          "via": "https://deltebre.cat/wordpress/wp-content/uploads/2024/07/Horaris-Bus-Tortosa-Riumar.pdf"
+        }
+      },
+      {
+        "from": "Barcelona (Numància, Palau Reial ou aeroporto T1)",
+        "line": "Ônibus Hife Barcelona–Terres de l'Ebre até Amposta ou La Ràpita (fins de semana e feriados)",
+        "to": null,
+        "source": {
+          "from": "https://www.hife.es/banner/nuevo-servicio-los-sabados-terres-de-lebre-barcelona-terres-de-lebre",
+          "line": "https://www.hife.es/banner/nuevo-servicio-los-sabados-terres-de-lebre-barcelona-terres-de-lebre"
+        }
+      }
+    ]
+  },
+  "bosc-de-la-marquesa": {
+    "mode": "Trem regional, ônibus local e caminhada",
+    "from": "Barcelona",
+    "changes": "Uma troca em Tarragona, do trem para o ônibus EMT, e depois caminhada.",
+    "local": "Ônibus EMT até Platja Llarga ou La Móra. A linha L12 passa por Platja Llarga e segue até La Móra, segundo a norma da EMT. De Platja Llarga são 3 km a pé até Cala Fonda e 4 km até Platja de Becs.",
+    "class": 3,
+    "why": "Dá para ir sem carro, mas o último trecho é uma caminhada longa e as calas não têm serviços. O bate-volta de Barcelona pede sair cedo e conferir a volta.",
+    "pending": [
+      "Horários e preços do trem e do ônibus no dia da visita",
+      "Parada EMT mais prática perto da estação de Tarragona",
+      "Distância e tempo oficiais de La Móra até Cala Fonda",
+      "Linhas atuais após a nova rede EMT de dezembro de 2026"
+    ],
+    "options": [
+      {
+        "from": "Barcelona Estació de França, Passeig de Gràcia ou Sants",
+        "line": "R16 de Rodalies até Tarragona, depois ônibus EMT L12 até Platja Llarga",
+        "to": null,
+        "lastLeg": "Caminhada de 3 km de Platja Llarga até Cala Fonda, em direção leste.",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/pdf/horaris/R16-R17.pdf",
+          "line": "http://emtanemambtu.cat/wp-content/uploads/2025/11/Transport-public-Tarragona.pdf?iphone=true",
+          "lastLeg": "https://www.tarragona.cat/neteja-i-medi-ambient/platges-tarragona/platges/platja-cala-fonda"
+        }
+      },
+      {
+        "from": "Barcelona Estació de França, Passeig de Gràcia ou Sants",
+        "line": "R16 de Rodalies até Tarragona, depois ônibus EMT L12 até La Móra",
+        "to": null,
+        "lastLeg": "Acesso a pé pela zona de Platja de la Móra. Distância e tempo oficiais não confirmados.",
+        "source": {
+          "from": "https://rodalies.gencat.cat/web/.content/pdf/horaris/R16-R17.pdf",
+          "line": "http://emtanemambtu.cat/wp-content/uploads/2025/11/Transport-public-Tarragona.pdf?iphone=true",
+          "lastLeg": "https://catalunyaturisme.cat/cala-waikiki/"
         }
       }
     ]

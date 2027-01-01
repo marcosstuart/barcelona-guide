@@ -1,0 +1,111 @@
+{
+  "items": [
+    {
+      "name": "Mirador de Gresolet",
+      "photo": "sight-pedraforca-mirador-gresolet",
+      "see": 0,
+      "sources": [
+        {
+          "name": "Mirador del Pedraforca, Generalitat",
+          "url": "https://parcsnaturals.gencat.cat/es/detalls/Article/mirador_del_pedraforca"
+        },
+        {
+          "name": "Rota oficial pelo refúgio Lluís Estasen",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/gaudeix_del_parc/equipaments-i-itineraris/itinerari/a-peu/22.PNCM-PEDRAFORCA-PEL-REFUGI-LLUIS-ESTASEN-cast.pdf"
+        }
+      ],
+      "text": [
+        "O Mirador de Gresolet fica na encosta do Pedraforca e oferece uma vista ampla da montanha e do vale de Gresolet. É uma das maneiras mais simples de conhecer a paisagem sem fazer uma trilha longa.",
+        "O acesso ao mirante inclui uma passarela de madeira adaptada. A ficha oficial informa uma passarela de 60 metros e estacionamento adaptado para dois veículos. O estacionamento geral indicado para a ascensão tem 25 vagas e é gratuito."
+      ]
+    },
+    {
+      "name": "Refugi Lluís Estasen",
+      "photo": null,
+      "see": 1,
+      "sources": [
+        {
+          "name": "Refugi Lluís Estasen, FEEC",
+          "url": "https://www.feec.cat/fem-muntanya/refugis/refugi/refugi-lluis-estasen-pedraforca/"
+        }
+      ],
+      "text": [
+        "O refúgio fica na Jaça dels Prats, aos pés do Pedraforca, a 1.675 metros de altitude. É um ponto tradicional para caminhantes, escaladores e pessoas que fazem travessias pelo maciço.",
+        "A FEEC informa capacidade para 35 pessoas e serviços como camas, refeições, bebidas, banheiros e duchas com água quente. O acesso a pé a partir do Mirador de Gresolet leva cerca de 15 minutos. Os serviços dependem da presença da equipe de guarda."
+      ]
+    },
+    {
+      "name": "Saldes",
+      "photo": "sight-pedraforca-saldes",
+      "see": 2,
+      "sources": [
+        {
+          "name": "Mirador del Pedraforca, como chegar",
+          "url": "https://parcsnaturals.gencat.cat/es/detalls/Article/mirador_del_pedraforca"
+        },
+        {
+          "name": "Condições de acesso ao maciço",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/massis_del_pedraforca/gaudeix_del_parc/guia_de_visita/publicacions_informatives/02_informacio_general_pnin/pedraforca_cat.pdf"
+        }
+      ],
+      "text": [
+        "Saldes fica na vertente oriental do maciço e é uma das principais bases para visitar o Pedraforca. A vila oferece acesso rodoviário ao Mirador de Gresolet e ao refúgio Lluís Estasen.",
+        "A estrada B-400 é a principal via de acesso à localidade. A partir de Saldes, uma estrada local sinalizada segue até o estacionamento do mirante."
+      ]
+    },
+    {
+      "name": "Gósol",
+      "photo": null,
+      "see": 3,
+      "sources": [
+        {
+          "name": "Trilhas oficiais do Pedraforca",
+          "url": "https://parcsnaturals.gencat.cat/es/xarxa-de-parcs/pedraforca/gaudeix-del-paratge/equipaments-i-itineraris/itineraris/senders-de-la-feec/senders-de-petit-recorregut-pr/index.html"
+        }
+      ],
+      "text": [
+        "Gósol fica na vertente ocidental do Pedraforca e também serve como ponto de partida para percursos ao redor do maciço. A localidade aparece entre os pontos de início possíveis para a rota Pedraforca 360°.",
+        "É uma alternativa para quem deseja conhecer o outro lado da montanha e combinar a caminhada com uma visita à vila. A ligação de transporte público até os inícios das trilhas não foi confirmada."
+      ]
+    },
+    {
+      "name": "Pedraforca 360°",
+      "photo": null,
+      "see": 4,
+      "sources": [
+        {
+          "name": "Plano-guia oficial do Parque Natural do Cadí-Moixeró",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/el-parc/mapa_parc/AAFF_PLANOL_GUIA_CADI_GEN_26_MOB_ACCESSIBLE_ES_PDFA.pdf"
+        },
+        {
+          "name": "Trilhas PR do Pedraforca",
+          "url": "https://parcsnaturals.gencat.cat/es/xarxa-de-parcs/pedraforca/gaudeix-del-paratge/equipaments-i-itineraris/itineraris/senders-de-la-feec/senders-de-petit-recorregut-pr/index.html"
+        }
+      ],
+      "text": [
+        "A Pedraforca 360° é uma trilha circular que contorna o maciço e permite observar diferentes faces da montanha. A rota pode começar em Gósol, Saldes ou no refúgio Lluís Estasen, conforme a variante escolhida.",
+        "A ficha oficial do parque indica 16,5 km, desnível de 670 metros e duração estimada de 5 horas e 15 minutos. A classificação oficial é muito exigente. Não é um passeio familiar."
+      ]
+    },
+    {
+      "name": "Pollegó Superior",
+      "photo": null,
+      "see": 5,
+      "sources": [
+        {
+          "name": "Ascensão oficial ao Pollegó Superior",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/gaudeix_del_parc/equipaments-i-itineraris/itinerari/a-peu/22.PNCM-PEDRAFORCA-PEL-REFUGI-LLUIS-ESTASEN-cast.pdf"
+        },
+        {
+          "name": "FEEC: Refugi Lluís Estasen",
+          "url": "https://www.feec.cat/fem-muntanya/refugis/refugi/refugi-lluis-estasen-pedraforca/"
+        }
+      ],
+      "text": [
+        "O Pollegó Superior é o cume mais alto do Pedraforca e a ascensão clássica começa no estacionamento do Mirador de Gresolet. O percurso passa pelo refúgio Lluís Estasen e pelo coll del Verdet.",
+        "A subida inclui trepadas na canal do Verdet e progressão com as mãos. A descida segue em direção à Enforcadura. A ficha oficial informa que hoje é proibido descer pela tartera de Saldes: siga o caminho sinalizado à direita dela, sob o Pollegó Inferior. A ficha oficial classifica a rota como muito exigente, com passos equipados. Não é um passeio para família nem para caminhantes sem experiência."
+      ]
+    }
+  ],
+  "place": "pedraforca"
+}

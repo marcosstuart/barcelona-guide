@@ -1,0 +1,99 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Um dia",
+      "s": "Meio dia para uma só vila",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Praias grátis",
+      "s": "O trem é pago à parte",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Trem R1 direto",
+      "s": "Para nas quatro vilas, junto à costa",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Sem reserva",
+      "s": "O guia não achou exigência",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira a R1 no site da Rodalies e a bandeira da praia."
+    },
+    {
+      "r": "Melhor hora",
+      "t": "No verão, vá cedo. Fora dele, o passeio pelas vilas continua valendo."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Canet e Calella têm areia longa e estação perto. Fique na área com salva-vidas."
+    },
+    {
+      "r": "Atenção",
+      "t": "Em Sant Pol é proibido fumar nas praias. Cruze a linha do trem só pelas passagens."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "A mais próxima de Barcelona das quatro, com praia e arquitetura no passeio.",
+      "meta": "Meio dia · praia e passeio"
+    },
+    {
+      "um": "Faixa de areia comprida e plana bem diante da estação de trem.",
+      "meta": "Estação em frente à praia"
+    },
+    {
+      "um": "A casa de família do arquiteto do Palau de la Música, hoje museu.",
+      "meta": "Confirme horário e preço antes",
+      "avisos": [
+        "Fechado às segundas",
+        "Fecha em 1º e 6 de janeiro"
+      ]
+    },
+    {
+      "um": "Vila de ruas estreitas e casas brancas, com várias praias pequenas e médias.",
+      "meta": "Um dia · várias praias",
+      "avisos": [
+        "Proibido fumar na areia",
+        "Nem todas têm salva-vidas"
+      ]
+    },
+    {
+      "um": "Areia longa no centro e pequenas enseadas rochosas no lado do cabo.",
+      "meta": "Praia Gran: 1.388 m"
+    },
+    {
+      "um": "Farol de 1859 num promontório, com centro de interpretação.",
+      "meta": "Subida curta desde a cidade",
+      "avisos": [
+        "Confirme o horário do centro"
+      ]
+    }
+  ],
+  "precos": [
+    {
+      "o": "Acesso às praias",
+      "v": "grátis"
+    },
+    {
+      "o": "Trem R1",
+      "v": "—",
+      "n": "o guia não tem o preço"
+    },
+    {
+      "o": "Casa museu e farol",
+      "v": "—",
+      "n": "o guia não tem o preço"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Um ou dois dias",
+      "s": "Escolha um lado da serra por dia",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Castelo 10 €",
+      "s": "Dólmens e trilhas são grátis",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Não recomendado",
+      "s": "Há trem até Vilajuïga, sem ligação confirmada",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "O castelo",
+      "s": "Visita guiada com reserva obrigatória",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Reserve o castelo e veja se o centro de tartarugas está aberto: fecha de 1º de novembro a 20 de março."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Um dia para Espolla, tartarugas e Sant Quirze; outro para Requesens e o Faig de la Pedra."
+    },
+    {
+      "r": "Com crianças",
+      "t": "O centro de tartarugas e os dólmens curtos funcionam bem. Não se aproxime do gado solto."
+    },
+    {
+      "r": "Atenção",
+      "t": "Alto risco de incêndio: é proibido fazer fogo. Não toque nem leve tartarugas."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "Túmulos de pedra pré-históricos entre vinhas, ao pé da serra.",
+      "meta": "Comece pelo centro de informação de Espolla"
+    },
+    {
+      "um": "O lugar certo para ver a tartaruga da serra sem perturbar a natureza.",
+      "meta": "Vá de manhã, quando elas estão mais ativas",
+      "avisos": [
+        "Fechado de novembro a 20 de março"
+      ]
+    },
+    {
+      "um": "Castelo em três recintos no meio da floresta, visitado só com guia.",
+      "meta": "Visita guiada de cerca de 75 minutos",
+      "avisos": [
+        "Reserve antes",
+        "Acesso por pista de terra"
+      ]
+    },
+    {
+      "um": "Igreja românica e ruínas monásticas num vale isolado.",
+      "meta": "Rabós, vale de Sant Quirze",
+      "avisos": [
+        "Horário não confirmado"
+      ]
+    },
+    {
+      "um": "Trilha oficial que junta dólmens, floresta e o núcleo de Requesens.",
+      "meta": "5,2 km de ida · cerca de 2 horas",
+      "ir": "trilhas"
+    },
+    {
+      "um": "Uma faia gigante que carrega uma pedra de granito no tronco.",
+      "meta": "Circular de 9 km · cerca de 3 horas",
+      "avisos": [
+        "Alto risco de incêndio: sem fogo"
+      ],
+      "ir": "trilhas"
+    }
+  ],
+  "precos": [
+    {
+      "o": "Castelo de Requesens, adulto",
+      "v": "10 €"
+    },
+    {
+      "o": "Castelo, de 8 a 12 anos",
+      "v": "5 €"
+    },
+    {
+      "o": "Centro de tartarugas",
+      "v": "grátis",
+      "n": "famílias; confirme"
+    },
+    {
+      "o": "Sant Quirze de Colera",
+      "v": "—",
+      "n": "o guia não tem o preço"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "place": "sant-llorenc-del-munt",
+  "items": [
+    {
+      "see": 0,
+      "name": "La Mola",
+      "photo": "sight-sant-llorenc-del-munt-mola",
+      "text": [
+        "Com 1.103 metros, La Mola é o teto do parque e do Vallès Occidental. É um bloco de conglomerado, rocha feita de seixos cimentados, com arenitos e argilitos.",
+        "Não há estrada até o alto. Dá para subir do Coll d'Estenalles, de Can Robert ou pelo Camí dels Monjos, a partir de Matadepera. Conte meio dia e leve água e comida."
+      ],
+      "sources": [
+        {
+          "name": "Parc Natural de Sant Llorenç del Munt: La Mola",
+          "url": "https://parcs.diba.cat/web/santllorenc/la-mola"
+        },
+        {
+          "name": "Viquipèdia em catalão: La Mola",
+          "url": "https://ca.wikipedia.org/wiki/La_Mola_(Vall%C3%A8s_Occidental)"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Mosteiro de Sant Llorenç del Munt",
+      "photo": "sight-sant-llorenc-del-munt-mosteiro",
+      "text": [
+        "As igrejas do cume aparecem em documento de 947 e o mosteiro beneditino se tornou independente no começo do século XI. A igreja e a galilé são o que resta do conjunto original; o restante foi reconstruído nos séculos XIX e XX.",
+        "O antigo restaurante encerrou a concessão em janeiro de 2024 e não volta. A Diputació preparou no lugar uma exposição permanente e um mirante, e o recinto foi reaberto num dia 16 de julho, segundo aviso do parque.",
+        "Os horários publicados divergem. A informação mais detalhada, de 2025, fala em 10h às 16h no outono e inverno e 9h às 19h na primavera e verão."
+      ],
+      "sources": [
+        {
+          "name": "Parc Natural: monastério de Sant Llorenç del Munt",
+          "url": "https://parcs.diba.cat/en/web/santllorenc/detall/-/contingut/215256/monestir-de-sant-llorenc-del-munt"
+        },
+        {
+          "name": "Parc Natural de Sant Llorenç del Munt: La Mola",
+          "url": "https://parcs.diba.cat/web/santllorenc/la-mola"
+        },
+        {
+          "name": "Diputació de Barcelona: a Mola um ano depois do fim do restaurante (2025)",
+          "url": "https://parcs.diba.cat/ca/web/l-informatiu/-/sant-lloren%C3%A7-la-diputacio-de-barcelona-garanteix-l-acces-sostenible-i-per-a-tothom-al-conjunt-monumental-del-monestir-de-sant-lloren%C3%A7-del-munt"
+        },
+        {
+          "name": "Viquipèdia em catalão: monastério de Sant Llorenç del Munt",
+          "url": "https://ca.wikipedia.org/wiki/Monestir_de_Sant_Lloren%C3%A7_del_Munt"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Coll d'Estenalles",
+      "photo": null,
+      "text": [
+        "É no Coll d'Estenalles que a serra de Sant Llorenç encontra a serra de l'Obac. Ali fica o centro de informação, de onde sai a trilha sinalizada SL-C 54 para La Mola, com 5,8 km de ida.",
+        "O ônibus M11, de Terrassa, para aqui. Quem vai de carro deve usar as áreas de estacionamento do parque. O guia não confirmou se há cobrança."
+      ],
+      "sources": [
+        {
+          "name": "Parc Natural: situação e acessos",
+          "url": "https://parcs.diba.cat/en/web/santllorenc/com-s-hi-arriba"
+        },
+        {
+          "name": "Parc Natural: transporte público integrado",
+          "url": "https://parcs.diba.cat/web/santllorenc/transport-public-integrat"
+        },
+        {
+          "name": "Diputació de Barcelona: SL-C 54",
+          "url": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/sl-c-54-a-la-mola-des-del-coll-d-estenalles"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Serra de l'Obac",
+      "photo": null,
+      "text": [
+        "O parque natural é formado por duas serras unidas no Coll d'Estenalles: Sant Llorenç del Munt e l'Obac. Muita gente sobe só à Mola e deixa esta parte mais livre.",
+        "A linha M12, de Terrassa a Castellbell passando pela Obac e por Rellinars, funciona por demanda nos fins de semana e feriados: é preciso pedir até uma hora antes."
+      ],
+      "sources": [
+        {
+          "name": "Parc Natural: situação e acessos",
+          "url": "https://parcs.diba.cat/en/web/santllorenc/com-s-hi-arriba"
+        },
+        {
+          "name": "Parc Natural: transporte público integrado",
+          "url": "https://parcs.diba.cat/web/santllorenc/transport-public-integrat"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Mura",
+      "photo": "sight-sant-llorenc-del-munt-mura",
+      "text": [
+        "Mura está a 454 metros de altitude e tem pouco mais de 200 moradores. As ruas de pedra rodeiam a igreja românica de Sant Martí.",
+        "Em 1713, durante a Guerra de Sucessão, houve aqui um combate vencido pelas forças catalãs. Do povoado partem caminhos pelo vale e até a Cova de Mura."
+      ],
+      "sources": [
+        {
+          "name": "Bages Turisme: Mura",
+          "url": "https://www.bagesturisme.cat/municipi/mura-en/"
+        },
+        {
+          "name": "Viquipèdia em catalão: Mura",
+          "url": "https://ca.wikipedia.org/wiki/Mura"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Talamanca",
+      "photo": "sight-sant-llorenc-del-munt-talamanca",
+      "text": [
+        "O castelo, do século X, deu origem ao povoado. Foi dali que se comandou a batalha de Talamanca, em 1714, a última vitória do exército catalão na Guerra de Sucessão. Depois Felipe V mandou derrubá-lo, e o edifício atual é do século XVIII.",
+        "A prefeitura informa que as visitas ao castelo estão suspensas, em página atualizada em 2019. Conte ver o prédio por fora."
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Talamanca: castelo",
+          "url": "https://www.talamanca.cat/el-municipi/guia-del-municipi/llocs-dinteres/castell-de-talamanca-nucli-antic.html"
+        },
+        {
+          "name": "Bages Turisme: Talamanca",
+          "url": "https://www.bagesturisme.cat/municipi/talamanca-ca/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "place": "praias-do-maresme",
+  "items": [
+    {
+      "see": 0,
+      "name": "Vilassar de Mar",
+      "photo": null,
+      "text": [
+        "Antiga vila de pescadores de onde muita gente emigrou para a América, sobretudo Cuba. Na volta, ergueram casas de estilo próprio, e há também prédios modernistas de frente para o mar.",
+        "O turismo do Maresme lista as praias de l'Almadrava, de l'Astillero e de Ponent. A Astillero guarda o nome dos estaleiros do século XIX. Quem gosta de museu encontra o Museu Enric Monjo."
+      ],
+      "sources": [
+        {
+          "name": "Turisme Maresme: Vilassar de Mar",
+          "url": "https://www.turismemaresme.cat/en/discover/villages/vilassar-de-mar"
+        },
+        {
+          "name": "Viquipèdia em catalão: Vilassar de Mar",
+          "url": "https://ca.wikipedia.org/wiki/Vilassar_de_Mar"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Praia de Canet",
+      "photo": null,
+      "text": [
+        "A prefeitura informa que a estação de trem fica em frente à praia de Canet, que tem cerca de 1.500 metros de extensão e 50 metros de largura média.",
+        "Há banheiros, chuveiros, passarelas, fonte de água e espaço para cães na alta temporada. Ao lado, rumo a Arenys de Mar, fica a praia do Cavaió. Os serviços dependem da temporada."
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Canet de Mar: praias",
+          "url": "https://www.canetdemar.cat/document.php?id=3516"
+        },
+        {
+          "name": "Turismo de Canet de Mar: praias",
+          "url": "https://www.canetdemar.cat/platges"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Casa museu Domènech i Montaner",
+      "photo": null,
+      "text": [
+        "Lluís Domènech i Montaner e sua mulher, Maria Roura, passavam longas temporadas em Canet. Com oito filhos, a casa ficou pequena, e ele projetou esta entre 1918 e 1919, com o filho e o genro.",
+        "Repare na fachada de esquina, com dois tratamentos: varandas de um lado e janelas lobuladas do outro. O posto de turismo, no mesmo endereço, abre de terça a domingo das 10h às 14h e sábado também das 16h às 19h."
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Canet de Mar: pontos de interesse",
+          "url": "https://www.canetdemar.cat/document.php?id=3493"
+        },
+        {
+          "name": "Turismo de Canet de Mar",
+          "url": "https://www.canetdemar.cat/platges"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Sant Pol de Mar",
+      "photo": "sight-praias-do-maresme-santpol",
+      "text": [
+        "A platja de les Barques é a do centro, com barcos de pesca e Bandeira Azul. Can Villar é a mais longa, com 788 metros, dunas e salva-vidas na temporada.",
+        "A prefeitura indica preferência nudista em Roques Blanques e, no verão, em Les Banyeretes, onde cães são proibidos o ano todo para proteger uma ave. Fumar é proibido em todas as praias do município.",
+        "O nome vem da ermida de Sant Pau, do século X, que deu origem à vila."
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Sant Pol de Mar: praias",
+          "url": "https://www.santpol.cat/platges-de-sant-pol/serveis"
+        },
+        {
+          "name": "Ajuntament de Sant Pol de Mar: turismo",
+          "url": "https://www.santpol.cat/turisme"
+        },
+        {
+          "name": "Viquipèdia em catalão: Sant Pol de Mar",
+          "url": "https://ca.wikipedia.org/wiki/Sant_Pol_de_Mar"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Praias de Calella",
+      "photo": "sight-praias-do-maresme-calella",
+      "text": [
+        "A praia Gran tem 1.388 metros e a de Garbí, 752. Depois do cabo Capaspre ficam as Roques e as calas separadas por rochas e paredões.",
+        "Calella é a mais movimentada para passar o dia. A longa faixa de areia segue em direção a Pineda e à foz do rio Tordera."
+      ],
+      "sources": [
+        {
+          "name": "Viquipèdia em catalão: praias de Calella",
+          "url": "https://ca.wikipedia.org/wiki/Platges_de_Calella"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Farol de Calella",
+      "photo": "sight-praias-do-maresme-farol",
+      "text": [
+        "O farol começou a funcionar em dezembro de 1859, onde antes havia uma torre de vigia contra corsários. Primeiro queimava azeite de oliva; a eletricidade chegou em 1916.",
+        "Desde 2011 há um centro de interpretação sobre as comunicações por mar e por terra, com as antigas torres de telégrafo óptico ao lado. O guia não confirmou horários nem preço de visita."
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Calella: Centro de Interpretação do Farol",
+          "url": "https://www.calella.cat/ciutat/guia-del-municipi/equipaments/centre-dinterpretacio-del-far-de-calella.html"
+        }
+      ]
+    }
+  ]
+}

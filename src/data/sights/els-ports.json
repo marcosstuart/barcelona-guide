@@ -1,0 +1,93 @@
+{
+  "place": "els-ports",
+  "items": [
+    {
+      "see": 0,
+      "name": "Mirador do Mont Caro",
+      "photo": null,
+      "text": [
+        "O cume do Caro tem 1.441 m e fica no município de Roquetes. O mirante tem sinalização interpretativa, é adaptado a pessoas com mobilidade reduzida e fica a poucos metros do estacionamento. Em dia claro, o parque diz que se veem o delta do Ebro e até a ilha de Maiorca."
+      ],
+      "sources": [
+        {
+          "name": "parcsnaturals.gencat.cat",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/zona-caro-alfara-roquetes-tortosa/"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Roques de Benet",
+      "photo": null,
+      "text": [
+        "As paredes verticais de conglomerado sobem quase 300 m sobre uma base calcária, separadas de Horta de Sant Joan por uma grande planície. O turismo oficial das Terres de l'Ebre indica cume a 1.013 m e caminho sinalizado para quem tem um mínimo de forma física. É cume exposto, então não trate como passeio familiar garantido."
+      ],
+      "sources": [
+        {
+          "name": "terresdelebre.travel",
+          "url": "https://terresdelebre.travel/que-fer/espais-naturals/parc-natural-dels-ports/les-roques-de-benet"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "La Franqueta e Els Estrets",
+      "photo": null,
+      "text": [
+        "La Franqueta fica à beira do rio dels Estrets, um curso de água contínuo raro num maciço onde a água na superfície costuma ser efêmera. O parque lista quatro itinerários a partir da área de lazer e avisa que Horta de Sant Joan e Arnes regulam o acesso de veículos nas épocas de maior movimento. Água para banho não é promessa, e o banho só é permitido no Toll Blau."
+      ],
+      "sources": [
+        {
+          "name": "parcsnaturals.gencat.cat",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan"
+        },
+        {
+          "name": "parcsnaturals.gencat.cat",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/consells/pautes-i-consells"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Barranc de la Fou e Faig Pare",
+      "photo": null,
+      "text": [
+        "Paredes verticais e agulhas de calcário marcam este barranco do setor de La Sénia. No fundo cresce a fageda do Retaule, bosque de faias muito sombrio, com árvores monumentais como o Faig Pare e o Pi Gros. Da área de lazer da Fou saem três itinerários do parque."
+      ],
+      "sources": [
+        {
+          "name": "parcsnaturals.gencat.cat",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/guia-de-visita/arees-interes/index.html"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "La Vall e Racó dels Capellans",
+      "photo": null,
+      "text": [
+        "Entre Mas de Barberans e Roquetes, la Vall mistura bosques mediterrâneos e pinheiros, com vistas das Faixes e do Racó dels Capellans. O parque indica chance de ver cabras selvagens e rapinantes como o abutre comum e o falcão peregrino, sem garantia de avistamento. Um dos itinerários, o do Racó de la cova d'en Marc, é curto e de dificuldade baixa."
+      ],
+      "sources": [
+        {
+          "name": "parcsnaturals.gencat.cat",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/guia-de-visita/arees-interes/index.html"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Paüls e Sant Roc",
+      "photo": null,
+      "text": [
+        "Paüls sobe numa colina e as ruas seguem as curvas de nível, com campos em terraços e cerejeiras nas partes baixas. Sant Roc tem ermida, área recreativa com mesas e uma fonte, e por ali passam os GR-7 e GR-171. Também é ponto de partida de três itinerários do parque."
+      ],
+      "sources": [
+        {
+          "name": "parcsnaturals.gencat.cat",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/guia-de-visita/arees-interes/index.html"
+        }
+      ]
+    }
+  ]
+}

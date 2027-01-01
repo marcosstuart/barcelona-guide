@@ -1,0 +1,111 @@
+{
+  "items": [
+    {
+      "name": "Caminho escavado na rocha",
+      "photo": "sight-mont-rebei-caminho-escavado",
+      "see": 0,
+      "sources": [
+        {
+          "name": "Fundació Catalunya La Pedrera, itinerários",
+          "url": "https://www.fundaciocatalunya-lapedrera.com/es/espacios-naturaleza/desfiladero-mont-rebei/itinerarios"
+        },
+        {
+          "name": "Fundació Catalunya La Pedrera, informação prática",
+          "url": "https://fundaciocatalunya-lapedrera.com/ca/espais-natura/congost-mont-rebei/informacio-practica"
+        }
+      ],
+      "text": [
+        "O itinerário oficial chamado Camí nou del Congost percorre todo o congost pela margem esquerda do Noguera Ribagorçana. São 3,5 km só de ida, com 1 h 45 min de duração, 122 metros de desnível e dificuldade baixa na ficha da Fundació Catalunya La Pedrera.",
+        "Dificuldade baixa não quer dizer passeio tranquilo para qualquer pessoa. O caminho não tem grades, tem trechos com desnível alto e não é apto para quem tem vertigem. Leve água suficiente, proteção solar e calçado de montanha, e volte pelo mesmo caminho se não tiver um plano fechado para o outro lado."
+      ]
+    },
+    {
+      "name": "La Masieta, acesso catalão",
+      "photo": "sight-mont-rebei-paredes-do-rio",
+      "see": 1,
+      "sources": [
+        {
+          "name": "Fundació Catalunya La Pedrera, reserva do estacionamento",
+          "url": "https://fundaciocatalunya-lapedrera.com/ca/espais-natura/congost-mont-rebei/reserva-aparcament"
+        },
+        {
+          "name": "Fundació Catalunya La Pedrera, informação prática",
+          "url": "https://fundaciocatalunya-lapedrera.com/ca/espais-natura/congost-mont-rebei/informacio-practica"
+        }
+      ],
+      "text": [
+        "La Masieta fica na estrada de Pont de Montanyana a Sant Esteve de la Sarga, no km 8, em Sant Esteve de la Sarga. É o acesso catalão principal, com estacionamento pago, ponto de informação, loja, mesas e banheiros secos nos dias de abertura.",
+        "A prefeitura mantém fechada a estrada entre Pont de Montanyana e La Masieta, e quem usa essa via o faz sob a própria responsabilidade, segundo a Fundació. A alternativa indicada é ir pela C-13 até a saída de Guàrdia de Noguera e seguir pela LV-9124, passando por Sant Esteve de la Sarga e Alsamora."
+      ]
+    },
+    {
+      "name": "Ponte suspensa de Sant Jaume",
+      "photo": null,
+      "see": 2,
+      "sources": [
+        {
+          "name": "Turismo oficial da Catalunha, reserva de Mont-rebei",
+          "url": "https://www.catalunya.com/ca/continguts/patrimoni-natural/reserva-natural-parcial-del-congost-de-mont-rebei-17-17004-9"
+        }
+      ],
+      "text": [
+        "Entre o estacionamento de La Masieta e o congost propriamente dito, o caminho cruza a ponte suspensa sobre o barranco de Sant Jaume. O turismo oficial da Catalunha coloca essa ponte como parte do itinerário que começa em La Masieta e entra no congost.",
+        "É um bom ponto para decidir com calma se o grupo está bem com altura antes do trecho escavado. Se alguém já fica mal na ponte, o trecho seguinte, sem grade do lado do vazio, tende a ser pior."
+      ]
+    },
+    {
+      "name": "Ponte suspensa do Seguer",
+      "photo": null,
+      "see": 3,
+      "sources": [
+        {
+          "name": "Turismo de Aragón, Congosto de Mont Rebei",
+          "url": "https://www.turismodearagon.com/ficha/congosto-de-mont-rebei/"
+        }
+      ],
+      "text": [
+        "Mais ao sul, depois do trecho escavado, fica a ponte suspensa do congost do Seguer. O Turismo de Aragón diz que ela une Aragão e Catalunha suspensa a 35 metros de altura.",
+        "Cruzar essa ponte não resolve a volta por si só. Do outro lado começa o caminho para as passarelas de Montfalcó, que estavam fechadas até novo aviso na consulta de 1 de janeiro de 2027. Sem confirmação oficial de reabertura, trate a ponte como ponto de virada, não como travessia garantida."
+      ]
+    },
+    {
+      "name": "Passarelas e escadas de Montfalcó",
+      "photo": null,
+      "see": 4,
+      "sources": [
+        {
+          "name": "Turismo de Aragón, Congosto de Mont Rebei",
+          "url": "https://www.turismodearagon.com/ficha/congosto-de-mont-rebei/"
+        },
+        {
+          "name": "Albergue de Montfalcó, rota até La Masieta",
+          "url": "https://www.alberguemontfalco.com/que-hacer/de-montfalco-a-la-masieta-ruta-de-las-pasarelas-congost-de-mont-rebei/"
+        }
+      ],
+      "text": [
+        "Montfalcó é um povoado desabitado em Viacamp i Lliterà, do lado aragonês. Chega-se de carro por uma pista florestal de 15 km a partir de Viacamp, com estacionamento gratuito no fim, segundo o Turismo de Aragón.",
+        "A rota de Montfalcó até o congost soma 16 km ida e volta, com 900 metros de desnível positivo e cerca de seis horas, com trechos não aptos para quem tem vertigem. As passarelas estão fechadas ao público até novo aviso desde 7 de agosto de 2026, por queda de rochas que danificou a estrutura. A Fundació Catalunya La Pedrera esclarece que não é dona nem gere essas passarelas."
+      ]
+    },
+    {
+      "name": "Aves dos paredões e cova Colomera",
+      "photo": null,
+      "see": 5,
+      "sources": [
+        {
+          "name": "Turismo oficial da Catalunha, reserva de Mont-rebei",
+          "url": "https://www.catalunya.com/ca/continguts/patrimoni-natural/reserva-natural-parcial-del-congost-de-mont-rebei-17-17004-9"
+        },
+        {
+          "name": "Geoparc Orígens, Congost de Mont-rebei",
+          "url": "https://www.geoparcorigens.cat/en/georoutes/congost-de-mont-rebei/"
+        }
+      ],
+      "text": [
+        "O turismo oficial da Catalunha cita aves típicas dos paredões, como gralhas de bico vermelho, trepadeiras dos muros e rapinantes, além de quebra-ossos, abutre comum e britango. Ver alguma delas é sorte do dia, não promessa.",
+        "O Geoparc Orígens coloca a cova Colomera no meio do percurso do congost e diz que foi habitada do Neolítico inicial até a época romana. A Fundació pede para não sair dos caminhos marcados e lembra que, de dezembro a junho, as aves dos paredões estão em período de postura."
+      ]
+    }
+  ],
+  "place": "mont-rebei"
+}

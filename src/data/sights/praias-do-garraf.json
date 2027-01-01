@@ -1,0 +1,123 @@
+{
+  "place": "praias-do-garraf",
+  "items": [
+    {
+      "see": 0,
+      "name": "Praia de Garraf",
+      "photo": "sight-praias-do-garraf-praia",
+      "text": [
+        "É a praia do povoado de Garraf, no município de Sitges, entre o porto e os penhascos de la Falconera, com a serra logo atrás. Tem cerca de 380 metros de areia e pedrinhas.",
+        "A ficha de turismo indica Bandeira Azul, posto de primeiros socorros, 4 banheiros, 5 chuveiros, passarelas e cadeira anfíbia. Cães, fora cães-guia, não entram. Serviços funcionam na temporada de banho."
+      ],
+      "sources": [
+        {
+          "name": "Turismo de Sitges: Garraf Beach",
+          "url": "https://www.sitgesanytime.com/en/beaches/garraf-beach/"
+        },
+        {
+          "name": "Viquipèdia em catalão: Platja de Garraf",
+          "url": "https://ca.wikipedia.org/wiki/Platja_de_Garraf"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Casetes e Celler Güell",
+      "photo": "sight-praias-do-garraf-casetes",
+      "text": [
+        "As casetes são 33 casinhas elevadas sobre a areia. As primeiras, de madeira e lona, foram montadas em 1923 por empregados da ferrovia para passar o verão. Em 2022 o conjunto virou Bem Cultural de Interesse Nacional.",
+        "No povoado, o Celler Güell é uma adega modernista encomendada por Eusebi Güell, com arcos parabólicos e perfil triangular. A autoria é discutida entre Francesc Berenguer e Gaudí. O guia não confirmou visitas."
+      ],
+      "sources": [
+        {
+          "name": "Viquipèdia em catalão: Casetes de la platja de Garraf",
+          "url": "https://ca.wikipedia.org/wiki/Casetes_de_la_platja_de_Garraf"
+        },
+        {
+          "name": "Viquipèdia em catalão: Celler Güell",
+          "url": "https://ca.wikipedia.org/wiki/Celler_G%C3%BCell"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Cala Morisca",
+      "photo": "sight-praias-do-garraf-morisca",
+      "text": [
+        "A cala tem cerca de 140 metros, fechada por falésias do Parc del Garraf, com a linha do trem atrás. O turismo de Sitges a apresenta como praia onde o traje de banho é opcional.",
+        "Chega-se a pé a partir da estrada C-31 ou deixando o carro no estacionamento pago do restaurante. Há bar, chuveiros e banheiro na temporada. Não há indicação de ônibus nem de trem na porta."
+      ],
+      "sources": [
+        {
+          "name": "Turismo de Sitges: Cala Morisca",
+          "url": "https://www.sitgesanytime.com/en/beaches/cala-morisca-2/"
+        },
+        {
+          "name": "Turismo de Sitges: guia Platges i Mar (PDF)",
+          "url": "https://www.sitgesanytime.com/wp-content/uploads/2026/10/05_Platges_i_Mar_CAT.pdf"
+        },
+        {
+          "name": "Visit Sitges: Cala Morisca",
+          "url": "https://www.visitsitges.com/en/sitges/cala-morisca/"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Platja de l'Home Mort",
+      "photo": "sight-praias-do-garraf-homemort",
+      "text": [
+        "Fica no sul do município, entre falésias, com uns 127 metros de areia grossa, cascalho e seixos. É uma praia naturista, com público majoritariamente LGTBIQ+ e fama de ambiente gay desde 1930.",
+        "O caminho começa no estacionamento da antiga discoteca Atlàntida e tem pouco mais de 1 km, com descida abrupta e subida na volta. Leve calçado firme e água."
+      ],
+      "sources": [
+        {
+          "name": "Turismo de Sitges: Platja de l'Home Mort",
+          "url": "https://www.sitgesanytime.com/en/platja-de-lhome-mort-nature-and-great-atmosphere/"
+        },
+        {
+          "name": "Turismo de Sitges: guia Platges i Mar (PDF)",
+          "url": "https://www.sitgesanytime.com/wp-content/uploads/2026/10/05_Platges_i_Mar_CAT.pdf"
+        },
+        {
+          "name": "Viquipèdia em catalão: Platja de l'Home Mort",
+          "url": "https://ca.wikipedia.org/wiki/Platja_de_l%27Home_Mort"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Platja dels Balmins",
+      "photo": null,
+      "text": [
+        "Entre o porto de Aiguadolç e o núcleo antigo, são três calas que somam uns 240 metros. O turismo de Sitges as descreve como majoritariamente nudistas, com ambiente misto, com e sem roupa.",
+        "Na temporada há salva-vidas, bar, chuveiros e rampa de acesso. É a opção naturista mais simples para quem chega de trem a Sitges e segue a pé."
+      ],
+      "sources": [
+        {
+          "name": "Visit Sitges: Cala Balmins",
+          "url": "https://www.visitsitges.com/en/sitges/balmins-2/"
+        },
+        {
+          "name": "Turismo de Sitges: guia Platges i Mar (PDF)",
+          "url": "https://www.sitgesanytime.com/wp-content/uploads/2026/10/05_Platges_i_Mar_CAT.pdf"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Platja de Vallcarca",
+      "photo": null,
+      "text": [
+        "Ao pé dos penhascos do Garraf, Vallcarca é o espaço que Sitges reserva para aproveitar a praia com animal de estimação. É pouco urbanizada.",
+        "Só faz sentido para quem viaja com cachorro ou não se importa com a companhia deles. Para o centro de Sitges e as praias urbanas, use a ficha de Sitges deste guia."
+      ],
+      "sources": [
+        {
+          "name": "Turismo de Sitges: guia Platges i Mar (PDF)",
+          "url": "https://www.sitgesanytime.com/wp-content/uploads/2026/10/05_Platges_i_Mar_CAT.pdf"
+        }
+      ]
+    }
+  ]
+}

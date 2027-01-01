@@ -678,5 +678,1812 @@
       }
     ],
     "infoUrl": "https://parcnaturalcollserola.cat/itinerais/panoramica-des-del-passeig-de-les-aigues/"
+  },
+  {
+    "id": "aiguestortes-sant-maurici",
+    "place": "aiguestortes",
+    "nome": "Caminho do Estany de Sant Maurici",
+    "tipo": "linear",
+    "de": "Estacionamento de Prat de Pierró",
+    "ate": "Estany de Sant Maurici",
+    "distanciaKm": null,
+    "duracao": "1 h 15",
+    "desnivelM": 260,
+    "dificuldade": "fácil",
+    "sinalizacao": null,
+    "resumo": "Prados e bosques na parte baixa do parque, com painéis explicativos. O tempo é só de ida; os primeiros 450 m são adaptados.",
+    "quando": "O parque recomenda de abril a novembro. O estacionamento fecha de 1º de dezembro até a Semana Santa.",
+    "comoChegar": "Carro até Prat de Pierró, por Espot.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Parc Nacional: itinerários das Valls d'Àneu (PDF)",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_valls_aneu_cat11.pdf"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_valls_aneu_cat11.pdf"
+  },
+  {
+    "id": "aiguestortes-mirador-ratera",
+    "place": "aiguestortes",
+    "nome": "Mirante do Estany de Sant Maurici por Ratera",
+    "tipo": "circular",
+    "de": "Estany de Sant Maurici",
+    "ate": "Estany de Sant Maurici",
+    "distanciaKm": null,
+    "duracao": "2 h 30",
+    "desnivelM": 300,
+    "dificuldade": "fácil",
+    "sinalizacao": null,
+    "resumo": "Passa pela cascata e pelo lago de Ratera até o mirante, com vista de picos e cristas do alto vale.",
+    "quando": "De fim de maio a fim de outubro.",
+    "comoChegar": "A pé desde Prat de Pierró ou de táxi desde Espot.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Parc Nacional: itinerários das Valls d'Àneu (PDF)",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_valls_aneu_cat11.pdf"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_valls_aneu_cat11.pdf"
+  },
+  {
+    "id": "aiguestortes-llong-portarro",
+    "place": "aiguestortes",
+    "nome": "Estany Llong e Portarró d'Espot",
+    "tipo": "linear",
+    "de": "Planell d'Aigüestortes",
+    "ate": "Mirante além do Portarró",
+    "distanciaKm": null,
+    "duracao": "3 h",
+    "desnivelM": 600,
+    "dificuldade": "moderada",
+    "sinalizacao": null,
+    "resumo": "Antiga pista florestal junto ao rio de Sant Nicolau, com refúgio no Estany Llong. O tempo é só de ida.",
+    "quando": "De junho a outubro. Calcule a volta antes do último táxi.",
+    "comoChegar": "Táxi de Boí ao Planell.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Parc Nacional: itinerários da Vall de Boí (PDF)",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_vdbcat.pdf"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_vdbcat.pdf"
+  },
+  {
+    "id": "aiguestortes-carros-de-foc",
+    "place": "aiguestortes",
+    "nome": "Carros de Foc",
+    "tipo": "circular",
+    "de": "Qualquer um dos 9 refúgios",
+    "ate": "O mesmo refúgio",
+    "distanciaKm": 65,
+    "duracao": "5 a 7 dias",
+    "desnivelM": 9200,
+    "dificuldade": "exigente",
+    "sinalizacao": "Sem marcação própria; trechos do GR 11, estacas amarelas e montes de pedra",
+    "resumo": "Alta montanha entre blocos de granito e pedreiras, com pernoite em refúgios.",
+    "quando": "Temporada de montanha; com mau tempo a travessia pode ficar complicada. Não é passeio familiar.",
+    "comoChegar": "Pelos acessos de Espot ou de Boí.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Carros de Foc: a travessia",
+        "url": "https://www.carrosdefoc.com/carros-de-foc-2/"
+      },
+      {
+        "name": "Carros de Foc",
+        "url": "https://www.carrosdefoc.com/"
+      }
+    ],
+    "infoUrl": "https://www.carrosdefoc.com/carros-de-foc-2/"
+  },
+  {
+    "id": "vall-de-boi-lludriga",
+    "place": "vall-de-boi",
+    "nome": "Ruta de la Llúdriga",
+    "tipo": "linear",
+    "de": "Estacionamento de La Molina",
+    "ate": "Planell d'Aigüestortes",
+    "distanciaKm": null,
+    "duracao": "2 h",
+    "desnivelM": 430,
+    "dificuldade": "fácil",
+    "sinalizacao": null,
+    "resumo": "Sobe junto ao rio de Sant Nicolau, pelo lago de Llebreta e a cascata de Sant Esperit, com painéis. O tempo é só de ida.",
+    "quando": "De maio a novembro. Se o estacionamento lotar, use o de La Farga, mais abaixo.",
+    "comoChegar": "De carro pela L-500, 2 km antes de Caldes.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Parc Nacional: itinerários da Vall de Boí (PDF)",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_vdbcat.pdf"
+      },
+      {
+        "name": "Turismo: entrada por Aigüestortes",
+        "url": "https://www.vallboi.cat/ca/entrada-aiguestortes"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_vdbcat.pdf"
+  },
+  {
+    "id": "vall-de-boi-marmota",
+    "place": "vall-de-boi",
+    "nome": "Ruta de la Marmota até o refúgio Ventosa i Calvell",
+    "tipo": "linear",
+    "de": "Estacionamento de Cavallers",
+    "ate": "Refúgio Ventosa i Calvell",
+    "distanciaKm": 4.4,
+    "duracao": "2 h 15",
+    "desnivelM": 431,
+    "dificuldade": "moderada",
+    "sinalizacao": null,
+    "resumo": "Contorna a represa e sobe pelo plano de Riumalo e pelas lajes até o Estany Negre e o refúgio. Valores só de ida.",
+    "quando": "De junho a outubro, segundo o parque.",
+    "comoChegar": "De carro ou táxi até Cavallers.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Turismo: rota de Cavallers ao refúgio Ventosa",
+        "url": "https://www.vallboi.cat/ca/ruta/itinerari-de-lembassament-de-cavallers-al-refugi-ventosa-i-calvell-ruta-de-la-marmota"
+      },
+      {
+        "name": "Parc Nacional: itinerários da Vall de Boí (PDF)",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_vdbcat.pdf"
+      }
+    ],
+    "infoUrl": "https://www.vallboi.cat/ca/ruta/itinerari-de-lembassament-de-cavallers-al-refugi-ventosa-i-calvell-ruta-de-la-marmota"
+  },
+  {
+    "id": "vall-de-boi-romanic",
+    "place": "vall-de-boi",
+    "nome": "Rota circular do românico",
+    "tipo": "circular",
+    "de": "Barruera (posto de turismo)",
+    "ate": "Barruera",
+    "distanciaKm": 15.2,
+    "duracao": "5 h",
+    "desnivelM": 715,
+    "dificuldade": "exigente",
+    "sinalizacao": null,
+    "resumo": "Caminhos antigos ligando Erill la Vall, Boí, Taüll e Durro, com trechos junto à estrada e entre muros de pedra seca.",
+    "quando": "Longa: leve água e confira horários das igrejas no caminho.",
+    "comoChegar": "De carro até Barruera.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Turismo: rota circular do românico 1",
+        "url": "https://www.vallboi.cat/ca/ruta/ruta-circular-del-romanic-1-barruera-erill-la-vall-boi-taull-boi-durro-barruera"
+      }
+    ],
+    "infoUrl": "https://www.vallboi.cat/ca/ruta/ruta-circular-del-romanic-1-barruera-erill-la-vall-boi-taull-boi-durro-barruera"
+  },
+  {
+    "id": "vall-de-boi-pilaret",
+    "place": "vall-de-boi",
+    "nome": "Circuito de raquetes do Pilaret de Durro",
+    "tipo": "ida-e-volta",
+    "de": "Durro",
+    "ate": "Pilaret",
+    "distanciaKm": 4.3,
+    "duracao": "1 h 30 a 2 h 30",
+    "desnivelM": 200,
+    "dificuldade": "moderada",
+    "sinalizacao": "Itinerário sinalizado para raquetes de neve",
+    "resumo": "Um dos dois percursos de raquetes marcados no vale; a distância é de ida e volta.",
+    "quando": "Só com neve suficiente e depois de consultar o boletim de avalanches.",
+    "comoChegar": null,
+    "photo": null,
+    "sources": [
+      {
+        "name": "Turismo: raquetes de neve",
+        "url": "https://www.vallboi.cat/ca/raquetes-de-neu"
+      }
+    ],
+    "infoUrl": "https://www.vallboi.cat/ca/raquetes-de-neu"
+  },
+  {
+    "id": "val-d-aran-uelhs-artiga",
+    "place": "val-d-aran",
+    "nome": "Uelhs deth Joeu e Artiga de Lin",
+    "tipo": "circular",
+    "de": "Estacionamento dos Uelhs deth Joeu",
+    "ate": "Estacionamento dos Uelhs deth Joeu",
+    "distanciaKm": null,
+    "duracao": "cerca de 1 h",
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": null,
+    "resumo": "Circuito que liga a surgência dos Uelhs deth Joeu aos prados da Artiga de Lin, com ponte metálica, degraus de tronco no bosque e retorno pela pista asfaltada em descida suave.",
+    "quando": "Confira a regulação de verão da Artiga de Lin, que em 2026 foi de 10 de julho a 2 de setembro. Sem promessa de vazão nem de neve.",
+    "comoChegar": "Pista asfaltada de cerca de 7 km desde Es Bòrdes, com trem turístico no dispositivo de verão de 2026.",
+    "photo": "sight-val-d-aran-artiga",
+    "sources": [
+      {
+        "name": "Turismo Val d'Aran, Artiga de Lin e Uelhs deth Joeu",
+        "url": "https://www.visitvaldaran.com/item/artiga-lin-uelhs-deth-joeu/"
+      }
+    ],
+    "infoUrl": "https://www.visitvaldaran.com/item/artiga-lin-uelhs-deth-joeu/"
+  },
+  {
+    "id": "val-d-aran-arties-garos",
+    "place": "val-d-aran",
+    "nome": "Arties, Garòs, Arties",
+    "tipo": "circular",
+    "de": "Arties",
+    "ate": "Arties",
+    "distanciaKm": null,
+    "duracao": null,
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": null,
+    "resumo": "Volta entre vilarejos pelo Camin Reiau, passando por Santa Maria de Arties, pontes sobre o Garona e o Valarties, os banhos termais de Arties e Garòs, com cautela na travessia da C-28.",
+    "quando": "Ano todo com cautela, sem promessa de funcionamento das piscinas termais.",
+    "comoChegar": "A pé desde Arties, no eixo principal do vale.",
+    "photo": "sight-val-d-aran-arties",
+    "sources": [
+      {
+        "name": "Turismo Val d'Aran, Arties a Garòs",
+        "url": "https://www.visitvaldaran.com/item/arties-garos-arties/"
+      }
+    ],
+    "infoUrl": "https://www.visitvaldaran.com/item/arties-garos-arties/"
+  },
+  {
+    "ate": "Ponto de partida",
+    "comoChegar": "Carro até Gósol, Saldes ou estacionamento do Mirador de Gresolet. Transporte público até o início não confirmado.",
+    "de": "Gósol, Saldes ou Refugi Lluís Estasen, conforme variante",
+    "desnivelM": 670,
+    "dificuldade": "exigente",
+    "distanciaKm": 16.5,
+    "duracao": "5 h 15",
+    "id": "pedraforca-360",
+    "infoUrl": "https://parcsnaturals.gencat.cat/es/xarxa-de-parcs/pedraforca/gaudeix-del-paratge/equipaments-i-itineraris/itineraris/senders-de-la-feec/senders-de-petit-recorregut-pr/index.html",
+    "nome": "Pedraforca 360°, PR-C 127",
+    "photo": null,
+    "place": "pedraforca",
+    "quando": null,
+    "resumo": "Percurso circular ao redor do maciço, com vistas das diferentes vertentes. Terreno de montanha e desnível significativo. Água potável no percurso não confirmada.",
+    "sinalizacao": "PR-C 127, marcas brancas e amarelas",
+    "sources": [
+      {
+        "name": "Plano-guia oficial do Parque Natural do Cadí-Moixeró",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/el-parc/mapa_parc/AAFF_PLANOL_GUIA_CADI_GEN_26_MOB_ACCESSIBLE_ES_PDFA.pdf"
+      },
+      {
+        "name": "Trilhas PR do Pedraforca",
+        "url": "https://parcsnaturals.gencat.cat/es/xarxa-de-parcs/pedraforca/gaudeix-del-paratge/equipaments-i-itineraris/itineraris/senders-de-la-feec/senders-de-petit-recorregut-pr/index.html"
+      }
+    ],
+    "tipo": "circular"
+  },
+  {
+    "ate": "Estacionamento do Mirador de Gresolet",
+    "comoChegar": "Carro até o estacionamento do Mirador de Gresolet. Acesso rodoviário pela B-400 e estrada local a partir de Saldes.",
+    "de": "Estacionamento do Mirador de Gresolet",
+    "desnivelM": 1100,
+    "dificuldade": "exigente",
+    "distanciaKm": 8.9,
+    "duracao": "5 h",
+    "id": "pedraforca-pollego-superior",
+    "infoUrl": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/gaudeix_del_parc/equipaments-i-itineraris/itinerari/a-peu/22.PNCM-PEDRAFORCA-PEL-REFUGI-LLUIS-ESTASEN-cast.pdf",
+    "nome": "Ascensão ao Pollegó Superior pelo Refugi Lluís Estasen",
+    "photo": null,
+    "place": "pedraforca",
+    "quando": "Primavera, verão e outono, conforme ficha oficial; verificar condições antes de sair.",
+    "resumo": "Passa pelo Refugi Lluís Estasen, coll del Verdet, canal do Verdet, Pollegó Superior e Enforcadura. Inclui trepadas e passos equipados, com descida pela Enforcadura. É proibido descer pela tartera de Saldes: siga o caminho sinalizado à direita dela. Não é passeio familiar. São 8,9 km e 1.100 m de desnível.",
+    "sinalizacao": "Bandeirolas, estacas e marcas amarelas e brancas; trecho de cume com progressão específica",
+    "sources": [
+      {
+        "name": "Parque Natural do Cadí-Moixeró: rota oficial",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/gaudeix_del_parc/equipaments-i-itineraris/itinerari/a-peu/22.PNCM-PEDRAFORCA-PEL-REFUGI-LLUIS-ESTASEN-cast.pdf"
+      }
+    ],
+    "tipo": "circular"
+  },
+  {
+    "id": "estana-prat-de-cadi",
+    "place": "cadi-moixero",
+    "nome": "Estana a Prat de Cadí, PR-C 121",
+    "tipo": "ida-e-volta",
+    "de": "Estana",
+    "ate": "Prat de Cadí",
+    "distanciaKm": 4.5,
+    "duracao": "1h10",
+    "desnivelM": 430,
+    "dificuldade": "moderada",
+    "sinalizacao": "PR-C 121",
+    "resumo": "Rota linear até o Prat de Cadí, com vista próxima da parede norte do Cadí. Há estacionamento no coll de Pallers, a meio quilômetro de Estana pela pista.",
+    "quando": null,
+    "comoChegar": "Início em Estana. Transporte público até Estana não confirmado nesta consulta.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Plano guia do parque, Parcs Naturals",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/el-parc/mapa_parc/AAFF_PLANOL_GUIA_CADI_GEN_26_MOB_ACCESSIBLE_CA_PDFA.pdf"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/el-parc/mapa_parc/AAFF_PLANOL_GUIA_CADI_GEN_26_MOB_ACCESSIBLE_CA_PDFA.pdf"
+  },
+  {
+    "id": "empedrats-pr-c-125",
+    "place": "cadi-moixero",
+    "nome": "Empedrats, PR-C 125",
+    "tipo": "circular",
+    "de": "Congost dels Empedrats",
+    "ate": "Refugi Sant Jordi e volta",
+    "distanciaKm": 9.3,
+    "duracao": "3h40",
+    "desnivelM": 900,
+    "dificuldade": "exigente",
+    "sinalizacao": "PR-C 125",
+    "resumo": "Circular pelo desfiladeiro dos Empedrats, sobe ao refúgio Sant Jordi e volta pela encosta da Pelosa. Não é passeio leve de família.",
+    "quando": null,
+    "comoChegar": null,
+    "photo": null,
+    "sources": [
+      {
+        "name": "Plano guia do parque, Parcs Naturals",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/el-parc/mapa_parc/AAFF_PLANOL_GUIA_CADI_GEN_26_MOB_ACCESSIBLE_CA_PDFA.pdf"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/el-parc/mapa_parc/AAFF_PLANOL_GUIA_CADI_GEN_26_MOB_ACCESSIBLE_CA_PDFA.pdf"
+  },
+  {
+    "id": "gr-107-baga-bellver",
+    "place": "cadi-moixero",
+    "nome": "GR-107, etapa Bagà a Bellver de Cerdanya",
+    "tipo": "linear",
+    "de": "Bagà",
+    "ate": "Bellver de Cerdanya",
+    "distanciaKm": null,
+    "duracao": null,
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": "marcas vermelhas e brancas do GR",
+    "resumo": "Etapa de montanha de uma travessia de vários dias. Distância, subida e tempo não confirmados. Pede preparo e reserva de pernoite.",
+    "quando": null,
+    "comoChegar": "Transporte até Bagà não confirmado.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Camí dels Bons Homes, rota completa",
+        "url": "https://www.camidelsbonshomes.com/es/el-cami/el-cami-a-peu/etapes-a-peu/camino-de-los-buenos-hombres-la-ruta-entera-a-pie"
+      }
+    ],
+    "infoUrl": "https://www.camidelsbonshomes.com/es/el-cami/el-cami-a-peu/etapes-a-peu/camino-de-los-buenos-hombres-la-ruta-entera-a-pie"
+  },
+  {
+    "id": "gr-150-volta-al-cadi",
+    "place": "cadi-moixero",
+    "nome": "GR-150, Volta al Cadí",
+    "tipo": "circular",
+    "de": "Coll de Pal, etapa 9",
+    "ate": "Bagà, no contorno do parque",
+    "distanciaKm": null,
+    "duracao": null,
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": "GR-150",
+    "resumo": "Caminho de contorno do parque natural. No coll de Pal termina a etapa 8 vinda de Alp e começa a etapa 9 rumo a Bagà. Total oficial não confirmado nesta consulta.",
+    "quando": null,
+    "comoChegar": "Coll de Pal fica a 19 km de Bagà pela BV-4024, com viabilidade de inverno condicionada.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Coll de Pal, Wikipédia em catalão",
+        "url": "https://ca.wikipedia.org/wiki/Coll_de_Pal_(Bag%C3%A0)"
+      },
+      {
+        "name": "Plano guia do parque, Parcs Naturals",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/el-parc/mapa_parc/AAFF_PLANOL_GUIA_CADI_GEN_26_MOB_ACCESSIBLE_CA_PDFA.pdf"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/Cadi/el-parc/mapa_parc/AAFF_PLANOL_GUIA_CADI_GEN_26_MOB_ACCESSIBLE_CA_PDFA.pdf"
+  },
+  {
+    "ate": "Fonts del Llobregat",
+    "comoChegar": "Saia da vila pelo caminho marcado para as Fonts. A prefeitura recomenda ir a pé, embora mencione acesso de carro.",
+    "de": "Castellar de n'Hug",
+    "desnivelM": null,
+    "dificuldade": "fácil",
+    "distanciaKm": 2,
+    "duracao": "Cerca de 20 minutos por trecho",
+    "id": "castellar-fonts-llobregat",
+    "infoUrl": "https://www.elbergueda.cat/ca/pl156/descobreix/natura/gaudeix-de-l-aigua/id1667/les-fonts-del-llobregat.htm",
+    "nome": "Castellar de n'Hug às Fonts del Llobregat",
+    "photo": null,
+    "place": "fonts-del-llobregat",
+    "quando": null,
+    "resumo": "Descida empedrada com muitas escadas até a cascata, com painéis sobre vegetação e fauna no caminho citado pela prefeitura. A volta sobe pelo mesmo trajeto.",
+    "sinalizacao": "Caminho bem sinalizado, segundo o Turismo do Berguedà",
+    "sources": [
+      {
+        "name": "Turismo do Berguedà",
+        "url": "https://www.elbergueda.cat/ca/pl156/descobreix/natura/gaudeix-de-l-aigua/id1667/les-fonts-del-llobregat.htm"
+      },
+      {
+        "name": "Prefeitura de Castellar de n'Hug",
+        "url": "https://www.ajcastellardenhug.cat/turisme/llocs-dinteres/fonts-del-llobregat.html"
+      }
+    ],
+    "tipo": "ida-e-volta"
+  },
+  {
+    "ate": "Refúgio de la Basseta",
+    "comoChegar": null,
+    "de": "Refúgio de la Basseta",
+    "desnivelM": null,
+    "dificuldade": null,
+    "distanciaKm": 4,
+    "duracao": null,
+    "id": "trampoli-sant-joan-de-l-erm",
+    "infoUrl": "https://santjoandelerm.org/",
+    "nome": "Trampolí, raquetes em Sant Joan de l'Erm",
+    "photo": null,
+    "place": "esqui-nordico-cerdanya",
+    "quando": null,
+    "resumo": "Itinerário de raquetes de ida e volta citado na página oficial da estação, com saída junto ao refúgio de la Basseta. Só faça com a estação aberta e neve confirmada.",
+    "sinalizacao": null,
+    "sources": [
+      {
+        "name": "Sant Joan de l'Erm, página da estação",
+        "url": "https://santjoandelerm.org/"
+      }
+    ],
+    "tipo": "ida-e-volta"
+  },
+  {
+    "id": "carrilet-olot-girona",
+    "place": "via-verda-carrilet",
+    "nome": "Via Verda del Carrilet I completa: Olot a Girona",
+    "tipo": "linear",
+    "de": "Olot",
+    "ate": "Girona",
+    "distanciaKm": 55,
+    "duracao": null,
+    "desnivelM": null,
+    "dificuldade": "moderada",
+    "sinalizacao": "Placas da via verde",
+    "resumo": "Piso de areia granítica compactada, com trechos de estrada antiga e desvios. Desce de 440 m para cerca de 70 m, com o alto do Coll d'en Bas a 589 m no começo. Há bares nas antigas estações de Sant Feliu, Amer e Bescanó.",
+    "quando": "Evite as horas de calor no verão e confira avisos de obras ou cortes antes de sair.",
+    "comoChegar": "TEISA Barcelona–Olot; para voltar, linha TEISA Girona–Olot por Amer.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Ecovies de Girona: via verde Carrilet I",
+        "url": "https://www.ecoviesdegirona.cat/en/greenways/carrilet-i-greenway"
+      },
+      {
+        "name": "Vías Verdes: descrição da rota",
+        "url": "https://viasverdes.com/en/itineraries/carrilet-olot-girona/descripcion-de-la-ruta.asp"
+      }
+    ],
+    "infoUrl": "https://www.ecoviesdegirona.cat/en/greenways/carrilet-i-greenway"
+  },
+  {
+    "id": "carrilet-olot-sant-feliu",
+    "place": "via-verda-carrilet",
+    "nome": "Carrilet: Olot a Sant Feliu de Pallerols",
+    "tipo": "linear",
+    "de": "Olot",
+    "ate": "Sant Feliu de Pallerols",
+    "distanciaKm": 17,
+    "duracao": null,
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": "Placas da via verde",
+    "resumo": "Primeira parte da via verde, por Les Preses, Sant Esteve d'en Bas e o Coll d'en Bas, com uma subida de cerca de 1,5 km antes da descida. Volta de ônibus pela linha de Amer.",
+    "quando": "Cruze a estrada perto de Sant Esteve com atenção.",
+    "comoChegar": "TEISA Barcelona–Olot; para voltar, linha TEISA Girona–Olot por Amer.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Ecovies de Girona: via verde Carrilet I",
+        "url": "https://www.ecoviesdegirona.cat/en/greenways/carrilet-i-greenway"
+      },
+      {
+        "name": "Vías Verdes: descrição da rota",
+        "url": "https://viasverdes.com/en/itineraries/carrilet-olot-girona/descripcion-de-la-ruta.asp"
+      }
+    ],
+    "infoUrl": "https://www.ecoviesdegirona.cat/en/greenways/carrilet-i-greenway"
+  },
+  {
+    "id": "sadernes-sant-aniol",
+    "place": "alta-garrotxa",
+    "nome": "De Sadernes a Sant Aniol d'Aguja pela riera",
+    "tipo": "ida-e-volta",
+    "de": "Ermida de Santa Cecília, em Sadernes",
+    "ate": "Ermida de Sant Aniol d'Aguja",
+    "distanciaKm": 14.9,
+    "duracao": "5 h 10",
+    "desnivelM": 567,
+    "dificuldade": "exigente",
+    "sinalizacao": "Bandeirolas e tinta verde e laranja; amarelo da Itinerànnia e sinais do GR 11 em trechos",
+    "resumo": "Segue a riera pelo Pont d'en Valentí e pelo Gomarell até Sant Aniol, com cruzamentos de água e passarelas. A volta oficial passa pelo Salt de la Núvia, estreito e exposto. Bosque fechado, sem água potável, serviços ou sinal de celular. Os números são do percurso completo.",
+    "quando": "Primavera e outono são as melhores épocas; no verão, saia cedo. Não é passeio familiar. Com cheia, a única saída do setor de Sant Aniol é pelo Salt de la Núvia.",
+    "comoChegar": "De carro até o estacionamento de Sadernes, por Montagut.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Consorci de l'Alta Garrotxa: itinerário 1, Sadernes a Sant Aniol (PDF)",
+        "url": "https://altagarrotxa.org/wp-content/uploads/2023/11/itinerari-1-sadernes-sant-aniol-aguja-web.pdf"
+      },
+      {
+        "name": "Consorci de l'Alta Garrotxa: itinerário 1 em inglês (PDF)",
+        "url": "https://altagarrotxa.org/wp-content/uploads/2024/07/Itinerari-sant-aniol-aguja_eng.pdf"
+      },
+      {
+        "name": "OH Garrotxa: Sadernes a Sant Aniol d'Aguja",
+        "url": "https://ohgarrotxa.com/ruta/sadernes-sant-aniol-daguja-itinerari-1-consorci-alta-garrotxa/"
+      },
+      {
+        "name": "Consorci de l'Alta Garrotxa: normas e recomendações",
+        "url": "https://altagarrotxa.org/normatives/normes-i-recomanacions/"
+      }
+    ],
+    "infoUrl": "https://altagarrotxa.org/wp-content/uploads/2023/11/itinerari-1-sadernes-sant-aniol-aguja-web.pdf"
+  },
+  {
+    "id": "cantallops-requesens",
+    "place": "serra-albera",
+    "nome": "Cantallops a Requesens pelo caminho da romaria",
+    "tipo": "linear",
+    "de": "Cantallops, estacionamento do Carrer de Requesens",
+    "ate": "Núcleo de Requesens",
+    "distanciaKm": 5.2,
+    "duracao": "2 h",
+    "desnivelM": 355,
+    "dificuldade": "moderada",
+    "sinalizacao": "Itinerário 1 do Paratge",
+    "resumo": "Começa em rua e pista e vira trilha, passando pelos dólmens do Puig Rodó e do Coll de Medàs até Requesens pela Font de les Feixes. Os números são só da ida.",
+    "quando": "Há alto risco de incêndio; não faça fogo. Atravessa propriedades privadas e áreas com gado solto: não se aproxime.",
+    "comoChegar": "De carro.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Paratge Natural de l'Albera",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/lalbera/gaudeix-paratge/equipaments-itineraris/itineraris/Itinerari-1-PNIN-Albera_web.pdf"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/lalbera/gaudeix-paratge/equipaments-itineraris/itineraris/Itinerari-1-PNIN-Albera_web.pdf"
+  },
+  {
+    "id": "faig-de-la-pedra",
+    "place": "serra-albera",
+    "nome": "Faig de la Pedra a partir da Teuleria",
+    "tipo": "circular",
+    "de": "Estacionamento da Teuleria",
+    "ate": "Estacionamento da Teuleria",
+    "distanciaKm": 9,
+    "duracao": "3 h",
+    "desnivelM": 400,
+    "dificuldade": "moderada",
+    "sinalizacao": "Itinerário 3 do Paratge",
+    "resumo": "Sobe rumo a Requesens e segue por pista e trilha, com fontes, ponte e antigas carvoarias, até a faia monumental. A volta passa pelo núcleo de Requesens.",
+    "quando": "Há alto risco de incêndio; não faça fogo. Atravessa propriedades privadas e áreas com gado solto: não se aproxime.",
+    "comoChegar": "De carro.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Paratge Natural de l'Albera",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/lalbera/gaudeix-paratge/equipaments-itineraris/itineraris/Itinerari-3-PNIN-Albera_web.pdf"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/lalbera/gaudeix-paratge/equipaments-itineraris/itineraris/Itinerari-3-PNIN-Albera_web.pdf"
+  },
+  {
+    "id": "cami-de-ronda-fosca-cap-roig",
+    "place": "calas-de-palamos",
+    "nome": "Camí de ronda da Fosca a Castell e Cap Roig",
+    "tipo": "linear",
+    "de": "Platja de la Fosca, Palamós",
+    "ate": "Cap Roig, Calella de Palafrugell",
+    "distanciaKm": null,
+    "duracao": null,
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": "Pistas florestais sinalizadas no acesso a Estreta, segundo o Visit Palamós. Sinalização do trecho completo não confirmada.",
+    "resumo": "Segue a costa passando por s'Alguer, Platja de Castell, Cala Estreta e Cala El Crit rumo a Cap Roig. O Visit Empordà cita também o GR 92 pelo interior do espaço natural. Distância, duração, desnível e dificuldade oficiais não foram confirmados.",
+    "quando": null,
+    "comoChegar": "A pé desde Palamós pelo camí de ronda que sai da Platja Gran e passa pela Fosca, ou desde o estacionamento de Castell para o trecho do norte.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Visit Palamós: camí de ronda",
+        "url": "https://visitpalamos.cat/cami-de-ronda-de-la-fosca-a-castell/"
+      },
+      {
+        "name": "Visit Empordà: Castell-Cap Roig",
+        "url": "https://visitemporda.com/recomenacions/propostes/territori-i-natura/espais-naturals-protegits/espai-natural-castell-cap-roig/"
+      }
+    ],
+    "infoUrl": "https://visitpalamos.cat/cami-de-ronda-de-la-fosca-a-castell/"
+  },
+  {
+    "id": "sant-roc-golfet",
+    "place": "cami-de-ronda",
+    "nome": "Sant Roc ao Golfet, Calella",
+    "tipo": "linear",
+    "de": "Platja dels Canyers ou de Sant Roc",
+    "ate": "Platja del Golfet",
+    "distanciaKm": 1.407,
+    "duracao": "cerca de 40 minutos",
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": null,
+    "resumo": "Caminho de ronda especialmente agreste, com desníveis importantes vencidos por escadas e túneis, passando por les Aigües Mortes, punta dels Forcats e roca Vermella até o Golfet e Cap Roig.",
+    "quando": "Primavera e outono são as épocas mais equilibradas para o Camí de Ronda.",
+    "comoChegar": "Ônibus até Palafrugell e trecho local até Calella a confirmar. Horários atuais não confirmados.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Folheto municipal de Palafrugell",
+        "url": "https://pandora.palafrugell.cat/high.raw?id=0000073487&name=00000001.original.pdf&attachment=0000073487.pdf"
+      }
+    ],
+    "infoUrl": "http://visitpalafrugell.cat/es/rutas/"
+  },
+  {
+    "id": "sant-roc-tres-pins",
+    "place": "cami-de-ronda",
+    "nome": "Sant Roc a els Tres Pins, Calella",
+    "tipo": "linear",
+    "de": "Platja dels Canyers ou de Sant Roc",
+    "ate": "Els Tres Pins",
+    "distanciaKm": 1.35,
+    "duracao": "cerca de 35 minutos",
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": null,
+    "resumo": "Caminho de ronda com trechos de escadas e ruas de Calella, passando por pontos conhecidos como les Voltes e Sa Perola.",
+    "quando": "Primavera e outono são as épocas mais equilibradas para o Camí de Ronda.",
+    "comoChegar": "Ônibus até Palafrugell e trecho local até Calella a confirmar. Horários atuais não confirmados.",
+    "photo": "sight-cami-de-ronda-calella",
+    "sources": [
+      {
+        "name": "Folheto municipal de Palafrugell",
+        "url": "https://pandora.palafrugell.cat/high.raw?id=0000073487&name=00000001.original.pdf&attachment=0000073487.pdf"
+      }
+    ],
+    "infoUrl": "http://visitpalafrugell.cat/es/rutas/"
+  },
+  {
+    "id": "tres-pins-sant-sebastia",
+    "place": "cami-de-ronda",
+    "nome": "Els Tres Pins a Sant Sebastià",
+    "tipo": "linear",
+    "de": "Els Tres Pins, Calella",
+    "ate": "Montanha de Sant Sebastià",
+    "distanciaKm": 2.45,
+    "duracao": "cerca de 50 minutos",
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": "Marcas brancas e vermelhas do GR 92",
+    "resumo": "Bordeja o mar até Llafranc, sobe escadas diante do porto e segue por estrada até o farol, com alguns desníveis vencidos por escadas.",
+    "quando": "Primavera e outono são as épocas mais equilibradas para o Camí de Ronda.",
+    "comoChegar": "Ônibus até Palafrugell e trecho local até Calella a confirmar. Horários atuais não confirmados.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Folheto municipal de Palafrugell",
+        "url": "https://pandora.palafrugell.cat/high.raw?id=0000073487&name=00000001.original.pdf&attachment=0000073487.pdf"
+      }
+    ],
+    "infoUrl": "http://visitpalafrugell.cat/es/rutas/"
+  },
+  {
+    "id": "sant-sebastia-cala-pedrosa",
+    "place": "cami-de-ronda",
+    "nome": "Sant Sebastià a Cala Pedrosa pelo GR 92",
+    "tipo": "linear",
+    "de": "Conjunto Monumental de Sant Sebastià",
+    "ate": "Cala Pedrosa",
+    "distanciaKm": 2.137,
+    "duracao": "cerca de 45 minutos",
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": "Marcas brancas e vermelhas do GR 92 pelo interior",
+    "resumo": "O folheto municipal diz que o caminho de ronda não está operacional nesse trecho e manda seguir o GR 92 pelo interior, passando por Salt de Romaboira, Roca del Cavall e el Cau. Reconfirme o estado atual.",
+    "quando": "Primavera e outono são as épocas mais equilibradas para o Camí de Ronda.",
+    "comoChegar": "Ônibus até Palafrugell e trecho local até Calella ou Llafranc a confirmar. Horários atuais não confirmados.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Folheto municipal de Palafrugell",
+        "url": "https://pandora.palafrugell.cat/high.raw?id=0000073487&name=00000001.original.pdf&attachment=0000073487.pdf"
+      },
+      {
+        "name": "Visit Palafrugell",
+        "url": "http://visitpalafrugell.cat/es/rutas/"
+      }
+    ],
+    "infoUrl": "http://visitpalafrugell.cat/es/rutas/"
+  },
+  {
+    "ate": "Porto de L'Estartit",
+    "comoChegar": "Começa no porto de L'Estartit, perto do Espai Medes e dos embarques.",
+    "de": "Porto de L'Estartit",
+    "desnivelM": 10,
+    "dificuldade": "fácil",
+    "distanciaKm": 8.7,
+    "duracao": "3 h",
+    "id": "illes-medes-volta-gola-ter",
+    "infoUrl": "https://parcsnaturals.gencat.cat/es/xarxa-de-parcs/illes-medes/gaudeix-del-parc/equipaments-i-itineraris/itineraris/index.html",
+    "nome": "Volta per la Gola del Ter",
+    "place": "illes-medes",
+    "quando": "Ano todo, segundo a ficha da rota no parque",
+    "resumo": "Rota circular pelo passeio marítimo, Pletera, lagoas e foz do Ter, com vista para as Medes. Sombra e água não confirmadas, leve a sua.",
+    "sinalizacao": "Itinerário 15 do parque natural",
+    "sources": [
+      {
+        "name": "Parcs Naturals, itinerários",
+        "url": "https://parcsnaturals.gencat.cat/es/xarxa-de-parcs/illes-medes/gaudeix-del-parc/equipaments-i-itineraris/itineraris/index.html"
+      }
+    ],
+    "tipo": "circular"
+  },
+  {
+    "ate": "L'Estartit",
+    "comoChegar": "Saída da zona de L'Estartit, seguindo o itinerário 19 do parque.",
+    "de": "L'Estartit",
+    "desnivelM": 300,
+    "dificuldade": "moderada",
+    "distanciaKm": 7.8,
+    "duracao": "3 h",
+    "id": "illes-medes-cala-pedrosa",
+    "infoUrl": "https://parcsnaturals.gencat.cat/es/xarxa-de-parcs/illes-medes/gaudeix-del-parc/equipaments-i-itineraris/itineraris/index.html",
+    "nome": "Cala Pedrosa",
+    "photo": "sight-illes-medes-cala-pedrosa",
+    "place": "illes-medes",
+    "quando": null,
+    "resumo": "Rota pela costa do Montgrí até Cala Pedrosa. Não é passeio leve de família, pelo desnível publicado pelo parque.",
+    "sinalizacao": "Itinerário 19 do parque natural",
+    "sources": [
+      {
+        "name": "Parcs Naturals, itinerários",
+        "url": "https://parcsnaturals.gencat.cat/es/xarxa-de-parcs/illes-medes/gaudeix-del-parc/equipaments-i-itineraris/itineraris/index.html"
+      }
+    ],
+    "tipo": "circular"
+  },
+  {
+    "id": "montseny-font-del-frare",
+    "place": "montseny",
+    "nome": "La Font del Frare",
+    "tipo": "circular",
+    "de": "Can Casades",
+    "ate": "Can Casades",
+    "distanciaKm": 1.1,
+    "duracao": "17 min",
+    "desnivelM": null,
+    "dificuldade": "fácil",
+    "sinalizacao": "Itinerário sinalizado e adaptado",
+    "resumo": "Desce ao riacho de Santa Fe e o acompanha até a fonte, em mata sombreada, com volta por outro caminho junto ao estacionamento. Não conte com água potável.",
+    "quando": "Aberta à caminhada curta; piso pode estar molhado.",
+    "comoChegar": "Bus Parc 573 desde Sant Celoni até Santa Fe, em fins de semana e feriados.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Parques da Diputació de Barcelona",
+        "url": "https://parcs.diba.cat/en/web/accessibilitat/itinerari-la-font-del-frare"
+      }
+    ],
+    "infoUrl": "https://parcs.diba.cat/en/web/accessibilitat/itinerari-la-font-del-frare"
+  },
+  {
+    "id": "montseny-santa-fe-turo-de-lhome",
+    "place": "montseny",
+    "nome": "PR-C 208 de Santa Fe ao Turó de l'Home e les Agudes",
+    "tipo": "circular",
+    "de": "Can Casades",
+    "ate": "Can Casades",
+    "distanciaKm": 11.5,
+    "duracao": "5 h",
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": "PR-C 208",
+    "resumo": "Sobe pela fonte de Passavets e pela fonte do Briançó até os cumes e volta pela mata de abetos. O parque classifica a dificuldade como média-alta. No alto há prados sem sombra e vento forte. Leve a água do dia.",
+    "quando": "Não é passeio familiar. Não suba com temporal, neblina, gelo ou neve.",
+    "comoChegar": "Bus Parc 573 até Santa Fe, em fins de semana e feriados.",
+    "photo": "sight-montseny-turo",
+    "sources": [
+      {
+        "name": "Diputació de Barcelona",
+        "url": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/2075?lang=es_ES"
+      }
+    ],
+    "infoUrl": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/2075?lang=es_ES"
+  },
+  {
+    "id": "montseny-collformic-matagalls",
+    "place": "montseny",
+    "nome": "GR 5.2 de Collformic ao Matagalls",
+    "tipo": "linear",
+    "de": "Estacionamento de Collformic",
+    "ate": "Cume do Matagalls",
+    "distanciaKm": 3.6,
+    "duracao": "2 h 4",
+    "desnivelM": null,
+    "dificuldade": "exigente",
+    "sinalizacao": "Marcas brancas e vermelhas de GR",
+    "resumo": "Subida direta e aberta até o cume com a cruz. A distância e o tempo valem só para a ida.",
+    "quando": "Cume exposto a vento e temporal. Não é passeio para crianças pequenas.",
+    "comoChegar": "Carro, ou linha 484 do Bus Parc desde a estação Balenyà-Tona-Seva, em fins de semana e feriados.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Diputació de Barcelona",
+        "url": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/gr-5-2-els-cims-del-montseny-de-collformic-a-matagalls"
+      }
+    ],
+    "infoUrl": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/gr-5-2-els-cims-del-montseny-de-collformic-a-matagalls"
+  },
+  {
+    "id": "montseny-sant-marcal-agudes",
+    "place": "montseny",
+    "nome": "GR 5.2 de Sant Marçal a les Agudes e ao Turó de l'Home",
+    "tipo": "linear",
+    "de": "Estacionamento de Sant Marçal",
+    "ate": "Turó de l'Home",
+    "distanciaKm": 7.2,
+    "duracao": "4 h 10",
+    "desnivelM": null,
+    "dificuldade": "exigente",
+    "sinalizacao": "Marcas de GR",
+    "resumo": "Começa pela encosta de pedras soltas de la Goitadora, muito inclinada, e segue pela crista ensolarada entre les Agudes e o Turó de l'Home.",
+    "quando": "Terreno de montanha e exposto. Não é passeio familiar.",
+    "comoChegar": "Na prática, de carro.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Diputació de Barcelona",
+        "url": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/581?lang=es_ES"
+      }
+    ],
+    "infoUrl": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/581?lang=es_ES"
+  },
+  {
+    "id": "sllm-estenalles-la-mola",
+    "place": "sant-llorenc-del-munt",
+    "nome": "SL-C 54 do Coll d'Estenalles à Mola",
+    "tipo": "linear",
+    "de": "Centro de informação do Coll d'Estenalles",
+    "ate": "La Mola",
+    "distanciaKm": 5.8,
+    "duracao": "2 h",
+    "desnivelM": null,
+    "dificuldade": "moderada",
+    "sinalizacao": "SL-C 54",
+    "resumo": "Em geral por caminhos largos e de inclinação suave, alternando rochas com vista e bosque fechado. Os números valem só para a ida. Leve água e comida.",
+    "quando": "Use calçado adequado. Some o tempo da volta.",
+    "comoChegar": "Ônibus M11 desde Terrassa, em fins de semana e feriados.",
+    "photo": "sight-sant-llorenc-del-munt-mola",
+    "sources": [
+      {
+        "name": "Diputació de Barcelona",
+        "url": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/sl-c-54-a-la-mola-des-del-coll-d-estenalles"
+      }
+    ],
+    "infoUrl": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/sl-c-54-a-la-mola-des-del-coll-d-estenalles"
+  },
+  {
+    "id": "sllm-can-robert-la-mola",
+    "place": "sant-llorenc-del-munt",
+    "nome": "SL-C 50 de Can Robert à Mola",
+    "tipo": "linear",
+    "de": "Perto da masia de Can Robert, em Matadepera",
+    "ate": "La Mola",
+    "distanciaKm": 10.2,
+    "duracao": "3 h",
+    "desnivelM": null,
+    "dificuldade": "moderada",
+    "sinalizacao": "SL-C 50, marcos com etiquetas brancas e verdes",
+    "resumo": "Caminhos largos e trilhas estreitas com alguns trechos inclinados. Indicado a quem tem alguma experiência. Leve água.",
+    "quando": "Evite o calor do meio do dia no verão.",
+    "comoChegar": "De carro até a área de Can Robert.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Diputació de Barcelona",
+        "url": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/sl-c-50-a-la-mola-des-de-can-robert"
+      }
+    ],
+    "infoUrl": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/sl-c-50-a-la-mola-des-de-can-robert"
+  },
+  {
+    "id": "sllm-estenalles-mura",
+    "place": "sant-llorenc-del-munt",
+    "nome": "Do Coll d'Estenalles a Mura",
+    "tipo": "linear",
+    "de": "Centro de informação do Coll d'Estenalles",
+    "ate": "Mura",
+    "distanciaKm": 8.2,
+    "duracao": "2 h 17",
+    "desnivelM": null,
+    "dificuldade": "moderada",
+    "sinalizacao": null,
+    "resumo": "Trecho da travessia Els 3 Monts, por azinheiras antigas e conglomerado vermelho, com vista do Montcau e de Montserrat.",
+    "quando": "Combine a volta pelo ônibus M11 e confira o horário antes.",
+    "comoChegar": "Ônibus M11 desde Terrassa, em fins de semana e feriados.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Diputació de Barcelona",
+        "url": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/545?lang=es_ES"
+      }
+    ],
+    "infoUrl": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/545?lang=es_ES"
+  },
+  {
+    "id": "sau-carboneres",
+    "place": "sau-guilleries",
+    "nome": "SL-C 94 Ruta de les carboneres",
+    "tipo": "circular",
+    "de": "Área de lazer do pantà de Sau",
+    "ate": "Área de lazer do pantà de Sau",
+    "distanciaKm": 3.5,
+    "duracao": "1 h 30",
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": "SL-C 94",
+    "resumo": "Volta curta por mata junto à represa, sobre a antiga produção de carvão. Leve água.",
+    "quando": "Piso de terra; cuidado depois de chuva.",
+    "comoChegar": "De carro até a área de lazer, no caminho do Club Nàutic.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Diputació de Barcelona",
+        "url": "https://parcs.diba.cat/documents/185992/186105/MapaInformador_+Guilleries_ES.pdf"
+      }
+    ],
+    "infoUrl": "https://parcs.diba.cat/documents/185992/186105/MapaInformador_+Guilleries_ES.pdf"
+  },
+  {
+    "id": "sau-domus-del-pi",
+    "place": "sau-guilleries",
+    "nome": "La Domus del Pi",
+    "tipo": "linear",
+    "de": "Área de lazer do pantà de Sau",
+    "ate": "La Domus del Pi",
+    "distanciaKm": 1.2,
+    "duracao": "30 min",
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": null,
+    "resumo": "Caminhada muito curta a partir da área de lazer da represa. Os números são os do mapa do parque.",
+    "quando": null,
+    "comoChegar": "De carro até a área de lazer.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Diputació de Barcelona",
+        "url": "https://parcs.diba.cat/documents/185992/186105/MapaInformador_+Guilleries_ES.pdf"
+      }
+    ],
+    "infoUrl": "https://parcs.diba.cat/documents/185992/186105/MapaInformador_+Guilleries_ES.pdf"
+  },
+  {
+    "id": "sau-ruta-masies",
+    "place": "sau-guilleries",
+    "nome": "Ruta das masias",
+    "tipo": "circular",
+    "de": "Área de lazer de Els Vernets de Ca la Martra",
+    "ate": "Área de lazer de Els Vernets de Ca la Martra",
+    "distanciaKm": 5.3,
+    "duracao": "1 h 20",
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": null,
+    "resumo": "Volta por casas rurais e bosques do vale de Vilanova de Sau.",
+    "quando": null,
+    "comoChegar": "De carro.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Diputació de Barcelona",
+        "url": "https://parcs.diba.cat/documents/185992/186105/MapaInformador_+Guilleries_ES.pdf"
+      }
+    ],
+    "infoUrl": "https://parcs.diba.cat/documents/185992/186105/MapaInformador_+Guilleries_ES.pdf"
+  },
+  {
+    "ate": "Fim do trecho escavado do congost, margem esquerda do Noguera Ribagorçana",
+    "comoChegar": "De carro até La Masieta pela C-13, saída de Guàrdia de Noguera e LV-9124 por Sant Esteve de la Sarga e Alsamora. A estrada entre Pont de Montanyana e La Masieta estava fechada na consulta.",
+    "de": "La Masieta, Sant Esteve de la Sarga",
+    "desnivelM": 122,
+    "dificuldade": null,
+    "distanciaKm": 3.5,
+    "duracao": "1 h 45 min só de ida",
+    "id": "mont-rebei-cami-nou",
+    "infoUrl": "https://www.fundaciocatalunya-lapedrera.com/es/espacios-naturaleza/desfiladero-mont-rebei/itinerarios",
+    "nome": "Camí nou del Congost, desde La Masieta",
+    "photo": null,
+    "place": "mont-rebei",
+    "quando": "Primavera e outono. No verão, bem cedo, para evitar as horas de mais calor.",
+    "resumo": "Caminho escavado na rocha, sem grade do lado do vazio e com trechos de desnível alto. Leve água suficiente e proteção solar. Não é passeio para família sem experiência nem para quem tem vertigem. Na prática, a maioria volta pelo mesmo caminho.",
+    "sinalizacao": null,
+    "sources": [
+      {
+        "name": "Fundació Catalunya La Pedrera, itinerários",
+        "url": "https://www.fundaciocatalunya-lapedrera.com/es/espacios-naturaleza/desfiladero-mont-rebei/itinerarios"
+      },
+      {
+        "name": "Fundació Catalunya La Pedrera, reserva do estacionamento",
+        "url": "https://fundaciocatalunya-lapedrera.com/ca/espais-natura/congost-mont-rebei/reserva-aparcament"
+      }
+    ],
+    "tipo": "linear"
+  },
+  {
+    "ate": "Congost de Mont-rebei, pela ponte do Seguer",
+    "comoChegar": "De carro até Viacamp e depois por pista florestal de 15 km até Montfalcó, com estacionamento gratuito. Sem transporte público confirmado até Montfalcó.",
+    "de": "Montfalcó, Viacamp i Lliterà",
+    "desnivelM": 900,
+    "dificuldade": null,
+    "distanciaKm": 16,
+    "duracao": "Cerca de seis h ida e volta",
+    "id": "mont-rebei-passarelas-montfalco",
+    "infoUrl": "https://www.turismodearagon.com/ficha/congosto-de-mont-rebei/",
+    "nome": "Passarelas de Montfalcó até o congost",
+    "photo": null,
+    "place": "mont-rebei",
+    "quando": "Não confirmado enquanto durar o fechamento. Sem data de reabertura publicada nas fontes consultadas.",
+    "resumo": "Escadas e passarelas presas na parede aragonesa, muito expostas. Fechadas ao público até novo aviso desde 7 de agosto de 2026, por queda de rochas. Não é passeio para família sem experiência nem para quem tem vertigem.",
+    "sinalizacao": "Percurso sinalizado, segundo o Albergue de Montfalcó, para a ligação Montfalcó e La Masieta",
+    "sources": [
+      {
+        "name": "Turismo de Aragón, Congosto de Mont Rebei",
+        "url": "https://www.turismodearagon.com/ficha/congosto-de-mont-rebei/"
+      },
+      {
+        "name": "Albergue de Montfalcó, rota até La Masieta",
+        "url": "https://www.alberguemontfalco.com/que-hacer/de-montfalco-a-la-masieta-ruta-de-las-pasarelas-congost-de-mont-rebei/"
+      }
+    ],
+    "tipo": "ida-e-volta"
+  },
+  {
+    "ate": "Encosta sombreada do Montsec d'Ares, com vistas para os Pirineus",
+    "comoChegar": "Pelo mesmo acesso rodoviário de La Masieta, com a estrada de Pont de Montanyana fechada na consulta e alternativa pela LV-9124.",
+    "de": "Zona de Alsamora e La Masieta",
+    "desnivelM": 271,
+    "dificuldade": null,
+    "distanciaKm": 4.9,
+    "duracao": "3 h 15 min",
+    "id": "mont-rebei-alsamora",
+    "infoUrl": "https://www.fundaciocatalunya-lapedrera.com/es/espacios-naturaleza/desfiladero-mont-rebei/itinerarios",
+    "nome": "Camí d'Alsamora, encosta sombreada do Montsec d'Ares",
+    "photo": null,
+    "place": "mont-rebei",
+    "quando": null,
+    "resumo": "Alternativa pela encosta sombreada e boscosa do Montsec d'Ares, cortada por barrancos profundos. Prepare mapa, bússola ou GPS, como pede a Fundació para as excursões do espaço.",
+    "sinalizacao": null,
+    "sources": [
+      {
+        "name": "Fundació Catalunya La Pedrera, itinerários",
+        "url": "https://www.fundaciocatalunya-lapedrera.com/es/espacios-naturaleza/desfiladero-mont-rebei/itinerarios"
+      }
+    ],
+    "tipo": "linear"
+  },
+  {
+    "ate": "Pont d'en Rosell",
+    "comoChegar": "Começa na vila de Àger, segundo o guia de rotas.",
+    "de": "Àger, Portal de Solsdevila",
+    "desnivelM": null,
+    "dificuldade": null,
+    "distanciaKm": 2.3,
+    "duracao": null,
+    "id": "montsec-portal-solsdevila-rosell",
+    "infoUrl": "https://ager-parapent.com/wp-content/uploads/2016/05/Rutes-Senderisme-Vall-dAger.pdf",
+    "nome": "Ruta 9, Portal de Solsdevila a Pont d'en Rosell",
+    "photo": null,
+    "place": "montsec",
+    "quando": null,
+    "resumo": "Rota baixa junto à vila e ao rio Fred, pelo sul de Àger. Sombra e água não confirmadas, leve a sua.",
+    "sinalizacao": "Rota do guia oficial da Vall d'Àger e do Montsec",
+    "sources": [
+      {
+        "name": "Guia de rotas Vall d'Àger e Montsec, Noguera Turisme",
+        "url": "https://ager-parapent.com/wp-content/uploads/2016/05/Rutes-Senderisme-Vall-dAger.pdf"
+      }
+    ],
+    "tipo": "linear"
+  },
+  {
+    "ate": "La Règola",
+    "comoChegar": "Começa na vila de Àger, segundo o guia de rotas.",
+    "de": "Àger, Portal de Solsdevila",
+    "desnivelM": null,
+    "dificuldade": null,
+    "distanciaKm": 4.5,
+    "duracao": null,
+    "id": "montsec-ager-regola",
+    "infoUrl": "https://ager-parapent.com/wp-content/uploads/2016/05/Rutes-Senderisme-Vall-dAger.pdf",
+    "nome": "Ruta 10, Àger a La Règola",
+    "photo": null,
+    "place": "montsec",
+    "quando": null,
+    "resumo": "Caminho de vale pelo rio Fred, com bosques de margem citados no guia. Água potável não confirmada.",
+    "sinalizacao": "Rota do guia oficial da Vall d'Àger e do Montsec",
+    "sources": [
+      {
+        "name": "Guia de rotas Vall d'Àger e Montsec, Noguera Turisme",
+        "url": "https://ager-parapent.com/wp-content/uploads/2016/05/Rutes-Senderisme-Vall-dAger.pdf"
+      }
+    ],
+    "tipo": "linear"
+  },
+  {
+    "ate": "Àger",
+    "comoChegar": "Começa e termina em Àger, segundo o guia de rotas.",
+    "de": "Àger",
+    "desnivelM": null,
+    "dificuldade": null,
+    "distanciaKm": null,
+    "duracao": null,
+    "id": "montsec-ager-pedra-colobor",
+    "infoUrl": "https://ager-parapent.com/wp-content/uploads/2016/05/Rutes-Senderisme-Vall-dAger.pdf",
+    "nome": "Ruta 6, Àger, Pedra, Colobor, Àger",
+    "photo": null,
+    "place": "montsec",
+    "quando": null,
+    "resumo": "Sobe a primeira parede da serra até ermidas de Pedra e Colobor, com bosque mediterrâneo. Distância e desnível não confirmados por divergência entre fontes, e água não é promessa.",
+    "sinalizacao": "Rota do guia oficial da Vall d'Àger e do Montsec",
+    "sources": [
+      {
+        "name": "Guia de rotas Vall d'Àger e Montsec, Noguera Turisme",
+        "url": "https://ager-parapent.com/wp-content/uploads/2016/05/Rutes-Senderisme-Vall-dAger.pdf"
+      },
+      {
+        "name": "Catalunya.com, Àger",
+        "url": "https://www.catalunya.com/en/continguts/territori/ager-2-1-250024"
+      }
+    ],
+    "tipo": "circular"
+  },
+  {
+    "ate": "Sant Alís, 1.676 m",
+    "comoChegar": "Começa em Àger e passa pela zona do Centre d'Observació de l'Univers, segundo o guia.",
+    "de": "Àger",
+    "desnivelM": null,
+    "dificuldade": null,
+    "distanciaKm": null,
+    "duracao": null,
+    "id": "montsec-ager-sant-alis",
+    "infoUrl": "https://ager-parapent.com/wp-content/uploads/2016/05/Rutes-Senderisme-Vall-dAger.pdf",
+    "nome": "Ruta 5, Àger a Sant Alís",
+    "photo": null,
+    "place": "montsec",
+    "quando": null,
+    "resumo": "Trilha de cume longa e exposta pela parede sul. Não é passeio para família nem para quem não tem experiência de montanha.",
+    "sinalizacao": "Rota do guia oficial da Vall d'Àger e do Montsec",
+    "sources": [
+      {
+        "name": "Guia de rotas Vall d'Àger e Montsec, Noguera Turisme",
+        "url": "https://ager-parapent.com/wp-content/uploads/2016/05/Rutes-Senderisme-Vall-dAger.pdf"
+      }
+    ],
+    "tipo": "ida-e-volta"
+  },
+  {
+    "id": "geoparc-origens-basturs",
+    "place": "geoparc-origens",
+    "nome": "Lagoas de Basturs",
+    "tipo": "circular",
+    "de": "Lagoas de Basturs",
+    "ate": "Lagoas de Basturs",
+    "distanciaKm": 0.9,
+    "duracao": null,
+    "desnivelM": 5,
+    "dificuldade": null,
+    "sinalizacao": null,
+    "resumo": "Volta curta em volta das lagoas cársticas de Basturs, uma das quatro lagoas cársticas da Catalunha segundo o Geoparc.",
+    "quando": "Ano todo com cautela, sem promessa de nível de água nem de banho.",
+    "comoChegar": "A partir de Isona, com trecho de veículo, na rota dos últimos dinossauros da Europa.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Geoparc Orígens, georutas",
+        "url": "https://www.geoparcorigens.cat/georutes-geoparc-origens/"
+      }
+    ],
+    "infoUrl": "https://www.geoparcorigens.cat/georutes-geoparc-origens/"
+  },
+  {
+    "id": "geoparc-origens-orcau",
+    "place": "geoparc-origens",
+    "nome": "Pegadas de titanossauro de Orcau",
+    "tipo": "ida-e-volta",
+    "de": "Orcau",
+    "ate": "Sítio de pegadas de Orcau",
+    "distanciaKm": null,
+    "duracao": null,
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": null,
+    "resumo": "Caminho antigo de ferradura até pegadas fossilizadas de dinossauros saurópodes, com visita livre ou guiada.",
+    "quando": "Confirme no museu de Isona o estado do caminho e as visitas guiadas.",
+    "comoChegar": "A partir de Isona, com trecho de veículo até Orcau.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Geoparc Orígens, georutas",
+        "url": "https://www.geoparcorigens.cat/georutes-geoparc-origens/"
+      },
+      {
+        "name": "Geoparc Orígens, últimos dinossauros",
+        "url": "https://www.geoparcorigens.cat/georutes/els-ultims-dinosaures-deuropa-2/"
+      }
+    ],
+    "infoUrl": "https://www.geoparcorigens.cat/georutes/els-ultims-dinosaures-deuropa-2/"
+  },
+  {
+    "id": "geoparc-origens-collegats-serpent",
+    "place": "geoparc-origens",
+    "nome": "Collegats, Cova de la Serpent",
+    "tipo": "circular",
+    "de": "Congost de Collegats",
+    "ate": "Congost de Collegats",
+    "distanciaKm": 8.8,
+    "duracao": null,
+    "desnivelM": 338,
+    "dificuldade": null,
+    "sinalizacao": null,
+    "resumo": "Sendero circular junto às paredes de conglomerado de Collegats, no caminho entre Tremp e Gerri de la Sal.",
+    "quando": "Evite calor forte e confirme condições locais, sem promessa de água.",
+    "comoChegar": "Com carro pela zona de Collegats, entre o Pallars Jussà e o Pallars Sobirà.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Geoparc Orígens, georutas",
+        "url": "https://www.geoparcorigens.cat/georutes-geoparc-origens/"
+      }
+    ],
+    "infoUrl": "https://www.geoparcorigens.cat/georutes-geoparc-origens/"
+  },
+  {
+    "id": "montsant-la-pietat",
+    "place": "montsant",
+    "nome": "La Pietat",
+    "tipo": "circular",
+    "de": "Escaladei",
+    "ate": "Escaladei",
+    "distanciaKm": 2.3,
+    "duracao": "1 h",
+    "desnivelM": 145,
+    "dificuldade": "fácil",
+    "sinalizacao": "Novo plano de itinerários em implantação, baixar PDF e track",
+    "resumo": "Trilha curta oficial em Escaladei, boa para combinar com a cartuxa sem transformar o dia em subida de cume.",
+    "quando": "Evitar chuva, terreno molhado e névoa, e levar água",
+    "comoChegar": "Início em Escaladei, conforme a tabela oficial do parque",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Parcs Naturals de Catalunya, itineraris",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/serra-montsant/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/serra-montsant/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+  },
+  {
+    "id": "montsant-bosc-de-bonrepos",
+    "place": "montsant",
+    "nome": "El Bosc de Bonrepòs",
+    "tipo": "circular",
+    "de": "La Morera de Montsant",
+    "ate": "La Morera de Montsant",
+    "distanciaKm": 5.1,
+    "duracao": "2 h 15 min",
+    "desnivelM": 245,
+    "dificuldade": "fácil",
+    "sinalizacao": "Novo plano de itinerários em implantação, baixar PDF e track",
+    "resumo": "Percurso circular oficial a partir de La Morera, classificado como fácil pelo parque.",
+    "quando": "Evitar chuva, terreno molhado e névoa, e levar água",
+    "comoChegar": "Início em La Morera de Montsant, conforme a tabela oficial do parque",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Parcs Naturals de Catalunya, itineraris",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/serra-montsant/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/serra-montsant/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+  },
+  {
+    "id": "montsant-mare-de-deu-albarca",
+    "place": "montsant",
+    "nome": "Mare de Déu de Montsant",
+    "tipo": "circular",
+    "de": "Albarca",
+    "ate": "Albarca",
+    "distanciaKm": 7.3,
+    "duracao": "3 h 30 min",
+    "desnivelM": 490,
+    "dificuldade": "moderada",
+    "sinalizacao": "Novo plano de itinerários em implantação, baixar PDF e track",
+    "resumo": "Rota oficial de Albarca à ermita da Mare de Déu de Montsant, moderada e bem mais exigente que as trilhas curtas de Escaladei.",
+    "quando": "Não é passeio leve de família, evitar mau tempo e levar água",
+    "comoChegar": "Início em Albarca, conforme a tabela oficial do parque",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Parcs Naturals de Catalunya, itineraris",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/serra-montsant/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/serra-montsant/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+  },
+  {
+    "ate": "Gorg del Mas dels Frares",
+    "comoChegar": "Início no estacionamento de Cornudella de Montsant, onde para o ônibus vindo de Barcelona. Para só chegar a Siurana, são 4,82 km do início.",
+    "de": "Cornudella de Montsant",
+    "desnivelM": null,
+    "dificuldade": null,
+    "distanciaKm": 10.276,
+    "duracao": "3 h 40",
+    "id": "pr-c-7-cornudella-siurana",
+    "infoUrl": "https://senders.feec.cat/etapa/pr-c-7/",
+    "nome": "PR-C 7 de Cornudella a Siurana e ao Gorg del Mas dels Frares",
+    "photo": null,
+    "place": "siurana",
+    "quando": "não confirmado",
+    "resumo": "Segue primeiro o caminho real de Cornudella a Siurana, que a FEEC marca aos 4,82 km e 1 h 30 desde Cornudella. Depois vai a La Trona pelo caminho do penhasco, desce pelo grau de mesmo nome e segue o rio de Prades pela margem direita. O desnível do percurso não foi confirmado.",
+    "sinalizacao": "PR-C 7, sendero de pequeno percurso da FEEC",
+    "sources": [
+      {
+        "name": "FEEC: PR-C 7",
+        "url": "https://senders.feec.cat/etapa/pr-c-7/"
+      }
+    ],
+    "tipo": "linear"
+  },
+  {
+    "id": "prades-fontes-vila",
+    "place": "prades",
+    "nome": "Rota das fontes 1, pelas ruelas da vila",
+    "tipo": "circular",
+    "de": "Portal e cruz de termo",
+    "ate": "Portal e cruz de termo",
+    "distanciaKm": 1.1,
+    "duracao": null,
+    "desnivelM": 16,
+    "dificuldade": null,
+    "sinalizacao": "não confirmado",
+    "resumo": "Percurso urbano de 1,1 km. Passa por Plaça Major, fonte, igreja de Santa Maria la Major, Arc de Ponos e restos do castelo. Duração e dificuldade não constam na página oficial aberta.",
+    "quando": "Ano todo, dentro do núcleo antigo",
+    "comoChegar": "A pé a partir da Plaça Major",
+    "photo": null,
+    "sources": [
+      {
+        "name": "prades.cat",
+        "url": "https://prades.cat/turisme/rutes/ruta-de-les-fonts/"
+      }
+    ],
+    "infoUrl": "https://prades.cat/turisme/rutes/ruta-de-les-fonts/"
+  },
+  {
+    "id": "prades-fontes-pla-guardia",
+    "place": "prades",
+    "nome": "Rota das fontes 2, Camí del Pla e Pla de la Guàrdia",
+    "tipo": "circular",
+    "de": "Prades",
+    "ate": "Prades",
+    "distanciaKm": 11,
+    "duracao": null,
+    "desnivelM": 590,
+    "dificuldade": null,
+    "sinalizacao": "não confirmado",
+    "resumo": "Segue pelo Camí del Pla e passa pelo Pla de la Guàrdia, a 1.125 m, com vistas descritas pela prefeitura. Duração e dificuldade não constam na página oficial aberta, por isso não tratar como passeio familiar sem confirmar.",
+    "quando": "Com luz do dia e tempo estável",
+    "comoChegar": "A pé a partir da vila, pelo caminho indicado na rota oficial",
+    "photo": null,
+    "sources": [
+      {
+        "name": "prades.cat",
+        "url": "https://prades.cat/turisme/rutes/ruta-de-les-fonts/"
+      }
+    ],
+    "infoUrl": "https://prades.cat/turisme/rutes/ruta-de-les-fonts/"
+  },
+  {
+    "id": "capafonts-baltasana-prades",
+    "place": "prades",
+    "nome": "Circular de Capafonts ao Tossal de la Baltasana e Prades",
+    "tipo": "circular",
+    "de": "Capafonts",
+    "ate": "Capafonts",
+    "distanciaKm": 17.4,
+    "duracao": "5 h 20 min aproximadas",
+    "desnivelM": 600,
+    "dificuldade": null,
+    "sinalizacao": "não confirmado",
+    "resumo": "O Consell Comarcal do Baix Camp descreve a rota da cabeceira do rio Brugent ao Tossal de la Baltasana, seguindo para Prades e voltando a Capafonts por Sant Roc e l'Abellera. Não é trilha familiar curta.",
+    "quando": "Proposta de verão do conselho comarcal, com planejamento de dia inteiro",
+    "comoChegar": "Início e fim em Capafonts, não na vila de Prades",
+    "photo": null,
+    "sources": [
+      {
+        "name": "baixcamp.cat",
+        "url": "https://www.baixcamp.cat/ruta-destiu-al-baix-camp-al-cor-de-les-muntanyes-de-prades/"
+      }
+    ],
+    "infoUrl": "https://www.baixcamp.cat/ruta-destiu-al-baix-camp-al-cor-de-les-muntanyes-de-prades/"
+  },
+  {
+    "id": "els-ports-caro",
+    "place": "els-ports",
+    "nome": "Itinerário do Caro",
+    "tipo": "circular",
+    "de": "Estacionamento de l'Esquirol",
+    "ate": "Estacionamento de l'Esquirol, pelo cume do Caro",
+    "distanciaKm": 7.5,
+    "duracao": "2 h 45 min",
+    "desnivelM": 560,
+    "dificuldade": null,
+    "sinalizacao": "itinerário do parque, com painel de início",
+    "resumo": "Subida ao cume pelo coll de Pallers, em terreno de montanha com vento habitual. Não é trilha familiar garantida.",
+    "quando": "Com previsão boa e luz suficiente. O parque lembra que a duração não inclui paradas.",
+    "comoChegar": "De Roquetes pela T-342 em direção a Els Reguers, desvio sinalizado ao cume do Caro e estrada do Caragol até o cruzamento. O estacionamento de l'Esquirol fica a 1,5 km em direção a Fredes e Cova Avellanes.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "parcsnaturals.gencat.cat",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/zona-caro-alfara-roquetes-tortosa/"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/zona-caro-alfara-roquetes-tortosa/"
+  },
+  {
+    "id": "els-ports-estrets-curta",
+    "place": "els-ports",
+    "nome": "Els Estrets, opção curta",
+    "tipo": "ida-e-volta",
+    "de": "Estacionamento de Lliberós",
+    "ate": "Estacionamento dels Estrets",
+    "distanciaKm": 4.8,
+    "duracao": "1 h ida e volta",
+    "desnivelM": 70,
+    "dificuldade": null,
+    "sinalizacao": "itinerário do parque",
+    "resumo": "Versão curta do caminho do rio dels Estrets, com pouco desnível segundo o parque. Confira regulação de acesso e estacionamento antes.",
+    "quando": "Evite calor forte e confira o acesso de veículos nas épocas de maior movimento.",
+    "comoChegar": "Pela área de la Franqueta, a 9,5 km de caminho asfaltado desde a T-330 na altura de Horta de Sant Joan, seguindo a placa Els Ports. Acesso sem carro até o início da trilha não confirmado.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "parcsnaturals.gencat.cat",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan"
+  },
+  {
+    "id": "els-ports-cova-picasso",
+    "place": "els-ports",
+    "nome": "Cova de Picasso",
+    "tipo": "circular",
+    "de": "Área de lazer de la Franqueta",
+    "ate": "Área de lazer de la Franqueta",
+    "distanciaKm": 3.1,
+    "duracao": "1 h",
+    "desnivelM": 80,
+    "dificuldade": null,
+    "sinalizacao": "itinerário do parque",
+    "resumo": "Circular curta a partir de la Franqueta, listada pelo parque entre os quatro itinerários da área.",
+    "quando": "Com luz do dia e previsão conferida. Leve água, sem contar com fonte.",
+    "comoChegar": "Mesmo acesso de la Franqueta desde Horta de Sant Joan. Acesso sem carro até o início não confirmado.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "parcsnaturals.gencat.cat",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan"
+  },
+  {
+    "ate": "Estacionamento dos Estrets",
+    "comoChegar": "Desde a T-330 em Horta de Sant Joan, placa para Els Ports e 9,5 km de caminho asfaltado até a Franqueta.",
+    "de": "Área recreativa da Franqueta",
+    "desnivelM": 70,
+    "dificuldade": null,
+    "distanciaKm": 10.4,
+    "duracao": "2 h 30 min ida e volta",
+    "id": "franqueta-estrets",
+    "infoUrl": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan/",
+    "nome": "Els Estrets desde a Franqueta",
+    "photo": null,
+    "place": "estrets-arnes",
+    "quando": null,
+    "resumo": "Segue o rio Estrets entre a Franqueta e o estacionamento dos Estrets, passando pelo desfiladeiro. A distância linear é 5,2 km e o tempo por trecho é 1 h 15 min, sem paradas.",
+    "sinalizacao": null,
+    "sources": [
+      {
+        "name": "Parc Natural dels Ports, La Franqueta",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan/"
+      }
+    ],
+    "tipo": "ida-e-volta"
+  },
+  {
+    "ate": "Estacionamento dos Estrets",
+    "comoChegar": "Acesso pela pista de Lliberós, desde a pista da Franqueta, com pagamento prévio online na temporada regulada.",
+    "de": "Estacionamento de Lliberós",
+    "desnivelM": 70,
+    "dificuldade": null,
+    "distanciaKm": 4.8,
+    "duracao": "1 h ida e volta",
+    "id": "lliberos-estrets",
+    "infoUrl": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan/",
+    "nome": "Els Estrets desde Lliberós",
+    "photo": null,
+    "place": "estrets-arnes",
+    "quando": null,
+    "resumo": "Versão curta para o mesmo desfiladeiro, com 2,4 km em linha e 30 min por trecho segundo o parque. Lliberós é estacionamento pago na regulação de Horta de Sant Joan.",
+    "sinalizacao": null,
+    "sources": [
+      {
+        "name": "Parc Natural dels Ports, La Franqueta",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan/"
+      },
+      {
+        "name": "Parc Natural dels Ports, regulação",
+        "url": "https://parcsnaturals.gencat.cat/ca/detalls/Article/Regulacio-dactivitats"
+      }
+    ],
+    "tipo": "ida-e-volta"
+  },
+  {
+    "ate": "Área de lazer da Franqueta",
+    "comoChegar": "Desde a T-330 em Horta de Sant Joan, placa para Els Ports e 9,5 km até a Franqueta.",
+    "de": "Área de lazer da Franqueta",
+    "desnivelM": 150,
+    "dificuldade": null,
+    "distanciaKm": 8,
+    "duracao": "2 h 15 min",
+    "id": "roca-llisa-franqueta",
+    "infoUrl": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan/",
+    "nome": "La Roca Llisa desde a Franqueta",
+    "photo": null,
+    "place": "estrets-arnes",
+    "quando": null,
+    "resumo": "Circular mais longa que sai e volta à Franqueta, indicada pelo parque com dificuldade média. Não é o passeio curto do rio e pede mais tempo e atenção ao calor.",
+    "sinalizacao": null,
+    "sources": [
+      {
+        "name": "Parc Natural dels Ports, La Franqueta",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/ports/gaudeix-del-parc/equipaments-i-itineraris/itineraris-arees-lleure/franqueta-horta-sant-joan/"
+      }
+    ],
+    "tipo": "circular"
+  },
+  {
+    "id": "via-verda-terra-alta",
+    "place": "terra-alta",
+    "nome": "Via Verda da Terra Alta",
+    "tipo": "linear",
+    "de": "Estação de Arnes Lledó",
+    "ate": "Estação de Pinell de Brai",
+    "distanciaKm": 23.6,
+    "duracao": null,
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": "Rota de antiga via férrea, com estações e marcos de km citados",
+    "resumo": "Trecho recuperado na comarca, por Horta de Sant Joan, Bot e Prat de Comte, junto ao Canaletes, com túneis e viadutos. Há fontes que citam 27 km para o trecho, por isso confira o ponto exato de início e fim ao reservar.",
+    "quando": "Ano todo, segundo o turismo de Horta. Confira previsão e luz dos túneis.",
+    "comoChegar": "Ônibus Barcelona Gandesa e linha local para Horta ou Bot, ou bicicleta alugada em Horta com recolha combinada.",
+    "photo": "sight-terra-alta-via-verda",
+    "sources": [
+      {
+        "name": "Turisme Horta de Sant Joan, Via Verda",
+        "url": "https://turismehortadesantjoan.cat/es/via-verde"
+      },
+      {
+        "name": "Terres de l'Ebre, guia da Via Verda",
+        "url": "https://terresdelebre.travel/sites/terres/files/via_verde_es.pdf"
+      }
+    ],
+    "infoUrl": "https://turismehortadesantjoan.cat/es/via-verde"
+  },
+  {
+    "id": "bot-fontcalda-via-verda",
+    "place": "terra-alta",
+    "nome": "Bot até Fontcalda pela Via Verda",
+    "tipo": "linear",
+    "de": "Estação de Bot",
+    "ate": "Santuário da Fontcalda",
+    "distanciaKm": 5,
+    "duracao": null,
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": "Trecho adaptado, com corrimãos, piso tátil e sinais em braille citados",
+    "resumo": "Trecho adaptado de 5 km entre Bot e a Fontcalda. A subida curta final até o conjunto da Fontcalda é citada como íngreme pelo turismo de Bot.",
+    "quando": null,
+    "comoChegar": "Bot tem estação dentro da vila e ônibus local desde Gandesa.",
+    "photo": "sight-terra-alta-fontcalda",
+    "sources": [
+      {
+        "name": "Terres de l'Ebre, guia da Via Verda",
+        "url": "https://terresdelebre.travel/sites/terres/files/via_verde_es.pdf"
+      },
+      {
+        "name": "Turisme de Bot, Via Verda e rotas",
+        "url": "https://turismebot.cat/en/via-verda-and-other-routes/"
+      }
+    ],
+    "infoUrl": "https://turismebot.cat/en/via-verda-and-other-routes/"
+  },
+  {
+    "id": "bot-sant-josep-forat",
+    "place": "terra-alta",
+    "nome": "Bot, Sant Josep e Forat de la Donzella",
+    "tipo": "circular",
+    "de": "Estação antiga de Bot",
+    "ate": "Bot",
+    "distanciaKm": 4,
+    "duracao": null,
+    "desnivelM": 226,
+    "dificuldade": "fácil",
+    "sinalizacao": null,
+    "resumo": "Circular por campos e pinheiros até a ermita de Sant Josep e a área do Forat de la Donzella. A fonte local só jorra depois de chuva, segundo o turismo de Bot.",
+    "quando": null,
+    "comoChegar": "Começa na estação antiga de Bot, dentro da vila.",
+    "photo": "sight-terra-alta-bot",
+    "sources": [
+      {
+        "name": "Turisme de Bot, Via Verda e rotas",
+        "url": "https://turismebot.cat/en/via-verda-and-other-routes/"
+      }
+    ],
+    "infoUrl": "https://turismebot.cat/en/via-verda-and-other-routes/"
+  },
+  {
+    "id": "punta-del-fangar",
+    "nome": "Punta del Fangar",
+    "tipo": "ida-e-volta",
+    "de": "Praia de la Marquesa",
+    "ate": "Far del Fangar",
+    "distanciaKm": 8.4,
+    "duracao": "2 h 15",
+    "desnivelM": 0,
+    "dificuldade": "fácil",
+    "sinalizacao": "Sem sinalização",
+    "resumo": "Caminhada plana pela beira do mar, entre a água e as dunas, sem sombra e sem água no percurso. Leve comida, água, protetor solar e repelente.",
+    "quando": "Não entre nas zonas de cria de abril a agosto e não pise nas dunas. Vento frequente.",
+    "comoChegar": "De carro até o estacionamento da praia de la Marquesa (pago de 1/07 a 15/09).",
+    "photo": "sight-delta-de-lebre-fangar",
+    "sources": [
+      {
+        "name": "Parc Natural del Delta de l'Ebre",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/delta_de_lebre/gaudeix_del_parc/equipaments_itineraris/itineraris_/a-peu/14.PNDE-PUNTA-DEL-FANGAR-cat.pdf"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/delta_de_lebre/gaudeix_del_parc/equipaments_itineraris/itineraris_/a-peu/14.PNDE-PUNTA-DEL-FANGAR-cat.pdf",
+    "place": "delta-de-lebre"
+  },
+  {
+    "id": "garxal-riumar",
+    "nome": "Desembocadura, Garxal e Riumar (itinerário 5)",
+    "tipo": "circular",
+    "de": "Riumar",
+    "ate": "Foz do Ebro e lagoa do Garxal",
+    "distanciaKm": 6.9,
+    "duracao": "1 h 45",
+    "desnivelM": null,
+    "dificuldade": "fácil",
+    "sinalizacao": null,
+    "resumo": "Percurso plano junto ao rio, ao mar e à lagoa, com mirantes de aves. Também há versão de bicicleta, informada em 1 h.",
+    "quando": "Em anos anteriores houve restrição temporária na praia do Garxal durante a nidificação. Confirme antes.",
+    "comoChegar": "De carro ou pela linha de ônibus que chega a Riumar.",
+    "photo": "sight-delta-de-lebre-garxal",
+    "sources": [
+      {
+        "name": "Parc Natural del Delta de l'Ebre",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/gaudeix-del-parc/equipaments-i-itineraris/itineraris/",
+    "place": "delta-de-lebre"
+  },
+  {
+    "id": "bassa-de-les-olles",
+    "nome": "Bassa de les Olles (itinerário 10)",
+    "tipo": "circular",
+    "de": "Bassa de les Olles",
+    "ate": "Mirante da lagoa",
+    "distanciaKm": 3.3,
+    "duracao": "1 h",
+    "desnivelM": null,
+    "dificuldade": "fácil",
+    "sinalizacao": null,
+    "resumo": "Volta curta e muito fácil ao redor da menor lagoa do delta, boa para quem vai com crianças. Pouca sombra.",
+    "quando": null,
+    "comoChegar": "De carro, na parte norte do delta, perto de L'Ampolla.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Parc Natural del Delta de l'Ebre",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/gaudeix-del-parc/equipaments-i-itineraris/itineraris/",
+    "place": "delta-de-lebre"
+  },
+  {
+    "id": "ruta-das-lagoas",
+    "nome": "Rota das lagoas de bicicleta (itinerário 1)",
+    "tipo": "circular",
+    "de": "Casa de Fusta",
+    "ate": "Casa de Fusta",
+    "distanciaKm": 28.8,
+    "duracao": "4 h",
+    "desnivelM": null,
+    "dificuldade": "fácil",
+    "sinalizacao": null,
+    "resumo": "Circuito plano de bicicleta em torno das lagoas do sul. Leve água e proteção contra o sol, o vento e os mosquitos.",
+    "quando": null,
+    "comoChegar": "De carro até a Casa de Fusta.",
+    "photo": null,
+    "sources": [
+      {
+        "name": "Parc Natural del Delta de l'Ebre",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/gaudeix-del-parc/equipaments-i-itineraris/itineraris/"
+      }
+    ],
+    "infoUrl": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/delta-ebre/gaudeix-del-parc/equipaments-i-itineraris/itineraris/",
+    "place": "delta-de-lebre"
+  },
+  {
+    "id": "platja-llarga-bosc-marquesa",
+    "place": "bosc-de-la-marquesa",
+    "nome": "Platja Llarga e Bosc de la Marquesa",
+    "tipo": "ida-e-volta",
+    "de": "Parada de ônibus de Platja Llarga",
+    "ate": "Cala Fonda e volta pelo mesmo caminho",
+    "distanciaKm": 3.8,
+    "duracao": "2,5 a 3 h",
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": null,
+    "resumo": "Itinerário municipal pela Platja Llarga, dunas, pedreira romana e pinheiros até as falésias de Cala Fonda, com volta pelo mesmo caminho.",
+    "quando": null,
+    "comoChegar": null,
+    "photo": null,
+    "sources": [
+      {
+        "name": "Ajuntament de Tarragona, itinerário Platja Llarga e Bosc de la Marquesa",
+        "url": "https://www.tarragona.cat/neteja-i-medi-ambient/espais-verds-i-camins/itineraris-1/platja-llarga-bosc-de-la-marquesa"
+      }
+    ],
+    "infoUrl": "https://www.tarragona.cat/neteja-i-medi-ambient/espais-verds-i-camins/itineraris-1/platja-llarga-bosc-de-la-marquesa"
+  },
+  {
+    "id": "platja-llarga-platja-becs",
+    "place": "bosc-de-la-marquesa",
+    "nome": "Platja Llarga a Platja de Becs",
+    "tipo": "linear",
+    "de": "Platja Llarga",
+    "ate": "Platja de Becs ou Roca Plana",
+    "distanciaKm": 4,
+    "duracao": null,
+    "desnivelM": null,
+    "dificuldade": null,
+    "sinalizacao": null,
+    "resumo": "Caminhada costeira pelo Bosc de la Marquesa até a segunda cala nudista. A prefeitura indica a distância, mas não o tempo nem a dificuldade.",
+    "quando": null,
+    "comoChegar": null,
+    "photo": null,
+    "sources": [
+      {
+        "name": "Ajuntament de Tarragona, Platja de Becs",
+        "url": "https://www.tarragona.cat/neteja-i-medi-ambient/platges-tarragona/platges/platja-roca-plana"
+      }
+    ],
+    "infoUrl": "https://www.tarragona.cat/neteja-i-medi-ambient/platges-tarragona/platges/platja-roca-plana"
   }
 ]

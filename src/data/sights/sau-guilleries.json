@@ -1,0 +1,148 @@
+{
+  "place": "sau-guilleries",
+  "items": [
+    {
+      "see": 0,
+      "name": "Pantà de Sau",
+      "photo": null,
+      "text": [
+        "A represa alaga o vale do Ter abaixo das falésias de Tavertet e abastece Barcelona, Girona e a Costa Brava. A presa tem 83 metros de altura.",
+        "Na área de lazer do pantanal, no caminho do Club Nàutic, há um ponto de informação do espaço natural, e de lá saem trilhas curtas. O nível da água muda muito com as chuvas, e a paisagem muda junto."
+      ],
+      "sources": [
+        {
+          "name": "Viquipèdia em catalão: Pantà de Sau",
+          "url": "https://ca.wikipedia.org/wiki/Pant%C3%A0_de_Sau"
+        },
+        {
+          "name": "Diputació de Barcelona: folheto das Guilleries-Savassona (PDF)",
+          "url": "https://parcs.diba.cat/documents/185992/229367783/DesplegableGuilleries_2020_CAT.pdf"
+        },
+        {
+          "name": "Diputació de Barcelona: mapa das Guilleries-Savassona (PDF)",
+          "url": "https://parcs.diba.cat/documents/185992/186105/MapaInformador_+Guilleries_ES.pdf"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Sant Romà de Sau",
+      "photo": "sight-sau-guilleries-santroma",
+      "text": [
+        "O povoado de Sant Romà desapareceu sob a represa nos anos 1960. A igreja, românica lombarda de 1061, continua de pé, a até 23 metros de profundidade.",
+        "Quanto dela aparece depende do nível do reservatório no dia. Não conte com ver a igreja inteira. É proibido subir no campanário."
+      ],
+      "sources": [
+        {
+          "name": "Diputació de Barcelona: a igreja de Sant Romà (2021)",
+          "url": "https://parcs.diba.cat/en/web/l-informatiu/-/guilleries-un-estudi-confirma-que-l-esgl%C3%A9sia-del-pant%C3%A0-de-sau-%C3%A9s-la-m%C3%A9s-antiga-del-m%C3%B3n-que-es-conserva-dreta-dins-de-l-aigua"
+        },
+        {
+          "name": "Ajuntament de Vilanova de Sau: história",
+          "url": "https://www.vilanovadesau.cat/el-municipi/informacio-del-municipi/historia/"
+        },
+        {
+          "name": "Ajuntament de Vilanova de Sau: pantà de Sau",
+          "url": "https://www.vilanovadesau.cat/turisme/llocs-dinteres/panta-de-sau.html"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Sant Pere de Casserres",
+      "photo": "sight-sau-guilleries-casserres",
+      "text": [
+        "O mosteiro, em Les Masies de Roda, nasceu no começo do século XI por iniciativa da viscondessa Ermetruit e teve a igreja consagrada em 1050. Hoje há uma exposição sobre a vida dos monges e um audiovisual.",
+        "A entrada custa 5 €, reduzida 3 €, e menores de 7 anos não pagam. Fecha às segundas e terças, em 25 e 26 de dezembro e em janeiro; em 2027 fica fechado de 1º de janeiro a 2 de fevereiro.",
+        "Vai-se de carro por Tavèrnoles pela BV-5213, até perto do centro de recepção. Também há uma trilha de 3,50 km pelo bosque, com vista para a represa."
+      ],
+      "sources": [
+        {
+          "name": "Monestir de Sant Pere de Casserres: visita",
+          "url": "https://santperedecasserres.cat/visitans/"
+        },
+        {
+          "name": "Monestir de Sant Pere de Casserres",
+          "url": "https://santperedecasserres.cat/"
+        },
+        {
+          "name": "Patrimônio cultural da Generalitat: Sant Pere de Casserres",
+          "url": "https://patrimoni.gencat.cat/es/coleccion/monasterio-de-sant-pere-de-casserres"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Savassona",
+      "photo": "sight-sau-guilleries-savassona",
+      "text": [
+        "Os vestígios humanos mais antigos do espaço natural incluem pedras gravadas no entorno de Sant Feliuet de Savassona. A ermida, do século XI, tem nave única e um campanário de parede.",
+        "Mais abaixo, a igreja de Sant Pere de Savassona fica aos pés do castelo, citado já em 921. Sant Feliuet está em propriedade particular: fique nos caminhos e não force a entrada."
+      ],
+      "sources": [
+        {
+          "name": "Diputació de Barcelona: folheto das Guilleries-Savassona (PDF)",
+          "url": "https://parcs.diba.cat/documents/185992/229367783/DesplegableGuilleries_2020_CAT.pdf"
+        },
+        {
+          "name": "Diputació de Barcelona, patrimônio: Sant Feliuet de Savassona",
+          "url": "https://patrimonicultural.diba.cat/element/sant-feliuet-de-savassona"
+        },
+        {
+          "name": "Viquipèdia em catalão: Sant Pere de Savassona",
+          "url": "https://ca.wikipedia.org/wiki/Sant_Pere_de_Savassona"
+        },
+        {
+          "name": "Viquipèdia em catalão: castelo de Savassona",
+          "url": "https://ca.wikipedia.org/wiki/Castell_de_Savassona"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Tavèrnoles e Vilanova de Sau",
+      "photo": null,
+      "text": [
+        "Tavèrnoles fica a 537 metros, tem uns 350 moradores e um centro de informação do espaço natural. É por ali que se chega a Savassona e a Casserres.",
+        "Vilanova de Sau tem a igreja de Santa Maria, cuja fundação é de 1025, e cresceu como centro de lazer depois da represa. O centro de informação fica no edifício do mirante da presa."
+      ],
+      "sources": [
+        {
+          "name": "Viquipèdia em catalão: Tavèrnoles",
+          "url": "https://ca.wikipedia.org/wiki/Tav%C3%A8rnoles"
+        },
+        {
+          "name": "Ajuntament de Vilanova de Sau: história",
+          "url": "https://www.vilanovadesau.cat/el-municipi/informacio-del-municipi/historia/"
+        },
+        {
+          "name": "Diputació de Barcelona: folheto das Guilleries-Savassona (PDF)",
+          "url": "https://parcs.diba.cat/documents/185992/229367783/DesplegableGuilleries_2020_CAT.pdf"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Morro de l'Abella",
+      "photo": null,
+      "text": [
+        "O Morro de l'Abella é um esporão estreito de 674 metros sobre a falésia, em Tavertet, com vista para a represa. Fica em uma fazenda particular de pasto.",
+        "A página da prefeitura, atualizada em março de 2025, o marca como fechado. Não vá sem confirmação de que reabriu. Quando houve acesso, valiam limite de pessoas, distância da beirada e proibição de piquenique e cigarro, depois de quedas graves."
+      ],
+      "sources": [
+        {
+          "name": "Ajuntament de Tavertet: Morro de l'Abella",
+          "url": "https://www.tavertet.cat/turisme/llocs-dinteres/el-morro-de-labella.html"
+        },
+        {
+          "name": "Santuaris Naturals: normas do Morro de l'Abella",
+          "url": "https://santuarisnaturals.org/morrodelabella"
+        },
+        {
+          "name": "Diputació de Barcelona, patrimônio: Morro de l'Abella",
+          "url": "https://patrimonicultural.diba.cat/element/morro-de-labella"
+        }
+      ]
+    }
+  ]
+}

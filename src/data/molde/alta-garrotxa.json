@@ -1,0 +1,105 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Dia inteiro",
+      "s": "Percurso até Sant Aniol: 5 h 10",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Grátis a pé",
+      "s": "Estacionamento com reserva: 6 € por veículo",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Não recomendado",
+      "s": "Sem ligação confirmada até Sadernes",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Em parte do ano",
+      "s": "Estacionamento: da Semana Santa a 12 de outubro",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Reserve o estacionamento, baixe o QR e veja a previsão. Há risco de cheias, incêndios e deslizamentos no eixo Sadernes–Sant Aniol."
+    },
+    {
+      "r": "Melhor hora",
+      "t": "Saia cedo, sobretudo no verão. Primavera e outono são as melhores épocas."
+    },
+    {
+      "r": "Se chover",
+      "t": "Não entre no vale. Com a riera cheia, a saída de Sant Aniol só é possível pelo Salt de la Núvia."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Fique no trecho baixo, perto da ponte, e volte pelo mesmo caminho. O percurso completo não é passeio familiar."
+    },
+    {
+      "r": "Trilhas",
+      "t": "A rede Itinerànnia marca em amarelo os caminhos da região; os roteiros estão em itinerannia.net."
+    },
+    {
+      "r": "Atenção",
+      "t": "Não há bar, água potável nem sinal de celular. Leve água e comida. Em emergência, 112."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "Onde se deixa o carro e começa a caminhada, junto a uma ermida românica.",
+      "meta": "Estacionamento com reserva nas datas marcadas",
+      "avisos": [
+        "Baixe o QR antes: não há sinal no vale"
+      ]
+    },
+    {
+      "um": "Ponte de pedra com dois arcos no caminho da riera.",
+      "meta": "No percurso a pé desde Sadernes"
+    },
+    {
+      "um": "Vale apertado com poças, sem garantia de água para banho.",
+      "meta": "Do Gomarell a Sant Aniol: cerca de 50 minutos",
+      "avisos": [
+        "Banho proibido no Gomarell"
+      ]
+    },
+    {
+      "um": "Igreja românica isolada, o destino da caminhada pela riera.",
+      "meta": "Só a pé · percurso oficial de 14,9 km ida e volta",
+      "avisos": [
+        "Sem serviços nem água potável"
+      ],
+      "ir": "trilhas"
+    },
+    {
+      "um": "Desvio opcional até uma queda d'água que depende das chuvas.",
+      "meta": "Cerca de 40 minutos ida e volta desde a ermida"
+    },
+    {
+      "um": "Passagem alta e estreita com vista para o vale inteiro.",
+      "meta": "Na volta do percurso oficial",
+      "avisos": [
+        "Precipício: exige muita atenção"
+      ],
+      "ir": "trilhas"
+    }
+  ],
+  "precos": [
+    {
+      "o": "Estacionamento com reserva",
+      "v": "6 €",
+      "n": "por veículo"
+    },
+    {
+      "o": "Caminhada",
+      "v": "grátis"
+    }
+  ]
+}

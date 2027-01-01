@@ -1,0 +1,112 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Um dia ou mais",
+      "s": "Bagà em um dia. Travessias levam vários dias.",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Não confirmado",
+      "s": "Entrada, ônibus e estacionamento sem preço confirmado.",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Não confirmado",
+      "s": "Coll de Pal fica a 19 km por estrada de montanha.",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Checar antes",
+      "s": "Transporte, clima, neve e refúgios pedem confirmação.",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confirme transporte, horário do Centro do Parque e estado da BV-4024. Neve e vento podem fechar o trecho final do coll de Pal."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Comece por Bagà e pelo Centro do Parque. Só suba ao coll de Pal com estrada liberada e tempo firme."
+    },
+    {
+      "r": "Trilhas",
+      "t": "GR-107 e GR-150 são travessias de vários dias. Não transforme uma etapa longa em passeio de tarde."
+    },
+    {
+      "r": "Com crianças",
+      "t": "A vila de Bagà é a parte simples. Trilha moderada ou exigente pede preparo, água e volta com luz do dia."
+    },
+    {
+      "r": "Atenção",
+      "t": "Água, neve e sombra não são promessa nesta ficha. Leve água e roupa de montanha mesmo no verão."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "Bagà medieval, com praça com arcadas e Palau dels Pinós.",
+      "meta": "Centro histórico a pé",
+      "avisos": [
+        "Exposição dos cátaros no palácio"
+      ]
+    },
+    {
+      "um": "Centro do Parque na rua de la Vinya, número 1.",
+      "meta": "Comece a visita aqui",
+      "avisos": [
+        "Horário citado é de 2025"
+      ]
+    },
+    {
+      "um": "Coll de Pal a 2.106 m, a 19 km de Bagà.",
+      "meta": "Passo de alta montanha",
+      "avisos": [
+        "Inverno pode fechar a estrada"
+      ]
+    },
+    {
+      "um": "Prat de Cadí com vista da parede norte da serra.",
+      "meta": "Rota moderada desde Estana",
+      "avisos": [
+        "4,5 km e 430 m de subida"
+      ]
+    },
+    {
+      "um": "GR-107 passa por Bagà rumo a Bellver de Cerdanya.",
+      "meta": "Etapa de montanha",
+      "avisos": [
+        "Travessia de vários dias",
+        "Distância não confirmada"
+      ]
+    },
+    {
+      "um": "GR-150 contorna o parque pelo coll de Pal.",
+      "meta": "Etapa 9 rumo a Bagà",
+      "avisos": [
+        "Total oficial não confirmado"
+      ]
+    }
+  ],
+  "precos": [
+    {
+      "o": "Entrada do parque",
+      "v": "-",
+      "n": "não confirmado"
+    },
+    {
+      "o": "Ônibus a Bagà",
+      "v": "-",
+      "n": "preço não confirmado"
+    },
+    {
+      "o": "Estacionamento",
+      "v": "-",
+      "n": "grátis ou pago não confirmado"
+    }
+  ]
+}

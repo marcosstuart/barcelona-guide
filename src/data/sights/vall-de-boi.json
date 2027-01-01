@@ -1,0 +1,134 @@
+{
+  "place": "vall-de-boi",
+  "items": [
+    {
+      "see": 0,
+      "name": "Sant Climent de Taüll",
+      "photo": "sight-vall-de-boi-climent",
+      "text": [
+        "Consagrada em 10 de dezembro de 1123, é o modelo da basílica românica de três naves, com torre alta. O Cristo em Majestade que era daqui virou a imagem mais conhecida do românico catalão; o original está em Barcelona.",
+        "Dentro, um mapeamento de vídeo recria as pinturas do século XII. Atenção: a igreja está fechada para obras desde 30 de novembro de 2026, com previsão até o fim da primavera de 2027."
+      ],
+      "sources": [
+        {
+          "name": "Turismo: Sant Climent de Taüll",
+          "url": "https://www.vallboi.cat/ca/esglesia/sant-climent-de-taull"
+        },
+        {
+          "name": "Centre del Romànic: obras em Sant Climent",
+          "url": "https://www.centreromanic.com/noticia/obres-de-restauracio-a-sant-climent-de-taull/"
+        },
+        {
+          "name": "Centre del Romànic: horários e preços",
+          "url": "https://www.centreromanic.com/visita/"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Santa Maria de Taüll",
+      "photo": "sight-vall-de-boi-maria",
+      "text": [
+        "Foi consagrada em 11 de dezembro de 1123, um dia depois de Sant Climent, e é a única igreja do vale em torno da qual o povoado parece ter crescido.",
+        "Por dentro há reproduções da abside central, com a cena da Epifania, e das pinturas da parede sul. A entrada é gratuita, o que faz dela a parada certa enquanto Sant Climent estiver em obras."
+      ],
+      "sources": [
+        {
+          "name": "Turismo: Santa Maria de Taüll",
+          "url": "https://www.vallboi.cat/ca/esglesia/santa-maria-de-taull"
+        },
+        {
+          "name": "Centre del Romànic: horários e preços",
+          "url": "https://www.centreromanic.com/visita/"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Erill la Vall",
+      "photo": "sight-vall-de-boi-erill",
+      "text": [
+        "A torre de seis andares de Santa Eulàlia é uma das melhores do vale. Dentro está a cópia do Descimento da Cruz, o único grupo de esculturas do Taller d'Erill que se conservou inteiro.",
+        "Ao lado, o Centre del Romànic explica o conjunto com exposição, realidade virtual e guia multimídia. É um bom começo de visita."
+      ],
+      "sources": [
+        {
+          "name": "Turismo: Santa Eulàlia d'Erill la Vall",
+          "url": "https://www.vallboi.cat/ca/esglesia/santa-eulalia-derill-la-vall"
+        },
+        {
+          "name": "Turismo: Centre del Romànic",
+          "url": "https://www.vallboi.cat/ca/centre-del-romanic"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Sant Joan de Boí",
+      "photo": null,
+      "text": [
+        "É a igreja que guarda mais elementos da primeira fase, do século XI. As cópias das pinturas mostram cenas como o apedrejamento de Santo Estêvão, os jograis e o bestiário.",
+        "Como o interior foi rebocado e repintado para se aproximar do que era no século XII, é o melhor lugar para entender a função das pinturas. Fica na praça de onde saem os táxis do parque."
+      ],
+      "sources": [
+        {
+          "name": "Turismo: Sant Joan de Boí",
+          "url": "https://www.vallboi.cat/ca/esglesia/sant-joan-de-boi"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Mirantes",
+      "photo": null,
+      "text": [
+        "O turismo local indica vários pontos com banco ou painel. O de La Santeta fica a 15 minutos a pé de Taüll e vê Boí, Erill e Barruera; o de Cuirilles, a uns 30 minutos.",
+        "O da ermida de Sant Quirc de Durro está entre os melhores e alcança quase todos os povoados. O de El Racó, com plataforma suspensa, pede sendeiro técnico com corrimão: não é para qualquer um."
+      ],
+      "sources": [
+        {
+          "name": "Turismo: mirantes da Vall de Boí",
+          "url": "https://www.vallboi.cat/ca/els-miradors-de-la-vall-de-boi"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Cavallers",
+      "photo": "sight-vall-de-boi-cavallers",
+      "text": [
+        "A estrada segue depois de Caldes por quase 4 km estreitos até a barragem, inaugurada em 1960, com 70 m de altura. Dali começam os caminhos entre rochas de granito, no lado mais áspero do vale.",
+        "A Rota da Marmota vai ao Estany Negre e ao refúgio Ventosa i Calvell: 4,4 km de ida, cerca de 2h15, subindo 431 m."
+      ],
+      "sources": [
+        {
+          "name": "Turismo: entrada por Cavallers",
+          "url": "https://www.vallboi.cat/ca/entrada-cavallers"
+        },
+        {
+          "name": "Turismo: rota de Cavallers ao refúgio Ventosa",
+          "url": "https://www.vallboi.cat/ca/ruta/itinerari-de-lembassament-de-cavallers-al-refugi-ventosa-i-calvell-ruta-de-la-marmota"
+        },
+        {
+          "name": "Wikipédia (catalão): Pantà de Cavallers",
+          "url": "https://ca.wikipedia.org/wiki/Pant%C3%A0_de_Cavallers"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Caldes de Boí",
+      "photo": null,
+      "text": [
+        "Balneário a 1.470 m de altitude, à beira do rio Noguera de Tor. A casa informa 37 nascentes, com águas de 4 a 56 graus, conhecidas desde a época romana.",
+        "É estabelecimento privado: consulte no site o que está aberto ao público e em que época. O guia não tem preços."
+      ],
+      "sources": [
+        {
+          "name": "Balneário de Caldes de Boí",
+          "url": "https://www.caldesdeboi.com/"
+        }
+      ]
+    }
+  ]
+}

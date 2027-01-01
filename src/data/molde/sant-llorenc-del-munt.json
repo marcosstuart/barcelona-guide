@@ -1,0 +1,121 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Um dia",
+      "s": "Meio dia para subir e descer a Mola",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Acesso grátis",
+      "s": "Transporte: combinado FGC e ônibus por 11,65 €",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "FGC e ônibus",
+      "s": "Por Terrassa, em fins de semana e feriados",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Sem reserva",
+      "s": "O M12 sob demanda precisa de aviso",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira o horário do mosteiro e do ônibus M11. Não há restaurante no alto."
+    },
+    {
+      "r": "Melhor hora",
+      "t": "Comece pela manhã, para descer com luz. No verão, fuja do sol do meio-dia."
+    },
+    {
+      "r": "Subidas",
+      "t": "La Mola só a pé: 5,8 km de ida pelo Coll d'Estenalles, o caminho mais suave."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Mura e Talamanca são tranquilas. A Mola só para crianças acostumadas a caminhar."
+    },
+    {
+      "r": "Atenção",
+      "t": "Não se aproxime das beiradas e evite o cume com temporal ou vento forte."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "O ponto mais alto do maciço, com vista ampla. Só se chega a pé.",
+      "meta": "A pé · desde o Coll d'Estenalles: 5,8 km, 2 h",
+      "avisos": [
+        "Não há acesso de carro",
+        "Não há mais restaurante"
+      ],
+      "ir": "trilhas"
+    },
+    {
+      "um": "Igreja do século XI no cume, com exposição sobre a montanha e o mosteiro.",
+      "meta": "Horário varia: confira antes de subir",
+      "avisos": [
+        "Acesso somente a pé",
+        "Não conte com comida nem água no alto"
+      ]
+    },
+    {
+      "um": "O passo que une as duas serras, com centro de informação e ônibus.",
+      "meta": "Ônibus M11 desde Terrassa"
+    },
+    {
+      "um": "A outra serra que dá nome ao parque, a oeste do Coll d'Estenalles.",
+      "meta": "Linha M12 sob demanda no fim de semana",
+      "avisos": [
+        "Peça o M12 com antecedência"
+      ]
+    },
+    {
+      "um": "Povoado pequeno de casas de pedra, uma das principais entradas do parque.",
+      "meta": "Uma a duas horas · ônibus M11"
+    },
+    {
+      "um": "Núcleo medieval de ruas calçadas, ao norte do parque, no Bages.",
+      "meta": "Uma hora · castelo só por fora",
+      "avisos": [
+        "Visitas ao castelo suspensas"
+      ]
+    }
+  ],
+  "precos": [
+    {
+      "o": "Entrada no parque",
+      "v": "grátis"
+    },
+    {
+      "o": "Ônibus M11 até o Coll d'Estenalles",
+      "v": "2,40 €"
+    },
+    {
+      "o": "Ônibus M11 até Mura ou Talamanca",
+      "v": "4,50 €"
+    },
+    {
+      "o": "Combinado FGC + ônibus",
+      "v": "11,65 €"
+    }
+  ],
+  "horarios": [
+    {
+      "o": "Mosteiro, outono e inverno",
+      "v": "10h–16h",
+      "n": "nota de 2025"
+    },
+    {
+      "o": "Mosteiro, primavera e verão",
+      "v": "9h–19h",
+      "n": "nota de 2025"
+    }
+  ]
+}

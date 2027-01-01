@@ -1,0 +1,131 @@
+{
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira o fechamento das passarelas de Montfalcó e o calendário do estacionamento de La Masieta nas páginas oficiais."
+    },
+    {
+      "r": "Melhor hora",
+      "t": "Primavera e outono são as estações indicadas. No verão, chegue na primeira hora para fugir do calor forte."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Saia de La Masieta, cruze a ponte de Sant Jaume, faça o caminho escavado e volte pelo mesmo trajeto."
+    },
+    {
+      "r": "Se chover",
+      "t": "Com chuva, vento forte ou pedra molhada, adie. O trecho exposto não combina com pressa nem com piso escorregadio."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Não é passeio para família sem experiência. O caminho não tem grade do lado do vazio e não serve para quem tem vertigem."
+    },
+    {
+      "r": "Subidas",
+      "t": "A trilha curta tem 122 metros de desnível. A rota de Montfalcó soma 900 metros ida e volta e estava fechada."
+    },
+    {
+      "r": "Reserva",
+      "t": "O estacionamento estava fechado até 6 de fevereiro de 2027. O caminho a pé seguia aberto todos os dias."
+    },
+    {
+      "r": "Atenção",
+      "t": "Leve água, gorra e proteção solar. Baixe a confirmação da reserva antes, porque a cobertura na zona é baixa."
+    }
+  ],
+  "pontos": [
+    {
+      "avisos": [
+        "Sem grade do lado do vazio",
+        "Não serve para vertigem"
+      ],
+      "meta": "3,5 km só de ida desde La Masieta",
+      "um": "Caminho escavado na rocha, alto sobre o rio."
+    },
+    {
+      "avisos": [
+        "Estacionamento com reserva",
+        "Estrada de Pont fechada"
+      ],
+      "meta": "Sant Esteve de la Sarga, Pallars Jussà",
+      "um": "La Masieta é a porta catalã do congost."
+    },
+    {
+      "avisos": [
+        "Teste o medo de altura aqui"
+      ],
+      "meta": "No caminho entre La Masieta e o congost",
+      "um": "A ponte de Sant Jaume marca a entrada."
+    },
+    {
+      "avisos": [
+        "Não garante a travessia"
+      ],
+      "meta": "Suspensa a 35 metros de altura",
+      "um": "A ponte do Seguer liga os dois lados."
+    },
+    {
+      "avisos": [
+        "Passarelas fechadas",
+        "Sem data de reabertura"
+      ],
+      "meta": "Pista de 15 km e estacionamento grátis",
+      "um": "Montfalcó é a porta aragonesa, por Viacamp."
+    },
+    {
+      "avisos": [
+        "Não saia do caminho marcado"
+      ],
+      "meta": "Reserva natural parcial do Montsec",
+      "um": "Paredões com aves de rapina e a cova Colomera."
+    }
+  ],
+  "precos": [
+    {
+      "n": "Caminho a pé aberto todos os dias",
+      "o": "Trilha do congost",
+      "v": "Grátis"
+    },
+    {
+      "n": "Reserva até as 23:59 do dia anterior",
+      "o": "Estacionamento La Masieta online",
+      "v": "8 €"
+    },
+    {
+      "n": "Só nos dias do calendário oficial",
+      "o": "Estacionamento La Masieta no local",
+      "v": "10 €"
+    },
+    {
+      "n": "Pista de 15 km desde Viacamp",
+      "o": "Estacionamento de Montfalcó",
+      "v": "Grátis"
+    }
+  ],
+  "quadro": [
+    {
+      "b": "Um dia inteiro",
+      "para": "informacoes",
+      "r": "Quanto tempo",
+      "s": "Trilha de 3,5 km só de ida, mais a volta pelo mesmo caminho."
+    },
+    {
+      "b": "Trilha grátis",
+      "para": "informacoes",
+      "r": "Quanto custa",
+      "s": "Estacionamento de La Masieta por 8 € online ou 10 € no local."
+    },
+    {
+      "b": "Carro indispensável",
+      "para": "como-chegar",
+      "r": "Sem carro",
+      "s": "Ônibus até Tremp, mas o trecho final pede veículo próprio."
+    },
+    {
+      "b": "Estacionamento sim",
+      "para": "informacoes",
+      "r": "Reservar",
+      "s": "Reserva online até as 23:59 do dia anterior, sem reembolso."
+    }
+  ]
+}

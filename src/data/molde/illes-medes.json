@@ -1,0 +1,127 @@
+{
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira trem, ônibus AMPSA e a saída do barco no mesmo dia. Sem conexão confirmada, o bate-volta fica frágil."
+    },
+    {
+      "r": "Melhor hora",
+      "t": "Deixe o mar para a manhã e o Espai Medes ou a praia para depois. Vento e corrente mudam o plano."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Porto e barco ou snorkel, Espai Medes, almoço na vila e Pletera ou praia no fim da tarde."
+    },
+    {
+      "r": "Se chover",
+      "t": "Troque o mar pelo Espai Medes e pelo passeio da vila. Não force snorkel nem mergulho com mar ruim."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Barco com visão submarina evita entrar na água. Idade mínima de snorkel e mergulho não foi confirmada."
+    },
+    {
+      "r": "Trilhas",
+      "t": "Volta da Gola do Ter tem 8,7 km e é fácil. Cala Pedrosa tem 300 m de desnível e é moderada."
+    },
+    {
+      "r": "Reserva",
+      "t": "Mergulho deve ser com guia credenciado. Não toque em animais nem no coralígeno, segundo o parque."
+    },
+    {
+      "r": "Atenção",
+      "t": "Não se desembarca nas ilhas. A parte emersa é reserva integral e a visita é só pelo mar."
+    }
+  ],
+  "pontos": [
+    {
+      "avisos": [
+        "Reserva integral em terra",
+        "Visita só pelo mar"
+      ],
+      "meta": "Cerca de 1 km de L'Estartit",
+      "um": "Sete ilhéus protegidos, sem desembarque para o visitante."
+    },
+    {
+      "avisos": [
+        "Preço não confirmado",
+        "Depende do mar"
+      ],
+      "meta": "Nautilus, rotas pela reserva",
+      "um": "Barco com cabina de visão submarina ao redor das Medes."
+    },
+    {
+      "avisos": [
+        "Idade não confirmada",
+        "Não tocar na vida marinha"
+      ],
+      "meta": "Empresas autorizadas em L'Estartit",
+      "um": "Snorkel e mergulho guiados na reserva marinha parcial."
+    },
+    {
+      "avisos": [
+        "Horário a confirmar"
+      ],
+      "meta": "6 € na visita comentada de 2026",
+      "um": "Espai Medes explica o fundo do mar sem entrar na água."
+    },
+    {
+      "avisos": [
+        "Banho nunca é promessa"
+      ],
+      "meta": "Passeio marítimo de L'Estartit",
+      "um": "Praia extensa e lagoas da Pletera com vista das ilhas."
+    },
+    {
+      "avisos": [
+        "300 m de desnível",
+        "Leve água própria"
+      ],
+      "meta": "Rota de 7,8 km, moderada",
+      "um": "Falésias do Montgrí e Cala Pedrosa ao norte do porto."
+    }
+  ],
+  "precos": [
+    {
+      "n": "Reduzida 4 €. Menores de 12 grátis na atividade de 2026.",
+      "o": "Espai Medes, visita comentada",
+      "v": "6 €"
+    },
+    {
+      "n": "Preço e idade mínima por confirmar com a empresa.",
+      "o": "Barco visão submarina",
+      "v": "não confirmado"
+    },
+    {
+      "n": "Temporada, idade e preço por confirmar.",
+      "o": "Snorkel ou mergulho guiado",
+      "v": "não confirmado"
+    }
+  ],
+  "quadro": [
+    {
+      "b": "Um dia inteiro",
+      "para": "informacoes",
+      "r": "Quanto tempo",
+      "s": "Barco ou snorkel, Espai Medes e praia no mesmo dia."
+    },
+    {
+      "b": "6 € no Espai Medes",
+      "para": "informacoes",
+      "r": "Quanto custa",
+      "s": "Visita comentada de 2026. Barco e mergulho são à parte."
+    },
+    {
+      "b": "Possível, planejando",
+      "para": "como-chegar",
+      "r": "Sem carro",
+      "s": "Trem a Girona ou Flaçà e ônibus AMPSA a L'Estartit."
+    },
+    {
+      "b": "Direto com a empresa",
+      "para": "informacoes",
+      "r": "Reservar",
+      "s": "Confirme idade, preço e mar ruim com a empresa."
+    }
+  ]
+}

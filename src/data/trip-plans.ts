@@ -9,6 +9,49 @@ const d = (pace: DayPlan['pace'], steps: [string, string, string?][], alt?: stri
   ({ pace, steps: steps.map(([at, what, stay]) => ({ at, what, stay })), alt })
 
 export const tripPlans: Record<string, (DayPlan | string)[]> = {
+  // Expansão de 2027, programas: início
+  "osona-rupit-sau": [
+    d("normal", [["09:00", "Saída de casa.", ""], ["10:45", "Pantà de Sau: área de lazer e a torre de Sant Romà, conforme o nível da água.", "1 h"], ["11:45", "Trilha curta das carvoarias, junto à represa.", "1 h 30"], ["13:30", "Almoço na região.", "1 h 30"], ["15:30", "Mosteiro de Sant Pere de Casserres.", "1 h 30"], ["17:30", "Estrada para Vic.", ""]], "Com chuva, deixe a trilha de terra e fique com Casserres e o centro de Vic."),
+    d("normal", [["09:30", "Estrada para Rupit.", ""], ["10:30", "Rupit: ponte suspensa, carrer del Fossar e praça dels Cavallers.", "1 h"], ["11:45", "Caminhada ao Salt de Sallent.", "2 h"], ["14:00", "Almoço em Rupit.", "1 h 30"], ["15:45", "Volta para casa.", ""]], "Se o piso estiver molhado, fique na vila e evite a beira das falésias."),
+  ],
+  "garrotxa-natural": [
+    d("leve", [["10:00", "Saída de casa.", ""], ["12:00", "Besalú: ponte fortificada e ruas medievais.", "1 h 30"], ["13:45", "Almoço em Besalú.", "1 h 30"], ["15:30", "Estrada para Olot ou Santa Pau.", ""]]),
+    d("exigente", [["08:00", "Estrada para Sadernes.", ""], ["09:00", "Caminhada pela riera de Sant Aniol, com lanche na mochila.", "5 h"], ["14:30", "Volta para Olot ou Santa Pau.", ""]], "Em dia cansado, vá só até o Pont d’en Valentí e volte. Com chuva, troque pelo centro de Olot."),
+    d("normal", [["09:00", "Vulcão de Santa Margarida e a ermida na cratera.", "1 h 30"], ["11:00", "Croscat e o corte no interior do cone.", "1 h"], ["12:30", "Santa Pau a pé.", "1 h"], ["13:45", "Almoço em Santa Pau.", "1 h 30"], ["15:30", "Volta para casa.", ""]]),
+  ],
+  "alt-emporda-natural": [
+    d("normal", [["09:00", "Saída de casa.", ""], ["12:00", "Farol do Cap de Creus e a volta curta pela ponta.", "1 h 30"], ["14:00", "Almoço em Cadaqués.", "1 h 30"], ["16:00", "Centro histórico e igreja de Santa Maria.", "2 h"]], "Com vento forte, fique em Cadaqués e deixe o cabo para outra hora."),
+    d("normal", [["09:30", "Estrada para Sant Pere de Rodes.", ""], ["10:30", "Mosteiro de Sant Pere de Rodes e a vista sobre o mar.", "1 h 30"], ["13:00", "Almoço na região.", "1 h 30"], ["15:30", "Aiguamolls de l’Empordà: trilha entre as lagoas, com binóculos.", "2 h"], ["18:00", "Volta para Cadaqués.", ""]]),
+    d("normal", [["09:00", "Estrada para Espolla.", ""], ["10:15", "Dólmens de Espolla, a começar pela Cabana Arqueta.", "1 h 30"], ["12:00", "Centro de Reprodução de Tartarugas, em Garriguella.", "1 h"], ["13:30", "Almoço na região.", "1 h 15"], ["15:00", "Volta para casa.", ""]], "Com o centro de tartarugas fechado, fique nos dólmens e siga para o mosteiro de Sant Quirze de Colera."),
+  ],
+  "nuria-e-ripolles": [
+    d("leve", [["09:30", "Trem de casa para Ripoll, pela linha R3.", ""], ["12:00", "Mosteiro de Ripoll.", "1 h 30"], ["13:45", "Almoço em Ripoll.", "1 h 30"], ["15:30", "Trem para Ribes de Freser.", ""], ["17:00", "Passeio em Ribes e a exposição sobre a cremalheira.", "1 h"]]),
+    d("normal", [["09:00", "Cremalheira de Ribes a Núria, passando por Queralbs.", ""], ["10:00", "Volta pelo vale de Núria, junto ao lago, ou uma trilha mais longa.", "3 h"], ["13:15", "Almoço em Núria.", "1 h 15"], ["15:00", "Descida de cremalheira e trem para casa.", ""]], "Com tempestade, fique perto do santuário e desça mais cedo."),
+  ],
+  "montsec-e-mont-rebei": [
+    d("normal", [["09:30", "Saída de casa.", ""], ["13:00", "Almoço em Àger.", "1 h 30"], ["15:00", "Vila de Àger e o conjunto de Sant Pere.", "2 h"], ["17:30", "Descanso e jantar cedo.", ""], ["21:00", "Sessão noturna no Parc Astronòmic, no horário reservado.", "2 h"]], "Com céu fechado, a observação com telescópio pode não acontecer: conte com o planetário."),
+    d("exigente", [["08:00", "Estrada para La Masieta.", ""], ["09:30", "Caminho do congost, ida e volta, com água e proteção solar.", "3 h 30"], ["13:30", "Lanche junto ao estacionamento.", "45 min"], ["14:30", "Volta para casa.", ""]], "Com chuva ou vento, não entre no desfiladeiro."),
+  ],
+  "priorat-e-montsant": [
+    d("leve", [["09:30", "Saída de casa.", ""], ["12:00", "Siurana: ruas de pedra, igreja de Santa Maria e mirantes.", "2 h"], ["14:15", "Almoço na região.", "1 h 30"], ["16:00", "Descida aa represa de Siurana; na temporada, caiaque.", "1 h 30"]]),
+    d("normal", [["10:00", "Cartoixa d’Escaladei.", "1 h 30"], ["11:45", "Trilha curta de La Pietat.", "1 h"], ["13:15", "Almoço em Escaladei ou La Morera.", "1 h 30"], ["15:30", "La Morera de Montsant e o centro do parque.", "1 h 30"]], "Às segundas, com a cartuxa fechada, troque pela caminhada do Bosc de Bonrepòs."),
+    d("leve", [["09:30", "Estrada para Poblet.", ""], ["11:00", "Mosteiro de Poblet.", "2 h"], ["13:15", "Almoço na região.", "1 h 15"], ["15:00", "Volta para casa.", ""]]),
+  ],
+  "terra-alta-e-ports": [
+    d("normal", [["09:00", "Saída de casa.", ""], ["12:00", "Almoço em Horta de Sant Joan.", "1 h 15"], ["13:30", "Via Verda até Bot e o desvio para a Fontcalda, no trecho que couber no dia.", "3 h"], ["17:00", "Centro histórico de Horta e o Centre Picasso, se estiver aberto.", "1 h 15"]], "Com chuva, fique no centro de Horta."),
+    d("normal", [["09:00", "Estrets d’Arnes pelo acesso de Lliberós, ida e volta.", "1 h 30"], ["11:00", "Vista das Roques de Benet.", "45 min"], ["12:15", "Vila de Arnes.", "45 min"], ["13:15", "Almoço em Arnes.", "1 h 30"], ["15:00", "Volta para casa.", ""]], "Com o acesso fechado, troque o desfiladeiro por outro trecho da Via Verda."),
+  ],
+  "val-d-aran-pirineus": [
+    d("leve", [["08:00", "Saída de casa. A estrada é longa.", ""], ["16:00", "Vielha: centro antigo e o Cristo de Mijaran em Sant Miquèu.", "1 h 30"]]),
+    d("normal", [["09:00", "Artiga de Lin e os Uelhs deth Joeu.", "2 h"], ["12:30", "Almoço no vale.", "1 h 30"], ["15:00", "Saut deth Pish, na Val de Varradòs.", "1 h 30"]], "Sem carro ou com o acesso fechado, fique nas vilas: Bossòst e o museu de Vielha."),
+    d("leve", [["09:00", "Arties: Santa Maria e o centro antigo.", "1 h 30"], ["11:00", "Volta para casa, com almoço no caminho.", ""]]),
+  ],
+  "costa-brava-natural": [
+    d("normal", [["09:00", "Saída de casa.", ""], ["11:00", "Platja de Castell e o povoado ibérico.", "2 h"], ["13:30", "Almoço em Palamós.", "1 h 30"], ["15:30", "Caminho de ronda até a Cala s’Alguer.", "1 h 30"], ["17:30", "Estrada para Begur ou Palafrugell.", ""]]),
+    d("normal", [["09:30", "Calella de Palafrugell: as arcadas e o porto.", "1 h"], ["10:45", "Caminho de ronda até Llafranc.", "1 h 30"], ["12:30", "Almoço em Llafranc.", "1 h 30"], ["14:30", "Subida ao farol de Sant Sebastià.", "1 h"], ["16:00", "Banho e volta a Calella pelo mesmo caminho.", "2 h"]], "Com calor forte, caminhe cedo e deixe o farol para outra hora."),
+    d("normal", [["09:30", "Estrada para L’Estartit.", ""], ["10:30", "Saída de barco ou snorkel guiado nas Illes Medes.", "2 h"], ["12:45", "Espai Medes, no porto.", "45 min"], ["13:45", "Almoço em L’Estartit.", "1 h 30"], ["15:30", "Volta para casa.", ""]], "Com mar ruim, caminhe pela Gola del Ter e pela Pletera."),
+  ],
+  // Expansão de 2027, programas: fim
   'primeiro-fim-de-semana': [
     d('normal', [
       ['09:00', 'Bairro Gótico enquanto as ruas estão calmas: Plaça Sant Jaume, Plaça del Rei e a fachada da Catedral.', '1 h 30'],

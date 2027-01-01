@@ -1,0 +1,115 @@
+{
+  "place": "geoparc-origens",
+  "items": [
+    {
+      "see": 0,
+      "name": "Museu de la Conca Dellà, Isona",
+      "photo": "sight-geoparc-origens-museu-conca-della",
+      "text": [
+        "O museu fica em Isona e junta dois tempos muito diferentes. Um andar trata da cidade romana de Aeso, que ficava onde hoje está Isona, e outro recua ao Cretáceo, quando dinossauros viviam no Pré-Pirineu, há mais de 66 milhões de anos.",
+        "Preço, dias e horários atuais de abertura não foram confirmados. Consulte o museu antes de ir."
+      ],
+      "sources": [
+        {
+          "name": "Museu de la Conca Dellà, horários e preços",
+          "url": "https://www.parc-cretaci.com/horari-museu"
+        },
+        {
+          "name": "Museu de la Conca Dellà, o museu",
+          "url": "https://www.parc-cretaci.com/museu/el-museu-de-la-conca-della"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Pegadas de titanossauro de Orcau",
+      "photo": null,
+      "text": [
+        "Orcau guarda muitas pegadas fossilizadas de dinossauros saurópodes, os de pescoço comprido. O acesso é por um caminho antigo de ferradura, com extensão não confirmada.",
+        "A visita pode ser livre ou guiada a partir do museu de Isona. Como é um sítio ao ar livre, vale confirmar no museu o estado do caminho e os horários de visita guiada antes de sair de Barcelona."
+      ],
+      "sources": [
+        {
+          "name": "Geoparc Orígens, últimos dinossauros da Europa",
+          "url": "https://www.geoparcorigens.cat/georutes/els-ultims-dinosaures-deuropa-2/"
+        },
+        {
+          "name": "Geoparc Orígens, georutas",
+          "url": "https://www.geoparcorigens.cat/georutes-geoparc-origens/"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Lagoas de Basturs",
+      "photo": null,
+      "text": [
+        "As lagoas de Basturs são um espaço natural de grande singularidade ecológica, com formações geológicas que o Geoparc descreve como únicas na Europa. É uma das quatro lagoas cársticas da Catalunha, segundo a página de georutas.",
+        "A volta oficial indicada é circular, com 0,9 km e 5 m de desnível. Não prometa banho nem água em nível certo, porque o nível pode mudar com a estação e com a chuva."
+      ],
+      "sources": [
+        {
+          "name": "Geoparc Orígens, georutas",
+          "url": "https://www.geoparcorigens.cat/georutes-geoparc-origens/"
+        },
+        {
+          "name": "Geoparc Orígens, últimos dinossauros da Europa",
+          "url": "https://www.geoparcorigens.cat/georutes/els-ultims-dinosaures-deuropa-2/"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Epicentre, Tremp",
+      "photo": "sight-geoparc-origens-riu-tremp",
+      "text": [
+        "O Epicentre, no Passeig del Vall, 13, em Tremp, é o centro de visitantes do Geoparc e a informação turística do Pallars Jussà. Tem áreas sobre geologia e terra de dinossauros, natureza, céu escuro, abutres e história cultural.",
+        "Preço e horários de abertura atuais não foram confirmados. Consulte o centro antes de ir."
+      ],
+      "sources": [
+        {
+          "name": "Pallars Jussà, Epicentre",
+          "url": "https://www.pallarsjussa.net/ca/epicentre"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Santa Maria de Covet",
+      "photo": "sight-geoparc-origens-covet",
+      "text": [
+        "Santa Maria de Covet fica no povoado de Covet, no município de Isona i Conca Dellà, e é datada da primeira metade do século XII. O portal esculpido é considerado um dos conjuntos mais excepcionais da escultura românica na Catalunha.",
+        "O museu de Isona organiza visitas guiadas a este e a outros pontos da zona. Horário regular de abertura ao público não foi confirmado nesta consulta, por isso trate a visita como exterior ou guiada e confirme antes."
+      ],
+      "sources": [
+        {
+          "name": "Visitmuseum, Santa Maria de Covet",
+          "url": "https://visitmuseum.gencat.cat/en/museum/esglesia-romanica-de-santa-maria-de-covet"
+        },
+        {
+          "name": "Geoparc Orígens, últimos dinossauros da Europa",
+          "url": "https://www.geoparcorigens.cat/georutes/els-ultims-dinosaures-deuropa-2/"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Museu e salinas de Gerri de la Sal",
+      "photo": "sight-geoparc-origens-gerri",
+      "text": [
+        "Em Gerri de la Sal, no Baix Pallars, o museu ocupa a antiga casa da sal, na praça Àngel Esteve. A visita livre custa 4 euros, a guiada ao museu ou às salinas custa 6 euros e a combinada de museu e salinas custa 10 euros, com gratuitidade para menores de 7 anos.",
+        "O museu abre por temporadas, com mais dias a partir da Semana Santa e de maio até outubro, segundo a prefeitura de Baix Pallars. Fora da temporada, a visita pode depender de grupo concertado, por isso reserve e confirme o horário antes de ir."
+      ],
+      "sources": [
+        {
+          "name": "Museu de Gerri de la Sal, entradas",
+          "url": "https://museudegerri.cat/entrades-museu-de-gerri-de-la-sal/"
+        },
+        {
+          "name": "Museu de Gerri de la Sal, horários",
+          "url": "https://museudegerri.cat/horaris-museu-gerri-de-la-sal/"
+        }
+      ]
+    }
+  ]
+}

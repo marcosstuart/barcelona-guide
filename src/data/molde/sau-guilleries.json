@@ -1,0 +1,109 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Um dia",
+      "s": "Represa, Casserres e Savassona",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Acesso grátis",
+      "s": "Mosteiro de Casserres: 5 €",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Carro indicado",
+      "s": "Ônibus 488 desde Vic só com reserva",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Só o ônibus",
+      "s": "Guiada em Casserres também pede reserva",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira se o mosteiro está aberto: fecha segunda, terça e em janeiro. Em 2027, reabre depois de 2 de fevereiro."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Casserres às 11h, Savassona e Tavèrnoles no caminho e a represa à tarde."
+    },
+    {
+      "r": "Trilhas",
+      "t": "As da represa são curtas: de 30 minutos a 1 h 30. Leve água."
+    },
+    {
+      "r": "Atenção",
+      "t": "A igreja submersa pode aparecer pouco. O Morro de l'Abella está fechado segundo a prefeitura."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "A represa do rio Ter, cercada por falésias e mata, é o centro do passeio.",
+      "meta": "Meio dia",
+      "avisos": [
+        "Nível da água varia muito"
+      ],
+      "ir": "trilhas"
+    },
+    {
+      "um": "O povoado alagado: às vezes só o campanário, às vezes mais ruínas.",
+      "meta": "A visão depende do nível da represa",
+      "avisos": [
+        "Não suba no campanário"
+      ]
+    },
+    {
+      "um": "Mosteiro beneditino românico numa península estreita sobre a represa.",
+      "meta": "1 a 2 horas · entrada 5 €",
+      "avisos": [
+        "Fechado de 1º/1 a 2/2/2027",
+        "Não abre segunda nem terça"
+      ]
+    },
+    {
+      "um": "Colina com igrejas românicas, castelo e vestígios muito antigos, em Tavèrnoles.",
+      "meta": "Uma a duas horas",
+      "avisos": [
+        "Ermida em propriedade particular"
+      ]
+    },
+    {
+      "um": "Dois povoados pequenos que servem de base e têm informação do parque.",
+      "meta": "Parada curta"
+    },
+    {
+      "um": "Esporão de rocha em Tavertet que a prefeitura hoje indica como fechado.",
+      "meta": "Fora do roteiro até reabrir",
+      "avisos": [
+        "Fechado: não vá",
+        "Falésia sem proteção"
+      ]
+    }
+  ],
+  "precos": [
+    {
+      "o": "Represa e trilhas",
+      "v": "grátis"
+    },
+    {
+      "o": "Casserres, entrada geral",
+      "v": "5 €"
+    },
+    {
+      "o": "Casserres, reduzida",
+      "v": "3 €"
+    },
+    {
+      "o": "Ônibus 488",
+      "v": "—",
+      "n": "o guia não tem o preço"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "place": "aiguestortes",
+  "items": [
+    {
+      "see": 0,
+      "name": "Estany de Sant Maurici",
+      "photo": null,
+      "text": [
+        "É o lago mais conhecido do lado leste. De Espot, o táxi 4x4 leva uns 20 minutos; você fica o tempo que quiser e volta do mesmo ponto.",
+        "A pé, sai-se do estacionamento de Prat de Pierró: 1h15 de ida, com 260 m de subida, num caminho que o parque considera fácil. Os primeiros 450 m são adaptados para mobilidade reduzida."
+      ],
+      "sources": [
+        {
+          "name": "Taxis Espot: Estany de Sant Maurici",
+          "url": "https://taxisespot.com/valle-de-san-mauricio/lago-de-sant-maurici/"
+        },
+        {
+          "name": "Parc Nacional: itinerários das Valls d'Àneu (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_valls_aneu_cat11.pdf"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Els Encantats",
+      "photo": "sight-aiguestortes-encantats",
+      "text": [
+        "A montanha de dois cumes sobre o lago é o símbolo do parque e aparece até no logotipo oficial. O Encantat Gran tem 2.745 m e o Petit, 2.725 m.",
+        "É feita de calcário transformado, uma ilha dessa rocha no meio da zona granítica dos lagos. Para o visitante comum é paisagem para ver de baixo, a partir da beira do Estany de Sant Maurici."
+      ],
+      "sources": [
+        {
+          "name": "Parc Nacional: dados",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguestortes/el-parc/dades-dinteres/"
+        },
+        {
+          "name": "Taxis Espot: Estany de Sant Maurici",
+          "url": "https://taxisespot.com/valle-de-san-mauricio/lago-de-sant-maurici/"
+        },
+        {
+          "name": "Parc Nacional: 10 destaques",
+          "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/aiguestortes/el-parc/top-10-del-parc/"
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "Ratera e Amitges",
+      "photo": null,
+      "text": [
+        "A partir de Sant Maurici, a cascata de Ratera fica a meia hora. O circuito até o mirante do lago leva 2h30 e sobe 300 m, com dificuldade baixa.",
+        "Quem quer mais segue aos Estanys d'Amitges, a 2.390 m, aos pés das agulhas de mesmo nome: 1h45 de ida, moderada no trecho final. O refúgio de Amitges fica ali."
+      ],
+      "sources": [
+        {
+          "name": "Taxis Espot: Estany de Sant Maurici",
+          "url": "https://taxisespot.com/valle-de-san-mauricio/lago-de-sant-maurici/"
+        },
+        {
+          "name": "Parc Nacional: itinerários das Valls d'Àneu (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_valls_aneu_cat11.pdf"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Vales de Monestero e Peguera",
+      "photo": "sight-aiguestortes-peguera",
+      "text": [
+        "O vale de Monestero começa perto de Sant Maurici: conte 1h30 só de ida, segundo os táxis de Espot.",
+        "O vale de Peguera é outra caminhada, saindo da própria Espot até o Estany Negre: 3h30 de ida e 1.020 m de subida, com rampas fortes no começo e no fim. É o lago mais fundo do parque, e perto fica o refúgio Josep M. Blanc. Não é passeio leve."
+      ],
+      "sources": [
+        {
+          "name": "Taxis Espot: Estany de Sant Maurici",
+          "url": "https://taxisespot.com/valle-de-san-mauricio/lago-de-sant-maurici/"
+        },
+        {
+          "name": "Parc Nacional: itinerários das Valls d'Àneu (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_valls_aneu_cat11.pdf"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Planell d'Aigüestortes",
+      "photo": "sight-aiguestortes-planell",
+      "text": [
+        "É o lado oeste, um planalto a 1.800 m com prados, bosques e riachos em curvas. O táxi sai da Plaça del Treio, em Boí, ao lado da igreja de Sant Joan.",
+        "Há um circuito plano de cerca de 1h, com o mirante de Sant Esperit e passarelas de madeira; parte dele serve para cadeira de rodas. É o melhor começo para quem viaja com crianças pequenas."
+      ],
+      "sources": [
+        {
+          "name": "Parc Nacional: itinerários da Vall de Boí (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_vdbcat.pdf"
+        },
+        {
+          "name": "Associação de Taxistas da Vall de Boí",
+          "url": "https://www.vallboi.cat/ca/entitats-i-serveis/associacio-de-taxistes-vall-de-boi"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Estany Llong e Portarró",
+      "photo": null,
+      "text": [
+        "Do Planell sobe-se pelo rio de Sant Nicolau até o Estany Llong, onde há refúgio com comida e cama nos meses de maior movimento. Um desvio de 45 minutos leva ao redondo Estany Redó.",
+        "O Portarró d'Espot é a passagem entre os dois lados do parque. Até lá são 3h de ida desde o Planell, com 600 m de subida, ou 2h30 desde Sant Maurici, com 525 m. As duas são moderadas."
+      ],
+      "sources": [
+        {
+          "name": "Parc Nacional: itinerários da Vall de Boí (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_vdbcat.pdf"
+        },
+        {
+          "name": "Parc Nacional: itinerários das Valls d'Àneu (PDF)",
+          "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/aiguestortes/gaudeix-del-parc/guia-de-visita/Propostes-itineraris-per-dies/Pdf/itineraris_valls_aneu_cat11.pdf"
+        }
+      ]
+    },
+    {
+      "see": 6,
+      "name": "Carros de Foc",
+      "photo": null,
+      "text": [
+        "É uma travessia circular que liga os 9 refúgios de montanha dentro do parque: 65 km, 9.200 m de desnível acumulado, em 5 a 7 dias. O ponto mais alto é o colo de Contraix, a 2.745 m.",
+        "Não há sinalização própria, o mapa é indispensável e o terreno tem blocos de granito e pedreiras. Os refúgios pedem reserva com antecedência. É exigente, não é passeio familiar, e o forfait com mapa custa 40 €."
+      ],
+      "sources": [
+        {
+          "name": "Carros de Foc: a travessia",
+          "url": "https://www.carrosdefoc.com/carros-de-foc-2/"
+        },
+        {
+          "name": "Carros de Foc",
+          "url": "https://www.carrosdefoc.com/"
+        }
+      ]
+    }
+  ]
+}

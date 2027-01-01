@@ -1,0 +1,111 @@
+{
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Consulte previsão do tempo e condições da montanha. Leve equipamento adequado para a atividade escolhida."
+    },
+    {
+      "r": "Subidas",
+      "t": "O cume exige trepadas e progressão com as mãos. Não é passeio para família ou para iniciantes."
+    },
+    {
+      "r": "Trilhas",
+      "t": "A volta 360° é muito exigente e tem 16,5 km, segundo o plano-guia oficial."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Prefira o mirante adaptado e não leve crianças sem experiência às rotas de cume."
+    },
+    {
+      "r": "Reserva",
+      "t": "Confirme a disponibilidade do Refugi Lluís Estasen antes de planejar pernoite."
+    },
+    {
+      "r": "Atenção",
+      "t": "É proibido descer pela tartera de Saldes. Siga o caminho sinalizado. Trepadas exigem experiência."
+    }
+  ],
+  "pontos": [
+    {
+      "avisos": [
+        "Estacionamento gratuito"
+      ],
+      "meta": "Mirador de Gresolet",
+      "um": "Observe a montanha a partir do mirante adaptado."
+    },
+    {
+      "avisos": [
+        "Serviços dependem da guarda"
+      ],
+      "meta": "1.675 m de altitude",
+      "um": "Visite o refúgio aos pés do maciço."
+    },
+    {
+      "avisos": [],
+      "meta": "Berguedà",
+      "um": "Use Saldes como base para o acesso oriental."
+    },
+    {
+      "avisos": [],
+      "meta": "Berguedà",
+      "um": "Conheça Gósol e a vertente ocidental do maciço."
+    },
+    {
+      "avisos": [
+        "Muito exigente"
+      ],
+      "meta": "16,5 km; 5 h 15 min",
+      "um": "Faça a volta circular ao redor da montanha."
+    },
+    {
+      "avisos": [
+        "Trepadas e passos equipados"
+      ],
+      "meta": "8,9 km; 1.100 m de desnível",
+      "um": "Suba ao Pollegó Superior apenas com experiência."
+    }
+  ],
+  "precos": [
+    {
+      "n": "Acesso sem ingresso indicado pela ficha oficial.",
+      "o": "Acesso ao mirante",
+      "v": "Gratuito"
+    },
+    {
+      "n": "25 vagas na ficha oficial da rota.",
+      "o": "Estacionamento Gresolet",
+      "v": "Gratuito"
+    },
+    {
+      "n": "Preço atual de pernoite e refeições não confirmado.",
+      "o": "Refugi Lluís Estasen",
+      "v": "-"
+    }
+  ],
+  "quadro": [
+    {
+      "b": "Meio dia ou dia inteiro",
+      "para": "informacoes",
+      "r": "Quanto tempo",
+      "s": "Mirante curto; trilhas exigentes levam mais tempo"
+    },
+    {
+      "b": "Acesso gratuito",
+      "para": "informacoes",
+      "r": "Quanto custa",
+      "s": "Estacionamento do mirante gratuito"
+    },
+    {
+      "b": "Difícil",
+      "para": "como-chegar",
+      "r": "Sem carro",
+      "s": "Carro muito recomendado para chegar ao início"
+    },
+    {
+      "b": "Depende",
+      "para": "informacoes",
+      "r": "Reservar",
+      "s": "Reserve o refúgio se for pernoitar"
+    }
+  ]
+}

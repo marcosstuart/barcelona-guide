@@ -1,0 +1,109 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Meio dia a dois",
+      "s": "Total de cerca de 55 km; escolha etapas",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "Via grátis",
+      "s": "Bicicleta por dia: 33 a 39 € em Olot",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "De ônibus",
+      "s": "TEISA até Olot e linha Girona–Olot por Amer",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "A bicicleta",
+      "s": "Aluguel com ao menos 15 dias de antecedência",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira os horários do ônibus, avisos de cortes e a reserva da bicicleta. A empresa de Olot fecha de 23 de dezembro a 7 de janeiro."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Comece em Olot: a rota desce no conjunto. Marque antes de sair a vila onde vai pegar o ônibus de volta."
+    },
+    {
+      "r": "Subidas",
+      "t": "A principal tem cerca de 1,5 km, em rampas leves, antes do Coll d'en Bas."
+    },
+    {
+      "r": "Reserva",
+      "t": "No ônibus comum cabem poucas bicicletas. Em sábado, domingo e feriado, reserve o Bici-Bus."
+    },
+    {
+      "r": "Atenção",
+      "t": "Há trechos junto à estrada, cruzamentos e uma escadaria na Font Picant. Leve água e capacete."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "Saída de Olot por Pedra Tosca e Les Preses até o vale d'en Bas.",
+      "meta": "Cerca de 7 km desde Olot",
+      "avisos": [
+        "Atenção ao cruzar a estrada"
+      ]
+    },
+    {
+      "um": "A única subida de peso e depois a descida até a vila da praça Firal.",
+      "meta": "Do km 7 ao km 17",
+      "avisos": [
+        "Descida com inclinação maior"
+      ]
+    },
+    {
+      "um": "Vale verde até Amer, antigo centro de operações do trem.",
+      "meta": "Do km 17 ao km 30",
+      "avisos": [
+        "Há escadaria na Font Picant"
+      ]
+    },
+    {
+      "um": "Passagem para o rio Ter, por La Cellera até Anglès.",
+      "meta": "Do km 30 ao km 37",
+      "avisos": [
+        "Siga as placas: há desvios"
+      ]
+    },
+    {
+      "um": "O trecho mais urbano, por Bescanó e Salt até a cidade.",
+      "meta": "Do km 37 a Girona, total de cerca de 55 km"
+    }
+  ],
+  "precos": [
+    {
+      "o": "Bicicleta por dia",
+      "v": "33 a 39 €"
+    },
+    {
+      "o": "Bicicleta elétrica por dia",
+      "v": "70 €"
+    },
+    {
+      "o": "Traslado Girona–Olot, dia útil",
+      "v": "91 €",
+      "n": "até 4 pessoas"
+    },
+    {
+      "o": "Traslado no fim de semana",
+      "v": "96 €",
+      "n": "até 4 pessoas"
+    },
+    {
+      "o": "Ônibus",
+      "v": "—",
+      "n": "o guia não tem o preço"
+    }
+  ]
+}

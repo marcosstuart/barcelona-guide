@@ -1,0 +1,131 @@
+{
+  "place": "alta-garrotxa",
+  "items": [
+    {
+      "see": 0,
+      "name": "Sadernes e Santa Cecília",
+      "photo": "sight-alta-garrotxa-sadernes",
+      "text": [
+        "Sadernes é o pequeno bairro de Sales de Llierca onde o asfalto termina para o visitante. Chega-se pela estrada que sai do povoado de Montagut, e ali fica o estacionamento regulado, com ponto de acolhida.",
+        "A caminhada oficial começa diante de Santa Cecília, ermida românica do século XII. Ela tem uma só nave, e o antigo campanário foi transformado em torre fortificada para proteção contra ataques e roubos."
+      ],
+      "sources": [
+        {
+          "name": "Consorci de l'Alta Garrotxa: itinerário 1, Sadernes a Sant Aniol (PDF)",
+          "url": "https://altagarrotxa.org/wp-content/uploads/2023/11/itinerari-1-sadernes-sant-aniol-aguja-web.pdf"
+        },
+        {
+          "name": "Consorci de l'Alta Garrotxa: reserva do estacionamento",
+          "url": "https://altagarrotxa.org/reserva-previa-aparcament/"
+        }
+      ]
+    },
+    {
+      "see": 1,
+      "name": "Pont d'en Valentí",
+      "photo": null,
+      "text": [
+        "É uma ponte de calcário com dois arcos redondos, de pedras muito bem talhadas, sobre a riera de Sant Aniol. O caminho oficial a atravessa depois de passar sob os paredões do Castell Sespasa.",
+        "Segundo o Consorci, uma ponte desse porte mostra que o vale foi muito frequentado por carvoeiros, lenhadores, tropeiros e até contrabandistas."
+      ],
+      "sources": [
+        {
+          "name": "Consorci de l'Alta Garrotxa: itinerário 1, Sadernes a Sant Aniol (PDF)",
+          "url": "https://altagarrotxa.org/wp-content/uploads/2023/11/itinerari-1-sadernes-sant-aniol-aguja-web.pdf"
+        },
+        {
+          "name": "OH Garrotxa: Sadernes a Sant Aniol d'Aguja",
+          "url": "https://ohgarrotxa.com/ruta/sadernes-sant-aniol-daguja-itinerari-1-consorci-alta-garrotxa/"
+        }
+      ],
+      "highlights": [
+        {
+          "name": "Castell Sespasa",
+          "text": [
+            "Uma grande laje de calcário com restos de um castelo, à esquerda do Llierca. É área de nidificação de aves de rapina."
+          ],
+          "photo": null
+        }
+      ]
+    },
+    {
+      "see": 2,
+      "name": "A riera, as gargantas e o Gomarell",
+      "text": [
+        "Depois da ponte, o caminho segue a riera entre paredes de calcário, com poças de água clara nos trechos em que o rio aparece. Em vários pontos a água some no subsolo e volta mais adiante, e o volume muda conforme as chuvas.",
+        "A represa do Gomarell capta a água potável de Montagut i Oix, Tortellà e Argelaguer, e por isso o banho ali é proibido. Nas demais poças, o Consorci pede que não se entre na água quando o nível estiver baixo. Há cruzamentos do riacho sobre pedras e passarelas. Da represa até Sant Aniol são cerca de 50 minutos."
+      ],
+      "sources": [
+        {
+          "name": "Consorci de l'Alta Garrotxa: itinerário 1, Sadernes a Sant Aniol (PDF)",
+          "url": "https://altagarrotxa.org/wp-content/uploads/2023/11/itinerari-1-sadernes-sant-aniol-aguja-web.pdf"
+        },
+        {
+          "name": "Consorci de l'Alta Garrotxa: normas e recomendações",
+          "url": "https://altagarrotxa.org/normatives/normes-i-recomanacions/"
+        },
+        {
+          "name": "OH Garrotxa: Sadernes a Sant Aniol d'Aguja",
+          "url": "https://ohgarrotxa.com/ruta/sadernes-sant-aniol-daguja-itinerari-1-consorci-alta-garrotxa/"
+        }
+      ]
+    },
+    {
+      "see": 3,
+      "name": "Sant Aniol d'Aguja",
+      "photo": null,
+      "text": [
+        "No fundo do vale está uma das igrejas mais antigas da Alta Garrotxa, datada de meados do século XII. Foi refúgio de monges beneditinos e tem nave retangular com abóbada, abside semicircular e um pequeno campanário de parede com o sino.",
+        "Ao lado ficam uma fonte e a antiga casa paroquial, descrita pelo Consorci como em reabilitação. Antes dela se atravessa a riera por uma ponte suspensa. O percurso oficial soma 14,9 km ida e volta. Não conte com bar, água potável ou sinal de celular no caminho; em emergência, ligue 112."
+      ],
+      "sources": [
+        {
+          "name": "Consorci de l'Alta Garrotxa: itinerário 1, Sadernes a Sant Aniol (PDF)",
+          "url": "https://altagarrotxa.org/wp-content/uploads/2023/11/itinerari-1-sadernes-sant-aniol-aguja-web.pdf"
+        },
+        {
+          "name": "OH Garrotxa: Sadernes a Sant Aniol d'Aguja",
+          "url": "https://ohgarrotxa.com/ruta/sadernes-sant-aniol-daguja-itinerari-1-consorci-alta-garrotxa/"
+        },
+        {
+          "name": "Viquipèdia em catalão: Alta Garrotxa",
+          "url": "https://ca.wikipedia.org/wiki/Alta_Garrotxa"
+        }
+      ]
+    },
+    {
+      "see": 4,
+      "name": "Salt del Brull",
+      "photo": null,
+      "text": [
+        "É um prolongamento opcional para quem ainda tem pernas e horário. A partir da fonte de Sant Aniol, o desvio até a queda d'água leva cerca de 40 minutos, contando ida e volta.",
+        "A cascata depende da chuva. Em período seco pode haver pouca água ou nenhuma, e em dia de cheia não é lugar para estar."
+      ],
+      "sources": [
+        {
+          "name": "OH Garrotxa: Sadernes a Sant Aniol d'Aguja",
+          "url": "https://ohgarrotxa.com/ruta/sadernes-sant-aniol-daguja-itinerari-1-consorci-alta-garrotxa/"
+        }
+      ]
+    },
+    {
+      "see": 5,
+      "name": "Salt de la Núvia",
+      "photo": null,
+      "text": [
+        "É um balcão na parede do vale, no caminho que sobe para Talaixà, com vista ampla sobre Sant Aniol. A lenda local conta que uma noiva obrigada a se casar se atirou dali.",
+        "O trecho é estreito e tem grande queda ao lado: não é passeio para crianças nem para quem sente vertigem. Em caso de cheia da riera, o Consorci e o turismo avisam que a saída do setor de Sant Aniol só é possível por ali."
+      ],
+      "sources": [
+        {
+          "name": "Consorci de l'Alta Garrotxa: itinerário 1, Sadernes a Sant Aniol (PDF)",
+          "url": "https://altagarrotxa.org/wp-content/uploads/2023/11/itinerari-1-sadernes-sant-aniol-aguja-web.pdf"
+        },
+        {
+          "name": "OH Garrotxa: Sadernes a Sant Aniol d'Aguja",
+          "url": "https://ohgarrotxa.com/ruta/sadernes-sant-aniol-daguja-itinerari-1-consorci-alta-garrotxa/"
+        }
+      ]
+    }
+  ]
+}

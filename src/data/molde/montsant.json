@@ -1,0 +1,114 @@
+{
+  "quadro": [
+    {
+      "r": "Quanto tempo",
+      "b": "Um dia inteiro",
+      "s": "Cartuxa, La Morera e trilha curta de 2,3 km",
+      "para": "informacoes"
+    },
+    {
+      "r": "Quanto custa",
+      "b": "7 euros",
+      "s": "Entrada geral da cartuxa, reduzida a 5 euros",
+      "para": "informacoes"
+    },
+    {
+      "r": "Sem carro",
+      "b": "Difícil",
+      "s": "Ônibus até Cornudella, trecho final incerto",
+      "para": "como-chegar"
+    },
+    {
+      "r": "Reservar",
+      "b": "Guiada sim",
+      "s": "Visita guiada a 11 euros com reserva prévia",
+      "para": "informacoes"
+    }
+  ],
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Confira o dia da cartuxa, pois fecha às segundas não feriado, e baixe o PDF da trilha escolhida."
+    },
+    {
+      "r": "Ordem do dia",
+      "t": "Comece pela cartuxa, passe por La Morera e deixe Albarca só se estiver de carro e com tempo."
+    },
+    {
+      "r": "Trilhas",
+      "t": "La Pietat tem 2,3 km e dificuldade fácil na tabela do parque. Passagens íngremes são outra conversa."
+    },
+    {
+      "r": "Atenção",
+      "t": "Não suba com chuva, terreno molhado ou névoa. Leve água e comida, sem contar com fontes."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Vilas e cartuxa combinam melhor que cume exposto. Menores de 16 anos têm gratuidade na cartuxa."
+    }
+  ],
+  "pontos": [
+    {
+      "um": "Cartuxa fundada em 1194, primeira da Península Ibérica.",
+      "meta": "Entrada a 7 euros, fecha às segundas",
+      "avisos": [
+        "Bilheteria fecha 30 minutos antes"
+      ]
+    },
+    {
+      "um": "La Morera, vila de pedra a 743 m ao pé da Serra Major.",
+      "meta": "Sede do parque natural",
+      "avisos": [
+        "Graus íngremes não são passeio leve"
+      ]
+    },
+    {
+      "um": "Escaladei e vinhedos, a 5 km de La Morera de Montsant.",
+      "meta": "Povoado pequeno junto à cartuxa",
+      "avisos": []
+    },
+    {
+      "um": "Albarca, povoado quase desabitado entre duas serras.",
+      "meta": "Abside românica e saída de trilhas",
+      "avisos": [
+        "Serviços muito limitados"
+      ]
+    },
+    {
+      "um": "Parede da Serra Major, com Roca Corbatera a 1.163 m.",
+      "meta": "Ver das vilas já vale a visita",
+      "avisos": [
+        "Cume exposto, não é programa de família"
+      ]
+    },
+    {
+      "um": "La Pietat, trilha circular fácil de 2,3 km em Escaladei.",
+      "meta": "145 m de desnível e 1 h estimada",
+      "avisos": [
+        "Baixe PDF e track antes"
+      ]
+    }
+  ],
+  "precos": [
+    {
+      "o": "Cartoixa, entrada geral",
+      "v": "7 euros",
+      "n": "Reduzida a 5 euros"
+    },
+    {
+      "o": "Cartoixa, visita guiada",
+      "v": "11 euros",
+      "n": "Com reserva prévia"
+    },
+    {
+      "o": "Menores de 16 anos",
+      "v": "Grátis",
+      "n": "Nas condições oficiais"
+    },
+    {
+      "o": "Estacionamento",
+      "v": "-",
+      "n": "Não confirmado em fonte oficial"
+    }
+  ]
+}

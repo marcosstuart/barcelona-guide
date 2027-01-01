@@ -4673,5 +4673,213 @@
         "url": "https://www.barcelona.cat/museuhistoria/en/heritages/museum-spaces/turo-de-la-rovira"
       }
     ]
+  },
+  "roteiro:osona-rupit-sau": {
+    "why": [
+      "Dois dias em lados opostos das mesmas falésias: embaixo, a água do Ter e a torre de Sant Romà; do outro lado, uma vila de pedra com ponte suspensa.",
+      "Para quem quer paisagem e caminhadas curtas, sem subida de montanha."
+    ],
+    "sources": [
+      {
+        "name": "Diputació de Barcelona: folheto das Guilleries-Savassona",
+        "url": "https://parcs.diba.cat/documents/185992/229367783/DesplegableGuilleries_2020_CAT.pdf"
+      },
+      {
+        "name": "Ajuntament de Vilanova de Sau: pantà de Sau",
+        "url": "https://www.vilanovadesau.cat/turisme/llocs-dinteres/panta-de-sau.html"
+      },
+      {
+        "name": "Mosteiro de Sant Pere de Casserres: visita",
+        "url": "https://santperedecasserres.cat/visitans/"
+      },
+      {
+        "name": "Ajuntament de Rupit i Pruit: Salt de Sallent",
+        "url": "https://www.rupitpruit.cat/turisme/que-fer/rutes-a-peu/2-itinerari-del-salt-del-sallent.html"
+      }
+    ]
+  },
+  "roteiro:garrotxa-natural": {
+    "why": [
+      "A Garrotxa tem dois rostos: a montanha calcária bruta de Sadernes e os cones vulcânicos perto de Olot. Aqui cada um ganha o seu dia.",
+      "Para quem já sabe que quer caminhar. A versão mais leve, centrada nas cores do outono, é o roteiro Outono nos vulcões."
+    ],
+    "sources": [
+      {
+        "name": "Consorci de l’Alta Garrotxa: itinerário de Sadernes a Sant Aniol",
+        "url": "https://altagarrotxa.org/wp-content/uploads/2023/11/itinerari-1-sadernes-sant-aniol-aguja-web.pdf"
+      },
+      {
+        "name": "Consorci de l’Alta Garrotxa: reserva do estacionamento",
+        "url": "https://altagarrotxa.org/reserva-previa-aparcament/"
+      },
+      {
+        "name": "Parque Natural da Garrotxa: itinerário 1",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/garrotxa/gaudeix-del-parc/equipaments-i-itineraris/itineraris/num1/index.html"
+      },
+      {
+        "name": "Patrimoni Cultural: Besalú",
+        "url": "https://patrimoni.gencat.cat/en/collection/besalu"
+      }
+    ]
+  },
+  "roteiro:alt-emporda-natural": {
+    "why": [
+      "Três paisagens vizinhas e muito diferentes: rocha nua no mar, lagoas cheias de aves e a ponta dos Pireneus com dólmens.",
+      "As estradas são lentas, por isso cada dia fica num lado só."
+    ],
+    "sources": [
+      {
+        "name": "Parque Natural do Cap de Creus: como chegar",
+        "url": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cap-creus/gaudeix-del-parc/com-accedir-hi/"
+      },
+      {
+        "name": "Paratge Natural de l’Albera: guia do parque",
+        "url": "https://parcsnaturals.gencat.cat/web/.content/Xarxa-de-parcs/lalbera/paratge/mapa/103_106725.pdf"
+      },
+      {
+        "name": "Centro de Reprodução de Tartarugas: horários",
+        "url": "https://www.tortugues.cat/horari-timetable/"
+      },
+      {
+        "name": "Empordà Turisme: castelo de Requesens",
+        "url": "https://empordaturisme.com/en/?p=26697"
+      }
+    ]
+  },
+  "roteiro:nuria-e-ripolles": {
+    "why": [
+      "A linha R3 leva de Barcelona até Ribes de Freser, onde começa a cremalheira. Não há estrada até Núria: sobe-se de trem ou a pé.",
+      "Para quem quer montanha de verdade sem dirigir."
+    ],
+    "sources": [
+      {
+        "name": "Vall de Núria: trem de Rodalies e cremalheira",
+        "url": "https://pirineu365.cat/estiu/valldenuria/experiencies/tren-natura/"
+      },
+      {
+        "name": "Wikipédia em catalão: Cremallera de Núria",
+        "url": "https://ca.wikipedia.org/wiki/Cremallera_de_N%C3%BAria"
+      }
+    ]
+  },
+  "roteiro:montsec-e-mont-rebei": {
+    "why": [
+      "Dois programas que pedem a mesma noite fora: o céu escuro do Parc Astronòmic e o corte do rio Noguera Ribagorçana na serra.",
+      "A ida e a volta são longas, e o último trecho até o desfiladeiro só se faz de carro."
+    ],
+    "sources": [
+      {
+        "name": "Fundació Catalunya La Pedrera: Mont-rebei, informação prática",
+        "url": "https://fundaciocatalunya-lapedrera.com/ca/espais-natura/congost-mont-rebei/informacio-practica"
+      },
+      {
+        "name": "Fundació Catalunya La Pedrera: itinerários",
+        "url": "https://www.fundaciocatalunya-lapedrera.com/es/espacios-naturaleza/desfiladero-mont-rebei/itinerarios"
+      },
+      {
+        "name": "Parc Astronòmic del Montsec: perguntas frequentes",
+        "url": "https://parcastronomic.cat/es/prepara-tu-visita/preguntas-frecuentes/"
+      },
+      {
+        "name": "Turisme Vall d’Àger",
+        "url": "https://turismeager.cat/punts-interes/"
+      }
+    ]
+  },
+  "roteiro:priorat-e-montsant": {
+    "why": [
+      "Vilas de pedra, vinhedos e paredes de conglomerado, com um mosteiro na ida e outro no caminho de casa.",
+      "Para caminhar pouco ou moderadamente e ver muito."
+    ],
+    "sources": [
+      {
+        "name": "Turisme de Siurana",
+        "url": "https://www.turismesiurana.org/ca/siurana"
+      },
+      {
+        "name": "Patrimoni Cultural: Cartoixa d’Escaladei",
+        "url": "https://patrimoni.gencat.cat/ca/monuments/monuments/cartoixa-d-escaladei"
+      },
+      {
+        "name": "Parcs Naturals: vilas do Montsant",
+        "url": "http://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/serra-montsant/gaudeix-del-parc/guia-de-visita/pobles/"
+      },
+      {
+        "name": "Mosteiro de Poblet: igreja maior",
+        "url": "https://www.poblet.cat/ca/el-monument/esglesia-major/"
+      }
+    ]
+  },
+  "roteiro:terra-alta-e-ports": {
+    "why": [
+      "O sul mais vazio da Catalunha: uma antiga linha de trem entre túneis e viadutos num dia, o rio entre paredões no outro.",
+      "Dá para chegar à comarca de ônibus, mas os acessos ao parque pedem carro."
+    ],
+    "sources": [
+      {
+        "name": "Turisme Horta de Sant Joan: Via Verda",
+        "url": "https://turismehortadesantjoan.cat/es/via-verde"
+      },
+      {
+        "name": "Terres de l’Ebre: guia da Via Verda",
+        "url": "https://terresdelebre.travel/sites/terres/files/via_verde_es.pdf"
+      },
+      {
+        "name": "Terres de l’Ebre: Els Estrets d’Arnes",
+        "url": "https://terresdelebre.travel/que-fer/espais-naturals/parc-natural-dels-ports/els-estrets-darnes"
+      },
+      {
+        "name": "Parc Natural dels Ports: regulação",
+        "url": "https://parcsnaturals.gencat.cat/ca/detalls/Article/Regulacio-dactivitats"
+      }
+    ]
+  },
+  "roteiro:val-d-aran-pirineus": {
+    "why": [
+      "É longe demais para um bate-volta, e por isso mesmo vale três dias: um para chegar, um inteiro para a água e um para as vilas.",
+      "Há ônibus direto até Vielha; para as cachoeiras, é preciso carro ou táxi."
+    ],
+    "sources": [
+      {
+        "name": "Turismo Val d’Aran: cinco vilarejos",
+        "url": "https://www.visitvaldaran.com/5-pueblos-cuento-visitar-la-val-daran/"
+      },
+      {
+        "name": "Turismo Val d’Aran: Artiga de Lin e Uelhs deth Joeu",
+        "url": "https://www.visitvaldaran.com/item/artiga-lin-uelhs-deth-joeu/"
+      },
+      {
+        "name": "Turismo Val d’Aran: Saut deth Pish",
+        "url": "https://www.visitvaldaran.com/en/item/sauth-deth-pish/"
+      },
+      {
+        "name": "Conselh Generau d’Aran: regulação de acessos",
+        "url": "https://www.conselharan.org/es/el-conselh-generau-daran-pone-en-marcha-el-dispositivo-de-regulacion-de-los-accesos-al-medio-natural-para-el-verano-de-2026/"
+      }
+    ]
+  },
+  "roteiro:costa-brava-natural": {
+    "why": [
+      "Três dias para a costa que ficou de fora da construção: praias entre pinheiros, um caminho sobre as rochas e uma das reservas marinhas mais conhecidas do Mediterrâneo ocidental.",
+      "Quem não mergulha vê as ilhas de barco com visão submarina."
+    ],
+    "sources": [
+      {
+        "name": "Visit Palamós: Platja de Castell",
+        "url": "https://visitpalamos.cat/platja-de-castell/"
+      },
+      {
+        "name": "Visit Palamós: Cala Estreta",
+        "url": "https://visitpalamos.cat/cala-estreta/"
+      },
+      {
+        "name": "Visit Palafrugell: rotas",
+        "url": "http://visitpalafrugell.cat/es/rutas/"
+      },
+      {
+        "name": "Visit L’Estartit: Illes Medes",
+        "url": "https://visitestartit.com/es/descubre/islas-medas/"
+      }
+    ]
   }
 }

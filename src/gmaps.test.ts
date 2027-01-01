@@ -109,7 +109,7 @@ function checkDays(tag: string, name: string, days: MapDay[]) {
 }
 
 // ───── guia ─────
-check('29 roteiros e 18 passeios', trips.length === 29 && dayTrips.length === 18, `${trips.length}, ${dayTrips.length}`)
+check('38 roteiros e 18 passeios', trips.length === 38 && dayTrips.length === 18, `${trips.length}, ${dayTrips.length}`)
 const planner = JSON.parse(readFileSync(new URL('./data/planner.json', import.meta.url), 'utf8')) as { roteiros: { id: string; dias: { paradas: { p: string; hora: string }[] }[] }[] }
 for (const t of trips) {
   const days = guide.tripDays(t), r = planner.roteiros.find(v => v.id === t.id)!

@@ -1,0 +1,111 @@
+{
+  "items": [
+    {
+      "name": "Parc Astronòmic del Montsec, sessão noturna",
+      "photo": null,
+      "see": 0,
+      "sources": [
+        {
+          "name": "Parc Astronòmic, tarifas",
+          "url": "https://parcastronomic.cat/es/prepara-tu-visita/tarifas/"
+        },
+        {
+          "name": "Parc Astronòmic, perguntas frequentes",
+          "url": "https://parcastronomic.cat/es/prepara-tu-visita/preguntas-frecuentes/"
+        }
+      ],
+      "text": [
+        "O Centre d'Observació de l'Univers fica no município de Àger, a 3,5 km do núcleo urbano, junto à estrada do Coll d'Ares. A experiência noturna geral dura 2 horas, é guiada por astrônomo e é recomendada a partir de 10 anos.",
+        "Uma hora é no planetário Ull del Montsec, com filme e simulação do céu. A outra é no parque de telescópios, e a observação pelo maior telescópio do centro só acontece se o tempo permitir. A entrada noturna 2D geral custa 18 €."
+      ]
+    },
+    {
+      "name": "Planetário Ull del Montsec e visita diurna",
+      "photo": null,
+      "see": 1,
+      "sources": [
+        {
+          "name": "Parc Astronòmic, tarifas",
+          "url": "https://parcastronomic.cat/es/prepara-tu-visita/tarifas/"
+        },
+        {
+          "name": "Turisme Vall d'Àger",
+          "url": "https://turismeager.cat/punts-interes/"
+        }
+      ],
+      "text": [
+        "De dia, a experiência familiar dura 1 hora e 30 minutos e é pensada a partir de 5 anos. Tem planetário e meia hora no parque de telescópios, com observação do Sol se as condições permitirem.",
+        "A entrada diurna geral custa 10 € e menores de 5 anos não pagam. Não confunda o centro de visitantes em Àger com o Observatori Astronòmic del Montsec, que é a parte científica, em Sant Esteve de la Sarga."
+      ]
+    },
+    {
+      "name": "Àger e Sant Pere",
+      "photo": "sight-montsec-sant-pere",
+      "see": 2,
+      "sources": [
+        {
+          "name": "Catalunya.com, Àger",
+          "url": "https://www.catalunya.com/en/continguts/territori/ager-2-1-250024"
+        }
+      ],
+      "text": [
+        "A vila se percorre a pé e o destaque é o conjunto monumental de Sant Pere, com colegiada e castelo. O turismo oficial data a promoção do conjunto no século 11, por Arnau Mir de Tost, sobre restos romanos e muçulmanos.",
+        "Também são citadas a igreja de Sant Vicenç, de origem no século 11, a muralha românica e ermidas como Mare de Déu de Pedra. Horário de abertura e preço de visita guiada não foram confirmados nesta ficha."
+      ]
+    },
+    {
+      "name": "Serra del Montsec e Sant Alís",
+      "photo": null,
+      "see": 3,
+      "sources": [
+        {
+          "name": "Turisme Vall d'Àger, pontos de interesse",
+          "url": "https://turismeager.cat/punts-interes/"
+        }
+      ],
+      "text": [
+        "A serra se estende de leste a oeste por La Noguera, Pallars Jussà e Baixa Ribagorça, com mais de 40 km e 18.696 hectares nas três comarcas, segundo o Turisme Vall d'Àger. O ponto mais alto citado é de 1.676 m.",
+        "Subir ao cume é trilha de montanha exposta e longa, não é passeio para família. Para a maioria dos visitantes, a serra se aproveita melhor da vila, dos mirantes da estrada e das rotas baixas sinalizadas."
+      ]
+    },
+    {
+      "name": "Parapente em Àger",
+      "photo": null,
+      "see": 4,
+      "sources": [
+        {
+          "name": "Àger Parapent, voo Experiència",
+          "url": "https://ager-parapent.com/ca/vol-experiencia/"
+        },
+        {
+          "name": "Catalunya.com, Àger",
+          "url": "https://www.catalunya.com/en/continguts/territori/ager-2-1-250024"
+        }
+      ],
+      "text": [
+        "Àger é referência de voo livre e o turismo oficial cita competições nacionais e internacionais de parapente na vila. Com operador real publicado, a Àger Parapent vende o voo Experiència biplace por 89 €, com cerca de 10 minutos de voo e 1 hora de atividade completa.",
+        "Ele sai de manhã, entre 8h30 e 10h, do primeiro fim de semana de fevereiro ao primeiro fim de semana de novembro, inclui transporte até a decolagem e aceita menores a partir de 7 anos com autorização. Vento e tempo mandam, então a operação nunca é garantida."
+      ]
+    },
+    {
+      "name": "Congostos de Terradets e Mont-rebei",
+      "photo": "sight-montsec-terradets",
+      "see": 5,
+      "sources": [
+        {
+          "name": "Turisme Vall d'Àger, pontos de interesse",
+          "url": "https://turismeager.cat/punts-interes/"
+        },
+        {
+          "name": "FGC, linha Lleida a La Pobla",
+          "url": "https://www.fgc.cat/en/tickets/lleida-la-pobla-tickets/"
+        }
+      ],
+      "text": [
+        "Mont-rebei é onde o rio Noguera Ribagorçana atravessa a serra, com paredes de mais de 500 m de queda vertical e largura mínima de 20 m em alguns pontos, segundo o Turisme Vall d'Àger.",
+        "Terradets é o corte do outro rio, o Noguera Pallaresa, por onde passam estrada e a linha de trem Lleida a La Pobla de Segur. São passeios de carro e trilha à parte, não um desvio rápido a pé desde Àger."
+      ]
+    }
+  ],
+  "place": "montsec"
+}

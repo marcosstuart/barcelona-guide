@@ -1,0 +1,118 @@
+{
+  "dicas": [
+    {
+      "r": "Antes de sair",
+      "t": "Compre a sessão noturna de 2 horas e monte a volta. O parque fica a 3,5 km da vila e não tem transporte público."
+    },
+    {
+      "r": "Melhor hora",
+      "t": "Parapente Experiència sai entre 8h30 e 10h. Deixe a astronomia para a noite e durma na zona."
+    },
+    {
+      "r": "Com crianças",
+      "t": "Diurna familiar a partir de 5 anos. Noturna geral recomendada a partir de 10 anos. Menores de 5 anos grátis."
+    },
+    {
+      "r": "Trilhas",
+      "t": "Cume de 1.676 m não é passeio para família. Prefira rotas baixas e leve água, sem contar com fontes."
+    },
+    {
+      "r": "Atenção",
+      "t": "Estação de Àger fica a 9 km da vila e a parada pode ser facultativa. Confira o trem antes de depender dele."
+    }
+  ],
+  "pontos": [
+    {
+      "avisos": [
+        "Reservar pela web",
+        "Telescópio depende do tempo"
+      ],
+      "meta": "18 € geral 2D. A 3,5 km de Àger.",
+      "um": "Sessão noturna guiada de 2 horas no Parc Astronòmic."
+    },
+    {
+      "avisos": [
+        "A partir de 5 anos"
+      ],
+      "meta": "10 € geral. Dura 1 hora e 30 minutos.",
+      "um": "Planetário Ull del Montsec na visita diurna familiar."
+    },
+    {
+      "avisos": [
+        "Horário não confirmado"
+      ],
+      "meta": "A pé pela vila, ao pé da serra.",
+      "um": "Vila de Àger e conjunto de Sant Pere do século 11."
+    },
+    {
+      "avisos": [
+        "Cume não é para família"
+      ],
+      "meta": "Vista da vila e das rotas baixas.",
+      "um": "Parede da serra de mais de 40 km e cume de 1.676 m."
+    },
+    {
+      "avisos": [
+        "A partir de 7 anos",
+        "Depende do vento"
+      ],
+      "meta": "89 € na Àger Parapent, de manhã.",
+      "um": "Parapente biplace de cerca de 10 minutos sobre o vale."
+    },
+    {
+      "avisos": [
+        "Passeio à parte, de carro"
+      ],
+      "meta": "Paredes de mais de 500 m em Mont-rebei.",
+      "um": "Congostos de Terradets e Mont-rebei cortando a serra."
+    }
+  ],
+  "precos": [
+    {
+      "n": "Geral. Menores de 5 anos grátis.",
+      "o": "Parc Astronòmic diurna",
+      "v": "10 €"
+    },
+    {
+      "n": "Geral, sessão de 2 horas.",
+      "o": "Parc Astronòmic noturna 2D",
+      "v": "18 €"
+    },
+    {
+      "n": "Geral, segundo tarifas do parque.",
+      "o": "Parc Astronòmic noturna 3D",
+      "v": "20 €"
+    },
+    {
+      "n": "Cerca de 10 minutos, a partir de 7 anos.",
+      "o": "Parapente Experiència",
+      "v": "89 €"
+    }
+  ],
+  "quadro": [
+    {
+      "b": "Fim de semana",
+      "para": "informacoes",
+      "r": "Quanto tempo",
+      "s": "Sessão noturna de 2 horas pede pernoite na zona."
+    },
+    {
+      "b": "18 € à noite",
+      "para": "informacoes",
+      "r": "Quanto custa",
+      "s": "Diurna 10 €. Menores de 5 anos grátis no parque."
+    },
+    {
+      "b": "Bem difícil",
+      "para": "como-chegar",
+      "r": "Sem carro",
+      "s": "Estação de Àger a 9 km da vila. Parque sem ônibus."
+    },
+    {
+      "b": "Pela web",
+      "para": "informacoes",
+      "r": "Reservar",
+      "s": "Sessão guiada por horário. Parapente a partir de 7 anos."
+    }
+  ]
+}
